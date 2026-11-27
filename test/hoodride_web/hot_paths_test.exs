@@ -49,14 +49,23 @@ defmodule HoodrideWeb.HotPathsTest do
   defp restart!, do: :ok = Hoodride.SessionTokens.reset_memory()
 
   # how many database queries `fun` makes (Ecto's telemetry)
-  defp queries(fun) do
+  # `any_process`: a channel's request runs in the channel's own process
+  # (no $callers back to the test) — counted from anywhere; such a test
+  # counts only its own table's queries
+  defp queries(fun, any_process \\ false) do
     me = self()
     id = {__MODULE__, make_ref()}
 
     :telemetry.attach(
       id,
       [:hoodride, :repo, :query],
-      fn _, _, meta, _ -> send(me, {:query, meta.query}) end,
+      # (only this test's own queries — made by it, or by a process it
+      # started ($callers): a map channel left over from an earlier test
+      # reads too, and was counted here)
+      fn _, _, meta, _ ->
+        if any_process or me in [self() | Process.get(:"$callers", [])],
+          do: send(me, {:query, meta.query})
+      end,
       nil
     )
 
@@ -278,7 +287,7 @@ defmodule HoodrideWeb.HotPathsTest do
       ids = Enum.map(cars, & &1.id)
 
       {reply, qs} =
-        queries(fn -> TestClient.request(rider, "world", "reveal", %{"ids" => ids}) end)
+        queries(fn -> TestClient.request(rider, "world", "reveal", %{"ids" => ids}) end, true)
 
       assert {:ok, %{users: users, later: []}} = reply
       assert length(users) == 10

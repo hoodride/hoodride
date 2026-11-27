@@ -878,6 +878,13 @@ defmodule Hoodride.SweeperAndGuardsTest do
     {:ok, _raw} = Hoodride.SessionTokens.create(u.id)
     :ok = Hoodride.SessionTokens.preload_many([u.id])
     :ok = Hoodride.Blocks.preload_many([u.id])
+    # (loaded long enough ago: past the grace a blocks row gets after its
+    # load — Hoodride.Blocks @loaded, 2026-11-27)
+    grace = div(Hoodride.Limits.presence_grace_ms(), 1000)
+
+    true =
+      :ets.update_element(:block_loaded, u.id, {3, System.monotonic_time(:second) - grace - 10})
+
     assert Hoodride.SessionTokens.loaded?(u.id) and Hoodride.Blocks.loaded?(u.id)
     # (not around: no presence at all)
     test = self()

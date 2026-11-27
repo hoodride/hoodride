@@ -35,14 +35,21 @@ defmodule HoodrideWeb.ReconnectBurstTest do
     %{id: u.id, pass: pass}
   end
 
-  defp reads_of(table, fun) do
+  defp reads_of(table, fun, ids \\ nil) do
     me = self()
     id = {__MODULE__, make_ref()}
 
     :telemetry.attach(
       id,
       [:hoodride, :repo, :query],
-      fn _, _, meta, _ -> if meta.query =~ ~s("#{table}"), do: send(me, {:q, table}) end,
+      # (only queries that ran — a process left over from an earlier test,
+      # its database owner gone, fails each one — and, given `ids`, only
+      # those about this test's people: a left-over map channel reads too)
+      fn _, _, meta, _ ->
+        if match?({:ok, _}, meta.result) and meta.query =~ ~s("#{table}") and
+             (ids == nil or Enum.any?(List.wrap(meta[:params]), &(&1 in ids))),
+           do: send(me, {:q, table})
+      end,
       nil
     )
 
@@ -138,20 +145,24 @@ defmodule HoodrideWeb.ReconnectBurstTest do
     test = self()
 
     {_, block_reads} =
-      reads_of("blocks", fn ->
-        pids = for p <- people, do: spawn(fn -> come_back(p, test) end)
+      reads_of(
+        "blocks",
+        fn ->
+          pids = for p <- people, do: spawn(fn -> come_back(p, test) end)
 
-        for _ <- people do
-          receive do
-            {:in, _} -> :ok
-            {:failed, id, why} -> flunk("#{id}: #{inspect(why)}")
-          after
-            30_000 -> flunk("timeout")
+          for _ <- people do
+            receive do
+              {:in, _} -> :ok
+              {:failed, id, why} -> flunk("#{id}: #{inspect(why)}")
+            after
+              30_000 -> flunk("timeout")
+            end
           end
-        end
 
-        for pid <- pids, do: send(pid, :done)
-      end)
+          for pid <- pids, do: send(pid, :done)
+        end,
+        Enum.map(people, & &1.id)
+      )
 
     assert block_reads == 40, "one read per person (#{block_reads})"
   end

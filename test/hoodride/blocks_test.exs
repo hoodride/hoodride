@@ -28,6 +28,11 @@ defmodule Hoodride.BlocksTest do
   # memory as after a restart: nothing loaded
   defp forget_memory, do: Blocks.reset_memory()
 
+  # the Sweeper's clock past the grace a row gets after its load (a check
+  # loads the other person too — kept that long: Hoodride.Blocks @loaded)
+  defp past_grace,
+    do: System.monotonic_time(:second) + div(Hoodride.Limits.presence_grace_ms(), 1000) + 1
+
   describe "a block" do
     test "either way: neither sees the other; nobody else is touched" do
       [ann, bob, cat] = [user("bl-ann"), user("bl-bob"), user("bl-cat")]
@@ -224,7 +229,7 @@ defmodule Hoodride.BlocksTest do
       [ann, bob] = [user("me2-ann"), user("me2-bob")]
       :ok = Blocks.block(ann.id, bob.id)
       assert Blocks.blocked?(ann.id, bob.id)
-      Blocks.sweep()
+      Blocks.sweep(past_grace())
       refute Blocks.loaded?(ann.id)
     end
 
@@ -358,7 +363,7 @@ defmodule Hoodride.BlocksTest do
 
       check = Task.async(fn -> Blocks.check(ann.id, bob.id) end)
       assert_receive {:paused, pid}, 2_000
-      Blocks.sweep()
+      Blocks.sweep(past_grace())
       refute Blocks.loaded?(ann.id)
       send(pid, :go)
       assert Task.await(check) == true, "a blocked person read as not blocked"
@@ -385,7 +390,7 @@ defmodule Hoodride.BlocksTest do
           :ok
       end)
 
-      sweep = Task.async(fn -> Blocks.sweep() end)
+      sweep = Task.async(fn -> Blocks.sweep(past_grace()) end)
       assert_receive {:dropping, pid}, 2_000
       check = Task.async(fn -> Blocks.check(ann.id, bob.id) end)
 
@@ -428,7 +433,7 @@ defmodule Hoodride.BlocksTest do
 
       check = Task.async(fn -> Blocks.check(ann.id, bob.id) end)
       assert_receive {:checked, pid}, 2_000
-      Blocks.sweep()
+      Blocks.sweep(past_grace())
       refute Blocks.loaded?(ann.id)
       send(pid, :go)
       assert_receive {:read_done, ^pid}, 2_000
@@ -475,11 +480,10 @@ defmodule Hoodride.BlocksTest do
       end)
 
       refute Blocks.loaded?(ann.id)
-      assert :ets.match(:block_rows, {{ann.id, :_}}) == []
-      # (and bob's row naming her: his load read the database before her
+      # (and bob's list naming her: his load read the database before her
       # deletion and wrote after it — the deletion now waits for his load:
       # 2026-11-19, it used to stay until he was dropped)
-      refute :ets.member(:block_rows, {bob.id, ann.id}), "bob's load put back a row naming ann"
+      refute in_list?(bob.id, ann.id), "bob's load put back his list naming ann"
     end
 
     # the real deletion, through AccountDeletion (its partners read in its
@@ -492,7 +496,7 @@ defmodule Hoodride.BlocksTest do
       assert :ok = during_load(bob.id, fn -> Hoodride.AccountDeletion.delete(ann.id) end)
 
       assert Blocks.loaded?(bob.id)
-      refute :ets.member(:block_rows, {bob.id, ann.id}), "bob's load put back a row naming ann"
+      refute in_list?(bob.id, ann.id), "bob's load put back his list naming ann"
     end
 
     defp refuse(op),
@@ -673,21 +677,68 @@ defmodule Hoodride.BlocksTest do
     :ok = Blocks.block(gone.id, bob.id)
     :ok = Blocks.block(cat.id, gone.id)
     for id <- [bob.id, cat.id], do: :ok = Blocks.preload(id)
-    # (as the Sweeper drops it: the mark, then its rows)
+    # (as the Sweeper drops it)
     :ets.delete(:block_loaded, gone.id)
-    :ets.match_delete(:block_rows, {{gone.id, :_}})
-
-    true =
-      :ets.member(:block_rows, {bob.id, gone.id}) and :ets.member(:block_rows, {cat.id, gone.id})
+    # (cat's own list names it — cat blocked it; bob's doesn't: his names whom HE blocked)
+    true = in_list?(cat.id, gone.id) and not in_list?(bob.id, gone.id)
 
     {:reductions, before} = Process.info(self(), :reductions)
     :ok = Hoodride.AccountDeletion.delete(gone.id)
     {:reductions, later} = Process.info(self(), :reductions)
 
-    left =
-      :ets.member(:block_rows, {bob.id, gone.id}) or :ets.member(:block_rows, {cat.id, gone.id})
+    left = in_list?(bob.id, gone.id) or in_list?(cat.id, gone.id)
 
     {later - before, left}
+  end
+
+  # (feature #4a, owner 2026-11-27) memory holds each person's OWN list:
+  # 5,000 accounts blocking one person cost her nothing — before, every one
+  # of their rows came into memory each time she was in use — and each
+  # check with them is still "blocked"
+  test "5,000 people blocking one: her memory holds nothing of theirs; still blocked both ways" do
+    ann = user("pk-ann")
+    now = System.system_time(:millisecond)
+    ids = for i <- 1..5_000, do: user("pk-s#{i}").id
+
+    for chunk <- Enum.chunk_every(ids, 500) do
+      Repo.insert_all(
+        "blocks",
+        for(id <- chunk, do: %{blocker_id: id, blocked_id: ann.id, inserted_at: now})
+      )
+    end
+
+    forget_memory()
+    :ok = Blocks.preload(ann.id)
+    assert [{_, <<>>, _}] = :ets.lookup(:block_loaded, ann.id), "her own list: empty"
+    assert :ets.info(:block_loaded, :size) == 1, "nobody else's in memory"
+
+    for id <- Enum.take_random(ids, 20) do
+      assert Blocks.blocked?(ann.id, id)
+      assert Blocks.blocked?(id, ann.id)
+    end
+
+    # (and the packed list itself: sorted, found by search, nothing else)
+    list = Blocks.pack([30, 10, 20, 10])
+    assert byte_size(list) == 24
+
+    assert Enum.map([10, 20, 30, 15, 0, 40], &Blocks.has?(list, &1)) == [
+             true,
+             true,
+             true,
+             false,
+             false,
+             false
+           ]
+
+    assert Blocks.unpack(list) == [10, 20, 30]
+  end
+
+  # (packed lists, 2026-11-27: is `id` in `owner`'s own list in memory?)
+  defp in_list?(owner, id) do
+    case :ets.lookup(:block_loaded, owner) do
+      [{_, list, _}] -> Blocks.has?(list, id)
+      _ -> false
+    end
   end
 
   test "deleting an account: the others' rows naming it go, and only those are read" do
@@ -695,11 +746,15 @@ defmodule Hoodride.BlocksTest do
     on_exit(fn -> Hoodride.TestHelpers.scrub_live_state() end)
     {alone, left} = delete_blocked_account("dsc1")
     refute left, "a row naming the deleted account kept"
-    # 50,000 rows of others in memory
-    :ets.insert(:block_rows, for(i <- 1..50_000, do: {{2_000_000_000 + i, 3_000_000_000 + i}}))
+    # 50,000 others' lists in memory
+    :ets.insert(
+      :block_loaded,
+      for(i <- 1..50_000, do: {2_000_000_000 + i, Blocks.pack([3_000_000_000 + i]), 0})
+    )
+
     {crowded, left} = delete_blocked_account("dsc2")
     refute left, "a row naming the deleted account kept"
-    assert :ets.info(:block_rows, :size) == 50_000
+    assert Enum.count(1..50_000, &in_list?(2_000_000_000 + &1, 3_000_000_000 + &1)) == 50_000
 
     assert crowded - alone < 10_000,
            "#{crowded - alone} more reductions with 50,000 others' block rows: every row read"

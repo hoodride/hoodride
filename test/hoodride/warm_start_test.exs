@@ -171,20 +171,21 @@ defmodule Hoodride.WarmStartTest do
       assert {:ok, %{user_id: _}} = res
       assert n == 0
 
-      # both directions of each block, from the preloaded side, with no read
-      {res, n} =
-        reads("blocks", fn ->
-          {Blocks.blocked?(a.id, c.id), Blocks.blocked?(b.id, c.id), Blocks.blocked?(a.id, b.id)}
-        end)
-
-      assert res == {true, true, false}
+      # between two preloaded people: no read (a check reads both people's
+      # own lists — packed, 2026-11-27)
+      {res, n} = reads("blocks", fn -> Blocks.blocked?(a.id, b.id) end)
+      assert res == false
       assert n == 0
 
-      # c wasn't on the list: read on demand, as before — and right
+      # c wasn't on the list: read on demand, once, for every check with them
+      # — and right, both directions
       {res, n} =
-        reads("blocks", fn -> {Blocks.blocked?(c.id, a.id), Blocks.blocked?(c.id, b.id)} end)
+        reads("blocks", fn ->
+          {Blocks.blocked?(c.id, a.id), Blocks.blocked?(c.id, b.id), Blocks.blocked?(a.id, c.id),
+           Blocks.blocked?(b.id, c.id)}
+        end)
 
-      assert res == {true, true}
+      assert res == {true, true, true, true}
       assert n == 1
       refute SessionTokens.loaded?(c.id)
     end
@@ -355,7 +356,7 @@ defmodule Hoodride.WarmStartTest do
           :session_token_loaded,
           # (which sign-ins are whose: the drop finds them by it)
           :session_token_by_user,
-          :block_rows,
+          # (each person's own packed list — 2026-11-27)
           :block_loaded
         ],
         do: {t, Enum.sort(Enum.map(:ets.tab2list(t), &without_load_number(t, &1)))}
@@ -363,7 +364,9 @@ defmodule Hoodride.WarmStartTest do
 
   # (each load's own number — Hoodride.SessionTokens/Blocks read_loaded —
   # differs from load to load by design: who's loaded is what must match)
-  defp without_load_number(t, {id, _n}) when t in [:session_token_loaded, :block_loaded], do: {id}
+  defp without_load_number(:session_token_loaded, {id, _n}), do: {id}
+  # (blocks: the list itself must match; when it was loaded differs)
+  defp without_load_number(:block_loaded, {id, list, _at}), do: {id, list}
   defp without_load_number(_t, row), do: row
 
   describe "preloaded = read on demand (never a different answer)" do
@@ -606,7 +609,9 @@ defmodule Hoodride.WarmStartTest do
       assert n == 1
     end
 
-    test "blocks: one read" do
+    # (each person's own list read once — a check needs both: two people,
+    # two reads, however many ask at once)
+    test "blocks: one read each" do
       [a, b] = [user("ws-sfb-a"), user("ws-sfb-b")]
       :ok = Blocks.block(a.id, b.id)
       restart()
@@ -619,7 +624,7 @@ defmodule Hoodride.WarmStartTest do
         end)
 
       assert Enum.all?(res)
-      assert n == 1
+      assert n == 2
     end
   end
 end

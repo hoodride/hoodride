@@ -586,12 +586,9 @@ defmodule HoodrideWeb.BrowserJourneysTest do
       )
     end
 
-    # (this person out of memory — the mark, then their rows — so their next
-    # check reads these. Only theirs: forget/2 is a DELETED account's — on a
-    # live one it took the others' rows naming them while leaving those
-    # others marked loaded, "not blocked" though the database says blocked)
+    # (this person's own list out of memory, so their next check reads
+    # these. Only theirs: forget/2 is a DELETED account's)
     :ets.delete(:block_loaded, id)
-    :ets.match_delete(:block_rows, {{id, :_}})
     "ok"
   end
 

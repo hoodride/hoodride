@@ -211,6 +211,53 @@ defmodule HoodrideWeb.BlocksEnforcedTest do
       assert got?(:ann, "driver_update", bob.user.id, 3_000), "Bob's car never reached Ann"
     end
 
+    # (feature #4a, 2026-11-27) a check reads the OTHER person's own list
+    # too — not in memory yet (a restart's burst: cars placed before their
+    # own map joined), its read refused: the car held back must still come,
+    # the snapshot's and a live update's alike (review: the retry only
+    # reloaded the viewer — loaded already — and the snapshot's dropped car
+    # had none at all)
+    defp refuse_reads(n) do
+      {:ok, refusals} = Agent.start_link(fn -> n end)
+
+      Application.put_env(:hoodride, :blocks_hook, fn
+        :read ->
+          if Agent.get_and_update(refusals, &{&1, max(&1 - 1, 0)}) > 0,
+            do: raise(DBConnection.ConnectionError, "busy")
+
+        _ ->
+          :ok
+      end)
+
+      on_exit(fn -> Application.delete_env(:hoodride, :blocks_hook) end)
+    end
+
+    test "the car's owner not in memory, the read refused at the snapshot: it still shows" do
+      bob = person(:bob, driver!("be9-bob"))
+      ann = person(:ann, user!("be9-ann"))
+      online(bob)
+      :ok = Blocks.reset_memory()
+      :ok = Blocks.preload(ann.user.id)
+      refuse_reads(1)
+      # (in the snapshot itself if the refusal went elsewhere; else sent soon)
+      {:ok, %{geo: [%{drivers: seen}]}} = act(ann, :world, "sync", %{"geo" => [@cell]})
+
+      assert Enum.any?(seen, &(&1.id == bob.user.id)) or
+               got?(:ann, "driver_update", bob.user.id, 3_000),
+             "Bob's car, dropped from the snapshot, never came"
+    end
+
+    test "the car's owner not in memory, refused at his update AND at the retry: it still shows" do
+      bob = person(:bob, driver!("be10-bob"))
+      ann = person(:ann, user!("be10-ann"))
+      watch(ann)
+      :ok = Blocks.reset_memory()
+      :ok = Blocks.preload(ann.user.id)
+      refuse_reads(2)
+      online(bob)
+      assert got?(:ann, "driver_update", bob.user.id, 5_000), "Bob's car never reached Ann"
+    end
+
     test "a name tap on them: 'unavailable', as anyone out of view" do
       ann = person(:ann, user!("be6-ann"))
       bob = person(:bob, driver!("be6-bob"))

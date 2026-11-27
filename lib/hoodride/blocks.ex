@@ -23,17 +23,29 @@ defmodule Hoodride.Blocks do
   place: a NEW migration copies the rows into the new table and rebuilds
   the `blocked_id` index — cheap while the table is young. Built with the
   memory packing, with a test that every block and the newest-first order
-  come through the copy.
+  come through the copy. Nothing reads the row number any more (the
+  Blocked list's pages break ties by the blocked id — 2026-11-27): the
+  rebuild can ship in the NEXT release (expand, then contract).
 
-  MEMORY HOLDS THE BLOCKS OF PEOPLE IN USE — "cache-aside": a person's rows
-  (theirs and the ones naming them) are read from the database the first
-  time they're needed and dropped once they're GONE by the app's own
+  MEMORY HOLDS THE BLOCKS OF PEOPLE IN USE — "cache-aside": a person's OWN
+  list (whom they blocked, ≤ `Limits.blocks_per_person`) is read from the
+  database the first time it's needed and dropped once they're GONE by the app's own
   presence (the Sweeper): not connected, past the grace a leaver gets
   (`Limits.presence_grace_ms` — the one their car, ✋ and chats get), and
   in no ride or request. A person who comes back is read again. Checked on every map update a viewer receives, so it must be a
   memory lookup; but memory grows with who's in use, not with every block
-  ever made. A person NOT in memory is never "not blocked": their rows are
-  read first. The database unable to answer: blocked (closed, not open) —
+  ever made. A person NOT in memory is never "not blocked": their list is
+  read first.
+
+  PACKED, OWN LISTS ONLY (owner, 2026-11-27 — feature #4a): one row per
+  person, `{user_id, <<blocked ids, sorted, 8 bytes each>>}`, looked up by
+  binary search. "Did either block the other?" is "b in a's list, or a in
+  b's" — both are in use whenever it's asked (each loaded first). Memory no
+  longer holds the rows naming someone: 5,000 accounts blocking one person
+  cost her nothing (each carries its own list, while it's in use). Bound:
+  people in use × the 200 cap — about 1.6 KB each at the cap, nothing for
+  most (they block nobody). One row, written and read whole: a check never
+  sees half a person. The database unable to answer: blocked (closed, not open) —
   for that moment nobody unknown is shown or reached.
 
   Every change takes both people's locks (as Hoodride.SessionTokens): the
@@ -50,20 +62,18 @@ defmodule Hoodride.Blocks do
 
   alias Hoodride.{Repo, Throttle}
 
-  # {{user_id, other_id}}: either blocked the other (one row per person in
-  # memory: each side has its own)
-  @rows :block_rows
-  # {user_id, load number}: this person's rows are in memory (the number:
-  # each load's own — check_loaded)
+  # {user_id, packed, loaded_at}: this person's OWN blocks in memory — the
+  # ids they blocked, sorted, 8 bytes each (pack/1); a row with <<>>: blocks
+  # nobody. loaded_at (the presence clock, seconds): the Sweeper keeps a row
+  # through the presence grace after its load — a check loads the OTHER
+  # person too, maybe not in yet (a restart's burst: everyone coming back),
+  # and dropping them before they joined read them twice (ReconnectBurstTest)
   @loaded :block_loaded
   @cap Hoodride.Limits.blocks_per_person()
+  @grace div(Hoodride.Limits.presence_grace_ms(), 1000)
 
   def init_table do
     # (one call per table: Hoodride.EtsTablesTest counts them)
-    # sorted: one person's blocks are a quick range ({{user, _}}), not a scan
-    # of everyone's (dropping 4,000 people after a restart: 10 s for one
-    # pass — the second review, 2026-11-18)
-    Hoodride.ETS.new(@rows, [:named_table, :public, :ordered_set, read_concurrency: true])
     Hoodride.ETS.new(@loaded, [:named_table, :public, :set, read_concurrency: true])
     :ok
   end
@@ -85,34 +95,36 @@ defmodule Hoodride.Blocks do
   def check(a, b) when is_integer(a) and is_integer(b), do: check_loaded(a, b, 3)
   def check(_a, _b), do: false
 
-  # "loaded?", the read, then "STILL loaded?" (owner, 2026-11-17): the
-  # Sweeper may drop `a` in between — it takes the mark first, then the
-  # rows (drop/1), so a read that could have missed a row always finds the
-  # mark gone after it: read again from the database. Without this, a
-  # check caught mid-drop answered "not blocked" — a blocked car shown.
-  # Dropped three times running (never seen): :unknown — treated as blocked
+  # both loaded, then both lists read — each row whole, in one step. One
+  # dropped between its load and its read (the Sweeper): loaded again; three
+  # times running (never seen): :unknown — treated as blocked
   defp check_loaded(_a, _b, 0), do: :unknown
 
-  # (and the SAME load still: a drop followed by a new load — `a` again on
-  # another request — read as "still loaded", and the read made while they
-  # were gone said "not blocked": fourth review, 2026-11-19. Each load has
-  # its own number: the mark is {user_id, number})
   defp check_loaded(a, b, tries) do
-    case ensure(a) do
-      :ok ->
-        n = load_number(a)
-        # (tests: a pause between "loaded" and the read)
-        hook(:checked)
-        blocked = :ets.member(@rows, {a, b})
-        # (tests: a pause between the read and "the same load still?")
-        hook(:read_done)
+    with :ok <- ensure(a), :ok <- ensure(b) do
+      # (tests: a pause between "loaded" and the read)
+      hook(:checked)
 
-        if n != nil and load_number(a) == n,
-          do: blocked,
-          else: check_loaded(a, b, tries - 1)
+      case {own(a), own(b)} do
+        {la, lb} when is_binary(la) and is_binary(lb) ->
+          blocked = has?(la, b) or has?(lb, a)
+          # (tests: a pause after the read)
+          hook(:read_done)
+          blocked
 
-      :unavailable ->
-        :unknown
+        _ ->
+          check_loaded(a, b, tries - 1)
+      end
+    else
+      :unavailable -> :unknown
+    end
+  end
+
+  # this person's packed list in memory, or nil: not loaded
+  defp own(user_id) do
+    case :ets.lookup(@loaded, user_id) do
+      [{_, list, _}] -> list
+      _ -> nil
     end
   end
 
@@ -123,23 +135,13 @@ defmodule Hoodride.Blocks do
   written there for anyone loaded (do_block). Not loaded: false.
   """
   def known_blocked?(a, b) when a == b, do: false
-  def known_blocked?(a, b), do: :ets.member(@rows, {a, b})
+  def known_blocked?(a, b), do: has?(own(a) || <<>>, b) or has?(own(b) || <<>>, a)
 
   @doc "This person's blocks into memory now (a map joining): `:ok` or `:unavailable`."
   def preload(user_id) when is_integer(user_id), do: ensure(user_id)
 
   @doc false
   def loaded?(user_id), do: :ets.member(@loaded, user_id)
-
-  # each load's own number: nil — not loaded
-  defp load_number(user_id) do
-    case :ets.lookup(@loaded, user_id) do
-      [{_, n}] -> n
-      _ -> nil
-    end
-  end
-
-  defp new_mark(user_id), do: {user_id, :erlang.unique_integer([:monotonic, :positive])}
 
   defp ensure(user_id), do: if(loaded?(user_id), do: :ok, else: load(user_id))
 
@@ -151,11 +153,10 @@ defmodule Hoodride.Blocks do
       else
         hook(:read)
 
-        others = partners(user_id)
+        ids = own_ids(user_id)
 
         hook(:loaded)
-        :ets.insert(@rows, for(o <- others, do: {{user_id, o}}))
-        :ets.insert(@loaded, new_mark(user_id))
+        :ets.insert(@loaded, {user_id, pack(ids), now_s()})
         :ok
       end
     end)
@@ -173,11 +174,11 @@ defmodule Hoodride.Blocks do
   end
 
   @doc false
-  # The warm start (Hoodride.WarmStart): many people's blocks in ONE query,
-  # as load/1 for each — both directions, then the mark (someone with none
-  # is known to have none). Start-up only, before the Sweeper and the web
-  # server: nothing else reads or changes blocks yet, so no locks. Anyone
-  # already in memory is left as is. Raises if the database can't answer.
+  # The warm start (Hoodride.WarmStart): many people's lists in ONE query,
+  # as load/1 for each (someone with none is known to have none). Start-up
+  # only, before the Sweeper and the web server: nothing else reads or
+  # changes blocks yet, so no locks. Anyone already in memory is left as
+  # is. Raises if the database can't answer.
   def preload_many(ids) do
     case Enum.reject(ids, &loaded?/1) do
       [] ->
@@ -185,26 +186,61 @@ defmodule Hoodride.Blocks do
 
       ids ->
         hook(:read)
-        set = MapSet.new(ids)
 
-        rows =
-          from(b in "blocks",
-            where: b.blocker_id in ^ids or b.blocked_id in ^ids,
-            select: {b.blocker_id, b.blocked_id}
-          )
+        by_blocker =
+          from(b in "blocks", where: b.blocker_id in ^ids, select: {b.blocker_id, b.blocked_id})
           |> Repo.all()
+          |> Enum.group_by(&elem(&1, 0), &elem(&1, 1))
 
-        entries =
-          Enum.flat_map(rows, fn {x, y} ->
-            if(MapSet.member?(set, x), do: [{{x, y}}], else: []) ++
-              if(MapSet.member?(set, y), do: [{{y, x}}], else: [])
-          end)
-
-        :ets.insert(@rows, entries)
-        :ets.insert(@loaded, for(id <- ids, do: new_mark(id)))
+        at = now_s()
+        :ets.insert(@loaded, for(id <- ids, do: {id, pack(Map.get(by_blocker, id, [])), at}))
         :ok
     end
   end
+
+  # whom this person blocked, from the database (the blocker_id index)
+  defp own_ids(user_id),
+    do: from(b in "blocks", where: b.blocker_id == ^user_id, select: b.blocked_id) |> Repo.all()
+
+  # ---------- the packed list: sorted 64-bit ids, binary search ----------
+
+  @doc false
+  def pack(ids),
+    do: for(id <- ids |> Enum.uniq() |> Enum.sort(), into: <<>>, do: <<id::unsigned-64>>)
+
+  @doc false
+  def unpack(list), do: for(<<id::unsigned-64 <- list>>, do: id)
+
+  @doc false
+  def has?(list, id) when is_binary(list) and is_integer(id) and id >= 0,
+    do: search(list, id, 0, div(byte_size(list), 8) - 1)
+
+  def has?(_list, _id), do: false
+
+  defp search(_list, _id, lo, hi) when lo > hi, do: false
+
+  defp search(list, id, lo, hi) do
+    mid = div(lo + hi, 2)
+    skip = mid * 8
+    <<_::binary-size(^skip), v::unsigned-64, _::binary>> = list
+
+    cond do
+      v == id -> true
+      v < id -> search(list, id, mid + 1, hi)
+      true -> search(list, id, lo, mid - 1)
+    end
+  end
+
+  # this person's list, changed (≤ 200 ids, ≤ 20 changes a day): written
+  # whole, only if it's in memory (not loaded: the next load reads it)
+  defp put_own(user_id, fun) do
+    case :ets.lookup(@loaded, user_id) do
+      [{_, list, at}] -> :ets.insert(@loaded, {user_id, pack(fun.(unpack(list))), at})
+      _ -> :ok
+    end
+  end
+
+  defp now_s, do: System.monotonic_time(:second)
 
   # ---------- changes ----------
 
@@ -252,8 +288,8 @@ defmodule Hoodride.Blocks do
           case insert_block(me, other) do
             :ok ->
               hook(:inserted)
-              if loaded?(me), do: :ets.insert(@rows, {{me, other}})
-              if loaded?(other), do: :ets.insert(@rows, {{other, me}})
+              # (only MY list: the other's own list doesn't change)
+              put_own(me, &[other | &1])
               :ok
 
             :gone ->
@@ -268,7 +304,15 @@ defmodule Hoodride.Blocks do
   # would have said a moment later. It read as "the database is down: try
   # again" (eleventh review, 2026-11-19). Any other error goes on as before
   defp insert_block(me, other) do
-    Repo.insert_all("blocks", [%{blocker_id: me, blocked_id: other, inserted_at: now()}],
+    # (a time of its own among mine — never two the same: the Blocked list
+    # is newest first, and with no row number to break a tie (2026-11-27)
+    # two blocks in one millisecond came out in either order. Under my lock)
+    newest =
+      from(b in "blocks", where: b.blocker_id == ^me, select: max(b.inserted_at)) |> Repo.one()
+
+    at = max(now(), (newest || 0) + 1)
+
+    Repo.insert_all("blocks", [%{blocker_id: me, blocked_id: other, inserted_at: at}],
       on_conflict: :nothing
     )
 
@@ -321,13 +365,9 @@ defmodule Hoodride.Blocks do
         n == 0 ->
           {:error, :none}
 
-        # the other's own block stays: still blocked either way
-        row?(other, me) ->
-          :ok
-
+        # (only MY list: the other's own block of me, if any, is theirs)
         true ->
-          :ets.delete(@rows, {me, other})
-          :ets.delete(@rows, {other, me})
+          put_own(me, &List.delete(&1, other))
           :ok
       end
     end)
@@ -369,24 +409,29 @@ defmodule Hoodride.Blocks do
 
   @doc """
   One page of the people `me` blocked, newest first (owner, 2026-11-15:
-  in pages, as the chat list). `before`: `{inserted_at, row_id}` — only
-  older blocks than that one; nil for the first page. → `%{ids, more}`,
-  `more` the cursor of this page's last block, or nil.
+  in pages, as the chat list). `before`: `{inserted_at, blocked_id}` —
+  only older blocks than that one; nil for the first page. → `%{ids, more}`,
+  `more` the cursor of this page's last block, or nil. (Ties broken by the
+  blocked id, not the row number — the table can go WITHOUT ROWID in a
+  later release: expand, then contract, owner 2026-11-11; feature #4a)
   """
   def page(me, before, limit) do
     older =
       case before do
-        nil -> dynamic(true)
-        {at, row} -> dynamic([b], b.inserted_at < ^at or (b.inserted_at == ^at and b.id < ^row))
+        nil ->
+          dynamic(true)
+
+        {at, other} ->
+          dynamic([b], b.inserted_at < ^at or (b.inserted_at == ^at and b.blocked_id < ^other))
       end
 
     rows =
       from(b in "blocks",
         where: b.blocker_id == ^me,
         where: ^older,
-        order_by: [desc: b.inserted_at, desc: b.id],
+        order_by: [desc: b.inserted_at, desc: b.blocked_id],
         limit: ^(limit + 1),
-        select: {b.blocked_id, b.inserted_at, b.id}
+        select: {b.blocked_id, b.inserted_at}
       )
       |> Repo.all()
 
@@ -397,7 +442,7 @@ defmodule Hoodride.Blocks do
       more:
         case {rest, List.last(shown)} do
           {[], _} -> nil
-          {_, {_, at, row}} -> {at, row}
+          {_, {other, at}} -> {at, other}
         end
     }
   end
@@ -425,11 +470,13 @@ defmodule Hoodride.Blocks do
   def sweep(now \\ System.monotonic_time(:second)) do
     # a page at a time (Hoodride.ETS.each_match) — never a copy of everyone
     # loaded (SweeperMemoryTest, 2026-11-18)
-    Hoodride.ETS.each_match(@loaded, [{{:"$1", :_}, [], [:"$1"]}], fn user_id ->
+    Hoodride.ETS.each_match(@loaded, [{{:"$1", :_, :"$2"}, [], [{{:"$1", :"$2"}}]}], fn {user_id,
+                                                                                         at} ->
       # a person whose lock is busy (a read on a slow database holds it):
       # skipped, caught next pass — waiting stalled the whole pass and every
       # step after it (independent review, 2026-11-18)
-      if not Hoodride.Presence.around?(user_id, now),
+      # (and kept through the grace after its load: see @loaded)
+      if now - at > @grace and not Hoodride.Presence.around?(user_id, now),
         do: :global.trans({{__MODULE__, user_id}, self()}, fn -> drop(user_id) end, [node()], 0)
     end)
   end
@@ -452,17 +499,13 @@ defmodule Hoodride.Blocks do
   # busy one (the standard advice: never hold several when each step needs
   # one). Rare — a deletion — one local lock per partner)
   def forget(user_id, partners) when is_list(partners) do
-    own =
-      locked([user_id], fn ->
-        own = :ets.select(@rows, [{{{user_id, :"$1"}}, [], [:"$1"]}])
-        drop(user_id)
-        own
-      end)
+    locked([user_id], fn -> drop(user_id) end)
 
-    for o <- Enum.uniq(partners ++ own), o != user_id do
+    # (its id out of the lists of those who blocked it)
+    for o <- Enum.uniq(partners), o != user_id do
       locked([o], fn ->
         hook({:forgetting, o})
-        :ets.delete(@rows, {o, user_id})
+        put_own(o, &List.delete(&1, user_id))
       end)
     end
 
@@ -482,18 +525,16 @@ defmodule Hoodride.Blocks do
   @doc false
   # (tests: memory as after a restart)
   def reset_memory do
-    :ets.delete_all_objects(@rows)
     :ets.delete_all_objects(@loaded)
     :ok
   end
 
-  # the mark FIRST, then the rows: a check reading meanwhile finds the mark
-  # gone after its read, and reads again (check_loaded)
+  # one row, gone in one step: a check reads it whole or finds it gone (and
+  # loads it again — check_loaded)
   defp drop(user_id) do
-    :ets.delete(@loaded, user_id)
-    # (tests: a pause between the two)
+    # (tests: a pause before it)
     hook(:dropping)
-    :ets.match_delete(@rows, {{user_id, :_}})
+    :ets.delete(@loaded, user_id)
   end
 
   # both people's locks, always in the same order (no deadlock)

@@ -126,6 +126,14 @@ defmodule Hoodride.StartingRideHealTest do
       # no request — but a seat, so it answers "accepted" (the ride opening)
       assert Requests.cancel(rider.id) != :ok
 
+      # (the seats come a step after the take, in the accepting process —
+      # waited for: a check landing between the two failed under a loaded
+      # precommit, 2026-11-27. The point holds: claimed while the ride's
+      # process can't have started — its supervisor is stuck. The real
+      # Cancel never relies on this moment: it sees the Accept's mark, set
+      # before the take — Requests.cancel_by_rider)
+      wait_until(fn -> Hoodride.Rides.ride_id_of_user(rider.id) != nil end)
+
       assert Hoodride.Rides.ride_id_of_user(rider.id) != nil,
              "no seat yet: Cancel would answer 'cancelled' and then the ride would open"
     end)

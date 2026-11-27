@@ -100,11 +100,14 @@ defmodule Hoodride.SweeperMemoryTest do
   test "the sign-ins' and blocks' cleanups read a page at a time, not a copy of everyone" do
     n = 50_000
     now = System.monotonic_time(:second)
+    # (no blocks rows left by earlier tests: rows loaded moments ago stay
+    # through the grace — Hoodride.Blocks @loaded)
+    :ok = Hoodride.Blocks.reset_memory()
 
     for id <- 1..n do
       :ets.insert(:geo_presence, {id, :online, now})
       :ets.insert(:session_token_loaded, {id, 0})
-      :ets.insert(:block_loaded, {id, 0})
+      :ets.insert(:block_loaded, {id, <<>>, now})
       # what's kept about each sign-in, beside it (links, fresh): their
       # tokens still there, so nothing to forget
       h = <<id::256>>
@@ -125,7 +128,9 @@ defmodule Hoodride.SweeperMemoryTest do
     end
 
     assert :ets.info(:session_token_loaded, :size) == n
-    assert :ets.info(:block_loaded, :size) == n
+    # (this test's own people: a process left over from an earlier test may
+    # load someone meanwhile)
+    assert Enum.count(1..n, &:ets.member(:block_loaded, &1)) == n
     assert :ets.info(:session_token_links, :size) == n
   end
 
@@ -135,14 +140,22 @@ defmodule Hoodride.SweeperMemoryTest do
   # range now: ~0.3 s. The limit is generous (a slow machine passes); the
   # structure is what's checked exactly
   test "dropping 4,000 people at once: each by their own range, the pass in seconds, not a minute" do
-    assert :ets.info(:block_rows, :type) == :ordered_set
     assert :ets.info(:session_token_by_user, :type) == :ordered_set
     ms = System.system_time(:millisecond)
     n = 4_000
+    :ok = Hoodride.Blocks.reset_memory()
+
+    long_ago =
+      System.monotonic_time(:second) - div(Hoodride.Limits.presence_grace_ms(), 1000) - 10
 
     for id <- 1..n do
       :ets.insert(:session_token_loaded, {id, 0})
-      :ets.insert(:block_loaded, {id, 0})
+      # (a person's own blocks: one packed row — 2026-11-27)
+      # (loaded long ago: past the grace after its load)
+      :ets.insert(
+        :block_loaded,
+        {id, Hoodride.Blocks.pack(for k <- 1..3, do: 10_000_000 + id * 10 + k), long_ago}
+      )
 
       for k <- 1..3 do
         h = <<id::128, k::128>>
@@ -150,7 +163,6 @@ defmodule Hoodride.SweeperMemoryTest do
         :ets.insert(:session_token_by_user, {{id, h}})
         :ets.insert(:session_token_links, {h, :x, id})
         :ets.insert(:session_token_fresh, {h, id})
-        :ets.insert(:block_rows, {{id, 10_000_000 + id * 10 + k}})
       end
     end
 
@@ -166,11 +178,13 @@ defmodule Hoodride.SweeperMemoryTest do
           :session_tokens,
           :session_token_by_user,
           :session_token_links,
-          :session_token_fresh,
-          :block_loaded,
-          :block_rows
+          :session_token_fresh
         ],
         do: assert(:ets.info(t, :size) == 0, "#{t} not emptied")
+
+    # (blocks: this test's own people gone — a process left over from an
+    # earlier test may load someone meanwhile, kept through its grace)
+    assert Enum.count(1..n, &:ets.member(:block_loaded, &1)) == 0, "block_loaded not emptied"
 
     assert us < 5_000_000, "dropping #{n} people took #{div(us, 1000)} ms"
   end

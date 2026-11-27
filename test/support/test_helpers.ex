@@ -13,7 +13,6 @@ defmodule Hoodride.TestHelpers do
     :chat_by_user,
     :chat_spots,
     :chat_reads,
-    :block_rows,
     :block_loaded,
     # sign-ins, read on demand (owner, 2026-11-17): a "loaded" mark left
     # from an earlier test (ids repeat once its database rolled back) would

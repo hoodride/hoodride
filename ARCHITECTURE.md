@@ -3216,7 +3216,23 @@ here say the rest.
   blocked"; the database unable to answer counts as blocked. Every change
   takes both people's locks, database first; a load takes the person's
   lock too, so a block can't fall between a load's read and its write.
-- **Next, not built — the table as WITHOUT ROWID (owner, 2026-11-22):**
+- **Packed, own lists only (feature #4a, owner 2026-11-27):** memory holds
+  one row per person, `{id, <<the ids THEY blocked, sorted, 8 bytes
+  each>>, loaded_at}`, found by binary search. "Did either block the
+  other?" = b in a's list or a in b's — both loaded first. The rows naming
+  someone are no longer read: 5,000 accounts blocking one person cost her
+  nothing (before: all 5,000 came into memory each time she was in use).
+  Bound: people in use × the 200 cap, ~1.6 KB each at the cap, nothing
+  for most. A row is kept through the presence grace after its load (a
+  check loads the other person too — in a restart's burst, maybe not in
+  yet: dropping them early read them twice). Each block gets a time of its
+  own among the blocker's (never a tie — the Blocked list is newest first
+  without the row number). The server takes connections without a cap of
+  its own (Bandit/ThousandIsland defaults, ~1.6 M): the bound in
+  practice is the one-socket-per-account rule and sign-up.
+- **Next release — the table as WITHOUT ROWID (owner, 2026-11-22; nothing
+  reads the row number since 2026-11-27, so it can go in the release
+  AFTER that one — expand, then contract):**
   (blocker_id, blocked_id) becomes the primary key and the unused `id`
   goes, so each pair is stored once instead of twice (table + unique
   index). SQLite's advice ([withoutrowid](https://www.sqlite.org/withoutrowid.html)):
@@ -3227,8 +3243,8 @@ here say the rest.
   faster. The app never uses the row number, and nothing needs
   autoincrement or SQLite's update hook. SQLite can't convert a table in
   place, so a new migration copies the rows and rebuilds the `blocked_id`
-  index (cheap while the table is young). Built with the memory packing,
-  with a test that every block and the newest-first order survive the copy.
+  index (cheap while the table is young), with a test that every block and
+  the newest-first order survive the copy.
 - **The map never misses a parked car to a database hiccup:** a viewer's
   blocks load as their map joins; an update that came while the database
   couldn't answer is held back, the load tried again (full jitter, 1 s

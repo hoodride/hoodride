@@ -392,8 +392,12 @@ defmodule HoodrideWeb.WorldChannel do
       # show: they send no update of their own)
       snap = if is_map(payload) and payload["fresh"] == true, do: Enum.sort(want), else: new
 
-      {:reply, {:ok, snapshots(snap, socket.assigns.user_id)},
-       assign(socket, geo: want_geo, agg: want_agg, held: want)}
+      {snaps, missed} = snapshots(snap, socket.assigns.user_id)
+      socket = assign(socket, geo: want_geo, agg: want_agg, held: want)
+      # (someone the blocks couldn't be read for — the database, a moment:
+      # left out now, sent once it can — resend_screen; feature #4a)
+      socket = if missed, do: blocks_missed(socket), else: socket
+      {:reply, {:ok, snaps}, socket}
     end
   end
 
@@ -412,23 +416,37 @@ defmodule HoodrideWeb.WorldChannel do
   end
 
   # (anyone blocked either way with the viewer left out — Hoodride.Blocks;
-  # the counts stay whole: a number names nobody)
+  # the counts stay whole: a number names nobody). → {snapshots, missed}:
+  # missed — someone couldn't be checked (the database): left out now, the
+  # caller tries again (a check reads the OTHER person's list too, maybe not
+  # in memory yet — feature #4a)
   defp snapshots(new_topics, viewer) do
-    Enum.reduce(new_topics, %{geo: [], agg: []}, fn topic, acc ->
-      case parse(topic) do
-        {:geo, layer, cell} ->
-          # (only the layer watched: the other's people aren't looked up)
-          shown =
-            Enum.reject(Geo.cell_snapshot(cell, layer), &Hoodride.Blocks.blocked?(viewer, &1.id))
+    {acc, missed} =
+      Enum.reduce(new_topics, {%{geo: [], agg: []}, false}, fn topic, {acc, missed} ->
+        case parse(topic) do
+          {:geo, layer, cell} ->
+            # (only the layer watched: the other's people aren't looked up)
+            {shown, unsure} =
+              Enum.reduce(Geo.cell_snapshot(cell, layer), {[], false}, fn e, {shown, unsure} ->
+                case Hoodride.Blocks.check(viewer, e.id) do
+                  false -> {[e | shown], unsure}
+                  true -> {shown, unsure}
+                  :unknown -> {shown, true}
+                end
+              end)
 
-          %{acc | geo: [%{:cell => cell, layer => shown} | acc.geo]}
+            {%{acc | geo: [%{:cell => cell, layer => Enum.reverse(shown)} | acc.geo]},
+             missed or unsure}
 
-        {:agg, layer, cell} ->
-          counts = Geo.agg_counts_for(cell)
-          %{acc | agg: [%{:cell => cell, layer => Map.fetch!(counts, layer)} | acc.agg]}
-      end
-    end)
-    |> Map.new(fn {k, v} -> {k, Enum.reverse(v)} end)
+          {:agg, layer, cell} ->
+            counts = Geo.agg_counts_for(cell)
+
+            {%{acc | agg: [%{:cell => cell, layer => Map.fetch!(counts, layer)} | acc.agg]},
+             missed}
+        end
+      end)
+
+    {Map.new(acc, fn {k, v} -> {k, Enum.reverse(v)} end), missed}
   end
 
   defp parse("geo:d:" <> cell), do: {:geo, :drivers, cell}
@@ -480,7 +498,13 @@ defmodule HoodrideWeb.WorldChannel do
 
     case Hoodride.Blocks.preload(socket.assigns.user_id) do
       :ok ->
-        {:noreply, socket |> assign(blocks_tries: 0, blocks_missed: false) |> resend_screen()}
+        # (the backoff starts over only once nothing was missed: someone
+        # still unreadable re-arms it, still doubling — never a retry storm
+        # while the database is down: feature #4a)
+        socket = socket |> assign(blocks_missed: false) |> resend_screen()
+
+        {:noreply,
+         if(socket.assigns.blocks_missed, do: socket, else: assign(socket, blocks_tries: 0))}
 
       :unavailable ->
         {:noreply, blocks_missed(socket)}
@@ -543,17 +567,32 @@ defmodule HoodrideWeb.WorldChannel do
       layer when layer in [:drivers, :hands] ->
         event = if layer == :drivers, do: "driver_update", else: "hand_update"
 
-        for topic <- socket.assigns.held,
-            {:geo, ^layer, cell} <- [parse(topic)],
-            entry <- Geo.cell_snapshot(cell, layer),
-            not Hoodride.Blocks.blocked?(viewer, entry.id),
-            do: push(socket, event, entry)
+        # (someone still unsure — their list unreadable: tried again
+        # later, never given up — a car held back stayed hidden: feature #4a)
+        missed =
+          for topic <- socket.assigns.held,
+              {:geo, ^layer, cell} <- [parse(topic)],
+              entry <- Geo.cell_snapshot(cell, layer),
+              reduce: false do
+            missed ->
+              case Hoodride.Blocks.check(viewer, entry.id) do
+                false ->
+                  push(socket, event, entry)
+                  missed
+
+                true ->
+                  missed
+
+                :unknown ->
+                  true
+              end
+          end
+
+        if missed, do: blocks_missed(socket), else: socket
 
       _ ->
-        :ok
+        socket
     end
-
-    socket
   end
 
   # The viewer's blocks into memory as the map joins (Hoodride.Blocks), so
