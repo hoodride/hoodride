@@ -789,6 +789,10 @@ msgstr "ಈ ಪುಟ ಅಸ್ತಿತ್ವದಲ್ಲಿಲ್ಲ."
 msgid "Too late — the request was withdrawn"
 msgstr "ತುಂಬಾ ತಡವಾಯಿತು — ವಿನಂತಿಯನ್ನು ಹಿಂಪಡೆಯಲಾಗಿದೆ"
 
+#: priv/static/app.js, priv/static/chatlist.js
+msgid "Too long — shorten your message to send"
+msgstr "ಸಂದೇಶ ತುಂಬಾ ಉದ್ದವಾಗಿದೆ — ಕಳುಹಿಸಲು ನಿಮ್ಮ ಸಂದೇಶವನ್ನು ಚಿಕ್ಕದಾಗಿಸಿ"
+
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/app.js
 msgid "Try again"
 msgstr "ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ"
@@ -1116,22 +1120,10 @@ msgstr[0] "ಇಲ್ಲಿ {count} ಕಾರು ಇದೆ"
 msgstr[1] "ಇಲ್ಲಿ {count} ಕಾರುಗಳಿವೆ"
 
 #: priv/static/chatlist.js
-msgid "{count} character left"
-msgid_plural "{count} characters left"
-msgstr[0] "{count} ಅಕ್ಷರ ಉಳಿದಿದೆ"
-msgstr[1] "{count} ಅಕ್ಷರಗಳು ಉಳಿದಿವೆ"
-
-#: priv/static/chatlist.js
-msgid "{count} character too many"
-msgid_plural "{count} characters too many"
-msgstr[0] "{count} ಅಕ್ಷರ ಹೆಚ್ಚಾಗಿದೆ"
-msgstr[1] "{count} ಅಕ್ಷರಗಳು ಹೆಚ್ಚಾಗಿವೆ"
-
-#: priv/static/app.js
-msgid "{count} character too many — shorten your message to send"
-msgid_plural "{count} characters too many — shorten your message to send"
-msgstr[0] "{count} ಅಕ್ಷರ ಹೆಚ್ಚಾಗಿದೆ — ಕಳುಹಿಸಲು ನಿಮ್ಮ ಸಂದೇಶವನ್ನು ಚಿಕ್ಕದಾಗಿಸಿ"
-msgstr[1] "{count} ಅಕ್ಷರಗಳು ಹೆಚ್ಚಾಗಿವೆ — ಕಳುಹಿಸಲು ನಿಮ್ಮ ಸಂದೇಶವನ್ನು ಚಿಕ್ಕದಾಗಿಸಿ"
+msgid "{count} left"
+msgid_plural "{count} left"
+msgstr[0] "{count} ಉಳಿದಿದೆ"
+msgstr[1] "{count} ಉಳಿದಿದೆ"
 
 #: priv/static/app.js
 msgid "{count} person here"
@@ -1144,6 +1136,18 @@ msgid "{count} person needs a ride here"
 msgid_plural "{count} people need a ride here"
 msgstr[0] "ಇಲ್ಲಿ {count} ವ್ಯಕ್ತಿಗೆ ರೈಡ್ ಬೇಕಿದೆ"
 msgstr[1] "ಇಲ್ಲಿ {count} ಜನರಿಗೆ ರೈಡ್ ಬೇಕಿದೆ"
+
+#: priv/static/chatlist.js
+msgid "{count} too many"
+msgid_plural "{count} too many"
+msgstr[0] "{count} ಹೆಚ್ಚು"
+msgstr[1] "{count} ಹೆಚ್ಚು"
+
+#: priv/static/app.js
+msgid "{count} too many — shorten your message to send"
+msgid_plural "{count} too many — shorten your message to send"
+msgstr[0] "{count} ಹೆಚ್ಚು — ಕಳುಹಿಸಲು ನಿಮ್ಮ ಸಂದೇಶವನ್ನು ಚಿಕ್ಕದಾಗಿಸಿ"
+msgstr[1] "{count} ಹೆಚ್ಚು — ಕಳುಹಿಸಲು ನಿಮ್ಮ ಸಂದೇಶವನ್ನು ಚಿಕ್ಕದಾಗಿಸಿ"
 
 #: priv/static/distance.js
 msgid "{distance} away"
@@ -1161,6 +1165,10 @@ msgstr "{name} ಚಾಟ್ ಮುಗಿಸಿದ್ದಾರೆ"
 #: priv/static/app.js
 msgid "{name} has arrived"
 msgstr "{name} ಬಂದಿದ್ದಾರೆ"
+
+#: priv/static/app.js
+msgid "{name} hasn't received your earlier messages yet — try again later"
+msgstr "{name} ಅವರಿಗೆ ನಿಮ್ಮ ಹಿಂದಿನ ಸಂದೇಶಗಳು ಇನ್ನೂ ತಲುಪಿಲ್ಲ — ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ"
 
 #: priv/static/app.js
 msgid "{name} is on a ride right now"

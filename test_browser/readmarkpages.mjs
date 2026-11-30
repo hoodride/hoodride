@@ -1,9 +1,9 @@
 // Read marks for chats on later pages (2026-11-19). Every app open
 // rewrote this phone's "read up to" marks keeping only the chats loaded so
-// far (the first page): a chat read on this phone whose "read" never reached
-// the server (offline, a failed send) came back unread once its page loaded
-// — the server had no mark to put it back. The phone's own marks for chats
-// not loaded yet are kept now, while older pages remain.
+// far (the first page): a chat read on this phone came back unread once its
+// page loaded. The phone's own marks for chats not loaded yet are kept now,
+// while older pages remain — and since store and forward (4b, owner
+// 2026-11-30) they're the only ones: the server keeps none.
 import { journey, step, check, server } from "./cdp.mjs";
 
 const reload = async (p) => {
@@ -18,23 +18,16 @@ const peerNamed = (name) => `[...realPeersById.values()].find((p) => p.name === 
 const note = (p) => p.eval(`HoodReadStore.read(window.localStorage, state.realUser.id) || {}`);
 
 await journey("readmarkpages: this phone's read marks for chats past the first page survive a reload", async (browser) => {
-  step("35 people message Sam; all loaded; Sam reads the quietest — the server never told");
+  step("35 people message Sam; all loaded; Sam reads the quietest — only this phone knows (store and forward, 4b)");
   const sam = await browser.person("BT-Sam");
   const samId = await sam.id();
   await server(`chat_crowd 35 ${samId}`);
   await reload(sam);
   await loadOlder(sam);
-  // (the "read" that would tell the server goes nowhere: as offline)
-  await sam.eval(`(() => {
-    const push = userChannel.push.bind(userChannel);
-    userChannel.push = (ev, payload, t) => (ev === "read" ? { receive() { return this; } } : push(ev, payload, t));
-    return true;
-  })()`);
   const c1 = await sam.eval(`${peerNamed("BT-C1")}.id`);
   await sam.eval(`openChat(realPeersById.get(${c1})), true`);
   await sam.waitFor(`chats.get(realPeersById.get(${c1})).loaded === true && chats.get(realPeersById.get(${c1})).unread === 0`, "read here");
   await sam.eval(`closeChat(), true`);
-  check(!(await sam.eval(`chats.get(realPeersById.get(${c1})).serverRead`)), "the server has no mark for it");
   check(!!(await note(sam))[c1], "this phone has", await note(sam));
 
   step("a reload: BT-C1 is past the first page — this phone's mark is kept");

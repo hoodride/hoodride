@@ -225,6 +225,20 @@ defmodule HoodrideWeb.BrowserJourneysTest do
   # (an open app learns it on its next (re)join — "Update available")
   # a client error report the server logged, containing this text — and
   # nothing personal (waits a moment: the page sends it as it happens)
+  # a message sent as soon as the box has room (store and forward, 4b):
+  # :full until the receiving phone confirms ("got") — tried again every
+  # 50 ms, for 10 s at most
+  defp send_when_room(sender, to, text, tries \\ 200) do
+    case Hoodride.Chat.send_message(sender, to, text) do
+      {:error, :full} when tries > 0 ->
+        Process.sleep(50)
+        send_when_room(sender, to, text, tries - 1)
+
+      other ->
+        other
+    end
+  end
+
   defp server("client_error_has " <> text) do
     agent = Process.get(:client_errors)
 
@@ -486,54 +500,24 @@ defmodule HoodrideWeb.BrowserJourneysTest do
     "ok"
   end
 
-  # `n` messages as big as a message can be (about 20 KB, under 2,000
-  # characters: each character two random emoji joined, 11 bytes), so a
-  # chat of 50 is about 1 MB. Random: the server compresses its answers
-  # (Bandit), and repeated text would shrink to a few KB. Sent at once, as
-  # many_msgs — a receiver who's connected hears them live too (light
-  # reload's journey reloads first, so the chat comes as a summary)
-  defp server("big_msgs " <> args) do
-    [from, to, n] = String.split(args)
-    sender = Hoodride.Accounts.get_user(String.to_integer(from))
-    emoji = fn -> <<0x1F300 + :rand.uniform(0x2FF)::utf8>> end
-
-    for i <- 1..String.to_integer(n) do
-      text = "#{i} " <> Enum.map_join(1..1_800, fn _ -> emoji.() <> "\u200D" <> emoji.() end)
-      {:ok, _} = Hoodride.Chat.send_message(sender, String.to_integer(to), text)
-    end
-
-    "ok"
-  end
-
   # `n` messages from one person to another, sent at once ("m1"…"mN", or
   # another prefix), past the per-minute limits (those aren't what's tested)
+  # (store and forward, 4b: at most 20 wait for one person — past it, as a
+  # sender would, it tries again once the receiving phone has confirmed
+  # some: up to 10 s, then the journey fails here)
   defp server("many_msgs " <> args) do
     [from, to, n | rest] = String.split(args)
     prefix = List.first(rest) || "m"
     sender = Hoodride.Accounts.get_user(String.to_integer(from))
 
     for i <- 1..String.to_integer(n),
-        do: {:ok, _} = Hoodride.Chat.send_message(sender, String.to_integer(to), "#{prefix}#{i}")
+        do: {:ok, _} = send_when_room(sender, String.to_integer(to), "#{prefix}#{i}")
 
     "ok"
   end
 
   # `n` new people each message this person once — BT-C1 the quietest, a
   # second apart (the chat list in pages: owner, 2026-11-14)
-  # `reader` has read the chat with `peer` up to its newest message — as on
-  # another phone (test_browser/chatread.mjs)
-  defp server("read_all " <> args) do
-    [reader, peer] = args |> String.split() |> Enum.map(&String.to_integer/1)
-    key = Hoodride.Chat.pair_key(reader, peer)
-
-    {_, id, _, _, ts} =
-      :ets.match_object(:chat_messages, {key, :_, peer, :_, :_})
-      |> Enum.max_by(fn {_, id, _, _, ts} -> {ts, id} end)
-
-    :ok = Hoodride.Chat.mark_read(reader, peer, ts, id)
-    "ok"
-  end
-
   # a chat made older (its last activity `secs` ago): past the list's first
   # page once newer ones are there (test_browser/chatread.mjs)
   defp server("chat_age " <> args) do
@@ -659,6 +643,49 @@ defmodule HoodrideWeb.BrowserJourneysTest do
   defp server("end_chat " <> ids) do
     [a, b] = ids |> String.split() |> Enum.map(&String.to_integer/1)
     Hoodride.Chat.end_chat(a, b)
+    "ok"
+  end
+
+  # (store and forward, 4b) how many of `from`'s messages still wait on the
+  # server for `to` — not yet on their phone
+  defp server("waiting " <> ids) do
+    [to, from] = ids |> String.split() |> Enum.map(&String.to_integer/1)
+    Integer.to_string(length(Hoodride.Chat.waiting_for(to, from)))
+  end
+
+  # `from` writes `to` until the waiting box is full (20, or 6 KB): how many
+  # went
+  defp server("fill_box " <> ids) do
+    [from, to] = ids |> String.split() |> Enum.map(&String.to_integer/1)
+    sender = Hoodride.Accounts.get_user(from)
+
+    n =
+      Enum.reduce_while(1..(Hoodride.Limits.chat_history() + 1), 0, fn i, n ->
+        case Hoodride.Chat.send_message(sender, to, "box#{i}") do
+          {:ok, _} -> {:cont, n + 1}
+          {:error, :full} -> {:halt, n}
+        end
+      end)
+
+    Integer.to_string(n)
+  end
+
+  # a restart, as chats see it: every chat gone at once, nobody told (the
+  # server's memory starts empty)
+  defp server("chats_vanish") do
+    for t <- [
+          :chat_conversations,
+          :chat_messages,
+          :chat_by_user,
+          :chat_spots,
+          :chat_started,
+          :chat_since,
+          :chat_newest
+        ],
+        do: :ets.delete_all_objects(t)
+
+    Hoodride.Chat.recount_waiting()
+
     "ok"
   end
 

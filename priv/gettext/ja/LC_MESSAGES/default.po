@@ -789,6 +789,10 @@ msgstr "このページは存在しません。"
 msgid "Too late — the request was withdrawn"
 msgstr "間に合いませんでした。リクエストは取り消されました"
 
+#: priv/static/app.js, priv/static/chatlist.js
+msgid "Too long — shorten your message to send"
+msgstr "メッセージが長すぎます。メッセージを短くしてから送信してください"
+
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/app.js
 msgid "Try again"
 msgstr "もう一度試す"
@@ -1114,19 +1118,9 @@ msgid_plural "{count} cars here"
 msgstr[0] "ここに車が{count}台"
 
 #: priv/static/chatlist.js
-msgid "{count} character left"
-msgid_plural "{count} characters left"
-msgstr[0] "残り{count}文字"
-
-#: priv/static/chatlist.js
-msgid "{count} character too many"
-msgid_plural "{count} characters too many"
-msgstr[0] "{count}文字オーバー"
-
-#: priv/static/app.js
-msgid "{count} character too many — shorten your message to send"
-msgid_plural "{count} characters too many — shorten your message to send"
-msgstr[0] "{count}文字オーバーしています。メッセージを短くしてから送信してください"
+msgid "{count} left"
+msgid_plural "{count} left"
+msgstr[0] "残り{count}"
 
 #: priv/static/app.js
 msgid "{count} person here"
@@ -1137,6 +1131,16 @@ msgstr[0] "ここに{count}人"
 msgid "{count} person needs a ride here"
 msgid_plural "{count} people need a ride here"
 msgstr[0] "ここで{count}人が乗せてほしいと待っています"
+
+#: priv/static/chatlist.js
+msgid "{count} too many"
+msgid_plural "{count} too many"
+msgstr[0] "{count}オーバー"
+
+#: priv/static/app.js
+msgid "{count} too many — shorten your message to send"
+msgid_plural "{count} too many — shorten your message to send"
+msgstr[0] "{count}オーバーです。メッセージを短くしてから送信してください"
 
 #: priv/static/distance.js
 msgid "{distance} away"
@@ -1154,6 +1158,10 @@ msgstr "{name}さんがチャットを終了しました"
 #: priv/static/app.js
 msgid "{name} has arrived"
 msgstr "{name}さんが到着しました"
+
+#: priv/static/app.js
+msgid "{name} hasn't received your earlier messages yet — try again later"
+msgstr "{name}さんはまだ以前のメッセージを受け取っていません。後でもう一度お試しください"
 
 #: priv/static/app.js
 msgid "{name} is on a ride right now"

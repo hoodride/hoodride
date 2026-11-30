@@ -789,6 +789,10 @@ msgstr "Αυτή η σελίδα δεν υπάρχει."
 msgid "Too late — the request was withdrawn"
 msgstr "Πολύ αργά — το αίτημα ανακλήθηκε"
 
+#: priv/static/app.js, priv/static/chatlist.js
+msgid "Too long — shorten your message to send"
+msgstr "Πολύ μεγάλο μήνυμα — συντόμευσε το μήνυμά σου για να σταλεί"
+
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/app.js
 msgid "Try again"
 msgstr "Δοκίμασε ξανά"
@@ -1116,22 +1120,10 @@ msgstr[0] "{count} αυτοκίνητο εδώ"
 msgstr[1] "{count} αυτοκίνητα εδώ"
 
 #: priv/static/chatlist.js
-msgid "{count} character left"
-msgid_plural "{count} characters left"
-msgstr[0] "Απομένει {count} χαρακτήρας"
-msgstr[1] "Απομένουν {count} χαρακτήρες"
-
-#: priv/static/chatlist.js
-msgid "{count} character too many"
-msgid_plural "{count} characters too many"
-msgstr[0] "{count} χαρακτήρας παραπάνω"
-msgstr[1] "{count} χαρακτήρες παραπάνω"
-
-#: priv/static/app.js
-msgid "{count} character too many — shorten your message to send"
-msgid_plural "{count} characters too many — shorten your message to send"
-msgstr[0] "{count} χαρακτήρας παραπάνω — συντόμευσε το μήνυμά σου για να σταλεί"
-msgstr[1] "{count} χαρακτήρες παραπάνω — συντόμευσε το μήνυμά σου για να σταλεί"
+msgid "{count} left"
+msgid_plural "{count} left"
+msgstr[0] "Απομένουν {count}"
+msgstr[1] "Απομένουν {count}"
 
 #: priv/static/app.js
 msgid "{count} person here"
@@ -1144,6 +1136,18 @@ msgid "{count} person needs a ride here"
 msgid_plural "{count} people need a ride here"
 msgstr[0] "{count} άτομο χρειάζεται διαδρομή εδώ"
 msgstr[1] "{count} άτομα χρειάζονται διαδρομή εδώ"
+
+#: priv/static/chatlist.js
+msgid "{count} too many"
+msgid_plural "{count} too many"
+msgstr[0] "{count} παραπάνω"
+msgstr[1] "{count} παραπάνω"
+
+#: priv/static/app.js
+msgid "{count} too many — shorten your message to send"
+msgid_plural "{count} too many — shorten your message to send"
+msgstr[0] "{count} παραπάνω — συντόμευσε το μήνυμά σου για να σταλεί"
+msgstr[1] "{count} παραπάνω — συντόμευσε το μήνυμά σου για να σταλεί"
 
 #: priv/static/distance.js
 msgid "{distance} away"
@@ -1161,6 +1165,10 @@ msgstr "Ο/Η {name} τερμάτισε τη συνομιλία"
 #: priv/static/app.js
 msgid "{name} has arrived"
 msgstr "{name} έφτασε"
+
+#: priv/static/app.js
+msgid "{name} hasn't received your earlier messages yet — try again later"
+msgstr "Ο/Η {name} δεν έχει λάβει ακόμα τα προηγούμενα μηνύματά σου — δοκίμασε ξανά αργότερα"
 
 #: priv/static/app.js
 msgid "{name} is on a ride right now"

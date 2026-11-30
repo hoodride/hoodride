@@ -789,6 +789,10 @@ msgstr "Tsis muaj nplooj no."
 msgid "Too late — the request was withdrawn"
 msgstr "Lig dhau lawm — kev thov raug rho tawm lawm"
 
+#: priv/static/app.js, priv/static/chatlist.js
+msgid "Too long — shorten your message to send"
+msgstr "Cov lus ntev dhau — txiav cov lus kom luv mam li xa tau"
+
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/app.js
 msgid "Try again"
 msgstr "Sim dua"
@@ -1114,19 +1118,9 @@ msgid_plural "{count} cars here"
 msgstr[0] "{count} lub tsheb nyob ntawm no"
 
 #: priv/static/chatlist.js
-msgid "{count} character left"
-msgid_plural "{count} characters left"
-msgstr[0] "tseem tshuav {count} tus ntawv"
-
-#: priv/static/chatlist.js
-msgid "{count} character too many"
-msgid_plural "{count} characters too many"
-msgstr[0] "ntau dhau {count} tus ntawv"
-
-#: priv/static/app.js
-msgid "{count} character too many — shorten your message to send"
-msgid_plural "{count} characters too many — shorten your message to send"
-msgstr[0] "ntau dhau {count} tus ntawv — txiav cov lus kom luv mam li xa tau"
+msgid "{count} left"
+msgid_plural "{count} left"
+msgstr[0] "Tseem tshuav {count}"
 
 #: priv/static/app.js
 msgid "{count} person here"
@@ -1137,6 +1131,16 @@ msgstr[0] "{count} tus neeg nyob ntawm no"
 msgid "{count} person needs a ride here"
 msgid_plural "{count} people need a ride here"
 msgstr[0] "{count} tus neeg xav caij tsheb ntawm no"
+
+#: priv/static/chatlist.js
+msgid "{count} too many"
+msgid_plural "{count} too many"
+msgstr[0] "Ntau dhau {count}"
+
+#: priv/static/app.js
+msgid "{count} too many — shorten your message to send"
+msgid_plural "{count} too many — shorten your message to send"
+msgstr[0] "Ntau dhau {count} — txiav cov lus kom luv mam li xa tau"
 
 #: priv/static/distance.js
 msgid "{distance} away"
@@ -1154,6 +1158,10 @@ msgstr "{name} tau xaus kev sib tham"
 #: priv/static/app.js
 msgid "{name} has arrived"
 msgstr "{name} tuaj txog lawm"
+
+#: priv/static/app.js
+msgid "{name} hasn't received your earlier messages yet — try again later"
+msgstr "{name} tseem tsis tau txais koj cov lus xa ua ntej — sim dua tom qab"
 
 #: priv/static/app.js
 msgid "{name} is on a ride right now"

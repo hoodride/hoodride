@@ -1,8 +1,10 @@
 // Light reload (owner, 2026-11-08): "download the minimum until you open a
-// chat". A reload brings the chat LIST — each chat as a summary, no message
-// texts — and a chat's messages load when it's opened ("Loading…"). What
-// arrives while it loads is kept and put in its place; Send waits (it looks
-// as always, the text stays). Split from lightreload2.mjs (a journey's time).
+// chat". Since store and forward (4b, owner 2026-11-30) the history is on
+// the phone and a reload brings only what waits — so a chat loads when it's
+// opened ("Loading…") only when it's opened before its page of the list
+// came: Ann's and Bo's here, behind 30 newer chats. What arrives while it
+// loads is kept and put in its place; Send waits (it looks as always, the
+// text stays). Split from lightreload2.mjs (a journey's time).
 import { journey, step, check, server } from "./cdp.mjs";
 import { typeText, send, box } from "./app.mjs";
 
@@ -47,6 +49,13 @@ const reload = async (p) => {
   await p.eval(`softReload(), true`);
   await p.waitFor(`hydrated && !reloading`, `${p.name}: reloaded`);
 };
+// Ann's and Bo's chats back past the first page (a message of theirs moved
+// them up), then a reload
+let olderThan = null;
+const reloadOlder = async (p) => {
+  await olderThan();
+  await reload(p);
+};
 const chatOf = (p, id) => `chats.get(realPeersById.get(${id}))`;
 const loaded = (p, id) => p.waitFor(`${chatOf(p, id)} && ${chatOf(p, id)}.loaded === true`, `${p.name}: #${id}'s chat loaded`, 15000);
 const row = (p, name) =>
@@ -56,7 +65,7 @@ const texts = (p, id) => p.eval(`${chatOf(p, id)}.msgs.map((m) => m.text)`);
 const heldCount = (p) => p.eval(`window.__held.length`);
 
 await journey("lightreload: the chat list on reload, a chat's messages when it's opened", async (browser) => {
-  step("Ann writes Sam 18 messages; a reload brings his chats with no message text — her line and 18 unread from the summary");
+  step("Ann writes Sam 18 messages (heard, kept on his phone); her chat past the first page; a reload brings none of her text — 18 unread, counted by his phone");
   const sam = await browser.person("BT-Sam");
   const ann = await browser.person("BT-Ann");
   const bo = await browser.person("BT-Bo");
@@ -64,16 +73,17 @@ await journey("lightreload: the chat list on reload, a chat's messages when it's
   await wire(sam);
   await server(`many_msgs ${annId} ${samId} 18 ann`);
   await server(`many_msgs ${boId} ${samId} 2 bo`);
-  await sam.waitFor(`${chatOf(sam, annId)} && ${chatOf(sam, annId)}.msgs.length === 18`, "heard live first");
-  await reload(sam);
+  await sam.waitFor(`${chatOf(sam, annId)} && ${chatOf(sam, annId)}.msgs.length === 18 && ${chatOf(sam, boId)} && ${chatOf(sam, boId)}.msgs.length === 2`, "heard live first");
+  await server(`chat_crowd 30 ${samId}`);
+  olderThan = async () => {
+    await server(`chat_age ${annId} ${samId} 100000`);
+    await server(`chat_age ${boId} ${samId} 100000`);
+  };
+  await reloadOlder(sam);
   const st = await sam.eval(`window.__states.at(-1)`);
-  check(!st.includes('"ann1"') && !st.includes('"ann2"') && !st.includes('"bo1"'), "no message text in the reload", st.slice(0, 400));
-  check(st.includes('"preview":"ann18"'), "her last message's preview is");
-  check((await sam.eval(`${chatOf(sam, annId)}.loaded`)) === false && (await sam.eval(`${chatOf(sam, annId)}.msgs.length`)) === 0, "her chat: a summary");
-  await sam.click("btn-chat");
-  await sam.waitFor(`state.chatView === "list" && !document.getElementById("chat").classList.contains("hidden")`, "the list");
-  check(q(await row(sam, "BT-Ann")) === q({ unread: "18", line: "ann18" }), "Ann's row: 18 unread, 'ann18'", await row(sam, "BT-Ann"));
-  check((await sam.eval(`${chatOf(sam, annId)}.unread`)) === 18, "counted");
+  check(!st.includes('"ann1"') && !st.includes('"ann2"') && !st.includes('"bo1"'), "no message text of theirs in the reload", st.slice(0, 400));
+  check(!(await sam.eval(`chats.has(realPeersById.get(${annId}))`)) && !!(await sam.eval(`chatsMore`)), "her chat past the first page");
+  check((await sam.eval(`unreadRest.get(${annId})`)) === 18, "18 unread, from what his phone keeps", await sam.eval(`unreadRest.get(${annId})`));
 
   step("opening her chat: 'Loading…'; Send does nothing and the text stays; then her messages, the 'New messages' line above the first");
   await sam.eval(`window.__hold = true, true`);
@@ -103,7 +113,7 @@ await journey("lightreload: the chat list on reload, a chat's messages when it's
 
   step("a message that comes while her chat loads: shown once, counted, no banner over it");
   await sam.eval(`closeChat(), true`);
-  await reload(sam);
+  await reloadOlder(sam);
   await sam.eval(`(window.__hold = true, window.__banners = []), true`);
   await sam.eval(`openChat(realPeersById.get(${annId})), true`);
   await sam.waitFor(`window.__held.length === 1`, "the load asked (held)");
@@ -119,7 +129,7 @@ await journey("lightreload: the chat list on reload, a chat's messages when it's
 
   step("a ride note on a chat not opened since the reload: its line in the list, then in its place when the messages come");
   await sam.eval(`closeChat(), true`);
-  await reload(sam);
+  await reloadOlder(sam);
   await sam.eval(`window.__hold = true, true`);
   // (as a ride request brings it: this app's own note, never on the server)
   await sam.eval(`userChannel.trigger("request", { from: { id: ${annId}, name: "BT-Ann", photo: null } }), true`);
@@ -137,7 +147,7 @@ await journey("lightreload: the chat list on reload, a chat's messages when it's
 
   step("leaving a chat before it loads: still unread — closing the panel, ‹ to the list, or switching chats");
   await sam.eval(`closeChat(), true`);
-  await reload(sam);
+  await reloadOlder(sam);
   await sam.eval(`window.__hold = true, true`);
   await sam.eval(`openChat(realPeersById.get(${boId})), true`);
   await sam.waitFor(`window.__held.length === 1`, "Bo's load asked (held)");
@@ -145,7 +155,7 @@ await journey("lightreload: the chat list on reload, a chat's messages when it's
   await sam.eval(`window.__hold = false, window.__release(), true`);
   await loaded(sam, boId);
   check((await sam.eval(`${chatOf(sam, boId)}.unread`)) === 2, "panel closed mid-load: Bo's 2 still unread", await sam.eval(`${chatOf(sam, boId)}.unread`));
-  await reload(sam);
+  await reloadOlder(sam);
   await sam.click("btn-chat");
   await sam.waitFor(`state.chatView === "list"`, "the list");
   await sam.eval(`window.__hold = true, true`);
@@ -158,7 +168,7 @@ await journey("lightreload: the chat list on reload, a chat's messages when it's
   await sam.waitFor(`(() => { const r = [...document.querySelectorAll("#chat-messages .chat-item")].find((r) => r.querySelector("strong").textContent === "BT-Bo"); return r && r.querySelector(".unread-dot")?.textContent === "2"; })()`, "Bo's row: 2 unread");
   check((await row(sam, "BT-Bo")).line === "bo2", "and his line", await row(sam, "BT-Bo"));
   await sam.eval(`closeChat(), true`);
-  await reload(sam);
+  await reloadOlder(sam);
   await sam.eval(`window.__hold = true, true`);
   await sam.eval(`openChat(realPeersById.get(${boId})), true`);
   await sam.waitFor(`window.__held.length === 1`, "Bo's load asked (held)");
@@ -173,7 +183,7 @@ await journey("lightreload: the chat list on reload, a chat's messages when it's
 
   step("a chat closed by the server while it loads: gone, and the late answer doesn't bring it back");
   await sam.eval(`closeChat(), true`);
-  await reload(sam);
+  await reloadOlder(sam);
   await sam.eval(`window.__hold = true, true`);
   await sam.eval(`openChat(realPeersById.get(${boId})), true`);
   await sam.waitFor(`window.__held.length === 1`, "Bo's load asked (held)");

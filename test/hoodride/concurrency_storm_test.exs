@@ -176,40 +176,39 @@ defmodule Hoodride.ConcurrencyStormTest do
     end
   end
 
-  test "chat under fire: concurrent senders lose nothing, history keeps exactly the newest #{Hoodride.Limits.chat_history()}",
+  # (store and forward, 4b) four tasks hammer the SAME conversation from
+  # both sides — 120 sends against each side's waiting box (Hoodride.Limits
+  # .chat_history): every send is either kept or refused "full", never lost
+  # or doubled; each side holds exactly its box, the FIRST ones in (nothing
+  # dropped), and the box check and the write run under the pair's lock
+  test "chat under fire: concurrent senders lose nothing; each side's box fills to exactly #{Hoodride.Limits.chat_history()}",
        %{users: [a, b | _]} do
     ma = %{id: a.id, name: a.name, photo: nil}
     mb = %{id: b.id, name: b.name, photo: nil}
+    cap = Hoodride.Limits.chat_history()
 
-    # four tasks hammer the SAME conversation from both sides — 120 sends
-    # against the message cap (Hoodride.Limits.chat_history). duplicate_bag appends are per-message objects
-    # (no read-modify-write), and trims are prefix-deletes of one sorted
-    # order, so nothing in flight can be lost or double-counted.
     tasks =
       for sender <- [ma, mb, ma, mb] do
         other = if sender.id == a.id, do: b.id, else: a.id
 
         Task.async(fn ->
-          for i <- 1..30 do
-            {:ok, %{id: id}} = Hoodride.Chat.send_message(sender, other, "msg #{i}")
-            id
-          end
+          for i <- 1..30, do: {sender.id, Hoodride.Chat.send_message(sender, other, "msg #{i}")}
         end)
       end
 
-    issued = tasks |> Task.await_many(30_000) |> List.flatten() |> Enum.sort()
-    assert length(issued) == 120
+    results = tasks |> Task.await_many(30_000) |> List.flatten()
+    assert length(results) == 120
+    assert Enum.all?(results, fn {_, r} -> match?({:ok, _}, r) or r == {:error, :full} end)
 
     key = Hoodride.Chat.pair_key(a.id, b.id)
+    stored = :ets.lookup(:chat_messages, key)
 
-    surviving =
-      :ets.lookup(:chat_messages, key)
-      |> Enum.map(fn {_k, id, _s, _t, _ts} -> id end)
-      |> Enum.sort()
-
-    # exactly the cap survives, and it is PRECISELY the newest of the 120
-    # ids ever issued — oldest trimmed, none lost in the middle, none doubled
-    assert surviving == Enum.take(issued, -Hoodride.Limits.chat_history())
+    for who <- [a.id, b.id] do
+      kept = for {^who, {:ok, %{id: id}}} <- results, do: id
+      waiting = for {_k, id, ^who, _t, _ts} <- stored, do: id
+      assert length(kept) == cap, "each side: exactly its box accepted"
+      assert Enum.sort(waiting) == Enum.sort(kept), "what was accepted is what waits"
+    end
   end
 
   test "a parallel storm of same-account mutations converges to a lawful world after one sweep",

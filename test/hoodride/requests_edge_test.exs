@@ -242,6 +242,8 @@ defmodule Hoodride.RequestsEdgeTest do
       on_map(22)
       key = Hoodride.Chat.pair_key(11, 22)
       :ets.insert(:chat_messages, {key, 4242, 11, "hi", System.system_time(:second)})
+      # (its sender's newest — kept apart since store and forward, 4b)
+      :ets.insert(:chat_newest, {{key, 11}, 4242})
       me = self()
 
       Application.put_env(:hoodride, :requests_hook, fn
@@ -302,6 +304,8 @@ defmodule Hoodride.RequestsEdgeTest do
         {Hoodride.Chat.pair_key(11, 22), 4242, 11, "hi", System.system_time(:second)}
       )
 
+      :ets.insert(:chat_newest, {{Hoodride.Chat.pair_key(11, 22), 11}, 4242})
+
       Application.put_env(:hoodride, :requests_hook, fn
         # the twin wins the save meanwhile, under this same key
         :placed ->
@@ -326,6 +330,8 @@ defmodule Hoodride.RequestsEdgeTest do
         :chat_messages,
         {Hoodride.Chat.pair_key(11, 22), 4242, 11, "hi", System.system_time(:second)}
       )
+
+      :ets.insert(:chat_newest, {{Hoodride.Chat.pair_key(11, 22), 11}, 4242})
 
       old = System.monotonic_time(:second) - 120
       :ets.insert(:ride_requests, {11, 22, old})

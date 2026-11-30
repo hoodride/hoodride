@@ -1,0 +1,214 @@
+// Store and forward (feature 4b, owner 2026-11-30): the server keeps a
+// message only until the recipient's phone has it — the history is the
+// phones'. Kept on this phone per account and per chat (HoodChatStore); a
+// reload brings only what waited, merged in, each once, then confirmed
+// ("got") — the server's copy goes only then. Gone when the chat ends (here
+// or while away), at a restart (every chat ends), at sign-out. A full
+// waiting box (20 messages or 6 KB) says so, and the text stays.
+import { journey, step, check, server, serverAsk } from "./cdp.mjs";
+import { goOnline, sees, openChatWith, typeText, box, send, dropAndWait, restoreAndWait, signOut } from "./app.mjs";
+
+const chatOf = (id) => `chats.get(realPeersById.get(${id}))`;
+const texts = (p, id) => p.eval(`${chatOf(id)} ? ${chatOf(id)}.msgs.map((m) => m.text) : null`);
+// what this phone keeps of the chat with #id (its texts), or null: nothing
+const kept = (p, id) =>
+  p.eval(`(() => { const k = HoodChatStore.read(window.localStorage, state.realUser.id, ${id}); return k.msgs.length ? k.msgs.map((m) => m.text) : null; })()`);
+const waiting = async (to, from) => Number(await serverAsk(`waiting ${to} ${from}`));
+const reload = async (p) => {
+  await p.eval(`softReload(), true`);
+  await p.waitFor(`hydrated && !reloading`, `${p.name}: reloaded`, 15000);
+};
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+
+await journey("chatstore: the history on the phone — kept, confirmed, merged once; gone when the chat ends; a full box says so", async (browser) => {
+  step("Ann drives; Bea writes her, Ann replies: both kept on Bea's phone, nothing left waiting on the server");
+  const ann = await browser.person("BT-StAnn");
+  const bea = await browser.person("BT-StBea");
+  const [annId, beaId] = [await ann.id(), await bea.id()];
+  await goOnline(ann);
+  await sees(bea, annId, "(her car)");
+  await openChatWith(bea, annId);
+  await typeText(bea, "hi Ann");
+  await send(bea);
+  await ann.waitFor(`${chatOf(beaId)} && ${chatOf(beaId)}.msgs.some((m) => m.text === "hi Ann")`, "Ann has it", 15000);
+  await ann.eval(`openChat(realPeersById.get(${beaId})), true`);
+  await typeText(ann, "on my way");
+  await send(ann);
+  await bea.waitFor(`${chatOf(annId)}.msgs.some((m) => m.text === "on my way")`, "Bea has the reply", 15000);
+  await bea.waitFor(`(() => { const k = HoodChatStore.read(window.localStorage, state.realUser.id, ${annId}).msgs.map((m) => m.text); return k.includes("hi Ann") && k.includes("on my way"); })()`, "both kept on her phone");
+  for (let i = 0; i < 50 && (await waiting(beaId, annId)) > 0; i++) await new Promise((r) => setTimeout(r, 100));
+  check((await waiting(beaId, annId)) === 0, "Ann's reply confirmed: gone from the server");
+  check((await waiting(annId, beaId)) === 0, "…and Bea's, on Ann's phone: gone too");
+
+  // (review of 4b, round 3) the reply to her send lost to a reconnect: the
+  // reload rebuilt the chat without it (the server keeps none of her own,
+  // her phone kept it only on the reply) — and the late reply went to the
+  // chat object that was gone: delivered, never shown again
+  step("Bea's 'sent' answer comes only after a reload rebuilt her chat: her message is there, and kept");
+  await bea.eval(`(() => {
+    const push = userChannel.push.bind(userChannel);
+    window.__heldOk = null;
+    userChannel.push = (ev, ...rest) => {
+      const p = push(ev, ...rest);
+      if (ev !== "send_msg") return p;
+      const rcv = p.receive.bind(p);
+      p.receive = (status, cb) => (status === "ok" ? (rcv("ok", (r) => (window.__heldOk = () => cb(r))), p) : rcv(status, cb));
+      return p;
+    };
+    return true;
+  })()`);
+  await typeText(bea, "lost reply");
+  await send(bea);
+  await bea.waitFor(`!!window.__heldOk`, "the server answered (held)");
+  await bea.eval(`(delete userChannel.push, true)`);
+  await reload(bea);
+  check(!(await texts(bea, annId)).includes("lost reply"), "(rebuilt without it: the answer not here yet)", await texts(bea, annId));
+  await bea.eval(`window.__heldOk(), true`);
+  await bea.waitFor(`${chatOf(annId)}.msgs.some((m) => m.text === "lost reply" && m.id != null)`, "her message back in her chat", 5000);
+  await bea.waitFor(`HoodChatStore.read(window.localStorage, state.realUser.id, ${annId}).msgs.some((m) => m.text === "lost reply")`, "and kept on her phone");
+  await reload(bea);
+  check((await texts(bea, annId)).includes("lost reply"), "still there after another reload", await texts(bea, annId));
+  await bea.eval(`openChat(realPeersById.get(${annId})), true`);
+
+  // (review of 4b, round 4) put back by redrawing the whole chat: the redraw
+  // went to the newest — every unread message above taken as read, unseen
+  step("…and with unread waiting at her 'New messages' line when that answer comes: she stays there, nothing read for her");
+  await bea.phone(390, 600);
+  await bea.eval(`(() => {
+    const push = userChannel.push.bind(userChannel);
+    window.__heldOk = null;
+    userChannel.push = (ev, ...rest) => {
+      const p = push(ev, ...rest);
+      if (ev !== "send_msg") return p;
+      const rcv = p.receive.bind(p);
+      p.receive = (status, cb) => (status === "ok" ? (rcv("ok", (r) => (window.__heldOk = () => cb(r))), p) : rcv(status, cb));
+      return p;
+    };
+    return true;
+  })()`);
+  await typeText(bea, "still there?");
+  await send(bea);
+  await bea.waitFor(`!!window.__heldOk`, "the server answered (held)");
+  await bea.eval(`(delete userChannel.push, true)`);
+  await dropAndWait(bea);
+  await server(`many_msgs ${annId} ${beaId} 18 u`);
+  await restoreAndWait(bea);
+  await bea.waitFor(`${chatOf(annId)} && ${chatOf(annId)}.msgs.some((m) => m.text === "u18") && ${chatOf(annId)}.unread > 0`, "back: Ann's 18, unread", 15000);
+  await new Promise((r) => setTimeout(r, 300));
+  const before = await bea.eval(`({ unread: ${chatOf(annId)}.unread, line: !!document.querySelector("#chat-messages .chat-line"), stuck: chatStick.stuck })`);
+  check(before.unread > 1 && before.line, "(at the line, some unread)", before);
+  await bea.eval(`window.__heldOk(), true`);
+  await bea.waitFor(`${chatOf(annId)}.msgs.some((m) => m.text === "still there?" && m.id != null)`, "her message put back", 5000);
+  await new Promise((r) => setTimeout(r, 300));
+  const after = await bea.eval(`({ unread: ${chatOf(annId)}.unread, line: !!document.querySelector("#chat-messages .chat-line"), stuck: chatStick.stuck })`);
+  check(after.unread === before.unread && after.line && after.stuck === before.stuck, "the same place, the same unread", { before, after });
+  await bea.eval(`(() => { const b = document.getElementById("chat-messages"); b.scrollTop = b.scrollHeight; b.dispatchEvent(new Event("scroll")); return true; })()`);
+  await bea.waitFor(`${chatOf(annId)}.unread === 0`, "(read to the end)");
+
+  step("Bea reloads: her chat back from her phone — the server had none of her own");
+  await bea.eval(`closeChat(), true`);
+  await reload(bea);
+  await bea.waitFor(`${chatOf(annId)} && ${chatOf(annId)}.loaded === true`, "her chat back");
+  check(same(await texts(bea, annId), ["hi Ann", "on my way", "lost reply", "still there?", ...Array.from({ length: 18 }, (_, i) => `u${i + 1}`)].slice(-20)), "her history, in order (the newest 20)", await texts(bea, annId));
+
+  step("Bea's connection drops; Ann writes 2; Bea's back: the 2 after her history, once each — then confirmed");
+  await dropAndWait(bea);
+  await typeText(ann, "here");
+  await send(ann);
+  await typeText(ann, "blue car");
+  await send(ann);
+  await ann.waitFor(`["here", "blue car"].every((t) => ${chatOf(beaId)}.msgs.some((m) => m.text === t && m.id != null))`, "both sent");
+  check((await waiting(beaId, annId)) === 2, "the 2 wait on the server (Bea's connection is gone)");
+  await restoreAndWait(bea);
+  await bea.waitFor(`${chatOf(annId)} && ${chatOf(annId)}.msgs.some((m) => m.text === "blue car")`, "they came", 15000);
+  check(same(await texts(bea, annId), [...["hi Ann", "on my way", "lost reply", "still there?", ...Array.from({ length: 18 }, (_, i) => `u${i + 1}`)], "here", "blue car"].slice(-20)), "after her history, each once", await texts(bea, annId));
+  check((await bea.eval(`${chatOf(annId)}.unread`)) === 2, "2 unread");
+  for (let i = 0; i < 50 && (await waiting(beaId, annId)) > 0; i++) await new Promise((r) => setTimeout(r, 100));
+  check((await waiting(beaId, annId)) === 0, "confirmed: gone from the server");
+  await reload(bea);
+  check(same(await texts(bea, annId), [...["hi Ann", "on my way", "lost reply", "still there?", ...Array.from({ length: 18 }, (_, i) => `u${i + 1}`)], "here", "blue car"].slice(-20)), "a reload: the same, nothing twice", await texts(bea, annId));
+  check((await bea.eval(`${chatOf(annId)}.unread`)) === 2, "still 2 unread (read only as seen)");
+
+  step("Bea away; Ann's earlier messages fill what may wait for her: the next is refused, said, and the text stays");
+  await dropAndWait(bea);
+  const went = Number(await serverAsk(`fill_box ${annId} ${beaId}`));
+  check(went === 20, "20 went, then the box was full", went);
+  await ann.eval(`(window.__banners = [], new MutationObserver(() => window.__banners.push(document.getElementById("banner").textContent)).observe(document.getElementById("banner"), { childList: true, characterData: true, subtree: true }), true)`);
+  await typeText(ann, "are you there?");
+  await send(ann);
+  await ann.waitFor(`window.__banners.includes("BT-StBea hasn't received your earlier messages yet — try again later")`, "said", 10000);
+  check((await box(ann)) === "are you there?", "the text back in the box", await box(ann));
+  check(!(await ann.eval(`${chatOf(beaId)}.msgs.some((m) => m.text === "are you there?")`)), "not shown as sent");
+  await restoreAndWait(bea);
+  await bea.waitFor(`${chatOf(annId)} && ${chatOf(annId)}.msgs.some((m) => m.text === "box20")`, "Bea's back: the 20 came", 15000);
+  // (a chat keeps its newest 20: the box's 20)
+  check((await bea.eval(`${chatOf(annId)}.msgs.length`)) === 20, "her newest 20 kept", await bea.eval(`${chatOf(annId)}.msgs.length`));
+  for (let i = 0; i < 50 && (await waiting(beaId, annId)) > 0; i++) await new Promise((r) => setTimeout(r, 100));
+  check((await waiting(beaId, annId)) === 0, "confirmed: the box empty");
+  await send(ann);
+  await bea.waitFor(`${chatOf(annId)}.msgs.some((m) => m.text === "are you there?")`, "now it goes", 15000);
+
+  step("Ann ends the chat: Bea's copy goes with it");
+  await bea.waitFor(`(() => { const k = HoodChatStore.read(window.localStorage, state.realUser.id, ${annId}).msgs; return k.some((m) => m.text === "are you there?"); })()`, "(kept)");
+  await server(`end_chat ${annId} ${beaId}`);
+  await bea.waitFor(`!chats.has(realPeersById.get(${annId}))`, "the chat ended", 10000);
+  check((await kept(bea, annId)) === null, "nothing of it kept on her phone", await kept(bea, annId));
+
+  step("a chat ends while Bea's away, and Ann writes her again — a new chat: none of the old one's history in it");
+  await bea.eval(`openChat(realPeersById.get(${annId})), true`);
+  await typeText(bea, "old chat");
+  await send(bea);
+  await bea.waitFor(`${chatOf(annId)}.msgs.some((m) => m.text === "old chat" && m.id != null)`, "sent");
+  await bea.eval(`closeChat(), true`);
+  check(same(await kept(bea, annId), ["old chat"]), "(kept)", await kept(bea, annId));
+  await dropAndWait(bea);
+  await server(`close_chat ${annId} ${beaId}`);
+  await server(`many_msgs ${annId} ${beaId} 1 new`);
+  await restoreAndWait(bea);
+  await bea.waitFor(`${chatOf(annId)} && ${chatOf(annId)}.msgs.some((m) => m.text === "new1")`, "the new chat", 15000);
+  check(same(await texts(bea, annId), ["new1"]), "only the new chat's message", await texts(bea, annId));
+  await bea.waitFor(`(() => { const k = HoodChatStore.read(window.localStorage, state.realUser.id, ${annId}).msgs.map((m) => m.text); return k.length === 1 && k[0] === "new1"; })()`, "and only it kept");
+
+  step("a restart (every chat gone, nobody told): back, the copies go");
+  check((await kept(bea, annId)) !== null, "(kept)");
+  await dropAndWait(bea);
+  await server(`chats_vanish`);
+  await restoreAndWait(bea);
+  await bea.waitFor(`hydrated && !reloading && !chats.has(realPeersById.get(${annId}))`, "no chat with Ann", 15000);
+  check((await kept(bea, annId)) === null, "nothing of it kept", await kept(bea, annId));
+
+  step("a chat on the list's second page, not loaded here, ends: its copy goes too");
+  await server(`many_msgs ${annId} ${beaId} 1 pg`);
+  await bea.waitFor(`${chatOf(annId)} && ${chatOf(annId)}.msgs.some((m) => m.text === "pg1")`, "a chat with Ann again", 15000);
+  await bea.waitFor(`(() => HoodChatStore.read(window.localStorage, state.realUser.id, ${annId}).msgs.length > 0)()`, "(kept)");
+  await server(`chat_crowd 35 ${beaId}`);
+  await server(`chat_age ${annId} ${beaId} 3600`);
+  await reload(bea);
+  await bea.waitFor(`chats.size === 30 && !!chatsMore && !chats.has(realPeersById.get(${annId}))`, "Ann's chat past the first page");
+  check(same(await kept(bea, annId), ["pg1"]), "its copy still kept (the server listed it past the page)", await kept(bea, annId));
+  // (review of 4b, 2026-11-30) a live message into a chat not loaded here
+  // was shown — never confirmed: 20 later, Ann was told Bea hadn't
+  // received them
+  await server(`many_msgs ${annId} ${beaId} 1 live`);
+  await bea.waitFor(`${chatOf(annId)} && ${chatOf(annId)}.msgs.some((m) => m.text === "live1")`, "heard live", 15000);
+  for (let i = 0; i < 50 && (await waiting(beaId, annId)) > 0; i++) await new Promise((r) => setTimeout(r, 100));
+  check((await waiting(beaId, annId)) === 0, "confirmed, though her chat isn't open: nothing left waiting");
+  await bea.waitFor(`(() => { const k = HoodChatStore.read(window.localStorage, state.realUser.id, ${annId}).msgs.map((m) => m.text); return k.includes("pg1") && k.includes("live1"); })()`, "kept with the rest of its history");
+  // (back past the page for the next look)
+  await server(`chat_age ${annId} ${beaId} 3600`);
+  await reload(bea);
+  await bea.waitFor(`!chats.has(realPeersById.get(${annId}))`, "past the first page again");
+  await server(`end_chat ${annId} ${beaId}`);
+  await bea.waitFor(`(() => !HoodChatStore.read(window.localStorage, state.realUser.id, ${annId}).msgs.length)()`, "its copy gone", 10000);
+
+  step("signing out: every chat kept on the phone goes");
+  await server(`many_msgs ${annId} ${beaId} 1 last`);
+  await bea.waitFor(`${chatOf(annId)} && ${chatOf(annId)}.msgs.some((m) => m.text === "last1")`, "a chat again", 15000);
+  await bea.waitFor(`(() => HoodChatStore.peers(window.localStorage, state.realUser.id).length > 0)()`, "(kept)");
+  // (her id, for the look after: signed out, the page has none)
+  const keys = () => bea.eval(`Object.keys(window.localStorage).filter((k) => k.startsWith("hoodride_chat_"))`);
+  check((await keys()).length > 0, "(stored)");
+  await signOut(bea);
+  check((await keys()).length === 0, "none left", await keys());
+  check(bea.errors.length === 0 && ann.errors.length === 0, "no page errors", [bea.errors, ann.errors]);
+});

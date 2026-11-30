@@ -3,7 +3,8 @@
 // brought every one. Now the first page comes (the 30 most recent), older
 // ones as the list is scrolled ("Loading older chats…"), and the 💬 badge
 // still counts every unread message — the ones in chats not loaded yet
-// counted on the server, from a "read up to" the app keeps there too.
+// counted by this phone, from what it keeps of them and what still waits on
+// the server (store and forward, 4b: the server keeps no read mark).
 import { journey, step, check, server } from "./cdp.mjs";
 
 const reload = async (p) => {
@@ -40,14 +41,11 @@ await journey("chatpages: the chat list in pages; the 💬 badge counts every ch
   check((await sam.eval(`unreadMore`)) === 0, "nothing left unloaded");
   check((await unreadTotal(sam)) === 35, "still 35 unread in all");
 
-  step("Sam reads the quietest chat; after a reload it's past the first page again — the server knows it's read");
+  step("Sam reads the quietest chat; after a reload it's past the first page again — this phone counts it read");
   const c1 = await sam.eval(`[...realPeersById.values()].find((p) => p.name === "BT-C1").id`);
   await sam.eval(`openChat(realPeersById.get(${c1})), true`);
   await sam.waitFor(`chats.get(realPeersById.get(${c1})).loaded === true && chats.get(realPeersById.get(${c1})).unread === 0`, "read");
-  await sam.waitFor(`!!chats.get(realPeersById.get(${c1})).serverRead`, "the server told");
   await sam.eval(`closeChat(), true`);
-  // (this phone's own bookmark gone — as on another phone: only the server's counts)
-  await sam.eval(`HoodReadStore.forget(window.localStorage, state.realUser.id), true`);
   await reload(sam);
   check((await sam.eval(`chats.has(realPeersById.get(${c1}))`)) === false, "BT-C1 not in the first page");
   check((await sam.eval(`unreadMore`)) === 4, "4 unread past the page, not 5", await sam.eval(`unreadMore`));

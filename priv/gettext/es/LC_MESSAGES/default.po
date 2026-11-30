@@ -789,6 +789,10 @@ msgstr "Esta página no existe."
 msgid "Too late — the request was withdrawn"
 msgstr "Demasiado tarde: la solicitud fue retirada"
 
+#: priv/static/app.js, priv/static/chatlist.js
+msgid "Too long — shorten your message to send"
+msgstr "Mensaje demasiado largo: acorta tu mensaje para enviarlo"
+
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/app.js
 msgid "Try again"
 msgstr "Reintentar"
@@ -1118,25 +1122,11 @@ msgstr[1] "{count} de autos aquí"
 msgstr[2] "{count} autos aquí"
 
 #: priv/static/chatlist.js
-msgid "{count} character left"
-msgid_plural "{count} characters left"
-msgstr[0] "Queda {count} carácter"
-msgstr[1] "Quedan {count} de caracteres"
-msgstr[2] "Quedan {count} caracteres"
-
-#: priv/static/chatlist.js
-msgid "{count} character too many"
-msgid_plural "{count} characters too many"
-msgstr[0] "{count} carácter de más"
-msgstr[1] "{count} de caracteres de más"
-msgstr[2] "{count} caracteres de más"
-
-#: priv/static/app.js
-msgid "{count} character too many — shorten your message to send"
-msgid_plural "{count} characters too many — shorten your message to send"
-msgstr[0] "{count} carácter de más: acorta tu mensaje para enviarlo"
-msgstr[1] "{count} de caracteres de más: acorta tu mensaje para enviarlo"
-msgstr[2] "{count} caracteres de más: acorta tu mensaje para enviarlo"
+msgid "{count} left"
+msgid_plural "{count} left"
+msgstr[0] "Quedan {count}"
+msgstr[1] "Quedan {count}"
+msgstr[2] "Quedan {count}"
 
 #: priv/static/app.js
 msgid "{count} person here"
@@ -1151,6 +1141,20 @@ msgid_plural "{count} people need a ride here"
 msgstr[0] "{count} persona necesita un viaje aquí"
 msgstr[1] "{count} de personas necesitan un viaje aquí"
 msgstr[2] "{count} personas necesitan un viaje aquí"
+
+#: priv/static/chatlist.js
+msgid "{count} too many"
+msgid_plural "{count} too many"
+msgstr[0] "{count} de más"
+msgstr[1] "{count} de más"
+msgstr[2] "{count} de más"
+
+#: priv/static/app.js
+msgid "{count} too many — shorten your message to send"
+msgid_plural "{count} too many — shorten your message to send"
+msgstr[0] "{count} de más: acorta tu mensaje para enviarlo"
+msgstr[1] "{count} de más: acorta tu mensaje para enviarlo"
+msgstr[2] "{count} de más: acorta tu mensaje para enviarlo"
 
 #: priv/static/distance.js
 msgid "{distance} away"
@@ -1168,6 +1172,10 @@ msgstr "{name} terminó el chat"
 #: priv/static/app.js
 msgid "{name} has arrived"
 msgstr "{name} llegó"
+
+#: priv/static/app.js
+msgid "{name} hasn't received your earlier messages yet — try again later"
+msgstr "{name} aún no ha recibido tus mensajes anteriores. Inténtalo más tarde"
 
 #: priv/static/app.js
 msgid "{name} is on a ride right now"

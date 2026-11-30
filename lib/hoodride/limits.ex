@@ -8,7 +8,7 @@ defmodule Hoodride.Limits do
   copies (priv/static/chatlist.js, errors.js) against these.
 
   Each entry: `{group, name, value, what it limits and why}`. A `name` is
-  also a function: `Hoodride.Limits.message_chars()` → 2000.
+  also a function: `Hoodride.Limits.message_chars()` → 640.
 
   Rate budgets (`*_budget`, `sign_in_failures`) are a refill rate and a
   burst — `per_minute`, `burst` (RateBudget's token bucket). They can be
@@ -27,16 +27,16 @@ defmodule Hoodride.Limits do
 
   @limits [
     # ---------- chat messages ----------
-    {:messages, :message_chars, 2_000,
-     "Characters in one chat message, as the server checks it. The app warns at 500 (app_message_chars); this looser backstop exists because phones and the server can count some letters differently (a Hindi conjunct is 1 now, 4 under older rules)."},
-    {:messages, :message_bytes, 20_480,
-     "Bytes in one chat message: 500 of the heaviest real characters (a 35-byte emoji: 17.5 KB) with room to spare; stops thousands of invisible marks stacked on one letter."},
+    {:messages, :message_chars, 640,
+     "Characters in one chat message, as the server checks it — a backstop: the app stops at 160 counted as X counts (app_message_chars, Hoodride.MsgCount), which is never more than 640 characters (owner, 2026-11-22)."},
+    {:messages, :message_bytes, 640,
+     "Bytes in one chat message (owner, 2026-11-22): 160 of the heaviest letters that count 1 are 480 bytes, 80 heavier ones 320 — a full message fits in every language; 80 skin-toned emoji fit; only messages stuffed with heavy emoji (a family is 25 bytes: ~25 of them) reach it, and the app says \"too long\" too."},
     {:messages, :message_stacked_marks, 30,
      "Accent marks in a row on one letter; more is no language (Unicode's Stream-Safe Text Format)."},
     {:messages, :message_char_bytes, 100,
      "Bytes in ONE character (a letter with its marks, an emoji): the heaviest real emoji is 35, a flag 28. Stops marks stacked on one letter with joiners in between (the in-a-row rule alone missed that)."},
-    {:messages, :app_message_chars, 500,
-     "Where the app's message box stops you (a warning from 400, Send refused over). priv/static/chatlist.js MAX_CHARS — checked against this by a test."},
+    {:messages, :app_message_chars, 160,
+     "Where the app's message box stops you, counted as X counts a post — a letter 1, CJK and emoji 2 (owner, 2026-11-22: an SMS's length; an address and directions fit). A warning from 128, Send refused over. priv/static/chatlist.js MAX_CHARS — checked against this by a test."},
     {:messages, :messages_per_minute, 30, "Chat messages one person may send a minute, in all."},
     {:messages, :pair_messages_per_minute, 15,
      "Chat messages one person may send one other person a minute."},
@@ -47,15 +47,15 @@ defmodule Hoodride.Limits do
 
     # ---------- chats ----------
     {:chats, :chat_history, 20,
-     "Messages kept per conversation (older ones drop off); also the most an unread count can show. Delivery is never capped — only what the server remembers (owner, 2026-11-12: 50 → 20; ride chats are short)."},
-    {:chats, :chat_history_bytes, 65_536,
-     "Bytes of message text kept per conversation, oldest dropped first, the newest always kept (owner, 2026-11-12: 64 KB, so 20 long messages fit in any language; about 50 accounts could otherwise hold 1 GB)."},
+     "Messages one person may have WAITING for the other in one chat — sent, not yet on their phone (owner, 2026-11-21/22: store and forward; past it the next is refused \"not delivered\", never an older one dropped). Also what a phone keeps of each chat, and the most an unread count can show (owner, 2026-11-12: 50 → 20; ride chats are short)."},
+    {:chats, :chat_history_bytes, 6_144,
+     "Bytes of message text waiting in one chat for one person (owner, 2026-11-22: 6 KB — 20 messages of 100 characters in the heaviest 3-byte script; 9 full-size ones)."},
+    {:chats, :chat_waiting_bytes, 104_857_600,
+     "Memory for ALL waiting messages together (owner, 2026-11-21: 100 MB of a 1 GB server). Past it, a message to someone NOT connected is refused \"didn't send — try again\" (Redis's noeviction: refuse writes, never drop); to someone connected it still goes — it's confirmed and freed in moments."},
     {:chats, :chats_started_open, 10,
      "Open chats one person STARTED (by a first message): the next is refused until one ends. Chats others start, and a ride's own chat, never count (owner, 2026-11-12)."},
     {:chats, :chat_page, 30,
      "Chats per page of the chat list: the first page comes with every app open and reconnect, older ones as the list is scrolled (owner, 2026-11-14: nothing capped how many chats others start with you)."},
-    {:chats, :chat_preview_chars, 100, "Characters of a message shown as a chat's preview."},
-    {:chats, :chat_preview_bytes, 400, "Bytes of that preview."},
 
     # ---------- blocks (Hoodride.Blocks) ----------
     {:blocks, :blocks_per_person, 200,

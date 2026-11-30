@@ -225,8 +225,13 @@ defmodule HoodrideWeb.RideFlowTest do
   } do
     rsock = connect_as(rider)
     dsock = connect_as(driver)
-    {:ok, _, rchan} = subscribe_and_join(rsock, "user:#{rider.id}", %{})
-    {:ok, _, dchan} = subscribe_and_join(dsock, "user:#{driver.id}", %{})
+    # (today's app: what's pushed to it waits for its "got" — store and forward)
+    {:ok, _, rchan} =
+      subscribe_and_join(rsock, "user:#{rider.id}", %{"v" => HoodrideWeb.WorldChannel.protocol()})
+
+    {:ok, _, dchan} =
+      subscribe_and_join(dsock, "user:#{driver.id}", %{"v" => HoodrideWeb.WorldChannel.protocol()})
+
     _ = watch(rsock, @cell)
     push(dchan, "driver_update", %{"cell" => @cell, "spot" => @car_spot})
     assert_push "driver_update", %{}

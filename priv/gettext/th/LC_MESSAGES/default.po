@@ -789,6 +789,10 @@ msgstr "ไม่มีหน้านี้"
 msgid "Too late — the request was withdrawn"
 msgstr "ช้าไปแล้ว คำขอถูกถอนแล้ว"
 
+#: priv/static/app.js, priv/static/chatlist.js
+msgid "Too long — shorten your message to send"
+msgstr "ข้อความยาวเกินไป โปรดทำให้ข้อความสั้นลงเพื่อส่ง"
+
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/app.js
 msgid "Try again"
 msgstr "ลองอีกครั้ง"
@@ -1114,19 +1118,9 @@ msgid_plural "{count} cars here"
 msgstr[0] "รถ {count} คันที่นี่"
 
 #: priv/static/chatlist.js
-msgid "{count} character left"
-msgid_plural "{count} characters left"
-msgstr[0] "เหลืออีก {count} ตัวอักษร"
-
-#: priv/static/chatlist.js
-msgid "{count} character too many"
-msgid_plural "{count} characters too many"
-msgstr[0] "เกิน {count} ตัวอักษร"
-
-#: priv/static/app.js
-msgid "{count} character too many — shorten your message to send"
-msgid_plural "{count} characters too many — shorten your message to send"
-msgstr[0] "เกิน {count} ตัวอักษร โปรดทำให้ข้อความสั้นลงเพื่อส่ง"
+msgid "{count} left"
+msgid_plural "{count} left"
+msgstr[0] "เหลือ {count}"
 
 #: priv/static/app.js
 msgid "{count} person here"
@@ -1137,6 +1131,16 @@ msgstr[0] "{count} คนที่นี่"
 msgid "{count} person needs a ride here"
 msgid_plural "{count} people need a ride here"
 msgstr[0] "{count} คนต้องการรถที่นี่"
+
+#: priv/static/chatlist.js
+msgid "{count} too many"
+msgid_plural "{count} too many"
+msgstr[0] "เกิน {count}"
+
+#: priv/static/app.js
+msgid "{count} too many — shorten your message to send"
+msgid_plural "{count} too many — shorten your message to send"
+msgstr[0] "เกิน {count} โปรดทำให้ข้อความสั้นลงเพื่อส่ง"
 
 #: priv/static/distance.js
 msgid "{distance} away"
@@ -1154,6 +1158,10 @@ msgstr "{name} จบแชทแล้ว"
 #: priv/static/app.js
 msgid "{name} has arrived"
 msgstr "{name} มาถึงแล้ว"
+
+#: priv/static/app.js
+msgid "{name} hasn't received your earlier messages yet — try again later"
+msgstr "{name} ยังไม่ได้รับข้อความก่อนหน้าของคุณ โปรดลองอีกครั้งในภายหลัง"
 
 #: priv/static/app.js
 msgid "{name} is on a ride right now"

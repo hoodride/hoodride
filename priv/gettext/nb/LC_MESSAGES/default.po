@@ -789,6 +789,10 @@ msgstr "Denne siden finnes ikke."
 msgid "Too late — the request was withdrawn"
 msgstr "For sent: forespørselen er trukket tilbake"
 
+#: priv/static/app.js, priv/static/chatlist.js
+msgid "Too long — shorten your message to send"
+msgstr "Meldingen er for lang: gjør meldingen kortere for å sende den"
+
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/app.js
 msgid "Try again"
 msgstr "Prøv igjen"
@@ -1116,22 +1120,10 @@ msgstr[0] "{count} bil her"
 msgstr[1] "{count} biler her"
 
 #: priv/static/chatlist.js
-msgid "{count} character left"
-msgid_plural "{count} characters left"
-msgstr[0] "{count} tegn igjen"
-msgstr[1] "{count} tegn igjen"
-
-#: priv/static/chatlist.js
-msgid "{count} character too many"
-msgid_plural "{count} characters too many"
-msgstr[0] "{count} tegn for mye"
-msgstr[1] "{count} tegn for mye"
-
-#: priv/static/app.js
-msgid "{count} character too many — shorten your message to send"
-msgid_plural "{count} characters too many — shorten your message to send"
-msgstr[0] "{count} tegn for mye: gjør meldingen kortere for å sende den"
-msgstr[1] "{count} tegn for mye: gjør meldingen kortere for å sende den"
+msgid "{count} left"
+msgid_plural "{count} left"
+msgstr[0] "{count} igjen"
+msgstr[1] "{count} igjen"
 
 #: priv/static/app.js
 msgid "{count} person here"
@@ -1144,6 +1136,18 @@ msgid "{count} person needs a ride here"
 msgid_plural "{count} people need a ride here"
 msgstr[0] "{count} person trenger skyss her"
 msgstr[1] "{count} personer trenger skyss her"
+
+#: priv/static/chatlist.js
+msgid "{count} too many"
+msgid_plural "{count} too many"
+msgstr[0] "{count} for mye"
+msgstr[1] "{count} for mye"
+
+#: priv/static/app.js
+msgid "{count} too many — shorten your message to send"
+msgid_plural "{count} too many — shorten your message to send"
+msgstr[0] "{count} for mye: gjør meldingen kortere for å sende den"
+msgstr[1] "{count} for mye: gjør meldingen kortere for å sende den"
 
 #: priv/static/distance.js
 msgid "{distance} away"
@@ -1161,6 +1165,10 @@ msgstr "{name} avsluttet chatten"
 #: priv/static/app.js
 msgid "{name} has arrived"
 msgstr "{name} er fremme"
+
+#: priv/static/app.js
+msgid "{name} hasn't received your earlier messages yet — try again later"
+msgstr "{name} har ikke fått de tidligere meldingene dine ennå. Prøv igjen senere"
 
 #: priv/static/app.js
 msgid "{name} is on a ride right now"

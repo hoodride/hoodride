@@ -789,6 +789,10 @@ msgstr "هذه الصفحة غير موجودة."
 msgid "Too late — the request was withdrawn"
 msgstr "فات الأوان، فقد تم سحب الطلب"
 
+#: priv/static/app.js, priv/static/chatlist.js
+msgid "Too long — shorten your message to send"
+msgstr "الرسالة طويلة جدًا. اختصر رسالتك لإرسالها"
+
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/app.js
 msgid "Try again"
 msgstr "حاول مرة أخرى"
@@ -1124,34 +1128,14 @@ msgstr[4] "{count} سيارة هنا"
 msgstr[5] "{count} سيارة هنا"
 
 #: priv/static/chatlist.js
-msgid "{count} character left"
-msgid_plural "{count} characters left"
-msgstr[0] "يتبقى {count} حرف"
-msgstr[1] "يتبقى {count} حرف"
-msgstr[2] "يتبقى {count} حرفان"
-msgstr[3] "تتبقى {count} أحرف"
-msgstr[4] "يتبقى {count} حرفًا"
-msgstr[5] "يتبقى {count} حرف"
-
-#: priv/static/chatlist.js
-msgid "{count} character too many"
-msgid_plural "{count} characters too many"
-msgstr[0] "{count} حرف زائد"
-msgstr[1] "{count} حرف زائد"
-msgstr[2] "{count} حرفان زائدان"
-msgstr[3] "{count} أحرف زائدة"
-msgstr[4] "{count} حرفًا زائدًا"
-msgstr[5] "{count} حرف زائد"
-
-#: priv/static/app.js
-msgid "{count} character too many — shorten your message to send"
-msgid_plural "{count} characters too many — shorten your message to send"
-msgstr[0] "{count} حرف زائد. اختصر رسالتك لإرسالها"
-msgstr[1] "{count} حرف زائد. اختصر رسالتك لإرسالها"
-msgstr[2] "{count} حرفان زائدان. اختصر رسالتك لإرسالها"
-msgstr[3] "{count} أحرف زائدة. اختصر رسالتك لإرسالها"
-msgstr[4] "{count} حرفًا زائدًا. اختصر رسالتك لإرسالها"
-msgstr[5] "{count} حرف زائد. اختصر رسالتك لإرسالها"
+msgid "{count} left"
+msgid_plural "{count} left"
+msgstr[0] "تبقّى {count}"
+msgstr[1] "تبقّى {count}"
+msgstr[2] "تبقّى {count}"
+msgstr[3] "تبقّى {count}"
+msgstr[4] "تبقّى {count}"
+msgstr[5] "تبقّى {count}"
 
 #: priv/static/app.js
 msgid "{count} person here"
@@ -1173,6 +1157,26 @@ msgstr[3] "{count} أشخاص يحتاجون إلى توصيلة هنا"
 msgstr[4] "{count} شخصًا يحتاجون إلى توصيلة هنا"
 msgstr[5] "{count} شخص يحتاجون إلى توصيلة هنا"
 
+#: priv/static/chatlist.js
+msgid "{count} too many"
+msgid_plural "{count} too many"
+msgstr[0] "{count} زيادة"
+msgstr[1] "{count} زيادة"
+msgstr[2] "{count} زيادة"
+msgstr[3] "{count} زيادة"
+msgstr[4] "{count} زيادة"
+msgstr[5] "{count} زيادة"
+
+#: priv/static/app.js
+msgid "{count} too many — shorten your message to send"
+msgid_plural "{count} too many — shorten your message to send"
+msgstr[0] "{count} زيادة. اختصر رسالتك لإرسالها"
+msgstr[1] "{count} زيادة. اختصر رسالتك لإرسالها"
+msgstr[2] "{count} زيادة. اختصر رسالتك لإرسالها"
+msgstr[3] "{count} زيادة. اختصر رسالتك لإرسالها"
+msgstr[4] "{count} زيادة. اختصر رسالتك لإرسالها"
+msgstr[5] "{count} زيادة. اختصر رسالتك لإرسالها"
+
 #: priv/static/distance.js
 msgid "{distance} away"
 msgstr "على بُعد {distance}"
@@ -1189,6 +1193,10 @@ msgstr "أنهى {name} المحادثة"
 #: priv/static/app.js
 msgid "{name} has arrived"
 msgstr "وصل {name}"
+
+#: priv/static/app.js
+msgid "{name} hasn't received your earlier messages yet — try again later"
+msgstr "لم يستلم {name} رسائلك السابقة بعد. حاول مرة أخرى لاحقًا"
 
 #: priv/static/app.js
 msgid "{name} is on a ride right now"

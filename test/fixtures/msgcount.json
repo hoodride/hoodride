@@ -1,0 +1,12081 @@
+{
+ "about": "Weighted message lengths (Hoodride.MsgCount, priv/static/msgcount.js). \"twitter_text\": the WeightedTweetsWithDiscountedEmojiCounterTest and UnicodeDirectionalMarkerCounterTest cases of twitter-text's conformance/validate.yml (Apache-2.0, github.com/twitter/twitter-text), those with links left out (X counts a link as 23; we count its characters), expected = X's weightedLength. \"mixed\": 3,001 strings of tricky pieces (emoji, joiners, marks, scripts), expected = this counter's own count when written (2026-11-30) — the app and the server must agree on every one.",
+ "twitter_text": [
+  {
+   "about": "Long tweet, overflow at char index 280",
+   "text": "285 chars-xxxxxxxxxx-xxxxxxxxxx-xxxxxxxxxx-xxxxxxxxxx-xxxxxxxxxx-xxxxxxxxxx-xxxxxxxxxx-xxxxxxxxxx-xxxxxxxxxx-xxxxxxxxxx-xxxxxxxxxx-xxxxxxxxxx-xxxxxxxxxx-xxxxxxxxxx-xxxxxxxxxx-xxxxxxxxxx-xxxxxxxxxx-xxxxxxxxxx-xxxxxxxxxx-xxxxxxxxxx-xxxxxxxxxx-xxxxxxxxxx-xxxxxxxxxx-xxxxxxxxxx-xxxxxxxxxx-",
+   "weight": 285
+  },
+  {
+   "about": "160 CJK char, overflow at char index 140",
+   "text": "故人西辞黄鹤楼，烟花三月下扬州。孤帆远影碧空尽，唯见长江天际流。朱雀桥边野草花，乌衣巷口夕阳斜。旧时王谢堂前燕，飞入寻常百姓家。朝辞白帝彩云间，千里江陵一日还。两岸猿声啼不住，轻舟已过万重山。泪湿罗巾梦不成，夜深前殿按歌声。红颜未老恩先断，斜倚薰笼坐到明。独在异乡为异客，每逢佳节倍思亲。遥知兄弟登高处，遍插茱萸少一人。",
+   "weight": 320
+  },
+  {
+   "about": "160 emoji char, overflow at char index 140",
+   "text": "😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷😷",
+   "weight": 320
+  },
+  {
+   "about": "3 latin char + 160 CJK char, overflow at char index 141",
+   "text": "the故人西辞黄鹤楼，烟花三月下扬州。孤帆远影碧空尽，唯见长江天际流。朱雀桥边野草花，乌衣巷口夕阳斜。旧时王谢堂前燕，飞入寻常百姓家。朝辞白帝彩云间，千里江陵一日还。两岸猿声啼不住，轻舟已过万重山。泪湿罗巾梦不成，夜深前殿按歌声。红颜未老恩先断，斜倚薰笼坐到明。独在异乡为异客，每逢佳节倍思亲。遥知兄弟登高处，遍插茱萸少一人。",
+   "weight": 323
+  },
+  {
+   "about": "282 chars with a normalized character within valid range but outside 280",
+   "text": "282 chars-xxxxxxxxxx-xxxxxxxxxx-xxxxxxxxxx-xxxxxxxxxx-xxxxxxxxxx-xxxxxxxxxx-xxxxxxxxxx-xxxxxxxxxx-xxxxxxxxxx-xxxxxxxxxx-xxxxxxxxxx-xxxxxxxxxx-xxxxxxxxxx-xxxxxxxxxx-xxxxxxxxxx-xxxxxxxxxx-xxxxxxxxxx-xxxxxxxxxx-xxxxxxxxxx-xxxxxxxxxx-xxxxxxxxxx-xxxxxxxxxx-xxxxxxxxxx-xxxxxxxxxx-xxxxxÁx",
+   "weight": 281
+  },
+  {
+   "about": "Count a mix of single byte single word, and double word unicode characters",
+   "text": "H🐱☺👨‍👩‍👧‍👦",
+   "weight": 7
+  },
+  {
+   "about": "Count unicode emoji chars inside the basic multilingual plane",
+   "text": "😷👾😡🔥💩",
+   "weight": 10
+  },
+  {
+   "about": "Count unicode emoji chars outside the basic multilingual plane with skin tone modifiers",
+   "text": "🙋🏽👨‍🎤",
+   "weight": 4
+  },
+  {
+   "about": "Handle General Punctuation Characters with visible spaces(u2000-200A), no ZWJ/ZWNJ",
+   "text": "This is a tweet with general punctuation characters:            ​ ‐ ‑ ‒ – — ― ‖  ‗ ‘ ’ ‚ ‛ “ ” „ ‟ ′ ″ ‴ ‵ ‶ ‷",
+   "weight": 110
+  },
+  {
+   "about": "140 family emoji",
+   "text": "👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦",
+   "weight": 280
+  },
+  {
+   "about": "Emoji with a leading character in the latin range is counted as 2",
+   "text": "1⃣",
+   "weight": 2
+  },
+  {
+   "about": "Unicode 10.0 emoji",
+   "text": "Unicode 10.0 emoji: 🤪; 🧕; 🧕🏾; 🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+   "weight": 34
+  },
+  {
+   "about": "Unicode 9.0 emoji",
+   "text": "Unicode 9.0 emoji: 🤠; 💃; 💃🏾",
+   "weight": 29
+  },
+  {
+   "about": "Handle invalid characters",
+   "text": "ABC‪￿ABC￾",
+   "weight": 12
+  }
+ ],
+ "mixed": [
+  {
+   "text": "ᄀ☺️x​‍ש🧑🏻‍❤️‍💋‍🧑🏼‎",
+   "weight": 12
+  },
+  {
+   "text": "‪가—क™กि\n🧑🏻‍❤️‍💋‍🧑🏼′",
+   "weight": 14
+  },
+  {
+   "text": "🇺🇸⁦",
+   "weight": 4
+  },
+  {
+   "text": "ა漢̀🧑🏻‍❤️‍💋‍🧑🏼👨‍👩‍👧‍👦",
+   "weight": 8
+  },
+  {
+   "text": "…שبᄀ漢1⃣",
+   "weight": 10
+  },
+  {
+   "text": "🇺🇸‪ि🏳️‍🌈🧑🏻‍❤️‍💋‍🧑🏼…ᄀ©′‎ñ‼",
+   "weight": 21
+  },
+  {
+   "text": "​👍🏽",
+   "weight": 3
+  },
+  {
+   "text": "ำ😀👍🏽👨‍👩‍👧‍👦🀄👨‍👩‍👧‍👦Zำя",
+   "weight": 14
+  },
+  {
+   "text": "aᎠა👨‍👩‍👧‍👦ि—🇯🇵©′",
+   "weight": 13
+  },
+  {
+   "text": "‎Z®🏳️‍🌈#️⃣‍Ꭰ🇯🇵",
+   "weight": 14
+  },
+  {
+   "text": "क#️⃣̀☺a☺️❤️👍🏽—​ა—",
+   "weight": 17
+  },
+  {
+   "text": "1⃣क™‍🏴󠁧󠁢󠁥󠁮󠁧󠁿™​ß𝔸ßก🇺🇸",
+   "weight": 15
+  },
+  {
+   "text": "ᄀ🏴󠁧󠁢󠁥󠁮󠁧󠁿ก—👍🏽👨‍👩‍👧‍👦a가‎…",
+   "weight": 17
+  },
+  {
+   "text": "x‼🏴󠁧󠁢󠁥󠁮󠁧󠁿ᄀaำ©❤️​‍",
+   "weight": 15
+  },
+  {
+   "text": "❤️̀​Ω™ि",
+   "weight": 8
+  },
+  {
+   "text": "🏳️‍🌈가​あ漢ำ가Ω©",
+   "weight": 15
+  },
+  {
+   "text": "‎#️⃣…—ᄀ🇯🇵🇯🇵я️あa☺",
+   "weight": 21
+  },
+  {
+   "text": "ñΩΩΩ ",
+   "weight": 5
+  },
+  {
+   "text": "‎あि🇺🇸𝔸ᄀñ🧑🏻‍❤️‍💋‍🧑🏼あ",
+   "weight": 16
+  },
+  {
+   "text": "िำ™ำ⁦ᄀ…Ꭰ#️⃣⁦#️⃣",
+   "weight": 19
+  },
+  {
+   "text": "​აя ZΩ1⃣🇺🇸漢",
+   "weight": 12
+  },
+  {
+   "text": "☺️™あ👨‍👩‍👧‍👦👨‍👩‍👧‍👦‼ᄀ𝔸𝔸",
+   "weight": 18
+  },
+  {
+   "text": "👍🏽🧑🏻‍❤️‍💋‍🧑🏼აé👍🏽👍🏽𝔸",
+   "weight": 12
+  },
+  {
+   "text": "👨‍👩‍👧‍👦",
+   "weight": 2
+  },
+  {
+   "text": "ש️Ꭰ🀄⁦",
+   "weight": 9
+  },
+  {
+   "text": "\n🇺🇸‍️ᄀ\n‼☺️®ß̀‪",
+   "weight": 19
+  },
+  {
+   "text": "❤️",
+   "weight": 2
+  },
+  {
+   "text": "…⁦🀄#️⃣",
+   "weight": 8
+  },
+  {
+   "text": "कΩि̀—ა가🏴󠁧󠁢󠁥󠁮󠁧󠁿\n​‎",
+   "weight": 14
+  },
+  {
+   "text": "…… ",
+   "weight": 5
+  },
+  {
+   "text": "بßก",
+   "weight": 3
+  },
+  {
+   "text": "🇯🇵1⃣é가☺️",
+   "weight": 9
+  },
+  {
+   "text": "שéำ\n1⃣☺️™Ω—🏳️‍🌈☺️",
+   "weight": 16
+  },
+  {
+   "text": "ᄀΩ‼®\n👨‍👩‍👧‍👦éx",
+   "weight": 12
+  },
+  {
+   "text": "—กक‍𝔸👍🏽🇯🇵‍🇯🇵",
+   "weight": 13
+  },
+  {
+   "text": "©1⃣‎⁦Ꭰำéب🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+   "weight": 15
+  },
+  {
+   "text": "가añ—‼",
+   "weight": 7
+  },
+  {
+   "text": "—⁦′x❤️‍я—あ‍1⃣̀",
+   "weight": 16
+  },
+  {
+   "text": "Z‍Ωبx👍🏽",
+   "weight": 7
+  },
+  {
+   "text": "é𝔸🏳️‍🌈☺️x\n",
+   "weight": 9
+  },
+  {
+   "text": "😀ि⁦éZ′👍🏽🏴󠁧󠁢󠁥󠁮󠁧󠁿❤️ำ",
+   "weight": 15
+  },
+  {
+   "text": "ß‼",
+   "weight": 3
+  },
+  {
+   "text": "‍ßაำßשñ",
+   "weight": 7
+  },
+  {
+   "text": "′ñ🇯🇵̀",
+   "weight": 5
+  },
+  {
+   "text": "‎",
+   "weight": 2
+  },
+  {
+   "text": "👍🏽aяक​…❤️ि🇯🇵",
+   "weight": 13
+  },
+  {
+   "text": "\naა",
+   "weight": 3
+  },
+  {
+   "text": "😀👨‍👩‍👧‍👦👨‍👩‍👧‍👦ß",
+   "weight": 7
+  },
+  {
+   "text": "️",
+   "weight": 2
+  },
+  {
+   "text": "#️⃣",
+   "weight": 2
+  },
+  {
+   "text": "—कéि̀\nあ🀄Ꭰß漢❤️",
+   "weight": 17
+  },
+  {
+   "text": "🏳️‍🌈🇯🇵❤️©Z®",
+   "weight": 11
+  },
+  {
+   "text": " 🧑🏻‍❤️‍💋‍🧑🏼漢🇯🇵я©ᄀ🇺🇸—🇯🇵👍🏽",
+   "weight": 19
+  },
+  {
+   "text": "🇯🇵😀👨‍👩‍👧‍👦…®̀🀄Ω",
+   "weight": 14
+  },
+  {
+   "text": "‎Ꭰ🇺🇸я′აéя",
+   "weight": 11
+  },
+  {
+   "text": "بa‪Ꭰ️ि🀄😀ि👨‍👩‍👧‍👦",
+   "weight": 16
+  },
+  {
+   "text": "😀⁦🇯🇵",
+   "weight": 6
+  },
+  {
+   "text": "‍‎𝔸 ᄀ‪ñ‼ำ",
+   "weight": 14
+  },
+  {
+   "text": "Z🀄#️⃣—…🇺🇸",
+   "weight": 10
+  },
+  {
+   "text": "™é𝔸بa漢😀ñ漢",
+   "weight": 14
+  },
+  {
+   "text": "™\n©a′a",
+   "weight": 8
+  },
+  {
+   "text": "Z漢가éя가™",
+   "weight": 11
+  },
+  {
+   "text": "👨‍👩‍👧‍👦🧑🏻‍❤️‍💋‍🧑🏼é\n🏳️‍🌈🏳️‍🌈ᄀ—̀ᄀ‼",
+   "weight": 18
+  },
+  {
+   "text": "☺️1⃣®",
+   "weight": 6
+  },
+  {
+   "text": "ᄀ",
+   "weight": 2
+  },
+  {
+   "text": "′กש™",
+   "weight": 5
+  },
+  {
+   "text": "′☺️′я…ñ‍\nя™",
+   "weight": 13
+  },
+  {
+   "text": "️☺ि🏴󠁧󠁢󠁥󠁮󠁧󠁿Ꭰ",
+   "weight": 9
+  },
+  {
+   "text": "‍🏴󠁧󠁢󠁥󠁮󠁧󠁿‪Z️x Ꭰببक",
+   "weight": 15
+  },
+  {
+   "text": "️あ‎िა",
+   "weight": 8
+  },
+  {
+   "text": "‼👨‍👩‍👧‍👦🏳️‍🌈👍🏽აำ𝔸⁦",
+   "weight": 14
+  },
+  {
+   "text": "Ω‍…1⃣",
+   "weight": 6
+  },
+  {
+   "text": "aᄀ1⃣x️…ש‍🇺🇸",
+   "weight": 14
+  },
+  {
+   "text": "x𝔸a🀄Ω",
+   "weight": 7
+  },
+  {
+   "text": "\n🧑🏻‍❤️‍💋‍🧑🏼❤️あᎠ☺️‎",
+   "weight": 13
+  },
+  {
+   "text": "कあ‎🀄☺️😀👨‍👩‍👧‍👦️️",
+   "weight": 15
+  },
+  {
+   "text": "#️⃣ب☺️🇺🇸1⃣я‍̀",
+   "weight": 12
+  },
+  {
+   "text": "ำ\n‪éა™☺👨‍👩‍👧‍👦ß#️⃣🏳️‍🌈",
+   "weight": 17
+  },
+  {
+   "text": "ि©𝔸é​",
+   "weight": 7
+  },
+  {
+   "text": "ñ☺️𝔸 \n가あ😀あ👨‍👩‍👧‍👦′",
+   "weight": 18
+  },
+  {
+   "text": "̀ก",
+   "weight": 2
+  },
+  {
+   "text": "‪© ©🧑🏻‍❤️‍💋‍🧑🏼漢กßßя",
+   "weight": 15
+  },
+  {
+   "text": "Ꭰ⁦漢❤️ა⁦‼🀄ि☺️",
+   "weight": 18
+  },
+  {
+   "text": "िZ⁦—👍🏽",
+   "weight": 7
+  },
+  {
+   "text": "′🧑🏻‍❤️‍💋‍🧑🏼⁦#️⃣️​ ️aa🇯🇵",
+   "weight": 17
+  },
+  {
+   "text": "é©กñ—ა",
+   "weight": 7
+  },
+  {
+   "text": "ñ#️⃣😀ب👍🏽‎Zि🇯🇵ำ1⃣",
+   "weight": 17
+  },
+  {
+   "text": "©שำ‼‼🇯🇵ᄀაᎠ",
+   "weight": 15
+  },
+  {
+   "text": "🧑🏻‍❤️‍💋‍🧑🏼ب‼𝔸©®ñ#️⃣",
+   "weight": 14
+  },
+  {
+   "text": "̀",
+   "weight": 1
+  },
+  {
+   "text": "ა",
+   "weight": 1
+  },
+  {
+   "text": "🧑🏻‍❤️‍💋‍🧑🏼",
+   "weight": 2
+  },
+  {
+   "text": "ᄀ",
+   "weight": 2
+  },
+  {
+   "text": "é™\nש​️ñ🇺🇸‼",
+   "weight": 13
+  },
+  {
+   "text": "‼",
+   "weight": 2
+  },
+  {
+   "text": "′⁦яéあ′ש",
+   "weight": 9
+  },
+  {
+   "text": "⁦‍❤️‪🧑🏻‍❤️‍💋‍🧑🏼#️⃣Z",
+   "weight": 12
+  },
+  {
+   "text": "Ωañ🇯🇵ि⁦a",
+   "weight": 9
+  },
+  {
+   "text": "é",
+   "weight": 1
+  },
+  {
+   "text": "™👨‍👩‍👧‍👦",
+   "weight": 4
+  },
+  {
+   "text": "🏴󠁧󠁢󠁥󠁮󠁧󠁿1⃣​ำé‪שᎠñ",
+   "weight": 13
+  },
+  {
+   "text": "̀აéZᎠ️🇯🇵क👨‍👩‍👧‍👦☺️",
+   "weight": 15
+  },
+  {
+   "text": "👍🏽🀄👍🏽®აя🏳️‍🌈🇺🇸é‍️",
+   "weight": 18
+  },
+  {
+   "text": "®😀Ꭰ",
+   "weight": 6
+  },
+  {
+   "text": "क‼😀❤️क‍🏴󠁧󠁢󠁥󠁮󠁧󠁿कש",
+   "weight": 13
+  },
+  {
+   "text": "🇺🇸",
+   "weight": 2
+  },
+  {
+   "text": "𝔸\ǹ가",
+   "weight": 6
+  },
+  {
+   "text": "я 🀄",
+   "weight": 4
+  },
+  {
+   "text": "❤️ก❤️🏳️‍🌈‪​Z‼—™👨‍👩‍👧‍👦",
+   "weight": 18
+  },
+  {
+   "text": "ᎠᎠبé\nΩ ‍̀☺👍🏽Z",
+   "weight": 16
+  },
+  {
+   "text": "שש",
+   "weight": 2
+  },
+  {
+   "text": "©👍🏽",
+   "weight": 4
+  },
+  {
+   "text": "‪ა‍‼ש",
+   "weight": 7
+  },
+  {
+   "text": "ა",
+   "weight": 1
+  },
+  {
+   "text": "ß🧑🏻‍❤️‍💋‍🧑🏼ก🏴󠁧󠁢󠁥󠁮󠁧󠁿aé️",
+   "weight": 10
+  },
+  {
+   "text": "👨‍👩‍👧‍👦ำx\n🀄‼̀",
+   "weight": 10
+  },
+  {
+   "text": "\n\né1⃣ა☺ß™ა",
+   "weight": 12
+  },
+  {
+   "text": "я™☺‎𝔸️가🇺🇸😀☺™",
+   "weight": 21
+  },
+  {
+   "text": "👍🏽ש😀☺️é ि🀄☺️",
+   "weight": 14
+  },
+  {
+   "text": "—",
+   "weight": 1
+  },
+  {
+   "text": "ñ©❤️™漢🇺🇸1⃣ñZिक",
+   "weight": 17
+  },
+  {
+   "text": "#️⃣‍☺🇯🇵⁦‍é❤️",
+   "weight": 13
+  },
+  {
+   "text": "🏳️‍🌈👍🏽̀☺️🏳️‍🌈‍éक漢",
+   "weight": 14
+  },
+  {
+   "text": "🇺🇸Z‼a®̀′🇯🇵กᄀ",
+   "weight": 15
+  },
+  {
+   "text": "‍©#️⃣👍🏽❤️‪‼®🇺🇸ß̀",
+   "weight": 19
+  },
+  {
+   "text": "ि🀄™क漢",
+   "weight": 8
+  },
+  {
+   "text": "®™가#️⃣…☺\n🏳️‍🌈‼\n",
+   "weight": 18
+  },
+  {
+   "text": "Ꭰñ漢️",
+   "weight": 7
+  },
+  {
+   "text": "กa𝔸가Z′☺️",
+   "weight": 10
+  },
+  {
+   "text": "̀🏳️‍🌈Ω©️‼‎👍🏽ש🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+   "weight": 15
+  },
+  {
+   "text": "☺️‍ำñßก",
+   "weight": 7
+  },
+  {
+   "text": "😀🏴󠁧󠁢󠁥󠁮󠁧󠁿Z𝔸🏳️‍🌈👍🏽a#️⃣ß漢é",
+   "weight": 18
+  },
+  {
+   "text": "‼",
+   "weight": 2
+  },
+  {
+   "text": "Ꭰ‍ß©🏴󠁧󠁢󠁥󠁮󠁧󠁿Ꭰ\n​é",
+   "weight": 13
+  },
+  {
+   "text": "िกि漢☺𝔸",
+   "weight": 9
+  },
+  {
+   "text": "𝔸️👨‍👩‍👧‍👦",
+   "weight": 6
+  },
+  {
+   "text": "‪🏳️‍🌈©🧑🏻‍❤️‍💋‍🧑🏼",
+   "weight": 8
+  },
+  {
+   "text": "\n漢שΩ🏳️‍🌈⁦Ꭰ",
+   "weight": 11
+  },
+  {
+   "text": "🧑🏻‍❤️‍💋‍🧑🏼é‼🇺🇸—🏴󠁧󠁢󠁥󠁮󠁧󠁿®ß👍🏽",
+   "weight": 15
+  },
+  {
+   "text": "🏳️‍🌈❤️",
+   "weight": 4
+  },
+  {
+   "text": "漢ᄀ🇯🇵👍🏽🀄—👍🏽",
+   "weight": 13
+  },
+  {
+   "text": "ש🏳️‍🌈ب🏴󠁧󠁢󠁥󠁮󠁧󠁿𝔸ß",
+   "weight": 9
+  },
+  {
+   "text": "️̀Ꭰ̀—‍가",
+   "weight": 10
+  },
+  {
+   "text": "ა",
+   "weight": 1
+  },
+  {
+   "text": "ß#️⃣я",
+   "weight": 4
+  },
+  {
+   "text": "️#️⃣…あ",
+   "weight": 8
+  },
+  {
+   "text": "#️⃣",
+   "weight": 2
+  },
+  {
+   "text": "🀄🀄‪©",
+   "weight": 8
+  },
+  {
+   "text": "éé",
+   "weight": 2
+  },
+  {
+   "text": "Ω",
+   "weight": 1
+  },
+  {
+   "text": " Ω‍Z☺̀",
+   "weight": 7
+  },
+  {
+   "text": "☺️aก👍🏽🀄​‪Ꭰ가é",
+   "weight": 16
+  },
+  {
+   "text": "‼Ꭰ̀שำ1⃣🇺🇸",
+   "weight": 11
+  },
+  {
+   "text": "ñя™©❤️ß̀—ᄀ",
+   "weight": 13
+  },
+  {
+   "text": "a#️⃣ก🧑🏻‍❤️‍💋‍🧑🏼a☺️ა",
+   "weight": 10
+  },
+  {
+   "text": "☺é𝔸ำ⁦❤️",
+   "weight": 10
+  },
+  {
+   "text": "🀄ש👨‍👩‍👧‍👦#️⃣‎ᄀ ☺ 🇯🇵",
+   "weight": 17
+  },
+  {
+   "text": "🇺🇸Z🧑🏻‍❤️‍💋‍🧑🏼",
+   "weight": 5
+  },
+  {
+   "text": "‍ำ′بש®̀ ′😀\nש",
+   "weight": 14
+  },
+  {
+   "text": "é",
+   "weight": 1
+  },
+  {
+   "text": "\n",
+   "weight": 1
+  },
+  {
+   "text": "©ש",
+   "weight": 3
+  },
+  {
+   "text": "Z",
+   "weight": 1
+  },
+  {
+   "text": "′ि️\né\nяa☺️",
+   "weight": 11
+  },
+  {
+   "text": "❤️",
+   "weight": 2
+  },
+  {
+   "text": "é🀄Z🇯🇵ש",
+   "weight": 7
+  },
+  {
+   "text": "𝔸",
+   "weight": 2
+  },
+  {
+   "text": "‍©👍🏽🏳️‍🌈👨‍👩‍👧‍👦™aש🇺🇸あΩ",
+   "weight": 18
+  },
+  {
+   "text": "😀🇯🇵क",
+   "weight": 5
+  },
+  {
+   "text": "☺️я🏴󠁧󠁢󠁥󠁮󠁧󠁿é′x",
+   "weight": 8
+  },
+  {
+   "text": "…Ꭰ\n",
+   "weight": 5
+  },
+  {
+   "text": "Z ",
+   "weight": 2
+  },
+  {
+   "text": "©️′👨‍👩‍👧‍👦कب𝔸🏴󠁧󠁢󠁥󠁮󠁧󠁿⁦ßx漢",
+   "weight": 17
+  },
+  {
+   "text": "x⁦",
+   "weight": 3
+  },
+  {
+   "text": "‎가ᄀ🀄Ω©ب🇺🇸🏳️‍🌈",
+   "weight": 16
+  },
+  {
+   "text": "‍ñ​가",
+   "weight": 5
+  },
+  {
+   "text": "👍🏽ß☺️👍🏽™😀ñ👨‍👩‍👧‍👦",
+   "weight": 14
+  },
+  {
+   "text": "☺️🀄שب",
+   "weight": 6
+  },
+  {
+   "text": "🇯🇵xあΩ′ßक🀄ש",
+   "weight": 12
+  },
+  {
+   "text": "️⁦é…é",
+   "weight": 8
+  },
+  {
+   "text": "☺​",
+   "weight": 3
+  },
+  {
+   "text": "👨‍👩‍👧‍👦कxب—",
+   "weight": 6
+  },
+  {
+   "text": "🏴󠁧󠁢󠁥󠁮󠁧󠁿漢🇯🇵a⁦ก\nZ‎",
+   "weight": 14
+  },
+  {
+   "text": "🏴󠁧󠁢󠁥󠁮󠁧󠁿👍🏽🇯🇵™′🧑🏻‍❤️‍💋‍🧑🏼‎‪",
+   "weight": 15
+  },
+  {
+   "text": "🇯🇵‎aя​",
+   "weight": 7
+  },
+  {
+   "text": "☺‍‍1⃣🇺🇸あ̀\n \n",
+   "weight": 14
+  },
+  {
+   "text": "\n‪…🏳️‍🌈",
+   "weight": 7
+  },
+  {
+   "text": "ि️क",
+   "weight": 4
+  },
+  {
+   "text": "™‪Z❤️…漢🏴󠁧󠁢󠁥󠁮󠁧󠁿éᎠ🀄⁦あ",
+   "weight": 22
+  },
+  {
+   "text": "🇯🇵ำaᄀß🏳️‍🌈აำ⁦…",
+   "weight": 15
+  },
+  {
+   "text": "\nñ1⃣x가🇺🇸é​❤️‼",
+   "weight": 15
+  },
+  {
+   "text": "…̀x—‎",
+   "weight": 7
+  },
+  {
+   "text": "©👍🏽®🏳️‍🌈☺️ა®‍™",
+   "weight": 13
+  },
+  {
+   "text": "Ꭰ🏴󠁧󠁢󠁥󠁮󠁧󠁿漢️—",
+   "weight": 9
+  },
+  {
+   "text": "‎가aaשაᎠ​가я",
+   "weight": 14
+  },
+  {
+   "text": "☺🇯🇵ำ漢̀ა☺©가",
+   "weight": 15
+  },
+  {
+   "text": "😀xa あ❤️ß☺️😀ำ",
+   "weight": 15
+  },
+  {
+   "text": "ש ა",
+   "weight": 3
+  },
+  {
+   "text": "🀄가🀄あ😀‍ि",
+   "weight": 12
+  },
+  {
+   "text": "🏳️‍🌈ñبΩ😀🏴󠁧󠁢󠁥󠁮󠁧󠁿ि🏳️‍🌈🧑🏻‍❤️‍💋‍🧑🏼가",
+   "weight": 16
+  },
+  {
+   "text": "à",
+   "weight": 1
+  },
+  {
+   "text": "🧑🏻‍❤️‍💋‍🧑🏼ᄀ—",
+   "weight": 5
+  },
+  {
+   "text": "‪👨‍👩‍👧‍👦",
+   "weight": 4
+  },
+  {
+   "text": "ᄀ‪яñำ",
+   "weight": 7
+  },
+  {
+   "text": "я",
+   "weight": 1
+  },
+  {
+   "text": "‪👨‍👩‍👧‍👦漢Ω🧑🏻‍❤️‍💋‍🧑🏼😀я‍ñ🧑🏻‍❤️‍💋‍🧑🏼ᄀ",
+   "weight": 18
+  },
+  {
+   "text": " 漢é",
+   "weight": 4
+  },
+  {
+   "text": "️é™ำ®😀️🇺🇸‼",
+   "weight": 14
+  },
+  {
+   "text": "🇺🇸",
+   "weight": 2
+  },
+  {
+   "text": "🀄éשяΩяა​éש",
+   "weight": 11
+  },
+  {
+   "text": "❤️️ a…x👨‍👩‍👧‍👦 ‎",
+   "weight": 14
+  },
+  {
+   "text": "❤️ΩᎠᎠ🧑🏻‍❤️‍💋‍🧑🏼🏳️‍🌈بx☺️🇺🇸ᄀ🇺🇸",
+   "weight": 21
+  },
+  {
+   "text": "❤️❤️‍‍ñำΩ…‪",
+   "weight": 13
+  },
+  {
+   "text": "あ🏳️‍🌈가Z𝔸\né​ש‼𝔸",
+   "weight": 17
+  },
+  {
+   "text": "Ω🏳️‍🌈აé‪क",
+   "weight": 8
+  },
+  {
+   "text": "я\n…",
+   "weight": 4
+  },
+  {
+   "text": "❤️é",
+   "weight": 3
+  },
+  {
+   "text": "漢🏳️‍🌈—я⁦🇺🇸🇯🇵′שñ",
+   "weight": 15
+  },
+  {
+   "text": "🀄가aя",
+   "weight": 6
+  },
+  {
+   "text": "⁦あñà′#️⃣a",
+   "weight": 10
+  },
+  {
+   "text": "あé🧑🏻‍❤️‍💋‍🧑🏼Z1⃣😀",
+   "weight": 10
+  },
+  {
+   "text": "ب😀⁦…❤️",
+   "weight": 9
+  },
+  {
+   "text": "क‍⁦®𝔸©𝔸Ꭰ…🀄ñ",
+   "weight": 19
+  },
+  {
+   "text": "1⃣😀😀1⃣",
+   "weight": 8
+  },
+  {
+   "text": "აΩ…가☺я⁦‎",
+   "weight": 13
+  },
+  {
+   "text": "𝔸©Ꭰ🀄",
+   "weight": 8
+  },
+  {
+   "text": "Z‍\n®я",
+   "weight": 6
+  },
+  {
+   "text": "ᄀ⁦",
+   "weight": 4
+  },
+  {
+   "text": "🏳️‍🌈",
+   "weight": 2
+  },
+  {
+   "text": "я🏴󠁧󠁢󠁥󠁮󠁧󠁿☺a⁦𝔸®‍漢é🀄",
+   "weight": 18
+  },
+  {
+   "text": "漢ñำ‍®®",
+   "weight": 9
+  },
+  {
+   "text": "🏴󠁧󠁢󠁥󠁮󠁧󠁿éx⁦Z漢é🇯🇵⁦☺ب",
+   "weight": 17
+  },
+  {
+   "text": "あéب🇯🇵️ก☺️",
+   "weight": 11
+  },
+  {
+   "text": "⁦′🇺🇸®",
+   "weight": 7
+  },
+  {
+   "text": "ᄀשß#️⃣िあß",
+   "weight": 10
+  },
+  {
+   "text": "a‼‼👨‍👩‍👧‍👦ZᎠ",
+   "weight": 10
+  },
+  {
+   "text": "Ꭰᄀ 𝔸🀄क",
+   "weight": 10
+  },
+  {
+   "text": "‪क😀𝔸",
+   "weight": 7
+  },
+  {
+   "text": "⁦ ☺️ำ̀🏴󠁧󠁢󠁥󠁮󠁧󠁿a",
+   "weight": 10
+  },
+  {
+   "text": "©🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+   "weight": 4
+  },
+  {
+   "text": "🇺🇸#️⃣ა™𝔸̀…",
+   "weight": 12
+  },
+  {
+   "text": "‍❤️🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+   "weight": 5
+  },
+  {
+   "text": "🇺🇸#️⃣™1⃣",
+   "weight": 8
+  },
+  {
+   "text": "…éΩ‪—©©®ש",
+   "weight": 14
+  },
+  {
+   "text": "я가′",
+   "weight": 4
+  },
+  {
+   "text": "☺️—′🇯🇵🇺🇸‼ก🇯🇵️",
+   "weight": 15
+  },
+  {
+   "text": "🏳️‍🌈ñა👍🏽️🏴󠁧󠁢󠁥󠁮󠁧󠁿ა🧑🏻‍❤️‍💋‍🧑🏼̀…",
+   "weight": 16
+  },
+  {
+   "text": "1⃣",
+   "weight": 2
+  },
+  {
+   "text": "🧑🏻‍❤️‍💋‍🧑🏼ß\n가",
+   "weight": 6
+  },
+  {
+   "text": "  …#️⃣éZ",
+   "weight": 8
+  },
+  {
+   "text": "ᄀ🇯🇵©a⁦😀🇺🇸ก​©漢",
+   "weight": 19
+  },
+  {
+   "text": "ñΩ⁦🇯🇵#️⃣👍🏽1⃣",
+   "weight": 12
+  },
+  {
+   "text": "′⁦ß❤️",
+   "weight": 6
+  },
+  {
+   "text": "กñあب…x",
+   "weight": 8
+  },
+  {
+   "text": "ि‼ש",
+   "weight": 4
+  },
+  {
+   "text": "x️❤️Ꭰำि",
+   "weight": 9
+  },
+  {
+   "text": "™𝔸Z☺️̀",
+   "weight": 8
+  },
+  {
+   "text": "éשé🇺🇸′​Ω ",
+   "weight": 9
+  },
+  {
+   "text": "©ि️ß🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+   "weight": 8
+  },
+  {
+   "text": "ßß🏴󠁧󠁢󠁥󠁮󠁧󠁿שำZ‍❤️🏳️‍🌈가☺ب",
+   "weight": 17
+  },
+  {
+   "text": "❤️😀️‎Ω\n",
+   "weight": 8
+  },
+  {
+   "text": "🀄aя👨‍👩‍👧‍👦‎☺🧑🏻‍❤️‍💋‍🧑🏼️‍👨‍👩‍👧‍👦",
+   "weight": 17
+  },
+  {
+   "text": "©🇯🇵\nあ⁦™‎ि…",
+   "weight": 16
+  },
+  {
+   "text": "क®®☺️漢☺Ω‼a☺️ ",
+   "weight": 18
+  },
+  {
+   "text": " 가Ꭰß©",
+   "weight": 8
+  },
+  {
+   "text": "#️⃣กำ",
+   "weight": 4
+  },
+  {
+   "text": "️Ω",
+   "weight": 3
+  },
+  {
+   "text": "Ωำ‼",
+   "weight": 4
+  },
+  {
+   "text": "©…",
+   "weight": 4
+  },
+  {
+   "text": "ñΩกำ🧑🏻‍❤️‍💋‍🧑🏼ß\n",
+   "weight": 8
+  },
+  {
+   "text": "‪Zب☺👍🏽🇺🇸",
+   "weight": 10
+  },
+  {
+   "text": " x′🇯🇵あ",
+   "weight": 7
+  },
+  {
+   "text": "ßΩ🧑🏻‍❤️‍💋‍🧑🏼🏳️‍🌈…ß🏴󠁧󠁢󠁥󠁮󠁧󠁿あᄀ",
+   "weight": 15
+  },
+  {
+   "text": "é🏴󠁧󠁢󠁥󠁮󠁧󠁿‼—Z\n ′ب‎‪",
+   "weight": 15
+  },
+  {
+   "text": "©x☺️‎🏳️‍🌈®აำñ‍😀",
+   "weight": 17
+  },
+  {
+   "text": "שß😀 é1⃣ა👍🏽#️⃣x",
+   "weight": 14
+  },
+  {
+   "text": "aéあ☺שำ𝔸",
+   "weight": 10
+  },
+  {
+   "text": "​a🇺🇸👍🏽☺️",
+   "weight": 8
+  },
+  {
+   "text": "𝔸™☺ß☺️👍🏽🏴󠁧󠁢󠁥󠁮󠁧󠁿ب® ",
+   "weight": 17
+  },
+  {
+   "text": "‪‪⁦‪ᄀ​é©𝔸ि1⃣❤️",
+   "weight": 21
+  },
+  {
+   "text": "🀄​ x\néaि",
+   "weight": 9
+  },
+  {
+   "text": "#️⃣‼❤️яिि",
+   "weight": 9
+  },
+  {
+   "text": "‪̀™a",
+   "weight": 6
+  },
+  {
+   "text": "ᄀ",
+   "weight": 2
+  },
+  {
+   "text": "🀄🇺🇸漢é🀄🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+   "weight": 11
+  },
+  {
+   "text": "…שaé⁦x",
+   "weight": 8
+  },
+  {
+   "text": "‎",
+   "weight": 2
+  },
+  {
+   "text": "ि가ก…я′̀",
+   "weight": 9
+  },
+  {
+   "text": "Ωำñ‼…",
+   "weight": 7
+  },
+  {
+   "text": "🏴󠁧󠁢󠁥󠁮󠁧󠁿⁦",
+   "weight": 4
+  },
+  {
+   "text": "‍xéक🇺🇸",
+   "weight": 6
+  },
+  {
+   "text": "̀𝔸1⃣☺️ᄀ☺ñ‎🀄…®가",
+   "weight": 22
+  },
+  {
+   "text": "🧑🏻‍❤️‍💋‍🧑🏼❤️",
+   "weight": 4
+  },
+  {
+   "text": " ",
+   "weight": 1
+  },
+  {
+   "text": "️بZ⁦—",
+   "weight": 7
+  },
+  {
+   "text": "a—‪©️🏳️‍🌈🀄ᄀक🀄я❤️",
+   "weight": 18
+  },
+  {
+   "text": "©ש𝔸",
+   "weight": 5
+  },
+  {
+   "text": "🏳️‍🌈#️⃣❤️\nᎠ☺️🧑🏻‍❤️‍💋‍🧑🏼",
+   "weight": 13
+  },
+  {
+   "text": "👍🏽̀가ก#️⃣",
+   "weight": 8
+  },
+  {
+   "text": "#️⃣가Z😀",
+   "weight": 7
+  },
+  {
+   "text": "️",
+   "weight": 2
+  },
+  {
+   "text": "🇺🇸′",
+   "weight": 3
+  },
+  {
+   "text": "🇯🇵",
+   "weight": 2
+  },
+  {
+   "text": "👍🏽\n \n‪—Zx",
+   "weight": 10
+  },
+  {
+   "text": "ب—",
+   "weight": 2
+  },
+  {
+   "text": "a",
+   "weight": 1
+  },
+  {
+   "text": "بกßა‍\né‼ب",
+   "weight": 10
+  },
+  {
+   "text": "🇺🇸…ñ🀄🀄‍☺️🏳️‍🌈😀بあΩ",
+   "weight": 17
+  },
+  {
+   "text": "ßé☺⁦🧑🏻‍❤️‍💋‍🧑🏼— Ω👨‍👩‍👧‍👦あ🧑🏻‍❤️‍💋‍🧑🏼​",
+   "weight": 18
+  },
+  {
+   "text": "☺🀄‪漢‎🏴󠁧󠁢󠁥󠁮󠁧󠁿#️⃣1⃣",
+   "weight": 16
+  },
+  {
+   "text": "あ☺é",
+   "weight": 5
+  },
+  {
+   "text": "‼®©ß—👨‍👩‍👧‍👦—აñ‼漢",
+   "weight": 17
+  },
+  {
+   "text": "aᄀก🏴󠁧󠁢󠁥󠁮󠁧󠁿é🀄яΩ️",
+   "weight": 13
+  },
+  {
+   "text": "я",
+   "weight": 1
+  },
+  {
+   "text": "a⁦′가ა—ก🀄‎가яñ",
+   "weight": 17
+  },
+  {
+   "text": "🧑🏻‍❤️‍💋‍🧑🏼𝔸1⃣⁦ب🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+   "weight": 11
+  },
+  {
+   "text": "#️⃣—®ßß®1⃣ก… ‎\n",
+   "weight": 18
+  },
+  {
+   "text": "あ®̀ि‎😀क🏴󠁧󠁢󠁥󠁮󠁧󠁿あ",
+   "weight": 15
+  },
+  {
+   "text": "بx1⃣😀",
+   "weight": 6
+  },
+  {
+   "text": "漢#️⃣",
+   "weight": 4
+  },
+  {
+   "text": "ñ1⃣☺️​é‎®🧑🏻‍❤️‍💋‍🧑🏼…🏳️‍🌈1⃣ำ",
+   "weight": 20
+  },
+  {
+   "text": "🇺🇸Ω©",
+   "weight": 5
+  },
+  {
+   "text": "̀가ก1⃣1⃣ำ…é😀‼",
+   "weight": 16
+  },
+  {
+   "text": "🇯🇵🀄1⃣xᎠ🀄ก☺a",
+   "weight": 15
+  },
+  {
+   "text": "ำაि❤️#️⃣xあ\n′🀄′",
+   "weight": 15
+  },
+  {
+   "text": "​x1⃣\nᄀ1⃣🧑🏻‍❤️‍💋‍🧑🏼🏴󠁧󠁢󠁥󠁮󠁧󠁿가",
+   "weight": 15
+  },
+  {
+   "text": "🇯🇵Z🏴󠁧󠁢󠁥󠁮󠁧󠁿🧑🏻‍❤️‍💋‍🧑🏼👍🏽™‎𝔸",
+   "weight": 15
+  },
+  {
+   "text": "😀—Ω",
+   "weight": 4
+  },
+  {
+   "text": "‪ ",
+   "weight": 3
+  },
+  {
+   "text": "😀☺",
+   "weight": 4
+  },
+  {
+   "text": "я̀ب️ש®",
+   "weight": 8
+  },
+  {
+   "text": "®😀\n",
+   "weight": 5
+  },
+  {
+   "text": "™′é가ᄀяß❤️ำ漢",
+   "weight": 15
+  },
+  {
+   "text": "ᄀำß",
+   "weight": 4
+  },
+  {
+   "text": "𝔸क☺️ß⁦☺️🏴󠁧󠁢󠁥󠁮󠁧󠁿️ñ",
+   "weight": 15
+  },
+  {
+   "text": "…̀❤️🏳️‍🌈™®🏳️‍🌈ب𝔸❤️Z",
+   "weight": 19
+  },
+  {
+   "text": "🇯🇵漢1⃣漢′🏳️‍🌈‍ß—🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+   "weight": 16
+  },
+  {
+   "text": "☺1⃣ำ️️é😀가",
+   "weight": 14
+  },
+  {
+   "text": "ñ☺😀ñ—",
+   "weight": 7
+  },
+  {
+   "text": "🇺🇸🧑🏻‍❤️‍💋‍🧑🏼ა漢🏳️‍🌈©",
+   "weight": 11
+  },
+  {
+   "text": "👨‍👩‍👧‍👦® ",
+   "weight": 5
+  },
+  {
+   "text": "Z̀…1⃣漢שก\n🏴󠁧󠁢󠁥󠁮󠁧󠁿𝔸",
+   "weight": 15
+  },
+  {
+   "text": "1⃣ß‎🀄🏴󠁧󠁢󠁥󠁮󠁧󠁿я™ñ🇯🇵가",
+   "weight": 17
+  },
+  {
+   "text": "️ำ⁦🀄̀Ω☺️ก",
+   "weight": 12
+  },
+  {
+   "text": "éΩ​​漢ა🏳️‍🌈",
+   "weight": 9
+  },
+  {
+   "text": "🇺🇸‍Ꭰა🧑🏻‍❤️‍💋‍🧑🏼🀄‍",
+   "weight": 11
+  },
+  {
+   "text": "👍🏽漢☺️a🀄",
+   "weight": 9
+  },
+  {
+   "text": "漢❤️🇺🇸#️⃣👍🏽#️⃣ก🧑🏻‍❤️‍💋‍🧑🏼क′Z",
+   "weight": 18
+  },
+  {
+   "text": "🀄❤️🏴󠁧󠁢󠁥󠁮󠁧󠁿™​🏳️‍🌈\n‎a",
+   "weight": 15
+  },
+  {
+   "text": "̀ß🏳️‍🌈🇯🇵…Ꭰ",
+   "weight": 10
+  },
+  {
+   "text": " ‍あ𝔸ß\n\nxé",
+   "weight": 11
+  },
+  {
+   "text": "🀄‎é‍",
+   "weight": 6
+  },
+  {
+   "text": "漢‪",
+   "weight": 4
+  },
+  {
+   "text": "ש😀あ👍🏽‼ب ",
+   "weight": 11
+  },
+  {
+   "text": "漢🇯🇵‎🇯🇵",
+   "weight": 8
+  },
+  {
+   "text": "ש™Zაა🧑🏻‍❤️‍💋‍🧑🏼",
+   "weight": 8
+  },
+  {
+   "text": "שñ̀あZ‪",
+   "weight": 8
+  },
+  {
+   "text": "აя̀′აñ𝔸🧑🏻‍❤️‍💋‍🧑🏼",
+   "weight": 10
+  },
+  {
+   "text": "aก❤️‼🧑🏻‍❤️‍💋‍🧑🏼Z☺️🀄—🀄",
+   "weight": 16
+  },
+  {
+   "text": "Zำ©я‍я👨‍👩‍👧‍👦🀄\n‪🀄",
+   "weight": 16
+  },
+  {
+   "text": "❤️漢🏴󠁧󠁢󠁥󠁮󠁧󠁿#️⃣©ำa🏳️‍🌈aΩ🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+   "weight": 18
+  },
+  {
+   "text": "\nب🀄ñ®️ำ",
+   "weight": 8
+  },
+  {
+   "text": "1⃣بक",
+   "weight": 4
+  },
+  {
+   "text": "🏴󠁧󠁢󠁥󠁮󠁧󠁿 ☺️…Ꭰ©‼ำ™",
+   "weight": 16
+  },
+  {
+   "text": "‪​#️⃣",
+   "weight": 5
+  },
+  {
+   "text": "🇺🇸",
+   "weight": 2
+  },
+  {
+   "text": "‍ำ🧑🏻‍❤️‍💋‍🧑🏼xя🏴󠁧󠁢󠁥󠁮󠁧󠁿…",
+   "weight": 10
+  },
+  {
+   "text": "😀🏴󠁧󠁢󠁥󠁮󠁧󠁿☺️…1⃣",
+   "weight": 10
+  },
+  {
+   "text": "é\nΩ🏳️‍🌈Ω‍®",
+   "weight": 9
+  },
+  {
+   "text": "क☺️☺️‍​𝔸‼🇯🇵",
+   "weight": 13
+  },
+  {
+   "text": "‍™ำя‪👍🏽️あ",
+   "weight": 13
+  },
+  {
+   "text": "☺☺👍🏽🇯🇵क🏳️‍🌈ب",
+   "weight": 12
+  },
+  {
+   "text": "—\n‼☺️añ",
+   "weight": 8
+  },
+  {
+   "text": "👍🏽🇯🇵ა",
+   "weight": 5
+  },
+  {
+   "text": "Z",
+   "weight": 1
+  },
+  {
+   "text": "ა😀🀄a‼👨‍👩‍👧‍👦",
+   "weight": 10
+  },
+  {
+   "text": "Ꭰ̀a🏳️‍🌈ำ🏳️‍🌈☺éé⁦a☺️",
+   "weight": 18
+  },
+  {
+   "text": "😀™ب1⃣가🇯🇵ß‪é",
+   "weight": 15
+  },
+  {
+   "text": "ა👨‍👩‍👧‍👦‼a1⃣©🇯🇵🏴󠁧󠁢󠁥󠁮󠁧󠁿Z",
+   "weight": 15
+  },
+  {
+   "text": "😀ñำ™ש",
+   "weight": 7
+  },
+  {
+   "text": "ß👨‍👩‍👧‍👦​…ñ",
+   "weight": 7
+  },
+  {
+   "text": "…🧑🏻‍❤️‍💋‍🧑🏼❤️🇯🇵☺️xก",
+   "weight": 12
+  },
+  {
+   "text": "𝔸⁦🧑🏻‍❤️‍💋‍🧑🏼̀漢",
+   "weight": 9
+  },
+  {
+   "text": "1⃣🇯🇵Ꭰ🏴󠁧󠁢󠁥󠁮󠁧󠁿😀",
+   "weight": 10
+  },
+  {
+   "text": "שx#️⃣​#️⃣ ",
+   "weight": 8
+  },
+  {
+   "text": "‍ש",
+   "weight": 2
+  },
+  {
+   "text": "‍#️⃣\n☺가ß👍🏽\n",
+   "weight": 12
+  },
+  {
+   "text": "ßب🧑🏻‍❤️‍💋‍🧑🏼′あب‪",
+   "weight": 10
+  },
+  {
+   "text": "éिب‍é🇺🇸",
+   "weight": 7
+  },
+  {
+   "text": "漢कΩ​ა😀—#️⃣#️⃣Ꭰשあ",
+   "weight": 18
+  },
+  {
+   "text": "‼a…ßა—#️⃣̀®🀄",
+   "weight": 15
+  },
+  {
+   "text": "a🇯🇵👍🏽❤️漢🇺🇸⁦",
+   "weight": 13
+  },
+  {
+   "text": "‪👍🏽あ—#️⃣🏳️‍🌈",
+   "weight": 11
+  },
+  {
+   "text": "가 🀄🇯🇵—가‪𝔸#️⃣",
+   "weight": 16
+  },
+  {
+   "text": "🏳️‍🌈",
+   "weight": 2
+  },
+  {
+   "text": "Ꭰकिש",
+   "weight": 5
+  },
+  {
+   "text": "ำᎠ‍𝔸̀☺️",
+   "weight": 9
+  },
+  {
+   "text": "🇺🇸ßñ‍®⁦👍🏽",
+   "weight": 11
+  },
+  {
+   "text": "​ΩZ̀🏴󠁧󠁢󠁥󠁮󠁧󠁿\nกΩ",
+   "weight": 9
+  },
+  {
+   "text": "′❤️1⃣ำ ̀िำ é′ß",
+   "weight": 14
+  },
+  {
+   "text": "é\n🏳️‍🌈𝔸a❤️Z🏴󠁧󠁢󠁥󠁮󠁧󠁿éΩ©😀",
+   "weight": 18
+  },
+  {
+   "text": "🇯🇵Ꭰ̀éაक🧑🏻‍❤️‍💋‍🧑🏼Ω가🇺🇸☺️",
+   "weight": 17
+  },
+  {
+   "text": "é️é",
+   "weight": 4
+  },
+  {
+   "text": "가éa\nبñب🏴󠁧󠁢󠁥󠁮󠁧󠁿xकก",
+   "weight": 13
+  },
+  {
+   "text": "ა👍🏽िა…—漢بب",
+   "weight": 12
+  },
+  {
+   "text": "x™ש​",
+   "weight": 5
+  },
+  {
+   "text": "क#️⃣️☺️\nש",
+   "weight": 9
+  },
+  {
+   "text": "\n#️⃣ßあßΩ™ΩᎠᄀ1⃣—",
+   "weight": 18
+  },
+  {
+   "text": "ि…❤️️‪ำ‎‎ि🏴󠁧󠁢󠁥󠁮󠁧󠁿️",
+   "weight": 19
+  },
+  {
+   "text": "🀄©Zب",
+   "weight": 6
+  },
+  {
+   "text": "™🏴󠁧󠁢󠁥󠁮󠁧󠁿가Ω🧑🏻‍❤️‍💋‍🧑🏼ש",
+   "weight": 10
+  },
+  {
+   "text": "️#️⃣ש…ب🀄漢",
+   "weight": 12
+  },
+  {
+   "text": "ᄀя⁦あé☺‼—яำა",
+   "weight": 16
+  },
+  {
+   "text": "🏴󠁧󠁢󠁥󠁮󠁧󠁿가ก\nΩ‼Ω🀄",
+   "weight": 12
+  },
+  {
+   "text": "漢®ب🇯🇵—ש",
+   "weight": 9
+  },
+  {
+   "text": "🀄®",
+   "weight": 4
+  },
+  {
+   "text": "აि",
+   "weight": 2
+  },
+  {
+   "text": "я😀é𝔸☺",
+   "weight": 8
+  },
+  {
+   "text": "ि",
+   "weight": 1
+  },
+  {
+   "text": "ᄀ🇯🇵‼",
+   "weight": 6
+  },
+  {
+   "text": "あ🇯🇵🇺🇸é가…😀Z​👨‍👩‍👧‍👦",
+   "weight": 17
+  },
+  {
+   "text": "ب👍🏽©⁦",
+   "weight": 7
+  },
+  {
+   "text": "❤️❤️",
+   "weight": 4
+  },
+  {
+   "text": "‪😀🧑🏻‍❤️‍💋‍🧑🏼⁦🧑🏻‍❤️‍💋‍🧑🏼",
+   "weight": 10
+  },
+  {
+   "text": "′❤️ა👨‍👩‍👧‍👦🏳️‍🌈🏳️‍🌈ำZ☺가",
+   "weight": 16
+  },
+  {
+   "text": "‪…🀄😀",
+   "weight": 8
+  },
+  {
+   "text": "я漢",
+   "weight": 3
+  },
+  {
+   "text": "‼™☺ש𝔸️​",
+   "weight": 12
+  },
+  {
+   "text": "é️x",
+   "weight": 4
+  },
+  {
+   "text": "éあ☺",
+   "weight": 5
+  },
+  {
+   "text": "ა#️⃣👨‍👩‍👧‍👦…ก️",
+   "weight": 10
+  },
+  {
+   "text": "…‎ß漢Z❤️𝔸कก\n🇺🇸",
+   "weight": 17
+  },
+  {
+   "text": "️Ω🀄#️⃣",
+   "weight": 7
+  },
+  {
+   "text": "가′क👨‍👩‍👧‍👦가",
+   "weight": 8
+  },
+  {
+   "text": "👨‍👩‍👧‍👦",
+   "weight": 2
+  },
+  {
+   "text": "é‼̀̀#️⃣",
+   "weight": 7
+  },
+  {
+   "text": "​🇺🇸🀄…1⃣Ꭰa‍‍🏴󠁧󠁢󠁥󠁮󠁧󠁿é가",
+   "weight": 19
+  },
+  {
+   "text": "‍\n🇺🇸®‼بΩ",
+   "weight": 10
+  },
+  {
+   "text": "̀☺‍ß",
+   "weight": 5
+  },
+  {
+   "text": "ᄀß…Ꭰあ🏴󠁧󠁢󠁥󠁮󠁧󠁿가",
+   "weight": 13
+  },
+  {
+   "text": "⁦☺🀄ᄀ𝔸🏴󠁧󠁢󠁥󠁮󠁧󠁿ำя‪กש",
+   "weight": 18
+  },
+  {
+   "text": "​é🇯🇵Ꭰ‪あ‍Ꭰ™",
+   "weight": 15
+  },
+  {
+   "text": "—",
+   "weight": 1
+  },
+  {
+   "text": "ა̀ñéß🇺🇸̀Ꭰ",
+   "weight": 10
+  },
+  {
+   "text": "☺️⁦ß🏳️‍🌈яΩ🇯🇵🀄🇺🇸™",
+   "weight": 17
+  },
+  {
+   "text": "Ω😀Ꭰक\nिა👍🏽क™",
+   "weight": 14
+  },
+  {
+   "text": "❤️©‍‪—′ก☺بש가\n",
+   "weight": 17
+  },
+  {
+   "text": "𝔸Ω🏳️‍🌈क‎⁦",
+   "weight": 10
+  },
+  {
+   "text": "ש™𝔸​™ñ",
+   "weight": 9
+  },
+  {
+   "text": "ñ™™®éب漢",
+   "weight": 11
+  },
+  {
+   "text": "…ᄀé—x🇯🇵®ა🏴󠁧󠁢󠁥󠁮󠁧󠁿🏳️‍🌈ñΩ",
+   "weight": 18
+  },
+  {
+   "text": "aაяกक⁦ZᎠ🧑🏻‍❤️‍💋‍🧑🏼",
+   "weight": 12
+  },
+  {
+   "text": "Ꭰ👨‍👩‍👧‍👦xéx™🧑🏻‍❤️‍💋‍🧑🏼",
+   "weight": 11
+  },
+  {
+   "text": "…☺️#️⃣⁦…—ب‼",
+   "weight": 14
+  },
+  {
+   "text": "🏳️‍🌈აa#️⃣ب®☺️漢",
+   "weight": 13
+  },
+  {
+   "text": "ა′ß1⃣Ꭰ",
+   "weight": 7
+  },
+  {
+   "text": "#️⃣x🧑🏻‍❤️‍💋‍🧑🏼𝔸☺ש👍🏽िé™",
+   "weight": 16
+  },
+  {
+   "text": "̀िx",
+   "weight": 3
+  },
+  {
+   "text": "⁦‍☺️ßשé‎яé❤️ำ",
+   "weight": 15
+  },
+  {
+   "text": "漢กᎠ̀‼❤️#️⃣🀄",
+   "weight": 14
+  },
+  {
+   "text": "가#️⃣‪ᄀبΩ𝔸가‍🇯🇵",
+   "weight": 17
+  },
+  {
+   "text": "👍🏽©",
+   "weight": 4
+  },
+  {
+   "text": "ب️Ωำ🧑🏻‍❤️‍💋‍🧑🏼️🏳️‍🌈​🏳️‍🌈🧑🏻‍❤️‍💋‍🧑🏼é…",
+   "weight": 19
+  },
+  {
+   "text": "აᄀ​ééé©👍🏽—",
+   "weight": 12
+  },
+  {
+   "text": "🏴󠁧󠁢󠁥󠁮󠁧󠁿ᄀΩ…Ω️👍🏽ि",
+   "weight": 13
+  },
+  {
+   "text": "—☺Z̀x—⁦",
+   "weight": 9
+  },
+  {
+   "text": "‍ᄀ©👍🏽क​",
+   "weight": 9
+  },
+  {
+   "text": "ำ𝔸…ß שß",
+   "weight": 9
+  },
+  {
+   "text": "☺️—éᄀ",
+   "weight": 6
+  },
+  {
+   "text": "…xकำ©#️⃣é#️⃣🇯🇵#️⃣👨‍👩‍👧‍👦",
+   "weight": 18
+  },
+  {
+   "text": "̀\n®",
+   "weight": 4
+  },
+  {
+   "text": "Ꭰ",
+   "weight": 2
+  },
+  {
+   "text": "ა​漢",
+   "weight": 4
+  },
+  {
+   "text": "🧑🏻‍❤️‍💋‍🧑🏼‍ა漢 🧑🏻‍❤️‍💋‍🧑🏼‼",
+   "weight": 11
+  },
+  {
+   "text": "⁦‎©⁦‼️",
+   "weight": 10
+  },
+  {
+   "text": "🇺🇸‎بกש❤️Zᄀ",
+   "weight": 12
+  },
+  {
+   "text": "👨‍👩‍👧‍👦©🏳️‍🌈ि🏴󠁧󠁢󠁥󠁮󠁧󠁿Ω🧑🏻‍❤️‍💋‍🧑🏼👍🏽",
+   "weight": 14
+  },
+  {
+   "text": "👨‍👩‍👧‍👦xé❤️𝔸☺1⃣ำ",
+   "weight": 13
+  },
+  {
+   "text": "′🀄あя️🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+   "weight": 10
+  },
+  {
+   "text": "‼ि",
+   "weight": 3
+  },
+  {
+   "text": "‪1⃣…😀®ᄀ‪🀄",
+   "weight": 16
+  },
+  {
+   "text": "®",
+   "weight": 2
+  },
+  {
+   "text": "☺👨‍👩‍👧‍👦🇺🇸ñ",
+   "weight": 7
+  },
+  {
+   "text": " क🀄👨‍👩‍👧‍👦ب̀éñ가—a",
+   "weight": 14
+  },
+  {
+   "text": "שé👍🏽🇺🇸𝔸Z©",
+   "weight": 11
+  },
+  {
+   "text": "あ̀漢",
+   "weight": 5
+  },
+  {
+   "text": "कשि…ß가漢®☺️​ก",
+   "weight": 16
+  },
+  {
+   "text": "​é👨‍👩‍👧‍👦1⃣",
+   "weight": 6
+  },
+  {
+   "text": "′🀄̀éé🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+   "weight": 8
+  },
+  {
+   "text": "©️ ",
+   "weight": 3
+  },
+  {
+   "text": "ש™ب𝔸",
+   "weight": 6
+  },
+  {
+   "text": "​​ก®",
+   "weight": 5
+  },
+  {
+   "text": "Ω",
+   "weight": 1
+  },
+  {
+   "text": "あ😀",
+   "weight": 4
+  },
+  {
+   "text": "漢가ก漢☺̀❤️😀⁦‎′",
+   "weight": 19
+  },
+  {
+   "text": "Ω☺a🀄",
+   "weight": 6
+  },
+  {
+   "text": "ß☺️ب#️⃣Ꭰ",
+   "weight": 8
+  },
+  {
+   "text": "я가あ❤️é🏴󠁧󠁢󠁥󠁮󠁧󠁿‪™❤️ש‪",
+   "weight": 19
+  },
+  {
+   "text": "—™‼ñ—©ñ1⃣漢",
+   "weight": 14
+  },
+  {
+   "text": "\n​😀#️⃣ก👍🏽ि👨‍👩‍👧‍👦a漢",
+   "weight": 15
+  },
+  {
+   "text": "🏴󠁧󠁢󠁥󠁮󠁧󠁿é🧑🏻‍❤️‍💋‍🧑🏼",
+   "weight": 5
+  },
+  {
+   "text": "‍​ि‪िक",
+   "weight": 7
+  },
+  {
+   "text": "я…漢ำΩकя👍🏽é👍🏽é\n",
+   "weight": 16
+  },
+  {
+   "text": "👨‍👩‍👧‍👦️ñ가क™",
+   "weight": 8
+  },
+  {
+   "text": "1⃣ñ#️⃣ñΩ😀",
+   "weight": 9
+  },
+  {
+   "text": "™‍‼̀яिก🇯🇵🧑🏻‍❤️‍💋‍🧑🏼̀",
+   "weight": 11
+  },
+  {
+   "text": "#️⃣☺️☺️ñिéΩ‼क",
+   "weight": 13
+  },
+  {
+   "text": "‎",
+   "weight": 2
+  },
+  {
+   "text": "აשกب🇯🇵ᄀaำ",
+   "weight": 10
+  },
+  {
+   "text": "ñaשあ‍😀a🧑🏻‍❤️‍💋‍🧑🏼ि—🏳️‍🌈​",
+   "weight": 16
+  },
+  {
+   "text": "Ꭰ☺x̀—xक​िяᄀ",
+   "weight": 14
+  },
+  {
+   "text": "あx©⁦\nᄀ Z",
+   "weight": 12
+  },
+  {
+   "text": "👨‍👩‍👧‍👦",
+   "weight": 2
+  },
+  {
+   "text": "𝔸",
+   "weight": 2
+  },
+  {
+   "text": "🏴󠁧󠁢󠁥󠁮󠁧󠁿Z☺️🀄",
+   "weight": 7
+  },
+  {
+   "text": "…a🇯🇵̀éZبᄀ‍",
+   "weight": 12
+  },
+  {
+   "text": "👍🏽ि🏳️‍🌈#️⃣x‎̀′‎Ꭰ",
+   "weight": 16
+  },
+  {
+   "text": "กZ",
+   "weight": 2
+  },
+  {
+   "text": "™ب",
+   "weight": 3
+  },
+  {
+   "text": "Ω‼…🏴󠁧󠁢󠁥󠁮󠁧󠁿🀄",
+   "weight": 9
+  },
+  {
+   "text": "\nZ👨‍👩‍👧‍👦​\n☺☺️‼",
+   "weight": 12
+  },
+  {
+   "text": "❤️",
+   "weight": 2
+  },
+  {
+   "text": "‼‎ᄀ—☺☺️ ",
+   "weight": 12
+  },
+  {
+   "text": "☺️िあ❤️",
+   "weight": 7
+  },
+  {
+   "text": "ि1⃣",
+   "weight": 3
+  },
+  {
+   "text": " ‍̀—𝔸éa❤️ำ",
+   "weight": 11
+  },
+  {
+   "text": "ᄀ‎あ‎",
+   "weight": 8
+  },
+  {
+   "text": "🀄‼̀🀄🇯🇵′👨‍👩‍👧‍👦™©☺️",
+   "weight": 18
+  },
+  {
+   "text": "a©ש​",
+   "weight": 5
+  },
+  {
+   "text": "漢a❤️",
+   "weight": 5
+  },
+  {
+   "text": "‪",
+   "weight": 2
+  },
+  {
+   "text": "👍🏽ᄀש​",
+   "weight": 6
+  },
+  {
+   "text": "ßש",
+   "weight": 2
+  },
+  {
+   "text": "აZ‎′🀄Ꭰिि🏳️‍🌈🇺🇸",
+   "weight": 15
+  },
+  {
+   "text": "🇯🇵éب",
+   "weight": 4
+  },
+  {
+   "text": "🏴󠁧󠁢󠁥󠁮󠁧󠁿️❤️☺ ❤️🏴󠁧󠁢󠁥󠁮󠁧󠁿̀Zक",
+   "weight": 16
+  },
+  {
+   "text": "⁦❤️a​®",
+   "weight": 8
+  },
+  {
+   "text": "🧑🏻‍❤️‍💋‍🧑🏼я̀̀ñ…—ि",
+   "weight": 10
+  },
+  {
+   "text": "Zשx®′ก🇯🇵👨‍👩‍👧‍👦—ZᎠᄀ",
+   "weight": 17
+  },
+  {
+   "text": "1⃣1⃣",
+   "weight": 4
+  },
+  {
+   "text": "ᄀกéำZ️ำ👨‍👩‍👧‍👦Ω️é",
+   "weight": 15
+  },
+  {
+   "text": "​Z🇺🇸​",
+   "weight": 5
+  },
+  {
+   "text": "🀄漢⁦xéกñ",
+   "weight": 10
+  },
+  {
+   "text": "Ꭰ©",
+   "weight": 4
+  },
+  {
+   "text": "❤️‍가ำ",
+   "weight": 6
+  },
+  {
+   "text": "🏴󠁧󠁢󠁥󠁮󠁧󠁿​ก🇯🇵ß",
+   "weight": 7
+  },
+  {
+   "text": "กक",
+   "weight": 2
+  },
+  {
+   "text": "ñ🇺🇸क—🇯🇵1⃣xあ🀄′‪Ω",
+   "weight": 18
+  },
+  {
+   "text": "©‎",
+   "weight": 4
+  },
+  {
+   "text": "क‍漢️‎aि",
+   "weight": 10
+  },
+  {
+   "text": "‎é🏳️‍🌈",
+   "weight": 5
+  },
+  {
+   "text": "👍🏽𝔸🇺🇸‪я‪©⁦ำ‼あ",
+   "weight": 20
+  },
+  {
+   "text": "Ω️®",
+   "weight": 5
+  },
+  {
+   "text": "🧑🏻‍❤️‍💋‍🧑🏼x𝔸—я☺️🏳️‍🌈ש😀",
+   "weight": 14
+  },
+  {
+   "text": "☺क️a",
+   "weight": 6
+  },
+  {
+   "text": "あ‪🧑🏻‍❤️‍💋‍🧑🏼…🧑🏻‍❤️‍💋‍🧑🏼⁦\nя",
+   "weight": 14
+  },
+  {
+   "text": "ש—☺שя🧑🏻‍❤️‍💋‍🧑🏼#️⃣ก🇺🇸🀄",
+   "weight": 15
+  },
+  {
+   "text": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+   "weight": 2
+  },
+  {
+   "text": "̀",
+   "weight": 1
+  },
+  {
+   "text": "a​漢🇺🇸a🇯🇵​Ꭰ🧑🏻‍❤️‍💋‍🧑🏼",
+   "weight": 14
+  },
+  {
+   "text": "🏴󠁧󠁢󠁥󠁮󠁧󠁿é👨‍👩‍👧‍👦éب‍",
+   "weight": 8
+  },
+  {
+   "text": "🏳️‍🌈éก👨‍👩‍👧‍👦❤️⁦👍🏽",
+   "weight": 12
+  },
+  {
+   "text": "©שß漢©é̀🀄x",
+   "weight": 13
+  },
+  {
+   "text": "가𝔸®​",
+   "weight": 7
+  },
+  {
+   "text": "क😀漢é",
+   "weight": 6
+  },
+  {
+   "text": "漢я🧑🏻‍❤️‍💋‍🧑🏼‍a",
+   "weight": 7
+  },
+  {
+   "text": "…x#️⃣ำकñ☺️\né",
+   "weight": 12
+  },
+  {
+   "text": "1⃣",
+   "weight": 2
+  },
+  {
+   "text": "#️⃣1⃣Ꭰ",
+   "weight": 6
+  },
+  {
+   "text": "ああ🏳️‍🌈1⃣❤️🀄ᄀ",
+   "weight": 14
+  },
+  {
+   "text": "‎क❤️🧑🏻‍❤️‍💋‍🧑🏼Ω",
+   "weight": 8
+  },
+  {
+   "text": "‼漢Ωשก©ᄀ",
+   "weight": 11
+  },
+  {
+   "text": "aᎠ가",
+   "weight": 5
+  },
+  {
+   "text": "1⃣",
+   "weight": 2
+  },
+  {
+   "text": "\n′👨‍👩‍👧‍👦ᄀZب‎🇯🇵é🏳️‍🌈…",
+   "weight": 17
+  },
+  {
+   "text": "#️⃣ß",
+   "weight": 3
+  },
+  {
+   "text": "👍🏽𝔸 ก😀…‼",
+   "weight": 12
+  },
+  {
+   "text": "ა⁦‎🇯🇵",
+   "weight": 7
+  },
+  {
+   "text": "👨‍👩‍👧‍👦⁦🏴󠁧󠁢󠁥󠁮󠁧󠁿…िZa🇺🇸👨‍👩‍👧‍👦",
+   "weight": 15
+  },
+  {
+   "text": "̀ა",
+   "weight": 2
+  },
+  {
+   "text": "🀄ש𝔸ა",
+   "weight": 6
+  },
+  {
+   "text": " ☺Z‪  कำ️ש🧑🏻‍❤️‍💋‍🧑🏼",
+   "weight": 15
+  },
+  {
+   "text": "🏳️‍🌈☺Z",
+   "weight": 5
+  },
+  {
+   "text": "é‼",
+   "weight": 3
+  },
+  {
+   "text": "가ß…☺®ß🇯🇵Z",
+   "weight": 13
+  },
+  {
+   "text": "ि🇯🇵🏳️‍🌈🇺🇸ß☺क…",
+   "weight": 13
+  },
+  {
+   "text": "🧑🏻‍❤️‍💋‍🧑🏼👍🏽กשᎠ☺️",
+   "weight": 10
+  },
+  {
+   "text": "ß🇺🇸‎あ©…",
+   "weight": 11
+  },
+  {
+   "text": "ำ®𝔸िაあ👨‍👩‍👧‍👦",
+   "weight": 11
+  },
+  {
+   "text": "☺️Z̀‪​ñ Zก🇯🇵®",
+   "weight": 15
+  },
+  {
+   "text": "x🧑🏻‍❤️‍💋‍🧑🏼ß",
+   "weight": 4
+  },
+  {
+   "text": "Ω‪⁦️",
+   "weight": 7
+  },
+  {
+   "text": "ᄀ#️⃣ᄀñ®Zあ️ა🏳️‍🌈☺",
+   "weight": 19
+  },
+  {
+   "text": "ำ😀я",
+   "weight": 4
+  },
+  {
+   "text": "ש𝔸‎가🏴󠁧󠁢󠁥󠁮󠁧󠁿…®ß",
+   "weight": 14
+  },
+  {
+   "text": "#️⃣☺",
+   "weight": 4
+  },
+  {
+   "text": "😀 ",
+   "weight": 3
+  },
+  {
+   "text": "👨‍👩‍👧‍👦Ꭰि…ß가",
+   "weight": 10
+  },
+  {
+   "text": "‼ᎠZ🏴󠁧󠁢󠁥󠁮󠁧󠁿‼\nß⁦ש漢😀🏳️‍🌈",
+   "weight": 20
+  },
+  {
+   "text": "🧑🏻‍❤️‍💋‍🧑🏼☺️Ꭰ‪🏳️‍🌈…❤️",
+   "weight": 14
+  },
+  {
+   "text": "ก©‍1⃣™é😀漢️ᄀ™",
+   "weight": 19
+  },
+  {
+   "text": "′👨‍👩‍👧‍👦 ⁦🧑🏻‍❤️‍💋‍🧑🏼가Zéя",
+   "weight": 13
+  },
+  {
+   "text": "a🇺🇸#️⃣👨‍👩‍👧‍👦❤️𝔸#️⃣ა",
+   "weight": 14
+  },
+  {
+   "text": "\n👨‍👩‍👧‍👦🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+   "weight": 5
+  },
+  {
+   "text": "​👍🏽ب′…​‍Ꭰ",
+   "weight": 11
+  },
+  {
+   "text": "ñक☺‼ßéx🇯🇵",
+   "weight": 11
+  },
+  {
+   "text": "‼🀄a′🇺🇸",
+   "weight": 8
+  },
+  {
+   "text": "ำ©′#️⃣🀄漢𝔸",
+   "weight": 12
+  },
+  {
+   "text": "漢‪—‼éि⁦🏴󠁧󠁢󠁥󠁮󠁧󠁿x🏳️‍🌈™ß",
+   "weight": 19
+  },
+  {
+   "text": "1⃣ก™ñ\néᎠ",
+   "weight": 10
+  },
+  {
+   "text": "𝔸1⃣ำяé🇺🇸🧑🏻‍❤️‍💋‍🧑🏼",
+   "weight": 11
+  },
+  {
+   "text": "𝔸क❤️𝔸я⁦ ب ",
+   "weight": 13
+  },
+  {
+   "text": "️😀‍👨‍👩‍👧‍👦🏳️‍🌈\nก",
+   "weight": 8
+  },
+  {
+   "text": "漢é‎‎​가—‍🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+   "weight": 14
+  },
+  {
+   "text": "ZᎠ‎שé🏴󠁧󠁢󠁥󠁮󠁧󠁿ᄀ",
+   "weight": 11
+  },
+  {
+   "text": "‪",
+   "weight": 2
+  },
+  {
+   "text": "̀ß",
+   "weight": 2
+  },
+  {
+   "text": "👍🏽☺̀ب",
+   "weight": 6
+  },
+  {
+   "text": "′",
+   "weight": 1
+  },
+  {
+   "text": "̀☺🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+   "weight": 5
+  },
+  {
+   "text": "ა⁦′🇺🇸Za",
+   "weight": 8
+  },
+  {
+   "text": "#️⃣🏴󠁧󠁢󠁥󠁮󠁧󠁿é 가Ꭰ Z👨‍👩‍👧‍👦️é",
+   "weight": 15
+  },
+  {
+   "text": "👍🏽é🧑🏻‍❤️‍💋‍🧑🏼𝔸‎⁦é🇺🇸🇺🇸😀",
+   "weight": 18
+  },
+  {
+   "text": "Ꭰिß",
+   "weight": 4
+  },
+  {
+   "text": "—é",
+   "weight": 2
+  },
+  {
+   "text": "𝔸あก😀❤️漢🏳️‍🌈̀éя☺",
+   "weight": 18
+  },
+  {
+   "text": "1⃣‍1⃣​‼′é…#️⃣",
+   "weight": 14
+  },
+  {
+   "text": "️ Ꭰ®\nZ🇺🇸𝔸",
+   "weight": 13
+  },
+  {
+   "text": "‼あ漢​‎Ω",
+   "weight": 10
+  },
+  {
+   "text": "🏳️‍🌈𝔸가я☺️\n©xя",
+   "weight": 14
+  },
+  {
+   "text": "éあñ🏳️‍🌈ก☺️🧑🏻‍❤️‍💋‍🧑🏼❤️aำñ𝔸",
+   "weight": 18
+  },
+  {
+   "text": "\n′",
+   "weight": 2
+  },
+  {
+   "text": "กำب⁦⁦",
+   "weight": 7
+  },
+  {
+   "text": "‍️ñ…ᄀZ👍🏽ñ",
+   "weight": 12
+  },
+  {
+   "text": "🀄…‍☺🇯🇵x",
+   "weight": 10
+  },
+  {
+   "text": "🧑🏻‍❤️‍💋‍🧑🏼Ꭰ…ZᎠ🏴󠁧󠁢󠁥󠁮󠁧󠁿שिあé",
+   "weight": 16
+  },
+  {
+   "text": "‼\nაßक1⃣#️⃣Ꭰ👍🏽a🀄",
+   "weight": 17
+  },
+  {
+   "text": "😀#️⃣Ωᄀ#️⃣⁦🏳️‍🌈Ꭰ®",
+   "weight": 17
+  },
+  {
+   "text": "აᄀé",
+   "weight": 4
+  },
+  {
+   "text": "🇺🇸️あ",
+   "weight": 6
+  },
+  {
+   "text": "ñ🇺🇸⁦ñ©",
+   "weight": 8
+  },
+  {
+   "text": "Ꭰ☺aé⁦™👍🏽❤️",
+   "weight": 14
+  },
+  {
+   "text": "𝔸Ꭰำあ🀄′Ω😀क🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+   "weight": 16
+  },
+  {
+   "text": "ש…🇯🇵",
+   "weight": 5
+  },
+  {
+   "text": "©𝔸⁦é#️⃣",
+   "weight": 9
+  },
+  {
+   "text": " ©®𝔸",
+   "weight": 7
+  },
+  {
+   "text": "®🇺🇸☺𝔸é ®",
+   "weight": 12
+  },
+  {
+   "text": "…ᄀ☺👨‍👩‍👧‍👦😀ß️️",
+   "weight": 15
+  },
+  {
+   "text": "#️⃣𝔸̀",
+   "weight": 5
+  },
+  {
+   "text": "🧑🏻‍❤️‍💋‍🧑🏼′a⁦👨‍👩‍👧‍👦☺😀️éZ",
+   "weight": 14
+  },
+  {
+   "text": "©가️Zxა☺️😀ب𝔸‪é",
+   "weight": 19
+  },
+  {
+   "text": "…❤️#️⃣′‪é#️⃣1⃣ñ",
+   "weight": 15
+  },
+  {
+   "text": "é©​ᄀ שि",
+   "weight": 9
+  },
+  {
+   "text": "Ωあ👍🏽ა™🀄⁦",
+   "weight": 12
+  },
+  {
+   "text": "☺😀ß‼🀄漢⁦❤️Ω ",
+   "weight": 17
+  },
+  {
+   "text": "🏴󠁧󠁢󠁥󠁮󠁧󠁿Z😀ᄀ👨‍👩‍👧‍👦ñ",
+   "weight": 10
+  },
+  {
+   "text": "‎′❤️‍aა😀กé",
+   "weight": 12
+  },
+  {
+   "text": "‍🇺🇸🀄aก",
+   "weight": 7
+  },
+  {
+   "text": "™™™…ำxა",
+   "weight": 11
+  },
+  {
+   "text": "‎Ω",
+   "weight": 3
+  },
+  {
+   "text": "‼‎👨‍👩‍👧‍👦ก",
+   "weight": 7
+  },
+  {
+   "text": "#️⃣👨‍👩‍👧‍👦ა👍🏽x☺क™Ω",
+   "weight": 14
+  },
+  {
+   "text": "あ☺#️⃣ि‪\n",
+   "weight": 10
+  },
+  {
+   "text": "Z©𝔸ि🀄ñ1⃣⁦あ#️⃣❤️",
+   "weight": 19
+  },
+  {
+   "text": "#️⃣‎🏴󠁧󠁢󠁥󠁮󠁧󠁿🏳️‍🌈",
+   "weight": 8
+  },
+  {
+   "text": "☺بあ❤️\nिé🇯🇵👨‍👩‍👧‍👦가",
+   "weight": 16
+  },
+  {
+   "text": "#️⃣",
+   "weight": 2
+  },
+  {
+   "text": "🧑🏻‍❤️‍💋‍🧑🏼#️⃣بяZ​️ᄀ🧑🏻‍❤️‍💋‍🧑🏼☺Zx",
+   "weight": 18
+  },
+  {
+   "text": "‍é",
+   "weight": 2
+  },
+  {
+   "text": "️‎漢𝔸Ω′ำa🏴󠁧󠁢󠁥󠁮󠁧󠁿ßяñ",
+   "weight": 17
+  },
+  {
+   "text": " ‪가",
+   "weight": 5
+  },
+  {
+   "text": "क🏳️‍🌈‪‎\n👍🏽Ꭰ🇺🇸𝔸a",
+   "weight": 17
+  },
+  {
+   "text": "Ꭰ‼აᄀ🏴󠁧󠁢󠁥󠁮󠁧󠁿1⃣𝔸ำ",
+   "weight": 14
+  },
+  {
+   "text": "‍가😀—ñ👨‍👩‍👧‍👦é#️⃣क",
+   "weight": 13
+  },
+  {
+   "text": "ำé🇯🇵x",
+   "weight": 5
+  },
+  {
+   "text": "ำ‍👨‍👩‍👧‍👦กZ#️⃣가ᄀ ",
+   "weight": 13
+  },
+  {
+   "text": "⁦′‼—☺‎я",
+   "weight": 11
+  },
+  {
+   "text": "‍ب️1⃣​̀",
+   "weight": 8
+  },
+  {
+   "text": "👨‍👩‍👧‍👦éაZяé1⃣я",
+   "weight": 10
+  },
+  {
+   "text": "Z1⃣1⃣",
+   "weight": 5
+  },
+  {
+   "text": "…가a\nあ‪…‍שب",
+   "weight": 15
+  },
+  {
+   "text": "xZあ🏴󠁧󠁢󠁥󠁮󠁧󠁿️𝔸👍🏽☺️",
+   "weight": 14
+  },
+  {
+   "text": "‪ᄀ′1⃣🏳️‍🌈\néあ",
+   "weight": 13
+  },
+  {
+   "text": "😀1⃣",
+   "weight": 4
+  },
+  {
+   "text": "ำ Z",
+   "weight": 3
+  },
+  {
+   "text": "️a🀄®éΩ❤️",
+   "weight": 11
+  },
+  {
+   "text": "ำ🇺🇸′",
+   "weight": 4
+  },
+  {
+   "text": "Z️éש☺️漢🇺🇸🏳️‍🌈​​",
+   "weight": 15
+  },
+  {
+   "text": "☺️가ำ™‎‼é‪′कب",
+   "weight": 17
+  },
+  {
+   "text": "ि️️‼😀❤️ß™",
+   "weight": 14
+  },
+  {
+   "text": "☺️ि",
+   "weight": 3
+  },
+  {
+   "text": "कש‪❤️🧑🏻‍❤️‍💋‍🧑🏼🀄‼",
+   "weight": 12
+  },
+  {
+   "text": "я",
+   "weight": 1
+  },
+  {
+   "text": "̀ب",
+   "weight": 2
+  },
+  {
+   "text": "☺é‼ก𝔸🇺🇸 ก😀​™❤️",
+   "weight": 19
+  },
+  {
+   "text": "ß🇯🇵️🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+   "weight": 7
+  },
+  {
+   "text": "❤️あ\n‍′1⃣👍🏽あ…—❤️ก",
+   "weight": 19
+  },
+  {
+   "text": "☺′",
+   "weight": 3
+  },
+  {
+   "text": "あ‎a☺️️…—éำ",
+   "weight": 14
+  },
+  {
+   "text": "̀𝔸‼ि‍ש̀é⁦",
+   "weight": 12
+  },
+  {
+   "text": "é",
+   "weight": 1
+  },
+  {
+   "text": "⁦—",
+   "weight": 3
+  },
+  {
+   "text": "กñ#️⃣🇺🇸ب",
+   "weight": 7
+  },
+  {
+   "text": "कZ😀",
+   "weight": 4
+  },
+  {
+   "text": "ᄀ☺̀Ꭰ©",
+   "weight": 9
+  },
+  {
+   "text": "éა™ᎠำبxΩ𝔸👍🏽©′",
+   "weight": 17
+  },
+  {
+   "text": "‍ა",
+   "weight": 2
+  },
+  {
+   "text": "🇺🇸ᄀ‎👨‍👩‍👧‍👦❤️🧑🏻‍❤️‍💋‍🧑🏼🏴󠁧󠁢󠁥󠁮󠁧󠁿بZa☺",
+   "weight": 19
+  },
+  {
+   "text": "😀بé",
+   "weight": 4
+  },
+  {
+   "text": "‎Ω🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+   "weight": 5
+  },
+  {
+   "text": "​xあx",
+   "weight": 5
+  },
+  {
+   "text": "🧑🏻‍❤️‍💋‍🧑🏼🏳️‍🌈Ꭰ👍🏽#️⃣Ω🏴󠁧󠁢󠁥󠁮󠁧󠁿بب",
+   "weight": 15
+  },
+  {
+   "text": "‪®あ🏳️‍🌈𝔸😀\nΩ𝔸",
+   "weight": 16
+  },
+  {
+   "text": "🏴󠁧󠁢󠁥󠁮󠁧󠁿☺️x",
+   "weight": 5
+  },
+  {
+   "text": "‍",
+   "weight": 1
+  },
+  {
+   "text": "აᎠ©🏳️‍🌈𝔸é🇺🇸ა",
+   "weight": 13
+  },
+  {
+   "text": "‼Ꭰა′\n",
+   "weight": 7
+  },
+  {
+   "text": "가ß",
+   "weight": 3
+  },
+  {
+   "text": "𝔸",
+   "weight": 2
+  },
+  {
+   "text": "🏴󠁧󠁢󠁥󠁮󠁧󠁿ำ‍ñあ‪ᄀ",
+   "weight": 11
+  },
+  {
+   "text": " あ👍🏽Ω☺ำあשあ​",
+   "weight": 15
+  },
+  {
+   "text": "—क\n☺é🇺🇸𝔸가ა‎漢",
+   "weight": 17
+  },
+  {
+   "text": "🇯🇵1⃣ᄀあ🇺🇸",
+   "weight": 10
+  },
+  {
+   "text": "ß​я̀…aก☺بß𝔸🀄",
+   "weight": 16
+  },
+  {
+   "text": "—1⃣",
+   "weight": 3
+  },
+  {
+   "text": "Ω ",
+   "weight": 2
+  },
+  {
+   "text": "​☺️🇯🇵가‼🏳️‍🌈",
+   "weight": 11
+  },
+  {
+   "text": "აéя🀄🏳️‍🌈🏴󠁧󠁢󠁥󠁮󠁧󠁿©ß",
+   "weight": 12
+  },
+  {
+   "text": "가©#️⃣ß̀",
+   "weight": 8
+  },
+  {
+   "text": "a🇺🇸🇺🇸é1⃣",
+   "weight": 8
+  },
+  {
+   "text": "‼a′ა🀄가#️⃣",
+   "weight": 11
+  },
+  {
+   "text": "x",
+   "weight": 1
+  },
+  {
+   "text": "é가🏴󠁧󠁢󠁥󠁮󠁧󠁿ำ‪®กกب​あ漢",
+   "weight": 18
+  },
+  {
+   "text": "👍🏽Ꭰ®िé‪éᄀ\n🏴󠁧󠁢󠁥󠁮󠁧󠁿éñ",
+   "weight": 18
+  },
+  {
+   "text": "Ωبกß1⃣あ👨‍👩‍👧‍👦‪",
+   "weight": 12
+  },
+  {
+   "text": "ำक漢​Z🀄",
+   "weight": 8
+  },
+  {
+   "text": "กაé®🇯🇵aᄀ",
+   "weight": 10
+  },
+  {
+   "text": "яx⁦❤️#️⃣ß®ש\nΩ®ñ",
+   "weight": 17
+  },
+  {
+   "text": "é☺️a",
+   "weight": 4
+  },
+  {
+   "text": "❤️é",
+   "weight": 3
+  },
+  {
+   "text": "′कñ🀄👨‍👩‍👧‍👦",
+   "weight": 7
+  },
+  {
+   "text": "®🇯🇵éあ′漢🀄é\nあ",
+   "weight": 16
+  },
+  {
+   "text": "☺️⁦ب‍🇺🇸",
+   "weight": 8
+  },
+  {
+   "text": "🇯🇵̀️ำあ‼ßñ…x☺‎",
+   "weight": 19
+  },
+  {
+   "text": "ก  —กᄀᄀ",
+   "weight": 9
+  },
+  {
+   "text": "🇯🇵ب漢𝔸🇯🇵🇯🇵🇺🇸‼🇺🇸‼ ᄀ",
+   "weight": 22
+  },
+  {
+   "text": "🀄😀̀िé​‼",
+   "weight": 10
+  },
+  {
+   "text": "™‎aำש☺‼⁦™",
+   "weight": 15
+  },
+  {
+   "text": "ñि😀a🧑🏻‍❤️‍💋‍🧑🏼🧑🏻‍❤️‍💋‍🧑🏼ᄀि#️⃣© 🇯🇵",
+   "weight": 19
+  },
+  {
+   "text": "🏴󠁧󠁢󠁥󠁮󠁧󠁿🀄🏳️‍🌈a가가©",
+   "weight": 13
+  },
+  {
+   "text": "éᎠ®🧑🏻‍❤️‍💋‍🧑🏼☺️ᄀकa👨‍👩‍👧‍👦",
+   "weight": 15
+  },
+  {
+   "text": "漢a🏳️‍🌈",
+   "weight": 5
+  },
+  {
+   "text": "ßक‪👨‍👩‍👧‍👦漢",
+   "weight": 8
+  },
+  {
+   "text": "é☺я…éำ™ि̀​",
+   "weight": 13
+  },
+  {
+   "text": "…ᄀ🇺🇸☺️",
+   "weight": 8
+  },
+  {
+   "text": "🇺🇸я𝔸…",
+   "weight": 7
+  },
+  {
+   "text": " #️⃣🧑🏻‍❤️‍💋‍🧑🏼©あ🇯🇵ب",
+   "weight": 12
+  },
+  {
+   "text": "é👍🏽ب🏴󠁧󠁢󠁥󠁮󠁧󠁿𝔸̀🏴󠁧󠁢󠁥󠁮󠁧󠁿😀™🏳️‍🌈აあ",
+   "weight": 20
+  },
+  {
+   "text": "क🇯🇵🏳️‍🌈𝔸️가‎…가🧑🏻‍❤️‍💋‍🧑🏼—😀",
+   "weight": 22
+  },
+  {
+   "text": "′Ꭰ🇯🇵—🇯🇵👨‍👩‍👧‍👦‎ñ𝔸ب©̀",
+   "weight": 19
+  },
+  {
+   "text": "™กßñकñ…აა ",
+   "weight": 12
+  },
+  {
+   "text": "☺️️1⃣ำ漢®éำ‎",
+   "weight": 15
+  },
+  {
+   "text": "®👍🏽❤️ि® ̀👍🏽",
+   "weight": 13
+  },
+  {
+   "text": "👍🏽ñaำ🧑🏻‍❤️‍💋‍🧑🏼ि🏳️‍🌈\n",
+   "weight": 11
+  },
+  {
+   "text": "🇺🇸©️‍ก—©#️⃣я☺️",
+   "weight": 14
+  },
+  {
+   "text": "िᎠب̀‍̀👍🏽☺©‎ก👍🏽",
+   "weight": 18
+  },
+  {
+   "text": "⁦🇯🇵漢❤️🀄🧑🏻‍❤️‍💋‍🧑🏼क😀ᄀZ",
+   "weight": 18
+  },
+  {
+   "text": "☺️ 🇺🇸™Ꭰx̀…",
+   "weight": 13
+  },
+  {
+   "text": "…ᄀ🇺🇸🏴󠁧󠁢󠁥󠁮󠁧󠁿漢िß️ 😀ि1⃣",
+   "weight": 20
+  },
+  {
+   "text": "漢 🇯🇵",
+   "weight": 5
+  },
+  {
+   "text": "#️⃣̀‍👍🏽ßिა가\n",
+   "weight": 12
+  },
+  {
+   "text": "©가가",
+   "weight": 6
+  },
+  {
+   "text": "я🏴󠁧󠁢󠁥󠁮󠁧󠁿̀あำ⁦⁦ᎠაΩ🧑🏻‍❤️‍💋‍🧑🏼é",
+   "weight": 18
+  },
+  {
+   "text": "Ꭰя​☺Z❤️️‪​\nx",
+   "weight": 16
+  },
+  {
+   "text": "é",
+   "weight": 1
+  },
+  {
+   "text": " ب🀄ß1⃣‼‪",
+   "weight": 11
+  },
+  {
+   "text": "Z️…🏳️‍🌈𝔸🇺🇸Z",
+   "weight": 12
+  },
+  {
+   "text": "Z🏳️‍🌈ა🇺🇸",
+   "weight": 6
+  },
+  {
+   "text": "aé™",
+   "weight": 4
+  },
+  {
+   "text": "🏴󠁧󠁢󠁥󠁮󠁧󠁿′‼Ω🏴󠁧󠁢󠁥󠁮󠁧󠁿™",
+   "weight": 10
+  },
+  {
+   "text": "ᄀกZש",
+   "weight": 5
+  },
+  {
+   "text": "☺️ Ω🇯🇵🧑🏻‍❤️‍💋‍🧑🏼ᄀ̀😀",
+   "weight": 13
+  },
+  {
+   "text": "©Z𝔸क𝔸აß‪ ",
+   "weight": 13
+  },
+  {
+   "text": "☺️a…̀ß🀄éש☺𝔸\n",
+   "weight": 16
+  },
+  {
+   "text": "‼بaกñéกΩक𝔸​Ω",
+   "weight": 14
+  },
+  {
+   "text": "𝔸ำéñि‎🀄é1⃣′",
+   "weight": 14
+  },
+  {
+   "text": "ZᎠب👨‍👩‍👧‍👦",
+   "weight": 6
+  },
+  {
+   "text": "ᎠΩ′️Z′🇯🇵Zि",
+   "weight": 12
+  },
+  {
+   "text": "🧑🏻‍❤️‍💋‍🧑🏼☺ำa",
+   "weight": 6
+  },
+  {
+   "text": "a𝔸क⁦ש",
+   "weight": 7
+  },
+  {
+   "text": "❤️ก⁦🀄🀄\ǹZяx#️⃣",
+   "weight": 16
+  },
+  {
+   "text": "กあ漢🇯🇵ก\nب☺िああक",
+   "weight": 18
+  },
+  {
+   "text": "🏴󠁧󠁢󠁥󠁮󠁧󠁿🀄🏳️‍🌈👍🏽",
+   "weight": 8
+  },
+  {
+   "text": "—⁦",
+   "weight": 3
+  },
+  {
+   "text": "ß′👨‍👩‍👧‍👦a#️⃣ᄀ☺",
+   "weight": 11
+  },
+  {
+   "text": "‪яकำ‼é̀1⃣‼🧑🏻‍❤️‍💋‍🧑🏼",
+   "weight": 15
+  },
+  {
+   "text": "a ",
+   "weight": 2
+  },
+  {
+   "text": "Ωक1⃣ ​漢a𝔸ำ",
+   "weight": 12
+  },
+  {
+   "text": "क#️⃣⁦ำ‍",
+   "weight": 7
+  },
+  {
+   "text": "𝔸aก",
+   "weight": 4
+  },
+  {
+   "text": "ب©‎😀Ω‍ᄀ",
+   "weight": 11
+  },
+  {
+   "text": "𝔸🏳️‍🌈ि️aΩ가‼ñ🏴󠁧󠁢󠁥󠁮󠁧󠁿ñ",
+   "weight": 17
+  },
+  {
+   "text": "👨‍👩‍👧‍👦",
+   "weight": 2
+  },
+  {
+   "text": "🧑🏻‍❤️‍💋‍🧑🏼ᄀำ",
+   "weight": 5
+  },
+  {
+   "text": "‪ก‍漢𝔸",
+   "weight": 8
+  },
+  {
+   "text": "🏳️‍🌈აx™𝔸′🀄я",
+   "weight": 12
+  },
+  {
+   "text": "®",
+   "weight": 2
+  },
+  {
+   "text": "🏳️‍🌈\nب",
+   "weight": 4
+  },
+  {
+   "text": "′🏴󠁧󠁢󠁥󠁮󠁧󠁿िῺ🧑🏻‍❤️‍💋‍🧑🏼​👍🏽é👍🏽",
+   "weight": 14
+  },
+  {
+   "text": "🏴󠁧󠁢󠁥󠁮󠁧󠁿x👍🏽🇯🇵❤️‍𝔸​̀",
+   "weight": 14
+  },
+  {
+   "text": "\nZ̀Z—‎🏳️‍🌈я®",
+   "weight": 12
+  },
+  {
+   "text": "‍é™ᄀ⁦…Ω🏳️‍🌈‼🇺🇸Z",
+   "weight": 18
+  },
+  {
+   "text": "☺ აᄀé👍🏽Ω\n​あx",
+   "weight": 15
+  },
+  {
+   "text": "بß‎🇯🇵☺️漢…‼",
+   "weight": 14
+  },
+  {
+   "text": "я🀄漢…‼𝔸",
+   "weight": 11
+  },
+  {
+   "text": "—1⃣שあ🇯🇵",
+   "weight": 8
+  },
+  {
+   "text": "̀#️⃣é🇺🇸®ᎠΩ",
+   "weight": 11
+  },
+  {
+   "text": "Ωx#️⃣Ꭰि‎я🏳️‍🌈‪漢‍ก",
+   "weight": 18
+  },
+  {
+   "text": "̀",
+   "weight": 1
+  },
+  {
+   "text": "Z❤️🀄xि©",
+   "weight": 9
+  },
+  {
+   "text": "ب",
+   "weight": 1
+  },
+  {
+   "text": "​ᄀ漢ñяש©\nя1⃣ᄀ",
+   "weight": 16
+  },
+  {
+   "text": "\nᄀ′…가🀄я",
+   "weight": 11
+  },
+  {
+   "text": "😀ำ‎",
+   "weight": 5
+  },
+  {
+   "text": "éᎠकяßΩ가👨‍👩‍👧‍👦ก​あ",
+   "weight": 15
+  },
+  {
+   "text": "ب️가™aa™ก🀄漢",
+   "weight": 16
+  },
+  {
+   "text": "🏳️‍🌈漢",
+   "weight": 4
+  },
+  {
+   "text": "ำ⁦®🇯🇵",
+   "weight": 7
+  },
+  {
+   "text": "漢\n…ßक☺️#️⃣🇺🇸あ❤️®",
+   "weight": 19
+  },
+  {
+   "text": "👍🏽ำ️🇺🇸👍🏽‼…",
+   "weight": 13
+  },
+  {
+   "text": "\n👨‍👩‍👧‍👦🏳️‍🌈ก가𝔸ำ𝔸ა👨‍👩‍👧‍👦🇺🇸‪",
+   "weight": 20
+  },
+  {
+   "text": "😀️é̀कZ️#️⃣ำ\né️",
+   "weight": 15
+  },
+  {
+   "text": "‎",
+   "weight": 2
+  },
+  {
+   "text": "‪",
+   "weight": 2
+  },
+  {
+   "text": "Ꭰ​☺️…❤️가ำ🀄🧑🏻‍❤️‍💋‍🧑🏼ა",
+   "weight": 17
+  },
+  {
+   "text": "я🇯🇵…",
+   "weight": 5
+  },
+  {
+   "text": "éß—",
+   "weight": 3
+  },
+  {
+   "text": "🏴󠁧󠁢󠁥󠁮󠁧󠁿❤️",
+   "weight": 4
+  },
+  {
+   "text": "​❤️̀#️⃣‪™☺️😀ᄀ®⁦",
+   "weight": 20
+  },
+  {
+   "text": "😀ำ©漢🇯🇵®",
+   "weight": 11
+  },
+  {
+   "text": "Ꭰ❤️️🏴󠁧󠁢󠁥󠁮󠁧󠁿🧑🏻‍❤️‍💋‍🧑🏼👍🏽ب🇺🇸שि",
+   "weight": 17
+  },
+  {
+   "text": "🧑🏻‍❤️‍💋‍🧑🏼\né☺🧑🏻‍❤️‍💋‍🧑🏼ñก",
+   "weight": 10
+  },
+  {
+   "text": "ก—®⁦—",
+   "weight": 7
+  },
+  {
+   "text": "—❤️",
+   "weight": 3
+  },
+  {
+   "text": "™가⁦🇯🇵ก′x‪",
+   "weight": 13
+  },
+  {
+   "text": "‪ب⁦Ω​",
+   "weight": 7
+  },
+  {
+   "text": "❤️é®🏴󠁧󠁢󠁥󠁮󠁧󠁿שx⁦",
+   "weight": 11
+  },
+  {
+   "text": "🧑🏻‍❤️‍💋‍🧑🏼⁦Ω‍Z",
+   "weight": 7
+  },
+  {
+   "text": "ำำ",
+   "weight": 2
+  },
+  {
+   "text": "‼Z",
+   "weight": 3
+  },
+  {
+   "text": "®⁦あ🇺🇸̀Ꭰ",
+   "weight": 11
+  },
+  {
+   "text": "я…′​®1⃣ ™ש",
+   "weight": 13
+  },
+  {
+   "text": "😀가xx☺️é",
+   "weight": 9
+  },
+  {
+   "text": "ZΩ‪ß ᄀᄀ",
+   "weight": 10
+  },
+  {
+   "text": "🏴󠁧󠁢󠁥󠁮󠁧󠁿⁦",
+   "weight": 4
+  },
+  {
+   "text": "",
+   "weight": 0
+  },
+  {
+   "text": "ᄀ‪©̀कبᄀ",
+   "weight": 11
+  },
+  {
+   "text": "éᄀßя",
+   "weight": 5
+  },
+  {
+   "text": "가🏳️‍🌈あ®ب′‍",
+   "weight": 11
+  },
+  {
+   "text": "漢̀❤️‪漢क̀🏳️‍🌈🇯🇵",
+   "weight": 15
+  },
+  {
+   "text": "क🇯🇵😀ZᄀᎠᎠ™❤️",
+   "weight": 16
+  },
+  {
+   "text": "a‼Ω😀ᄀ𝔸🏳️‍🌈ำ☺",
+   "weight": 15
+  },
+  {
+   "text": "é",
+   "weight": 1
+  },
+  {
+   "text": "é👍🏽",
+   "weight": 3
+  },
+  {
+   "text": "あ‎",
+   "weight": 4
+  },
+  {
+   "text": "漢가",
+   "weight": 4
+  },
+  {
+   "text": "ำ👨‍👩‍👧‍👦",
+   "weight": 3
+  },
+  {
+   "text": "Ω",
+   "weight": 1
+  },
+  {
+   "text": "1⃣️",
+   "weight": 4
+  },
+  {
+   "text": "👍🏽🇯🇵я漢ñ",
+   "weight": 8
+  },
+  {
+   "text": "☺ก🇺🇸☺Ὼก☺️",
+   "weight": 12
+  },
+  {
+   "text": "ำ‪ำZिxß⁦ᄀिᄀ",
+   "weight": 15
+  },
+  {
+   "text": "ก🏳️‍🌈",
+   "weight": 3
+  },
+  {
+   "text": "あ⁦❤️",
+   "weight": 6
+  },
+  {
+   "text": "′🏴󠁧󠁢󠁥󠁮󠁧󠁿 ำ‍🇺🇸ß👨‍👩‍👧‍👦Ꭰ☺️ß‍",
+   "weight": 17
+  },
+  {
+   "text": "가🇺🇸שᎠaა1⃣",
+   "weight": 11
+  },
+  {
+   "text": "👍🏽",
+   "weight": 2
+  },
+  {
+   "text": "🏴󠁧󠁢󠁥󠁮󠁧󠁿☺️",
+   "weight": 4
+  },
+  {
+   "text": "❤️é🇯🇵👍🏽′é漢🧑🏻‍❤️‍💋‍🧑🏼☺️𝔸",
+   "weight": 17
+  },
+  {
+   "text": "‍®‼שაकZि️",
+   "weight": 12
+  },
+  {
+   "text": "⁦—あب#️⃣aก",
+   "weight": 10
+  },
+  {
+   "text": "️漢ZΩ🧑🏻‍❤️‍💋‍🧑🏼ि",
+   "weight": 9
+  },
+  {
+   "text": "漢ก😀👍🏽🧑🏻‍❤️‍💋‍🧑🏼′🇯🇵\n‍#️⃣™",
+   "weight": 18
+  },
+  {
+   "text": "Ω",
+   "weight": 1
+  },
+  {
+   "text": "‼𝔸я☺️☺я🏳️‍🌈❤️☺️🇺🇸कé",
+   "weight": 20
+  },
+  {
+   "text": "🀄′é…añᎠ‼あ👨‍👩‍👧‍👦‎",
+   "weight": 18
+  },
+  {
+   "text": "🏴󠁧󠁢󠁥󠁮󠁧󠁿—̀ب𝔸′☺️‎",
+   "weight": 12
+  },
+  {
+   "text": "é​é",
+   "weight": 3
+  },
+  {
+   "text": "‍Z🇯🇵‪가𝔸️ñ☺",
+   "weight": 15
+  },
+  {
+   "text": "a…漢ि1⃣\n​",
+   "weight": 10
+  },
+  {
+   "text": "​1⃣—‪ก가​שZ1⃣′ß",
+   "weight": 16
+  },
+  {
+   "text": "Ꭰé#️⃣ि",
+   "weight": 6
+  },
+  {
+   "text": "ำकé😀​⁦ب",
+   "weight": 9
+  },
+  {
+   "text": "#️⃣éก®",
+   "weight": 6
+  },
+  {
+   "text": "😀👨‍👩‍👧‍👦©\n️🏳️‍🌈™🀄éñ🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+   "weight": 19
+  },
+  {
+   "text": "⁦漢ש",
+   "weight": 5
+  },
+  {
+   "text": "™🇺🇸яبक",
+   "weight": 7
+  },
+  {
+   "text": "🇯🇵❤️яि",
+   "weight": 6
+  },
+  {
+   "text": "🇯🇵שب😀ก👨‍👩‍👧‍👦é​",
+   "weight": 11
+  },
+  {
+   "text": "ᄀあ",
+   "weight": 4
+  },
+  {
+   "text": "‼ßᎠ…",
+   "weight": 7
+  },
+  {
+   "text": "️⁦कำำ1⃣…漢",
+   "weight": 13
+  },
+  {
+   "text": "가ßZक©👨‍👩‍👧‍👦—Ω😀가",
+   "weight": 15
+  },
+  {
+   "text": "aZ—❤️—′©éकx1⃣",
+   "weight": 14
+  },
+  {
+   "text": "❤️яა☺️",
+   "weight": 6
+  },
+  {
+   "text": "☺️漢…🀄😀ำ#️⃣aé👍🏽🇯🇵",
+   "weight": 19
+  },
+  {
+   "text": "👨‍👩‍👧‍👦가",
+   "weight": 4
+  },
+  {
+   "text": "🏴󠁧󠁢󠁥󠁮󠁧󠁿‍яя​Ꭰ가‎ำ",
+   "weight": 13
+  },
+  {
+   "text": " ′яำ",
+   "weight": 4
+  },
+  {
+   "text": "®😀कя😀′กि™",
+   "weight": 13
+  },
+  {
+   "text": "\n\n漢ZZ☺️漢ᄀ",
+   "weight": 12
+  },
+  {
+   "text": "漢აა",
+   "weight": 4
+  },
+  {
+   "text": "漢️ßᄀᎠ👨‍👩‍👧‍👦‼ก🇯🇵",
+   "weight": 16
+  },
+  {
+   "text": "Ω🏳️‍🌈ᄀ…",
+   "weight": 7
+  },
+  {
+   "text": "❤️🧑🏻‍❤️‍💋‍🧑🏼☺‎ᄀ…",
+   "weight": 12
+  },
+  {
+   "text": " ☺🏴󠁧󠁢󠁥󠁮󠁧󠁿‪©é©",
+   "weight": 12
+  },
+  {
+   "text": "️👍🏽\né—xب",
+   "weight": 9
+  },
+  {
+   "text": "—🏳️‍🌈я#️⃣#️⃣🏳️‍🌈ᄀ🇯🇵",
+   "weight": 14
+  },
+  {
+   "text": "Ω️𝔸Ω☺Z🀄☺Ω👍🏽™",
+   "weight": 18
+  },
+  {
+   "text": "🏴󠁧󠁢󠁥󠁮󠁧󠁿©",
+   "weight": 4
+  },
+  {
+   "text": "🀄🀄ि",
+   "weight": 5
+  },
+  {
+   "text": "🧑🏻‍❤️‍💋‍🧑🏼 ⁦‍👍🏽🇺🇸👨‍👩‍👧‍👦ა😀👨‍👩‍👧‍👦",
+   "weight": 17
+  },
+  {
+   "text": "🏳️‍🌈აᄀ",
+   "weight": 5
+  },
+  {
+   "text": "é❤️👨‍👩‍👧‍👦é🏳️‍🌈—ñ®",
+   "weight": 12
+  },
+  {
+   "text": "क​ำ",
+   "weight": 3
+  },
+  {
+   "text": "—",
+   "weight": 1
+  },
+  {
+   "text": "Ꭰ̀x漢é",
+   "weight": 7
+  },
+  {
+   "text": "🏳️‍🌈é 𝔸Z🇺🇸👨‍👩‍👧‍👦️",
+   "weight": 11
+  },
+  {
+   "text": "1⃣Z🇺🇸©\n…Z®1⃣",
+   "weight": 15
+  },
+  {
+   "text": "\nა​あ️′",
+   "weight": 8
+  },
+  {
+   "text": "©ß🇺🇸",
+   "weight": 5
+  },
+  {
+   "text": "‍̀‎ب©Ωé",
+   "weight": 9
+  },
+  {
+   "text": "®…",
+   "weight": 4
+  },
+  {
+   "text": "가Z",
+   "weight": 3
+  },
+  {
+   "text": "あΩ𝔸☺აñ",
+   "weight": 9
+  },
+  {
+   "text": "x\n👍🏽🏳️‍🌈#️⃣🏴󠁧󠁢󠁥󠁮󠁧󠁿क̀👍🏽ა",
+   "weight": 15
+  },
+  {
+   "text": "",
+   "weight": 0
+  },
+  {
+   "text": "⁦̀ กᎠ",
+   "weight": 7
+  },
+  {
+   "text": "Ꭰ🏴󠁧󠁢󠁥󠁮󠁧󠁿🇺🇸—‼🏴󠁧󠁢󠁥󠁮󠁧󠁿ำ®Zक",
+   "weight": 16
+  },
+  {
+   "text": "☺️\n",
+   "weight": 3
+  },
+  {
+   "text": "′あ🇯🇵िñ",
+   "weight": 7
+  },
+  {
+   "text": "😀िำ©",
+   "weight": 6
+  },
+  {
+   "text": "👨‍👩‍👧‍👦",
+   "weight": 2
+  },
+  {
+   "text": "🀄",
+   "weight": 2
+  },
+  {
+   "text": "あ🇺🇸#️⃣′′𝔸©яب©ᄀ#️⃣",
+   "weight": 20
+  },
+  {
+   "text": "👍🏽가🇯🇵 #️⃣שᄀ",
+   "weight": 12
+  },
+  {
+   "text": "©ि̀",
+   "weight": 4
+  },
+  {
+   "text": "ΩกZ​",
+   "weight": 4
+  },
+  {
+   "text": "a",
+   "weight": 1
+  },
+  {
+   "text": "🇯🇵x",
+   "weight": 3
+  },
+  {
+   "text": "®あ️👨‍👩‍👧‍👦漢",
+   "weight": 10
+  },
+  {
+   "text": "\n☺",
+   "weight": 3
+  },
+  {
+   "text": "Ꭰ⁦#️⃣é⁦あ",
+   "weight": 11
+  },
+  {
+   "text": "ب™",
+   "weight": 3
+  },
+  {
+   "text": " ™ß❤️",
+   "weight": 6
+  },
+  {
+   "text": "漢🇯🇵",
+   "weight": 4
+  },
+  {
+   "text": "بя… 🀄™ש​",
+   "weight": 11
+  },
+  {
+   "text": "ب🇺🇸क",
+   "weight": 4
+  },
+  {
+   "text": "̀क™™ก🏳️‍🌈",
+   "weight": 9
+  },
+  {
+   "text": "éΩßéᎠ",
+   "weight": 6
+  },
+  {
+   "text": "️—™‼漢​🀄‎🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+   "weight": 16
+  },
+  {
+   "text": "กa1⃣a🏴󠁧󠁢󠁥󠁮󠁧󠁿1⃣️#️⃣",
+   "weight": 13
+  },
+  {
+   "text": "क‍𝔸…ᄀ™क",
+   "weight": 11
+  },
+  {
+   "text": "\nᎠب👍🏽☺👨‍👩‍👧‍👦",
+   "weight": 10
+  },
+  {
+   "text": "é…é😀ა é",
+   "weight": 9
+  },
+  {
+   "text": "—क ‎‼Ꭰx️‼®",
+   "weight": 16
+  },
+  {
+   "text": "क👨‍👩‍👧‍👦™aあ 🀄ᎠაᎠ",
+   "weight": 16
+  },
+  {
+   "text": "™🧑🏻‍❤️‍💋‍🧑🏼′กᄀ…❤️ ß️",
+   "weight": 16
+  },
+  {
+   "text": "👨‍👩‍👧‍👦가👨‍👩‍👧‍👦я™ि",
+   "weight": 10
+  },
+  {
+   "text": "̀​ििก…",
+   "weight": 7
+  },
+  {
+   "text": "—👍🏽…",
+   "weight": 5
+  },
+  {
+   "text": "👨‍👩‍👧‍👦가ש",
+   "weight": 5
+  },
+  {
+   "text": "̀ש🏴󠁧󠁢󠁥󠁮󠁧󠁿Ω‍☺️🇯🇵\n​あ👨‍👩‍👧‍👦",
+   "weight": 16
+  },
+  {
+   "text": "ああ—👍🏽あa ​™❤️ि🏳️‍🌈",
+   "weight": 19
+  },
+  {
+   "text": "☺👨‍👩‍👧‍👦",
+   "weight": 4
+  },
+  {
+   "text": "🇺🇸я\né 🏴󠁧󠁢󠁥󠁮󠁧󠁿🏳️‍🌈⁦𝔸…",
+   "weight": 16
+  },
+  {
+   "text": "ก",
+   "weight": 1
+  },
+  {
+   "text": "あ❤️❤️⁦漢あ",
+   "weight": 12
+  },
+  {
+   "text": "िZ🀄❤️#️⃣ 😀—😀​😀я",
+   "weight": 18
+  },
+  {
+   "text": "я🧑🏻‍❤️‍💋‍🧑🏼😀ñ가#️⃣™❤️",
+   "weight": 14
+  },
+  {
+   "text": "⁦🇺🇸☺️🇺🇸𝔸👨‍👩‍👧‍👦#️⃣👨‍👩‍👧‍👦a☺️👨‍👩‍👧‍👦",
+   "weight": 21
+  },
+  {
+   "text": "🏳️‍🌈—®بש🇯🇵 क",
+   "weight": 11
+  },
+  {
+   "text": "⁦‍🇯🇵ก",
+   "weight": 6
+  },
+  {
+   "text": "🏳️‍🌈🇺🇸©Ꭰ#️⃣😀…‍\né",
+   "weight": 17
+  },
+  {
+   "text": "\n​❤️",
+   "weight": 4
+  },
+  {
+   "text": "☺ก🀄™कa𝔸",
+   "weight": 11
+  },
+  {
+   "text": "1⃣🏳️‍🌈ა‍あ漢©🇺🇸👍🏽",
+   "weight": 16
+  },
+  {
+   "text": "🇺🇸‪🏴󠁧󠁢󠁥󠁮󠁧󠁿xx𝔸#️⃣",
+   "weight": 12
+  },
+  {
+   "text": "☺️❤️é",
+   "weight": 5
+  },
+  {
+   "text": "é가‼क⁦Ω…",
+   "weight": 11
+  },
+  {
+   "text": "‎ᄀ𝔸🀄‍😀👨‍👩‍👧‍👦™",
+   "weight": 12
+  },
+  {
+   "text": "…☺\n®x®بᄀ⁦‎",
+   "weight": 17
+  },
+  {
+   "text": "я☺🏳️‍🌈िΩ⁦′#️⃣Z️🀄",
+   "weight": 17
+  },
+  {
+   "text": "‎あéZé🧑🏻‍❤️‍💋‍🧑🏼ب™🏳️‍🌈‪🀄",
+   "weight": 18
+  },
+  {
+   "text": "#️⃣가x",
+   "weight": 5
+  },
+  {
+   "text": "שя‍′🀄®",
+   "weight": 8
+  },
+  {
+   "text": "Ꭰ👨‍👩‍👧‍👦\n☺️​é👨‍👩‍👧‍👦™",
+   "weight": 13
+  },
+  {
+   "text": "𝔸िა",
+   "weight": 4
+  },
+  {
+   "text": "я‪क©̀‼กñ",
+   "weight": 11
+  },
+  {
+   "text": "​กำა​Z🇺🇸🀄\n",
+   "weight": 11
+  },
+  {
+   "text": "‪‍가",
+   "weight": 5
+  },
+  {
+   "text": "👨‍👩‍👧‍👦🏴󠁧󠁢󠁥󠁮󠁧󠁿🇯🇵‪",
+   "weight": 8
+  },
+  {
+   "text": "©xa…‪#️⃣Z😀",
+   "weight": 13
+  },
+  {
+   "text": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+   "weight": 2
+  },
+  {
+   "text": "가ß‪👍🏽®\n\n❤️‎👨‍👩‍👧‍👦",
+   "weight": 17
+  },
+  {
+   "text": "‪",
+   "weight": 2
+  },
+  {
+   "text": "क‍",
+   "weight": 2
+  },
+  {
+   "text": "\n™🇯🇵ש′",
+   "weight": 7
+  },
+  {
+   "text": "가🇯🇵🏳️‍🌈ש‍‪👍🏽…🀄ำ𝔸",
+   "weight": 19
+  },
+  {
+   "text": "#️⃣⁦가🏳️‍🌈ᄀि🧑🏻‍❤️‍💋‍🧑🏼#️⃣❤️",
+   "weight": 17
+  },
+  {
+   "text": "ب ñ—\nა🇺🇸あ",
+   "weight": 10
+  },
+  {
+   "text": "ა…Ꭰ—xᎠبש️—",
+   "weight": 14
+  },
+  {
+   "text": "ำำé漢🇯🇵éé‼🇺🇸🀄",
+   "weight": 15
+  },
+  {
+   "text": "აaᎠ‍x🇯🇵🏴󠁧󠁢󠁥󠁮󠁧󠁿éあ",
+   "weight": 13
+  },
+  {
+   "text": "🏴󠁧󠁢󠁥󠁮󠁧󠁿あ🀄🧑🏻‍❤️‍💋‍🧑🏼🀄あ#️⃣‍′1⃣क",
+   "weight": 19
+  },
+  {
+   "text": "‎🏴󠁧󠁢󠁥󠁮󠁧󠁿𝔸",
+   "weight": 6
+  },
+  {
+   "text": "👍🏽☺️Z‍",
+   "weight": 6
+  },
+  {
+   "text": "☺…क…",
+   "weight": 7
+  },
+  {
+   "text": "ñ漢ᄀ",
+   "weight": 5
+  },
+  {
+   "text": "ᄀᄀ—",
+   "weight": 5
+  },
+  {
+   "text": "⁦ა—™☺é",
+   "weight": 9
+  },
+  {
+   "text": "ᄀ🇺🇸Ꭰ⁦я‪❤️…",
+   "weight": 15
+  },
+  {
+   "text": "აé🏴󠁧󠁢󠁥󠁮󠁧󠁿x☺\n🇺🇸‪ำ®̀#️⃣",
+   "weight": 18
+  },
+  {
+   "text": "é️′‼😀Ꭰक🏴󠁧󠁢󠁥󠁮󠁧󠁿…漢x",
+   "weight": 18
+  },
+  {
+   "text": "👍🏽éᄀक®😀é‍̀​",
+   "weight": 14
+  },
+  {
+   "text": "⁦🇯🇵🧑🏻‍❤️‍💋‍🧑🏼̀क️가®ש‎",
+   "weight": 17
+  },
+  {
+   "text": "❤️ \n‎",
+   "weight": 6
+  },
+  {
+   "text": "🧑🏻‍❤️‍💋‍🧑🏼ำि",
+   "weight": 4
+  },
+  {
+   "text": "®̀‼",
+   "weight": 5
+  },
+  {
+   "text": "🇺🇸1⃣שß",
+   "weight": 6
+  },
+  {
+   "text": "ßéx…",
+   "weight": 5
+  },
+  {
+   "text": "가가‍❤️👍🏽👨‍👩‍👧‍👦👍🏽ᄀ🇺🇸é",
+   "weight": 18
+  },
+  {
+   "text": "🧑🏻‍❤️‍💋‍🧑🏼क#️⃣​🀄️",
+   "weight": 8
+  },
+  {
+   "text": "ა",
+   "weight": 1
+  },
+  {
+   "text": "…️⁦a😀®िΩéя1⃣",
+   "weight": 17
+  },
+  {
+   "text": "🀄",
+   "weight": 2
+  },
+  {
+   "text": "‼🇯🇵Z‎⁦ßა‼ש🇯🇵",
+   "weight": 16
+  },
+  {
+   "text": "#️⃣🇯🇵",
+   "weight": 4
+  },
+  {
+   "text": "가कᄀ™",
+   "weight": 7
+  },
+  {
+   "text": "a",
+   "weight": 1
+  },
+  {
+   "text": "‎‼👨‍👩‍👧‍👦😀क🇯🇵ᄀé é‼漢",
+   "weight": 20
+  },
+  {
+   "text": "שé",
+   "weight": 2
+  },
+  {
+   "text": "aა ®🏳️‍🌈ñ𝔸 🀄ก",
+   "weight": 14
+  },
+  {
+   "text": "👍🏽…აa",
+   "weight": 6
+  },
+  {
+   "text": "क…कé‪‎™🧑🏻‍❤️‍💋‍🧑🏼",
+   "weight": 13
+  },
+  {
+   "text": "̀é漢🇺🇸‪a",
+   "weight": 9
+  },
+  {
+   "text": "🏴󠁧󠁢󠁥󠁮󠁧󠁿िя𝔸",
+   "weight": 6
+  },
+  {
+   "text": "ა\n",
+   "weight": 2
+  },
+  {
+   "text": "®ก🇺🇸☺️a©👍🏽",
+   "weight": 12
+  },
+  {
+   "text": "️🏴󠁧󠁢󠁥󠁮󠁧󠁿️x‼",
+   "weight": 9
+  },
+  {
+   "text": "ñ☺",
+   "weight": 3
+  },
+  {
+   "text": "ש🇺🇸بकΩ☺é",
+   "weight": 9
+  },
+  {
+   "text": "™Ω‍a👨‍👩‍👧‍👦☺️é#️⃣⁦‪",
+   "weight": 16
+  },
+  {
+   "text": "☺️𝔸™…ñ™⁦…🇺🇸️",
+   "weight": 19
+  },
+  {
+   "text": "ש🏳️‍🌈…👨‍👩‍👧‍👦️",
+   "weight": 7
+  },
+  {
+   "text": "👨‍👩‍👧‍👦",
+   "weight": 2
+  },
+  {
+   "text": "بשxZ️1⃣®",
+   "weight": 10
+  },
+  {
+   "text": "あبéé🇯🇵Ꭰxि​🇺🇸",
+   "weight": 14
+  },
+  {
+   "text": "👨‍👩‍👧‍👦あяΩก漢\nあ",
+   "weight": 12
+  },
+  {
+   "text": "′☺—🧑🏻‍❤️‍💋‍🧑🏼​",
+   "weight": 7
+  },
+  {
+   "text": "′",
+   "weight": 1
+  },
+  {
+   "text": "🇺🇸ßあ1⃣​☺️𝔸가",
+   "weight": 14
+  },
+  {
+   "text": "‼👨‍👩‍👧‍👦 —ि🀄⁦क​#️⃣",
+   "weight": 15
+  },
+  {
+   "text": "🏴󠁧󠁢󠁥󠁮󠁧󠁿​",
+   "weight": 3
+  },
+  {
+   "text": "‼❤️🇺🇸ᄀñ′",
+   "weight": 10
+  },
+  {
+   "text": "漢☺️🏴󠁧󠁢󠁥󠁮󠁧󠁿ำ̀🇯🇵x",
+   "weight": 11
+  },
+  {
+   "text": "я👨‍👩‍👧‍👦é′あ가 1⃣ßあ🇺🇸",
+   "weight": 17
+  },
+  {
+   "text": "क™x®‼☺️1⃣ש가𝔸̀漢",
+   "weight": 20
+  },
+  {
+   "text": "🏳️‍🌈™ 1⃣𝔸ᄀ#️⃣",
+   "weight": 13
+  },
+  {
+   "text": "漢กᎠაZx",
+   "weight": 8
+  },
+  {
+   "text": "‪🇯🇵👨‍👩‍👧‍👦1⃣",
+   "weight": 8
+  },
+  {
+   "text": "©𝔸​ש漢",
+   "weight": 8
+  },
+  {
+   "text": "🧑🏻‍❤️‍💋‍🧑🏼′ა⁦a⁦🇺🇸aᄀ\n©가",
+   "weight": 19
+  },
+  {
+   "text": "🇯🇵̀ก̀🇯🇵‪ि",
+   "weight": 10
+  },
+  {
+   "text": "ำ⁦éΩ™я❤️",
+   "weight": 10
+  },
+  {
+   "text": "a️🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+   "weight": 5
+  },
+  {
+   "text": "x가☺🧑🏻‍❤️‍💋‍🧑🏼‎가1⃣—",
+   "weight": 14
+  },
+  {
+   "text": "漢שñ",
+   "weight": 4
+  },
+  {
+   "text": "‪Ωя",
+   "weight": 4
+  },
+  {
+   "text": "ᄀ🏳️‍🌈ა®漢あ🇯🇵ß",
+   "weight": 14
+  },
+  {
+   "text": "❤️ש™′ก​‼",
+   "weight": 10
+  },
+  {
+   "text": "☺️ก️©❤️漢—",
+   "weight": 12
+  },
+  {
+   "text": "Ω\n …שß🇺🇸🏳️‍🌈😀漢",
+   "weight": 15
+  },
+  {
+   "text": "👍🏽",
+   "weight": 2
+  },
+  {
+   "text": "©​ ש️′👍🏽Ωé👨‍👩‍👧‍👦ि",
+   "weight": 15
+  },
+  {
+   "text": "x©éש☺️🧑🏻‍❤️‍💋‍🧑🏼",
+   "weight": 9
+  },
+  {
+   "text": "‎あ☺‍я😀​ я",
+   "weight": 13
+  },
+  {
+   "text": "я",
+   "weight": 1
+  },
+  {
+   "text": " Z🏳️‍🌈ก\nZ ❤️👍🏽‪©",
+   "weight": 16
+  },
+  {
+   "text": "ก𝔸ZZ‎🏴󠁧󠁢󠁥󠁮󠁧󠁿𝔸ñ",
+   "weight": 12
+  },
+  {
+   "text": "🧑🏻‍❤️‍💋‍🧑🏼",
+   "weight": 2
+  },
+  {
+   "text": "あ😀′—1⃣Ω®′é′ა",
+   "weight": 15
+  },
+  {
+   "text": "—🇺🇸漢漢ب​⁦x‼‎",
+   "weight": 16
+  },
+  {
+   "text": "ب🇯🇵🇺🇸",
+   "weight": 5
+  },
+  {
+   "text": "𝔸x​漢☺a",
+   "weight": 9
+  },
+  {
+   "text": "あ‎",
+   "weight": 4
+  },
+  {
+   "text": "⁦xé",
+   "weight": 4
+  },
+  {
+   "text": "x🇯🇵☺̀ำ❤️©🧑🏻‍❤️‍💋‍🧑🏼Zש🇺🇸⁦",
+   "weight": 19
+  },
+  {
+   "text": "′®‎éिя‼☺a™️",
+   "weight": 15
+  },
+  {
+   "text": "ZΩaaᎠ",
+   "weight": 6
+  },
+  {
+   "text": "ำ′aé⁦яᎠ ",
+   "weight": 10
+  },
+  {
+   "text": "⁦Z🀄ำᄀिि′ب…",
+   "weight": 14
+  },
+  {
+   "text": "ᎠZ‎​가😀",
+   "weight": 10
+  },
+  {
+   "text": "®ß",
+   "weight": 3
+  },
+  {
+   "text": "Ω𝔸",
+   "weight": 3
+  },
+  {
+   "text": "कé🏴󠁧󠁢󠁥󠁮󠁧󠁿Ω漢1⃣あ👍🏽가👨‍👩‍👧‍👦",
+   "weight": 17
+  },
+  {
+   "text": "1⃣1⃣ᄀ…Ꭰ",
+   "weight": 10
+  },
+  {
+   "text": "️🇺🇸กa™𝔸ำx\n👍🏽ำ",
+   "weight": 16
+  },
+  {
+   "text": "я",
+   "weight": 1
+  },
+  {
+   "text": "̀®‼👍🏽#️⃣🇺🇸가漢‍👍🏽🧑🏻‍❤️‍💋‍🧑🏼…",
+   "weight": 22
+  },
+  {
+   "text": "1⃣®☺️𝔸…é👨‍👩‍👧‍👦",
+   "weight": 13
+  },
+  {
+   "text": "กำ",
+   "weight": 2
+  },
+  {
+   "text": "あñ🏴󠁧󠁢󠁥󠁮󠁧󠁿‍🇺🇸िß#️⃣Z",
+   "weight": 13
+  },
+  {
+   "text": "🏴󠁧󠁢󠁥󠁮󠁧󠁿👍🏽Ωa",
+   "weight": 6
+  },
+  {
+   "text": "ि😀ก′𝔸ᄀ🇺🇸​ש™a®",
+   "weight": 18
+  },
+  {
+   "text": "가",
+   "weight": 2
+  },
+  {
+   "text": "\n1⃣𝔸—🀄🇯🇵ñZΩ‎あ",
+   "weight": 17
+  },
+  {
+   "text": "कßกש🏳️‍🌈",
+   "weight": 6
+  },
+  {
+   "text": "x1⃣👨‍👩‍👧‍👦𝔸",
+   "weight": 7
+  },
+  {
+   "text": "🀄#️⃣™☺️ب",
+   "weight": 9
+  },
+  {
+   "text": "👍🏽",
+   "weight": 2
+  },
+  {
+   "text": "‼",
+   "weight": 2
+  },
+  {
+   "text": "",
+   "weight": 0
+  },
+  {
+   "text": "ि‪‍\n ש",
+   "weight": 7
+  },
+  {
+   "text": "é🧑🏻‍❤️‍💋‍🧑🏼é⁦שำب𝔸ำя️",
+   "weight": 15
+  },
+  {
+   "text": "👨‍👩‍👧‍👦éΩა©‎क가ก′",
+   "weight": 14
+  },
+  {
+   "text": "Ꭰ️—👨‍👩‍👧‍👦ᄀ가‪​",
+   "weight": 14
+  },
+  {
+   "text": "ა🏴󠁧󠁢󠁥󠁮󠁧󠁿®िب👍🏽é️",
+   "weight": 12
+  },
+  {
+   "text": " ",
+   "weight": 1
+  },
+  {
+   "text": "🏳️‍🌈",
+   "weight": 2
+  },
+  {
+   "text": "a…🇯🇵ำ🏳️‍🌈Z‪′1⃣é",
+   "weight": 15
+  },
+  {
+   "text": "👍🏽",
+   "weight": 2
+  },
+  {
+   "text": "Ω—Z☺xяx⁦",
+   "weight": 10
+  },
+  {
+   "text": "‪👍🏽️​—",
+   "weight": 8
+  },
+  {
+   "text": "®a",
+   "weight": 3
+  },
+  {
+   "text": "👨‍👩‍👧‍👦აΩ‼",
+   "weight": 6
+  },
+  {
+   "text": "⁦",
+   "weight": 2
+  },
+  {
+   "text": "❤️™я‎Ω",
+   "weight": 8
+  },
+  {
+   "text": "🇯🇵®éำ",
+   "weight": 6
+  },
+  {
+   "text": "שZ🏳️‍🌈❤️🀄",
+   "weight": 8
+  },
+  {
+   "text": "👍🏽x​̀☺️‍",
+   "weight": 8
+  },
+  {
+   "text": "🧑🏻‍❤️‍💋‍🧑🏼̀яя️",
+   "weight": 7
+  },
+  {
+   "text": "ᄀあñि☺😀1⃣あ🀄′\n가",
+   "weight": 20
+  },
+  {
+   "text": "🏳️‍🌈éᎠ",
+   "weight": 5
+  },
+  {
+   "text": "𝔸",
+   "weight": 2
+  },
+  {
+   "text": "aΩ®​̀あ®",
+   "weight": 10
+  },
+  {
+   "text": "‎я가ა漢x‼",
+   "weight": 11
+  },
+  {
+   "text": "🀄ა‎🀄1⃣⁦ᄀΩяש",
+   "weight": 16
+  },
+  {
+   "text": " ำあxक‎👨‍👩‍👧‍👦",
+   "weight": 10
+  },
+  {
+   "text": " ‪क",
+   "weight": 4
+  },
+  {
+   "text": "ß🇺🇸⁦️🏴󠁧󠁢󠁥󠁮󠁧󠁿😀שß漢👨‍👩‍👧‍👦",
+   "weight": 17
+  },
+  {
+   "text": "‍🏳️‍🌈ñि",
+   "weight": 5
+  },
+  {
+   "text": "🏳️‍🌈ש🏳️‍🌈",
+   "weight": 5
+  },
+  {
+   "text": "☺กᎠ🧑🏻‍❤️‍💋‍🧑🏼1⃣ำ☺️ 가☺️🧑🏻‍❤️‍💋‍🧑🏼",
+   "weight": 19
+  },
+  {
+   "text": "̀🀄ñ",
+   "weight": 4
+  },
+  {
+   "text": " ि🧑🏻‍❤️‍💋‍🧑🏼#️⃣ب漢",
+   "weight": 9
+  },
+  {
+   "text": "ก‎🧑🏻‍❤️‍💋‍🧑🏼©❤️️🧑🏻‍❤️‍💋‍🧑🏼ि",
+   "weight": 14
+  },
+  {
+   "text": "®",
+   "weight": 2
+  },
+  {
+   "text": "ΩᎠあ‪—🏴󠁧󠁢󠁥󠁮󠁧󠁿ᄀ漢漢я",
+   "weight": 17
+  },
+  {
+   "text": "👍🏽👍🏽ᄀ🇺🇸ß👍🏽",
+   "weight": 11
+  },
+  {
+   "text": "❤️",
+   "weight": 2
+  },
+  {
+   "text": "🇯🇵🇯🇵",
+   "weight": 4
+  },
+  {
+   "text": "ש🏳️‍🌈👨‍👩‍👧‍👦⁦🇺🇸#️⃣",
+   "weight": 11
+  },
+  {
+   "text": "Ꭰ‍ก‼\n🇯🇵",
+   "weight": 9
+  },
+  {
+   "text": "​̀",
+   "weight": 2
+  },
+  {
+   "text": "🏳️‍🌈𝔸िé𝔸Z™1⃣—‪",
+   "weight": 16
+  },
+  {
+   "text": "ำ️™—😀",
+   "weight": 8
+  },
+  {
+   "text": "a1⃣Ωक🇺🇸\nZé®",
+   "weight": 12
+  },
+  {
+   "text": "🏳️‍🌈 #️⃣ᄀ❤️Z‪‼ᄀ🀄",
+   "weight": 18
+  },
+  {
+   "text": "️é👍🏽कำ🏴󠁧󠁢󠁥󠁮󠁧󠁿xaำ⁦x",
+   "weight": 15
+  },
+  {
+   "text": "̀ก",
+   "weight": 2
+  },
+  {
+   "text": "🇺🇸‎é‍я𝔸",
+   "weight": 9
+  },
+  {
+   "text": "🏴󠁧󠁢󠁥󠁮󠁧󠁿☺️🇺🇸",
+   "weight": 6
+  },
+  {
+   "text": "Ωax",
+   "weight": 3
+  },
+  {
+   "text": "👨‍👩‍👧‍👦#️⃣Ꭰა \n\n",
+   "weight": 10
+  },
+  {
+   "text": "‼",
+   "weight": 2
+  },
+  {
+   "text": "Z \n",
+   "weight": 3
+  },
+  {
+   "text": "Zก",
+   "weight": 2
+  },
+  {
+   "text": "1⃣‎️🇺🇸̀🧑🏻‍❤️‍💋‍🧑🏼ש☺ა",
+   "weight": 15
+  },
+  {
+   "text": "®🧑🏻‍❤️‍💋‍🧑🏼👍🏽ש",
+   "weight": 7
+  },
+  {
+   "text": "𝔸ᄀé‼‼‪ำ",
+   "weight": 12
+  },
+  {
+   "text": "xᎠ′éक©",
+   "weight": 8
+  },
+  {
+   "text": "—👨‍👩‍👧‍👦️",
+   "weight": 3
+  },
+  {
+   "text": "가—️",
+   "weight": 5
+  },
+  {
+   "text": "漢🧑🏻‍❤️‍💋‍🧑🏼",
+   "weight": 4
+  },
+  {
+   "text": "क ש",
+   "weight": 3
+  },
+  {
+   "text": "Z…🀄ب가ß™🇯🇵",
+   "weight": 13
+  },
+  {
+   "text": "िéᄀ​‎",
+   "weight": 7
+  },
+  {
+   "text": "שक…ñก‍👨‍👩‍👧‍👦漢",
+   "weight": 11
+  },
+  {
+   "text": "가☺​",
+   "weight": 5
+  },
+  {
+   "text": "🀄\n𝔸",
+   "weight": 5
+  },
+  {
+   "text": "я가™′—ß‪",
+   "weight": 10
+  },
+  {
+   "text": "aაب‼☺𝔸",
+   "weight": 9
+  },
+  {
+   "text": "′",
+   "weight": 1
+  },
+  {
+   "text": "…™xᄀ漢️가‪",
+   "weight": 15
+  },
+  {
+   "text": "​",
+   "weight": 1
+  },
+  {
+   "text": "ß🧑🏻‍❤️‍💋‍🧑🏼‎漢ש©🇺🇸あ©⁦—",
+   "weight": 19
+  },
+  {
+   "text": "𝔸ि\nᎠ‎1⃣ñ—",
+   "weight": 12
+  },
+  {
+   "text": "🇯🇵#️⃣‍🏴󠁧󠁢󠁥󠁮󠁧󠁿ß⁦\n‍é🇯🇵®क",
+   "weight": 18
+  },
+  {
+   "text": "—™Z…a​🀄é❤️",
+   "weight": 13
+  },
+  {
+   "text": "é‍Ω😀🀄",
+   "weight": 7
+  },
+  {
+   "text": "가",
+   "weight": 2
+  },
+  {
+   "text": "™…️",
+   "weight": 6
+  },
+  {
+   "text": "1⃣…©x☺️",
+   "weight": 9
+  },
+  {
+   "text": "Ꭰ",
+   "weight": 2
+  },
+  {
+   "text": "̀éש—©Z🧑🏻‍❤️‍💋‍🧑🏼☺ि가′ა",
+   "weight": 16
+  },
+  {
+   "text": "👍🏽აé#️⃣",
+   "weight": 6
+  },
+  {
+   "text": "❤️‼′Ꭰ☺️कé️☺️‍👨‍👩‍👧‍👦Z",
+   "weight": 16
+  },
+  {
+   "text": "ि🇯🇵あé👍🏽",
+   "weight": 8
+  },
+  {
+   "text": "—‪‼",
+   "weight": 5
+  },
+  {
+   "text": "☺©Ωक🀄",
+   "weight": 8
+  },
+  {
+   "text": "̀‎ำب🇯🇵가™̀",
+   "weight": 12
+  },
+  {
+   "text": "🏴󠁧󠁢󠁥󠁮󠁧󠁿‪™\n©‪",
+   "weight": 11
+  },
+  {
+   "text": "漢ب🇯🇵‍\n🇺🇸",
+   "weight": 9
+  },
+  {
+   "text": "\nZ‎👍🏽я—🏳️‍🌈ñ",
+   "weight": 11
+  },
+  {
+   "text": "☺®🏴󠁧󠁢󠁥󠁮󠁧󠁿ZिᎠ— ",
+   "weight": 12
+  },
+  {
+   "text": "🏳️‍🌈",
+   "weight": 2
+  },
+  {
+   "text": "‎™",
+   "weight": 4
+  },
+  {
+   "text": "𝔸‼🇺🇸",
+   "weight": 6
+  },
+  {
+   "text": "🧑🏻‍❤️‍💋‍🧑🏼—1⃣⁦",
+   "weight": 7
+  },
+  {
+   "text": "🏴󠁧󠁢󠁥󠁮󠁧󠁿яაა☺️",
+   "weight": 7
+  },
+  {
+   "text": "ש\nßßñ🏴󠁧󠁢󠁥󠁮󠁧󠁿aשñक",
+   "weight": 11
+  },
+  {
+   "text": "🧑🏻‍❤️‍💋‍🧑🏼Z漢😀Ꭰ漢",
+   "weight": 11
+  },
+  {
+   "text": "\nあ​Ω🇯🇵®‍שaZ⁦",
+   "weight": 15
+  },
+  {
+   "text": "……a⁦‎⁦​🧑🏻‍❤️‍💋‍🧑🏼👨‍👩‍👧‍👦1⃣",
+   "weight": 18
+  },
+  {
+   "text": "😀ำ가☺",
+   "weight": 7
+  },
+  {
+   "text": "ñ‼‼aΩ‍Zب1⃣…x",
+   "weight": 15
+  },
+  {
+   "text": "‍ñक🀄Z\n…⁦🧑🏻‍❤️‍💋‍🧑🏼é",
+   "weight": 14
+  },
+  {
+   "text": "ש1⃣🇺🇸",
+   "weight": 5
+  },
+  {
+   "text": "Z‎🇺🇸aשZ​ΩᎠ🇯🇵☺☺",
+   "weight": 18
+  },
+  {
+   "text": "1⃣",
+   "weight": 2
+  },
+  {
+   "text": "क🧑🏻‍❤️‍💋‍🧑🏼🇺🇸‼®⁦‍ΩéΩ",
+   "weight": 15
+  },
+  {
+   "text": "🏳️‍🌈Ω👨‍👩‍👧‍👦",
+   "weight": 5
+  },
+  {
+   "text": "̀®가©®👨‍👩‍👧‍👦👍🏽िx",
+   "weight": 15
+  },
+  {
+   "text": "ßßب🧑🏻‍❤️‍💋‍🧑🏼कあa®",
+   "weight": 11
+  },
+  {
+   "text": "1⃣ñᄀ",
+   "weight": 5
+  },
+  {
+   "text": "🏳️‍🌈",
+   "weight": 2
+  },
+  {
+   "text": "🏴󠁧󠁢󠁥󠁮󠁧󠁿1⃣ש—☺️漢ა®a🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+   "weight": 16
+  },
+  {
+   "text": "🇯🇵ि🧑🏻‍❤️‍💋‍🧑🏼—🀄éि—​#️⃣Z̀",
+   "weight": 16
+  },
+  {
+   "text": "ب𝔸‪ب🏴󠁧󠁢󠁥󠁮󠁧󠁿\n漢",
+   "weight": 11
+  },
+  {
+   "text": "აя❤️\n☺️☺️™ ™🏳️‍🌈′",
+   "weight": 17
+  },
+  {
+   "text": "☺яำ1⃣🏴󠁧󠁢󠁥󠁮󠁧󠁿\n☺Ꭰ☺️",
+   "weight": 15
+  },
+  {
+   "text": "あ🏳️‍🌈🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+   "weight": 6
+  },
+  {
+   "text": "​👨‍👩‍👧‍👦🇺🇸ि̀̀‎™éx",
+   "weight": 14
+  },
+  {
+   "text": "あि#️⃣🧑🏻‍❤️‍💋‍🧑🏼ि",
+   "weight": 8
+  },
+  {
+   "text": "é1⃣😀‼⁦가​가",
+   "weight": 14
+  },
+  {
+   "text": "漢😀ש1⃣",
+   "weight": 7
+  },
+  {
+   "text": "Ω‎क☺️​̀❤️#️⃣я…☺",
+   "weight": 17
+  },
+  {
+   "text": "©ب",
+   "weight": 3
+  },
+  {
+   "text": "️",
+   "weight": 2
+  },
+  {
+   "text": "#️⃣é",
+   "weight": 3
+  },
+  {
+   "text": "‼☺…‎ᄀ™🏴󠁧󠁢󠁥󠁮󠁧󠁿漢🇯🇵̀‍ ",
+   "weight": 21
+  },
+  {
+   "text": "‼⁦👨‍👩‍👧‍👦👨‍👩‍👧‍👦é̀😀̀👍🏽1⃣‪ि",
+   "weight": 20
+  },
+  {
+   "text": "\nაकก가ᄀ©",
+   "weight": 10
+  },
+  {
+   "text": "1⃣☺あ",
+   "weight": 6
+  },
+  {
+   "text": "—",
+   "weight": 1
+  },
+  {
+   "text": "′ß™ำᄀ🧑🏻‍❤️‍💋‍🧑🏼👨‍👩‍👧‍👦🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+   "weight": 13
+  },
+  {
+   "text": "❤️®🏴󠁧󠁢󠁥󠁮󠁧󠁿🧑🏻‍❤️‍💋‍🧑🏼🇺🇸a😀שñ🧑🏻‍❤️‍💋‍🧑🏼漢",
+   "weight": 19
+  },
+  {
+   "text": "👍🏽",
+   "weight": 2
+  },
+  {
+   "text": "©ำ̀𝔸ñZ̀कZ̀ש",
+   "weight": 13
+  },
+  {
+   "text": "′𝔸®…☺❤️",
+   "weight": 11
+  },
+  {
+   "text": "あaあñéあ#️⃣",
+   "weight": 11
+  },
+  {
+   "text": "я🏳️‍🌈بZ‍Ὼ❤️☺‼",
+   "weight": 14
+  },
+  {
+   "text": "#️⃣‼‍a️❤️ก",
+   "weight": 11
+  },
+  {
+   "text": "กяZ가👨‍👩‍👧‍👦ß",
+   "weight": 8
+  },
+  {
+   "text": "̀®🇯🇵🧑🏻‍❤️‍💋‍🧑🏼Ꭰaक‪🇯🇵‍🇺🇸",
+   "weight": 18
+  },
+  {
+   "text": "👍🏽éZ",
+   "weight": 4
+  },
+  {
+   "text": "🀄a…®",
+   "weight": 7
+  },
+  {
+   "text": "ᄀ कაᎠ",
+   "weight": 7
+  },
+  {
+   "text": "🏴󠁧󠁢󠁥󠁮󠁧󠁿™Z̀️🇺🇸",
+   "weight": 10
+  },
+  {
+   "text": "Ω😀ि…🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+   "weight": 8
+  },
+  {
+   "text": " 𝔸‼🇯🇵‪☺",
+   "weight": 11
+  },
+  {
+   "text": "ᎠᎠก‼1⃣🏳️‍🌈ᄀ🇯🇵‼🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+   "weight": 19
+  },
+  {
+   "text": "′🧑🏻‍❤️‍💋‍🧑🏼ก가™აéب​ ",
+   "weight": 13
+  },
+  {
+   "text": "‍ 👍🏽é",
+   "weight": 5
+  },
+  {
+   "text": "漢𝔸🏳️‍🌈क가👍🏽🇺🇸‎Ꭰ🏴󠁧󠁢󠁥󠁮󠁧󠁿❤️𝔸",
+   "weight": 23
+  },
+  {
+   "text": "#️⃣ำx🏴󠁧󠁢󠁥󠁮󠁧󠁿—ñ",
+   "weight": 8
+  },
+  {
+   "text": "ᄀ̀",
+   "weight": 3
+  },
+  {
+   "text": "‍",
+   "weight": 1
+  },
+  {
+   "text": "®Ꭰ…あéя☺️‼",
+   "weight": 14
+  },
+  {
+   "text": " ☺️",
+   "weight": 3
+  },
+  {
+   "text": "​漢ß🏴󠁧󠁢󠁥󠁮󠁧󠁿я️가",
+   "weight": 11
+  },
+  {
+   "text": "שა🀄",
+   "weight": 4
+  },
+  {
+   "text": "‼ßZ\n‼",
+   "weight": 7
+  },
+  {
+   "text": "я‼™🇺🇸",
+   "weight": 7
+  },
+  {
+   "text": "☺️",
+   "weight": 2
+  },
+  {
+   "text": "ᄀ1⃣",
+   "weight": 4
+  },
+  {
+   "text": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+   "weight": 2
+  },
+  {
+   "text": "🀄😀❤️ก",
+   "weight": 7
+  },
+  {
+   "text": "Z🏴󠁧󠁢󠁥󠁮󠁧󠁿ि",
+   "weight": 4
+  },
+  {
+   "text": "‼ß‪ñ®\n",
+   "weight": 9
+  },
+  {
+   "text": "ñ",
+   "weight": 1
+  },
+  {
+   "text": "️🏳️‍🌈漢ñ′é‪‪‪ñ🏴󠁧󠁢󠁥󠁮󠁧󠁿a",
+   "weight": 19
+  },
+  {
+   "text": "̀कa😀1⃣",
+   "weight": 7
+  },
+  {
+   "text": "🏴󠁧󠁢󠁥󠁮󠁧󠁿ñß😀‪🇯🇵Ωש𝔸",
+   "weight": 14
+  },
+  {
+   "text": "ำ☺️𝔸🇺🇸 ⁦",
+   "weight": 10
+  },
+  {
+   "text": "ᄀß™ำ—\n🏴󠁧󠁢󠁥󠁮󠁧󠁿🇺🇸",
+   "weight": 12
+  },
+  {
+   "text": "…☺ש‍—′☺",
+   "weight": 10
+  },
+  {
+   "text": "Ωि\n🏴󠁧󠁢󠁥󠁮󠁧󠁿가ᄀa❤️ก… 🏳️‍🌈",
+   "weight": 18
+  },
+  {
+   "text": "☺️ि🇺🇸क‎",
+   "weight": 8
+  },
+  {
+   "text": "©я′я—é",
+   "weight": 7
+  },
+  {
+   "text": "ก⁦Ω1⃣🇯🇵\n👍🏽™©̀🇺🇸Ꭰ",
+   "weight": 20
+  },
+  {
+   "text": " 🏳️‍🌈™‼‼‪′",
+   "weight": 12
+  },
+  {
+   "text": "​…😀👍🏽Ωxبก‼",
+   "weight": 13
+  },
+  {
+   "text": "ññ⁦",
+   "weight": 4
+  },
+  {
+   "text": "ᄀبשกकß′🀄​‼",
+   "weight": 13
+  },
+  {
+   "text": "‍ب☺🇯🇵\n",
+   "weight": 7
+  },
+  {
+   "text": "Ꭰx1⃣—🇺🇸…𝔸👨‍👩‍👧‍👦®",
+   "weight": 16
+  },
+  {
+   "text": "xᄀ©éé🧑🏻‍❤️‍💋‍🧑🏼‼Ωx",
+   "weight": 13
+  },
+  {
+   "text": "ก​िि®漢🀄⁦ა®é",
+   "weight": 16
+  },
+  {
+   "text": "🇺🇸🇺🇸̀é🇺🇸 a🇯🇵",
+   "weight": 12
+  },
+  {
+   "text": "ก⁦",
+   "weight": 3
+  },
+  {
+   "text": "1⃣🇺🇸Ꭰ🏴󠁧󠁢󠁥󠁮󠁧󠁿⁦🏳️‍🌈",
+   "weight": 12
+  },
+  {
+   "text": " ‼가🇯🇵🇯🇵#️⃣я",
+   "weight": 12
+  },
+  {
+   "text": "ก👨‍👩‍👧‍👦​‪‼ 🧑🏻‍❤️‍💋‍🧑🏼",
+   "weight": 11
+  },
+  {
+   "text": "Ω🏴󠁧󠁢󠁥󠁮󠁧󠁿👨‍👩‍👧‍👦\n",
+   "weight": 6
+  },
+  {
+   "text": "ำ̀—",
+   "weight": 3
+  },
+  {
+   "text": "‼😀x가‍☺️कあ漢ก",
+   "weight": 16
+  },
+  {
+   "text": "​′\n",
+   "weight": 3
+  },
+  {
+   "text": "🀄👍🏽ำ",
+   "weight": 5
+  },
+  {
+   "text": "™あ𝔸🏴󠁧󠁢󠁥󠁮󠁧󠁿Ωა👍🏽a 1⃣🇯🇵",
+   "weight": 18
+  },
+  {
+   "text": "‎️​éᄀ🀄′🇺🇸",
+   "weight": 13
+  },
+  {
+   "text": "ש🀄©⁦👨‍👩‍👧‍👦®",
+   "weight": 11
+  },
+  {
+   "text": "™1⃣é☺—漢क™ß",
+   "weight": 14
+  },
+  {
+   "text": "कZ𝔸िა",
+   "weight": 6
+  },
+  {
+   "text": "‪я😀بé❤️😀​აक",
+   "weight": 14
+  },
+  {
+   "text": "1⃣ب",
+   "weight": 3
+  },
+  {
+   "text": "ि‍ำ👍🏽あ😀ßᄀ👍🏽",
+   "weight": 14
+  },
+  {
+   "text": "′あ🇺🇸‎가®",
+   "weight": 11
+  },
+  {
+   "text": "‪ᄀ",
+   "weight": 4
+  },
+  {
+   "text": "☺가ᄀ🏴󠁧󠁢󠁥󠁮󠁧󠁿🇯🇵ñxя",
+   "weight": 13
+  },
+  {
+   "text": " ᄀ̀яᄀя🇯🇵👨‍👩‍👧‍👦é",
+   "weight": 13
+  },
+  {
+   "text": "👍🏽​😀🇯🇵#️⃣🏴󠁧󠁢󠁥󠁮󠁧󠁿̀❤️‪漢",
+   "weight": 18
+  },
+  {
+   "text": "🇯🇵ა🇯🇵я™שᎠب",
+   "weight": 12
+  },
+  {
+   "text": "я가क™éب",
+   "weight": 8
+  },
+  {
+   "text": "😀️❤️🇺🇸x…é👍🏽…ำिำ",
+   "weight": 17
+  },
+  {
+   "text": "#️⃣🧑🏻‍❤️‍💋‍🧑🏼🏳️‍🌈‍Zिя‍ ",
+   "weight": 12
+  },
+  {
+   "text": "я",
+   "weight": 1
+  },
+  {
+   "text": "️a🇯🇵ि#️⃣",
+   "weight": 8
+  },
+  {
+   "text": "ि‍—漢ש",
+   "weight": 6
+  },
+  {
+   "text": " ",
+   "weight": 1
+  },
+  {
+   "text": "👍🏽🇯🇵",
+   "weight": 4
+  },
+  {
+   "text": " ‪\nñ🏳️‍🌈ก️",
+   "weight": 10
+  },
+  {
+   "text": "🇯🇵ñ‪🏳️‍🌈ßשa",
+   "weight": 10
+  },
+  {
+   "text": "‎ßำ™🇯🇵",
+   "weight": 8
+  },
+  {
+   "text": "…Ω👍🏽′‼️🇯🇵Ꭰßकก",
+   "weight": 15
+  },
+  {
+   "text": "—❤️ि⁦",
+   "weight": 6
+  },
+  {
+   "text": "😀a🏴󠁧󠁢󠁥󠁮󠁧󠁿Z®",
+   "weight": 8
+  },
+  {
+   "text": "xᎠ👨‍👩‍👧‍👦—👍🏽가⁦a",
+   "weight": 13
+  },
+  {
+   "text": "क#️⃣ب️ำ‎ß️ß",
+   "weight": 13
+  },
+  {
+   "text": "‪⁦🏴󠁧󠁢󠁥󠁮󠁧󠁿가िب",
+   "weight": 10
+  },
+  {
+   "text": "😀👍🏽é",
+   "weight": 5
+  },
+  {
+   "text": "Ꭰب‍‍🀄👍🏽é漢‼",
+   "weight": 14
+  },
+  {
+   "text": "가éя❤️1⃣я",
+   "weight": 9
+  },
+  {
+   "text": "🀄ñ‍\n‍",
+   "weight": 6
+  },
+  {
+   "text": "กᎠ\n😀ก☺",
+   "weight": 9
+  },
+  {
+   "text": "☺′‪#️⃣",
+   "weight": 7
+  },
+  {
+   "text": "′Ωำx‍‼1⃣1⃣",
+   "weight": 11
+  },
+  {
+   "text": "❤️",
+   "weight": 2
+  },
+  {
+   "text": "👍🏽가ก",
+   "weight": 5
+  },
+  {
+   "text": "é",
+   "weight": 1
+  },
+  {
+   "text": "Ꭰ☺😀Ω🇺🇸❤️ก️\n1⃣\n‍",
+   "weight": 19
+  },
+  {
+   "text": "ש‪‪🀄😀☺️‍ა",
+   "weight": 13
+  },
+  {
+   "text": "🏳️‍🌈🀄ა☺🧑🏻‍❤️‍💋‍🧑🏼あa",
+   "weight": 12
+  },
+  {
+   "text": "éि🧑🏻‍❤️‍💋‍🧑🏼",
+   "weight": 4
+  },
+  {
+   "text": "😀漢ßé",
+   "weight": 6
+  },
+  {
+   "text": "éᄀ…a©שяำ🏳️‍🌈—𝔸",
+   "weight": 16
+  },
+  {
+   "text": "\n",
+   "weight": 1
+  },
+  {
+   "text": "שあaZé🇯🇵🇺🇸é🇺🇸ก",
+   "weight": 14
+  },
+  {
+   "text": "…̀я",
+   "weight": 4
+  },
+  {
+   "text": "‼️❤️☺️🏳️‍🌈‍Ꭰ❤️क̀",
+   "weight": 15
+  },
+  {
+   "text": "®🏴󠁧󠁢󠁥󠁮󠁧󠁿👍🏽éZ©‎#️⃣",
+   "weight": 14
+  },
+  {
+   "text": "가ß🇯🇵ᎠΩя",
+   "weight": 9
+  },
+  {
+   "text": "👍🏽ñ…™",
+   "weight": 7
+  },
+  {
+   "text": "​☺®ᄀ漢̀🏴󠁧󠁢󠁥󠁮󠁧󠁿̀ñ—‪",
+   "weight": 17
+  },
+  {
+   "text": "′‪…®ก😀",
+   "weight": 10
+  },
+  {
+   "text": "漢",
+   "weight": 2
+  },
+  {
+   "text": " ",
+   "weight": 1
+  },
+  {
+   "text": "🏴󠁧󠁢󠁥󠁮󠁧󠁿あ🇯🇵漢🏳️‍🌈ำ‼",
+   "weight": 13
+  },
+  {
+   "text": "🇺🇸ა‪가a☺😀🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+   "weight": 14
+  },
+  {
+   "text": "\n🀄あ👍🏽#️⃣ あि",
+   "weight": 13
+  },
+  {
+   "text": "′…ก𝔸ᄀ👍🏽©1⃣",
+   "weight": 14
+  },
+  {
+   "text": "é",
+   "weight": 1
+  },
+  {
+   "text": "️ᄀ̀कあक",
+   "weight": 9
+  },
+  {
+   "text": "𝔸𝔸漢क☺",
+   "weight": 9
+  },
+  {
+   "text": "𝔸™あש̀aあ",
+   "weight": 11
+  },
+  {
+   "text": "️िᎠש",
+   "weight": 6
+  },
+  {
+   "text": "️Z🀄Ꭰ‪aש",
+   "weight": 11
+  },
+  {
+   "text": "🀄‎яᄀ☺️®‍☺️",
+   "weight": 11
+  },
+  {
+   "text": "x",
+   "weight": 1
+  },
+  {
+   "text": "…",
+   "weight": 2
+  },
+  {
+   "text": "ᄀ‍",
+   "weight": 3
+  },
+  {
+   "text": "🏴󠁧󠁢󠁥󠁮󠁧󠁿‼xΩ😀ب",
+   "weight": 9
+  },
+  {
+   "text": "🀄\ǹ𝔸가a⁦‍",
+   "weight": 12
+  },
+  {
+   "text": "Ω1⃣🀄′x☺1⃣",
+   "weight": 11
+  },
+  {
+   "text": "‍®™🇯🇵بა😀",
+   "weight": 11
+  },
+  {
+   "text": "️‍я1⃣é​x©ᄀé‼",
+   "weight": 16
+  },
+  {
+   "text": "가",
+   "weight": 2
+  },
+  {
+   "text": "′",
+   "weight": 1
+  },
+  {
+   "text": "🧑🏻‍❤️‍💋‍🧑🏼‪",
+   "weight": 4
+  },
+  {
+   "text": "😀",
+   "weight": 2
+  },
+  {
+   "text": "é👨‍👩‍👧‍👦🇺🇸",
+   "weight": 5
+  },
+  {
+   "text": "Z‪بあ",
+   "weight": 6
+  },
+  {
+   "text": "👍🏽שx#️⃣x🏳️‍🌈Ꭰ®😀😀👨‍👩‍👧‍👦‪",
+   "weight": 21
+  },
+  {
+   "text": "漢‪Ω#️⃣가🧑🏻‍❤️‍💋‍🧑🏼👨‍👩‍👧‍👦가कZ",
+   "weight": 17
+  },
+  {
+   "text": "שก‍1⃣™ب👍🏽가#️⃣ก",
+   "weight": 15
+  },
+  {
+   "text": "̀Ꭰ⁦",
+   "weight": 5
+  },
+  {
+   "text": "🀄ᄀ​🏴󠁧󠁢󠁥󠁮󠁧󠁿Z\nि",
+   "weight": 10
+  },
+  {
+   "text": "#️⃣…🧑🏻‍❤️‍💋‍🧑🏼\n‎…ก ि™क",
+   "weight": 17
+  },
+  {
+   "text": "Ꭰ🧑🏻‍❤️‍💋‍🧑🏼ᄀᎠ🏴󠁧󠁢󠁥󠁮󠁧󠁿™1⃣Ω가",
+   "weight": 17
+  },
+  {
+   "text": "🏳️‍🌈‼Ꭰ‍é#️⃣",
+   "weight": 10
+  },
+  {
+   "text": "🧑🏻‍❤️‍💋‍🧑🏼̀🏴󠁧󠁢󠁥󠁮󠁧󠁿あ‍Ꭰि#️⃣ب😀",
+   "weight": 16
+  },
+  {
+   "text": "🏴󠁧󠁢󠁥󠁮󠁧󠁿ำ™…☺️™™",
+   "weight": 13
+  },
+  {
+   "text": "ש",
+   "weight": 1
+  },
+  {
+   "text": "☺️  ‪ᄀ",
+   "weight": 8
+  },
+  {
+   "text": "🀄",
+   "weight": 2
+  },
+  {
+   "text": "—ำ",
+   "weight": 2
+  },
+  {
+   "text": "…️\n☺🇺🇸ßก",
+   "weight": 11
+  },
+  {
+   "text": "‪…ש🇺🇸ᄀש🀄☺️",
+   "weight": 14
+  },
+  {
+   "text": "я‎Z𝔸 ‼ก👨‍👩‍👧‍👦Ꭰ̀",
+   "weight": 15
+  },
+  {
+   "text": "🏴󠁧󠁢󠁥󠁮󠁧󠁿®☺️𝔸‎🇺🇸‍ب#️⃣‼🏳️‍🌈",
+   "weight": 20
+  },
+  {
+   "text": "🇺🇸ßำ",
+   "weight": 4
+  },
+  {
+   "text": "é",
+   "weight": 1
+  },
+  {
+   "text": "⁦‼®",
+   "weight": 6
+  },
+  {
+   "text": "​",
+   "weight": 1
+  },
+  {
+   "text": "⁦🇺🇸",
+   "weight": 4
+  },
+  {
+   "text": "❤️😀🏴󠁧󠁢󠁥󠁮󠁧󠁿👨‍👩‍👧‍👦яñ𝔸☺️ि#️⃣",
+   "weight": 17
+  },
+  {
+   "text": "—​𝔸",
+   "weight": 4
+  },
+  {
+   "text": "̀ำ",
+   "weight": 2
+  },
+  {
+   "text": "漢ب가яกᎠ",
+   "weight": 9
+  },
+  {
+   "text": "Ꭰि🧑🏻‍❤️‍💋‍🧑🏼#️⃣",
+   "weight": 7
+  },
+  {
+   "text": "👍🏽❤️가❤️\nZ​",
+   "weight": 11
+  },
+  {
+   "text": "©",
+   "weight": 2
+  },
+  {
+   "text": "ि​िé❤️",
+   "weight": 6
+  },
+  {
+   "text": "ñZ☺‪",
+   "weight": 6
+  },
+  {
+   "text": "…′—​",
+   "weight": 5
+  },
+  {
+   "text": "😀™",
+   "weight": 4
+  },
+  {
+   "text": "🇺🇸あ®é가ა👨‍👩‍👧‍👦‍…",
+   "weight": 15
+  },
+  {
+   "text": "ก🀄ᄀ",
+   "weight": 5
+  },
+  {
+   "text": "1⃣กשñя☺あשა🇺🇸Ωש",
+   "weight": 16
+  },
+  {
+   "text": "𝔸a☺𝔸",
+   "weight": 7
+  },
+  {
+   "text": "aあกßᎠب…ñ′aि🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+   "weight": 16
+  },
+  {
+   "text": "‍‍‼#️⃣#️⃣1⃣Z™",
+   "weight": 13
+  },
+  {
+   "text": "̀#️⃣…′\n",
+   "weight": 7
+  },
+  {
+   "text": "™—…Ꭰ☺️あ",
+   "weight": 11
+  },
+  {
+   "text": "🀄\nก🀄",
+   "weight": 6
+  },
+  {
+   "text": "가👨‍👩‍👧‍👦𝔸👍🏽™©بa1⃣ำ",
+   "weight": 17
+  },
+  {
+   "text": "я🇯🇵Z❤️",
+   "weight": 6
+  },
+  {
+   "text": "ำ™ñ🀄가‪‎िñᄀ️",
+   "weight": 18
+  },
+  {
+   "text": "ि😀aあ‼é⁦©Z",
+   "weight": 14
+  },
+  {
+   "text": "🀄👍🏽⁦",
+   "weight": 6
+  },
+  {
+   "text": "🧑🏻‍❤️‍💋‍🧑🏼🀄🏴󠁧󠁢󠁥󠁮󠁧󠁿ب\nำ漢⁦ñ👍🏽ب🇺🇸",
+   "weight": 19
+  },
+  {
+   "text": "′xx…a",
+   "weight": 6
+  },
+  {
+   "text": "Ꭰ©Zあ",
+   "weight": 7
+  },
+  {
+   "text": "🧑🏻‍❤️‍💋‍🧑🏼\nñ漢‪ก⁦ΩᎠ",
+   "weight": 14
+  },
+  {
+   "text": "กש🏴󠁧󠁢󠁥󠁮󠁧󠁿®🇯🇵—☺",
+   "weight": 11
+  },
+  {
+   "text": "िำ",
+   "weight": 2
+  },
+  {
+   "text": "🏳️‍🌈‼️яあ👨‍👩‍👧‍👦가𝔸क🀄™",
+   "weight": 18
+  },
+  {
+   "text": "1⃣ß🇺🇸🏴󠁧󠁢󠁥󠁮󠁧󠁿 ßبก",
+   "weight": 11
+  },
+  {
+   "text": "‍",
+   "weight": 1
+  },
+  {
+   "text": "ب❤️™Ꭰ′1⃣👍🏽🏴󠁧󠁢󠁥󠁮󠁧󠁿กあ",
+   "weight": 17
+  },
+  {
+   "text": "🀄🀄🇯🇵🇯🇵©ש",
+   "weight": 11
+  },
+  {
+   "text": "ि가가",
+   "weight": 5
+  },
+  {
+   "text": "あ",
+   "weight": 2
+  },
+  {
+   "text": "👨‍👩‍👧‍👦🀄",
+   "weight": 4
+  },
+  {
+   "text": "𝔸",
+   "weight": 2
+  },
+  {
+   "text": "‼ß™",
+   "weight": 5
+  },
+  {
+   "text": "",
+   "weight": 0
+  },
+  {
+   "text": "😀🏴󠁧󠁢󠁥󠁮󠁧󠁿ß1⃣é🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+   "weight": 10
+  },
+  {
+   "text": "ำ🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+   "weight": 3
+  },
+  {
+   "text": "🇯🇵가🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+   "weight": 6
+  },
+  {
+   "text": "‼1⃣̀",
+   "weight": 5
+  },
+  {
+   "text": " 1⃣я🏴󠁧󠁢󠁥󠁮󠁧󠁿🏳️‍🌈☺ש\n1⃣",
+   "weight": 14
+  },
+  {
+   "text": "é☺िა❤️#️⃣ि™‎",
+   "weight": 14
+  },
+  {
+   "text": "🇺🇸x🏳️‍🌈я‎🀄",
+   "weight": 10
+  },
+  {
+   "text": "©‪ñि",
+   "weight": 6
+  },
+  {
+   "text": "️ש′👨‍👩‍👧‍👦",
+   "weight": 6
+  },
+  {
+   "text": "Ꭰ🧑🏻‍❤️‍💋‍🧑🏼𝔸a‍…©…❤️िक™",
+   "weight": 20
+  },
+  {
+   "text": "️क️कa👍🏽1⃣😀",
+   "weight": 13
+  },
+  {
+   "text": "̀​🏳️‍🌈あ",
+   "weight": 6
+  },
+  {
+   "text": "©🀄ΩᎠ©é",
+   "weight": 10
+  },
+  {
+   "text": "🇯🇵#️⃣©éZ‎—′a—a",
+   "weight": 15
+  },
+  {
+   "text": "​",
+   "weight": 1
+  },
+  {
+   "text": "—❤️क—©ᄀ‪👨‍👩‍👧‍👦′",
+   "weight": 14
+  },
+  {
+   "text": "☺שᄀñ‼",
+   "weight": 8
+  },
+  {
+   "text": "‎िé👍🏽 ",
+   "weight": 7
+  },
+  {
+   "text": "🧑🏻‍❤️‍💋‍🧑🏼—…aΩ️",
+   "weight": 9
+  },
+  {
+   "text": "क1⃣©🇯🇵ß—👍🏽☺Ωé",
+   "weight": 15
+  },
+  {
+   "text": "𝔸ა⁦🀄ß…я​🏴󠁧󠁢󠁥󠁮󠁧󠁿ᄀ가®",
+   "weight": 20
+  },
+  {
+   "text": "′‼ა\n—‼ि",
+   "weight": 9
+  },
+  {
+   "text": "️я☺′가é",
+   "weight": 9
+  },
+  {
+   "text": "ש̀ß👍🏽ก 漢",
+   "weight": 9
+  },
+  {
+   "text": "̀Ꭰ",
+   "weight": 3
+  },
+  {
+   "text": "ำ🏳️‍🌈",
+   "weight": 3
+  },
+  {
+   "text": "👍🏽가xあ🇺🇸‍",
+   "weight": 10
+  },
+  {
+   "text": "®Ω​👨‍👩‍👧‍👦™漢𝔸я",
+   "weight": 13
+  },
+  {
+   "text": "ก👍🏽🇯🇵é©®ि🀄",
+   "weight": 13
+  },
+  {
+   "text": "🧑🏻‍❤️‍💋‍🧑🏼‍éש🇯🇵ñ™क",
+   "weight": 11
+  },
+  {
+   "text": "🏳️‍🌈​🏴󠁧󠁢󠁥󠁮󠁧󠁿☺️…",
+   "weight": 9
+  },
+  {
+   "text": "🇺🇸‍′‍👨‍👩‍👧‍👦é️ि👨‍👩‍👧‍👦ああ",
+   "weight": 17
+  },
+  {
+   "text": "🇯🇵…ि‎",
+   "weight": 7
+  },
+  {
+   "text": "שΩяあ🏳️‍🌈a👍🏽ა",
+   "weight": 11
+  },
+  {
+   "text": "#️⃣👨‍👩‍👧‍👦ß‪",
+   "weight": 7
+  },
+  {
+   "text": "\n🀄‪\nि",
+   "weight": 7
+  },
+  {
+   "text": "\nZ",
+   "weight": 2
+  },
+  {
+   "text": "🏴󠁧󠁢󠁥󠁮󠁧󠁿𝔸‍あ가️☺️",
+   "weight": 13
+  },
+  {
+   "text": "👍🏽漢ि",
+   "weight": 5
+  },
+  {
+   "text": "☺️é‎𝔸™☺️Z🏳️‍🌈👨‍👩‍👧‍👦©é",
+   "weight": 19
+  },
+  {
+   "text": "‎Ω🏴󠁧󠁢󠁥󠁮󠁧󠁿‍ñ",
+   "weight": 7
+  },
+  {
+   "text": "©©ᄀᎠé′ß",
+   "weight": 11
+  },
+  {
+   "text": " ​☺️ि👨‍👩‍👧‍👦कé",
+   "weight": 9
+  },
+  {
+   "text": "ب☺️क®漢©あि👨‍👩‍👧‍👦",
+   "weight": 15
+  },
+  {
+   "text": "#️⃣Ωaé🇺🇸®",
+   "weight": 9
+  },
+  {
+   "text": "🀄क🇺🇸‼क🀄👍🏽‼ა☺‍",
+   "weight": 18
+  },
+  {
+   "text": "𝔸‪éZ—éあक가⁦‼",
+   "weight": 17
+  },
+  {
+   "text": "ña☺️​",
+   "weight": 5
+  },
+  {
+   "text": "#️⃣🀄Z가あ☺️🧑🏻‍❤️‍💋‍🧑🏼",
+   "weight": 13
+  },
+  {
+   "text": "ำ‼☺️Z̀′#️⃣\nя —",
+   "weight": 14
+  },
+  {
+   "text": "é‪‼′🧑🏻‍❤️‍💋‍🧑🏼Ꭰ⁦…Ω🇯🇵",
+   "weight": 17
+  },
+  {
+   "text": "☺🇺🇸🏴󠁧󠁢󠁥󠁮󠁧󠁿 क🀄",
+   "weight": 10
+  },
+  {
+   "text": "ñZ☺Ꭰำ#️⃣‍aिب",
+   "weight": 13
+  },
+  {
+   "text": "⁦",
+   "weight": 2
+  },
+  {
+   "text": "é",
+   "weight": 1
+  },
+  {
+   "text": "⁦#️⃣\n™⁦ก🀄🇯🇵שש",
+   "weight": 16
+  },
+  {
+   "text": "🧑🏻‍❤️‍💋‍🧑🏼ש🏳️‍🌈′🧑🏻‍❤️‍💋‍🧑🏼️가‼👍🏽िaᄀ",
+   "weight": 20
+  },
+  {
+   "text": "Ω漢ᄀ🧑🏻‍❤️‍💋‍🧑🏼™漢漢™가ि🧑🏻‍❤️‍💋‍🧑🏼",
+   "weight": 20
+  },
+  {
+   "text": "ñำ",
+   "weight": 2
+  },
+  {
+   "text": "👨‍👩‍👧‍👦éa🀄😀👍🏽—कᎠ‎",
+   "weight": 16
+  },
+  {
+   "text": "ა©⁦",
+   "weight": 5
+  },
+  {
+   "text": "ำ🀄™‍Z‪😀שก 😀",
+   "weight": 16
+  },
+  {
+   "text": "ำ",
+   "weight": 1
+  },
+  {
+   "text": "☺שש☺🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+   "weight": 8
+  },
+  {
+   "text": "я‼ñ👍🏽ა👍🏽Ꭰa𝔸𝔸",
+   "weight": 16
+  },
+  {
+   "text": "🇯🇵яᎠᄀ‍👍🏽𝔸\né",
+   "weight": 14
+  },
+  {
+   "text": "1⃣😀🧑🏻‍❤️‍💋‍🧑🏼′",
+   "weight": 7
+  },
+  {
+   "text": "‼ก가#️⃣️🧑🏻‍❤️‍💋‍🧑🏼aᎠ‎",
+   "weight": 16
+  },
+  {
+   "text": "ᄀé",
+   "weight": 3
+  },
+  {
+   "text": "❤️あ",
+   "weight": 4
+  },
+  {
+   "text": "ßب⁦‍️👨‍👩‍👧‍👦🏴󠁧󠁢󠁥󠁮󠁧󠁿👍🏽ש",
+   "weight": 14
+  },
+  {
+   "text": "⁦☺️​कि′가Z⁦🧑🏻‍❤️‍💋‍🧑🏼",
+   "weight": 15
+  },
+  {
+   "text": "あ⁦‪ש′🇯🇵‪",
+   "weight": 12
+  },
+  {
+   "text": "—…",
+   "weight": 3
+  },
+  {
+   "text": "\n☺️′ำა",
+   "weight": 6
+  },
+  {
+   "text": "👨‍👩‍👧‍👦🧑🏻‍❤️‍💋‍🧑🏼👨‍👩‍👧‍👦Ωა☺️🇯🇵ำ™​",
+   "weight": 16
+  },
+  {
+   "text": "ำ′Z™#️⃣1⃣",
+   "weight": 9
+  },
+  {
+   "text": "aé🇯🇵a",
+   "weight": 5
+  },
+  {
+   "text": "™ß′#️⃣‍🇯🇵",
+   "weight": 9
+  },
+  {
+   "text": "—ำ🏴󠁧󠁢󠁥󠁮󠁧󠁿☺️̀🀄é",
+   "weight": 10
+  },
+  {
+   "text": "éé′​ß‍​ש🀄ب",
+   "weight": 11
+  },
+  {
+   "text": "Ω漢ა👍🏽™ა‎☺️1⃣",
+   "weight": 15
+  },
+  {
+   "text": "ᄀ😀⁦",
+   "weight": 6
+  },
+  {
+   "text": "👍🏽⁦️​",
+   "weight": 7
+  },
+  {
+   "text": "😀",
+   "weight": 2
+  },
+  {
+   "text": "é​…🏳️‍🌈éשक가☺",
+   "weight": 13
+  },
+  {
+   "text": "ب",
+   "weight": 1
+  },
+  {
+   "text": "‍ა‍क가漢′🏳️‍🌈",
+   "weight": 11
+  },
+  {
+   "text": "xя",
+   "weight": 2
+  },
+  {
+   "text": "‎",
+   "weight": 2
+  },
+  {
+   "text": "‎Z",
+   "weight": 3
+  },
+  {
+   "text": "‪®ß™′",
+   "weight": 8
+  },
+  {
+   "text": "☺️Ꭰяя🇯🇵あ…☺ש…🧑🏻‍❤️‍💋‍🧑🏼",
+   "weight": 19
+  },
+  {
+   "text": "🀄​Z🧑🏻‍❤️‍💋‍🧑🏼🏴󠁧󠁢󠁥󠁮󠁧󠁿\n가®",
+   "weight": 13
+  },
+  {
+   "text": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+   "weight": 2
+  },
+  {
+   "text": "ำß👨‍👩‍👧‍👦©ΩZ ",
+   "weight": 9
+  },
+  {
+   "text": "あ—Ω‪⁦\n🧑🏻‍❤️‍💋‍🧑🏼🇯🇵éあ",
+   "weight": 16
+  },
+  {
+   "text": "​️",
+   "weight": 3
+  },
+  {
+   "text": "⁦x‎©x​ᄀ‍",
+   "weight": 12
+  },
+  {
+   "text": "я😀🇯🇵️Zक❤️☺𝔸éя",
+   "weight": 17
+  },
+  {
+   "text": "‼ب⁦‍ñ‎\n1⃣ñ️☺️",
+   "weight": 17
+  },
+  {
+   "text": "ᄀ",
+   "weight": 2
+  },
+  {
+   "text": "🇺🇸Ω👍🏽ñ#️⃣…😀𝔸‎",
+   "weight": 16
+  },
+  {
+   "text": "ñש️™あ",
+   "weight": 8
+  },
+  {
+   "text": "‍ب\n—…🇯🇵",
+   "weight": 8
+  },
+  {
+   "text": "ि",
+   "weight": 1
+  },
+  {
+   "text": "®é‎ש",
+   "weight": 6
+  },
+  {
+   "text": "漢क‪❤️ᄀあ😀",
+   "weight": 13
+  },
+  {
+   "text": "िب☺⁦☺️⁦é‼",
+   "weight": 13
+  },
+  {
+   "text": "あ☺️′Z😀 🇺🇸აé",
+   "weight": 13
+  },
+  {
+   "text": "‍",
+   "weight": 1
+  },
+  {
+   "text": "é𝔸̀𝔸Z",
+   "weight": 7
+  },
+  {
+   "text": "🧑🏻‍❤️‍💋‍🧑🏼Ω‪",
+   "weight": 5
+  },
+  {
+   "text": "❤️aZำ👍🏽क‎",
+   "weight": 10
+  },
+  {
+   "text": "‎′‎",
+   "weight": 5
+  },
+  {
+   "text": "‼漢1⃣🀄ᄀ‎ é",
+   "weight": 14
+  },
+  {
+   "text": "❤️Ꭰ🇯🇵′ب",
+   "weight": 8
+  },
+  {
+   "text": "1⃣—яZبᎠ🇺🇸‼",
+   "weight": 12
+  },
+  {
+   "text": "——©—☺️ب",
+   "weight": 8
+  },
+  {
+   "text": "′©कि🇯🇵ᄀ̀가😀",
+   "weight": 14
+  },
+  {
+   "text": "x🇺🇸🀄️…‎🏴󠁧󠁢󠁥󠁮󠁧󠁿Ꭰกあ",
+   "weight": 16
+  },
+  {
+   "text": "я™©🏳️‍🌈ि‼ก™1⃣̀®",
+   "weight": 18
+  },
+  {
+   "text": "⁦é⁦🀄🇺🇸",
+   "weight": 9
+  },
+  {
+   "text": "िक🇯🇵añبx가",
+   "weight": 10
+  },
+  {
+   "text": "🇺🇸שש‍​あ🇯🇵가🇯🇵☺️ب‼",
+   "weight": 19
+  },
+  {
+   "text": "©̀😀️̀",
+   "weight": 6
+  },
+  {
+   "text": "ᄀ⁦1⃣ 1⃣",
+   "weight": 9
+  },
+  {
+   "text": "𝔸🏴󠁧󠁢󠁥󠁮󠁧󠁿ᄀა가ᄀ🏳️‍🌈™𝔸1⃣",
+   "weight": 19
+  },
+  {
+   "text": "⁦ΩßяあéΩ🀄👨‍👩‍👧‍👦Ꭰ🇯🇵",
+   "weight": 17
+  },
+  {
+   "text": "\n′ ก☺️#️⃣🇺🇸®™′😀",
+   "weight": 17
+  },
+  {
+   "text": "️",
+   "weight": 2
+  },
+  {
+   "text": "©",
+   "weight": 2
+  },
+  {
+   "text": "‍🧑🏻‍❤️‍💋‍🧑🏼",
+   "weight": 3
+  },
+  {
+   "text": "©👨‍👩‍👧‍👦ि",
+   "weight": 5
+  },
+  {
+   "text": "#️⃣​ำ",
+   "weight": 4
+  },
+  {
+   "text": "ß🇯🇵👨‍👩‍👧‍👦ñ",
+   "weight": 6
+  },
+  {
+   "text": "🏳️‍🌈ि—🇯🇵#️⃣🇺🇸ำя🧑🏻‍❤️‍💋‍🧑🏼აa",
+   "weight": 16
+  },
+  {
+   "text": "ि‍აᄀა漢éि",
+   "weight": 10
+  },
+  {
+   "text": "ა😀éa❤️🧑🏻‍❤️‍💋‍🧑🏼©❤️é‼☺",
+   "weight": 18
+  },
+  {
+   "text": "𝔸กक🏳️‍🌈بZ🇺🇸",
+   "weight": 10
+  },
+  {
+   "text": "🇯🇵​❤️‪ Ωำ#️⃣❤️\nя漢",
+   "weight": 18
+  },
+  {
+   "text": "☺🧑🏻‍❤️‍💋‍🧑🏼ب☺ก☺️\n👨‍👩‍👧‍👦☺",
+   "weight": 15
+  },
+  {
+   "text": "あ",
+   "weight": 2
+  },
+  {
+   "text": "🏴󠁧󠁢󠁥󠁮󠁧󠁿😀⁦‪❤️",
+   "weight": 10
+  },
+  {
+   "text": "™éZ🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+   "weight": 6
+  },
+  {
+   "text": "ᎠZ1⃣#️⃣🇯🇵ש",
+   "weight": 10
+  },
+  {
+   "text": "Ꭰ😀🀄ZxΩ#️⃣ש—ა",
+   "weight": 14
+  },
+  {
+   "text": "ñ👍🏽®️é☺️",
+   "weight": 8
+  },
+  {
+   "text": "‎❤️ა️☺​שᄀა👍🏽‎",
+   "weight": 18
+  },
+  {
+   "text": "…🏳️‍🌈ა",
+   "weight": 5
+  },
+  {
+   "text": "1⃣©❤️ა 🇺🇸​🀄🀄ა☺️🧑🏻‍❤️‍💋‍🧑🏼",
+   "weight": 20
+  },
+  {
+   "text": "👨‍👩‍👧‍👦1⃣ᄀ🧑🏻‍❤️‍💋‍🧑🏼̀ᄀᎠ ™👍🏽\n",
+   "weight": 19
+  },
+  {
+   "text": "가®🀄🏳️‍🌈",
+   "weight": 8
+  },
+  {
+   "text": "あ👍🏽🇯🇵‼😀",
+   "weight": 10
+  },
+  {
+   "text": "漢‼©1⃣̀ßب",
+   "weight": 11
+  },
+  {
+   "text": "あ🇯🇵Ꭰ🧑🏻‍❤️‍💋‍🧑🏼я®​ xa",
+   "weight": 15
+  },
+  {
+   "text": "क☺Ꭰ1⃣❤️\ǹ😀",
+   "weight": 13
+  },
+  {
+   "text": "‪xZ‍❤️⁦Ω",
+   "weight": 10
+  },
+  {
+   "text": "क❤️क™©🧑🏻‍❤️‍💋‍🧑🏼",
+   "weight": 10
+  },
+  {
+   "text": "яა🏴󠁧󠁢󠁥󠁮󠁧󠁿ب🧑🏻‍❤️‍💋‍🧑🏼ำ🇺🇸éΩ®𝔸ß",
+   "weight": 17
+  },
+  {
+   "text": "ᄀé☺️ax…x",
+   "weight": 10
+  },
+  {
+   "text": "éΩ#️⃣",
+   "weight": 4
+  },
+  {
+   "text": "किéΩ‎",
+   "weight": 6
+  },
+  {
+   "text": "👍🏽‪",
+   "weight": 4
+  },
+  {
+   "text": "̀",
+   "weight": 1
+  },
+  {
+   "text": "®ि😀",
+   "weight": 5
+  },
+  {
+   "text": "ßあ🧑🏻‍❤️‍💋‍🧑🏼′🧑🏻‍❤️‍💋‍🧑🏼1⃣aé️",
+   "weight": 14
+  },
+  {
+   "text": "—©1⃣𝔸—1⃣Zé👨‍👩‍👧‍👦ᄀ😀",
+   "weight": 18
+  },
+  {
+   "text": "🀄ש",
+   "weight": 3
+  },
+  {
+   "text": "가1⃣",
+   "weight": 4
+  },
+  {
+   "text": "яa‼❤️1⃣ñ1⃣",
+   "weight": 11
+  },
+  {
+   "text": "🇺🇸‎Ω️̀®ß🇺🇸x‪",
+   "weight": 16
+  },
+  {
+   "text": "xééß‍™aé⁦",
+   "weight": 11
+  },
+  {
+   "text": "ำبa​क…क🧑🏻‍❤️‍💋‍🧑🏼̀…Ꭰx",
+   "weight": 16
+  },
+  {
+   "text": "🏳️‍🌈🇺🇸あ®あ1⃣ᄀ#️⃣é🇯🇵",
+   "weight": 19
+  },
+  {
+   "text": "",
+   "weight": 0
+  },
+  {
+   "text": "🇺🇸ש\n",
+   "weight": 4
+  },
+  {
+   "text": "xあ",
+   "weight": 3
+  },
+  {
+   "text": "กa‪𝔸aب漢‼漢x👨‍👩‍👧‍👦ש",
+   "weight": 18
+  },
+  {
+   "text": "👍🏽🇺🇸®#️⃣™",
+   "weight": 10
+  },
+  {
+   "text": "‎𝔸—\n",
+   "weight": 6
+  },
+  {
+   "text": "\n☺️xिΩ𝔸#️⃣éx🧑🏻‍❤️‍💋‍🧑🏼",
+   "weight": 14
+  },
+  {
+   "text": "Ωé®®̀",
+   "weight": 7
+  },
+  {
+   "text": "☺ก👍🏽☺🧑🏻‍❤️‍💋‍🧑🏼",
+   "weight": 9
+  },
+  {
+   "text": "🀄𝔸añéé👨‍👩‍👧‍👦",
+   "weight": 10
+  },
+  {
+   "text": "\n‍Ꭰ❤️é👍🏽กᎠé⁦👨‍👩‍👧‍👦‎",
+   "weight": 19
+  },
+  {
+   "text": "👍🏽©",
+   "weight": 4
+  },
+  {
+   "text": "x​1⃣☺️aᎠ🇺🇸",
+   "weight": 11
+  },
+  {
+   "text": "‼‎ა🏴󠁧󠁢󠁥󠁮󠁧󠁿☺1⃣",
+   "weight": 11
+  },
+  {
+   "text": "aя",
+   "weight": 2
+  },
+  {
+   "text": "я가",
+   "weight": 3
+  },
+  {
+   "text": "🇯🇵",
+   "weight": 2
+  },
+  {
+   "text": "❤️🀄🏳️‍🌈😀x️🀄‪Ꭰب®𝔸",
+   "weight": 22
+  },
+  {
+   "text": "aᎠक",
+   "weight": 4
+  },
+  {
+   "text": "я",
+   "weight": 1
+  },
+  {
+   "text": "éि",
+   "weight": 2
+  },
+  {
+   "text": "#️⃣​̀‎‪🇺🇸☺☺…☺️ि​",
+   "weight": 20
+  },
+  {
+   "text": "ำΩx 😀x©",
+   "weight": 9
+  },
+  {
+   "text": "é⁦ำß🀄1⃣",
+   "weight": 9
+  },
+  {
+   "text": "😀′ñ …가",
+   "weight": 9
+  },
+  {
+   "text": "™éñ…\n👍🏽",
+   "weight": 9
+  },
+  {
+   "text": "1⃣‼😀",
+   "weight": 6
+  },
+  {
+   "text": "—‍1⃣​",
+   "weight": 5
+  },
+  {
+   "text": "ก👍🏽ि…☺",
+   "weight": 8
+  },
+  {
+   "text": "‼ 🏴󠁧󠁢󠁥󠁮󠁧󠁿‍😀éᄀ",
+   "weight": 8
+  },
+  {
+   "text": "1⃣क",
+   "weight": 3
+  },
+  {
+   "text": "ᄀ❤️😀⁦ßa",
+   "weight": 10
+  },
+  {
+   "text": "☺️🏴󠁧󠁢󠁥󠁮󠁧󠁿ก‪xßب가ა️",
+   "weight": 15
+  },
+  {
+   "text": "漢Ꭰ̀é",
+   "weight": 6
+  },
+  {
+   "text": "‎👨‍👩‍👧‍👦ßx🧑🏻‍❤️‍💋‍🧑🏼​̀​",
+   "weight": 11
+  },
+  {
+   "text": "——🇺🇸🏳️‍🌈ก©яש",
+   "weight": 11
+  },
+  {
+   "text": "ა™🇺🇸я®̀",
+   "weight": 9
+  },
+  {
+   "text": "🇺🇸ა❤️漢",
+   "weight": 7
+  },
+  {
+   "text": "िZᄀب🇯🇵िΩ​가x",
+   "weight": 13
+  },
+  {
+   "text": "®👍🏽აᎠᄀ‍กकำ",
+   "weight": 13
+  },
+  {
+   "text": "🧑🏻‍❤️‍💋‍🧑🏼​é",
+   "weight": 4
+  },
+  {
+   "text": "©あ……‍",
+   "weight": 9
+  },
+  {
+   "text": "®‼🇺🇸ש",
+   "weight": 7
+  },
+  {
+   "text": "가ำᎠ☺",
+   "weight": 7
+  },
+  {
+   "text": "ำ‎—",
+   "weight": 4
+  },
+  {
+   "text": "あ️",
+   "weight": 4
+  },
+  {
+   "text": "x̀⁦कำ—é",
+   "weight": 8
+  },
+  {
+   "text": "漢🀄👨‍👩‍👧‍👦🀄Ωßx—®🏴󠁧󠁢󠁥󠁮󠁧󠁿′‪",
+   "weight": 19
+  },
+  {
+   "text": "👍🏽",
+   "weight": 2
+  },
+  {
+   "text": "क⁦",
+   "weight": 3
+  },
+  {
+   "text": "ि⁦",
+   "weight": 3
+  },
+  {
+   "text": "x👨‍👩‍👧‍👦🇯🇵क😀😀👍🏽🧑🏻‍❤️‍💋‍🧑🏼",
+   "weight": 14
+  },
+  {
+   "text": "👍🏽1⃣",
+   "weight": 4
+  },
+  {
+   "text": "′‎̀‪🏳️‍🌈a👍🏽 x#️⃣ñ",
+   "weight": 16
+  },
+  {
+   "text": "ñ​ก🀄⁦⁦😀ñ…™̀я",
+   "weight": 18
+  },
+  {
+   "text": "☺️′é🏳️‍🌈क‎⁦🏳️‍🌈​éя",
+   "weight": 16
+  },
+  {
+   "text": "яำש—️̀—",
+   "weight": 8
+  },
+  {
+   "text": "👍🏽🏴󠁧󠁢󠁥󠁮󠁧󠁿🇺🇸あ🏴󠁧󠁢󠁥󠁮󠁧󠁿x™👨‍👩‍👧‍👦िé©",
+   "weight": 19
+  },
+  {
+   "text": "Ω⁦❤️❤️é🏳️‍🌈ᎠZ👨‍👩‍👧‍👦Z😀",
+   "weight": 18
+  },
+  {
+   "text": "‪™ب®กि",
+   "weight": 9
+  },
+  {
+   "text": "я̀Z—̀#️⃣😀👍🏽​Z🏴󠁧󠁢󠁥󠁮󠁧󠁿…",
+   "weight": 17
+  },
+  {
+   "text": "…🇯🇵̀é🧑🏻‍❤️‍💋‍🧑🏼",
+   "weight": 8
+  },
+  {
+   "text": "‪가🇯🇵‼‎Zaé❤️é",
+   "weight": 16
+  },
+  {
+   "text": "1⃣​あ가Za️☺☺ि",
+   "weight": 16
+  },
+  {
+   "text": "—",
+   "weight": 1
+  },
+  {
+   "text": "🏴󠁧󠁢󠁥󠁮󠁧󠁿Zé🏴󠁧󠁢󠁥󠁮󠁧󠁿ა̀̀☺️©ა🏴󠁧󠁢󠁥󠁮󠁧󠁿🇺🇸",
+   "weight": 18
+  },
+  {
+   "text": "™‎​ب\n‎‪",
+   "weight": 11
+  },
+  {
+   "text": "가#️⃣⁦🏴󠁧󠁢󠁥󠁮󠁧󠁿ა",
+   "weight": 9
+  },
+  {
+   "text": "😀🇺🇸❤️Ꭰ",
+   "weight": 8
+  },
+  {
+   "text": "Zि\né𝔸…",
+   "weight": 8
+  },
+  {
+   "text": "🧑🏻‍❤️‍💋‍🧑🏼가Ꭰب—ა🧑🏻‍❤️‍💋‍🧑🏼Ꭰ",
+   "weight": 13
+  },
+  {
+   "text": "‼é☺",
+   "weight": 5
+  },
+  {
+   "text": "🇯🇵é🇯🇵",
+   "weight": 5
+  },
+  {
+   "text": "—‼®🀄̀☺ ™👍🏽‼",
+   "weight": 17
+  },
+  {
+   "text": "‍é‎️कب🇺🇸🏳️‍🌈👍🏽",
+   "weight": 14
+  },
+  {
+   "text": "👨‍👩‍👧‍👦\n🏳️‍🌈",
+   "weight": 5
+  },
+  {
+   "text": "🏴󠁧󠁢󠁥󠁮󠁧󠁿‼",
+   "weight": 4
+  },
+  {
+   "text": "🏳️‍🌈я′‍ა",
+   "weight": 6
+  },
+  {
+   "text": "🏳️‍🌈‼🏳️‍🌈",
+   "weight": 6
+  },
+  {
+   "text": "‎𝔸🏳️‍🌈🀄\nب1⃣a®…",
+   "weight": 17
+  },
+  {
+   "text": "̀가™",
+   "weight": 5
+  },
+  {
+   "text": "🧑🏻‍❤️‍💋‍🧑🏼1⃣あ©‍x® ®",
+   "weight": 15
+  },
+  {
+   "text": "🇺🇸กำ‎a🏴󠁧󠁢󠁥󠁮󠁧󠁿😀क",
+   "weight": 12
+  },
+  {
+   "text": "éب‼🇯🇵#️⃣‼®™️🏴󠁧󠁢󠁥󠁮󠁧󠁿‎a",
+   "weight": 19
+  },
+  {
+   "text": "é̀…1⃣あᄀ",
+   "weight": 10
+  },
+  {
+   "text": "🏳️‍🌈❤️",
+   "weight": 4
+  },
+  {
+   "text": "🧑🏻‍❤️‍💋‍🧑🏼‎กß™‎Zب‼aक",
+   "weight": 16
+  },
+  {
+   "text": "️1⃣☺☺️ña🏴󠁧󠁢󠁥󠁮󠁧󠁿Ꭰ′⁦1⃣ა",
+   "weight": 20
+  },
+  {
+   "text": "éя🇺🇸",
+   "weight": 4
+  },
+  {
+   "text": "é′ßΩ",
+   "weight": 4
+  },
+  {
+   "text": "‪‎®",
+   "weight": 6
+  },
+  {
+   "text": "™′😀👍🏽⁦—ب‪\n🏳️‍🌈ა",
+   "weight": 17
+  },
+  {
+   "text": "\nñZ‍éa‼🇺🇸—가ñ",
+   "weight": 14
+  },
+  {
+   "text": "𝔸Ꭰ🇺🇸❤️क′",
+   "weight": 10
+  },
+  {
+   "text": "xñ\n",
+   "weight": 3
+  },
+  {
+   "text": "가̀აあ‎",
+   "weight": 8
+  },
+  {
+   "text": "é⁦яx가🏳️‍🌈❤️é′",
+   "weight": 13
+  },
+  {
+   "text": "̀☺️©1⃣ a—‼—",
+   "weight": 13
+  },
+  {
+   "text": "🇺🇸′ᄀ🧑🏻‍❤️‍💋‍🧑🏼Ω ก‍क漢☺",
+   "weight": 16
+  },
+  {
+   "text": "😀ก#️⃣⁦‍🏳️‍🌈‍❤️‍👍🏽‪",
+   "weight": 12
+  },
+  {
+   "text": "あกx𝔸Z☺a",
+   "weight": 10
+  },
+  {
+   "text": "—",
+   "weight": 1
+  },
+  {
+   "text": "ßaำ©Ꭰ′👨‍👩‍👧‍👦ა​",
+   "weight": 12
+  },
+  {
+   "text": "क⁦🏳️‍🌈—👍🏽я®a…❤️가Z",
+   "weight": 19
+  },
+  {
+   "text": "a",
+   "weight": 1
+  },
+  {
+   "text": "Ω\n🏴󠁧󠁢󠁥󠁮󠁧󠁿—…🏴󠁧󠁢󠁥󠁮󠁧󠁿🧑🏻‍❤️‍💋‍🧑🏼é",
+   "weight": 12
+  },
+  {
+   "text": "™Ω‼😀ა̀Ωि🏳️‍🌈̀ß′",
+   "weight": 16
+  },
+  {
+   "text": "…—🀄x…️",
+   "weight": 10
+  },
+  {
+   "text": "👍🏽",
+   "weight": 2
+  },
+  {
+   "text": "가⁦ß😀®😀‍️🇺🇸𝔸‎🇯🇵",
+   "weight": 22
+  },
+  {
+   "text": "🇺🇸🇯🇵Z👨‍👩‍👧‍👦𝔸Ꭰिกำ🧑🏻‍❤️‍💋‍🧑🏼1⃣あ",
+   "weight": 20
+  },
+  {
+   "text": "𝔸Ꭰяب क—#️⃣",
+   "weight": 11
+  },
+  {
+   "text": "#️⃣ש👨‍👩‍👧‍👦가",
+   "weight": 7
+  },
+  {
+   "text": "™",
+   "weight": 2
+  },
+  {
+   "text": "é",
+   "weight": 1
+  },
+  {
+   "text": "️",
+   "weight": 2
+  },
+  {
+   "text": "©",
+   "weight": 2
+  },
+  {
+   "text": "̀®️",
+   "weight": 3
+  },
+  {
+   "text": "—ßก🏴󠁧󠁢󠁥󠁮󠁧󠁿ñب🇯🇵👍🏽ि‎​‼",
+   "weight": 17
+  },
+  {
+   "text": "‪☺️—®ि​xש​क",
+   "weight": 13
+  },
+  {
+   "text": "ก—éあZ🇺🇸ñ—ñ",
+   "weight": 11
+  },
+  {
+   "text": "éبΩ❤️™—′あ̀x′x",
+   "weight": 15
+  },
+  {
+   "text": "აß❤️🧑🏻‍❤️‍💋‍🧑🏼",
+   "weight": 6
+  },
+  {
+   "text": "©…漢ß—a",
+   "weight": 9
+  },
+  {
+   "text": "ש‎⁦",
+   "weight": 5
+  },
+  {
+   "text": "™漢ß𝔸بñ",
+   "weight": 9
+  },
+  {
+   "text": "̀̀1⃣🀄🏳️‍🌈",
+   "weight": 8
+  },
+  {
+   "text": "\n漢あ̀̀ა…‼",
+   "weight": 12
+  },
+  {
+   "text": "éש",
+   "weight": 2
+  },
+  {
+   "text": "′ᄀ👍🏽ñ𝔸‪ก",
+   "weight": 11
+  },
+  {
+   "text": "😀☺\n⁦′🏳️‍🌈",
+   "weight": 10
+  },
+  {
+   "text": "👨‍👩‍👧‍👦é",
+   "weight": 3
+  },
+  {
+   "text": "aZ™‼—ำ‎😀क‪′",
+   "weight": 16
+  },
+  {
+   "text": "®ZxकΩ‼",
+   "weight": 8
+  },
+  {
+   "text": "ᄀ️ำ🏳️‍🌈™☺😀⁦🇯🇵‍🏳️‍🌈̀",
+   "weight": 21
+  },
+  {
+   "text": "🀄ა🏳️‍🌈é",
+   "weight": 6
+  },
+  {
+   "text": "a‪🇺🇸☺‎ 🏴󠁧󠁢󠁥󠁮󠁧󠁿❤️🇺🇸🇯🇵",
+   "weight": 18
+  },
+  {
+   "text": "…漢‎ß🇺🇸a☺️",
+   "weight": 12
+  },
+  {
+   "text": "🏴󠁧󠁢󠁥󠁮󠁧󠁿…🏳️‍🌈™🇯🇵ำა",
+   "weight": 12
+  },
+  {
+   "text": "😀🏳️‍🌈აé©Z",
+   "weight": 9
+  },
+  {
+   "text": "👨‍👩‍👧‍👦あ𝔸é®\n",
+   "weight": 10
+  },
+  {
+   "text": "🇯🇵漢®̀Zक가‼აéa",
+   "weight": 16
+  },
+  {
+   "text": "‼ßب",
+   "weight": 4
+  },
+  {
+   "text": "Ꭰя𝔸",
+   "weight": 5
+  },
+  {
+   "text": "漢☺ñ",
+   "weight": 5
+  },
+  {
+   "text": "‍🇺🇸™",
+   "weight": 5
+  },
+  {
+   "text": "Ω漢—‍",
+   "weight": 5
+  },
+  {
+   "text": "가™☺あ️",
+   "weight": 10
+  },
+  {
+   "text": "𝔸",
+   "weight": 2
+  },
+  {
+   "text": "®Z′…ñ👍🏽️ก‼x",
+   "weight": 15
+  },
+  {
+   "text": "☺️#️⃣가xé",
+   "weight": 8
+  },
+  {
+   "text": "ب…⁦👍🏽‍é☺️",
+   "weight": 11
+  },
+  {
+   "text": "ᄀ\n…Ω𝔸",
+   "weight": 8
+  },
+  {
+   "text": "🇺🇸🧑🏻‍❤️‍💋‍🧑🏼ก 🏳️‍🌈éZé©",
+   "weight": 13
+  },
+  {
+   "text": "x⁦שש",
+   "weight": 5
+  },
+  {
+   "text": "#️⃣…𝔸ᄀßب​",
+   "weight": 11
+  },
+  {
+   "text": "漢❤️‪x‪™‼®",
+   "weight": 15
+  },
+  {
+   "text": "가🏴󠁧󠁢󠁥󠁮󠁧󠁿‪′🏴󠁧󠁢󠁥󠁮󠁧󠁿🏴󠁧󠁢󠁥󠁮󠁧󠁿ب™a",
+   "weight": 15
+  },
+  {
+   "text": "Zა☺️👍🏽©Z",
+   "weight": 9
+  },
+  {
+   "text": "あ漢⁦𝔸​ñ",
+   "weight": 10
+  },
+  {
+   "text": "🇯🇵ß…🇯🇵‼Ω\n❤️☺️ßก—",
+   "weight": 18
+  },
+  {
+   "text": "x",
+   "weight": 1
+  },
+  {
+   "text": "☺",
+   "weight": 2
+  },
+  {
+   "text": "☺️Z1⃣ß가éกᄀᄀשि",
+   "weight": 16
+  },
+  {
+   "text": "⁦ᄀ🏴󠁧󠁢󠁥󠁮󠁧󠁿🧑🏻‍❤️‍💋‍🧑🏼‎กñ🏳️‍🌈🏴󠁧󠁢󠁥󠁮󠁧󠁿‎",
+   "weight": 18
+  },
+  {
+   "text": "©🏳️‍🌈̀",
+   "weight": 5
+  },
+  {
+   "text": "Ωि‎Ω​©#️⃣—™☺️′—",
+   "weight": 17
+  },
+  {
+   "text": "⁦🇺🇸🏴󠁧󠁢󠁥󠁮󠁧󠁿—Ωß\nß",
+   "weight": 11
+  },
+  {
+   "text": "ب1⃣…™",
+   "weight": 7
+  },
+  {
+   "text": "ᄀあ‪Zก😀ำक🏴󠁧󠁢󠁥󠁮󠁧󠁿®​a",
+   "weight": 18
+  },
+  {
+   "text": "ა‍🇺🇸x가",
+   "weight": 7
+  },
+  {
+   "text": "\n🇺🇸ᄀя",
+   "weight": 6
+  },
+  {
+   "text": "ñ☺️აあ",
+   "weight": 6
+  },
+  {
+   "text": "👍🏽ZZำ𝔸‼′𝔸\n",
+   "weight": 13
+  },
+  {
+   "text": "′بΩ\né′⁦️©",
+   "weight": 12
+  },
+  {
+   "text": "☺️…",
+   "weight": 4
+  },
+  {
+   "text": "̀a—©xक⁦가‪",
+   "weight": 13
+  },
+  {
+   "text": "‼ᄀ漢ßé️‎",
+   "weight": 12
+  },
+  {
+   "text": "™…☺️a🇯🇵",
+   "weight": 9
+  },
+  {
+   "text": "​☺️…̀ि®🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+   "weight": 11
+  },
+  {
+   "text": "я❤️ñ1⃣ำ©′я",
+   "weight": 11
+  },
+  {
+   "text": "ب—ก️👍🏽🀄—🇺🇸აกก ",
+   "weight": 16
+  },
+  {
+   "text": "𝔸",
+   "weight": 2
+  },
+  {
+   "text": "☺️🀄Ꭰ가👨‍👩‍👧‍👦®Ω𝔸ßa☺ก",
+   "weight": 20
+  },
+  {
+   "text": "⁦漢🇺🇸̀😀가1⃣1⃣가\n",
+   "weight": 18
+  },
+  {
+   "text": "⁦x",
+   "weight": 3
+  },
+  {
+   "text": "1⃣‪©",
+   "weight": 6
+  },
+  {
+   "text": "#️⃣ש‍क️\n",
+   "weight": 8
+  },
+  {
+   "text": "कक🀄🏳️‍🌈̀",
+   "weight": 7
+  },
+  {
+   "text": "яაำ‪ำé👨‍👩‍👧‍👦ññ",
+   "weight": 11
+  },
+  {
+   "text": "🏳️‍🌈⁦👍🏽कя",
+   "weight": 8
+  },
+  {
+   "text": "☺️️ñक☺️ 🧑🏻‍❤️‍💋‍🧑🏼क—′☺️ب",
+   "weight": 17
+  },
+  {
+   "text": "ำ—漢️",
+   "weight": 6
+  },
+  {
+   "text": "⁦",
+   "weight": 2
+  },
+  {
+   "text": "ำ‼❤️กя®#️⃣",
+   "weight": 11
+  },
+  {
+   "text": "​ก☺️—",
+   "weight": 5
+  },
+  {
+   "text": "é‼",
+   "weight": 3
+  },
+  {
+   "text": "❤️aß",
+   "weight": 4
+  },
+  {
+   "text": "Ꭰ️Z🇯🇵कᄀ가",
+   "weight": 12
+  },
+  {
+   "text": "‪ 🇯🇵é😀aა☺ñ",
+   "weight": 13
+  },
+  {
+   "text": "©Z漢‪‍ßकᎠ🧑🏻‍❤️‍💋‍🧑🏼",
+   "weight": 14
+  },
+  {
+   "text": "\nZ—🇺🇸ßßx👨‍👩‍👧‍👦​Ꭰ—",
+   "weight": 14
+  },
+  {
+   "text": "🇺🇸🏳️‍🌈‎‎あxῺ",
+   "weight": 13
+  },
+  {
+   "text": "🏳️‍🌈′👨‍👩‍👧‍👦é…​aำx🀄",
+   "weight": 14
+  },
+  {
+   "text": "Z️",
+   "weight": 3
+  },
+  {
+   "text": "ñ😀🇯🇵क☺️…Z™😀Z—‍",
+   "weight": 18
+  },
+  {
+   "text": "Z®☺️®🇯🇵 ️",
+   "weight": 12
+  },
+  {
+   "text": "กक",
+   "weight": 2
+  },
+  {
+   "text": "ש",
+   "weight": 1
+  },
+  {
+   "text": "‼🇯🇵ñé®",
+   "weight": 8
+  },
+  {
+   "text": "′",
+   "weight": 1
+  },
+  {
+   "text": "—Ꭰिя🇺🇸1⃣ि",
+   "weight": 10
+  },
+  {
+   "text": "가é🀄️Ωა🧑🏻‍❤️‍💋‍🧑🏼👍🏽🧑🏻‍❤️‍💋‍🧑🏼",
+   "weight": 13
+  },
+  {
+   "text": "Ω‍′",
+   "weight": 3
+  },
+  {
+   "text": "🧑🏻‍❤️‍💋‍🧑🏼ß😀",
+   "weight": 5
+  },
+  {
+   "text": "🀄👍🏽❤️🏴󠁧󠁢󠁥󠁮󠁧󠁿é©ΩΩ‍éяZ",
+   "weight": 17
+  },
+  {
+   "text": "😀ß̀éx",
+   "weight": 6
+  },
+  {
+   "text": "ᄀ‎",
+   "weight": 4
+  },
+  {
+   "text": "🏳️‍🌈👍🏽ñ👍🏽‎",
+   "weight": 9
+  },
+  {
+   "text": "ა❤️",
+   "weight": 3
+  },
+  {
+   "text": "я‪",
+   "weight": 3
+  },
+  {
+   "text": "🇺🇸漢🇯🇵🇺🇸აᄀक👍🏽",
+   "weight": 14
+  },
+  {
+   "text": "‎️😀‍®😀⁦ि′—☺️…",
+   "weight": 17
+  },
+  {
+   "text": "\n🧑🏻‍❤️‍💋‍🧑🏼…—🇯🇵بำ",
+   "weight": 10
+  },
+  {
+   "text": "กि—ि漢​é漢",
+   "weight": 10
+  },
+  {
+   "text": "©بñ—",
+   "weight": 5
+  },
+  {
+   "text": "𝔸🏴󠁧󠁢󠁥󠁮󠁧󠁿‼🏴󠁧󠁢󠁥󠁮󠁧󠁿ß가é®🇯🇵ำ⁦©",
+   "weight": 21
+  },
+  {
+   "text": "ि🀄ำक",
+   "weight": 5
+  },
+  {
+   "text": "️\nᎠ#️⃣яبำΩ️′",
+   "weight": 14
+  },
+  {
+   "text": "️ 가🧑🏻‍❤️‍💋‍🧑🏼ß🏳️‍🌈",
+   "weight": 10
+  },
+  {
+   "text": "Zあa‪​",
+   "weight": 7
+  },
+  {
+   "text": " ب\n漢🧑🏻‍❤️‍💋‍🧑🏼Z‼é1⃣©",
+   "weight": 15
+  },
+  {
+   "text": "\ǹxñ🏴󠁧󠁢󠁥󠁮󠁧󠁿‍שिZあß",
+   "weight": 13
+  },
+  {
+   "text": "🏴󠁧󠁢󠁥󠁮󠁧󠁿‪აя가",
+   "weight": 8
+  },
+  {
+   "text": "Zبᄀ#️⃣ß🧑🏻‍❤️‍💋‍🧑🏼‪",
+   "weight": 11
+  },
+  {
+   "text": "̀가🏴󠁧󠁢󠁥󠁮󠁧󠁿🀄xᎠ…☺‪",
+   "weight": 16
+  },
+  {
+   "text": "x가̀‪🏴󠁧󠁢󠁥󠁮󠁧󠁿漢🇺🇸‼漢あ",
+   "weight": 18
+  },
+  {
+   "text": "بé👍🏽🇺🇸Ꭰ️ำ❤️𝔸🧑🏻‍❤️‍💋‍🧑🏼a​",
+   "weight": 19
+  },
+  {
+   "text": "🀄कa‼я",
+   "weight": 7
+  },
+  {
+   "text": "ა❤️ᄀxZΩ′—𝔸",
+   "weight": 12
+  },
+  {
+   "text": "x…‪",
+   "weight": 5
+  },
+  {
+   "text": "🧑🏻‍❤️‍💋‍🧑🏼1⃣ب🧑🏻‍❤️‍💋‍🧑🏼",
+   "weight": 7
+  },
+  {
+   "text": "é☺️ 🏳️‍🌈′िaあש",
+   "weight": 12
+  },
+  {
+   "text": "é‎​1⃣क—",
+   "weight": 8
+  },
+  {
+   "text": "\n️‎Ꭰ👍🏽",
+   "weight": 9
+  },
+  {
+   "text": "′ñ👨‍👩‍👧‍👦👨‍👩‍👧‍👦ß😀©′Ω🀄⁦",
+   "weight": 17
+  },
+  {
+   "text": "Ω🏴󠁧󠁢󠁥󠁮󠁧󠁿\n —ა",
+   "weight": 7
+  },
+  {
+   "text": "𝔸Z…🇺🇸ñ1⃣",
+   "weight": 10
+  },
+  {
+   "text": "​™",
+   "weight": 3
+  },
+  {
+   "text": "️—‼",
+   "weight": 5
+  },
+  {
+   "text": "कि☺️🧑🏻‍❤️‍💋‍🧑🏼",
+   "weight": 6
+  },
+  {
+   "text": "#️⃣😀​🏳️‍🌈بि🧑🏻‍❤️‍💋‍🧑🏼",
+   "weight": 11
+  },
+  {
+   "text": "x©ب",
+   "weight": 4
+  },
+  {
+   "text": "ა⁦Ω‪🇺🇸",
+   "weight": 8
+  },
+  {
+   "text": "‍\n️Z™©",
+   "weight": 9
+  },
+  {
+   "text": "ñ′क☺☺️가بकя‪ñ☺",
+   "weight": 17
+  },
+  {
+   "text": "®\nᎠ가я‍1⃣ñ👍🏽漢가",
+   "weight": 18
+  },
+  {
+   "text": "ำ®1⃣‪Ꭰ🏴󠁧󠁢󠁥󠁮󠁧󠁿′ำ",
+   "weight": 13
+  },
+  {
+   "text": "🏳️‍🌈",
+   "weight": 2
+  },
+  {
+   "text": "\n",
+   "weight": 1
+  },
+  {
+   "text": "Zक☺",
+   "weight": 4
+  },
+  {
+   "text": "ZΩß​′̀あ‼aب",
+   "weight": 12
+  },
+  {
+   "text": "Ωᄀ",
+   "weight": 3
+  },
+  {
+   "text": "🏴󠁧󠁢󠁥󠁮󠁧󠁿™‪1⃣′Zำ",
+   "weight": 11
+  },
+  {
+   "text": "Z′𝔸ب️🧑🏻‍❤️‍💋‍🧑🏼′я가x",
+   "weight": 14
+  },
+  {
+   "text": "ა🏳️‍🌈1⃣🏴󠁧󠁢󠁥󠁮󠁧󠁿漢é\nß",
+   "weight": 12
+  },
+  {
+   "text": "#️⃣กZ⁦🧑🏻‍❤️‍💋‍🧑🏼あ",
+   "weight": 10
+  },
+  {
+   "text": "🏳️‍🌈#️⃣漢あ​é",
+   "weight": 10
+  },
+  {
+   "text": "1⃣ำა#️⃣Ω‍👍🏽xᄀß☺️🀄",
+   "weight": 18
+  },
+  {
+   "text": "é ̀ß®—",
+   "weight": 7
+  },
+  {
+   "text": "ñᄀ🏳️‍🌈Ꭰ🇺🇸🀄😀👍🏽𝔸🇺🇸—",
+   "weight": 20
+  },
+  {
+   "text": "🏳️‍🌈ب😀िᄀ漢ب⁦🏴󠁧󠁢󠁥󠁮󠁧󠁿🏳️‍🌈",
+   "weight": 17
+  },
+  {
+   "text": "ñᎠिำिé",
+   "weight": 7
+  },
+  {
+   "text": "™",
+   "weight": 2
+  },
+  {
+   "text": "̀™🏳️‍🌈🇯🇵🏳️‍🌈☺️☺…",
+   "weight": 15
+  },
+  {
+   "text": "™あกก⁦Zx©",
+   "weight": 12
+  },
+  {
+   "text": "ب가ß",
+   "weight": 4
+  },
+  {
+   "text": "🏳️‍🌈☺️a😀1⃣",
+   "weight": 9
+  },
+  {
+   "text": "éبᄀकש",
+   "weight": 6
+  },
+  {
+   "text": "®⁦🏴󠁧󠁢󠁥󠁮󠁧󠁿‍xა…#️⃣#️⃣—😀🧑🏻‍❤️‍💋‍🧑🏼",
+   "weight": 20
+  },
+  {
+   "text": "ب가̀Ω👨‍👩‍👧‍👦❤️ñשक",
+   "weight": 12
+  },
+  {
+   "text": "ก©‼é",
+   "weight": 6
+  },
+  {
+   "text": "ß",
+   "weight": 1
+  },
+  {
+   "text": "é🏴󠁧󠁢󠁥󠁮󠁧󠁿​क☺️😀",
+   "weight": 9
+  },
+  {
+   "text": "किß",
+   "weight": 3
+  },
+  {
+   "text": "क′ñ🇯🇵漢aя",
+   "weight": 9
+  },
+  {
+   "text": "กب®ა🇯🇵x™ZあᄀZ",
+   "weight": 16
+  },
+  {
+   "text": "あ☺‍ñé🀄😀‍",
+   "weight": 12
+  },
+  {
+   "text": "あ🏳️‍🌈ب‍Z👍🏽#️⃣′👨‍👩‍👧‍👦̀®",
+   "weight": 17
+  },
+  {
+   "text": "ب\n❤️Ωა\naß ",
+   "weight": 10
+  },
+  {
+   "text": "\na",
+   "weight": 2
+  },
+  {
+   "text": "ำ…️🇺🇸🀄‎‎ก️",
+   "weight": 16
+  },
+  {
+   "text": "—…ა☺️—™☺𝔸ñZ",
+   "weight": 15
+  },
+  {
+   "text": " 𝔸❤️xש#️⃣👨‍👩‍👧‍👦ำ",
+   "weight": 12
+  },
+  {
+   "text": "ก©‪𝔸🇺🇸🏳️‍🌈שé🇯🇵",
+   "weight": 15
+  },
+  {
+   "text": "ñ\nि🇺🇸яक🀄ำᎠ",
+   "weight": 12
+  },
+  {
+   "text": "🧑🏻‍❤️‍💋‍🧑🏼Z👍🏽é⁦é🏳️‍🌈🏴󠁧󠁢󠁥󠁮󠁧󠁿…☺️",
+   "weight": 17
+  },
+  {
+   "text": "‪",
+   "weight": 2
+  },
+  {
+   "text": "☺️̀Ꭰ☺️Ꭰ​",
+   "weight": 10
+  },
+  {
+   "text": "ก1⃣‼ำ🏳️‍🌈®️‼",
+   "weight": 12
+  },
+  {
+   "text": "‍Ꭰ👍🏽a👨‍👩‍👧‍👦🇯🇵😀👨‍👩‍👧‍👦Ꭰ",
+   "weight": 16
+  },
+  {
+   "text": " क🀄—®",
+   "weight": 7
+  },
+  {
+   "text": "🏳️‍🌈❤️©𝔸👨‍👩‍👧‍👦ß#️⃣가",
+   "weight": 15
+  },
+  {
+   "text": "‎िि1⃣Ω′Ω🏳️‍🌈",
+   "weight": 11
+  },
+  {
+   "text": "#️⃣⁦…ß🏴󠁧󠁢󠁥󠁮󠁧󠁿👨‍👩‍👧‍👦",
+   "weight": 11
+  },
+  {
+   "text": "🏳️‍🌈ññ𝔸̀🇺🇸Ꭰ…🏴󠁧󠁢󠁥󠁮󠁧󠁿☺कß",
+   "weight": 19
+  },
+  {
+   "text": "가☺️",
+   "weight": 4
+  },
+  {
+   "text": "ᄀя漢Ꭰ☺️1⃣ำก′👨‍👩‍👧‍👦",
+   "weight": 16
+  },
+  {
+   "text": "̀🏳️‍🌈🏳️‍🌈я👨‍👩‍👧‍👦‎",
+   "weight": 10
+  },
+  {
+   "text": "‍☺éΩßب…가",
+   "weight": 11
+  },
+  {
+   "text": "🀄☺กש🀄",
+   "weight": 8
+  },
+  {
+   "text": "é‎🇺🇸ก",
+   "weight": 6
+  },
+  {
+   "text": "👨‍👩‍👧‍👦̀🏳️‍🌈\n",
+   "weight": 6
+  },
+  {
+   "text": "あᎠ‼‎я가☺️",
+   "weight": 13
+  },
+  {
+   "text": "1⃣‍…",
+   "weight": 5
+  },
+  {
+   "text": "я′ب🇺🇸",
+   "weight": 5
+  },
+  {
+   "text": "ก©\n",
+   "weight": 4
+  },
+  {
+   "text": "éé©🏳️‍🌈‪…ก—é",
+   "weight": 13
+  },
+  {
+   "text": "Ωक©#️⃣🏳️‍🌈‪′©©#️⃣漢ש",
+   "weight": 20
+  },
+  {
+   "text": "漢🏳️‍🌈",
+   "weight": 4
+  },
+  {
+   "text": "🇺🇸ñ가​𝔸🏳️‍🌈𝔸漢🇺🇸̀Ω",
+   "weight": 18
+  },
+  {
+   "text": "©′ ᄀ🇺🇸—🇯🇵Ꭰि",
+   "weight": 14
+  },
+  {
+   "text": "​🏳️‍🌈′Ω漢\n⁦я",
+   "weight": 11
+  },
+  {
+   "text": "x",
+   "weight": 1
+  },
+  {
+   "text": "👍🏽​…Ꭰ™👍🏽क🀄🇺🇸ა",
+   "weight": 17
+  },
+  {
+   "text": "あ😀​",
+   "weight": 5
+  },
+  {
+   "text": "®❤️❤️აक\n漢‍",
+   "weight": 12
+  },
+  {
+   "text": "🇺🇸",
+   "weight": 2
+  },
+  {
+   "text": "#️⃣ำ",
+   "weight": 3
+  },
+  {
+   "text": "éあ‼ééΩ☺️",
+   "weight": 10
+  },
+  {
+   "text": "é—가Z",
+   "weight": 5
+  },
+  {
+   "text": "👍🏽가👍🏽🇺🇸‼ ®漢❤️Z",
+   "weight": 18
+  },
+  {
+   "text": "‍☺©©‪ñ🏳️‍🌈",
+   "weight": 12
+  },
+  {
+   "text": "აΩ#️⃣ა",
+   "weight": 5
+  },
+  {
+   "text": "1⃣☺❤️",
+   "weight": 6
+  },
+  {
+   "text": "a𝔸™",
+   "weight": 5
+  },
+  {
+   "text": "👍🏽©",
+   "weight": 4
+  },
+  {
+   "text": "가‼🏴󠁧󠁢󠁥󠁮󠁧󠁿‪™漢👨‍👩‍👧‍👦👨‍👩‍👧‍👦⁦x𝔸",
+   "weight": 21
+  },
+  {
+   "text": "#️⃣ᄀé️กก🏳️‍🌈😀ש👍🏽ि",
+   "weight": 17
+  },
+  {
+   "text": "Z…⁦#️⃣®‍",
+   "weight": 10
+  },
+  {
+   "text": "👍🏽 ",
+   "weight": 3
+  },
+  {
+   "text": "🏳️‍🌈̀ש′é…",
+   "weight": 8
+  },
+  {
+   "text": "‪ש‼🏴󠁧󠁢󠁥󠁮󠁧󠁿가👨‍👩‍👧‍👦©Ꭰकำ❤️‎",
+   "weight": 21
+  },
+  {
+   "text": "აZ🧑🏻‍❤️‍💋‍🧑🏼éé‼—‍️🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+   "weight": 14
+  },
+  {
+   "text": "‼‼❤️ำあ𝔸—™",
+   "weight": 14
+  },
+  {
+   "text": "⁦بᎠ̀",
+   "weight": 6
+  },
+  {
+   "text": "‼‪漢",
+   "weight": 6
+  },
+  {
+   "text": "☺❤️क👍🏽क̀ש️",
+   "weight": 12
+  },
+  {
+   "text": "☺️ᄀ🀄​가ש⁦",
+   "weight": 12
+  },
+  {
+   "text": "я🀄 é™",
+   "weight": 7
+  },
+  {
+   "text": "aำ𝔸é—",
+   "weight": 6
+  },
+  {
+   "text": "Ωß​",
+   "weight": 3
+  },
+  {
+   "text": "™…",
+   "weight": 4
+  },
+  {
+   "text": "xि🧑🏻‍❤️‍💋‍🧑🏼🧑🏻‍❤️‍💋‍🧑🏼⁦ñ#️⃣ßあ🏴󠁧󠁢󠁥󠁮󠁧󠁿ำé",
+   "weight": 18
+  },
+  {
+   "text": "ა​😀가Ω🏴󠁧󠁢󠁥󠁮󠁧󠁿❤️☺️a",
+   "weight": 14
+  },
+  {
+   "text": "❤️ש漢",
+   "weight": 5
+  },
+  {
+   "text": "🇺🇸🏳️‍🌈#️⃣‼🇺🇸🏳️‍🌈xéि☺é©",
+   "weight": 20
+  },
+  {
+   "text": "❤️👨‍👩‍👧‍👦بaя\nΩ",
+   "weight": 9
+  },
+  {
+   "text": "⁦",
+   "weight": 2
+  },
+  {
+   "text": "가Ω xᎠΩ‍😀👨‍👩‍👧‍👦",
+   "weight": 13
+  },
+  {
+   "text": "™Ꭰ​ש",
+   "weight": 6
+  },
+  {
+   "text": "漢𝔸가🀄𝔸я⁦©",
+   "weight": 15
+  },
+  {
+   "text": "❤️‪ᄀก️ᄀ′🏳️‍🌈…🧑🏻‍❤️‍💋‍🧑🏼",
+   "weight": 18
+  },
+  {
+   "text": "가",
+   "weight": 2
+  },
+  {
+   "text": "❤️😀​⁦👍🏽",
+   "weight": 9
+  },
+  {
+   "text": "\n🧑🏻‍❤️‍💋‍🧑🏼😀 ñあé",
+   "weight": 10
+  },
+  {
+   "text": "🇺🇸🇯🇵",
+   "weight": 4
+  },
+  {
+   "text": "—‍©̀☺️☺️👍🏽❤️‍‎क",
+   "weight": 17
+  },
+  {
+   "text": "Ω🧑🏻‍❤️‍💋‍🧑🏼",
+   "weight": 3
+  },
+  {
+   "text": "🧑🏻‍❤️‍💋‍🧑🏼ß1⃣©ب🇯🇵️ำि",
+   "weight": 14
+  },
+  {
+   "text": "𝔸🏳️‍🌈é🀄…​🇯🇵ि‼👍🏽",
+   "weight": 17
+  },
+  {
+   "text": "…🇺🇸😀가1⃣x",
+   "weight": 11
+  },
+  {
+   "text": "❤️\nשकñ#️⃣👍🏽",
+   "weight": 10
+  },
+  {
+   "text": "Ω️กि™क🏳️‍🌈👍🏽ა👍🏽",
+   "weight": 15
+  },
+  {
+   "text": "بéשx​",
+   "weight": 5
+  },
+  {
+   "text": "̀가ა",
+   "weight": 4
+  },
+  {
+   "text": "′𝔸あ😀®ש🧑🏻‍❤️‍💋‍🧑🏼ZᎠ",
+   "weight": 15
+  },
+  {
+   "text": "é😀\n",
+   "weight": 4
+  },
+  {
+   "text": "🀄漢👨‍👩‍👧‍👦é‎",
+   "weight": 9
+  },
+  {
+   "text": "я👨‍👩‍👧‍👦☺️☺️ำx가​a‼",
+   "weight": 15
+  },
+  {
+   "text": "🇯🇵…™☺𝔸❤️™️\n☺️",
+   "weight": 17
+  },
+  {
+   "text": "ि",
+   "weight": 1
+  },
+  {
+   "text": "…a‍🧑🏻‍❤️‍💋‍🧑🏼िéก☺\ǹ®é",
+   "weight": 16
+  },
+  {
+   "text": "‎Zßé′☺éि🏴󠁧󠁢󠁥󠁮󠁧󠁿®x👍🏽",
+   "weight": 17
+  },
+  {
+   "text": "a​a…🏴󠁧󠁢󠁥󠁮󠁧󠁿®",
+   "weight": 9
+  },
+  {
+   "text": "#️⃣ ب⁦漢🏳️‍🌈©⁦Ꭰ🇺🇸☺️я",
+   "weight": 21
+  },
+  {
+   "text": "‎가⁦👨‍👩‍👧‍👦©⁦я",
+   "weight": 13
+  },
+  {
+   "text": "​ก",
+   "weight": 2
+  },
+  {
+   "text": "Ꭰ—🏳️‍🌈بé​Ꭰ",
+   "weight": 10
+  },
+  {
+   "text": "éé​\n",
+   "weight": 4
+  },
+  {
+   "text": "\naa‼",
+   "weight": 5
+  },
+  {
+   "text": "🏴󠁧󠁢󠁥󠁮󠁧󠁿漢a😀️",
+   "weight": 7
+  },
+  {
+   "text": "あя가",
+   "weight": 5
+  },
+  {
+   "text": "a′‍िकक‪",
+   "weight": 8
+  },
+  {
+   "text": "🇯🇵👨‍👩‍👧‍👦​ა#️⃣Ꭰ",
+   "weight": 10
+  },
+  {
+   "text": "あა𝔸あक#️⃣漢🏳️‍🌈",
+   "weight": 14
+  },
+  {
+   "text": "Ω",
+   "weight": 1
+  },
+  {
+   "text": "̀☺🀄̀ש",
+   "weight": 7
+  },
+  {
+   "text": "🏳️‍🌈‼Ω\nя🀄xx",
+   "weight": 11
+  },
+  {
+   "text": "яé🇯🇵1⃣я#️⃣©",
+   "weight": 11
+  },
+  {
+   "text": "ა👍🏽ि…ำß",
+   "weight": 8
+  },
+  {
+   "text": "‎🏳️‍🌈‎ß👍🏽1⃣ ′#️⃣—…あ",
+   "weight": 20
+  },
+  {
+   "text": "漢🏴󠁧󠁢󠁥󠁮󠁧󠁿漢️—Ω​™क̀",
+   "weight": 15
+  },
+  {
+   "text": "‪ ß️̀가ZिZ",
+   "weight": 12
+  },
+  {
+   "text": "漢 1⃣®‪",
+   "weight": 9
+  },
+  {
+   "text": "я☺ᄀ#️⃣éя👍🏽ก…",
+   "weight": 14
+  },
+  {
+   "text": "⁦👨‍👩‍👧‍👦𝔸𝔸‼",
+   "weight": 10
+  },
+  {
+   "text": "—a‪‪‪Ω가🇺🇸",
+   "weight": 13
+  },
+  {
+   "text": "Z‼️",
+   "weight": 3
+  },
+  {
+   "text": "あ😀🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+   "weight": 6
+  },
+  {
+   "text": "ß",
+   "weight": 1
+  },
+  {
+   "text": "🏳️‍🌈☺️ש",
+   "weight": 5
+  },
+  {
+   "text": "‎❤️ि漢©あა",
+   "weight": 12
+  },
+  {
+   "text": "′☺️\ǹ©😀​漢☺️",
+   "weight": 14
+  },
+  {
+   "text": "я#️⃣я",
+   "weight": 4
+  },
+  {
+   "text": "​ש👨‍👩‍👧‍👦 👍🏽",
+   "weight": 7
+  },
+  {
+   "text": "\n ש‼ა🏳️‍🌈",
+   "weight": 8
+  },
+  {
+   "text": "Ω‪x🇺🇸ำ ®👨‍👩‍👧‍👦1⃣",
+   "weight": 14
+  },
+  {
+   "text": "☺️漢漢™😀éé‍🇺🇸❤️😀☺",
+   "weight": 21
+  },
+  {
+   "text": "ب🀄👍🏽❤️🀄कあ가ำ👍🏽",
+   "weight": 17
+  },
+  {
+   "text": "̀😀",
+   "weight": 3
+  },
+  {
+   "text": "ب漢😀क",
+   "weight": 6
+  },
+  {
+   "text": "𝔸​",
+   "weight": 3
+  },
+  {
+   "text": "🀄—❤️",
+   "weight": 5
+  },
+  {
+   "text": "ᄀ",
+   "weight": 2
+  },
+  {
+   "text": "िΩあ가ñ‍ก© ",
+   "weight": 12
+  },
+  {
+   "text": "®ำ",
+   "weight": 3
+  },
+  {
+   "text": "िა",
+   "weight": 2
+  },
+  {
+   "text": "ᄀ‪️ب",
+   "weight": 7
+  },
+  {
+   "text": "‼กあ👨‍👩‍👧‍👦漢éé",
+   "weight": 11
+  },
+  {
+   "text": "🇺🇸#️⃣1⃣",
+   "weight": 6
+  },
+  {
+   "text": "🏴󠁧󠁢󠁥󠁮󠁧󠁿ß☺️#️⃣1⃣🀄",
+   "weight": 11
+  },
+  {
+   "text": "🇯🇵‍👍🏽ำé️я",
+   "weight": 10
+  },
+  {
+   "text": "😀Ꭰำ🇯🇵x",
+   "weight": 8
+  },
+  {
+   "text": "Ω☺कa‍️Ꭰ​िა̀",
+   "weight": 14
+  },
+  {
+   "text": "‎👍🏽\n‪#️⃣🧑🏻‍❤️‍💋‍🧑🏼‎1⃣®",
+   "weight": 17
+  },
+  {
+   "text": " ΩΩ🏴󠁧󠁢󠁥󠁮󠁧󠁿🏴󠁧󠁢󠁥󠁮󠁧󠁿éᄀ🇺🇸😀я🀄👍🏽",
+   "weight": 19
+  },
+  {
+   "text": "é‪あשя⁦1⃣",
+   "weight": 11
+  },
+  {
+   "text": "\n漢𝔸⁦я𝔸𝔸",
+   "weight": 12
+  },
+  {
+   "text": "Ω가⁦🧑🏻‍❤️‍💋‍🧑🏼",
+   "weight": 7
+  },
+  {
+   "text": "я🧑🏻‍❤️‍💋‍🧑🏼가яa​®",
+   "weight": 10
+  },
+  {
+   "text": " 👍🏽 👨‍👩‍👧‍👦🇯🇵",
+   "weight": 8
+  },
+  {
+   "text": "❤️‍ب👨‍👩‍👧‍👦☺…漢ᄀ…‼",
+   "weight": 18
+  },
+  {
+   "text": "‎🀄🏳️‍🌈™",
+   "weight": 8
+  },
+  {
+   "text": "‼⁦ש ",
+   "weight": 6
+  },
+  {
+   "text": "🏳️‍🌈",
+   "weight": 2
+  },
+  {
+   "text": "क🏴󠁧󠁢󠁥󠁮󠁧󠁿‪あ🇺🇸a 😀aΩᎠ",
+   "weight": 17
+  },
+  {
+   "text": "🏳️‍🌈👍🏽",
+   "weight": 4
+  },
+  {
+   "text": "‼ZZ​🀄̀#️⃣‎👨‍👩‍👧‍👦",
+   "weight": 14
+  },
+  {
+   "text": "🇯🇵가 …ᄀ🇺🇸яZ𝔸",
+   "weight": 15
+  },
+  {
+   "text": "…​—я☺️",
+   "weight": 7
+  },
+  {
+   "text": "‪🀄กяé®क®",
+   "weight": 12
+  },
+  {
+   "text": "कب",
+   "weight": 2
+  },
+  {
+   "text": "🏴󠁧󠁢󠁥󠁮󠁧󠁿Ꭰ漢​x",
+   "weight": 8
+  },
+  {
+   "text": "\n…‪❤️",
+   "weight": 7
+  },
+  {
+   "text": "あก🇺🇸‪ ب👍🏽Z🇯🇵я′",
+   "weight": 16
+  },
+  {
+   "text": "…ש\n‍™",
+   "weight": 7
+  },
+  {
+   "text": "ა̀👍🏽̀️",
+   "weight": 7
+  },
+  {
+   "text": "… ",
+   "weight": 3
+  },
+  {
+   "text": "x′☺️©",
+   "weight": 6
+  },
+  {
+   "text": "𝔸 ️ ",
+   "weight": 6
+  },
+  {
+   "text": "👍🏽ש—Ꭰ1⃣",
+   "weight": 8
+  },
+  {
+   "text": "🇺🇸ᄀب❤️ა™̀",
+   "weight": 11
+  },
+  {
+   "text": "ก가©",
+   "weight": 5
+  },
+  {
+   "text": "Ωa🧑🏻‍❤️‍💋‍🧑🏼ำ🏳️‍🌈",
+   "weight": 7
+  },
+  {
+   "text": "िა",
+   "weight": 2
+  },
+  {
+   "text": "é가☺️x漢بक′بกñ🧑🏻‍❤️‍💋‍🧑🏼",
+   "weight": 16
+  },
+  {
+   "text": "Zक👍🏽👍🏽🏳️‍🌈ññΩ",
+   "weight": 11
+  },
+  {
+   "text": "a1⃣®Ω",
+   "weight": 6
+  },
+  {
+   "text": "☺️ZΩéあ가😀1⃣1⃣‍",
+   "weight": 16
+  },
+  {
+   "text": "′​x—1⃣",
+   "weight": 6
+  },
+  {
+   "text": "🏳️‍🌈किक",
+   "weight": 5
+  },
+  {
+   "text": "ᄀ🇺🇸xب′กあ🏳️‍🌈ß👍🏽x\n",
+   "weight": 17
+  },
+  {
+   "text": "िΩᎠ👍🏽x‍𝔸",
+   "weight": 10
+  },
+  {
+   "text": "Ωبñ™️—‎",
+   "weight": 8
+  },
+  {
+   "text": "⁦🇺🇸xب☺ᄀ🇯🇵‎®",
+   "weight": 16
+  },
+  {
+   "text": "აि©",
+   "weight": 4
+  },
+  {
+   "text": "​​é©\n",
+   "weight": 6
+  },
+  {
+   "text": "🀄é☺️Ω☺️é🏴󠁧󠁢󠁥󠁮󠁧󠁿\n😀‪",
+   "weight": 16
+  },
+  {
+   "text": "©ำ☺️",
+   "weight": 5
+  },
+  {
+   "text": "क🏴󠁧󠁢󠁥󠁮󠁧󠁿éx",
+   "weight": 5
+  },
+  {
+   "text": "xñ👍🏽Ω️",
+   "weight": 7
+  },
+  {
+   "text": "🀄ำ®",
+   "weight": 5
+  },
+  {
+   "text": "‍éaß",
+   "weight": 4
+  },
+  {
+   "text": "‎あ🀄 🧑🏻‍❤️‍💋‍🧑🏼é#️⃣",
+   "weight": 12
+  },
+  {
+   "text": "☺️️ำა®️",
+   "weight": 8
+  },
+  {
+   "text": "कΩำ‍",
+   "weight": 4
+  },
+  {
+   "text": "…ำि漢ि️Z™‼",
+   "weight": 14
+  },
+  {
+   "text": "🇺🇸©©®\nᎠ☺",
+   "weight": 13
+  },
+  {
+   "text": "‎👨‍👩‍👧‍👦",
+   "weight": 4
+  },
+  {
+   "text": "👍🏽ि가‼",
+   "weight": 7
+  },
+  {
+   "text": "ำ…",
+   "weight": 3
+  },
+  {
+   "text": "️a‍ำ☺ß☺☺️©🏳️‍🌈가❤️",
+   "weight": 20
+  },
+  {
+   "text": "я‪‼ש1⃣",
+   "weight": 8
+  },
+  {
+   "text": "😀",
+   "weight": 2
+  },
+  {
+   "text": "Ωя©ำßก\n#️⃣",
+   "weight": 10
+  },
+  {
+   "text": "‎©®ß…™",
+   "weight": 11
+  },
+  {
+   "text": "⁦िשᎠ🏴󠁧󠁢󠁥󠁮󠁧󠁿\n❤️Ωx가",
+   "weight": 15
+  },
+  {
+   "text": "x′بあé☺️ب̀é",
+   "weight": 11
+  },
+  {
+   "text": "…𝔸ა👍🏽я®",
+   "weight": 10
+  },
+  {
+   "text": "я",
+   "weight": 1
+  },
+  {
+   "text": "ñ👍🏽👍🏽Ωก",
+   "weight": 7
+  },
+  {
+   "text": "̀Ωñ🧑🏻‍❤️‍💋‍🧑🏼🧑🏻‍❤️‍💋‍🧑🏼️🇯🇵ა🇯🇵",
+   "weight": 14
+  },
+  {
+   "text": "Ω™🏳️‍🌈𝔸‼ שñ éب",
+   "weight": 15
+  },
+  {
+   "text": "ש ☺️❤️あ™′é😀…☺",
+   "weight": 18
+  },
+  {
+   "text": "é☺️🇯🇵აΩ𝔸a👨‍👩‍👧‍👦❤️ำß",
+   "weight": 16
+  },
+  {
+   "text": "漢‎ñა©🇺🇸️",
+   "weight": 12
+  },
+  {
+   "text": "‼",
+   "weight": 2
+  },
+  {
+   "text": "ᄀ",
+   "weight": 2
+  },
+  {
+   "text": "ñ#️⃣‎©​⁦éᄀ​\n",
+   "weight": 15
+  },
+  {
+   "text": "‎éΩ🀄ßZ☺️x#️⃣",
+   "weight": 13
+  },
+  {
+   "text": "ა🇺🇸…éᄀΩ🇯🇵👨‍👩‍👧‍👦̀",
+   "weight": 14
+  },
+  {
+   "text": "aяिx",
+   "weight": 4
+  },
+  {
+   "text": "☺️‍ñ#️⃣1⃣🇺🇸Ὼ🀄",
+   "weight": 14
+  },
+  {
+   "text": "Zب ",
+   "weight": 3
+  },
+  {
+   "text": "яᄀ‼🀄🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+   "weight": 9
+  },
+  {
+   "text": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+   "weight": 2
+  },
+  {
+   "text": "Ωñ❤️🧑🏻‍❤️‍💋‍🧑🏼ि☺️—☺️कя👍🏽′",
+   "weight": 17
+  },
+  {
+   "text": "👨‍👩‍👧‍👦🇯🇵ب🇺🇸̀🏳️‍🌈가‪ि",
+   "weight": 15
+  },
+  {
+   "text": "🀄ZᎠ🇯🇵̀",
+   "weight": 8
+  },
+  {
+   "text": "​",
+   "weight": 1
+  },
+  {
+   "text": "あ™aaि😀🏳️‍🌈ა—ि",
+   "weight": 14
+  },
+  {
+   "text": "ि🏳️‍🌈👍🏽🇯🇵",
+   "weight": 7
+  },
+  {
+   "text": "🇺🇸بΩ′😀ñ",
+   "weight": 8
+  },
+  {
+   "text": "가—👍🏽‍",
+   "weight": 6
+  },
+  {
+   "text": "क",
+   "weight": 1
+  },
+  {
+   "text": "′​",
+   "weight": 2
+  },
+  {
+   "text": "©—🏳️‍🌈",
+   "weight": 5
+  },
+  {
+   "text": "ᄀب⁦あक",
+   "weight": 8
+  },
+  {
+   "text": "ñ​",
+   "weight": 2
+  },
+  {
+   "text": "ب⁦שñ#️⃣ำ̀ßxя™😀",
+   "weight": 16
+  },
+  {
+   "text": "ب®あ🏳️‍🌈ि",
+   "weight": 8
+  },
+  {
+   "text": "1⃣©⁦가",
+   "weight": 8
+  },
+  {
+   "text": "é𝔸❤️שΩ‍️Zა…ب",
+   "weight": 15
+  },
+  {
+   "text": "𝔸\nა🇺🇸漢क",
+   "weight": 9
+  },
+  {
+   "text": "🏳️‍🌈بß\ǹßب⁦🇺🇸가′",
+   "weight": 15
+  },
+  {
+   "text": "🇺🇸ა™👍🏽ि🧑🏻‍❤️‍💋‍🧑🏼1⃣🏴󠁧󠁢󠁥󠁮󠁧󠁿1⃣̀🇺🇸\n",
+   "weight": 20
+  },
+  {
+   "text": "©é™ ‼ب가я🇯🇵ש—",
+   "weight": 16
+  },
+  {
+   "text": "👨‍👩‍👧‍👦‎🏳️‍🌈©ΩあΩ",
+   "weight": 12
+  },
+  {
+   "text": "🇺🇸❤️—\né©Zა\n",
+   "weight": 12
+  },
+  {
+   "text": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+   "weight": 2
+  },
+  {
+   "text": "‼‪™☺☺ñ🇺🇸 가#️⃣",
+   "weight": 18
+  },
+  {
+   "text": "®ำ👍🏽я𝔸…‍😀🀄कक",
+   "weight": 17
+  },
+  {
+   "text": "©👨‍👩‍👧‍👦ก⁦",
+   "weight": 7
+  },
+  {
+   "text": "😀ש🇯🇵™ß…‎ა☺️‪",
+   "weight": 17
+  },
+  {
+   "text": "بש❤️漢‎🇺🇸किᄀ",
+   "weight": 14
+  },
+  {
+   "text": "😀ßñب‍🏴󠁧󠁢󠁥󠁮󠁧󠁿🏴󠁧󠁢󠁥󠁮󠁧󠁿Ω",
+   "weight": 11
+  },
+  {
+   "text": "☺️🏳️‍🌈…éZᎠ̀𝔸क™‍漢",
+   "weight": 19
+  },
+  {
+   "text": "აΩ1⃣🀄™",
+   "weight": 8
+  },
+  {
+   "text": "가̀",
+   "weight": 3
+  },
+  {
+   "text": "❤️",
+   "weight": 2
+  },
+  {
+   "text": "éaᎠZ​ა",
+   "weight": 7
+  },
+  {
+   "text": "აำ🇯🇵̀ำ̀⁦",
+   "weight": 9
+  },
+  {
+   "text": "漢#️⃣​",
+   "weight": 5
+  },
+  {
+   "text": "Ω‍あ🀄ि️я#️⃣",
+   "weight": 12
+  },
+  {
+   "text": "िß—™Ꭰ🏳️‍🌈1⃣🏴󠁧󠁢󠁥󠁮󠁧󠁿Zß",
+   "weight": 15
+  },
+  {
+   "text": "☺️‍Ωあ",
+   "weight": 6
+  },
+  {
+   "text": "‍®☺️‍ب®‼❤️1⃣️я🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+   "weight": 20
+  },
+  {
+   "text": "Ω가👍🏽𝔸漢′⁦",
+   "weight": 12
+  },
+  {
+   "text": "بあა​",
+   "weight": 5
+  },
+  {
+   "text": "\n\n—☺ßب ß‎",
+   "weight": 11
+  },
+  {
+   "text": "🀄بéก😀‼é",
+   "weight": 10
+  },
+  {
+   "text": "☺ि1⃣©가",
+   "weight": 9
+  },
+  {
+   "text": "Z™🀄‎ß‪👨‍👩‍👧‍👦—️가",
+   "weight": 17
+  },
+  {
+   "text": "𝔸ა",
+   "weight": 3
+  },
+  {
+   "text": " Ω🇯🇵🧑🏻‍❤️‍💋‍🧑🏼ᄀ̀😀‎",
+   "weight": 13
+  },
+  {
+   "text": "Z𝔸क𝔸აß‪",
+   "weight": 10
+  },
+  {
+   "text": "️☺️a…̀ß🀄éש☺",
+   "weight": 15
+  },
+  {
+   "text": "\n‼بaกñéกΩक𝔸",
+   "weight": 13
+  },
+  {
+   "text": "Ω′𝔸ำéñि‎🀄",
+   "weight": 12
+  },
+  {
+   "text": "1⃣",
+   "weight": 2
+  },
+  {
+   "text": "ำZᎠب👨‍👩‍👧‍👦​ᎠΩ′️Z",
+   "weight": 15
+  },
+  {
+   "text": "🇯🇵ZिᎠ🧑🏻‍❤️‍💋‍🧑🏼☺ำa가a𝔸",
+   "weight": 17
+  },
+  {
+   "text": "⁦ש",
+   "weight": 3
+  },
+  {
+   "text": "ก⁦🀄🀄\ǹZ",
+   "weight": 10
+  },
+  {
+   "text": "x#️⃣",
+   "weight": 3
+  },
+  {
+   "text": "กあ漢🇯🇵ก\nب☺िああक",
+   "weight": 18
+  },
+  {
+   "text": "🏴󠁧󠁢󠁥󠁮󠁧󠁿🀄🏳️‍🌈👍🏽",
+   "weight": 8
+  },
+  {
+   "text": "—⁦",
+   "weight": 3
+  },
+  {
+   "text": "ß′👨‍👩‍👧‍👦a#️⃣ᄀ☺",
+   "weight": 11
+  },
+  {
+   "text": "‪яकำ‼é̀1⃣‼🧑🏻‍❤️‍💋‍🧑🏼",
+   "weight": 15
+  },
+  {
+   "text": "a ",
+   "weight": 2
+  },
+  {
+   "text": "Ωक1⃣ ​漢a𝔸ำ",
+   "weight": 12
+  },
+  {
+   "text": "क#️⃣⁦ำ‍",
+   "weight": 7
+  },
+  {
+   "text": "𝔸aก",
+   "weight": 4
+  },
+  {
+   "text": "ب©‎😀Ω‍ᄀ",
+   "weight": 11
+  },
+  {
+   "text": "𝔸🏳️‍🌈ि️aΩ가‼ñ🏴󠁧󠁢󠁥󠁮󠁧󠁿ñ",
+   "weight": 17
+  },
+  {
+   "text": "👨‍👩‍👧‍👦",
+   "weight": 2
+  },
+  {
+   "text": "🧑🏻‍❤️‍💋‍🧑🏼ᄀำ",
+   "weight": 5
+  },
+  {
+   "text": "‪ก‍漢𝔸",
+   "weight": 8
+  },
+  {
+   "text": "🏳️‍🌈აx™𝔸′🀄я",
+   "weight": 12
+  },
+  {
+   "text": "®",
+   "weight": 2
+  },
+  {
+   "text": "🏳️‍🌈\nب",
+   "weight": 4
+  },
+  {
+   "text": "′🏴󠁧󠁢󠁥󠁮󠁧󠁿िῺ🧑🏻‍❤️‍💋‍🧑🏼​👍🏽é👍🏽",
+   "weight": 14
+  },
+  {
+   "text": "🏴󠁧󠁢󠁥󠁮󠁧󠁿x👍🏽🇯🇵❤️‍𝔸​̀",
+   "weight": 14
+  },
+  {
+   "text": "\nZ̀Z—‎🏳️‍🌈я®",
+   "weight": 12
+  },
+  {
+   "text": "‍é™ᄀ⁦…Ω🏳️‍🌈‼🇺🇸Z",
+   "weight": 18
+  },
+  {
+   "text": "☺ აᄀé👍🏽Ω\n​あx",
+   "weight": 15
+  },
+  {
+   "text": "بß‎🇯🇵☺️漢…‼",
+   "weight": 14
+  },
+  {
+   "text": "я🀄漢…‼𝔸",
+   "weight": 11
+  },
+  {
+   "text": "—1⃣שあ🇯🇵",
+   "weight": 8
+  },
+  {
+   "text": "̀#️⃣é🇺🇸®ᎠΩ",
+   "weight": 11
+  },
+  {
+   "text": "Ωx#️⃣Ꭰि‎я🏳️‍🌈‪漢‍ก",
+   "weight": 18
+  },
+  {
+   "text": "̀",
+   "weight": 1
+  },
+  {
+   "text": "Z❤️🀄xि©",
+   "weight": 9
+  },
+  {
+   "text": "ب",
+   "weight": 1
+  },
+  {
+   "text": "​ᄀ漢ñяש©\nя1⃣ᄀ",
+   "weight": 16
+  },
+  {
+   "text": "\nᄀ′…가🀄я",
+   "weight": 11
+  },
+  {
+   "text": "😀ำ‎",
+   "weight": 5
+  },
+  {
+   "text": "éᎠकяßΩ가👨‍👩‍👧‍👦ก​あ",
+   "weight": 15
+  },
+  {
+   "text": "ب️가™aa™ก🀄漢",
+   "weight": 16
+  },
+  {
+   "text": "🏳️‍🌈漢",
+   "weight": 4
+  },
+  {
+   "text": "ำ⁦®🇯🇵",
+   "weight": 7
+  },
+  {
+   "text": "漢\n…ßक☺️#️⃣🇺🇸あ❤️®",
+   "weight": 19
+  },
+  {
+   "text": "👍🏽ำ️🇺🇸👍🏽‼…",
+   "weight": 13
+  },
+  {
+   "text": "\n👨‍👩‍👧‍👦🏳️‍🌈ก가𝔸ำ𝔸ა👨‍👩‍👧‍👦🇺🇸‪",
+   "weight": 20
+  },
+  {
+   "text": "😀️é̀कZ️#️⃣ำ\né️",
+   "weight": 15
+  },
+  {
+   "text": "‎",
+   "weight": 2
+  },
+  {
+   "text": "‪",
+   "weight": 2
+  },
+  {
+   "text": "Ꭰ​☺️…❤️가ำ🀄🧑🏻‍❤️‍💋‍🧑🏼ა",
+   "weight": 17
+  },
+  {
+   "text": "я🇯🇵…",
+   "weight": 5
+  },
+  {
+   "text": "éß—",
+   "weight": 3
+  },
+  {
+   "text": "🏴󠁧󠁢󠁥󠁮󠁧󠁿❤️",
+   "weight": 4
+  },
+  {
+   "text": "​❤️̀#️⃣‪™☺️😀ᄀ®⁦",
+   "weight": 20
+  },
+  {
+   "text": "😀ำ©漢🇯🇵®",
+   "weight": 11
+  },
+  {
+   "text": "Ꭰ❤️️🏴󠁧󠁢󠁥󠁮󠁧󠁿🧑🏻‍❤️‍💋‍🧑🏼👍🏽ب🇺🇸שि",
+   "weight": 17
+  },
+  {
+   "text": "🧑🏻‍❤️‍💋‍🧑🏼\né☺🧑🏻‍❤️‍💋‍🧑🏼ñก",
+   "weight": 10
+  },
+  {
+   "text": "ก—®⁦—",
+   "weight": 7
+  },
+  {
+   "text": "—❤️",
+   "weight": 3
+  },
+  {
+   "text": "™가⁦🇯🇵ก′x‪",
+   "weight": 13
+  },
+  {
+   "text": "‪ب⁦Ω​",
+   "weight": 7
+  },
+  {
+   "text": "❤️é®🏴󠁧󠁢󠁥󠁮󠁧󠁿שx⁦",
+   "weight": 11
+  },
+  {
+   "text": "🧑🏻‍❤️‍💋‍🧑🏼⁦Ω‍Z",
+   "weight": 7
+  },
+  {
+   "text": "ำำ",
+   "weight": 2
+  },
+  {
+   "text": "‼Z",
+   "weight": 3
+  },
+  {
+   "text": "®⁦あ🇺🇸̀Ꭰ",
+   "weight": 11
+  },
+  {
+   "text": "я…′​®1⃣ ™ש",
+   "weight": 13
+  },
+  {
+   "text": "😀가xx☺️é",
+   "weight": 9
+  },
+  {
+   "text": "ZΩ‪ß ᄀᄀ",
+   "weight": 10
+  },
+  {
+   "text": "🏴󠁧󠁢󠁥󠁮󠁧󠁿⁦",
+   "weight": 4
+  },
+  {
+   "text": "",
+   "weight": 0
+  },
+  {
+   "text": "ᄀ‪©̀कبᄀ",
+   "weight": 11
+  },
+  {
+   "text": "éᄀßя",
+   "weight": 5
+  },
+  {
+   "text": "가🏳️‍🌈あ®ب′‍",
+   "weight": 11
+  },
+  {
+   "text": "漢̀❤️‪漢क̀🏳️‍🌈🇯🇵",
+   "weight": 15
+  },
+  {
+   "text": "क🇯🇵😀ZᄀᎠᎠ™❤️",
+   "weight": 16
+  },
+  {
+   "text": "a‼Ω😀ᄀ𝔸🏳️‍🌈ำ☺",
+   "weight": 15
+  },
+  {
+   "text": "é",
+   "weight": 1
+  },
+  {
+   "text": "é👍🏽",
+   "weight": 3
+  },
+  {
+   "text": "あ‎",
+   "weight": 4
+  },
+  {
+   "text": "漢가",
+   "weight": 4
+  },
+  {
+   "text": "ำ👨‍👩‍👧‍👦",
+   "weight": 3
+  },
+  {
+   "text": "Ω",
+   "weight": 1
+  },
+  {
+   "text": "1⃣️",
+   "weight": 4
+  },
+  {
+   "text": "👍🏽🇯🇵я漢ñ",
+   "weight": 8
+  },
+  {
+   "text": "☺ก🇺🇸☺Ὼก☺️",
+   "weight": 12
+  },
+  {
+   "text": "ำ‪ำZिxß⁦ᄀिᄀ",
+   "weight": 15
+  },
+  {
+   "text": "ก🏳️‍🌈",
+   "weight": 3
+  },
+  {
+   "text": "あ⁦❤️",
+   "weight": 6
+  },
+  {
+   "text": "′🏴󠁧󠁢󠁥󠁮󠁧󠁿 ำ‍🇺🇸ß👨‍👩‍👧‍👦Ꭰ☺️ß‍",
+   "weight": 17
+  },
+  {
+   "text": "가🇺🇸שᎠaა1⃣",
+   "weight": 11
+  },
+  {
+   "text": "👍🏽",
+   "weight": 2
+  },
+  {
+   "text": "🏴󠁧󠁢󠁥󠁮󠁧󠁿☺️",
+   "weight": 4
+  },
+  {
+   "text": "❤️é🇯🇵👍🏽′é漢🧑🏻‍❤️‍💋‍🧑🏼☺️𝔸",
+   "weight": 17
+  },
+  {
+   "text": "‍®‼שაकZि️",
+   "weight": 12
+  },
+  {
+   "text": "⁦—あب#️⃣aก",
+   "weight": 10
+  },
+  {
+   "text": "️漢ZΩ🧑🏻‍❤️‍💋‍🧑🏼ि",
+   "weight": 9
+  },
+  {
+   "text": "漢ก😀👍🏽🧑🏻‍❤️‍💋‍🧑🏼′🇯🇵\n‍#️⃣™",
+   "weight": 18
+  },
+  {
+   "text": "Ω",
+   "weight": 1
+  },
+  {
+   "text": "‼𝔸я☺️☺я🏳️‍🌈❤️☺️🇺🇸कé",
+   "weight": 20
+  },
+  {
+   "text": "🀄′é…añᎠ‼あ👨‍👩‍👧‍👦‎",
+   "weight": 18
+  },
+  {
+   "text": "🏴󠁧󠁢󠁥󠁮󠁧󠁿—̀ب𝔸′☺️‎",
+   "weight": 12
+  },
+  {
+   "text": "é​é",
+   "weight": 3
+  },
+  {
+   "text": "‍Z🇯🇵‪가𝔸️ñ☺",
+   "weight": 15
+  },
+  {
+   "text": "a…漢ि1⃣\n​",
+   "weight": 10
+  },
+  {
+   "text": "​1⃣—‪ก가​שZ1⃣′ß",
+   "weight": 16
+  },
+  {
+   "text": "Ꭰé#️⃣ि",
+   "weight": 6
+  },
+  {
+   "text": "ำकé😀​⁦ب",
+   "weight": 9
+  },
+  {
+   "text": "#️⃣éก®",
+   "weight": 6
+  },
+  {
+   "text": "😀👨‍👩‍👧‍👦©\n️🏳️‍🌈™🀄éñ🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+   "weight": 19
+  },
+  {
+   "text": "⁦漢ש",
+   "weight": 5
+  },
+  {
+   "text": "™🇺🇸яبक",
+   "weight": 7
+  },
+  {
+   "text": "🇯🇵❤️яि",
+   "weight": 6
+  },
+  {
+   "text": "🇯🇵שب😀ก👨‍👩‍👧‍👦é​",
+   "weight": 11
+  },
+  {
+   "text": "ᄀあ",
+   "weight": 4
+  },
+  {
+   "text": "‼ßᎠ…",
+   "weight": 7
+  },
+  {
+   "text": "️⁦कำำ1⃣…漢",
+   "weight": 13
+  },
+  {
+   "text": "가ßZक©👨‍👩‍👧‍👦—Ω😀가",
+   "weight": 15
+  },
+  {
+   "text": "aZ—❤️—′©éकx1⃣",
+   "weight": 14
+  },
+  {
+   "text": "❤️яა☺️",
+   "weight": 6
+  },
+  {
+   "text": "☺️漢…🀄😀ำ#️⃣aé👍🏽🇯🇵",
+   "weight": 19
+  },
+  {
+   "text": "👨‍👩‍👧‍👦가",
+   "weight": 4
+  },
+  {
+   "text": "🏴󠁧󠁢󠁥󠁮󠁧󠁿‍яя​Ꭰ가‎ำ",
+   "weight": 13
+  },
+  {
+   "text": " ′яำ",
+   "weight": 4
+  },
+  {
+   "text": "®😀कя😀′กि™",
+   "weight": 13
+  },
+  {
+   "text": "\n\n漢ZZ☺️漢ᄀ",
+   "weight": 12
+  },
+  {
+   "text": "漢აა",
+   "weight": 4
+  },
+  {
+   "text": "漢️ßᄀᎠ👨‍👩‍👧‍👦‼ก🇯🇵",
+   "weight": 16
+  },
+  {
+   "text": "Ω🏳️‍🌈ᄀ…",
+   "weight": 7
+  },
+  {
+   "text": "❤️🧑🏻‍❤️‍💋‍🧑🏼☺‎ᄀ…",
+   "weight": 12
+  },
+  {
+   "text": " ☺🏴󠁧󠁢󠁥󠁮󠁧󠁿‪©é©",
+   "weight": 12
+  },
+  {
+   "text": "️👍🏽\né—xب",
+   "weight": 9
+  },
+  {
+   "text": "—🏳️‍🌈я#️⃣#️⃣🏳️‍🌈ᄀ🇯🇵",
+   "weight": 14
+  },
+  {
+   "text": "Ω️𝔸Ω☺Z🀄☺Ω👍🏽™",
+   "weight": 18
+  },
+  {
+   "text": "🏴󠁧󠁢󠁥󠁮󠁧󠁿©",
+   "weight": 4
+  },
+  {
+   "text": "🀄🀄ि",
+   "weight": 5
+  },
+  {
+   "text": "🧑🏻‍❤️‍💋‍🧑🏼 ⁦‍👍🏽🇺🇸👨‍👩‍👧‍👦ა😀👨‍👩‍👧‍👦",
+   "weight": 17
+  },
+  {
+   "text": "🏳️‍🌈აᄀ",
+   "weight": 5
+  },
+  {
+   "text": "é❤️👨‍👩‍👧‍👦é🏳️‍🌈—ñ®",
+   "weight": 12
+  },
+  {
+   "text": "क​ำ",
+   "weight": 3
+  },
+  {
+   "text": "—",
+   "weight": 1
+  },
+  {
+   "text": "Ꭰ̀x漢é",
+   "weight": 7
+  },
+  {
+   "text": "🏳️‍🌈é 𝔸Z🇺🇸👨‍👩‍👧‍👦️",
+   "weight": 11
+  },
+  {
+   "text": "1⃣Z🇺🇸©\n…Z®1⃣",
+   "weight": 15
+  },
+  {
+   "text": "\nა​あ️′",
+   "weight": 8
+  },
+  {
+   "text": "©ß🇺🇸",
+   "weight": 5
+  },
+  {
+   "text": "‍̀‎ب©Ωé",
+   "weight": 9
+  },
+  {
+   "text": "®…",
+   "weight": 4
+  },
+  {
+   "text": "가Z",
+   "weight": 3
+  },
+  {
+   "text": "あΩ𝔸☺აñ",
+   "weight": 9
+  },
+  {
+   "text": "x\n👍🏽🏳️‍🌈#️⃣🏴󠁧󠁢󠁥󠁮󠁧󠁿क̀👍🏽ა",
+   "weight": 15
+  },
+  {
+   "text": "",
+   "weight": 0
+  },
+  {
+   "text": "⁦̀ กᎠ",
+   "weight": 7
+  },
+  {
+   "text": "Ꭰ🏴󠁧󠁢󠁥󠁮󠁧󠁿🇺🇸—‼🏴󠁧󠁢󠁥󠁮󠁧󠁿ำ®Zक",
+   "weight": 16
+  },
+  {
+   "text": "☺️\n",
+   "weight": 3
+  },
+  {
+   "text": "′あ🇯🇵िñ",
+   "weight": 7
+  },
+  {
+   "text": "😀िำ©",
+   "weight": 6
+  },
+  {
+   "text": "👨‍👩‍👧‍👦",
+   "weight": 2
+  },
+  {
+   "text": "🀄",
+   "weight": 2
+  },
+  {
+   "text": "あ🇺🇸#️⃣′′𝔸©яب©ᄀ#️⃣",
+   "weight": 20
+  },
+  {
+   "text": "👍🏽가🇯🇵 #️⃣שᄀ",
+   "weight": 12
+  },
+  {
+   "text": "©ि̀",
+   "weight": 4
+  },
+  {
+   "text": "ΩกZ​",
+   "weight": 4
+  },
+  {
+   "text": "a",
+   "weight": 1
+  },
+  {
+   "text": "🇯🇵x",
+   "weight": 3
+  },
+  {
+   "text": "®あ️👨‍👩‍👧‍👦漢",
+   "weight": 10
+  },
+  {
+   "text": "\n☺",
+   "weight": 3
+  },
+  {
+   "text": "Ꭰ⁦#️⃣é⁦あ",
+   "weight": 11
+  },
+  {
+   "text": "ب™",
+   "weight": 3
+  },
+  {
+   "text": " ™ß❤️",
+   "weight": 6
+  },
+  {
+   "text": "漢🇯🇵",
+   "weight": 4
+  },
+  {
+   "text": "بя… 🀄™ש​",
+   "weight": 11
+  },
+  {
+   "text": "ب🇺🇸क",
+   "weight": 4
+  },
+  {
+   "text": "̀क™™ก🏳️‍🌈",
+   "weight": 9
+  },
+  {
+   "text": "éΩßéᎠ",
+   "weight": 6
+  },
+  {
+   "text": "️—™‼漢​🀄‎🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+   "weight": 16
+  },
+  {
+   "text": "กa1⃣a🏴󠁧󠁢󠁥󠁮󠁧󠁿1⃣️#️⃣",
+   "weight": 13
+  },
+  {
+   "text": "क‍𝔸…ᄀ™क",
+   "weight": 11
+  },
+  {
+   "text": "\nᎠب👍🏽☺👨‍👩‍👧‍👦",
+   "weight": 10
+  },
+  {
+   "text": "é…é😀ა é",
+   "weight": 9
+  },
+  {
+   "text": "—क ‎‼Ꭰx️‼®",
+   "weight": 16
+  },
+  {
+   "text": "क👨‍👩‍👧‍👦™aあ 🀄ᎠაᎠ",
+   "weight": 16
+  },
+  {
+   "text": "™🧑🏻‍❤️‍💋‍🧑🏼′กᄀ…❤️ ß️",
+   "weight": 16
+  },
+  {
+   "text": "👨‍👩‍👧‍👦가👨‍👩‍👧‍👦я™ि",
+   "weight": 10
+  },
+  {
+   "text": "̀​ििก…",
+   "weight": 7
+  },
+  {
+   "text": "—👍🏽…",
+   "weight": 5
+  },
+  {
+   "text": "👨‍👩‍👧‍👦가ש",
+   "weight": 5
+  },
+  {
+   "text": "̀ש🏴󠁧󠁢󠁥󠁮󠁧󠁿Ω‍☺️🇯🇵\n​あ👨‍👩‍👧‍👦",
+   "weight": 16
+  },
+  {
+   "text": "ああ—👍🏽あa ​™❤️ि🏳️‍🌈",
+   "weight": 19
+  },
+  {
+   "text": "☺👨‍👩‍👧‍👦",
+   "weight": 4
+  },
+  {
+   "text": "🇺🇸я\né 🏴󠁧󠁢󠁥󠁮󠁧󠁿🏳️‍🌈⁦𝔸…",
+   "weight": 16
+  },
+  {
+   "text": "ก",
+   "weight": 1
+  },
+  {
+   "text": "あ❤️❤️⁦漢あ",
+   "weight": 12
+  },
+  {
+   "text": "िZ🀄❤️#️⃣ 😀—😀​😀я",
+   "weight": 18
+  },
+  {
+   "text": "я🧑🏻‍❤️‍💋‍🧑🏼😀ñ가#️⃣™❤️",
+   "weight": 14
+  },
+  {
+   "text": "⁦🇺🇸☺️🇺🇸𝔸👨‍👩‍👧‍👦#️⃣👨‍👩‍👧‍👦a☺️👨‍👩‍👧‍👦",
+   "weight": 21
+  },
+  {
+   "text": "🏳️‍🌈—®بש🇯🇵 क",
+   "weight": 11
+  },
+  {
+   "text": "⁦‍🇯🇵ก",
+   "weight": 6
+  },
+  {
+   "text": "🏳️‍🌈🇺🇸©Ꭰ#️⃣😀…‍\né",
+   "weight": 17
+  },
+  {
+   "text": "\n​❤️",
+   "weight": 4
+  },
+  {
+   "text": "☺ก🀄™कa𝔸",
+   "weight": 11
+  },
+  {
+   "text": "1⃣🏳️‍🌈ა‍あ漢©🇺🇸👍🏽",
+   "weight": 16
+  },
+  {
+   "text": "🇺🇸‪🏴󠁧󠁢󠁥󠁮󠁧󠁿xx𝔸#️⃣",
+   "weight": 12
+  },
+  {
+   "text": "☺️❤️é",
+   "weight": 5
+  },
+  {
+   "text": "é가‼क⁦Ω…",
+   "weight": 11
+  },
+  {
+   "text": "‎ᄀ𝔸🀄‍😀👨‍👩‍👧‍👦™",
+   "weight": 12
+  },
+  {
+   "text": "…☺\n®x®بᄀ⁦‎",
+   "weight": 17
+  },
+  {
+   "text": "я☺🏳️‍🌈िΩ⁦′#️⃣Z️🀄",
+   "weight": 17
+  },
+  {
+   "text": "‎あéZé🧑🏻‍❤️‍💋‍🧑🏼ب™🏳️‍🌈‪🀄",
+   "weight": 18
+  },
+  {
+   "text": "#️⃣가x",
+   "weight": 5
+  },
+  {
+   "text": "שя‍′🀄®",
+   "weight": 8
+  },
+  {
+   "text": "Ꭰ👨‍👩‍👧‍👦\n☺️​é👨‍👩‍👧‍👦™",
+   "weight": 13
+  },
+  {
+   "text": "𝔸िა",
+   "weight": 4
+  },
+  {
+   "text": "я‪क©̀‼กñ",
+   "weight": 11
+  },
+  {
+   "text": "​กำა​Z🇺🇸🀄\n",
+   "weight": 11
+  },
+  {
+   "text": "‪‍가",
+   "weight": 5
+  },
+  {
+   "text": "👨‍👩‍👧‍👦🏴󠁧󠁢󠁥󠁮󠁧󠁿🇯🇵‪",
+   "weight": 8
+  },
+  {
+   "text": "©xa…‪#️⃣Z😀",
+   "weight": 13
+  },
+  {
+   "text": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+   "weight": 2
+  },
+  {
+   "text": "가ß‪👍🏽®\n\n❤️‎👨‍👩‍👧‍👦",
+   "weight": 17
+  },
+  {
+   "text": "‪",
+   "weight": 2
+  },
+  {
+   "text": "क‍",
+   "weight": 2
+  },
+  {
+   "text": "\n™🇯🇵ש′",
+   "weight": 7
+  },
+  {
+   "text": "가🇯🇵🏳️‍🌈ש‍‪👍🏽…🀄ำ𝔸",
+   "weight": 19
+  },
+  {
+   "text": "#️⃣⁦가🏳️‍🌈ᄀि🧑🏻‍❤️‍💋‍🧑🏼#️⃣❤️",
+   "weight": 17
+  },
+  {
+   "text": "ب ñ—\nა🇺🇸あ",
+   "weight": 10
+  },
+  {
+   "text": "ა…Ꭰ—xᎠبש️—",
+   "weight": 14
+  },
+  {
+   "text": "ำำé漢🇯🇵éé‼🇺🇸🀄",
+   "weight": 15
+  },
+  {
+   "text": "აaᎠ‍x🇯🇵🏴󠁧󠁢󠁥󠁮󠁧󠁿éあ",
+   "weight": 13
+  },
+  {
+   "text": "🏴󠁧󠁢󠁥󠁮󠁧󠁿あ🀄🧑🏻‍❤️‍💋‍🧑🏼🀄あ#️⃣‍′1⃣क",
+   "weight": 19
+  },
+  {
+   "text": "‎🏴󠁧󠁢󠁥󠁮󠁧󠁿𝔸",
+   "weight": 6
+  },
+  {
+   "text": "👍🏽☺️Z‍",
+   "weight": 6
+  },
+  {
+   "text": "☺…क…",
+   "weight": 7
+  },
+  {
+   "text": "ñ漢ᄀ",
+   "weight": 5
+  },
+  {
+   "text": "ᄀᄀ—",
+   "weight": 5
+  },
+  {
+   "text": "⁦ა—™☺é",
+   "weight": 9
+  },
+  {
+   "text": "ᄀ🇺🇸Ꭰ⁦я‪❤️…",
+   "weight": 15
+  },
+  {
+   "text": "აé🏴󠁧󠁢󠁥󠁮󠁧󠁿x☺\n🇺🇸‪ำ®̀#️⃣",
+   "weight": 18
+  },
+  {
+   "text": "é️′‼😀Ꭰक🏴󠁧󠁢󠁥󠁮󠁧󠁿…漢x",
+   "weight": 18
+  },
+  {
+   "text": "👍🏽éᄀक®😀é‍̀​",
+   "weight": 14
+  },
+  {
+   "text": "⁦🇯🇵🧑🏻‍❤️‍💋‍🧑🏼̀क️가®ש‎",
+   "weight": 17
+  },
+  {
+   "text": "❤️ \n‎",
+   "weight": 6
+  },
+  {
+   "text": "🧑🏻‍❤️‍💋‍🧑🏼ำि",
+   "weight": 4
+  },
+  {
+   "text": "®̀‼",
+   "weight": 5
+  },
+  {
+   "text": "🇺🇸1⃣שß",
+   "weight": 6
+  },
+  {
+   "text": "ßéx…",
+   "weight": 5
+  },
+  {
+   "text": "가가‍❤️👍🏽👨‍👩‍👧‍👦👍🏽ᄀ🇺🇸é",
+   "weight": 18
+  },
+  {
+   "text": "🧑🏻‍❤️‍💋‍🧑🏼क#️⃣​🀄️",
+   "weight": 8
+  },
+  {
+   "text": "ა",
+   "weight": 1
+  },
+  {
+   "text": "…️⁦a😀®िΩéя1⃣",
+   "weight": 17
+  },
+  {
+   "text": "🀄",
+   "weight": 2
+  },
+  {
+   "text": "‼🇯🇵Z‎⁦ßა‼ש🇯🇵",
+   "weight": 16
+  },
+  {
+   "text": "#️⃣🇯🇵",
+   "weight": 4
+  },
+  {
+   "text": "가कᄀ™",
+   "weight": 7
+  },
+  {
+   "text": "a",
+   "weight": 1
+  },
+  {
+   "text": "‎‼👨‍👩‍👧‍👦😀क🇯🇵ᄀé é‼漢",
+   "weight": 20
+  },
+  {
+   "text": "שé",
+   "weight": 2
+  },
+  {
+   "text": "aა ®🏳️‍🌈ñ𝔸 🀄ก",
+   "weight": 14
+  },
+  {
+   "text": "👍🏽…აa",
+   "weight": 6
+  },
+  {
+   "text": "क…कé‪‎™🧑🏻‍❤️‍💋‍🧑🏼",
+   "weight": 13
+  },
+  {
+   "text": "̀é漢🇺🇸‪a",
+   "weight": 9
+  },
+  {
+   "text": "🏴󠁧󠁢󠁥󠁮󠁧󠁿िя𝔸",
+   "weight": 6
+  },
+  {
+   "text": "ა\n",
+   "weight": 2
+  },
+  {
+   "text": "®ก🇺🇸☺️a©👍🏽",
+   "weight": 12
+  },
+  {
+   "text": "️🏴󠁧󠁢󠁥󠁮󠁧󠁿️x‼",
+   "weight": 9
+  },
+  {
+   "text": "ñ☺",
+   "weight": 3
+  },
+  {
+   "text": "ש🇺🇸بकΩ☺é",
+   "weight": 9
+  },
+  {
+   "text": "™Ω‍a👨‍👩‍👧‍👦☺️é#️⃣⁦‪",
+   "weight": 16
+  },
+  {
+   "text": "☺️𝔸™…ñ™⁦…🇺🇸️",
+   "weight": 19
+  },
+  {
+   "text": "ש🏳️‍🌈…👨‍👩‍👧‍👦️",
+   "weight": 7
+  },
+  {
+   "text": "👨‍👩‍👧‍👦",
+   "weight": 2
+  },
+  {
+   "text": "بשxZ️1⃣®",
+   "weight": 10
+  },
+  {
+   "text": "あبéé🇯🇵Ꭰxि​🇺🇸",
+   "weight": 14
+  },
+  {
+   "text": "👨‍👩‍👧‍👦あяΩก漢\nあ",
+   "weight": 12
+  },
+  {
+   "text": "′☺—🧑🏻‍❤️‍💋‍🧑🏼​",
+   "weight": 7
+  },
+  {
+   "text": "′",
+   "weight": 1
+  },
+  {
+   "text": "🇺🇸ßあ1⃣​☺️𝔸가",
+   "weight": 14
+  },
+  {
+   "text": "‼👨‍👩‍👧‍👦 —ि🀄⁦क​#️⃣",
+   "weight": 15
+  },
+  {
+   "text": "🏴󠁧󠁢󠁥󠁮󠁧󠁿​",
+   "weight": 3
+  },
+  {
+   "text": "‼❤️🇺🇸ᄀñ′",
+   "weight": 10
+  },
+  {
+   "text": "漢☺️🏴󠁧󠁢󠁥󠁮󠁧󠁿ำ̀🇯🇵x",
+   "weight": 11
+  },
+  {
+   "text": "я👨‍👩‍👧‍👦é′あ가 1⃣ßあ🇺🇸",
+   "weight": 17
+  },
+  {
+   "text": "क™x®‼☺️1⃣ש가𝔸̀漢",
+   "weight": 20
+  },
+  {
+   "text": "🏳️‍🌈™ 1⃣𝔸ᄀ#️⃣",
+   "weight": 13
+  },
+  {
+   "text": "漢กᎠაZx",
+   "weight": 8
+  },
+  {
+   "text": "‪🇯🇵👨‍👩‍👧‍👦1⃣",
+   "weight": 8
+  },
+  {
+   "text": "©𝔸​ש漢",
+   "weight": 8
+  },
+  {
+   "text": "🧑🏻‍❤️‍💋‍🧑🏼′ა⁦a⁦🇺🇸aᄀ\n©가",
+   "weight": 19
+  },
+  {
+   "text": "🇯🇵̀ก̀🇯🇵‪ि",
+   "weight": 10
+  },
+  {
+   "text": "ำ⁦éΩ™я❤️",
+   "weight": 10
+  },
+  {
+   "text": "a️🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+   "weight": 5
+  },
+  {
+   "text": "x가☺🧑🏻‍❤️‍💋‍🧑🏼‎가1⃣—",
+   "weight": 14
+  },
+  {
+   "text": "漢שñ",
+   "weight": 4
+  },
+  {
+   "text": "‪Ωя",
+   "weight": 4
+  },
+  {
+   "text": "ᄀ🏳️‍🌈ა®漢あ🇯🇵ß",
+   "weight": 14
+  },
+  {
+   "text": "❤️ש™′ก​‼",
+   "weight": 10
+  },
+  {
+   "text": "☺️ก️©❤️漢—",
+   "weight": 12
+  },
+  {
+   "text": "Ω\n …שß🇺🇸🏳️‍🌈😀漢",
+   "weight": 15
+  },
+  {
+   "text": "👍🏽",
+   "weight": 2
+  },
+  {
+   "text": "©​ ש️′👍🏽Ωé👨‍👩‍👧‍👦ि",
+   "weight": 15
+  },
+  {
+   "text": "x©éש☺️🧑🏻‍❤️‍💋‍🧑🏼",
+   "weight": 9
+  },
+  {
+   "text": "‎あ☺‍я😀​ я",
+   "weight": 13
+  },
+  {
+   "text": "я",
+   "weight": 1
+  },
+  {
+   "text": " Z🏳️‍🌈ก\nZ ❤️👍🏽‪©",
+   "weight": 16
+  },
+  {
+   "text": "ก𝔸ZZ‎🏴󠁧󠁢󠁥󠁮󠁧󠁿𝔸ñ",
+   "weight": 12
+  },
+  {
+   "text": "🧑🏻‍❤️‍💋‍🧑🏼",
+   "weight": 2
+  },
+  {
+   "text": "あ😀′—1⃣Ω®′é′ა",
+   "weight": 15
+  },
+  {
+   "text": "—🇺🇸漢漢ب​⁦x‼‎",
+   "weight": 16
+  },
+  {
+   "text": "ب🇯🇵🇺🇸",
+   "weight": 5
+  },
+  {
+   "text": "𝔸x​漢☺a",
+   "weight": 9
+  },
+  {
+   "text": "あ‎",
+   "weight": 4
+  },
+  {
+   "text": "⁦xé",
+   "weight": 4
+  },
+  {
+   "text": "x🇯🇵☺̀ำ❤️©🧑🏻‍❤️‍💋‍🧑🏼Zש🇺🇸⁦",
+   "weight": 19
+  },
+  {
+   "text": "′®‎éिя‼☺a™️",
+   "weight": 15
+  },
+  {
+   "text": "ZΩaaᎠ",
+   "weight": 6
+  },
+  {
+   "text": "ำ′aé⁦яᎠ ",
+   "weight": 10
+  },
+  {
+   "text": "⁦Z🀄ำᄀिि′ب…",
+   "weight": 14
+  },
+  {
+   "text": "ᎠZ‎​가😀",
+   "weight": 10
+  },
+  {
+   "text": "®ß",
+   "weight": 3
+  },
+  {
+   "text": "Ω𝔸",
+   "weight": 3
+  },
+  {
+   "text": "कé🏴󠁧󠁢󠁥󠁮󠁧󠁿Ω漢1⃣あ👍🏽가👨‍👩‍👧‍👦",
+   "weight": 17
+  },
+  {
+   "text": "1⃣1⃣ᄀ…Ꭰ",
+   "weight": 10
+  },
+  {
+   "text": "️🇺🇸กa™𝔸ำx\n👍🏽ำ",
+   "weight": 16
+  },
+  {
+   "text": "я",
+   "weight": 1
+  },
+  {
+   "text": "̀®‼👍🏽#️⃣🇺🇸가漢‍👍🏽🧑🏻‍❤️‍💋‍🧑🏼…",
+   "weight": 22
+  },
+  {
+   "text": "1⃣®☺️𝔸…é👨‍👩‍👧‍👦",
+   "weight": 13
+  },
+  {
+   "text": "กำ",
+   "weight": 2
+  },
+  {
+   "text": "あñ🏴󠁧󠁢󠁥󠁮󠁧󠁿‍🇺🇸िß#️⃣Z",
+   "weight": 13
+  },
+  {
+   "text": "🏴󠁧󠁢󠁥󠁮󠁧󠁿👍🏽Ωa",
+   "weight": 6
+  },
+  {
+   "text": "ि😀ก′𝔸ᄀ🇺🇸​ש™a®",
+   "weight": 18
+  },
+  {
+   "text": "가",
+   "weight": 2
+  },
+  {
+   "text": "\n1⃣𝔸—🀄🇯🇵ñZΩ‎あ",
+   "weight": 17
+  },
+  {
+   "text": "कßกש🏳️‍🌈",
+   "weight": 6
+  },
+  {
+   "text": "x1⃣👨‍👩‍👧‍👦𝔸",
+   "weight": 7
+  },
+  {
+   "text": "🀄#️⃣™☺️ب",
+   "weight": 9
+  },
+  {
+   "text": "👍🏽",
+   "weight": 2
+  },
+  {
+   "text": "‼",
+   "weight": 2
+  },
+  {
+   "text": "",
+   "weight": 0
+  },
+  {
+   "text": "ि‪‍\n ש",
+   "weight": 7
+  },
+  {
+   "text": "é🧑🏻‍❤️‍💋‍🧑🏼é⁦שำب𝔸ำя️",
+   "weight": 15
+  },
+  {
+   "text": "👨‍👩‍👧‍👦éΩა©‎क가ก′",
+   "weight": 14
+  },
+  {
+   "text": "Ꭰ️—👨‍👩‍👧‍👦ᄀ가‪​",
+   "weight": 14
+  },
+  {
+   "text": "ა🏴󠁧󠁢󠁥󠁮󠁧󠁿®िب👍🏽é️",
+   "weight": 12
+  },
+  {
+   "text": " ",
+   "weight": 1
+  },
+  {
+   "text": "🏳️‍🌈",
+   "weight": 2
+  },
+  {
+   "text": "a…🇯🇵ำ🏳️‍🌈Z‪′1⃣é",
+   "weight": 15
+  },
+  {
+   "text": "👍🏽",
+   "weight": 2
+  },
+  {
+   "text": "Ω—Z☺xяx⁦",
+   "weight": 10
+  },
+  {
+   "text": "‪👍🏽️​—",
+   "weight": 8
+  },
+  {
+   "text": "®a",
+   "weight": 3
+  },
+  {
+   "text": "👨‍👩‍👧‍👦აΩ‼",
+   "weight": 6
+  },
+  {
+   "text": "⁦",
+   "weight": 2
+  },
+  {
+   "text": "❤️™я‎Ω",
+   "weight": 8
+  },
+  {
+   "text": "🇯🇵®éำ",
+   "weight": 6
+  },
+  {
+   "text": "שZ🏳️‍🌈❤️🀄",
+   "weight": 8
+  },
+  {
+   "text": "👍🏽x​̀☺️‍",
+   "weight": 8
+  },
+  {
+   "text": "🧑🏻‍❤️‍💋‍🧑🏼̀яя️",
+   "weight": 7
+  },
+  {
+   "text": "ᄀあñि☺😀1⃣あ🀄′\n가",
+   "weight": 20
+  },
+  {
+   "text": "🏳️‍🌈éᎠ",
+   "weight": 5
+  },
+  {
+   "text": "𝔸",
+   "weight": 2
+  },
+  {
+   "text": "aΩ®​̀あ®",
+   "weight": 10
+  },
+  {
+   "text": "‎я가ა漢x‼",
+   "weight": 11
+  },
+  {
+   "text": "🀄ა‎🀄1⃣⁦ᄀΩяש",
+   "weight": 16
+  },
+  {
+   "text": " ำあxक‎👨‍👩‍👧‍👦",
+   "weight": 10
+  },
+  {
+   "text": " ‪क",
+   "weight": 4
+  },
+  {
+   "text": "ß🇺🇸⁦️🏴󠁧󠁢󠁥󠁮󠁧󠁿😀שß漢👨‍👩‍👧‍👦",
+   "weight": 17
+  },
+  {
+   "text": "‍🏳️‍🌈ñि",
+   "weight": 5
+  },
+  {
+   "text": "🏳️‍🌈ש🏳️‍🌈",
+   "weight": 5
+  },
+  {
+   "text": "☺กᎠ🧑🏻‍❤️‍💋‍🧑🏼1⃣ำ☺️ 가☺️🧑🏻‍❤️‍💋‍🧑🏼",
+   "weight": 19
+  },
+  {
+   "text": "̀🀄ñ",
+   "weight": 4
+  },
+  {
+   "text": " ि🧑🏻‍❤️‍💋‍🧑🏼#️⃣ب漢",
+   "weight": 9
+  },
+  {
+   "text": "ก‎🧑🏻‍❤️‍💋‍🧑🏼©❤️️🧑🏻‍❤️‍💋‍🧑🏼ि",
+   "weight": 14
+  },
+  {
+   "text": "®",
+   "weight": 2
+  },
+  {
+   "text": "ΩᎠあ‪—🏴󠁧󠁢󠁥󠁮󠁧󠁿ᄀ漢漢я",
+   "weight": 17
+  },
+  {
+   "text": "👍🏽👍🏽ᄀ🇺🇸ß👍🏽",
+   "weight": 11
+  },
+  {
+   "text": "❤️",
+   "weight": 2
+  },
+  {
+   "text": "🇯🇵🇯🇵",
+   "weight": 4
+  },
+  {
+   "text": "ש🏳️‍🌈👨‍👩‍👧‍👦⁦🇺🇸#️⃣",
+   "weight": 11
+  },
+  {
+   "text": "Ꭰ‍ก‼\n🇯🇵",
+   "weight": 9
+  },
+  {
+   "text": "​̀",
+   "weight": 2
+  },
+  {
+   "text": "🏳️‍🌈𝔸िé𝔸Z™1⃣—‪",
+   "weight": 16
+  },
+  {
+   "text": "ำ️™—😀",
+   "weight": 8
+  },
+  {
+   "text": "a1⃣Ωक🇺🇸\nZé®",
+   "weight": 12
+  },
+  {
+   "text": "🏳️‍🌈 #️⃣ᄀ❤️Z‪‼ᄀ🀄",
+   "weight": 18
+  },
+  {
+   "text": "️é👍🏽कำ🏴󠁧󠁢󠁥󠁮󠁧󠁿xaำ⁦x",
+   "weight": 15
+  },
+  {
+   "text": "̀ก",
+   "weight": 2
+  },
+  {
+   "text": "🇺🇸‎é‍я𝔸",
+   "weight": 9
+  },
+  {
+   "text": "🏴󠁧󠁢󠁥󠁮󠁧󠁿☺️🇺🇸",
+   "weight": 6
+  },
+  {
+   "text": "Ωax",
+   "weight": 3
+  },
+  {
+   "text": "👨‍👩‍👧‍👦#️⃣Ꭰა \n\n",
+   "weight": 10
+  },
+  {
+   "text": "‼",
+   "weight": 2
+  },
+  {
+   "text": "Z \n",
+   "weight": 3
+  },
+  {
+   "text": "Zก",
+   "weight": 2
+  },
+  {
+   "text": "1⃣‎️🇺🇸̀🧑🏻‍❤️‍💋‍🧑🏼ש☺ა",
+   "weight": 15
+  },
+  {
+   "text": "®🧑🏻‍❤️‍💋‍🧑🏼👍🏽ש",
+   "weight": 7
+  },
+  {
+   "text": "𝔸ᄀé‼‼‪ำ",
+   "weight": 12
+  },
+  {
+   "text": "xᎠ′éक©",
+   "weight": 8
+  },
+  {
+   "text": "—👨‍👩‍👧‍👦️",
+   "weight": 3
+  },
+  {
+   "text": "가—️",
+   "weight": 5
+  },
+  {
+   "text": "漢🧑🏻‍❤️‍💋‍🧑🏼",
+   "weight": 4
+  },
+  {
+   "text": "क ש",
+   "weight": 3
+  },
+  {
+   "text": "Z…🀄ب가ß™🇯🇵",
+   "weight": 13
+  },
+  {
+   "text": "िéᄀ​‎",
+   "weight": 7
+  },
+  {
+   "text": "שक…ñก‍👨‍👩‍👧‍👦漢",
+   "weight": 11
+  },
+  {
+   "text": "가☺​",
+   "weight": 5
+  },
+  {
+   "text": "🀄\n𝔸",
+   "weight": 5
+  },
+  {
+   "text": "я가™′—ß‪",
+   "weight": 10
+  },
+  {
+   "text": "aაب‼☺𝔸",
+   "weight": 9
+  },
+  {
+   "text": "′",
+   "weight": 1
+  },
+  {
+   "text": "…™xᄀ漢️가‪",
+   "weight": 15
+  },
+  {
+   "text": "​",
+   "weight": 1
+  },
+  {
+   "text": "ß🧑🏻‍❤️‍💋‍🧑🏼‎漢ש©🇺🇸あ©⁦—",
+   "weight": 19
+  },
+  {
+   "text": "𝔸ि\nᎠ‎1⃣ñ—",
+   "weight": 12
+  },
+  {
+   "text": "🇯🇵#️⃣‍🏴󠁧󠁢󠁥󠁮󠁧󠁿ß⁦\n‍é🇯🇵®क",
+   "weight": 18
+  },
+  {
+   "text": "—™Z…a​🀄é❤️",
+   "weight": 13
+  },
+  {
+   "text": "é‍Ω😀🀄",
+   "weight": 7
+  },
+  {
+   "text": "가",
+   "weight": 2
+  },
+  {
+   "text": "™…️",
+   "weight": 6
+  },
+  {
+   "text": "1⃣…©x☺️",
+   "weight": 9
+  },
+  {
+   "text": "Ꭰ",
+   "weight": 2
+  },
+  {
+   "text": "̀éש—©Z🧑🏻‍❤️‍💋‍🧑🏼☺ि가′ა",
+   "weight": 16
+  },
+  {
+   "text": "👍🏽აé#️⃣",
+   "weight": 6
+  },
+  {
+   "text": "❤️‼′Ꭰ☺️कé️☺️‍👨‍👩‍👧‍👦Z",
+   "weight": 16
+  },
+  {
+   "text": "ि🇯🇵あé👍🏽",
+   "weight": 8
+  },
+  {
+   "text": "—‪‼",
+   "weight": 5
+  },
+  {
+   "text": "☺©Ωक🀄",
+   "weight": 8
+  },
+  {
+   "text": "̀‎ำب🇯🇵가™̀",
+   "weight": 12
+  },
+  {
+   "text": "🏴󠁧󠁢󠁥󠁮󠁧󠁿‪™\n©‪",
+   "weight": 11
+  },
+  {
+   "text": "漢ب🇯🇵‍\n🇺🇸",
+   "weight": 9
+  },
+  {
+   "text": "\nZ‎👍🏽я—🏳️‍🌈ñ",
+   "weight": 11
+  },
+  {
+   "text": "☺®🏴󠁧󠁢󠁥󠁮󠁧󠁿ZिᎠ— ",
+   "weight": 12
+  },
+  {
+   "text": "🏳️‍🌈",
+   "weight": 2
+  },
+  {
+   "text": "‎™",
+   "weight": 4
+  },
+  {
+   "text": "𝔸‼🇺🇸",
+   "weight": 6
+  },
+  {
+   "text": "🧑🏻‍❤️‍💋‍🧑🏼—1⃣⁦",
+   "weight": 7
+  },
+  {
+   "text": "🏴󠁧󠁢󠁥󠁮󠁧󠁿яაა☺️",
+   "weight": 7
+  },
+  {
+   "text": "ש\nßßñ🏴󠁧󠁢󠁥󠁮󠁧󠁿aשñक",
+   "weight": 11
+  },
+  {
+   "text": "🧑🏻‍❤️‍💋‍🧑🏼Z漢😀Ꭰ漢",
+   "weight": 11
+  },
+  {
+   "text": "\nあ​Ω🇯🇵®‍שaZ⁦",
+   "weight": 15
+  },
+  {
+   "text": "……a⁦‎⁦​🧑🏻‍❤️‍💋‍🧑🏼👨‍👩‍👧‍👦1⃣",
+   "weight": 18
+  },
+  {
+   "text": "😀ำ가☺",
+   "weight": 7
+  },
+  {
+   "text": "ñ‼‼aΩ‍Zب1⃣…x",
+   "weight": 15
+  },
+  {
+   "text": "‍ñक🀄Z\n…⁦🧑🏻‍❤️‍💋‍🧑🏼é",
+   "weight": 14
+  },
+  {
+   "text": "ש1⃣🇺🇸",
+   "weight": 5
+  },
+  {
+   "text": "Z‎🇺🇸aשZ​ΩᎠ🇯🇵☺☺",
+   "weight": 18
+  },
+  {
+   "text": "1⃣",
+   "weight": 2
+  },
+  {
+   "text": "क🧑🏻‍❤️‍💋‍🧑🏼🇺🇸‼®⁦‍ΩéΩ",
+   "weight": 15
+  },
+  {
+   "text": "🏳️‍🌈Ω👨‍👩‍👧‍👦",
+   "weight": 5
+  },
+  {
+   "text": "̀®가©®👨‍👩‍👧‍👦👍🏽िx",
+   "weight": 15
+  },
+  {
+   "text": "ßßب🧑🏻‍❤️‍💋‍🧑🏼कあa®",
+   "weight": 11
+  },
+  {
+   "text": "1⃣ñᄀ",
+   "weight": 5
+  },
+  {
+   "text": "🏳️‍🌈",
+   "weight": 2
+  },
+  {
+   "text": "🏴󠁧󠁢󠁥󠁮󠁧󠁿1⃣ש—☺️漢ა®a🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+   "weight": 16
+  },
+  {
+   "text": "🇯🇵ि🧑🏻‍❤️‍💋‍🧑🏼—🀄éि—​#️⃣Z̀",
+   "weight": 16
+  },
+  {
+   "text": "ب𝔸‪ب🏴󠁧󠁢󠁥󠁮󠁧󠁿\n漢",
+   "weight": 11
+  },
+  {
+   "text": "აя❤️\n☺️☺️™ ™🏳️‍🌈′",
+   "weight": 17
+  },
+  {
+   "text": "☺яำ1⃣🏴󠁧󠁢󠁥󠁮󠁧󠁿\n☺Ꭰ☺️",
+   "weight": 15
+  },
+  {
+   "text": "あ🏳️‍🌈🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+   "weight": 6
+  },
+  {
+   "text": "​👨‍👩‍👧‍👦🇺🇸ि̀̀‎™éx",
+   "weight": 14
+  },
+  {
+   "text": "あि#️⃣🧑🏻‍❤️‍💋‍🧑🏼ि",
+   "weight": 8
+  },
+  {
+   "text": "é1⃣😀‼⁦가​가",
+   "weight": 14
+  },
+  {
+   "text": "漢😀ש1⃣",
+   "weight": 7
+  },
+  {
+   "text": "Ω‎क☺️​̀❤️#️⃣я…☺",
+   "weight": 17
+  },
+  {
+   "text": "©ب",
+   "weight": 3
+  },
+  {
+   "text": "️",
+   "weight": 2
+  },
+  {
+   "text": "#️⃣é",
+   "weight": 3
+  },
+  {
+   "text": "‼☺…‎ᄀ™🏴󠁧󠁢󠁥󠁮󠁧󠁿漢🇯🇵̀‍ ",
+   "weight": 21
+  },
+  {
+   "text": "‼⁦👨‍👩‍👧‍👦👨‍👩‍👧‍👦é̀😀̀👍🏽1⃣‪ि",
+   "weight": 20
+  },
+  {
+   "text": "\nაकก가ᄀ©",
+   "weight": 10
+  },
+  {
+   "text": "1⃣☺あ",
+   "weight": 6
+  },
+  {
+   "text": "—",
+   "weight": 1
+  },
+  {
+   "text": "′ß™ำᄀ🧑🏻‍❤️‍💋‍🧑🏼👨‍👩‍👧‍👦🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+   "weight": 13
+  },
+  {
+   "text": "❤️®🏴󠁧󠁢󠁥󠁮󠁧󠁿🧑🏻‍❤️‍💋‍🧑🏼🇺🇸a😀שñ🧑🏻‍❤️‍💋‍🧑🏼漢",
+   "weight": 19
+  },
+  {
+   "text": "👍🏽",
+   "weight": 2
+  },
+  {
+   "text": "©ำ̀𝔸ñZ̀कZ̀ש",
+   "weight": 13
+  },
+  {
+   "text": "′𝔸®…☺❤️",
+   "weight": 11
+  },
+  {
+   "text": "あaあñéあ#️⃣",
+   "weight": 11
+  },
+  {
+   "text": "я🏳️‍🌈بZ‍Ὼ❤️☺‼",
+   "weight": 14
+  },
+  {
+   "text": "#️⃣‼‍a️❤️ก",
+   "weight": 11
+  },
+  {
+   "text": "กяZ가👨‍👩‍👧‍👦ß",
+   "weight": 8
+  },
+  {
+   "text": "̀®🇯🇵🧑🏻‍❤️‍💋‍🧑🏼Ꭰaक‪🇯🇵‍🇺🇸",
+   "weight": 18
+  },
+  {
+   "text": "👍🏽éZ",
+   "weight": 4
+  },
+  {
+   "text": "🀄a…®",
+   "weight": 7
+  },
+  {
+   "text": "ᄀ कაᎠ",
+   "weight": 7
+  },
+  {
+   "text": "🏴󠁧󠁢󠁥󠁮󠁧󠁿™Z̀️🇺🇸",
+   "weight": 10
+  },
+  {
+   "text": "Ω😀ि…🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+   "weight": 8
+  },
+  {
+   "text": " 𝔸‼🇯🇵‪☺",
+   "weight": 11
+  },
+  {
+   "text": "ᎠᎠก‼1⃣🏳️‍🌈ᄀ🇯🇵‼🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+   "weight": 19
+  },
+  {
+   "text": "′🧑🏻‍❤️‍💋‍🧑🏼ก가™აéب​ ",
+   "weight": 13
+  },
+  {
+   "text": "‍ 👍🏽é",
+   "weight": 5
+  },
+  {
+   "text": "漢𝔸🏳️‍🌈क가👍🏽🇺🇸‎Ꭰ🏴󠁧󠁢󠁥󠁮󠁧󠁿❤️𝔸",
+   "weight": 23
+  },
+  {
+   "text": "#️⃣ำx🏴󠁧󠁢󠁥󠁮󠁧󠁿—ñ",
+   "weight": 8
+  },
+  {
+   "text": "ᄀ̀",
+   "weight": 3
+  },
+  {
+   "text": "‍",
+   "weight": 1
+  },
+  {
+   "text": "®Ꭰ…あéя☺️‼",
+   "weight": 14
+  },
+  {
+   "text": " ☺️",
+   "weight": 3
+  },
+  {
+   "text": "​漢ß🏴󠁧󠁢󠁥󠁮󠁧󠁿я️가",
+   "weight": 11
+  },
+  {
+   "text": "שა🀄",
+   "weight": 4
+  },
+  {
+   "text": "‼ßZ\n‼",
+   "weight": 7
+  },
+  {
+   "text": "я‼™🇺🇸",
+   "weight": 7
+  },
+  {
+   "text": "☺️",
+   "weight": 2
+  },
+  {
+   "text": "ᄀ1⃣",
+   "weight": 4
+  },
+  {
+   "text": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+   "weight": 2
+  },
+  {
+   "text": "🀄😀❤️ก",
+   "weight": 7
+  },
+  {
+   "text": "Z🏴󠁧󠁢󠁥󠁮󠁧󠁿ि",
+   "weight": 4
+  },
+  {
+   "text": "‼ß‪ñ®\n",
+   "weight": 9
+  },
+  {
+   "text": "ñ",
+   "weight": 1
+  },
+  {
+   "text": "️🏳️‍🌈漢ñ′é‪‪‪ñ🏴󠁧󠁢󠁥󠁮󠁧󠁿a",
+   "weight": 19
+  },
+  {
+   "text": "̀कa😀1⃣",
+   "weight": 7
+  },
+  {
+   "text": "🏴󠁧󠁢󠁥󠁮󠁧󠁿ñß😀‪🇯🇵Ωש𝔸",
+   "weight": 14
+  },
+  {
+   "text": "ำ☺️𝔸🇺🇸 ⁦",
+   "weight": 10
+  },
+  {
+   "text": "ᄀß™ำ—\n🏴󠁧󠁢󠁥󠁮󠁧󠁿🇺🇸",
+   "weight": 12
+  },
+  {
+   "text": "…☺ש‍—′☺",
+   "weight": 10
+  },
+  {
+   "text": "Ωि\n🏴󠁧󠁢󠁥󠁮󠁧󠁿가ᄀa❤️ก… 🏳️‍🌈",
+   "weight": 18
+  },
+  {
+   "text": "☺️ि🇺🇸क‎",
+   "weight": 8
+  },
+  {
+   "text": "©я′я—é",
+   "weight": 7
+  },
+  {
+   "text": "ก⁦Ω1⃣🇯🇵\n👍🏽™©̀🇺🇸Ꭰ",
+   "weight": 20
+  },
+  {
+   "text": " 🏳️‍🌈™‼‼‪′",
+   "weight": 12
+  },
+  {
+   "text": "​…😀👍🏽Ωxبก‼",
+   "weight": 13
+  },
+  {
+   "text": "ññ⁦",
+   "weight": 4
+  },
+  {
+   "text": "ᄀبשกकß′🀄​‼",
+   "weight": 13
+  },
+  {
+   "text": "‍ب☺🇯🇵\n",
+   "weight": 7
+  },
+  {
+   "text": "Ꭰx1⃣—🇺🇸…𝔸👨‍👩‍👧‍👦®",
+   "weight": 16
+  },
+  {
+   "text": "xᄀ©éé🧑🏻‍❤️‍💋‍🧑🏼‼Ωx",
+   "weight": 13
+  },
+  {
+   "text": "ก​िि®漢🀄⁦ა®é",
+   "weight": 16
+  },
+  {
+   "text": "🇺🇸🇺🇸̀é🇺🇸 a🇯🇵",
+   "weight": 12
+  },
+  {
+   "text": "ก⁦",
+   "weight": 3
+  },
+  {
+   "text": "1⃣🇺🇸Ꭰ🏴󠁧󠁢󠁥󠁮󠁧󠁿⁦🏳️‍🌈",
+   "weight": 12
+  },
+  {
+   "text": " ‼가🇯🇵🇯🇵#️⃣я",
+   "weight": 12
+  },
+  {
+   "text": "ก👨‍👩‍👧‍👦​‪‼ 🧑🏻‍❤️‍💋‍🧑🏼",
+   "weight": 11
+  },
+  {
+   "text": "Ω🏴󠁧󠁢󠁥󠁮󠁧󠁿👨‍👩‍👧‍👦\n",
+   "weight": 6
+  },
+  {
+   "text": "ำ̀—",
+   "weight": 3
+  },
+  {
+   "text": "‼😀x가‍☺️कあ漢ก",
+   "weight": 16
+  },
+  {
+   "text": "​′\n",
+   "weight": 3
+  },
+  {
+   "text": "🀄👍🏽ำ",
+   "weight": 5
+  },
+  {
+   "text": "™あ𝔸🏴󠁧󠁢󠁥󠁮󠁧󠁿Ωა👍🏽a 1⃣🇯🇵",
+   "weight": 18
+  },
+  {
+   "text": "‎️​éᄀ🀄′🇺🇸",
+   "weight": 13
+  },
+  {
+   "text": "ש🀄©⁦👨‍👩‍👧‍👦®",
+   "weight": 11
+  },
+  {
+   "text": "™1⃣é☺—漢क™ß",
+   "weight": 14
+  },
+  {
+   "text": "कZ𝔸िა",
+   "weight": 6
+  },
+  {
+   "text": "‪я😀بé❤️😀​აक",
+   "weight": 14
+  },
+  {
+   "text": "1⃣ب",
+   "weight": 3
+  },
+  {
+   "text": "ि‍ำ👍🏽あ😀ßᄀ👍🏽",
+   "weight": 14
+  },
+  {
+   "text": "′あ🇺🇸‎가®",
+   "weight": 11
+  },
+  {
+   "text": "‪ᄀ",
+   "weight": 4
+  },
+  {
+   "text": "☺가ᄀ🏴󠁧󠁢󠁥󠁮󠁧󠁿🇯🇵ñxя",
+   "weight": 13
+  },
+  {
+   "text": " ᄀ̀яᄀя🇯🇵👨‍👩‍👧‍👦é",
+   "weight": 13
+  },
+  {
+   "text": "👍🏽​😀🇯🇵#️⃣🏴󠁧󠁢󠁥󠁮󠁧󠁿̀❤️‪漢",
+   "weight": 18
+  },
+  {
+   "text": "🇯🇵ა🇯🇵я™שᎠب",
+   "weight": 12
+  },
+  {
+   "text": "я가क™éب",
+   "weight": 8
+  },
+  {
+   "text": "😀️❤️🇺🇸x…é👍🏽…ำिำ",
+   "weight": 17
+  },
+  {
+   "text": "#️⃣🧑🏻‍❤️‍💋‍🧑🏼🏳️‍🌈‍Zिя‍ ",
+   "weight": 12
+  },
+  {
+   "text": "я",
+   "weight": 1
+  },
+  {
+   "text": "️a🇯🇵ि#️⃣",
+   "weight": 8
+  },
+  {
+   "text": "ि‍—漢ש",
+   "weight": 6
+  },
+  {
+   "text": " ",
+   "weight": 1
+  },
+  {
+   "text": "👍🏽🇯🇵",
+   "weight": 4
+  },
+  {
+   "text": " ‪\nñ🏳️‍🌈ก️",
+   "weight": 10
+  },
+  {
+   "text": "🇯🇵ñ‪🏳️‍🌈ßשa",
+   "weight": 10
+  },
+  {
+   "text": "‎ßำ™🇯🇵",
+   "weight": 8
+  },
+  {
+   "text": "…Ω👍🏽′‼️🇯🇵Ꭰßकก",
+   "weight": 15
+  },
+  {
+   "text": "—❤️ि⁦",
+   "weight": 6
+  },
+  {
+   "text": "😀a🏴󠁧󠁢󠁥󠁮󠁧󠁿Z®",
+   "weight": 8
+  },
+  {
+   "text": "xᎠ👨‍👩‍👧‍👦—👍🏽가⁦a",
+   "weight": 13
+  },
+  {
+   "text": "क#️⃣ب️ำ‎ß️ß",
+   "weight": 13
+  },
+  {
+   "text": "‪⁦🏴󠁧󠁢󠁥󠁮󠁧󠁿가िب",
+   "weight": 10
+  },
+  {
+   "text": "😀👍🏽é",
+   "weight": 5
+  },
+  {
+   "text": "Ꭰب‍‍🀄👍🏽é漢‼",
+   "weight": 14
+  },
+  {
+   "text": "가éя❤️1⃣я",
+   "weight": 9
+  },
+  {
+   "text": "🀄ñ‍\n‍",
+   "weight": 6
+  },
+  {
+   "text": "กᎠ\n😀ก☺",
+   "weight": 9
+  },
+  {
+   "text": "☺′‪#️⃣",
+   "weight": 7
+  },
+  {
+   "text": "′Ωำx‍‼1⃣1⃣",
+   "weight": 11
+  },
+  {
+   "text": "❤️",
+   "weight": 2
+  },
+  {
+   "text": "👍🏽가ก",
+   "weight": 5
+  },
+  {
+   "text": "é",
+   "weight": 1
+  },
+  {
+   "text": "Ꭰ☺😀Ω🇺🇸❤️ก️\n1⃣\n‍",
+   "weight": 19
+  },
+  {
+   "text": "ש‪‪🀄😀☺️‍ა",
+   "weight": 13
+  },
+  {
+   "text": "🏳️‍🌈🀄ა☺🧑🏻‍❤️‍💋‍🧑🏼あa",
+   "weight": 12
+  },
+  {
+   "text": "éि🧑🏻‍❤️‍💋‍🧑🏼",
+   "weight": 4
+  },
+  {
+   "text": "😀漢ßé",
+   "weight": 6
+  },
+  {
+   "text": "éᄀ…a©שяำ🏳️‍🌈—𝔸",
+   "weight": 16
+  },
+  {
+   "text": "\n",
+   "weight": 1
+  },
+  {
+   "text": "שあaZé🇯🇵🇺🇸é🇺🇸ก",
+   "weight": 14
+  },
+  {
+   "text": "…̀я",
+   "weight": 4
+  },
+  {
+   "text": "‼️❤️☺️🏳️‍🌈‍Ꭰ❤️क̀",
+   "weight": 15
+  },
+  {
+   "text": "®🏴󠁧󠁢󠁥󠁮󠁧󠁿👍🏽éZ©‎#️⃣",
+   "weight": 14
+  },
+  {
+   "text": "가ß🇯🇵ᎠΩя",
+   "weight": 9
+  },
+  {
+   "text": "👍🏽ñ…™",
+   "weight": 7
+  },
+  {
+   "text": "​☺®ᄀ漢̀🏴󠁧󠁢󠁥󠁮󠁧󠁿̀ñ—‪",
+   "weight": 17
+  },
+  {
+   "text": "′‪…®ก😀",
+   "weight": 10
+  },
+  {
+   "text": "漢",
+   "weight": 2
+  },
+  {
+   "text": " ",
+   "weight": 1
+  },
+  {
+   "text": "🏴󠁧󠁢󠁥󠁮󠁧󠁿あ🇯🇵漢🏳️‍🌈ำ‼",
+   "weight": 13
+  },
+  {
+   "text": "🇺🇸ა‪가a☺😀🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+   "weight": 14
+  },
+  {
+   "text": "\n🀄あ👍🏽#️⃣ あि",
+   "weight": 13
+  },
+  {
+   "text": "′…ก𝔸ᄀ👍🏽©1⃣",
+   "weight": 14
+  },
+  {
+   "text": "é",
+   "weight": 1
+  },
+  {
+   "text": "️ᄀ̀कあक",
+   "weight": 9
+  },
+  {
+   "text": "𝔸𝔸漢क☺",
+   "weight": 9
+  },
+  {
+   "text": "𝔸™あש̀aあ",
+   "weight": 11
+  },
+  {
+   "text": "️िᎠש",
+   "weight": 6
+  },
+  {
+   "text": "️Z🀄Ꭰ‪aש",
+   "weight": 11
+  },
+  {
+   "text": "🀄‎яᄀ☺️®‍☺️",
+   "weight": 11
+  },
+  {
+   "text": "x",
+   "weight": 1
+  },
+  {
+   "text": "…",
+   "weight": 2
+  },
+  {
+   "text": "ᄀ‍",
+   "weight": 3
+  },
+  {
+   "text": "🏴󠁧󠁢󠁥󠁮󠁧󠁿‼xΩ😀ب",
+   "weight": 9
+  },
+  {
+   "text": "🀄\ǹ𝔸가a⁦‍",
+   "weight": 12
+  },
+  {
+   "text": "Ω1⃣🀄′x☺1⃣",
+   "weight": 11
+  },
+  {
+   "text": "‍®™🇯🇵بა😀",
+   "weight": 11
+  },
+  {
+   "text": "️‍я1⃣é​x©ᄀé‼",
+   "weight": 16
+  },
+  {
+   "text": "가",
+   "weight": 2
+  },
+  {
+   "text": "′",
+   "weight": 1
+  },
+  {
+   "text": "🧑🏻‍❤️‍💋‍🧑🏼‪",
+   "weight": 4
+  },
+  {
+   "text": "😀",
+   "weight": 2
+  },
+  {
+   "text": "é👨‍👩‍👧‍👦🇺🇸",
+   "weight": 5
+  },
+  {
+   "text": "Z‪بあ",
+   "weight": 6
+  },
+  {
+   "text": "👍🏽שx#️⃣x🏳️‍🌈Ꭰ®😀😀👨‍👩‍👧‍👦‪",
+   "weight": 21
+  },
+  {
+   "text": "漢‪Ω#️⃣가🧑🏻‍❤️‍💋‍🧑🏼👨‍👩‍👧‍👦가कZ",
+   "weight": 17
+  },
+  {
+   "text": "שก‍1⃣™ب👍🏽가#️⃣ก",
+   "weight": 15
+  },
+  {
+   "text": "̀Ꭰ⁦",
+   "weight": 5
+  },
+  {
+   "text": "🀄ᄀ​🏴󠁧󠁢󠁥󠁮󠁧󠁿Z\nि",
+   "weight": 10
+  },
+  {
+   "text": "#️⃣…🧑🏻‍❤️‍💋‍🧑🏼\n‎…ก ि™क",
+   "weight": 17
+  },
+  {
+   "text": "Ꭰ🧑🏻‍❤️‍💋‍🧑🏼ᄀᎠ🏴󠁧󠁢󠁥󠁮󠁧󠁿™1⃣Ω가",
+   "weight": 17
+  },
+  {
+   "text": "🏳️‍🌈‼Ꭰ‍é#️⃣",
+   "weight": 10
+  },
+  {
+   "text": "🧑🏻‍❤️‍💋‍🧑🏼̀🏴󠁧󠁢󠁥󠁮󠁧󠁿あ‍Ꭰि#️⃣ب😀",
+   "weight": 16
+  },
+  {
+   "text": "🏴󠁧󠁢󠁥󠁮󠁧󠁿ำ™…☺️™™",
+   "weight": 13
+  },
+  {
+   "text": "ש",
+   "weight": 1
+  },
+  {
+   "text": "☺️  ‪ᄀ",
+   "weight": 8
+  },
+  {
+   "text": "🀄",
+   "weight": 2
+  },
+  {
+   "text": "—ำ",
+   "weight": 2
+  },
+  {
+   "text": "…️\n☺🇺🇸ßก",
+   "weight": 11
+  },
+  {
+   "text": "‪…ש🇺🇸ᄀש🀄☺️",
+   "weight": 14
+  },
+  {
+   "text": "я‎Z𝔸 ‼ก👨‍👩‍👧‍👦Ꭰ̀",
+   "weight": 15
+  },
+  {
+   "text": "🏴󠁧󠁢󠁥󠁮󠁧󠁿®☺️𝔸‎🇺🇸‍ب#️⃣‼🏳️‍🌈",
+   "weight": 20
+  },
+  {
+   "text": "🇺🇸ßำ",
+   "weight": 4
+  },
+  {
+   "text": "é",
+   "weight": 1
+  },
+  {
+   "text": "⁦‼®",
+   "weight": 6
+  },
+  {
+   "text": "​",
+   "weight": 1
+  },
+  {
+   "text": "⁦🇺🇸",
+   "weight": 4
+  },
+  {
+   "text": "❤️😀🏴󠁧󠁢󠁥󠁮󠁧󠁿👨‍👩‍👧‍👦яñ𝔸☺️ि#️⃣",
+   "weight": 17
+  },
+  {
+   "text": "—​𝔸",
+   "weight": 4
+  },
+  {
+   "text": "̀ำ",
+   "weight": 2
+  },
+  {
+   "text": "漢ب가яกᎠ",
+   "weight": 9
+  },
+  {
+   "text": "Ꭰि🧑🏻‍❤️‍💋‍🧑🏼#️⃣",
+   "weight": 7
+  },
+  {
+   "text": "👍🏽❤️가❤️\nZ​",
+   "weight": 11
+  },
+  {
+   "text": "©",
+   "weight": 2
+  },
+  {
+   "text": "ि​िé❤️",
+   "weight": 6
+  },
+  {
+   "text": "ñZ☺‪",
+   "weight": 6
+  },
+  {
+   "text": "…′—​",
+   "weight": 5
+  },
+  {
+   "text": "😀™",
+   "weight": 4
+  },
+  {
+   "text": "🇺🇸あ®é가ა👨‍👩‍👧‍👦‍…",
+   "weight": 15
+  },
+  {
+   "text": "ก🀄ᄀ",
+   "weight": 5
+  },
+  {
+   "text": "1⃣กשñя☺あשა🇺🇸Ωש",
+   "weight": 16
+  },
+  {
+   "text": "𝔸a☺𝔸",
+   "weight": 7
+  },
+  {
+   "text": "aあกßᎠب…ñ′aि🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+   "weight": 16
+  },
+  {
+   "text": "‍‍‼#️⃣#️⃣1⃣Z™",
+   "weight": 13
+  },
+  {
+   "text": "̀#️⃣…′\n",
+   "weight": 7
+  },
+  {
+   "text": "™—…Ꭰ☺️あ",
+   "weight": 11
+  },
+  {
+   "text": "🀄\nก🀄",
+   "weight": 6
+  },
+  {
+   "text": "가👨‍👩‍👧‍👦𝔸👍🏽™©بa1⃣ำ",
+   "weight": 17
+  },
+  {
+   "text": "я🇯🇵Z❤️",
+   "weight": 6
+  },
+  {
+   "text": "ำ™ñ🀄가‪‎िñᄀ️",
+   "weight": 18
+  },
+  {
+   "text": "ि😀aあ‼é⁦©Z",
+   "weight": 14
+  },
+  {
+   "text": "🀄👍🏽⁦",
+   "weight": 6
+  },
+  {
+   "text": "🧑🏻‍❤️‍💋‍🧑🏼🀄🏴󠁧󠁢󠁥󠁮󠁧󠁿ب\nำ漢⁦ñ👍🏽ب🇺🇸",
+   "weight": 19
+  },
+  {
+   "text": "′xx…a",
+   "weight": 6
+  },
+  {
+   "text": "Ꭰ©Zあ",
+   "weight": 7
+  },
+  {
+   "text": "🧑🏻‍❤️‍💋‍🧑🏼\nñ漢‪ก⁦ΩᎠ",
+   "weight": 14
+  },
+  {
+   "text": "กש🏴󠁧󠁢󠁥󠁮󠁧󠁿®🇯🇵—☺",
+   "weight": 11
+  },
+  {
+   "text": "िำ",
+   "weight": 2
+  },
+  {
+   "text": "🏳️‍🌈‼️яあ👨‍👩‍👧‍👦가𝔸क🀄™",
+   "weight": 18
+  },
+  {
+   "text": "1⃣ß🇺🇸🏴󠁧󠁢󠁥󠁮󠁧󠁿 ßبก",
+   "weight": 11
+  },
+  {
+   "text": "‍",
+   "weight": 1
+  },
+  {
+   "text": "ب❤️™Ꭰ′1⃣👍🏽🏴󠁧󠁢󠁥󠁮󠁧󠁿กあ",
+   "weight": 17
+  },
+  {
+   "text": "🀄🀄🇯🇵🇯🇵©ש",
+   "weight": 11
+  },
+  {
+   "text": "ि가가",
+   "weight": 5
+  },
+  {
+   "text": "あ",
+   "weight": 2
+  },
+  {
+   "text": "👨‍👩‍👧‍👦🀄",
+   "weight": 4
+  },
+  {
+   "text": "𝔸",
+   "weight": 2
+  },
+  {
+   "text": "‼ß™",
+   "weight": 5
+  },
+  {
+   "text": "",
+   "weight": 0
+  },
+  {
+   "text": "😀🏴󠁧󠁢󠁥󠁮󠁧󠁿ß1⃣é🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+   "weight": 10
+  },
+  {
+   "text": "ำ🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+   "weight": 3
+  },
+  {
+   "text": "🇯🇵가🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+   "weight": 6
+  },
+  {
+   "text": "‼1⃣̀",
+   "weight": 5
+  },
+  {
+   "text": " 1⃣я🏴󠁧󠁢󠁥󠁮󠁧󠁿🏳️‍🌈☺ש\n1⃣",
+   "weight": 14
+  },
+  {
+   "text": "é☺िა❤️#️⃣ि™‎",
+   "weight": 14
+  },
+  {
+   "text": "🇺🇸x🏳️‍🌈я‎🀄",
+   "weight": 10
+  },
+  {
+   "text": "©‪ñि",
+   "weight": 6
+  },
+  {
+   "text": "️ש′👨‍👩‍👧‍👦",
+   "weight": 6
+  },
+  {
+   "text": "Ꭰ🧑🏻‍❤️‍💋‍🧑🏼𝔸a‍…©…❤️िक™",
+   "weight": 20
+  },
+  {
+   "text": "️क️कa👍🏽1⃣😀",
+   "weight": 13
+  },
+  {
+   "text": "̀​🏳️‍🌈あ",
+   "weight": 6
+  },
+  {
+   "text": "©🀄ΩᎠ©é",
+   "weight": 10
+  },
+  {
+   "text": "🇯🇵#️⃣©éZ‎—′a—a",
+   "weight": 15
+  },
+  {
+   "text": "​",
+   "weight": 1
+  },
+  {
+   "text": "—❤️क—©ᄀ‪👨‍👩‍👧‍👦′",
+   "weight": 14
+  },
+  {
+   "text": "☺שᄀñ‼",
+   "weight": 8
+  },
+  {
+   "text": "‎िé👍🏽 ",
+   "weight": 7
+  },
+  {
+   "text": "🧑🏻‍❤️‍💋‍🧑🏼—…aΩ️",
+   "weight": 9
+  },
+  {
+   "text": "क1⃣©🇯🇵ß—👍🏽☺Ωé",
+   "weight": 15
+  },
+  {
+   "text": "𝔸ა⁦🀄ß…я​🏴󠁧󠁢󠁥󠁮󠁧󠁿ᄀ가®",
+   "weight": 20
+  },
+  {
+   "text": "′‼ა\n—‼ि",
+   "weight": 9
+  },
+  {
+   "text": "️я☺′가é",
+   "weight": 9
+  },
+  {
+   "text": "ש̀ß👍🏽ก 漢",
+   "weight": 9
+  },
+  {
+   "text": "̀Ꭰ",
+   "weight": 3
+  },
+  {
+   "text": "ำ🏳️‍🌈",
+   "weight": 3
+  },
+  {
+   "text": "👍🏽가xあ🇺🇸‍",
+   "weight": 10
+  },
+  {
+   "text": "®Ω​👨‍👩‍👧‍👦™漢𝔸я",
+   "weight": 13
+  },
+  {
+   "text": "ก👍🏽🇯🇵é©®ि🀄",
+   "weight": 13
+  },
+  {
+   "text": "🧑🏻‍❤️‍💋‍🧑🏼‍éש🇯🇵ñ™क",
+   "weight": 11
+  },
+  {
+   "text": "🏳️‍🌈​🏴󠁧󠁢󠁥󠁮󠁧󠁿☺️…",
+   "weight": 9
+  },
+  {
+   "text": "🇺🇸‍′‍👨‍👩‍👧‍👦é️ि👨‍👩‍👧‍👦ああ",
+   "weight": 17
+  },
+  {
+   "text": "🇯🇵…ि‎",
+   "weight": 7
+  },
+  {
+   "text": "שΩяあ🏳️‍🌈a👍🏽ა",
+   "weight": 11
+  },
+  {
+   "text": "#️⃣👨‍👩‍👧‍👦ß‪",
+   "weight": 7
+  },
+  {
+   "text": "\n🀄‪\nि",
+   "weight": 7
+  },
+  {
+   "text": "\nZ",
+   "weight": 2
+  },
+  {
+   "text": "🏴󠁧󠁢󠁥󠁮󠁧󠁿𝔸‍あ가️☺️",
+   "weight": 13
+  },
+  {
+   "text": "👍🏽漢ि",
+   "weight": 5
+  },
+  {
+   "text": "☺️é‎𝔸™☺️Z🏳️‍🌈👨‍👩‍👧‍👦©é",
+   "weight": 19
+  },
+  {
+   "text": "‎Ω🏴󠁧󠁢󠁥󠁮󠁧󠁿‍ñ",
+   "weight": 7
+  },
+  {
+   "text": "©©ᄀᎠé′ß",
+   "weight": 11
+  },
+  {
+   "text": " ​☺️ि👨‍👩‍👧‍👦कé",
+   "weight": 9
+  },
+  {
+   "text": "ب☺️क®漢©あि👨‍👩‍👧‍👦",
+   "weight": 15
+  },
+  {
+   "text": "#️⃣Ωaé🇺🇸®",
+   "weight": 9
+  },
+  {
+   "text": "🀄क🇺🇸‼क🀄👍🏽‼ა☺‍",
+   "weight": 18
+  },
+  {
+   "text": "𝔸‪éZ—éあक가⁦‼",
+   "weight": 17
+  },
+  {
+   "text": "ña☺️​",
+   "weight": 5
+  },
+  {
+   "text": "#️⃣🀄Z가あ☺️🧑🏻‍❤️‍💋‍🧑🏼",
+   "weight": 13
+  },
+  {
+   "text": "ำ‼☺️Z̀′#️⃣\nя —",
+   "weight": 14
+  },
+  {
+   "text": "é‪‼′🧑🏻‍❤️‍💋‍🧑🏼Ꭰ⁦…Ω🇯🇵",
+   "weight": 17
+  },
+  {
+   "text": "☺🇺🇸🏴󠁧󠁢󠁥󠁮󠁧󠁿 क🀄",
+   "weight": 10
+  },
+  {
+   "text": "ñZ☺Ꭰำ#️⃣‍aिب",
+   "weight": 13
+  },
+  {
+   "text": "⁦",
+   "weight": 2
+  },
+  {
+   "text": "é",
+   "weight": 1
+  },
+  {
+   "text": "⁦#️⃣\n™⁦ก🀄🇯🇵שש",
+   "weight": 16
+  },
+  {
+   "text": "🧑🏻‍❤️‍💋‍🧑🏼ש🏳️‍🌈′🧑🏻‍❤️‍💋‍🧑🏼️가‼👍🏽िaᄀ",
+   "weight": 20
+  },
+  {
+   "text": "Ω漢ᄀ🧑🏻‍❤️‍💋‍🧑🏼™漢漢™가ि🧑🏻‍❤️‍💋‍🧑🏼",
+   "weight": 20
+  },
+  {
+   "text": "ñำ",
+   "weight": 2
+  },
+  {
+   "text": "👨‍👩‍👧‍👦éa🀄😀👍🏽—कᎠ‎",
+   "weight": 16
+  },
+  {
+   "text": "ა©⁦",
+   "weight": 5
+  },
+  {
+   "text": "ำ🀄™‍Z‪😀שก 😀",
+   "weight": 16
+  },
+  {
+   "text": "ำ",
+   "weight": 1
+  },
+  {
+   "text": "☺שש☺🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+   "weight": 8
+  },
+  {
+   "text": "я‼ñ👍🏽ა👍🏽Ꭰa𝔸𝔸",
+   "weight": 16
+  },
+  {
+   "text": "🇯🇵яᎠᄀ‍👍🏽𝔸\né",
+   "weight": 14
+  },
+  {
+   "text": "1⃣😀🧑🏻‍❤️‍💋‍🧑🏼′",
+   "weight": 7
+  },
+  {
+   "text": "‼ก가#️⃣️🧑🏻‍❤️‍💋‍🧑🏼aᎠ‎",
+   "weight": 16
+  },
+  {
+   "text": "ᄀé",
+   "weight": 3
+  },
+  {
+   "text": "❤️あ",
+   "weight": 4
+  },
+  {
+   "text": "ßب⁦‍️👨‍👩‍👧‍👦🏴󠁧󠁢󠁥󠁮󠁧󠁿👍🏽ש",
+   "weight": 14
+  },
+  {
+   "text": "⁦☺️​कि′가Z⁦🧑🏻‍❤️‍💋‍🧑🏼",
+   "weight": 15
+  },
+  {
+   "text": "あ⁦‪ש′🇯🇵‪",
+   "weight": 12
+  },
+  {
+   "text": "—…",
+   "weight": 3
+  },
+  {
+   "text": "\n☺️′ำა",
+   "weight": 6
+  },
+  {
+   "text": "👨‍👩‍👧‍👦🧑🏻‍❤️‍💋‍🧑🏼👨‍👩‍👧‍👦Ωა☺️🇯🇵ำ™​",
+   "weight": 16
+  },
+  {
+   "text": "ำ′Z™#️⃣1⃣",
+   "weight": 9
+  },
+  {
+   "text": "aé🇯🇵a",
+   "weight": 5
+  },
+  {
+   "text": "™ß′#️⃣‍🇯🇵",
+   "weight": 9
+  },
+  {
+   "text": "—ำ🏴󠁧󠁢󠁥󠁮󠁧󠁿☺️̀🀄é",
+   "weight": 10
+  },
+  {
+   "text": "éé′​ß‍​ש🀄ب",
+   "weight": 11
+  },
+  {
+   "text": "Ω漢ა👍🏽™ა‎☺️1⃣",
+   "weight": 15
+  },
+  {
+   "text": "ᄀ😀⁦",
+   "weight": 6
+  },
+  {
+   "text": "👍🏽⁦️​",
+   "weight": 7
+  },
+  {
+   "text": "😀",
+   "weight": 2
+  },
+  {
+   "text": "é​…🏳️‍🌈éשक가☺",
+   "weight": 13
+  },
+  {
+   "text": "ب",
+   "weight": 1
+  },
+  {
+   "text": "‍ა‍क가漢′🏳️‍🌈",
+   "weight": 11
+  },
+  {
+   "text": "xя",
+   "weight": 2
+  },
+  {
+   "text": "‎",
+   "weight": 2
+  },
+  {
+   "text": "‎Z",
+   "weight": 3
+  },
+  {
+   "text": "‪®ß™′",
+   "weight": 8
+  },
+  {
+   "text": "☺️Ꭰяя🇯🇵あ…☺ש…🧑🏻‍❤️‍💋‍🧑🏼",
+   "weight": 19
+  },
+  {
+   "text": "🀄​Z🧑🏻‍❤️‍💋‍🧑🏼🏴󠁧󠁢󠁥󠁮󠁧󠁿\n가®",
+   "weight": 13
+  },
+  {
+   "text": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+   "weight": 2
+  },
+  {
+   "text": "ำß👨‍👩‍👧‍👦©ΩZ ",
+   "weight": 9
+  },
+  {
+   "text": "あ—Ω‪⁦\n🧑🏻‍❤️‍💋‍🧑🏼🇯🇵éあ",
+   "weight": 16
+  },
+  {
+   "text": "​️",
+   "weight": 3
+  },
+  {
+   "text": "⁦x‎©x​ᄀ‍",
+   "weight": 12
+  },
+  {
+   "text": "я😀🇯🇵️Zक❤️☺𝔸éя",
+   "weight": 17
+  },
+  {
+   "text": "‼ب⁦‍ñ‎\n1⃣ñ️☺️",
+   "weight": 17
+  },
+  {
+   "text": "ᄀ",
+   "weight": 2
+  },
+  {
+   "text": "🇺🇸Ω👍🏽ñ#️⃣…😀𝔸‎",
+   "weight": 16
+  },
+  {
+   "text": "ñש️™あ",
+   "weight": 8
+  },
+  {
+   "text": "😀‍😀‍😀‍😀‍😀‍😀‍😀‍😀‍😀‍😀‍😀‍😀‍😀‍😀‍😀‍😀‍😀‍😀‍😀‍😀‍😀‍😀‍😀‍😀‍😀‍😀‍😀‍😀‍😀‍😀",
+   "weight": 89
+  }
+ ]
+}

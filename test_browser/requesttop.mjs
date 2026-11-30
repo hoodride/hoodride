@@ -83,7 +83,7 @@ await journey("requesttop: a driver's waiting requests keep their place in his c
   // read up to her newest — as on another phone of his, the note never on
   // screen: a message of hers AFTER the note read means the note was
   // passed — after a reload, not unread
-  await drew.eval(`(() => { const p = realPeersById.get(${rheaId}), l = chats.get(p).summary.last; markSeen(p, [l.ts, l.id]); return true; })()`);
+  await drew.eval(`(() => { const p = realPeersById.get(${rheaId}), l = chats.get(p).msgs.filter((m) => !m.mine && m.id != null).at(-1); markSeen(p, [l.ts, l.id]); return true; })()`);
   await drew.eval(`(closeChat(), softReload(), true)`);
   await drew.waitFor(`hydrated && !reloading && chats.has(realPeersById.get(${rheaId}))`, "back after a soft reload", 10000);
   check((await drew.eval(`chats.get(realPeersById.get(${rheaId})).unread`)) === 0, "Rhea's chat: 0 unread (read past the note)", await drew.eval(`chats.get(realPeersById.get(${rheaId})).unread`));

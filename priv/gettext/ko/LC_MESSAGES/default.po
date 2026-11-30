@@ -789,6 +789,10 @@ msgstr "이 페이지는 존재하지 않아요."
 msgid "Too late — the request was withdrawn"
 msgstr "너무 늦었어요. 요청이 취소됐어요"
 
+#: priv/static/app.js, priv/static/chatlist.js
+msgid "Too long — shorten your message to send"
+msgstr "메시지가 너무 길어요. 메시지를 줄여서 보내세요"
+
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/app.js
 msgid "Try again"
 msgstr "다시 시도"
@@ -1114,19 +1118,9 @@ msgid_plural "{count} cars here"
 msgstr[0] "이곳 차량 {count}대"
 
 #: priv/static/chatlist.js
-msgid "{count} character left"
-msgid_plural "{count} characters left"
-msgstr[0] "{count}자 남음"
-
-#: priv/static/chatlist.js
-msgid "{count} character too many"
-msgid_plural "{count} characters too many"
-msgstr[0] "{count}자 초과"
-
-#: priv/static/app.js
-msgid "{count} character too many — shorten your message to send"
-msgid_plural "{count} characters too many — shorten your message to send"
-msgstr[0] "{count}자 초과했어요. 메시지를 줄여서 보내세요"
+msgid "{count} left"
+msgid_plural "{count} left"
+msgstr[0] "{count} 남음"
 
 #: priv/static/app.js
 msgid "{count} person here"
@@ -1137,6 +1131,16 @@ msgstr[0] "이곳에 {count}명"
 msgid "{count} person needs a ride here"
 msgid_plural "{count} people need a ride here"
 msgstr[0] "이곳에서 {count}명이 차를 기다려요"
+
+#: priv/static/chatlist.js
+msgid "{count} too many"
+msgid_plural "{count} too many"
+msgstr[0] "{count} 초과"
+
+#: priv/static/app.js
+msgid "{count} too many — shorten your message to send"
+msgid_plural "{count} too many — shorten your message to send"
+msgstr[0] "{count} 초과예요. 메시지를 줄여서 보내세요"
 
 #: priv/static/distance.js
 msgid "{distance} away"
@@ -1154,6 +1158,10 @@ msgstr "{name}님이 채팅을 종료했어요"
 #: priv/static/app.js
 msgid "{name} has arrived"
 msgstr "{name} 님이 도착했어요"
+
+#: priv/static/app.js
+msgid "{name} hasn't received your earlier messages yet — try again later"
+msgstr "{name} 님이 아직 이전 메시지를 받지 못했어요. 나중에 다시 시도해 주세요"
 
 #: priv/static/app.js
 msgid "{name} is on a ride right now"

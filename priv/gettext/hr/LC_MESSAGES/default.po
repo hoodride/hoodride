@@ -789,6 +789,10 @@ msgstr "Ova stranica ne postoji."
 msgid "Too late — the request was withdrawn"
 msgstr "Prekasno – zahtjev je povučen"
 
+#: priv/static/app.js, priv/static/chatlist.js
+msgid "Too long — shorten your message to send"
+msgstr "Poruka je preduga – skrati poruku da je možeš poslati"
+
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/app.js
 msgid "Try again"
 msgstr "Pokušaj ponovno"
@@ -1118,25 +1122,11 @@ msgstr[1] "{count} auta ovdje"
 msgstr[2] "{count} auta ovdje"
 
 #: priv/static/chatlist.js
-msgid "{count} character left"
-msgid_plural "{count} characters left"
-msgstr[0] "Preostaje još {count} znak"
-msgstr[1] "Preostaju još {count} znaka"
-msgstr[2] "Preostaje još {count} znakova"
-
-#: priv/static/chatlist.js
-msgid "{count} character too many"
-msgid_plural "{count} characters too many"
-msgstr[0] "{count} znak previše"
-msgstr[1] "{count} znaka previše"
-msgstr[2] "{count} znakova previše"
-
-#: priv/static/app.js
-msgid "{count} character too many — shorten your message to send"
-msgid_plural "{count} characters too many — shorten your message to send"
-msgstr[0] "{count} znak previše – skrati poruku da je možeš poslati"
-msgstr[1] "{count} znaka previše – skrati poruku da je možeš poslati"
-msgstr[2] "{count} znakova previše – skrati poruku da je možeš poslati"
+msgid "{count} left"
+msgid_plural "{count} left"
+msgstr[0] "Preostalo: {count}"
+msgstr[1] "Preostalo: {count}"
+msgstr[2] "Preostalo: {count}"
 
 #: priv/static/app.js
 msgid "{count} person here"
@@ -1151,6 +1141,20 @@ msgid_plural "{count} people need a ride here"
 msgstr[0] "{count} osoba ovdje treba prijevoz"
 msgstr[1] "{count} osobe ovdje trebaju prijevoz"
 msgstr[2] "{count} osoba ovdje treba prijevoz"
+
+#: priv/static/chatlist.js
+msgid "{count} too many"
+msgid_plural "{count} too many"
+msgstr[0] "{count} previše"
+msgstr[1] "{count} previše"
+msgstr[2] "{count} previše"
+
+#: priv/static/app.js
+msgid "{count} too many — shorten your message to send"
+msgid_plural "{count} too many — shorten your message to send"
+msgstr[0] "{count} previše – skrati poruku da je možeš poslati"
+msgstr[1] "{count} previše – skrati poruku da je možeš poslati"
+msgstr[2] "{count} previše – skrati poruku da je možeš poslati"
 
 #: priv/static/distance.js
 msgid "{distance} away"
@@ -1168,6 +1172,10 @@ msgstr "{name} je završio/la chat"
 #: priv/static/app.js
 msgid "{name} has arrived"
 msgstr "{name} je na mjestu"
+
+#: priv/static/app.js
+msgid "{name} hasn't received your earlier messages yet — try again later"
+msgstr "{name} još nije primio/la tvoje prethodne poruke – pokušaj kasnije"
 
 #: priv/static/app.js
 msgid "{name} is on a ride right now"

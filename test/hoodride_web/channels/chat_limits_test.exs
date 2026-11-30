@@ -5,9 +5,10 @@ defmodule HoodrideWeb.ChatLimitsTest do
   per chat, any number of chats, each message also holding its whole
   frame). Now:
 
-    * a chat keeps its newest #{Hoodride.Limits.chat_history()} messages
-      AND at most #{Hoodride.Limits.chat_history_bytes()} bytes of them (the
-      newest always kept);
+    * a chat holds at most #{Hoodride.Limits.chat_history()} messages
+      AND #{Hoodride.Limits.chat_history_bytes()} bytes WAITING for one person
+      — store and forward, 4b: past it the next is refused, never an older
+      one dropped (Hoodride.ChatWaitingTest);
     * a message keeps only its own text, never the frame it came in;
     * at most #{Hoodride.Limits.chats_started_open()} open chats each person
       STARTED (a first message) — chats others start, and a ride's own chat,
@@ -81,49 +82,21 @@ defmodule HoodrideWeb.ChatLimitsTest do
     world
   end
 
+  # what waits for `b` from `a`
   defp kept(a, b) do
-    {:ok, msgs} = Chat.conversation_messages(a.id, Integer.to_string(b.id))
+    {:ok, msgs} = Chat.conversation_messages(b.id, Integer.to_string(a.id))
     msgs
   end
 
   # ---------- what a chat keeps ----------
 
-  test "a chat keeps its newest #{Limits.chat_history()} messages" do
-    [a, b] = users("cl-hist", 2)
-    for i <- 1..25, do: Chat.send_message(a, b.id, "m#{i}")
-    texts = for m <- kept(a, b), do: m.text
-    assert length(texts) == Limits.chat_history()
-    assert List.last(texts) == "m25"
-    assert hd(texts) == "m#{25 - Limits.chat_history() + 1}"
-  end
-
-  test "…and at most #{Limits.chat_history_bytes()} bytes of them, the newest always kept" do
-    [a, b] = users("cl-bytes", 2)
-    big = fn i -> "#{i}" <> String.duplicate("x", 20_000) end
-    for i <- 1..6, do: Chat.send_message(a, b.id, big.(i))
-
-    msgs = kept(a, b)
-    total = msgs |> Enum.map(&byte_size(&1.text)) |> Enum.sum()
-    assert total <= Limits.chat_history_bytes()
-    assert String.starts_with?(List.last(msgs).text, "6"), "the newest kept"
-    assert length(msgs) == 3
-
-    # one message as big as allowed still fits on its own
+  # (what a chat keeps — its newest 20, 64 KB, trimmed — is gone with 4b:
+  # a full waiting box refuses the next message instead, Hoodride
+  # .ChatWaitingTest)
+  test "one message as big as allowed fits in an empty box on its own" do
     [c, d] = users("cl-one", 2)
-    Chat.send_message(c, d.id, String.duplicate("y", Limits.message_bytes()))
+    {:ok, _} = Chat.send_message(c, d.id, String.duplicate("y", Limits.message_bytes()))
     assert [_] = kept(c, d)
-  end
-
-  # (the lightreload2 journey, 2026-11-12: older SMALL messages were kept
-  # past a big one that no longer fit — a history with a hole in it)
-  test "what's kept is always the newest run: no hole where a big one was dropped" do
-    [a, b] = users("cl-run", 2)
-    for i <- 1..5, do: Chat.send_message(a, b.id, "small#{i}")
-    for i <- 1..4, do: Chat.send_message(a, b.id, "#{i}" <> String.duplicate("x", 20_000))
-
-    texts = for m <- kept(a, b), do: m.text
-    assert length(texts) == 3, "only the newest 3 big ones fit"
-    refute Enum.any?(texts, &String.starts_with?(&1, "small")), "no older message past the gap"
   end
 
   test "a kept message holds only its own text, never the frame it came in" do

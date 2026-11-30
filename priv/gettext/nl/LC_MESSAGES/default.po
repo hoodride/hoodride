@@ -789,6 +789,10 @@ msgstr "Deze pagina bestaat niet."
 msgid "Too late — the request was withdrawn"
 msgstr "Te laat: het verzoek is ingetrokken"
 
+#: priv/static/app.js, priv/static/chatlist.js
+msgid "Too long — shorten your message to send"
+msgstr "Bericht te lang: maak je bericht korter om het te versturen"
+
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/app.js
 msgid "Try again"
 msgstr "Opnieuw proberen"
@@ -1116,22 +1120,10 @@ msgstr[0] "{count} auto hier"
 msgstr[1] "{count} auto's hier"
 
 #: priv/static/chatlist.js
-msgid "{count} character left"
-msgid_plural "{count} characters left"
-msgstr[0] "Nog {count} teken over"
-msgstr[1] "Nog {count} tekens over"
-
-#: priv/static/chatlist.js
-msgid "{count} character too many"
-msgid_plural "{count} characters too many"
-msgstr[0] "{count} teken te veel"
-msgstr[1] "{count} tekens te veel"
-
-#: priv/static/app.js
-msgid "{count} character too many — shorten your message to send"
-msgid_plural "{count} characters too many — shorten your message to send"
-msgstr[0] "{count} teken te veel: maak je bericht korter om het te versturen"
-msgstr[1] "{count} tekens te veel: maak je bericht korter om het te versturen"
+msgid "{count} left"
+msgid_plural "{count} left"
+msgstr[0] "Nog {count}"
+msgstr[1] "Nog {count}"
 
 #: priv/static/app.js
 msgid "{count} person here"
@@ -1144,6 +1136,18 @@ msgid "{count} person needs a ride here"
 msgid_plural "{count} people need a ride here"
 msgstr[0] "{count} persoon heeft hier een rit nodig"
 msgstr[1] "{count} mensen hebben hier een rit nodig"
+
+#: priv/static/chatlist.js
+msgid "{count} too many"
+msgid_plural "{count} too many"
+msgstr[0] "{count} te veel"
+msgstr[1] "{count} te veel"
+
+#: priv/static/app.js
+msgid "{count} too many — shorten your message to send"
+msgid_plural "{count} too many — shorten your message to send"
+msgstr[0] "{count} te veel: maak je bericht korter om het te versturen"
+msgstr[1] "{count} te veel: maak je bericht korter om het te versturen"
 
 #: priv/static/distance.js
 msgid "{distance} away"
@@ -1161,6 +1165,10 @@ msgstr "{name} heeft de chat beëindigd"
 #: priv/static/app.js
 msgid "{name} has arrived"
 msgstr "{name} is er"
+
+#: priv/static/app.js
+msgid "{name} hasn't received your earlier messages yet — try again later"
+msgstr "{name} heeft je eerdere berichten nog niet ontvangen. Probeer het later opnieuw"
 
 #: priv/static/app.js
 msgid "{name} is on a ride right now"

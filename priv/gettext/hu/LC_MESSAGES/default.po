@@ -789,6 +789,10 @@ msgstr "Ez az oldal nem létezik."
 msgid "Too late — the request was withdrawn"
 msgstr "Túl késő – a kérést visszavonták"
 
+#: priv/static/app.js, priv/static/chatlist.js
+msgid "Too long — shorten your message to send"
+msgstr "Túl hosszú az üzenet – rövidítsd le az üzenetet, hogy elküldhesd"
+
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/app.js
 msgid "Try again"
 msgstr "Újra"
@@ -1116,22 +1120,10 @@ msgstr[0] "{count} autó itt"
 msgstr[1] "{count} autó itt"
 
 #: priv/static/chatlist.js
-msgid "{count} character left"
-msgid_plural "{count} characters left"
-msgstr[0] "{count} karakter maradt"
-msgstr[1] "{count} karakter maradt"
-
-#: priv/static/chatlist.js
-msgid "{count} character too many"
-msgid_plural "{count} characters too many"
-msgstr[0] "{count} karakterrel túl hosszú"
-msgstr[1] "{count} karakterrel túl hosszú"
-
-#: priv/static/app.js
-msgid "{count} character too many — shorten your message to send"
-msgid_plural "{count} characters too many — shorten your message to send"
-msgstr[0] "{count} karakterrel túl hosszú – rövidítsd le az üzenetet, hogy elküldhesd"
-msgstr[1] "{count} karakterrel túl hosszú – rövidítsd le az üzenetet, hogy elküldhesd"
+msgid "{count} left"
+msgid_plural "{count} left"
+msgstr[0] "Még {count}"
+msgstr[1] "Még {count}"
 
 #: priv/static/app.js
 msgid "{count} person here"
@@ -1144,6 +1136,18 @@ msgid "{count} person needs a ride here"
 msgid_plural "{count} people need a ride here"
 msgstr[0] "{count} ember keres itt fuvart"
 msgstr[1] "{count} ember keres itt fuvart"
+
+#: priv/static/chatlist.js
+msgid "{count} too many"
+msgid_plural "{count} too many"
+msgstr[0] "Túl sok: {count}"
+msgstr[1] "Túl sok: {count}"
+
+#: priv/static/app.js
+msgid "{count} too many — shorten your message to send"
+msgid_plural "{count} too many — shorten your message to send"
+msgstr[0] "Túl sok: {count} – rövidítsd le az üzenetet, hogy elküldhesd"
+msgstr[1] "Túl sok: {count} – rövidítsd le az üzenetet, hogy elküldhesd"
 
 #: priv/static/distance.js
 msgid "{distance} away"
@@ -1161,6 +1165,10 @@ msgstr "{name} befejezte a csevegést"
 #: priv/static/app.js
 msgid "{name} has arrived"
 msgstr "{name} megérkezett"
+
+#: priv/static/app.js
+msgid "{name} hasn't received your earlier messages yet — try again later"
+msgstr "{name} még nem kapta meg a korábbi üzeneteidet – próbáld újra később"
 
 #: priv/static/app.js
 msgid "{name} is on a ride right now"

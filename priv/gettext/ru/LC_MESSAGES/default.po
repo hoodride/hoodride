@@ -789,6 +789,10 @@ msgstr "Такой страницы нет."
 msgid "Too late — the request was withdrawn"
 msgstr "Слишком поздно: запрос отозван"
 
+#: priv/static/app.js, priv/static/chatlist.js
+msgid "Too long — shorten your message to send"
+msgstr "Сообщение слишком длинное: сократите сообщение, чтобы отправить его"
+
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/app.js
 msgid "Try again"
 msgstr "Повторить"
@@ -1118,25 +1122,11 @@ msgstr[1] "{count} машины здесь"
 msgstr[2] "{count} машин здесь"
 
 #: priv/static/chatlist.js
-msgid "{count} character left"
-msgid_plural "{count} characters left"
-msgstr[0] "Остался {count} символ"
-msgstr[1] "Осталось {count} символа"
-msgstr[2] "Осталось {count} символов"
-
-#: priv/static/chatlist.js
-msgid "{count} character too many"
-msgid_plural "{count} characters too many"
-msgstr[0] "{count} лишний символ"
-msgstr[1] "{count} лишних символа"
-msgstr[2] "{count} лишних символов"
-
-#: priv/static/app.js
-msgid "{count} character too many — shorten your message to send"
-msgid_plural "{count} characters too many — shorten your message to send"
-msgstr[0] "{count} лишний символ — сократите сообщение, чтобы отправить его"
-msgstr[1] "{count} лишних символа — сократите сообщение, чтобы отправить его"
-msgstr[2] "{count} лишних символов — сократите сообщение, чтобы отправить его"
+msgid "{count} left"
+msgid_plural "{count} left"
+msgstr[0] "Осталось: {count}"
+msgstr[1] "Осталось: {count}"
+msgstr[2] "Осталось: {count}"
 
 #: priv/static/app.js
 msgid "{count} person here"
@@ -1151,6 +1141,20 @@ msgid_plural "{count} people need a ride here"
 msgstr[0] "Здесь {count} человек ищет поездку"
 msgstr[1] "Здесь {count} человека ищут поездку"
 msgstr[2] "Здесь {count} человек ищут поездку"
+
+#: priv/static/chatlist.js
+msgid "{count} too many"
+msgid_plural "{count} too many"
+msgstr[0] "Лишних: {count}"
+msgstr[1] "Лишних: {count}"
+msgstr[2] "Лишних: {count}"
+
+#: priv/static/app.js
+msgid "{count} too many — shorten your message to send"
+msgid_plural "{count} too many — shorten your message to send"
+msgstr[0] "Лишних: {count} — сократите сообщение, чтобы отправить его"
+msgstr[1] "Лишних: {count} — сократите сообщение, чтобы отправить его"
+msgstr[2] "Лишних: {count} — сократите сообщение, чтобы отправить его"
 
 #: priv/static/distance.js
 msgid "{distance} away"
@@ -1168,6 +1172,10 @@ msgstr "{name} завершил(а) чат"
 #: priv/static/app.js
 msgid "{name} has arrived"
 msgstr "{name} на месте"
+
+#: priv/static/app.js
+msgid "{name} hasn't received your earlier messages yet — try again later"
+msgstr "{name} ещё не получил(а) ваши предыдущие сообщения. Попробуйте позже"
 
 #: priv/static/app.js
 msgid "{name} is on a ride right now"

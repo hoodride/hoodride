@@ -45,7 +45,9 @@ const TIMERS = [
   ["app.js", "setTimeout(() => {", "window.scrollTo(window.scrollX, y);", "local", "the viewport nudge"],
   ["app.js", "setTimeout(() => {", "const vv = window.visualViewport;", "local", "the viewport nudge"],
   ["app.js", "setInterval(() => {", 'if (state.chatView !== "list"', "local", "the chat list's times"],
-  ["app.js", "setTimeout(() => {", "readTimers.delete(id);", "own", "read receipts: one person reading one chat — its retries are spread (spreadBackoff, where it's scheduled)"],
+  // ("got", store and forward 4b: its first send follows a message, or a
+  // reload — which is spread itself; its retries are spread in sendGot)
+  ["app.js", "gotTimer = setTimeout(sendGot, ms);", "}", "jittered", "spreadBackoff", "sendGot"],
   ["app.js", "const timer = setTimeout(() => stop.abort(), CHAT_LOAD_MS);", "", "local", "gives up waiting (no retry)"],
   ["app.js", "chatCountTimer = setTimeout(", "}", "local", "the character count"],
   ["app.js", "setTimeout(() => {", "the chat ended meanwhile (End chat, Block)", "demo", "a pretend reply"],

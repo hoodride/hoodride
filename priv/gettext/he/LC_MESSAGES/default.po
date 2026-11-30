@@ -789,6 +789,10 @@ msgstr "הדף הזה לא קיים."
 msgid "Too late — the request was withdrawn"
 msgstr "מאוחר מדי — הבקשה בוטלה"
 
+#: priv/static/app.js, priv/static/chatlist.js
+msgid "Too long — shorten your message to send"
+msgstr "ההודעה ארוכה מדי — צריך לקצר את ההודעה כדי לשלוח"
+
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/app.js
 msgid "Try again"
 msgstr "נסה שוב"
@@ -1118,25 +1122,11 @@ msgstr[1] "{count} מכוניות כאן"
 msgstr[2] "{count} מכוניות כאן"
 
 #: priv/static/chatlist.js
-msgid "{count} character left"
-msgid_plural "{count} characters left"
-msgstr[0] "נשאר {count} תו"
-msgstr[1] "נשארו {count} תווים"
-msgstr[2] "נשארו {count} תווים"
-
-#: priv/static/chatlist.js
-msgid "{count} character too many"
-msgid_plural "{count} characters too many"
-msgstr[0] "{count} תו מיותר"
-msgstr[1] "{count} תווים מיותרים"
-msgstr[2] "{count} תווים מיותרים"
-
-#: priv/static/app.js
-msgid "{count} character too many — shorten your message to send"
-msgid_plural "{count} characters too many — shorten your message to send"
-msgstr[0] "{count} תו מיותר — צריך לקצר את ההודעה כדי לשלוח"
-msgstr[1] "{count} תווים מיותרים — צריך לקצר את ההודעה כדי לשלוח"
-msgstr[2] "{count} תווים מיותרים — צריך לקצר את ההודעה כדי לשלוח"
+msgid "{count} left"
+msgid_plural "{count} left"
+msgstr[0] "נשארו {count}"
+msgstr[1] "נשארו {count}"
+msgstr[2] "נשארו {count}"
 
 #: priv/static/app.js
 msgid "{count} person here"
@@ -1151,6 +1141,20 @@ msgid_plural "{count} people need a ride here"
 msgstr[0] "{count} אדם כאן רוצה נסיעה"
 msgstr[1] "{count} אנשים כאן רוצים נסיעה"
 msgstr[2] "{count} אנשים כאן רוצים נסיעה"
+
+#: priv/static/chatlist.js
+msgid "{count} too many"
+msgid_plural "{count} too many"
+msgstr[0] "{count} יותר מדי"
+msgstr[1] "{count} יותר מדי"
+msgstr[2] "{count} יותר מדי"
+
+#: priv/static/app.js
+msgid "{count} too many — shorten your message to send"
+msgid_plural "{count} too many — shorten your message to send"
+msgstr[0] "{count} יותר מדי — צריך לקצר את ההודעה כדי לשלוח"
+msgstr[1] "{count} יותר מדי — צריך לקצר את ההודעה כדי לשלוח"
+msgstr[2] "{count} יותר מדי — צריך לקצר את ההודעה כדי לשלוח"
 
 #: priv/static/distance.js
 msgid "{distance} away"
@@ -1168,6 +1172,10 @@ msgstr "{name} סיים/ה את הצ'אט"
 #: priv/static/app.js
 msgid "{name} has arrived"
 msgstr "{name} הגיע/ה"
+
+#: priv/static/app.js
+msgid "{name} hasn't received your earlier messages yet — try again later"
+msgstr "{name} עדיין לא קיבל/ה את ההודעות הקודמות שלך — כדאי לנסות שוב מאוחר יותר"
 
 #: priv/static/app.js
 msgid "{name} is on a ride right now"

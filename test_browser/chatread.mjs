@@ -2,8 +2,9 @@
 // up to 10, I open the chat, the unread instantly goes to zero when clearly
 // I've only seen a portion of it — and when I close and open it again I'm
 // at the bottom"). As Telegram: a message counts as read once its end has
-// been on screen; the count goes down as you scroll; the server is told
-// "read up to here", never more; closed and opened again, you're back
+// been on screen; the count goes down as you scroll; this phone keeps
+// "read up to here", never more (the server keeps no read mark since store
+// and forward, 4b — owner, 2026-11-30); closed and opened again, you're back
 // exactly where you were (scrolled up), the "New messages" line above what's
 // still unread. Nothing is read while the app is out of sight.
 import { journey, step, check, server, BASE } from "./cdp.mjs";
@@ -29,18 +30,17 @@ const view = (p) =>
       badge: badge.classList.contains("hidden") ? null : badge.textContent,
     };
   })()`);
-// the server's "read up to" for this chat: the text of the message it names
-const serverRead = (p, id) =>
-  p.eval(`fetch("/api/chat?peer=${id}").then((r) => r.json()).then((b) => {
-    const m = b.read && b.messages.find((x) => x.id === b.read[1]);
+// this phone's "read up to" for this chat: the text of the message it names
+const phoneRead = (p, id) =>
+  p.eval(`(() => {
+    const mark = (HoodReadStore.read(window.localStorage, state.realUser.id) || {})[${id}];
+    const m = mark && chats.get(realPeersById.get(${id})).msgs.find((x) => x.id === mark[1]);
     return m ? m.text : null;
-  })`);
-// …waited for: the server is told about a second after the reading
-// (batched — never a push per frame: review, 2026-11-20)
-const serverReadIs = async (p, id, text, what) => {
+  })()`);
+const phoneReadIs = async (p, id, text, what) => {
   let mark = null;
-  for (let i = 0; i < 100; i++) {
-    mark = await serverRead(p, id);
+  for (let i = 0; i < 50; i++) {
+    mark = await phoneRead(p, id);
     if (mark === text) break;
     await new Promise((r) => setTimeout(r, 100));
   }
@@ -70,54 +70,16 @@ await journey("chatread: unread read only as seen; the count goes down as you sc
   check(opened.line === "f1", "the line above the first of them", opened);
   check(left > 0 && left < 20, "only what's on screen read — the rest still unread", left);
   check(opened.badge === String(left), "↓ counts what's still unread below", { opened, left });
-  // the server: read up to the last one seen — not the newest
-  await rita.waitFor(`!!${chatOf(fayId)}.serverRead`, "the server told");
-  await serverReadIs(rita, fayId, `f${20 - left}`, "the server's mark: the last one seen");
+  // the mark: read up to the last one seen — not the newest
+  await phoneReadIs(rita, fayId, `f${20 - left}`, "the mark: the last one seen");
 
   step("she scrolls down a little: the count goes down");
   await scrollBy(rita, 150);
   let fewer = await unread(rita, fayId);
   check(fewer < left && fewer > 0, "fewer unread, some still below", { before: left, now: fewer });
-  await serverReadIs(rita, fayId, `f${20 - fewer}`, "the server's mark moved with it");
+  await phoneReadIs(rita, fayId, `f${20 - fewer}`, "the mark moved with it");
 
-  // (review, 2026-11-20) a push per frame as she scrolled: a slow scroll
-  // through a busy chat spent the account's shared events budget — a
-  // driver's car updates and messages then refused
-  step("she scrolls down slowly through the rest: the server told a few times, not once a frame");
-  await rita.eval(`(() => { window.__reads = 0; const p = userChannel.push.bind(userChannel); userChannel.push = (ev, ...a) => { if (ev === "read") window.__reads++; return p(ev, ...a); }; return true; })()`);
-  for (let i = 0; i < 12; i++) await scrollBy(rita, 30);
-  await new Promise((r) => setTimeout(r, 1500));
-  const reads = await rita.eval(`window.__reads`);
-  check(reads >= 1 && reads <= 3, "a few pushes, not one a frame", reads);
-  await rita.eval(`(delete userChannel.push, true)`);
-  const fewer2 = await unread(rita, fayId);
-  await serverReadIs(rita, fayId, `f${20 - fewer2}`, "the server's mark: where she got to");
-  fewer = fewer2;
-  await scrollBy(rita, -360);
-
-  // (review, 2026-11-20) a push answered "rate_limited" (or timed out):
-  // the mark sat unsent until another reading or a reload
-  step("the server refuses a read push once (rate limited): it's sent again by itself");
-  await rita.eval(`(() => {
-    const p = userChannel.push.bind(userChannel);
-    let refused = false;
-    userChannel.push = (ev, ...a) => {
-      if (ev === "read" && !refused) {
-        refused = true;
-        const fake = { receive: (st, cb) => { if (st === "error") setTimeout(() => cb({ reason: "rate_limited" }), 10); return fake; } };
-        return fake;
-      }
-      return p(ev, ...a);
-    };
-    return true;
-  })()`);
-  await scrollBy(rita, 420);
-  const fewer3 = await unread(rita, fayId);
-  check(fewer3 < fewer, "(read a little more)", { fewer, fewer3 });
-  await serverReadIs(rita, fayId, `f${20 - fewer3}`, "the server's mark: there, after the refusal");
-  await rita.eval(`(delete userChannel.push, true)`);
-  fewer = fewer3;
-  await scrollBy(rita, -420);
+  // (the read pushes — batched, retried — went with the server's mark: 4b)
 
   step("she scrolls back up: nothing becomes unread again");
   await scrollBy(rita, -150);
@@ -155,19 +117,21 @@ await journey("chatread: unread read only as seen; the count goes down as you sc
   step("…and after a reconnect (the phone locked a minute): still where she was");
   await rita.eval(`closeChat(), true`);
   await rita.eval(`softReload(), true`);
-  await rita.waitFor(`hydrated && !reloading && ${chatOf(fayId)} && ${chatOf(fayId)}.loaded === false`, "reloaded: her chat a summary", 15000);
+  // (store and forward, 4b: the chat comes back with its history from this
+  // phone — loaded)
+  await rita.waitFor(`hydrated && !reloading && ${chatOf(fayId)} && ${chatOf(fayId)}.loaded === true && ${chatOf(fayId)}.msgs.length === 20`, "reloaded: her chat, its history from this phone", 15000);
   await rita.eval(`openChat(realPeersById.get(${fayId})), true`);
   await rita.waitFor(`${chatOf(fayId)}.loaded === true`, "loaded", 15000);
   await frames(rita, 4);
   const back3 = await view(rita);
   check(back3.top === before.top && Math.abs(back3.topOffset - before.topOffset) <= 1, "the same place", { before, back3 });
 
-  step("she scrolls to the newest: all read, the server's mark the newest");
+  step("she scrolls to the newest: all read, the mark the newest");
   await rita.eval(`(() => { const b = document.getElementById("chat-messages"); b.scrollTop = b.scrollHeight; b.dispatchEvent(new Event("scroll")); return true; })()`);
   await frames(rita, 3);
   check((await unread(rita, fayId)) === 0, "none unread", await unread(rita, fayId));
   await rita.waitFor(`${chatOf(fayId)}.unread === 0`, "0");
-  await serverReadIs(rita, fayId, "f20", "the server: read up to the newest");
+  await phoneReadIs(rita, fayId, "f20", "the mark: read up to the newest");
 
   step("at the bottom, Fay writes: read at once (it's on screen)");
   await server(`many_msgs ${fayId} ${ritaId} 1 now`);
@@ -262,10 +226,9 @@ await journey("chatread: unread read only as seen; the count goes down as you sc
   await rita.waitFor(`${chatOf(fayId)}.unread === 0`, "read: she's at the newest", 5000);
   await rita.eval(`(bubbleOf.get(${chatOf(fayId)}.msgs.at(-1)).style.paddingBottom = "", true)`);
 
-  // (review, 2026-11-20) read while the connection was down: this phone's
-  // mark moved, the server's never did — the other phone still showed them
-  // unread, and a later reload could bring the count back
-  step("she reads 10 while the connection is down; it comes back: the server's mark catches up");
+  // read while the connection was down: still read after it comes back (the
+  // reload makes every chat afresh — the mark is this phone's)
+  step("she reads 10 while the connection is down; it comes back: still all read");
   await rita.eval(`closeChat(), true`);
   await server(`many_msgs ${fayId} ${ritaId} 10 x`);
   await rita.waitFor(`${chatOf(fayId)}.unread === 10`, "10 unread");
@@ -275,31 +238,22 @@ await journey("chatread: unread read only as seen; the count goes down as you sc
   await rita.eval(`(() => { const b = document.getElementById("chat-messages"); b.scrollTop = b.scrollHeight; b.dispatchEvent(new Event("scroll")); return true; })()`);
   await rita.waitFor(`${chatOf(fayId)}.unread === 0`, "read to the end, offline", 5000);
   await restoreAndWait(rita);
-  let mark = null;
-  for (let i = 0; i < 50 && mark !== "x10"; i++) {
-    mark = await serverRead(rita, fayId);
-    if (mark !== "x10") await new Promise((r) => setTimeout(r, 100));
-  }
-  check(mark === "x10", "the server's mark: the newest she read", mark);
+  await rita.waitFor(`hydrated && !reloading && ${chatOf(fayId)} && ${chatOf(fayId)}.msgs.some((m) => m.text === "x10")`, "back: reloaded", 15000);
+  check((await unread(rita, fayId)) === 0, "still none unread", await unread(rita, fayId));
+  await phoneReadIs(rita, fayId, "x10", "the mark: the newest she read");
 
-  // (review, 2026-11-20) a phone with no read marks of its own (a new
-  // phone, cleared or blocked storage) and none on the server: every chat
-  // taken as read on this phone — and the resend told the server so, unseen
-  step("a new phone that never opened a chat, 3 from Fay: a reload never tells the server they're read");
+  // (store and forward, 4b) a phone with no read marks (cleared storage):
+  // what it has is unread — never taken as read unseen (the old first run
+  // took everything as read)
+  step("a phone whose read marks are gone, 3 from Fay kept: a reload counts them unread");
   const kim = await browser.person("BT-ReadKim");
   const kimId = await kim.id();
   await server(`many_msgs ${fayId} ${kimId} 3 k`);
   await kim.waitFor(`realPeersById.has(${fayId}) && ${chatOf(fayId)} && ${chatOf(fayId)}.unread === 3`, "3 unread", 15000);
   await kim.eval(`(HoodReadStore.forget(window.localStorage, state.realUser.id), softReload(), true)`);
-  await kim.waitFor(`hydrated && !reloading`, "reloaded", 15000);
-  await new Promise((r) => setTimeout(r, 1000));
-  check((await serverRead(kim, fayId)) === null, "the server: nothing read", await serverRead(kim, fayId));
-  // (review, 2026-11-20) …and after the NEXT reconnect: the first run's
-  // made-up marks were saved on the phone, then sent as if read
-  await kim.eval(`softReload(), true`);
-  await kim.waitFor(`hydrated && !reloading`, "reloaded again", 15000);
-  await new Promise((r) => setTimeout(r, 1000));
-  check((await serverRead(kim, fayId)) === null, "the server, after another reconnect: still nothing read", await serverRead(kim, fayId));
+  await kim.waitFor(`hydrated && !reloading && ${chatOf(fayId)} && ${chatOf(fayId)}.msgs.length === 3`, "reloaded: the 3 kept here", 15000);
+  check((await unread(kim, fayId)) === 3, "3 unread", await unread(kim, fayId));
+  check((await phoneRead(kim, fayId)) === null, "no mark made up", await phoneRead(kim, fayId));
   check(kim.errors.length === 0, "no page errors", kim.errors);
 
   // (review, 2026-11-20) a page of older chats arriving recounts every
@@ -320,7 +274,7 @@ await journey("chatread: unread read only as seen; the count goes down as you sc
   check((await unread(rita, fayId)) === 2, "still 2 — the note not dropped from the count", await unread(rita, fayId));
   await rita.click("chat-jump");
   await rita.waitFor(`${chatOf(fayId)}.unread === 0`, "↓: all read", 5000);
-  await serverReadIs(rita, fayId, "pg1", "the server: read up to her message");
+  await phoneReadIs(rita, fayId, "pg1", "the mark: read up to her message");
 
   // (review, 2026-11-20) the same for a chat NOT on screen: the recount
   // from the marks can't see this phone's notes — 2 unread became 1, the
@@ -469,16 +423,16 @@ await journey("chatread: unread read only as seen; the count goes down as you sc
   check((await rita.eval(`${chatOf(fayId)}.unread <= ${chatOf(fayId)}.msgs.filter((m) => !m.mine).length`)), "never more unread than of theirs kept");
   check(rita.errors.length === 0, "no page errors", rita.errors);
 
-  // (review, 2026-11-20) after a reload a chat isn't loaded until opened
-  // (light reload): its unread is the server's count — one more coming
-  // live was capped at the ONE message held: 4 unread became 1, and
-  // opening read the other 3 unseen
-  step("after a reload, Fay's chat (3 unread) not loaded yet; one more comes: 4, not 1");
+  // (review, 2026-11-20) after a reload one more coming live was capped at
+  // the ONE message held: 4 unread became 1, and opening read the other 3
+  // unseen (then a chat wasn't loaded until opened; since store and
+  // forward it comes with its history from this phone — the count holds)
+  step("after a reload, Fay's chat (3 unread); one more comes: 4, not 1");
   await rita.eval(`closeChat(), true`);
   await server(`many_msgs ${fayId} ${ritaId} 3 s`);
   await rita.waitFor(`${chatOf(fayId)}.unread === 3`, "3 unread");
   await rita.eval(`softReload(), true`);
-  await rita.waitFor(`hydrated && !reloading && ${chatOf(fayId)} && ${chatOf(fayId)}.loaded === false && ${chatOf(fayId)}.unread === 3`, "reloaded: a summary, 3 unread", 15000);
+  await rita.waitFor(`hydrated && !reloading && ${chatOf(fayId)} && ${chatOf(fayId)}.unread === 3`, "reloaded: 3 unread", 15000);
   await server(`many_msgs ${fayId} ${ritaId} 1 s4-`);
   await rita.waitFor(`${chatOf(fayId)}.msgs.some((m) => m.text === "s4-1")`, "the 4th, live");
   check((await unread(rita, fayId)) === 4, "4 unread", await unread(rita, fayId));
@@ -491,26 +445,22 @@ await journey("chatread: unread read only as seen; the count goes down as you sc
   await rita.waitFor(`${chatOf(fayId)}.unread === 0`, "↓: all read", 5000);
   check(rita.errors.length === 0, "no page errors", rita.errors);
 
-  // (review, 2026-11-20) a chat not loaded after a reload counts the server's
-  // unread plus what comes live; loaded, its last 20 can hold fewer of
-  // theirs (her replies from another phone among them). The count stayed
-  // over them: no line, never read, stuck
-  step("Hal writes 19, Rita replies 3 from another phone; a reload; 3 more from Hal; his chat opened: never more unread than of his kept — read to the end");
+  // (review, 2026-11-20) the count stayed over what a chat keeps: no line,
+  // never read, stuck
+  step("Hal writes 19; a reload; 3 more from Hal; his chat opened: never more unread than of his kept — read to the end");
   const hal = await browser.person("BT-ReadHal");
   const halId = await hal.id();
   await server(`many_msgs ${halId} ${ritaId} 19 h`);
-  await server(`many_msgs ${ritaId} ${halId} 3 r`);
   await rita.eval(`closeChat(), true`);
+  await rita.waitFor(`realPeersById.has(${halId}) && ${chatOf(halId)} && ${chatOf(halId)}.unread === 19`, "19 unread", 15000);
   await rita.eval(`softReload(), true`);
-  await rita.waitFor(`hydrated && !reloading && ${chatOf(halId)} && ${chatOf(halId)}.loaded === false`, "reloaded: Hal's chat a summary", 15000);
-  check((await unread(rita, halId)) === 17, "17 unread (the server counts what it keeps: 17 of his)", await unread(rita, halId));
-  // 3 more, live, before his chat is loaded: 20 counted — loaded, the last
-  // 20 hold 17 of his (her 3 replies among them)
+  await rita.waitFor(`hydrated && !reloading && ${chatOf(halId)} && ${chatOf(halId)}.unread === 19`, "reloaded: 19 unread, kept here", 15000);
   await server(`many_msgs ${halId} ${ritaId} 3 hh`);
-  await rita.waitFor(`${chatOf(halId)}.unread === 20`, "20 counted, not loaded yet");
+  await rita.waitFor(`${chatOf(halId)}.msgs.some((m) => m.text === "hh3")`, "3 more, live");
   await rita.eval(`openChat(realPeersById.get(${halId})), true`);
   await rita.waitFor(`${chatOf(halId)}.loaded === true`, "loaded", 15000);
   const halKept = await rita.eval(`${chatOf(halId)}.msgs.filter((m) => !m.mine).length`);
+  check(halKept === 20, "his newest 20 kept", halKept);
   check((await unread(rita, halId)) <= halKept, "no more unread than of his kept", { unread: await unread(rita, halId), halKept });
   await rita.waitFor(`!!chatLineMsg`, "the 'New messages' line", 5000);
   await rita.click("chat-jump");
@@ -560,21 +510,8 @@ await journey("chatread: unread read only as seen; the count goes down as you sc
   );
   check(pia.errors.length === 0, "no page errors", pia.errors);
 
-  // (review, 2026-11-20) a chat read on another phone, opened here: its
-  // messages came with the server's mark past them all — the count, the
-  // line and ↓ stayed
-  step("after a reload, Fay's 3 unread are read on another phone; opened here: none unread, no line");
-  await rita.eval(`closeChat(), true`);
-  await server(`many_msgs ${fayId} ${ritaId} 3 o`);
-  await rita.waitFor(`${chatOf(fayId)}.unread === 3`, "3 unread");
-  await rita.eval(`softReload(), true`);
-  await rita.waitFor(`hydrated && !reloading && ${chatOf(fayId)} && ${chatOf(fayId)}.loaded === false && ${chatOf(fayId)}.unread === 3`, "reloaded: a summary, 3 unread", 15000);
-  await server(`read_all ${ritaId} ${fayId}`);
-  await rita.eval(`openChat(realPeersById.get(${fayId})), true`);
-  await rita.waitFor(`${chatOf(fayId)}.loaded === true`, "loaded", 15000);
-  check((await unread(rita, fayId)) === 0, "none unread", await unread(rita, fayId));
-  check((await rita.eval(`chatLineMsg`)) === null, "no 'New messages' line", await rita.eval(`chatLineMsg && chatLineMsg.text`));
-  check(rita.errors.length === 0, "no page errors", rita.errors);
+  // (a chat read on another phone, opened here — the server's read mark —
+  // went with that mark: store and forward, 4b, owner 2026-11-30)
 
   step("the demo too: a pretend driver's 20 messages — read only as seen");
   const dee = await browser.visitor("BT-ReadDee");

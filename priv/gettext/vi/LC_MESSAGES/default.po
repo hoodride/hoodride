@@ -789,6 +789,10 @@ msgstr "Trang này không tồn tại."
 msgid "Too late — the request was withdrawn"
 msgstr "Quá muộn — yêu cầu đã bị rút lại"
 
+#: priv/static/app.js, priv/static/chatlist.js
+msgid "Too long — shorten your message to send"
+msgstr "Tin nhắn quá dài — hãy rút ngắn tin nhắn để gửi"
+
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/app.js
 msgid "Try again"
 msgstr "Thử lại"
@@ -1114,19 +1118,9 @@ msgid_plural "{count} cars here"
 msgstr[0] "{count} xe ở đây"
 
 #: priv/static/chatlist.js
-msgid "{count} character left"
-msgid_plural "{count} characters left"
-msgstr[0] "Còn {count} ký tự"
-
-#: priv/static/chatlist.js
-msgid "{count} character too many"
-msgid_plural "{count} characters too many"
-msgstr[0] "Thừa {count} ký tự"
-
-#: priv/static/app.js
-msgid "{count} character too many — shorten your message to send"
-msgid_plural "{count} characters too many — shorten your message to send"
-msgstr[0] "Thừa {count} ký tự — hãy rút ngắn tin nhắn để gửi"
+msgid "{count} left"
+msgid_plural "{count} left"
+msgstr[0] "Còn {count}"
 
 #: priv/static/app.js
 msgid "{count} person here"
@@ -1137,6 +1131,16 @@ msgstr[0] "{count} người ở đây"
 msgid "{count} person needs a ride here"
 msgid_plural "{count} people need a ride here"
 msgstr[0] "{count} người cần đi xe ở đây"
+
+#: priv/static/chatlist.js
+msgid "{count} too many"
+msgid_plural "{count} too many"
+msgstr[0] "Thừa {count}"
+
+#: priv/static/app.js
+msgid "{count} too many — shorten your message to send"
+msgid_plural "{count} too many — shorten your message to send"
+msgstr[0] "Thừa {count} — hãy rút ngắn tin nhắn để gửi"
 
 #: priv/static/distance.js
 msgid "{distance} away"
@@ -1154,6 +1158,10 @@ msgstr "{name} đã kết thúc cuộc trò chuyện"
 #: priv/static/app.js
 msgid "{name} has arrived"
 msgstr "{name} đã đến"
+
+#: priv/static/app.js
+msgid "{name} hasn't received your earlier messages yet — try again later"
+msgstr "{name} chưa nhận được các tin nhắn trước của bạn — hãy thử lại sau"
 
 #: priv/static/app.js
 msgid "{name} is on a ride right now"

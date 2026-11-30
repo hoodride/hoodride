@@ -12,7 +12,8 @@ defmodule Hoodride.TestHelpers do
     :chat_messages,
     :chat_by_user,
     :chat_spots,
-    :chat_reads,
+    :chat_since,
+    :chat_newest,
     :block_loaded,
     # sign-ins, read on demand (owner, 2026-11-17): a "loaded" mark left
     # from an earlier test (ids repeat once its database rolled back) would
@@ -164,6 +165,8 @@ defmodule Hoodride.TestHelpers do
     end
 
     for table <- @tables, do: :ets.delete_all_objects(table)
+    # (the waiting messages' bytes with them)
+    Hoodride.Chat.recount_waiting()
     # Hammer's shared rate counters (table named after the module): user ids
     # repeat across tests, so a leftover counter would leak between them
     :ets.delete_all_objects(Hoodride.RateLimit)

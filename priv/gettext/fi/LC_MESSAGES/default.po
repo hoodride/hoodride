@@ -789,6 +789,10 @@ msgstr "Tätä sivua ei ole olemassa."
 msgid "Too late — the request was withdrawn"
 msgstr "Liian myöhään: pyyntö peruttiin"
 
+#: priv/static/app.js, priv/static/chatlist.js
+msgid "Too long — shorten your message to send"
+msgstr "Viesti on liian pitkä: lyhennä viestiä, jotta voit lähettää sen"
+
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/app.js
 msgid "Try again"
 msgstr "Yritä uudelleen"
@@ -1116,22 +1120,10 @@ msgstr[0] "{count} auto tässä"
 msgstr[1] "{count} autoa tässä"
 
 #: priv/static/chatlist.js
-msgid "{count} character left"
-msgid_plural "{count} characters left"
-msgstr[0] "{count} merkki jäljellä"
-msgstr[1] "{count} merkkiä jäljellä"
-
-#: priv/static/chatlist.js
-msgid "{count} character too many"
-msgid_plural "{count} characters too many"
-msgstr[0] "{count} merkki liikaa"
-msgstr[1] "{count} merkkiä liikaa"
-
-#: priv/static/app.js
-msgid "{count} character too many — shorten your message to send"
-msgid_plural "{count} characters too many — shorten your message to send"
-msgstr[0] "{count} merkki liikaa: lyhennä viestiä, jotta voit lähettää sen"
-msgstr[1] "{count} merkkiä liikaa: lyhennä viestiä, jotta voit lähettää sen"
+msgid "{count} left"
+msgid_plural "{count} left"
+msgstr[0] "{count} jäljellä"
+msgstr[1] "{count} jäljellä"
 
 #: priv/static/app.js
 msgid "{count} person here"
@@ -1144,6 +1136,18 @@ msgid "{count} person needs a ride here"
 msgid_plural "{count} people need a ride here"
 msgstr[0] "{count} henkilö tarvitsee kyydin tässä"
 msgstr[1] "{count} henkilöä tarvitsee kyydin tässä"
+
+#: priv/static/chatlist.js
+msgid "{count} too many"
+msgid_plural "{count} too many"
+msgstr[0] "{count} liikaa"
+msgstr[1] "{count} liikaa"
+
+#: priv/static/app.js
+msgid "{count} too many — shorten your message to send"
+msgid_plural "{count} too many — shorten your message to send"
+msgstr[0] "{count} liikaa: lyhennä viestiä, jotta voit lähettää sen"
+msgstr[1] "{count} liikaa: lyhennä viestiä, jotta voit lähettää sen"
 
 #: priv/static/distance.js
 msgid "{distance} away"
@@ -1161,6 +1165,10 @@ msgstr "{name} lopetti keskustelun"
 #: priv/static/app.js
 msgid "{name} has arrived"
 msgstr "{name} on perillä"
+
+#: priv/static/app.js
+msgid "{name} hasn't received your earlier messages yet — try again later"
+msgstr "{name} ei ole vielä saanut aiempia viestejäsi. Yritä myöhemmin uudelleen"
 
 #: priv/static/app.js
 msgid "{name} is on a ride right now"

@@ -18,7 +18,9 @@ defmodule HoodrideWeb.OwnNewsTest do
   @app File.read!("priv/static/app.js")
 
   test "both your channels count what you send: your own, and your ride's" do
-    assert @app =~ "userChannel = ownNews(socket.channel(`user:${state.realUser.id}`));"
+    assert @app =~
+             "userChannel = ownNews(socket.channel(`user:${state.realUser.id}`, { v: PROTOCOL }));"
+
     assert @app =~ "rideChannel = ownNews(socket.channel(`ride:${state.ride.id}`));"
     refute @app =~ ~r/(userChannel|rideChannel) = socket\.channel\(/
   end

@@ -142,7 +142,7 @@ defmodule HoodrideWeb.ChatRebuildTest do
       h = body("hydrate")
       # (one builder for a server message — a reload, a page of older
       # chats, and a chat's opening)
-      assert body("applyConversation") =~ "chat.msgs = c.messages.map(fromServer);"
+      assert body("applyConversation") =~ "const waiting = c.messages.map(fromServer);"
       f = body("fromServer")
       assert f =~ "ts: m.ts,"
       assert f =~ "id: m.id,"
@@ -160,9 +160,11 @@ defmodule HoodrideWeb.ChatRebuildTest do
       assert body("hydrate") =~ "applyReadState();"
       a = body("applyReadState")
       assert a =~ "if (DEMO) return;"
-      # this phone's bookmarks merged with the server's (owner, 2026-11-14)
-      assert a =~ "const mine = HoodReadStore.read(s, state.realUser.id);"
-      assert a =~ "HoodReadStore.merge(mine === null && readKnown ? {} : mine, fromServer)"
+      # this phone's bookmarks only (the server's went with store and
+      # forward, 4b — owner, 2026-11-30); none yet: everything here unread
+      # (it's only what waited on the server)
+      assert a =~ "const note = HoodReadStore.read(s, state.realUser.id) || {};"
+      refute @app =~ "HoodReadStore.merge("
       assert a =~ "HoodReadStore.reconcile(note, convs, null)"
       # (+ a chat not loaded yet: the server's count from before its new
       # message; + this phone's unread notes, which the marks can't count —
@@ -193,39 +195,86 @@ defmodule HoodrideWeb.ChatRebuildTest do
       assert viewing =~ "c.unread = Math.min(c.unread + 1, theirsKept(c));"
       assert viewing =~ "readSeenSoon();"
       refute viewing =~ "markSeen(peer);"
-      # the server's mark: the last one seen, never more
+      # the mark: the last one seen, never more — on this phone only (no
+      # "read" sent to the server any more: 4b, owner 2026-11-30)
       assert body("readSeen") =~ "markSeen(peer, [last.ts, last.id]);"
-      # a refused or unanswered push: retried spread out, never a fixed wait
-      # (owner, 2026-11-20: "with jitter?")
-      assert body("sendRead") =~ "HoodSync.spreadBackoff(tries, READ_RETRY_MS, READ_RETRY_MAX_MS)"
-      assert body("sendRead") =~ ~s[.receive("timeout", () => next(true));]
-      # (review, 2026-11-20) only "slow down" is retried — anything else the
-      # server refuses would be refused for ever
-      assert body("sendRead") =~ ~s[next(!!e && e.reason === "rate_limited");]
-      # a mark dropped takes its retry count with it (a stale count made the
-      # next refusal wait a minute)
-      for f <- ["pushRead", "sendRead"], do: refute(body(f) =~ "readsToSend.delete(")
-      assert body("forgetRead") =~ "readsToSend.delete(id);"
-      assert body("forgetRead") =~ "readRetries.delete(id);"
-      # (review, 2026-11-20) a retry counted only while a mark still waits —
-      # a push failing after its mark was dropped set the count again
-      assert body("sendRead") =~ "if (retry && w) readRetries.set(id, tries);"
+      refute @app =~ ~s[push("read"]
       assert body("readSeen") =~ "document.hidden"
     end
 
     test "erased on sign-out, account deletion, and a signed-out start" do
       [logout] = Regex.run(~r/\$\("btn-logout"\)\.addEventListener\("click".*?\n\}\);\n/s, @app)
       assert logout =~ "HoodReadStore.forget(storageOrNull(), state.realUser.id);"
+      # (and the chats kept on this phone — store and forward, 4b)
+      assert logout =~ "HoodChatStore.forgetAccount(storageOrNull(), state.realUser.id);"
       # (and the ride requests seen as a driver: who asked, when — 2026-11-25)
       assert logout =~ "forgetSeenReqs(storageOrNull(), state.realUser.id);"
 
       # deleting the account: the same clean-up
       assert @app =~
-               "HoodViewStore.forget(storageOrNull(), state.realUser.id);\n    HoodReadStore.forget(storageOrNull(), state.realUser.id);\n    forgetSeenReqs(storageOrNull(), state.realUser.id);\n    loc.stop();"
+               "HoodViewStore.forget(storageOrNull(), state.realUser.id);\n    HoodReadStore.forget(storageOrNull(), state.realUser.id);\n    HoodChatStore.forgetAccount(storageOrNull(), state.realUser.id);\n    forgetSeenReqs(storageOrNull(), state.realUser.id);\n    loc.stop();"
 
       [out] = Regex.run(~r/onSignedOut: async \(\) => \{.*?\n  \},/s, @app)
       assert out =~ "HoodReadStore.forgetAll(storageOrNull());"
+      assert out =~ "HoodChatStore.forgetAll(storageOrNull());"
       assert out =~ "forgetSeenReqs(storageOrNull());"
+    end
+  end
+
+  # store and forward (4b, owner 2026-11-30): the history on this phone —
+  # kept FIRST, then the server told ("got"), its copy freed only then
+  # (HoodChatStore, test_js/chatstore.test.mjs; journeys chatstore*.mjs)
+  describe "5. the history on this phone" do
+    test "chatstore.js loads before app.js, is cached offline, and served" do
+      assert before?(@html, ~s(src="chatstore.js"), ~s(src="app.js"))
+      assert @sw =~ ~s("chatstore.js")
+      assert "chatstore.js" in HoodrideWeb.static_paths()
+    end
+
+    test "what waited is kept, then confirmed — a reload, a chat's opening, a live message" do
+      a = body("applyConversation")
+      assert a =~ "chat.msgs = withKept(peer, waiting, chat.since);"
+      assert a =~ "keepHistory(peer, chat);\n    confirmGot(peer.id, waiting);"
+      l = body("loadChat")
+      assert l =~ "keepHistory(peer, c);\n  confirmGot(peer.id, [...waiting, ...held]);"
+      r = body("receiveMsg")
+      assert r =~ "keepHistory(peer, c);\n    confirmGot(peer.id, [msg]);"
+      # (your own, once the server gave it its id: the only copy)
+      assert @app =~ "if (c && c.msgs.includes(sentMsg)) keepHistory(peer, c);"
+    end
+
+    test "got: batched, many chats in one push, the server's caps; slow-down and no answer retried spread out, nothing else" do
+      g = body("sendGot")
+      assert g =~ "if (batch.length === GOT_CHATS) break;"
+      assert g =~ "const ids = [...set].slice(0, GOT_MAX);"
+      assert @app =~ "const GOT_MAX = CHAT_KEEP;"
+      assert @app =~ "const GOT_CHATS = #{Hoodride.Limits.chat_page()};"
+      assert g =~ ~s[.push("got", { chats: batch })]
+      assert g =~ "HoodSync.spreadBackoff(gotTries, GOT_RETRY_MS, GOT_RETRY_MAX_MS)"
+      assert g =~ ~s[.receive("error", (e) => e && e.reason === "rate_limited" && again())]
+      assert g =~ ~s[.receive("timeout", again);]
+      assert body("confirmGot") =~ ".filter((m) => !m.mine && m.id != null)"
+    end
+
+    test "a chat that ends takes its copy with it — one not loaded here too" do
+      [closed] = Regex.run(~r/userChannel\.on\("chat_closed".*?\n  \}\);/s, @app)
+      assert closed =~ "HoodChatStore.forget(storageOrNull(), state.realUser.id, peer_id);"
+
+      assert body("closeChatWith") =~
+               "HoodChatStore.forget(storageOrNull(), state.realUser.id, peer.id);"
+
+      # …and a reload: it names every chat (its page, the rest by id) — the
+      # copies of any other go
+      assert body("pruneKept") =~ "HoodChatStore.prune(s, state.realUser.id, new Set(ids));"
+      assert body("hydrate") =~ "pruneKept(st);"
+    end
+
+    test "unread past the pages: this phone's copy past its mark, and what still waits — each once" do
+      r = body("restUnread")
+      assert r =~ "!keptIds.has(id) && unread.add(id)"
+      assert r =~ "Math.min(unread.size, CHAT_KEEP)"
+      assert body("hydrate") =~ "setUnreadRest(restUnread(st.rest));"
+      assert body("loadOlderChats") =~ "const rest = restUnread(body.rest);"
     end
   end
 end

@@ -56,43 +56,58 @@ test("a server time on this phone's clock: the phone's clock may be off", () => 
   assert.equal(L.skew(undefined, 400_000), 0, "no server time: trust the phone");
 });
 
-// ── the message box's 500 (2026-10-29): counted as people see characters,
-// and a warning instead of cutting text (GOV.UK / Scottish Government
-// design systems: "non-destructive… a warning instead of losing any of
-// it"). The browser's maxlength counted hidden pieces: 👨‍👩‍👧‍👦 was 11.
+// ── the message box's limit: 160, counted as X counts a post (owner,
+// 2026-11-22 — HoodMsgCount: letters 1, CJK and emoji 2, an emoji one
+// however many pieces), and 640 bytes, the server's own cap (an emoji
+// stuffed message can weigh 160 but carry kilobytes). A warning, never a
+// cut (GOV.UK / Scottish Government design systems: "non-destructive… a
+// warning instead of losing any of it").
 
-test("count: what people see as one character is one", () => {
+test("count: as X counts — a letter 1, CJK 2, an emoji 2 however many pieces", () => {
   assert.equal(L.count("hello"), 5);
-  assert.equal(L.count("👨‍👩‍👧‍👦"), 1);
-  assert.equal(L.count("👩🏻‍❤️‍💋‍👨🏼"), 1);
-  assert.equal(L.count("🇺🇸🇲🇽"), 2);
+  assert.equal(L.count("👨‍👩‍👧‍👦"), 2);
+  assert.equal(L.count("👩🏻‍❤️‍💋‍👨🏼"), 2);
+  assert.equal(L.count("🇺🇸🇲🇽"), 4);
   assert.equal(L.count("שלום"), 4);
-  assert.equal(L.count("é"), 1, "e + combining accent");
+  assert.equal(L.count("你好"), 4);
+  assert.equal(L.count("e\u0301"), 1, "e + combining accent");
   assert.equal(L.count(""), 0);
 });
 
-test("count without Intl.Segmenter (old browsers): never fewer than what people see", () => {
-  // code points: a glued emoji counts as its pieces — stricter, never looser
-  assert.equal(L.count("hello", null), 5);
-  assert.equal(L.count("😀", null), 1, "not 2 like maxlength");
-  assert.ok(L.count("👨‍👩‍👧‍👦", null) >= L.count("👨‍👩‍👧‍👦"));
+test("bytes: as the server counts them (UTF-8)", () => {
+  assert.equal(L.bytes("hello"), 5);
+  assert.equal(L.bytes("é"), 2);
+  assert.equal(L.bytes("👨‍👩‍👧‍👦"), 25);
+  assert.equal(L.MAX_BYTES, 640);
 });
 
-test("the counter: hidden until 400, then what's left, then how many too many", () => {
-  assert.equal(L.MAX_CHARS, 500);
-  assert.equal(L.COUNT_FROM, 400);
-  assert.deepEqual(L.limit(0), { show: false, over: false, text: "500 characters left" });
-  assert.equal(L.limit(399).show, false);
-  assert.deepEqual(L.limit(400), { show: true, over: false, text: "100 characters left" });
-  assert.deepEqual(L.limit(499), { show: true, over: false, text: "1 character left" });
-  assert.deepEqual(L.limit(500), { show: true, over: false, text: "0 characters left" });
-  assert.deepEqual(L.limit(501), { show: true, over: true, text: "1 character too many" });
-  assert.deepEqual(L.limit(520), { show: true, over: true, text: "20 characters too many" });
+test("the counter: hidden until 128 (80%), then what's left, then how many too many", () => {
+  assert.equal(L.MAX_CHARS, 160);
+  assert.equal(L.COUNT_FROM, 128);
+  assert.deepEqual(L.limit(0), { show: false, over: false, text: "160 left" });
+  assert.equal(L.limit(127).show, false);
+  assert.deepEqual(L.limit(128), { show: true, over: false, text: "32 left" });
+  assert.deepEqual(L.limit(159), { show: true, over: false, text: "1 left" });
+  assert.deepEqual(L.limit(160), { show: true, over: false, text: "0 left" });
+  assert.deepEqual(L.limit(161), { show: true, over: true, text: "1 too many" });
+  assert.deepEqual(L.limit(180), { show: true, over: true, text: "20 too many" });
 });
 
-test("500 of the heaviest emoji are exactly at the limit, not over", () => {
-  assert.equal(L.limit(L.count("👩🏻‍❤️‍💋‍👨🏼".repeat(500))).over, false);
-  assert.equal(L.limit(L.count("👨‍👩‍👧‍👦".repeat(501))).over, true);
+test("within 160 but over 640 bytes (stuffed with heavy emoji): over — 'too long', never a count that says it fits", () => {
+  const families = "👨‍👩‍👧‍👦".repeat(26); // weighs 52, 650 bytes
+  assert.equal(L.count(families), 52);
+  assert.deepEqual(L.limit(L.count(families), L.bytes(families)), { show: true, over: true, text: "Too long — shorten your message to send" });
+  // (25 of them: 625 bytes — fits)
+  const fits = "👨‍👩‍👧‍👦".repeat(25);
+  assert.equal(L.limit(L.count(fits), L.bytes(fits)).over, false);
+});
+
+test("a full message in every script fits both limits (160 weighted ≤ 640 bytes)", () => {
+  // the heaviest letter weighing 1 is 3 bytes (U+0800–U+10FF): 160 × 3 = 480
+  for (const t of ["a".repeat(160), "я".repeat(160), "क".repeat(160), "ก".repeat(160), "ა".repeat(160), "你".repeat(80), "😀".repeat(80), "👍🏽".repeat(80)]) {
+    const r = L.limit(L.count(t), L.bytes(t));
+    assert.equal(r.over, false, t.slice(0, 4));
+  }
 });
 
 test("an unread badge: the number, 99+ past 99", () => {

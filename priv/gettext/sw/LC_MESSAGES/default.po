@@ -789,6 +789,10 @@ msgstr "Ukurasa huu haupo."
 msgid "Too late — the request was withdrawn"
 msgstr "Umechelewa — ombi limeondolewa"
 
+#: priv/static/app.js, priv/static/chatlist.js
+msgid "Too long — shorten your message to send"
+msgstr "Ujumbe ni mrefu mno — fupisha ujumbe wako ili uutume"
+
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/app.js
 msgid "Try again"
 msgstr "Jaribu tena"
@@ -1116,22 +1120,10 @@ msgstr[0] "Gari {count} hapa"
 msgstr[1] "Magari {count} hapa"
 
 #: priv/static/chatlist.js
-msgid "{count} character left"
-msgid_plural "{count} characters left"
-msgstr[0] "Imebaki herufi {count}"
-msgstr[1] "Zimebaki herufi {count}"
-
-#: priv/static/chatlist.js
-msgid "{count} character too many"
-msgid_plural "{count} characters too many"
-msgstr[0] "Herufi {count} zaidi ya kikomo"
-msgstr[1] "Herufi {count} zaidi ya kikomo"
-
-#: priv/static/app.js
-msgid "{count} character too many — shorten your message to send"
-msgid_plural "{count} characters too many — shorten your message to send"
-msgstr[0] "Herufi {count} zaidi ya kikomo — fupisha ujumbe wako ili uutume"
-msgstr[1] "Herufi {count} zaidi ya kikomo — fupisha ujumbe wako ili uutume"
+msgid "{count} left"
+msgid_plural "{count} left"
+msgstr[0] "Zimebaki {count}"
+msgstr[1] "Zimebaki {count}"
 
 #: priv/static/app.js
 msgid "{count} person here"
@@ -1144,6 +1136,18 @@ msgid "{count} person needs a ride here"
 msgid_plural "{count} people need a ride here"
 msgstr[0] "Mtu {count} anahitaji usafiri hapa"
 msgstr[1] "Watu {count} wanahitaji usafiri hapa"
+
+#: priv/static/chatlist.js
+msgid "{count} too many"
+msgid_plural "{count} too many"
+msgstr[0] "{count} zaidi ya kikomo"
+msgstr[1] "{count} zaidi ya kikomo"
+
+#: priv/static/app.js
+msgid "{count} too many — shorten your message to send"
+msgid_plural "{count} too many — shorten your message to send"
+msgstr[0] "{count} zaidi ya kikomo — fupisha ujumbe wako ili uutume"
+msgstr[1] "{count} zaidi ya kikomo — fupisha ujumbe wako ili uutume"
 
 #: priv/static/distance.js
 msgid "{distance} away"
@@ -1161,6 +1165,10 @@ msgstr "{name} amemaliza gumzo"
 #: priv/static/app.js
 msgid "{name} has arrived"
 msgstr "{name} amefika"
+
+#: priv/static/app.js
+msgid "{name} hasn't received your earlier messages yet — try again later"
+msgstr "{name} bado hajapokea ujumbe wako wa awali — jaribu tena baadaye"
 
 #: priv/static/app.js
 msgid "{name} is on a ride right now"

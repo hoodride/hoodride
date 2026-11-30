@@ -789,6 +789,10 @@ msgstr "Paj sa a pa egziste."
 msgid "Too late — the request was withdrawn"
 msgstr "Twò ta — demann lan te anile"
 
+#: priv/static/app.js, priv/static/chatlist.js
+msgid "Too long — shorten your message to send"
+msgstr "Mesaj la twò long — rakousi mesaj ou a pou voye l"
+
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/app.js
 msgid "Try again"
 msgstr "Eseye ankò"
@@ -1114,19 +1118,9 @@ msgid_plural "{count} cars here"
 msgstr[0] "{count} machin isit"
 
 #: priv/static/chatlist.js
-msgid "{count} character left"
-msgid_plural "{count} characters left"
-msgstr[0] "{count} karaktè ki rete"
-
-#: priv/static/chatlist.js
-msgid "{count} character too many"
-msgid_plural "{count} characters too many"
-msgstr[0] "{count} karaktè an plis"
-
-#: priv/static/app.js
-msgid "{count} character too many — shorten your message to send"
-msgid_plural "{count} characters too many — shorten your message to send"
-msgstr[0] "{count} karaktè an plis — rakousi mesaj ou a pou voye l"
+msgid "{count} left"
+msgid_plural "{count} left"
+msgstr[0] "Rete {count}"
 
 #: priv/static/app.js
 msgid "{count} person here"
@@ -1137,6 +1131,16 @@ msgstr[0] "{count} moun isit"
 msgid "{count} person needs a ride here"
 msgid_plural "{count} people need a ride here"
 msgstr[0] "{count} moun bezwen woulib isit"
+
+#: priv/static/chatlist.js
+msgid "{count} too many"
+msgid_plural "{count} too many"
+msgstr[0] "{count} twòp"
+
+#: priv/static/app.js
+msgid "{count} too many — shorten your message to send"
+msgid_plural "{count} too many — shorten your message to send"
+msgstr[0] "{count} twòp — rakousi mesaj ou a pou voye l"
 
 #: priv/static/distance.js
 msgid "{distance} away"
@@ -1154,6 +1158,10 @@ msgstr "{name} fini chat la"
 #: priv/static/app.js
 msgid "{name} has arrived"
 msgstr "{name} rive"
+
+#: priv/static/app.js
+msgid "{name} hasn't received your earlier messages yet — try again later"
+msgstr "{name} poko resevwa mesaj ou te voye anvan yo — eseye ankò pita"
 
 #: priv/static/app.js
 msgid "{name} is on a ride right now"

@@ -61,10 +61,10 @@ defmodule HoodrideWeb.ServerTruthTest do
     assert :ets.lookup(:geo_hands, u.id) == []
   end
 
-  # the box warns at 500 (HoodChatList); the server is a looser backstop at
-  # 2,000: phones and server can run different Unicode versions, and a
-  # stacked conjunct like "क्ष्म्य" is 1 character now but 4 under older
-  # rules — so a message the box allowed is never refused here
+  # the box stops at 160, counted as X counts (HoodChatList / HoodMsgCount);
+  # the server's backstops are 640 characters and 640 bytes (owner,
+  # 2026-11-22): 160 of the heaviest letters weighing 1 are 480 bytes, so a
+  # message the box allowed is never refused here for its length
   test "oversized messages are refused; max-size passes", %{chan: chan, peer: p, socket: socket} do
     # the peer is a car on our screen, so the max-size message may go out
     Hoodride.Geo.driver_update(%{id: p.id, name: p.name, photo: nil}, "cellM", nil)
@@ -72,19 +72,18 @@ defmodule HoodrideWeb.ServerTruthTest do
     ref = push(world, "sync", %{"geo" => ["cellM"]})
     assert_reply ref, :ok
 
-    ref = push(chan, "send_msg", %{"to" => p.id, "text" => String.duplicate("x", 2001)})
+    ref = push(chan, "send_msg", %{"to" => p.id, "text" => String.duplicate("x", 641)})
     assert_reply ref, :error, %{reason: "too_long"}
     assert Hoodride.Chat.conversations_for(p.id) == []
 
-    ref = push(chan, "send_msg", %{"to" => p.id, "text" => String.duplicate("x", 2000)})
+    ref = push(chan, "send_msg", %{"to" => p.id, "text" => String.duplicate("x", 640)})
     assert_reply ref, :ok
   end
 
-  # (2026-10-29) the 500 counts what people see as characters — one of them
-  # can carry thousands of stacked marks ("Zalgo"), so a 500-character
-  # message could be megabytes. Two more limits: 20 KB (500 of the heaviest
-  # real emoji, 35 bytes each, is 17.5 KB), and at most 30 marks
-  # in a row (Unicode's Stream-Safe Text Format: 30 is "significantly beyond
+  # (2026-10-29) one character can carry thousands of stacked marks
+  # ("Zalgo"). Two more limits: 640 bytes (owner, 2026-11-22 — a full
+  # message in every script fits: 160 × 3 bytes), and at most 30 marks in a
+  # row (Unicode's Stream-Safe Text Format: 30 is "significantly beyond
   # what is required for any linguistic or technical usage")
   describe "messages in any language, but no stuffing" do
     setup %{socket: socket, peer: p} do
@@ -101,29 +100,43 @@ defmodule HoodrideWeb.ServerTruthTest do
             "مرحبا، أين أنت؟",
             "नमस्ते, आप कहाँ हैं?",
             "ཀྲཱྀཾ",
-            String.duplicate("👨‍👩‍👧‍👦", 500),
-            String.duplicate("🏴󠁧󠁢󠁥󠁮󠁧󠁿", 500),
-            String.duplicate("👩🏻‍❤️‍💋‍👨🏼", 500),
-            # (with spaces, as written: run together with no break, 250 of
-            # these join into ONE 3,000-byte character by Unicode's rules —
-            # past the one-character limit, and no real text: 2026-11-14)
-            String.duplicate("க்ஷ் ", 200),
+            # (as many as the box allows — 160 weighted — or the 640 bytes)
+            String.duplicate("👨‍👩‍👧‍👦", 25),
+            String.duplicate("🏴󠁧󠁢󠁥󠁮󠁧󠁿", 22),
+            String.duplicate("👩🏻‍❤️‍💋‍👨🏼", 18),
+            # (with spaces, as written: run together with no break, these
+            # join into ONE long character by Unicode's rules — past the
+            # one-character limit, and no real text: 2026-11-14)
+            String.duplicate("க்ஷ் ", 32),
             "நீங்கள் எங்கே இருக்கிறீர்கள்?",
-            String.duplicate("क्ष्म्य", 500)
+            String.duplicate("क्ष्म्य", 22),
+            String.duplicate("я", 160),
+            String.duplicate("你", 80),
+            String.duplicate("😀", 80)
           ] do
+        assert Hoodride.MsgCount.count(text) <= 160, text
         ref = push(chan, "send_msg", %{"to" => p.id, "text" => text})
         assert_reply ref, :ok, _, 1000
       end
     end
 
-    test "500 characters stuffed with marks past 20 KB: too long", %{chan: chan, peer: p} do
-      # 500 letters, each carrying 25 marks (under the 30): 500 "characters", ~25 KB
-      text = String.duplicate("a" <> String.duplicate("́", 25), 500)
-      assert String.length(text) == 500
-      assert byte_size(text) > 20_480
+    test "letters stuffed with marks past 640 bytes: too long", %{chan: chan, peer: p} do
+      # 20 letters, each carrying 25 marks (under the 30): 20 "characters", ~1 KB
+      text = String.duplicate("a" <> String.duplicate("́", 25), 20)
+      assert String.length(text) == 20
+      assert byte_size(text) > 640
       ref = push(chan, "send_msg", %{"to" => p.id, "text" => text})
       assert_reply ref, :error, %{reason: "too_long"}
       assert Hoodride.Chat.conversations_for(p.id) == []
+    end
+
+    # (owner, 2026-11-22) within 160 as X counts, but past 640 bytes: 26
+    # families weigh 52 and carry 650 bytes — the app says "too long" too
+    test "heavy emoji past 640 bytes: too long; 25 of them pass", %{chan: chan, peer: p} do
+      ref = push(chan, "send_msg", %{"to" => p.id, "text" => String.duplicate("👨‍👩‍👧‍👦", 26)})
+      assert_reply ref, :error, %{reason: "too_long"}
+      ref = push(chan, "send_msg", %{"to" => p.id, "text" => String.duplicate("👨‍👩‍👧‍👦", 25)})
+      assert_reply ref, :ok
     end
 
     test "more than 30 marks stacked on one letter: refused; 30 pass", %{chan: chan, peer: p} do
@@ -138,12 +151,12 @@ defmodule HoodrideWeb.ServerTruthTest do
     # (crash review 2026-11-14) the 30-in-a-row rule was dodged by breaking
     # the row with characters that aren't marks but still join the same
     # letter (a zero-width joiner, variation selectors, tags): ~9,000 marks
-    # on one letter, under 20 KB. Now one character can't be over 100 bytes
+    # on one letter, under the bytes cap. Now one character can't be over 100 bytes
     # — the heaviest real emoji is 35, a flag 28
     test "marks split up by joiners on one letter: refused; the heaviest real emoji pass",
          %{chan: chan, peer: p} do
       for joiner <- ["\u200D", "\u200C", "\uFE0F", "\u{E0041}"] do
-        text = "a" <> String.duplicate(String.duplicate("\u0301", 30) <> joiner, 300)
+        text = "a" <> String.duplicate(String.duplicate("\u0301", 30) <> joiner, 6)
         assert byte_size(text) < Hoodride.Limits.message_bytes()
         ref = push(chan, "send_msg", %{"to" => p.id, "text" => text})
         assert_reply ref, :error, %{reason: "stacked_marks"}
@@ -161,24 +174,18 @@ defmodule HoodrideWeb.ServerTruthTest do
     end
   end
 
-  test "conversation history is capped at the last #{Hoodride.Limits.chat_history()} messages", %{
-    user: u,
-    peer: p
-  } do
+  # (4b) what waits in a chat is capped: past the cap the NEXT is refused,
+  # the oldest kept — never one dropped that was never seen
+  test "a chat's waiting box: #{Hoodride.Limits.chat_history()} messages, then 'full'; the oldest kept",
+       %{user: u, peer: p} do
     me = %{id: u.id, name: u.name, photo: nil}
     cap = Hoodride.Limits.chat_history()
-
-    for i <- 1..(cap + 5) do
-      {:ok, _} = Hoodride.Chat.send_message(me, p.id, "msg #{i}")
-    end
+    for i <- 1..cap, do: {:ok, _} = Hoodride.Chat.send_message(me, p.id, "msg #{i}")
+    assert Hoodride.Chat.send_message(me, p.id, "msg #{cap + 1}") == {:error, :full}
 
     [conv] = Hoodride.Chat.conversations_for(p.id)
-    assert length(conv.messages) == cap
-    # the oldest five fell off the back; the newest survives
     texts = Enum.map(conv.messages, & &1.text)
-    refute "msg 5" in texts
-    assert "msg 6" in texts
-    assert List.last(texts) == "msg #{cap + 5}"
+    assert length(texts) == cap and hd(texts) == "msg 1" and List.last(texts) == "msg #{cap}"
   end
 
   # a ghost gets the SAME refusal as any unreachable person: saying

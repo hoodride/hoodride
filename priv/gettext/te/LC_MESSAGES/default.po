@@ -789,6 +789,10 @@ msgstr "ఈ పేజీ లేదు."
 msgid "Too late — the request was withdrawn"
 msgstr "ఆలస్యమైంది: రిక్వెస్ట్ వెనక్కి తీసుకోబడింది"
 
+#: priv/static/app.js, priv/static/chatlist.js
+msgid "Too long — shorten your message to send"
+msgstr "మెసేజ్ చాలా పెద్దగా ఉంది. పంపడానికి మీ మెసేజ్‌ను చిన్నది చేయండి"
+
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/app.js
 msgid "Try again"
 msgstr "మళ్లీ ప్రయత్నించండి"
@@ -1116,22 +1120,10 @@ msgstr[0] "ఇక్కడ {count} కారు"
 msgstr[1] "ఇక్కడ {count} కార్లు"
 
 #: priv/static/chatlist.js
-msgid "{count} character left"
-msgid_plural "{count} characters left"
-msgstr[0] "{count} అక్షరం మిగిలి ఉంది"
-msgstr[1] "{count} అక్షరాలు మిగిలి ఉన్నాయి"
-
-#: priv/static/chatlist.js
-msgid "{count} character too many"
-msgid_plural "{count} characters too many"
-msgstr[0] "{count} అక్షరం ఎక్కువగా ఉంది"
-msgstr[1] "{count} అక్షరాలు ఎక్కువగా ఉన్నాయి"
-
-#: priv/static/app.js
-msgid "{count} character too many — shorten your message to send"
-msgid_plural "{count} characters too many — shorten your message to send"
-msgstr[0] "{count} అక్షరం ఎక్కువగా ఉంది: పంపడానికి మీ మెసేజ్‌ను చిన్నది చేయండి"
-msgstr[1] "{count} అక్షరాలు ఎక్కువగా ఉన్నాయి: పంపడానికి మీ మెసేజ్‌ను చిన్నది చేయండి"
+msgid "{count} left"
+msgid_plural "{count} left"
+msgstr[0] "{count} మిగిలి ఉంది"
+msgstr[1] "{count} మిగిలి ఉంది"
 
 #: priv/static/app.js
 msgid "{count} person here"
@@ -1144,6 +1136,18 @@ msgid "{count} person needs a ride here"
 msgid_plural "{count} people need a ride here"
 msgstr[0] "ఇక్కడ {count} వ్యక్తికి రైడ్ కావాలి"
 msgstr[1] "ఇక్కడ {count} మందికి రైడ్ కావాలి"
+
+#: priv/static/chatlist.js
+msgid "{count} too many"
+msgid_plural "{count} too many"
+msgstr[0] "{count} ఎక్కువ"
+msgstr[1] "{count} ఎక్కువ"
+
+#: priv/static/app.js
+msgid "{count} too many — shorten your message to send"
+msgid_plural "{count} too many — shorten your message to send"
+msgstr[0] "{count} ఎక్కువ: పంపడానికి మీ మెసేజ్‌ను చిన్నది చేయండి"
+msgstr[1] "{count} ఎక్కువ: పంపడానికి మీ మెసేజ్‌ను చిన్నది చేయండి"
 
 #: priv/static/distance.js
 msgid "{distance} away"
@@ -1161,6 +1165,10 @@ msgstr "{name} చాట్‌ను ముగించారు"
 #: priv/static/app.js
 msgid "{name} has arrived"
 msgstr "{name} చేరుకున్నారు"
+
+#: priv/static/app.js
+msgid "{name} hasn't received your earlier messages yet — try again later"
+msgstr "{name} మీ మునుపటి మెసేజ్‌లను ఇంకా అందుకోలేదు. తర్వాత మళ్లీ ట్రై చేయండి"
 
 #: priv/static/app.js
 msgid "{name} is on a ride right now"

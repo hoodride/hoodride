@@ -3,8 +3,9 @@
 // as unread (owner, 2026-10-30). Shared by the browser (HoodReadStore) and
 // test_js/readstore.test.mjs.
 //
-// The server keeps messages but not what you've read; this device keeps a
-// bookmark per chat: the other person's id → [time, id] of the newest of
+// Only this device knows what you've read (the server's copy of it went
+// with store and forward, 4b — owner, 2026-11-30); it keeps a bookmark per
+// chat: the other person's id → [time, id] of the newest of
 // THEIR messages you've seen. The time is the server's (Unix seconds), never
 // this phone's clock; the server's message id settles two in the same
 // second. No names, no text. Like the map area (viewstore.js) it's cleared
@@ -129,20 +130,5 @@
     } catch (_) {}
   }
 
-  // the server's "read up to" ({peerId: [ts, id]}, owner 2026-11-14 — the
-  // chat list in pages) merged into this phone's note: the later of the
-  // two per chat. A phone with no note yet takes the server's (a new
-  // phone: not "everything read"); with neither, still the first run (null)
-  function merge(note, server) {
-    const marks = clean(server);
-    if (!Object.keys(marks).length) return note;
-    const out = { ...(note || {}) };
-    for (const [k, mark] of Object.entries(marks)) {
-      const mine = out[k];
-      if (!mine || newer({ ts: mark[0], id: mark[1] }, mine)) out[k] = mark;
-    }
-    return out;
-  }
-
-  return { key, newer, newest, reconcile, keepUnloaded, seen, merge, read, save, forget, forgetAll };
+  return { key, newer, newest, reconcile, keepUnloaded, seen, read, save, forget, forgetAll };
 });

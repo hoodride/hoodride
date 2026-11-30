@@ -69,6 +69,24 @@ defmodule Hoodride.TranslationsTest do
     end
   end
 
+  # (review of 4b, 2026-11-30) a plural with fewer forms than the language
+  # has (French 3, Russian 3, Arabic 6 — its Plural-Forms header): the
+  # missing ones built to nothing, and the app showed English ("20 left")
+  test "every plural has exactly the forms its language has (Plural-Forms)" do
+    for lang <- languages() do
+      file = "priv/gettext/#{String.replace(lang, "-", "_")}/LC_MESSAGES/default.po"
+      [_, n] = Regex.run(~r/nplurals=(\d+)/, File.read!(file))
+      n = String.to_integer(n)
+
+      wrong =
+        for %Message.Plural{} = m <- Expo.PO.parse_file!(file).messages,
+            map_size(m.msgstr) != n,
+            do: {text(m.msgid), map_size(m.msgstr)}
+
+      assert wrong == [], "#{lang} (#{n} forms): #{inspect(wrong)}"
+    end
+  end
+
   test "the same placeholders, each one" do
     holes = &(Regex.scan(~r/\{\w+\}/, &1) |> List.flatten() |> Enum.sort())
 

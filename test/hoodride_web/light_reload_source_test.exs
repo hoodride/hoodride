@@ -45,7 +45,7 @@ defmodule HoodrideWeb.LightReloadSourceTest do
 
   test "a chat made on this phone is loaded; one already there keeps its state" do
     f = body("chatFor")
-    assert f =~ ~r/if \(!chats\.has\(peer\)\) \{.*loaded: true, summary: null \}\);/s
+    assert f =~ ~r/if \(!chats\.has\(peer\)\) \{.*loaded: true, summary: null, since: null \}\);/s
     # (set only when it's made)
     assert length(Regex.scan(~r/loaded: true/, f)) == 1
   end
@@ -97,8 +97,11 @@ defmodule HoodrideWeb.LightReloadSourceTest do
   test "loaded: put together, then — only for the chat on screen — the line, drawn, placed, read as seen" do
     l = body("loadChat")
     # (then kept to the newest CHAT_KEEP, as everywhere — 2026-11-19)
+    # (what waited, with what this phone kept of it — store and forward, 4b)
+    assert l =~ "const waiting = body.messages.map(fromServer);"
+
     assert l =~
-             "c.msgs = HoodChatMerge.keep(placeRestored(HoodChatMerge.merge(body.messages.map(fromServer), c.msgs)), CHAT_KEEP);"
+             "c.msgs = HoodChatMerge.keep(placeRestored(HoodChatMerge.merge(reply, c.msgs)), CHAT_KEEP);"
 
     assert l =~ "c.loaded = true;"
     assert l =~ "c.summary = null;"

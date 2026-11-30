@@ -65,23 +65,27 @@ await journey("chatreload: a reload's 'ended' keeps the list, never takes a mess
   await dot.close();
   await bo.close();
 
-  step("Eve: a chat found gone when she opens it: 'Chat with BT-C1 ended' — not 'they've been away a while'");
+  // (store and forward, 4b: a reload brings every chat of the first page
+  // with its messages — only a chat opened before its page came asks for
+  // them when opened)
+  step("Eve: a page-2 chat opened before its page came, found gone: 'Chat with … ended' — not 'they've been away a while'");
   const eve = await browser.person("BT-RlEve");
   const eveId = await eve.id();
-  await server(`chat_crowd 3 ${eveId}`);
+  await server(`chat_crowd 35 ${eveId}`);
   await eve.eval(`softReload(), true`);
-  await eve.waitFor(`hydrated && !reloading && chats.size === 3`, "3 chats");
-  const e1 = await eve.eval(`[...realPeersById.values()].find((p) => p.name === "BT-C1").id`);
-  check(await eve.eval(`chats.get(realPeersById.get(${e1})).loaded === false`), "BT-C1's: a summary (its messages fetched when opened)");
+  await eve.waitFor(`hydrated && !reloading && chats.size === 30 && unreadRest.size === 5`, "30 loaded, 5 counted apart");
+  // (one of the five past the first page: known only by its id, its unread)
+  const e1 = await eve.eval(`[...unreadRest.keys()][0]`);
+  check(await eve.eval(`!realPeersById.has(${e1}) || !chats.has(realPeersById.get(${e1}))`), "past the first page: not loaded");
   // (as if it ended a moment ago, its news not here yet: the server has none)
   const gone = await eve.answerWith("*/api/chat?peer=*", JSON.stringify({ error: "none" }), 1, [], { status: 404, type: "application/json" });
   await watchBanners(eve);
   await eve.click("btn-chat");
-  await eve.eval(`openChat(realPeersById.get(${e1})), true`);
+  await eve.eval(`openChat(ensurePeer({ id: ${e1}, name: "BT-Page2" })), true`);
   await eve.waitFor(`!chats.has(realPeersById.get(${e1}))`, "closed", 10000);
   check(gone.count() === 1, "answered: none");
   await eve.waitFor(`window.__banners.length > 0`, "a line said", 5000);
-  check((await eve.eval(`window.__banners`)).includes("Chat with BT-C1 ended"), "the neutral line", await eve.eval(`window.__banners`));
+  check((await eve.eval(`window.__banners`)).includes("Chat with BT-Page2 ended"), "the neutral line", await eve.eval(`window.__banners`));
   check(eve.errors.length === 0, "no page errors", eve.errors);
   await eve.close();
 
@@ -101,7 +105,7 @@ await journey("chatreload: a reload's 'ended' keeps the list, never takes a mess
   await fay.waitFor(`chats.size === 35 && !olderLoading`, "all 35", 10000);
   const f = await fay.eval(`[...realPeersById.values()].find((p) => p.name === "BT-C1").id`);
   await fay.eval(`openChat(realPeersById.get(${f})), true`);
-  await fay.waitFor(`chats.get(realPeersById.get(${f})).unread === 0 && !!chats.get(realPeersById.get(${f})).serverRead`, "BT-C1 read");
+  await fay.waitFor(`chats.get(realPeersById.get(${f})).unread === 0`, "BT-C1 read");
   await fay.eval(`closeChat(), softReload(), true`);
   await fay.waitFor(`hydrated && !reloading && chats.size === 30 && !unreadRest.has(${f})`, "page 1 only; BT-C1 past it, nothing unread");
   const slow = await fay.holdResponses("*/api/chat?peer=*");

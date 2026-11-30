@@ -786,6 +786,10 @@ msgstr ""
 msgid "Too late — the request was withdrawn"
 msgstr ""
 
+#: priv/static/app.js, priv/static/chatlist.js
+msgid "Too long — shorten your message to send"
+msgstr ""
+
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/app.js
 msgid "Try again"
 msgstr ""
@@ -1113,20 +1117,8 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: priv/static/chatlist.js
-msgid "{count} character left"
-msgid_plural "{count} characters left"
-msgstr[0] ""
-msgstr[1] ""
-
-#: priv/static/chatlist.js
-msgid "{count} character too many"
-msgid_plural "{count} characters too many"
-msgstr[0] ""
-msgstr[1] ""
-
-#: priv/static/app.js
-msgid "{count} character too many — shorten your message to send"
-msgid_plural "{count} characters too many — shorten your message to send"
+msgid "{count} left"
+msgid_plural "{count} left"
 msgstr[0] ""
 msgstr[1] ""
 
@@ -1139,6 +1131,18 @@ msgstr[1] ""
 #: priv/static/app.js
 msgid "{count} person needs a ride here"
 msgid_plural "{count} people need a ride here"
+msgstr[0] ""
+msgstr[1] ""
+
+#: priv/static/chatlist.js
+msgid "{count} too many"
+msgid_plural "{count} too many"
+msgstr[0] ""
+msgstr[1] ""
+
+#: priv/static/app.js
+msgid "{count} too many — shorten your message to send"
+msgid_plural "{count} too many — shorten your message to send"
 msgstr[0] ""
 msgstr[1] ""
 
@@ -1157,6 +1161,10 @@ msgstr ""
 
 #: priv/static/app.js
 msgid "{name} has arrived"
+msgstr ""
+
+#: priv/static/app.js
+msgid "{name} hasn't received your earlier messages yet — try again later"
 msgstr ""
 
 #: priv/static/app.js

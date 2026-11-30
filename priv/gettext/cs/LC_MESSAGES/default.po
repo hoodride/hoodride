@@ -789,6 +789,10 @@ msgstr "Tato stránka neexistuje."
 msgid "Too late — the request was withdrawn"
 msgstr "Pozdě – žádost byla stažena"
 
+#: priv/static/app.js, priv/static/chatlist.js
+msgid "Too long — shorten your message to send"
+msgstr "Zpráva je moc dlouhá – zkrať zprávu, aby šla odeslat"
+
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/app.js
 msgid "Try again"
 msgstr "Zkusit znovu"
@@ -1118,25 +1122,11 @@ msgstr[1] "{count} auta tady"
 msgstr[2] "{count} aut tady"
 
 #: priv/static/chatlist.js
-msgid "{count} character left"
-msgid_plural "{count} characters left"
-msgstr[0] "Zbývá {count} znak"
-msgstr[1] "Zbývají {count} znaky"
-msgstr[2] "Zbývá {count} znaků"
-
-#: priv/static/chatlist.js
-msgid "{count} character too many"
-msgid_plural "{count} characters too many"
-msgstr[0] "{count} znak navíc"
-msgstr[1] "{count} znaky navíc"
-msgstr[2] "{count} znaků navíc"
-
-#: priv/static/app.js
-msgid "{count} character too many — shorten your message to send"
-msgid_plural "{count} characters too many — shorten your message to send"
-msgstr[0] "{count} znak navíc – zkrať zprávu, aby šla odeslat"
-msgstr[1] "{count} znaky navíc – zkrať zprávu, aby šla odeslat"
-msgstr[2] "{count} znaků navíc – zkrať zprávu, aby šla odeslat"
+msgid "{count} left"
+msgid_plural "{count} left"
+msgstr[0] "Zbývá {count}"
+msgstr[1] "Zbývá {count}"
+msgstr[2] "Zbývá {count}"
 
 #: priv/static/app.js
 msgid "{count} person here"
@@ -1151,6 +1141,20 @@ msgid_plural "{count} people need a ride here"
 msgstr[0] "{count} osoba tady potřebuje odvoz"
 msgstr[1] "{count} osoby tady potřebují odvoz"
 msgstr[2] "{count} osob tady potřebuje odvoz"
+
+#: priv/static/chatlist.js
+msgid "{count} too many"
+msgid_plural "{count} too many"
+msgstr[0] "O {count} víc"
+msgstr[1] "O {count} víc"
+msgstr[2] "O {count} víc"
+
+#: priv/static/app.js
+msgid "{count} too many — shorten your message to send"
+msgid_plural "{count} too many — shorten your message to send"
+msgstr[0] "O {count} víc – zkrať zprávu, aby šla odeslat"
+msgstr[1] "O {count} víc – zkrať zprávu, aby šla odeslat"
+msgstr[2] "O {count} víc – zkrať zprávu, aby šla odeslat"
 
 #: priv/static/distance.js
 msgid "{distance} away"
@@ -1168,6 +1172,10 @@ msgstr "{name} ukončil(a) chat"
 #: priv/static/app.js
 msgid "{name} has arrived"
 msgstr "{name} je na místě"
+
+#: priv/static/app.js
+msgid "{name} hasn't received your earlier messages yet — try again later"
+msgstr "{name} ještě nedostal(a) tvoje předchozí zprávy – zkus to později"
 
 #: priv/static/app.js
 msgid "{name} is on a ride right now"

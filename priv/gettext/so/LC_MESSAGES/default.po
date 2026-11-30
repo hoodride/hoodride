@@ -789,6 +789,10 @@ msgstr "Boggan ma jiro."
 msgid "Too late — the request was withdrawn"
 msgstr "Waa goor dambe — codsiga waa la laabtay"
 
+#: priv/static/app.js, priv/static/chatlist.js
+msgid "Too long — shorten your message to send"
+msgstr "Fariintu aad bay u dheer tahay — gaabi fariintaada si aad u dirto"
+
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/app.js
 msgid "Try again"
 msgstr "Isku day mar kale"
@@ -1116,22 +1120,10 @@ msgstr[0] "{count} baabuur ayaa halkan jira"
 msgstr[1] "{count} baabuur ayaa halkan jira"
 
 #: priv/static/chatlist.js
-msgid "{count} character left"
-msgid_plural "{count} characters left"
-msgstr[0] "{count} xaraf ayaa haray"
-msgstr[1] "{count} xaraf ayaa haray"
-
-#: priv/static/chatlist.js
-msgid "{count} character too many"
-msgid_plural "{count} characters too many"
-msgstr[0] "{count} xaraf ayaa dheeraad ah"
-msgstr[1] "{count} xaraf ayaa dheeraad ah"
-
-#: priv/static/app.js
-msgid "{count} character too many — shorten your message to send"
-msgid_plural "{count} characters too many — shorten your message to send"
-msgstr[0] "{count} xaraf ayaa dheeraad ah — gaabi fariintaada si aad u dirto"
-msgstr[1] "{count} xaraf ayaa dheeraad ah — gaabi fariintaada si aad u dirto"
+msgid "{count} left"
+msgid_plural "{count} left"
+msgstr[0] "{count} ayaa hadhay"
+msgstr[1] "{count} ayaa hadhay"
 
 #: priv/static/app.js
 msgid "{count} person here"
@@ -1144,6 +1136,18 @@ msgid "{count} person needs a ride here"
 msgid_plural "{count} people need a ride here"
 msgstr[0] "{count} qof ayaa halkan safar u baahan"
 msgstr[1] "{count} qof ayaa halkan safar u baahan"
+
+#: priv/static/chatlist.js
+msgid "{count} too many"
+msgid_plural "{count} too many"
+msgstr[0] "{count} ayaa dheeraad ah"
+msgstr[1] "{count} ayaa dheeraad ah"
+
+#: priv/static/app.js
+msgid "{count} too many — shorten your message to send"
+msgid_plural "{count} too many — shorten your message to send"
+msgstr[0] "{count} ayaa dheeraad ah — gaabi fariintaada si aad u dirto"
+msgstr[1] "{count} ayaa dheeraad ah — gaabi fariintaada si aad u dirto"
 
 #: priv/static/distance.js
 msgid "{distance} away"
@@ -1161,6 +1165,10 @@ msgstr "{name} wuu dhammeeyay wada sheekaysiga"
 #: priv/static/app.js
 msgid "{name} has arrived"
 msgstr "{name} wuu yimid"
+
+#: priv/static/app.js
+msgid "{name} hasn't received your earlier messages yet — try again later"
+msgstr "{name} weli ma helin fariimahaagii hore — mar dambe isku day"
 
 #: priv/static/app.js
 msgid "{name} is on a ride right now"

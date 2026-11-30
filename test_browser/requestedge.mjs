@@ -50,7 +50,7 @@ await journey("requestedge: an older page's newer message beats the note; readin
   const line = await drew.eval(`HoodChatList.preview(chats.get(realPeersById.get(${xanId}))).text`);
   check(line === "x2 newer", "the list's line: her newer message, not the note", line);
 
-  step("Zed writes, asks, writes again; Drew reloads (her chat a summary, the note behind); Zed cancels: the withdrawn line is the newest — the list shows it, the chat moves up; opened, it's at the bottom");
+  step("Zed writes, asks, writes again; Drew reloads (her chat back from his phone, the note put back behind); Zed cancels: the withdrawn line is the newest — the list shows it, the chat moves up; opened, it's at the bottom");
   const zed = await browser.person("BT-EdgeZed");
   const zedId = await zed.id();
   await sees(zed, drewId, "(Drew's car)");
@@ -59,7 +59,7 @@ await journey("requestedge: an older page's newer message beats the note; readin
   await ask(zed);
   await say(zed, "z2 newer");
   await drew.eval(`(closeChat(), softReload(), true)`);
-  await drew.waitFor(`hydrated && !reloading && chats.has(realPeersById.get(${zedId})) && chats.get(realPeersById.get(${zedId})).loaded === false`, "back; Zed's chat a summary", 10000);
+  await drew.waitFor(`hydrated && !reloading && chats.has(realPeersById.get(${zedId})) && chats.get(realPeersById.get(${zedId})).msgs.some((m) => m.text === "z2 newer")`, "back; Zed's chat, from his phone", 10000);
   const before = await drew.eval(`(() => { const c = chats.get(realPeersById.get(${zedId})); return { line: HoodChatList.preview(c).text, lastAt: c.lastAt }; })()`);
   check(before.line === "z2 newer", "before: her newer message", before);
   await zed.click("btn-endride");

@@ -140,10 +140,12 @@ defmodule HoodrideWeb.PrivacyTest do
     # 2026-10-31: sign-out takes you off the map, "open Settings";
     # 2026-11-05: the language cookie, kept only if you choose;
     # 2026-11-14: Cloudflare Turnstile on the sign-in screen;
-    # 2026-11-15: blocks — who you block, kept until you unblock)
+    # 2026-11-15: blocks — who you block, kept until you unblock;
+    # 2026-11-30: store and forward — your chats' recent messages on your
+    # device)
     test "the effective date is the date of the last change", %{conn: conn} do
       html = conn |> get("/privacy") |> html_response(200)
-      assert html =~ "Effective November 15, 2026"
+      assert html =~ "Effective November 30, 2026"
     end
 
     # blocks (owner, 2026-11-15): what's kept, that the person isn't told,
@@ -215,7 +217,19 @@ defmodule HoodrideWeb.PrivacyTest do
       html = conn |> get("/privacy") |> html_response(200)
       [device] = Regex.run(~r{<strong>On your device:</strong>.*?</p>}s, html)
       assert device =~ "which messages you've read"
-      assert device =~ "Signing out removes them."
+      assert device =~ "Signing out removes them all."
+    end
+
+    # (store and forward, 4b — owner, 2026-11-30) the phone keeps each chat's
+    # recent messages now: said, with how many and when they go
+    test "what the device remembers includes the chats' recent messages, and when they go", %{
+      conn: conn
+    } do
+      html = conn |> get("/privacy") |> html_response(200)
+      [device] = Regex.run(~r{<strong>On your device:</strong>.*?</p>}s, html)
+      assert device =~ "your chats' recent messages (the last 20 of each chat)"
+      assert device =~ "A chat's messages are deleted from your device when the chat ends."
+      refute device =~ "never the messages themselves"
     end
 
     # Facebook sign-in isn't offered (Meta needs a verified business —

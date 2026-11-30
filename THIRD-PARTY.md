@@ -20,6 +20,12 @@ allow. It isn't covered by the MIT license; GitHub owns it.
 Hood Ride Discord server as [Discord's brand rules](https://discord.com/branding)
 allow. It isn't covered by the MIT license either; Discord owns it.
 
+The tests' `test/fixtures/msgcount.json` holds some of
+[twitter-text](https://github.com/twitter/twitter-text)'s conformance cases
+(`conformance/validate.yml`, the weighted-length ones without links;
+Apache-2.0, X Corp.) as test data only: the message counter is checked
+against them. None of twitter-text's code is used.
+
 The server's libraries (Phoenix, Ecto, Bandit and others, listed in
 `mix.lock`) are downloaded when you build. They're MIT or
 Apache-2.0 licensed, and their licenses come with them.

@@ -30,7 +30,13 @@ defmodule Hoodride.MessageIdTest do
   end
 
   defp person(id), do: %{id: id, name: "x", photo: nil}
-  defp send!(from, to), do: elem(Chat.send_message(person(from), to, "hi"), 1).id
+  # (each confirmed by the recipient's phone at once, as a connected one does
+  # — store and forward, 4b: unconfirmed, a chat's box holds 20)
+  defp send!(from, to) do
+    id = elem(Chat.send_message(person(from), to, "hi"), 1).id
+    :ok = Chat.delivered(to, from, [id])
+    id
+  end
 
   test "a message's id is its send time (µs) — not a count of everyone's messages" do
     before = System.os_time(:microsecond)

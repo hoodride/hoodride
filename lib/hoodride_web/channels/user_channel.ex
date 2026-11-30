@@ -15,24 +15,52 @@ defmodule HoodrideWeb.UserChannel do
   # sent" — the app then showed "Requested…" for a request already gone.
   # Intercepted, each waits for the reply being made. (One for an OLDER
   # request was broadcast before the new push came in: still ahead of it.)
-  intercept ["request_declined", "request_expired", "ride_started"]
+  intercept ["request_declined", "request_expired", "ride_started", "msg"]
 
+  # (store and forward, 4b) an app page from before it — left open across
+  # the deploy: an online driver's isn't reloaded for him — never says
+  # "got": what was pushed to it waited for ever, and 20 later its sender
+  # was told it hadn't been received. Such a page joins without the
+  # protocol (`acks` false): what waited for it when it joined, and each
+  # message pushed to it, count delivered a while later (@old_page_ack_ms)
+  # — never at once: the old app reloads its state on every join and on
+  # news, and a message deleted first was gone from that reload (review of
+  # 4b, rounds 3–4). It keeps no history itself, so a reconnect later than
+  # that shows only what came since — until it updates, as the map's join
+  # reply asks it to (WorldChannel @protocol)
   @impl true
+  def handle_out("msg", payload, socket) do
+    push(socket, "msg", payload)
+
+    unless socket.assigns[:acks],
+      do:
+        Process.send_after(
+          self(),
+          {:old_page_got, payload.from.id, [payload.id]},
+          old_page_ack_ms()
+        )
+
+    {:noreply, socket}
+  end
+
   def handle_out(event, payload, socket) do
     push(socket, event, payload)
     {:noreply, socket}
   end
 
-  # The box warns at 500 (HoodChatList); this is a looser BACKSTOP: phones
-  # and the server can run different Unicode versions, and a stacked
-  # conjunct ("क्ष्म्य") is 1 character now but 4 under older rules — so a
-  # message the box allowed is never refused here
+  # The box stops at 160, counted as X counts (HoodChatList, HoodMsgCount);
+  # this is a BACKSTOP at 640 characters — never reached by a message the
+  # box allowed (owner, 2026-11-22)
   @max_msg_chars Hoodride.Limits.message_chars()
-  # …but one character can carry thousands of stacked marks ("Zalgo"): 20 KB
-  # is 500 of the heaviest real characters (👩🏻‍❤️‍💋‍👨🏼 is 35 bytes: 17.5 KB) with
-  # room to spare, and more than 30 marks in a row is no language (Unicode's
-  # Stream-Safe Text Format: 30 is "significantly beyond what is required
-  # for any linguistic usage")
+  # a "got" names at most a page of chats, each with at most its whole
+  # waiting box
+  @max_got Hoodride.Limits.chat_history()
+  @max_got_chats Hoodride.Limits.chat_page()
+  # …and 640 bytes: a full message fits in every language (160 × 3 bytes),
+  # and the app checks the same bytes; one character can carry thousands of
+  # stacked marks ("Zalgo"), and more than 30 marks in a row is no language
+  # (Unicode's Stream-Safe Text Format: 30 is "significantly beyond what is
+  # required for any linguistic usage")
   @max_msg_bytes Hoodride.Limits.message_bytes()
   @stacked_marks ~r/\p{M}{31}/u
   # …and marks split up by joiners, variation selectors or tags (not marks,
@@ -87,8 +115,12 @@ defmodule HoodrideWeb.UserChannel do
   # the EXACT id as text: "user:abc" used to crash the join, and "user:0<id>"
   # or "user:+<id>" joined a topic nothing is ever sent to (server review,
   # 2026-11-08)
-  defp do_join("user:" <> id, _params, socket) do
+  defp do_join("user:" <> id, params, socket) do
     if id == Integer.to_string(socket.assigns.user_id) do
+      # an app that confirms what it's sent ("got"): store and forward's
+      # protocol, or later (handle_out "msg")
+      socket = assign(socket, :acks, acks?(params))
+
       # the live-channel directory IS presence: this entry vanishes with the
       # process (clean close, crash, or dirty socket death alike), so a spare
       # tab closing can never mark a still-connected user as departing
@@ -98,6 +130,16 @@ defmodule HoodrideWeb.UserChannel do
         Registry.register(Hoodride.UserChannels, socket.assigns.user_id, socket.transport_pid)
 
       Geo.user_connected(socket.assigns.user_id)
+
+      # (an app page from before: what waits for it now is its reload's —
+      # delivered a while later, handle_out)
+      unless socket.assigns.acks,
+        do:
+          Process.send_after(
+            self(),
+            {:old_page_got_all, Hoodride.Chat.waiting_ids_for(socket.assigns.user_id)},
+            old_page_ack_ms()
+          )
 
       # a planned restart is announced here first (HoodrideWeb.RestartNotice)
       Phoenix.PubSub.subscribe(Hoodride.PubSub, HoodrideWeb.RestartNotice.topic())
@@ -121,6 +163,12 @@ defmodule HoodrideWeb.UserChannel do
       {:error, %{reason: "not_yours"}}
     end
   end
+
+  defp acks?(%{"v" => v}) when is_integer(v), do: v >= 4
+  defp acks?(_), do: false
+
+  # long enough for an old page's reload to have read what it was sent
+  defp old_page_ack_ms, do: Application.get_env(:hoodride, :old_page_ack_ms, 30_000)
 
   # "Older" by the tab's stamp (Hoodride.SessionStamp: the device chosen
   # last has the highest), not by which join lands last. On a quick refresh
@@ -266,6 +314,15 @@ defmodule HoodrideWeb.UserChannel do
                   Hoodride.Throttle.give_back_message(me, to_id)
                   if cold?, do: Hoodride.Throttle.give_back_new_conversation(me)
                   {:reply, {:error, %{reason: "unavailable"}}, socket}
+
+                # (store and forward, 4b) "full": what this person already
+                # sent them hasn't reached their phone — 20 messages or 6 KB
+                # waiting; "busy": all waiting messages fill the server's
+                # budget and they aren't connected. Nothing kept: try again
+                {:error, why} when why in [:full, :busy] ->
+                  Hoodride.Throttle.give_back_message(me, to_id)
+                  if cold?, do: Hoodride.Throttle.give_back_new_conversation(me)
+                  {:reply, {:error, %{reason: Atom.to_string(why)}}, socket}
               end
 
             {:error, reply} ->
@@ -387,17 +444,30 @@ defmodule HoodrideWeb.UserChannel do
     end
   end
 
-  # "Read up to" (owner, 2026-11-14 — the chat list in pages): the app
-  # read this chat up to their message `id` sent at `ts`. Kept on the
-  # server so the 💬 badge counts chats not loaded yet (Hoodride.Chat
-  # .mark_read: only one of the partner's messages there; never back)
-  defp event("read", %{"peer" => peer_id, "ts" => ts, "id" => id}, socket)
-       when is_integer(peer_id) and is_integer(ts) and is_integer(id) do
-    case Hoodride.Chat.mark_read(socket.assigns.user_id, peer_id, ts, id) do
-      :ok -> {:reply, :ok, socket}
-      {:error, reason} -> {:reply, {:error, %{reason: Atom.to_string(reason)}}, socket}
+  # "I have these messages" (store and forward, 4b): the server's copies
+  # go — only the recipient's word frees one (Hoodride.Chat.delivered/3).
+  # Several chats in one (a reload brings every chat's waiting messages at
+  # once: one push each spent the account's event burst) — at most a page
+  # of chats, each at most its waiting box of ids; anything else refused
+  # whole, nothing freed
+  defp event("got", %{"chats" => chats}, socket)
+       when is_list(chats) and length(chats) <= @max_got_chats do
+    if Enum.all?(chats, &got_entry?/1) do
+      for %{"peer" => peer_id, "ids" => ids} <- chats,
+          do: Hoodride.Chat.delivered(socket.assigns.user_id, peer_id, ids)
+
+      {:reply, :ok, socket}
+    else
+      {:reply, {:error, %{reason: "invalid"}}, socket}
     end
   end
+
+  # "Read up to" — kept on the server until 4b (owner, 2026-11-30: removed;
+  # the phone counts its own unread). An app from before still sends it:
+  # answered ok, nothing kept — for ONE release, then this goes too
+  defp event("read", %{"peer" => peer_id, "ts" => ts, "id" => id}, socket)
+       when is_integer(peer_id) and is_integer(ts) and is_integer(id),
+       do: {:reply, :ok, socket}
 
   # Block / unblock (owner, 2026-11-15 — Hoodride.Blocks). Saved first, so
   # anything new between the two is refused; then what's between them ends
@@ -435,6 +505,12 @@ defmodule HoodrideWeb.UserChannel do
   defp event(_event, _payload, socket) do
     {:reply, {:error, %{reason: "bad_request"}}, socket}
   end
+
+  defp got_entry?(%{"peer" => peer_id, "ids" => ids})
+       when is_integer(peer_id) and is_list(ids) and length(ids) <= @max_got,
+       do: Enum.all?(ids, &is_integer/1)
+
+  defp got_entry?(_), do: false
 
   # mid-ride users don't appear on the browse map, whatever their client says
   # (tests only: a moment between the channel's sign-in check and the map —
@@ -525,6 +601,19 @@ defmodule HoodrideWeb.UserChannel do
   # anything else (nothing known sends one — a stray reply, a leftover
   # timer): ignored, never a dropped connection (crash hardening,
   # 2026-11-13; Hoodride.HardeningTest)
+  # an app page from before: what it was sent, counted delivered now (handle_out)
+  def handle_info({:old_page_got, peer_id, ids}, socket) do
+    Hoodride.Chat.delivered(socket.assigns.user_id, peer_id, ids)
+    {:noreply, socket}
+  end
+
+  def handle_info({:old_page_got_all, waiting}, socket) do
+    for {peer_id, ids} <- waiting,
+        do: Hoodride.Chat.delivered(socket.assigns.user_id, peer_id, ids)
+
+    {:noreply, socket}
+  end
+
   def handle_info(_other, socket), do: {:noreply, socket}
 
   @impl true

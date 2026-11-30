@@ -789,6 +789,10 @@ msgstr "এই পেজটি নেই।"
 msgid "Too late — the request was withdrawn"
 msgstr "অনেক দেরি হয়ে গেছে — অনুরোধটি তুলে নেওয়া হয়েছে"
 
+#: priv/static/app.js, priv/static/chatlist.js
+msgid "Too long — shorten your message to send"
+msgstr "মেসেজ অনেক বড় — পাঠাতে মেসেজটি ছোট করুন"
+
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/app.js
 msgid "Try again"
 msgstr "আবার চেষ্টা করুন"
@@ -1116,22 +1120,10 @@ msgstr[0] "এখানে {count}টি গাড়ি"
 msgstr[1] "এখানে {count}টি গাড়ি"
 
 #: priv/static/chatlist.js
-msgid "{count} character left"
-msgid_plural "{count} characters left"
-msgstr[0] "আর {count}টি অক্ষর বাকি"
-msgstr[1] "আর {count}টি অক্ষর বাকি"
-
-#: priv/static/chatlist.js
-msgid "{count} character too many"
-msgid_plural "{count} characters too many"
-msgstr[0] "{count}টি অক্ষর বেশি"
-msgstr[1] "{count}টি অক্ষর বেশি"
-
-#: priv/static/app.js
-msgid "{count} character too many — shorten your message to send"
-msgid_plural "{count} characters too many — shorten your message to send"
-msgstr[0] "{count}টি অক্ষর বেশি — পাঠাতে মেসেজটি ছোট করুন"
-msgstr[1] "{count}টি অক্ষর বেশি — পাঠাতে মেসেজটি ছোট করুন"
+msgid "{count} left"
+msgid_plural "{count} left"
+msgstr[0] "আর {count} বাকি"
+msgstr[1] "আর {count} বাকি"
 
 #: priv/static/app.js
 msgid "{count} person here"
@@ -1144,6 +1136,18 @@ msgid "{count} person needs a ride here"
 msgid_plural "{count} people need a ride here"
 msgstr[0] "এখানে {count} জনের রাইড দরকার"
 msgstr[1] "এখানে {count} জনের রাইড দরকার"
+
+#: priv/static/chatlist.js
+msgid "{count} too many"
+msgid_plural "{count} too many"
+msgstr[0] "{count} বেশি"
+msgstr[1] "{count} বেশি"
+
+#: priv/static/app.js
+msgid "{count} too many — shorten your message to send"
+msgid_plural "{count} too many — shorten your message to send"
+msgstr[0] "{count} বেশি — পাঠাতে মেসেজটি ছোট করুন"
+msgstr[1] "{count} বেশি — পাঠাতে মেসেজটি ছোট করুন"
 
 #: priv/static/distance.js
 msgid "{distance} away"
@@ -1161,6 +1165,10 @@ msgstr "{name} চ্যাটটি শেষ করেছেন"
 #: priv/static/app.js
 msgid "{name} has arrived"
 msgstr "{name} পৌঁছে গেছেন"
+
+#: priv/static/app.js
+msgid "{name} hasn't received your earlier messages yet — try again later"
+msgstr "{name} এখনও আপনার আগের মেসেজগুলো পাননি — পরে আবার চেষ্টা করুন"
 
 #: priv/static/app.js
 msgid "{name} is on a ride right now"

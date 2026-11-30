@@ -54,8 +54,11 @@ test("in the browser, each registers its global — the name app.js uses", () =>
     // used as Name.fn(…), or taken apart: `const { t, … } = Name;` (HoodI18n)
     // — but loadcheck.js: the page's LAST script, after app.js, acting on
     // its own (did every file arrive?), used by no one
+    // — or handed to another shared file (msgcount.js: chatlist.js is
+    // made with it, `factory(root.HoodMsgCount)`)
+    const handed = shared.some((o) => o.file !== file && o.src.includes(`factory(root.${name})`));
     if (file !== "loadcheck.js")
-      assert.ok(app.includes(name + ".") || app.includes("} = " + name + ";"), `${file}: app.js never uses ${name}`);
+      assert.ok(app.includes(name + ".") || app.includes("} = " + name + ";") || handed, `${file}: app.js never uses ${name}`);
   }
 });
 

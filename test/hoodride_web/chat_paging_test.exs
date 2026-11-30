@@ -10,16 +10,11 @@ defmodule HoodrideWeb.ChatPagingTest do
       cursor is "older than this chat", not "page 2": chats moving to the
       top meanwhile cause no duplicates or gaps;
     * the chat on screen (`open_peer`) always comes, in full, older or not;
-    * "read up to" kept on the server too (in memory, with the chat: the
-      same [time, id] bookmark the phone keeps — HoodReadStore), sent by
-      the app as you read (`read`); each chat in a page carries yours
-      (`read`), and `unread_more` counts their messages past it in the
-      chats NOT yet loaded — so the 💬 badge is right without them.
+    * `unread_more` (and `unread_rest`, per chat) counts what still waits
+      for me in the chats NOT yet loaded — not on my phone yet, so unread
+      (store and forward, 4b) — so the 💬 badge is right without them.
   """
   use HoodrideWeb.ConnCase, async: false
-
-  import Phoenix.ChannelTest,
-    only: [subscribe_and_join: 3, assert_reply: 2, assert_reply: 3]
 
   @moduletag :capture_log
 
@@ -91,10 +86,10 @@ defmodule HoodrideWeb.ChatPagingTest do
       second = older(me, first["more"])
       assert second["more"] == nil
       assert peers(first) ++ peers(second) == crowd |> Enum.reverse() |> Enum.map(& &1.id)
-      # summaries, as the first page's
+      # as the first page's: what waits for me, and where each chat begins
       assert Enum.all?(
                second["conversations"],
-               &(Map.has_key?(&1, "last") and not Map.has_key?(&1, "messages"))
+               &(match?([%{"text" => "hi " <> _}], &1["messages"]) and is_integer(&1["since"]))
              )
     end
 
@@ -149,20 +144,6 @@ defmodule HoodrideWeb.ChatPagingTest do
       assert body["unread_more"] == plain["unread_more"] - 1
     end
 
-    # (review of the older chats, 2026-11-20) a chat's messages fetched when
-    # it's opened came without the server's "read up to": a phone with no
-    # mark of its own then counted every kept message as unread
-    test "a chat's messages come with the server's 'read up to'" do
-      me = user("pg7-me")
-      [peer | _] = crowd(me, 1, "pg7")
-      body = json_response(get(signed_in(me), "/api/chat?peer=#{peer.id}"), 200)
-      assert body["read"] == nil
-      [%{"ts" => ts, "id" => id}] = body["messages"]
-      :ok = Hoodride.Chat.mark_read(me.id, peer.id, ts, id)
-      body = json_response(get(signed_in(me), "/api/chat?peer=#{peer.id}"), 200)
-      assert body["read"] == [ts, id]
-    end
-
     test "a cursor that isn't one: 400" do
       me = user("pg6-me")
 
@@ -179,134 +160,13 @@ defmodule HoodrideWeb.ChatPagingTest do
     end
   end
 
-  describe "read up to (on the server)" do
-    # the app's "read" event (Phoenix.ChannelTest.push — Plug.Conn has one too)
-    defp read(chan, payload), do: Phoenix.ChannelTest.push(chan, "read", payload)
-
-    defp join_me(me) do
-      {:ok, socket} =
-        Phoenix.ChannelTest.connect(HoodrideWeb.UserSocket, %{},
-          connect_info: %{session: Hoodride.TestHelpers.session_for(me.id)}
-        )
-
-      {:ok, _, chan} = subscribe_and_join(socket, "user:#{me.id}", %{})
-      chan
-    end
-
-    defp their_messages(me, peer),
-      do:
-        Chat.summary(Enum.find(Chat.conversations_for(me.id), &(&1.peer_id == peer.id)), me.id).theirs
-
-    test "kept as the app reads; each chat in a page carries it" do
-      me = user("rd-me")
-      ann = user("rd-ann")
-      say(ann, me, "one")
-      say(ann, me, "two")
-      [_, second] = their_messages(me, ann)
-
-      chan = join_me(me)
-      ref = read(chan, %{"peer" => ann.id, "ts" => second.ts, "id" => second.id})
-      assert_reply ref, :ok
-
-      c = list(me)["conversations"] |> hd()
-      assert c["read"] == [second.ts, second.id]
-    end
-
-    # a phone with no bookmarks of its own (a new one, cleared storage): if
-    # the account has read anything anywhere, the server's are the record —
-    # not "everything there is read" (the first-run rule, HoodReadStore)
-    test "read_known: whether the account has any \"read up to\" at all", %{} do
-      me = user("rd6-me")
-      ann = user("rd6-ann")
-      crowd(me, @page + 1, "rd6")
-      say(ann, me, "hi")
-      assert list(me)["read_known"] == false
-
-      # (a chat past the first page counts too)
-      [quietest | _] = Enum.sort_by(Chat.conversations_for(me.id), & &1.last_activity)
-      [m | _] = Chat.summary(quietest, me.id).theirs
-      :ok = Chat.mark_read(me.id, quietest.peer_id, m.ts, m.id)
-      assert list(me)["read_known"] == true
-    end
-
-    test "never moves back" do
-      me = user("rd2-me")
-      ann = user("rd2-ann")
-      say(ann, me, "one")
-      say(ann, me, "two")
-      [first, second] = their_messages(me, ann)
-
-      chan = join_me(me)
-
-      assert_reply read(chan, %{"peer" => ann.id, "ts" => second.ts, "id" => second.id}),
-                   :ok
-
-      assert_reply read(chan, %{"peer" => ann.id, "ts" => first.ts, "id" => first.id}),
-                   :ok
-
-      assert hd(list(me)["conversations"])["read"] == [second.ts, second.id]
-    end
-
-    test "only to one of THEIR messages in that chat: anything else refused, nothing kept" do
-      me = user("rd3-me")
-      ann = user("rd3-ann")
-      bob = user("rd3-bob")
-      say(ann, me, "from ann")
-      say(me, ann, "mine")
-      say(bob, me, "from bob")
-      [ann_msg] = their_messages(me, ann)
-      [bob_msg] = their_messages(me, bob)
-
-      mine =
-        Chat.summary(Enum.find(Chat.conversations_for(me.id), &(&1.peer_id == ann.id)), me.id).last
-
-      chan = join_me(me)
-
-      for {peer, ts, id} <- [
-            # another chat's message
-            {ann.id, bob_msg.ts, bob_msg.id},
-            # my own message
-            {ann.id, mine.ts, mine.id},
-            # made up
-            {ann.id, ann_msg.ts + 100, ann_msg.id + 1},
-            # nobody I chat with
-            {999_999_999, ann_msg.ts, ann_msg.id}
-          ] do
-        ref = read(chan, %{"peer" => peer, "ts" => ts, "id" => id})
-        assert_reply ref, :error, %{reason: _}
-      end
-
-      for bad <- [%{}, %{"peer" => "x"}, %{"peer" => ann.id, "ts" => "1", "id" => 1}] do
-        assert_reply read(chan, bad), :error, %{reason: _}
-      end
-
-      assert Enum.all?(list(me)["conversations"], &(&1["read"] == nil))
-    end
-
-    test "gone with the chat" do
-      me = user("rd4-me")
-      ann = user("rd4-ann")
-      say(ann, me, "hi")
-      [m] = their_messages(me, ann)
-      chan = join_me(me)
-      assert_reply read(chan, %{"peer" => ann.id, "ts" => m.ts, "id" => m.id}), :ok
-      assert :ets.info(:chat_reads, :size) == 1
-
-      :ok = Chat.end_chat(me.id, ann.id)
-      assert :ets.info(:chat_reads, :size) == 0
-    end
-
-    test "a stray (a read racing the chat's end) is cleaned up by the sweeper's repair" do
-      me = user("rd5-me")
-      ann = user("rd5-ann")
-      :ets.insert(:chat_reads, {{Chat.pair_key(me.id, ann.id), me.id}, 1, 1})
-      Chat.heal_index()
-      assert :ets.info(:chat_reads, :size) == 0
-    end
-  end
+  # (the server's "read up to" — and its tests — removed with 4b, owner
+  # 2026-11-30: the phone counts its own unread from its own history)
 
   describe "unread in the chats not loaded yet" do
-    test "their messages past your bookmark, in every chat after the page" do
+    # (store and forward, 4b: what still waits for me is unread — it isn't
+    # on my phone yet; once my phone has it ("got"), it's no longer counted)
+    test "what still waits for me, in every chat after the page" do
       me = user("un-me")
       crowd = crowd(me, @page + 3, "un")
       # the 3 quietest are past the first page: 1 message each (crowd), and
@@ -327,17 +187,47 @@ defmodule HoodrideWeb.ChatPagingTest do
                to_string(Enum.at(crowd, 2).id) => 1
              }
 
-      # read the second-quietest's: 4 left
-      [m] =
-        Chat.summary(Enum.find(Chat.conversations_for(me.id), &(&1.peer_id == second.id)), me.id).theirs
+      # the second-quietest's on my phone now: 4 left
+      [m] = Chat.waiting_for(me.id, second.id)
 
-      true = Chat.mark_read(me.id, second.id, m.ts, m.id) == :ok
+      :ok = Chat.delivered(me.id, second.id, [m.id])
       assert list(me)["unread_more"] == 4
       # (only the chats with unread)
       refute Map.has_key?(list(me)["unread_rest"], to_string(second.id))
 
       # and on the next page, counted after IT: nothing left beyond
       assert older(me, body["more"])["unread_more"] == 0
+    end
+
+    # (store and forward, 4b: what's on my phone but unread is counted BY
+    # my phone — it needs every chat past the page: which, where each
+    # begins (an ended chat's copy isn't counted), and what still waits
+    # there — ids, so nothing is counted twice)
+    test "every chat past the page: its partner, where it begins, what still waits there" do
+      me = user("un3-me")
+      crowd = crowd(me, @page + 3, "un3")
+      [quietest, second, third | _] = crowd
+      say(quietest, me, "a")
+      at(me, quietest, 1)
+      [m] = Chat.waiting_for(me.id, second.id)
+      :ok = Chat.delivered(me.id, second.id, [m.id])
+
+      body = list(me)
+      rest = Map.new(body["rest"], fn [peer, since, ids] -> {peer, {since, ids}} end)
+      assert Map.keys(rest) |> Enum.sort() == Enum.sort([quietest.id, second.id, third.id])
+      assert rest[second.id] == {Chat.since(me.id, second.id), []}
+
+      assert rest[quietest.id] ==
+               {Chat.since(me.id, quietest.id),
+                Enum.map(Chat.waiting_for(me.id, quietest.id), & &1.id)}
+
+      assert length(elem(rest[quietest.id], 1)) == 2
+      # (none on the first page)
+      refute Enum.any?(peers(body), &Map.has_key?(rest, &1))
+      # the next page: what's past IT — nothing
+      assert older(me, body["more"])["rest"] == []
+      # (the chat on screen comes on the page: not past it)
+      refute Enum.any?(list(me, "&open_peer=#{quietest.id}")["rest"], &(hd(&1) == quietest.id))
     end
 
     test "your own messages never count" do

@@ -62,7 +62,7 @@ const AGG_RESES = [7, 5]; // aggregate-tier ladder, tried in order when markers 
 const MAX_WATCHED_CELLS = 110;
 // the wire protocol this app speaks — must equal the server's
 // (HoodrideWeb.WorldChannel @protocol); a mismatch offers a reload
-const PROTOCOL = 3;
+const PROTOCOL = 4;
 // messages an open chat keeps: the server's own (Limits.chat_history —
 // LimitsTest checks the two agree)
 const CHAT_KEEP = 20;
@@ -298,12 +298,6 @@ function setUnreadRest(byPeer) {
     }
   unreadMore = [...unreadRest.values()].reduce((a, n) => a + n, 0);
 }
-// the later of two "read up to" marks ([ts, id]; either may be missing)
-function laterMark(a, b) {
-  if (!Array.isArray(a)) return Array.isArray(b) ? b : null;
-  if (!Array.isArray(b)) return a;
-  return b[0] > a[0] || (b[0] === a[0] && b[1] > a[1]) ? b : a;
-}
 function takeUnreadRest(peerId) {
   const n = unreadRest.get(peerId) || 0;
   unreadRest.delete(peerId);
@@ -312,11 +306,6 @@ function takeUnreadRest(peerId) {
 }
 let olderLoading = false;
 let olderFailed = false;
-// the account has a "read up to" on the server somewhere: then this phone,
-// with no bookmarks of its own, starts from the server's — not the first
-// run's "everything there is read" (a second phone showed 0 unread where
-// the server counted 4: the chat-pages journey, 2026-11-14)
-let readKnown = false;
 // (watches the "Loading older chats…" row come into view)
 let olderSeen = null;
 // chats: Map<peer object, { msgs, unread, replyIdx, server, draft }>
@@ -341,7 +330,9 @@ function chatFor(peer) {
     // loaded: its messages are here (a chat made on this phone always is;
     // one a reload brought as a summary isn't until it's opened — light
     // reload, owner 2026-11-08). summary: that summary {last, theirs}.
-    chats.set(peer, { msgs: [], unread: 0, replyIdx: 0, server: false, lastAt: now, emptyAt: now, draft: "", loaded: true, summary: null });
+    // since: where the chat begins, the server's (store and forward, 4b) —
+    // null for one made on this phone: nothing kept before it is its
+    chats.set(peer, { msgs: [], unread: 0, replyIdx: 0, server: false, lastAt: now, emptyAt: now, draft: "", loaded: true, summary: null, since: null });
   }
   return chats.get(peer);
 }
@@ -981,6 +972,7 @@ async function deleteAccount() {
     HoodModeStore.forget(storageOrNull(), state.realUser.id);
     HoodViewStore.forget(storageOrNull(), state.realUser.id);
     HoodReadStore.forget(storageOrNull(), state.realUser.id);
+    HoodChatStore.forgetAccount(storageOrNull(), state.realUser.id);
     forgetSeenReqs(storageOrNull(), state.realUser.id);
     loc.stop();
     auth.signOut();
@@ -1315,6 +1307,7 @@ $("btn-logout").addEventListener("click", async () => {
   HoodGoogleRefresh.forget(storageOrNull());
   HoodViewStore.forget(storageOrNull(), state.realUser.id); // privacy page: signing out removes it
   HoodReadStore.forget(storageOrNull(), state.realUser.id); // and which messages you've read
+  HoodChatStore.forgetAccount(storageOrNull(), state.realUser.id); // and the chats kept here
   forgetSeenReqs(storageOrNull(), state.realUser.id); // and the ride requests you'd seen
   loc.stop();
   auth.signOut();
@@ -1628,7 +1621,9 @@ async function connectSocket() {
   });
   socket.connect();
   joinWorldChannel(); // its join callback runs the first subscription sync
-  userChannel = ownNews(socket.channel(`user:${state.realUser.id}`));
+  // (the protocol: this app confirms each message it's sent — "got";
+  // an older one, joined without it, has them counted delivered on push)
+  userChannel = ownNews(socket.channel(`user:${state.realUser.id}`, { v: PROTOCOL }));
 
   // the server deleted a conversation (the other person has been gone past
   // grace): clear it here too, instead of leaving a chat that can't be used
@@ -1640,6 +1635,9 @@ async function connectSocket() {
   // ended_by: someone tapped End chat (the chat fix, 2026-11-12) — else the
   // server ended it (someone away past grace)
   userChannel.on("chat_closed", ({ peer_id, ended_by, reason }) => {
+    // what this phone kept of it goes with it (store and forward, 4b) — a
+    // chat not loaded here too
+    HoodChatStore.forget(storageOrNull(), state.realUser.id, peer_id);
     // a chat past the first page (not loaded yet): its unread, counted
     // apart, goes with it — it stayed in the 💬 count for a chat gone
     // (review of the block journeys, 2026-11-20). closeChatWith redraws it
@@ -1910,6 +1908,8 @@ function closeChatWith(peer, endedBy = null) {
   });
   if (a.remove) {
     chats.delete(peer);
+    // (the demo keeps nothing — and has no signed-in person)
+    if (!DEMO) HoodChatStore.forget(storageOrNull(), state.realUser.id, peer.id);
     // closed by the server — what a send failing afterwards needs to know
     // (a chat missing after a reload isn't closed: unsay)
     peer.chatClosed = true;
@@ -1944,6 +1944,166 @@ function fromServer(m) {
     ts: m.ts,
     id: m.id,
   };
+}
+
+// ===== The history on this phone (store and forward, 4b — owner, 2026-11-30) =====
+// The server keeps a message only until this phone has it; each chat's
+// history is kept here (HoodChatStore): its newest CHAT_KEEP, gone when the
+// chat ends, at sign-out and at account deletion. What waited on the server
+// is kept here FIRST, then confirmed ("got") — the server's copy goes only
+// then, so nothing is lost to a connection that looked open.
+
+// what this phone kept of the chat with `peer` and what waited for it
+// (`waiting`, as fromServer gives) — one list, oldest first, the newest
+// CHAT_KEEP; nothing kept from before `since` (an ended chat's)
+function withKept(peer, waiting, since) {
+  const kept = DEMO ? [] : HoodChatStore.read(storageOrNull(), state.realUser.id, peer.id).msgs;
+  return HoodChatStore.merge(kept, waiting, since, CHAT_KEEP).map((m) => ({ ...m, at: HoodChatList.localAt(m.ts, chatSkew) }));
+}
+
+// the chat's messages, kept on this phone as they are now — with what's
+// kept when the chat began on the server (`since`); one made on this phone
+// (since null) is new: nothing kept before is its
+function keepHistory(peer, c) {
+  if (DEMO || !c || c.loaded === false) return;
+  const s = storageOrNull();
+  const kept = c.since == null ? [] : HoodChatStore.read(s, state.realUser.id, peer.id).msgs;
+  const since = c.since ?? 0;
+  HoodChatStore.save(s, state.realUser.id, peer.id, since, HoodChatStore.merge(c.msgs, kept, since, CHAT_KEEP), CHAT_KEEP);
+}
+
+// your message, answered "sent" after a reload rebuilt its chat: back among
+// the chat's messages by its id (once), the list and the screen redrawn — a
+// chat not loaded here has it in what this phone keeps, for its loading
+function putBackSent(peer, c, m) {
+  if (DEMO || c.msgs.some((x) => x.id === m.id)) return;
+  if (c.loaded === false) {
+    const s = storageOrNull();
+    const k = HoodChatStore.read(s, state.realUser.id, peer.id);
+    HoodChatStore.save(s, state.realUser.id, peer.id, k.since, HoodChatStore.merge(k.msgs, [m], k.since, CHAT_KEEP), CHAT_KEEP);
+    return;
+  }
+  // (on screen: drawn again where you were reading — renderChat alone went
+  // to the newest, every unread message above taken as read unseen: review
+  // of 4b, round 4 — as a reload keeps it, softReload)
+  const reading = chatOnScreen(peer) ? readingPlace() : null;
+  const i = c.msgs.findIndex((x) => x.id != null && x.id > m.id);
+  if (i < 0) c.msgs.push(m);
+  else c.msgs.splice(i, 0, m);
+  keepChat(c);
+  settleLast(c);
+  if (!reading) return chatListShown() && renderChat();
+  renderChat();
+  if (!reading.stuck) backToReadingPlace(reading, c.msgs);
+  backToUnread();
+}
+
+// a page's chat already here, not loaded yet: its preview and its partner's
+// messages for the list — from what waits and what's kept
+function summaryOf(peer, c) {
+  if (!Array.isArray(c.messages)) return { last: c.last || null, theirs: c.theirs || [] };
+  const all = withKept(peer, c.messages.map(fromServer), Number.isFinite(c.since) ? c.since : 0);
+  const last = all[all.length - 1];
+  return {
+    last: last ? { id: last.id, ts: last.ts, mine: last.mine, preview: last.text } : null,
+    theirs: all.filter((m) => !m.mine).map((m) => ({ id: m.id, ts: m.ts })),
+  };
+}
+
+// a reload's answer names every chat the server has with me: its page in
+// full, the rest by their ids (`rest`) — what this phone kept of any other
+// goes: it ended while the phone was away. At most CHATS_KEPT chats' copies
+// anyway (the newest)
+const CHATS_KEPT = 300;
+function pruneKept(st) {
+  if (DEMO || !Array.isArray(st.rest)) return;
+  const ids = [
+    ...(st.conversations || []).map((c) => c.peer && c.peer.id),
+    ...st.rest.map((r) => Array.isArray(r) && r[0]),
+    // (and any chat here now: begun since the answer was made)
+    ...[...chats.keys()].map((p) => p.id),
+  ].filter((id) => Number.isSafeInteger(id));
+  const s = storageOrNull();
+  HoodChatStore.prune(s, state.realUser.id, new Set(ids));
+  HoodChatStore.trim(s, state.realUser.id, CHATS_KEPT);
+}
+
+// the unread in each chat past the pages loaded, `rest` ([peer, since,
+// waiting ids] — the server's): what this phone kept of it past its read
+// mark (from where the chat began), and what still waits on the server
+// that isn't kept here — each message once, never past what a chat keeps
+function restUnread(rest) {
+  const out = {};
+  if (DEMO || !Array.isArray(rest)) return out;
+  const s = storageOrNull();
+  const note = HoodReadStore.read(s, state.realUser.id) || {};
+  for (const r of rest) {
+    if (!Array.isArray(r) || !Number.isSafeInteger(r[0]) || !Array.isArray(r[2])) continue;
+    const [peer, since, waiting] = r;
+    const mark = note[peer];
+    const kept = HoodChatStore.merge(HoodChatStore.read(s, state.realUser.id, peer).msgs, [], Number.isFinite(since) ? since : 0, CHAT_KEEP).filter((m) => !m.mine);
+    const keptIds = new Set(kept.map((m) => m.id));
+    const unread = new Set(kept.filter((m) => !mark || HoodReadStore.newer(m, mark)).map((m) => m.id));
+    waiting.forEach((id) => Number.isSafeInteger(id) && !keptIds.has(id) && unread.add(id));
+    if (unread.size) out[peer] = Math.min(unread.size, CHAT_KEEP);
+  }
+  return out;
+}
+
+// "got": these messages of `peerId`'s are on this phone — the server's
+// copies go. Batched (a reload brings every chat's at once, a busy chat a
+// stream): one push for many chats — one each spent the account's event
+// burst — at most GOT_CHATS chats of GOT_MAX ids each (the server's own
+// caps); refused (the events budget spent) or unanswered, tried again a
+// while later (HoodSync.spreadBackoff). Offline it waits — and the reload
+// the reconnect makes brings what still waits
+const GOT_BATCH_MS = 250;
+const GOT_MAX = CHAT_KEEP;
+const GOT_CHATS = 30;
+const GOT_RETRY_MS = 2000;
+const GOT_RETRY_MAX_MS = 60000;
+const gotWaiting = new Map();
+let gotTimer = null;
+let gotTries = 0;
+function confirmGot(peerId, msgs) {
+  if (DEMO) return;
+  const ids = msgs.filter((m) => !m.mine && m.id != null).map((m) => m.id);
+  if (!ids.length) return;
+  if (!gotWaiting.has(peerId)) gotWaiting.set(peerId, new Set());
+  ids.forEach((id) => gotWaiting.get(peerId).add(id));
+  scheduleGot(GOT_BATCH_MS);
+}
+function scheduleGot(ms) {
+  if (gotTimer) return;
+  gotTimer = setTimeout(sendGot, ms);
+}
+function sendGot() {
+  gotTimer = null;
+  if (!userChannel || !gotWaiting.size) return;
+  const batch = [];
+  for (const [peerId, set] of gotWaiting) {
+    if (batch.length === GOT_CHATS) break;
+    const ids = [...set].slice(0, GOT_MAX);
+    ids.forEach((id) => set.delete(id));
+    if (!set.size) gotWaiting.delete(peerId);
+    batch.push({ peer: peerId, ids });
+  }
+  // (more than one push holds: the rest next)
+  if (gotWaiting.size) scheduleGot(GOT_BATCH_MS);
+  const again = () => {
+    batch.forEach(({ peer, ids }) => {
+      if (!gotWaiting.has(peer)) gotWaiting.set(peer, new Set());
+      ids.forEach((id) => gotWaiting.get(peer).add(id));
+    });
+    gotTries++;
+    scheduleGot(HoodSync.spreadBackoff(gotTries, GOT_RETRY_MS, GOT_RETRY_MAX_MS));
+  };
+  userChannel
+    .push("got", { chats: batch })
+    .receive("ok", () => (gotTries = 0))
+    // (refused for good — "invalid": nothing to send again)
+    .receive("error", (e) => e && e.reason === "rate_limited" && again())
+    .receive("timeout", again);
 }
 
 // a chat's place in the list: its last message's time and id — else, not
@@ -1991,13 +2151,16 @@ function applyConversation(c) {
   const chat = chatFor(peer);
   chat.server = true;
   chat.emptyAt = HoodChatList.localAt(c.last_activity, chatSkew);
-  // "read up to", as the server keeps it (merged with this phone's: applyReadState)
-  chat.serverRead = Array.isArray(c.read) ? c.read : null;
   if (Array.isArray(c.messages)) {
-    // in full: the chat on screen (open_peer), or an older server
-    chat.msgs = c.messages.map(fromServer);
+    // what waited for me there (store and forward, 4b), put together with
+    // what this phone kept of it — kept, then confirmed ("got")
+    const waiting = c.messages.map(fromServer);
+    chat.since = Number.isFinite(c.since) ? c.since : 0;
+    chat.msgs = withKept(peer, waiting, chat.since);
     chat.loaded = true;
     chat.summary = null;
+    keepHistory(peer, chat);
+    confirmGot(peer.id, waiting);
   } else {
     // a summary (light reload): its messages come when it's opened
     // (loadChat); meanwhile what arrives is held in msgs, not drawn
@@ -2057,13 +2220,9 @@ async function loadOlderChats() {
           here.maybeNew = false;
           // one not loaded yet (opened from a card, its load slow or failed):
           // the page's preview and time for the list — its messages untouched
-          // the server's "read up to", the later of the two — for any chat
-          // here (one loaded off screen had none: its kept messages all
-          // counted unread; review of the older chats, 2026-11-20)
-          if (Array.isArray(c.read)) here.serverRead = laterMark(here.serverRead, c.read);
           if (here.loaded === false) {
             if (!(here.summary && here.summary.last)) {
-              here.summary = { last: c.last || null, theirs: c.theirs || [] };
+              here.summary = summaryOf(known, c);
               // the summary's own messages now count its unread (applyReadState):
               // the count it took over (olderChat) counted them AGAIN — twice
               // (review, 2026-11-20)
@@ -2083,7 +2242,7 @@ async function loadOlderChats() {
       // …and its unread isn't counted apart again: a chat here counts its own
       // (one opened from a card took it over — a page fetched after still
       // carried it: counted twice; review, 2026-11-20)
-      const rest = Object.assign({}, body.unread_rest);
+      const rest = restUnread(body.rest);
       ended.forEach((id) => delete rest[id]);
       for (const k of Object.keys(rest)) {
         const here = realPeersById.get(Number(k));
@@ -2120,8 +2279,10 @@ function hydrate(st) {
   // (loadOlderChats), and the unread in the chats not loaded yet — the 💬
   // badge counts them too
   chatsMore = typeof st.more === "string" ? st.more : null;
-  setUnreadRest(st.unread_rest);
-  readKnown = st.read_known === true;
+  setUnreadRest(restUnread(st.rest));
+  // (every chat the server has now: this page and the rest — the copies of
+  // any other go, they ended while this phone was away)
+  pruneKept(st);
   applyReadState();
 
   (st.pending_requests || []).forEach((r) => {
@@ -5038,13 +5199,9 @@ function applyReadState() {
   if (DEMO) return;
   const s = storageOrNull();
   const convs = [...chats].filter(([, c]) => c.server).map(([p]) => ({ peerId: p.id, theirs: theirMsgs(p) }));
-  // this phone's bookmarks and the server's (another device's reading): the later
-  const fromServer = {};
-  chats.forEach((c, p) => {
-    if (c.server && c.serverRead) fromServer[p.id] = c.serverRead;
-  });
-  const mine = HoodReadStore.read(s, state.realUser.id);
-  const note = HoodReadStore.merge(mine === null && readKnown ? {} : mine, fromServer);
+  // (no bookmarks yet — a new phone, cleared storage: what's here is all
+  // unread — it's only what waited on the server, never seen here)
+  const note = HoodReadStore.read(s, state.realUser.id) || {};
   const r = HoodReadStore.reconcile(note, convs, null);
   chats.forEach((c, p) => {
     // (+ a chat not loaded yet: what the server counted before its new message)
@@ -5067,14 +5224,6 @@ function applyReadState() {
   // (+ this phone's marks for chats on pages not loaded yet: kept until
   // their page comes — every page here, a chat not among them has ended)
   HoodReadStore.save(s, state.realUser.id, chatsMore ? HoodReadStore.keepUnloaded(r.note, note, convs, READ_KEEP_UNLOADED) : r.note);
-  // this phone read further than the server knows (read offline, or the
-  // push failed): told now — the other phone, and the counts a later reload
-  // takes from the server, showed them unread (review, 2026-11-20)
-  // (only what was READ here and not yet confirmed — readsToSend)
-  [...readsToSend].forEach(([id, mark]) => {
-    const p = realPeersById.get(id);
-    if (p && chats.has(p) && chats.get(p).server) pushRead(p, mark);
-  });
 }
 
 // this chat was seen: its bookmark moves to its newest message
@@ -5085,105 +5234,6 @@ function markSeen(peer, upTo = null) {
   // 2026-11-20), else all of theirs
   const theirs = upTo ? theirMsgs(peer).filter((m) => !HoodReadStore.newer(m, upTo)) : theirMsgs(peer);
   HoodReadStore.save(s, state.realUser.id, HoodReadStore.seen(HoodReadStore.read(s, state.realUser.id) || {}, peer.id, theirs));
-  // …and the server's (owner, 2026-11-14): the 💬 badge counts chats not
-  // loaded yet from it. Only when it moves; one that couldn't go (offline,
-  // or it failed) is sent again after the next reload — applyReadState
-  pushRead(peer, HoodReadStore.newest(theirs));
-}
-
-// what this phone READ that the server hasn't confirmed yet (offline, or
-// the push failed): by the person's id, sent again after the next reload
-// (applyReadState). Only real reading puts a mark here — never the first
-// run's made-up ones (no marks anywhere: every chat taken as read on this
-// phone), which, saved and sent later, told the server everything was read
-// unseen (review, 2026-11-20)
-const readsToSend = new Map();
-
-// the server told "read up to `mark`" ([ts, id]) for this chat — only if
-// it's ahead of what the server has; until it says ok, it waits to be sent
-// again (readsToSend). Batched: reading as you scroll moved the mark every
-// frame, a push each — a slow scroll through a busy chat spent the
-// account's shared events budget, a driver's car updates and messages then
-// refused (review, 2026-11-20). Each chat: its newest mark, sent a moment
-// later, one push on its way at a time
-const READ_BATCH_MS = 1000;
-// (refused — the events budget spent — or no answer: tried again later,
-// 5 s, then doubling to a minute, each spread ±20% — HoodSync.spreadBackoff;
-// a fixed 5 s retried chats refused together all at once: owner, 2026-11-20)
-const READ_RETRY_MS = 5000;
-const READ_RETRY_MAX_MS = 60000;
-const readRetries = new Map();
-const readTimers = new Map();
-const readsInFlight = new Set();
-const markNewer = (a, b) => HoodReadStore.newer({ ts: a[0], id: a[1] }, b);
-// a waiting mark dropped (the server has it, or it can't be sent): its
-// retry count with it — a stale count made the next refusal wait a minute
-// (review, 2026-11-20)
-function forgetRead(id) {
-  readsToSend.delete(id);
-  readRetries.delete(id);
-}
-function pushRead(peer, mark) {
-  if (DEMO || !mark || !chats.has(peer)) return;
-  const sent = chats.get(peer).serverRead;
-  if (sent && !markNewer(mark, sent)) return forgetRead(peer.id);
-  const waiting = readsToSend.get(peer.id);
-  if (!waiting || markNewer(mark, waiting)) readsToSend.set(peer.id, mark);
-  scheduleRead(peer.id);
-}
-function scheduleRead(id, ms = READ_BATCH_MS) {
-  if (readTimers.has(id) || readsInFlight.has(id)) return;
-  readTimers.set(
-    id,
-    setTimeout(() => {
-      readTimers.delete(id);
-      sendRead(id);
-    }, ms)
-  );
-}
-// (offline: it waits — sent again after the reload the reconnect makes)
-function sendRead(id) {
-  const mark = readsToSend.get(id);
-  const peer = realPeersById.get(id);
-  if (!mark || !peer || !chats.has(peer) || !liveNow()) return;
-  const sent = chats.get(peer).serverRead;
-  if (sent && !markNewer(mark, sent)) return forgetRead(id);
-  readsInFlight.add(id);
-  const done = () => {
-    const w = readsToSend.get(id);
-    if (w && !markNewer(w, mark)) forgetRead(id);
-  };
-  // (answered: a newer mark meanwhile goes next; refused or unanswered,
-  // what still waits is tried again a while later — it sat unsent until
-  // another reading or a reload: review, 2026-11-20)
-  const next = (retry = false) => {
-    readsInFlight.delete(id);
-    // (answered: the next refusal starts from the first step again)
-    const w = readsToSend.get(id);
-    const tries = retry ? (readRetries.get(id) || 0) + 1 : 0;
-    if (retry && w) readRetries.set(id, tries);
-    else readRetries.delete(id);
-    if (w && (retry || markNewer(w, mark)))
-      scheduleRead(id, retry ? HoodSync.spreadBackoff(tries, READ_RETRY_MS, READ_RETRY_MAX_MS) : READ_BATCH_MS);
-  };
-  userChannel
-    .push("read", { peer: id, ts: mark[0], id: mark[1] })
-    .receive("ok", () => {
-      done();
-      if (chats.has(peer)) {
-        const now = chats.get(peer);
-        if (!now.serverRead || markNewer(mark, now.serverRead)) now.serverRead = mark;
-      }
-      next();
-    })
-    // ("none": the message, or the chat, gone from the server — nothing to
-    // send; "rate_limited": tried again later; anything else would be
-    // refused for ever — dropped, as "none": review, 2026-11-20)
-    .receive("error", (e) => {
-      if (!(e && e.reason === "rate_limited")) done();
-      next(!!e && e.reason === "rate_limited");
-    })
-    .receive("timeout", () => next(true));
 }
 
 function openChat(peer) {
@@ -5345,7 +5395,7 @@ function readSeen() {
   // (their request's note seen — itself, on screen: a reload doesn't count
   // it unread again; another message read above it isn't it — review)
   if (peer.pending === true && peer.pendingReq != null && unread.slice(0, n).some((m) => m.req === peer.pendingReq)) markReqSeen(peer.id, peer.pendingReq);
-  // the server's mark: the last SEEN of theirs it knows (an id)
+  // the mark: the last SEEN of theirs (an id)
   const known = unread.slice(0, n).filter((m) => m.id != null && m.ts != null);
   const last = known[known.length - 1];
   if (last) markSeen(peer, [last.ts, last.id]);
@@ -5379,8 +5429,10 @@ function backToUnread() {
 }
 
 // ===== Light reload: a chat's messages when it's opened (owner, 2026-11-08) =====
-// A reload brings each chat as a summary; opening one asks for its messages
-// (GET /api/chat). What arrives meanwhile is held in it (receiveMsg) and put
+// A chat opened (or written to) before its page of the list came asks for
+// its messages (GET /api/chat) — since store and forward (4b) a reload
+// brings the rest with what waits in them, the history from this phone.
+// What arrives meanwhile is held in it (receiveMsg) and put
 // together with the answer (HoodChatMerge). The marks are on the chat
 // object itself: a reload or a closed chat makes a new one, and an answer
 // for the old one is dropped. Given up after CHAT_LOAD_MS — the reading of
@@ -5423,9 +5475,11 @@ async function loadChat(peer, c) {
   if (outcome === "ok") c.server = true;
   // opened before older chats were all here, and the server has none with
   // them: a NEW chat (empty, open) — not one that's gone (olderChat)
+  // (nothing kept of an ended one with them is its: a new chat — since null)
   if (outcome === "none" && c.maybeNew) {
     outcome = "ok";
-    body = { messages: [] };
+    body = { messages: [], since: null };
+    HoodChatStore.forget(storageOrNull(), state.realUser.id, peer.id);
   } else if (outcome === "none") return closeChatWith(peer, "neutral");
   // (found gone: why, we can't know — the neutral line, not "away a while":
   // owner, 2026-11-15; review, 2026-11-20)
@@ -5438,18 +5492,24 @@ async function loadChat(peer, c) {
   }
   // (restored notes placed BEFORE trimming: one that's the oldest goes, not
   // a message — review, 2026-11-24)
-  c.msgs = HoodChatMerge.keep(placeRestored(HoodChatMerge.merge(body.messages.map(fromServer), c.msgs)), CHAT_KEEP);
-  // (the server's "read up to" with them: the later of the two)
-  if (Array.isArray(body.read)) c.serverRead = laterMark(c.serverRead, body.read);
+  // what waited for me there and what this phone kept of it (store and
+  // forward, 4b), then what came meanwhile — kept, then confirmed ("got"):
+  // the waiting, and what came live while it loaded (held by receiveMsg)
+  const waiting = body.messages.map(fromServer);
+  const held = c.msgs.filter((m) => !m.mine && m.id != null);
+  c.since = body.since === null ? null : Number.isFinite(body.since) ? body.since : 0;
+  const reply = c.since === null ? waiting : withKept(peer, waiting, c.since);
+  c.msgs = HoodChatMerge.keep(placeRestored(HoodChatMerge.merge(reply, c.msgs)), CHAT_KEEP);
   c.loaded = true;
+  keepHistory(peer, c);
+  confirmGot(peer.id, [...waiting, ...held]);
   // never more unread than of theirs now kept (as keepChat) — once LOADED:
   // before, theirsKept counts nothing yet (the count stayed over them, no
   // line, never read: review, 2026-11-20)
   c.unread = Math.min(c.unread, theirsKept(c));
-  // …nor more than what's past the read marks — read on another phone
-  // meanwhile, the server's came with the messages: the count, the line and
-  // ↓ stayed (review, 2026-11-20)
-  const readTo = laterMark((HoodReadStore.read(storageOrNull(), state.realUser.id) || {})[peer.id] || null, c.serverRead);
+  // …nor more than what's past this phone's read mark: the count, the line
+  // and ↓ stayed over messages already read (review, 2026-11-20)
+  const readTo = (HoodReadStore.read(storageOrNull(), state.realUser.id) || {})[peer.id] || null;
   if (readTo) {
     const past = c.msgs.filter((m) => !m.mine && m.id != null && m.ts != null && HoodReadStore.newer(m, readTo)).length;
     c.unread = Math.min(c.unread, past + unreadNotes(c, readTo));
@@ -5674,8 +5734,8 @@ function receiveMsg(peer, text, meta) {
   // (the demo: a pretend person you blocked says nothing more)
   if (DEMO && peer.blocked) return;
   // a chat not loaded yet (older than the list's pages so far): not a new,
-  // empty one — its earlier messages come when it's opened, and its unread
-  // counted on the server moves to it (owner, 2026-11-14: it opened with
+  // empty one — its earlier messages come when it loads (below), and its
+  // unread counted apart moves to it (owner, 2026-11-14: it opened with
   // only the new message, and the badge kept its old unread after reading)
   // (sure the server has it only for a real message — one with an id: a
   // request's note is this phone's own, and the server may have no chat
@@ -5695,6 +5755,15 @@ function receiveMsg(peer, text, meta) {
   if (c.loaded === false && id == null) msg.after = newestKnownId(c);
   c.msgs.push(msg);
   keepChat(c);
+  // a real message: kept on this phone, then the server told it's here
+  // (store and forward, 4b) — a chat not loaded here (past the pages
+  // loaded) does both once its messages come: loaded now, off screen too
+  // (left unloaded, nothing was confirmed — 20 later its sender was told
+  // they hadn't arrived: review of 4b, 2026-11-30)
+  if (id != null && c.loaded !== false) {
+    keepHistory(peer, c);
+    confirmGot(peer.id, [msg]);
+  } else if (id != null && !c.loading) loadChat(peer, c);
   const chatOpen = !$("chat").classList.contains("hidden");
   const onScreen = chatOpen && state.chatView === "msgs" && state.chatPeer === peer;
   // a chat still loading isn't drawn or read here: what came is drawn with
@@ -5820,9 +5889,10 @@ function noteUnread(c, n, mark) {
   return !later.some((m) => !HoodReadStore.newer(m, mark));
 }
 
-// the "read up to" mark with them: this phone's or the server's, the later
+// the "read up to" mark with them — this phone's (the server keeps none:
+// store and forward, 4b)
 function readMarkOf(peer, c) {
-  return laterMark((HoodReadStore.read(storageOrNull(), state.realUser.id) || {})[peer.id] || null, c.serverRead || null);
+  return (HoodReadStore.read(storageOrNull(), state.realUser.id) || {})[peer.id] || null;
 }
 
 // a summary's last message newer than a restored note: by the request's
@@ -5965,13 +6035,15 @@ function newestKnownId(c) {
   return (c.summary && c.summary.last && c.summary.last.id) ?? null;
 }
 
-// the 500-character warning (HoodChatList.limit): from 400 what's left,
-// over 500 how many too many — a warning, never a cut (the text is yours).
+// the 160-character warning (HoodChatList.limit): from 128 what's left,
+// over 160 how many too many, past 640 bytes "too long" — a warning, never
+// a cut (the text is yours).
 // Screen readers hear it politely once typing pauses; the region only goes
 // live once typing starts (VoiceOver read it at page load — USWDS 3.14)
 let chatCountTimer = null;
 function updateChatCount() {
-  const s = HoodChatList.limit(HoodChatList.count($("chat-input").value));
+  const typed = $("chat-input").value;
+  const s = HoodChatList.limit(HoodChatList.count(typed), HoodChatList.bytes(typed));
   const el = $("chat-count");
   el.textContent = s.text;
   el.classList.toggle("hidden", !s.show);
@@ -5999,15 +6071,20 @@ $("chat-form").addEventListener("submit", (e) => {
   if (chats.get(peer)?.loaded === false) return;
   // over the limit: Send stays tappable (no greyed-out button), sends
   // nothing, keeps the text, and says why — announced at once
-  if (HoodChatList.count(text) > HoodChatList.MAX_CHARS) {
+  // (160, counted as X counts — or past the server's 640 bytes: a message
+  // stuffed with heavy emoji)
+  const tooBig = HoodChatList.bytes(text) > HoodChatList.MAX_BYTES;
+  if (tooBig || HoodChatList.count(text) > HoodChatList.MAX_CHARS) {
     // one message (not "{count} characters too many" + a tail): the
     // language decides how the two halves join
     const over = HoodChatList.count(text) - HoodChatList.MAX_CHARS;
-    const why = tn(
-      "{count} character too many — shorten your message to send",
-      "{count} characters too many — shorten your message to send",
-      over
-    );
+    const why = tooBig
+      ? t("Too long — shorten your message to send")
+      : tn(
+          "{count} too many — shorten your message to send",
+          "{count} too many — shorten your message to send",
+          over
+        );
     $("chat-count").textContent = why;
     $("chat-count").classList.remove("hidden");
     $("chat-count").classList.add("over");
@@ -6089,6 +6166,13 @@ $("chat-form").addEventListener("submit", (e) => {
         sentMsg.id = r.id;
         sentMsg.at = HoodChatList.localAt(r.ts, chatSkew);
         const c = chats.get(peer);
+        // a reload rebuilt the chat before this answer (a reconnect): the
+        // server keeps none of your own, and this phone kept it only now —
+        // put back in its place, by id (review of 4b, 2026-11-30: delivered,
+        // never shown again)
+        if (c && !c.msgs.includes(sentMsg)) putBackSent(peer, c, sentMsg);
+        // kept on this phone — the only copy of it (store and forward, 4b)
+        if (c && c.msgs.includes(sentMsg)) keepHistory(peer, c);
         if (!c || c.msgs[c.msgs.length - 1] !== sentMsg) return; // something newer since
         c.lastAt = sentMsg.at;
         c.lastId = r.id;
@@ -6109,6 +6193,9 @@ $("chat-form").addEventListener("submit", (e) => {
           too_many_chats: t("You've started too many chats — end one of them first"),
           // (the server busy: your text stays — try again)
           busy: t("Message didn't send — try again"),
+          // (what you sent them before hasn't reached their phone yet: 20
+          // messages or 6 KB waiting — store and forward, 4b)
+          full: t("{name} hasn't received your earlier messages yet — try again later", { name: peer.name }),
         };
         unsay(msgs[e.reason] || t("Message didn't send — connection?"));
         // can't message them now (a first message): nothing to keep their
@@ -7613,6 +7700,7 @@ const booting = HoodBoot.create({
     // signed out (here or from another device): no remembered map area left
     HoodViewStore.forgetAll(storageOrNull());
     HoodReadStore.forgetAll(storageOrNull());
+    HoodChatStore.forgetAll(storageOrNull());
     forgetSeenReqs(storageOrNull());
     // …and the rest the Sign out button clears: the block, a refresh due
     forgetAllSpots(storageOrNull());

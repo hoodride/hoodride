@@ -12,6 +12,21 @@ defmodule Hoodride.Chat do
   Delivery model: all messages route through the recipient's user channel
   ("user:<id>"), so there are no per-conversation topics to join and no
   missed messages for conversations you didn't know you had yet.
+
+  STORE AND FORWARD (feature 4b, owner 2026-11-21/30): the server keeps a
+  message only until the RECIPIENT's phone says it has it ("got" —
+  delivered/3); the history lives on the phones. Never deleted on the push
+  alone: a connection can look open after the phone is gone, and what was
+  pushed into it vanishes (XEP-0198 stream management, Signal: the queue is
+  cleared only by the receiver's ack). Until then it comes again with every
+  reload (/api/state, the chat's opening); the phone keeps one copy per id.
+  Per chat, at most @max_history messages and @max_history_bytes waiting
+  for one person: past it the next is refused (:full) — never an older one
+  dropped, it was never seen. All chats together, at most
+  `chat_waiting_bytes` of memory: past it a message to someone not
+  connected is refused (:busy); to someone connected it still goes (it's
+  confirmed and freed in moments). What a chat's partner hasn't received
+  goes with the chat when it ends — as everything of it always has.
   """
 
   @conversations :chat_conversations
@@ -40,11 +55,11 @@ defmodule Hoodride.Chat do
   @sent_ids :chat_sent_ids
   @sent_id_ttl div(Hoodride.Limits.message_id_keep_ms(), 1000)
 
-  # retained history per conversation — delivery is never capped, only what
-  # the server remembers; old messages fall off the back (ephemeral by nature)
+  # what may WAIT in one chat for one person (not yet on their phone) —
+  # past it the next is refused, never an older one dropped (owner,
+  # 2026-11-22)
   @max_history Hoodride.Limits.chat_history()
-  # …and at most this many bytes of text: 50 × 20 KB kept per chat let ~50
-  # accounts hold 1 GB (abuse review, 2026-11-12)
+  # …and at most this many bytes of text
   @max_history_bytes Hoodride.Limits.chat_history_bytes()
 
   # who STARTED a conversation (its first message): {starter_id, pair_key},
@@ -53,15 +68,23 @@ defmodule Hoodride.Chat do
   # with the conversation; a stray from a send racing a delete goes at the
   # sweeper's repair pass (heal_index)
   @started :chat_started
-  # "read up to", per person per chat (owner, 2026-11-14 — the chat list in
-  # pages): {{pair_key, user_id}, ts, id} — the same [time, id] bookmark
-  # the phone keeps (HoodReadStore), always one of the partner's messages
-  # in that chat, never moving back. Unread in the chats a page doesn't
-  # bring is counted from it. Deleted with the conversation; a stray from a
-  # read racing a delete goes at the sweeper's repair pass (heal_index)
-  @reads :chat_reads
+  # (no "read up to" on the server any more — 4b, owner 2026-11-30: it was
+  # only for the reader's own unread count, which the phone now counts from
+  # its own history and HoodReadStore)
   # a pair's send and delete, one at a time ({key, holder pid}) — pair_locked/2
   @pair_locks :chat_pair_locks
+  # where a chat begins (store and forward, 4b): {pair_key, id} — every
+  # message of THIS chat has an id at least this (its first message's id;
+  # a ride's chat: an id taken when it opened). A phone keeps a chat's
+  # history; one that ended while the phone was away, and a new one with the
+  # same person since, must not run together: what the phone kept from
+  # before `since` is the old chat's. Deleted with the conversation
+  @since :chat_since
+  # each sender's newest message in a chat: {{pair_key, sender_id}, id} —
+  # where a ride request sits (newest_id/2) and whether someone wrote after
+  # it (sent_after?/3), confirmed ("got") or not: the messages themselves
+  # leave the server once on the phone. Deleted with the conversation
+  @newest :chat_newest
 
   def init_tables do
     Hoodride.ETS.new(@conversations, [:named_table, :public, :set])
@@ -70,10 +93,13 @@ defmodule Hoodride.Chat do
     Hoodride.ETS.new(@spots, [:named_table, :public, :set])
     Hoodride.ETS.new(@sent_ids, [:named_table, :public, :set])
     Hoodride.ETS.new(@started, [:named_table, :public, :bag])
-    Hoodride.ETS.new(@reads, [:named_table, :public, :set])
     Hoodride.ETS.new(@pair_locks, [:named_table, :public, :set])
+    Hoodride.ETS.new(@since, [:named_table, :public, :set])
+    Hoodride.ETS.new(@newest, [:named_table, :public, :set])
     # the last message id handed out (next_id/0)
     :persistent_term.put({__MODULE__, :last_id}, :atomics.new(1, signed: true))
+    # the bytes of every waiting message's text (over_budget?/0)
+    :persistent_term.put({__MODULE__, :waiting_bytes}, :atomics.new(1, signed: true))
     :ok
   end
 
@@ -118,22 +144,36 @@ defmodule Hoodride.Chat do
   @doc """
   Has `from` written to `to` after message `after_id` (nil: at all)? — a
   driver's reply after a ride request means he saw it, even from another
-  phone: a reload's summary shows only the chat's last message (review,
-  2026-11-25).
+  phone — whose messages never reach this one (review, 2026-11-25; store
+  and forward, 4b).
   """
   def sent_after?(from, to, after_id) do
-    floor = after_id || -1
-
-    Enum.any?(:ets.lookup(@messages, pair_key(from, to)), fn {_, id, sender, _, _} ->
-      sender == from and id > floor
-    end)
+    case newest_of(pair_key(from, to), from) do
+      nil -> false
+      id -> id > (after_id || -1)
+    end
   end
 
   defp newest_id_of(a, b) do
-    case :ets.lookup(@messages, pair_key(a, b)) do
+    key = pair_key(a, b)
+
+    case Enum.reject([newest_of(key, a), newest_of(key, b)], &is_nil/1) do
       [] -> nil
-      rows -> rows |> Enum.map(&elem(&1, 1)) |> Enum.max()
+      ids -> Enum.max(ids)
     end
+  end
+
+  # `sender`'s newest message in this chat (@newest), or nil
+  defp newest_of(key, sender) do
+    case :ets.lookup(@newest, {key, sender}) do
+      [{_, id}] -> id
+      [] -> nil
+    end
+  end
+
+  defp forget_newest({a, b} = key) do
+    :ets.delete(@newest, {key, a})
+    :ets.delete(@newest, {key, b})
   end
 
   def exists?(a, b), do: :ets.member(@conversations, pair_key(a, b))
@@ -176,8 +216,49 @@ defmodule Hoodride.Chat do
   """
   def send_message(from, to_id, text, spot \\ nil) do
     key = pair_key(from.id, to_id)
-    pair_locked(key, fn -> write_message(key, from, to_id, text, spot) end)
+
+    pair_locked(key, fn ->
+      cond do
+        box_full?(key, from.id, byte_size(text)) -> {:error, :full}
+        over_budget?() and not connected?(to_id) -> {:error, :busy}
+        true -> write_message(key, from, to_id, text, spot)
+      end
+    end)
   end
+
+  # this sender's messages still waiting for the other in this chat: room
+  # for one more of `size` bytes? (under the pair's lock: nothing slips in)
+  defp box_full?(key, from_id, size) do
+    {n, bytes} =
+      @messages
+      |> :ets.lookup(key)
+      |> Enum.reduce({0, 0}, fn
+        {_, _, ^from_id, text, _}, {n, b} -> {n + 1, b + byte_size(text)}
+        _, acc -> acc
+      end)
+
+    n >= @max_history or bytes + size > @max_history_bytes
+  end
+
+  # all waiting messages' memory: the table's own (its rows) AND their texts
+  # — a text over 64 bytes lives outside the table (a shared binary), which
+  # the table's size doesn't count: 640-byte messages added ~150 bytes each
+  # (review of 4b, 2026-11-30). The texts' bytes kept as they come and go,
+  # counted again from the table at each repair pass (heal_index)
+  defp over_budget? do
+    :ets.info(@messages, :memory) * :erlang.system_info(:wordsize) + waiting_bytes() >
+      Application.get_env(:hoodride, :chat_waiting_bytes, Hoodride.Limits.chat_waiting_bytes())
+  end
+
+  defp waiting_ref, do: :persistent_term.get({__MODULE__, :waiting_bytes})
+  defp waiting_bytes, do: :atomics.get(waiting_ref(), 1)
+  defp count_waiting(n), do: :atomics.add(waiting_ref(), 1, n)
+
+  # these message rows are going: their texts' bytes with them
+  defp uncount(rows),
+    do: count_waiting(-Enum.reduce(rows, 0, fn {_, _, _, text, _}, n -> n + byte_size(text) end))
+
+  defp connected?(user_id), do: Registry.lookup(Hoodride.UserChannels, user_id) != []
 
   defp write_message(key, from, to_id, text, spot) do
     now = System.system_time(:second)
@@ -190,9 +271,9 @@ defmodule Hoodride.Chat do
     # uncounted — no "started by" row (review 2026-11-14). Ended between
     # the two checks: this message starts a new one after all, counted.
     cond do
-      :ets.insert_new(@conversations, {key, now}) -> mark_started(from.id, key)
+      :ets.insert_new(@conversations, {key, now}) -> begun(from.id, key, id)
       :ets.update_element(@conversations, key, {2, now}) -> :ok
-      :ets.insert_new(@conversations, {key, now}) -> mark_started(from.id, key)
+      :ets.insert_new(@conversations, {key, now}) -> begun(from.id, key, id)
       true -> :ets.update_element(@conversations, key, {2, now})
     end
 
@@ -202,7 +283,9 @@ defmodule Hoodride.Chat do
     # only the text's own bytes: a slice of the incoming frame kept the WHOLE
     # frame (up to 64 KB) alive in memory for as long as the message was
     :ets.insert(@messages, {key, id, from.id, :binary.copy(text), now})
-    trim_history(key)
+    count_waiting(byte_size(text))
+    # (ids only grow, and a pair's writes are one at a time: the newest)
+    :ets.insert(@newest, {{key, from.id}, id})
     if spot, do: :ets.insert(@spots, {{key, from.id}, spot, System.system_time(:millisecond)})
 
     # its chat gone AFTER it was found above, BEFORE this message was
@@ -215,7 +298,7 @@ defmodule Hoodride.Chat do
     # which a message sent a moment later would meet — at most one more).
     # (A block's: undone just below, as any message after a block)
     if not :ets.member(@conversations, key) do
-      if :ets.insert_new(@conversations, {key, now}), do: mark_started(from.id, key)
+      if :ets.insert_new(@conversations, {key, now}), do: begun(from.id, key, id)
       index(key)
     end
 
@@ -251,15 +334,72 @@ defmodule Hoodride.Chat do
     delete_conversation(key, :neutral)
     :ets.delete(@by_user, {a, key})
     :ets.delete(@by_user, {b, key})
+    uncount(:ets.lookup(@messages, key))
     :ets.delete(@messages, key)
     :ets.delete(@spots, {key, a})
     :ets.delete(@spots, {key, b})
     :ets.delete_object(@started, {a, key})
     :ets.delete_object(@started, {b, key})
-    :ets.delete(@reads, {key, a})
-    :ets.delete(@reads, {key, b})
+    :ets.delete(@since, key)
+    forget_newest(key)
     :ok
   end
+
+  @doc """
+  `user_id`'s phone has these messages from `peer_id` (a "got"): gone from
+  the server. Only the RECIPIENT's word frees one — anyone else's "got"
+  matches nothing. Ids not found (confirmed already, or the chat gone): fine.
+  """
+  def delivered(user_id, peer_id, ids)
+      when is_integer(user_id) and is_integer(peer_id) and user_id != peer_id and is_list(ids) do
+    key = pair_key(user_id, peer_id)
+
+    # (under the pair's lock: two "got"s for one message never take its
+    # bytes off twice)
+    pair_locked(key, fn ->
+      for id <- ids, is_integer(id) do
+        pattern = {key, id, peer_id, :_, :_}
+        uncount(:ets.match_object(@messages, pattern))
+        :ets.match_delete(@messages, pattern)
+      end
+    end)
+
+    :ok
+  end
+
+  def delivered(_user_id, _peer_id, _ids), do: :ok
+
+  @doc """
+  What waits for `user_id` now, in every chat: `[{peer_id, [id]}]` — an app
+  page from before store and forward joining (HoodrideWeb.UserChannel):
+  these count delivered a while later, once its reload has read them.
+  """
+  def waiting_ids_for(user_id) when is_integer(user_id) do
+    for {{^user_id, {a, b} = key}} <- :ets.match_object(@by_user, {{user_id, :_}}),
+        peer = if(a == user_id, do: b, else: a),
+        ids = :ets.select(@messages, [{{key, :"$1", peer, :_, :_}, [], [:"$1"]}]),
+        ids != [],
+        do: {peer, ids}
+  end
+
+  @doc """
+  The waiting texts' bytes counted again from the table (the repair pass;
+  tests, after emptying it).
+  """
+  def recount_waiting do
+    import Hoodride.ETS, only: [fold_match: 4]
+
+    total =
+      fold_match(@messages, [{{:_, :_, :_, :_, :_}, [], [:"$_"]}], 0, fn {_, _, _, text, _}, n ->
+        n + byte_size(text)
+      end)
+
+    :atomics.put(waiting_ref(), 1, total)
+    :ok
+  end
+
+  @doc "The messages waiting for `user_id` from `peer_id`, oldest first."
+  def waiting_for(user_id, peer_id), do: waiting_of(pair_key(user_id, peer_id), peer_id)
 
   @doc """
   A ride's conversation, with no message in it. Called at ride start, so
@@ -270,9 +410,46 @@ defmodule Hoodride.Chat do
   """
   def open(a, b) do
     key = pair_key(a, b)
-    :ets.insert(@conversations, {key, System.system_time(:second)})
-    index(key)
+
+    # (under the pair's lock, as a send and a delete: a first message
+    # written between the look and the write got a start AFTER it — both
+    # phones then dropped it; review of 4b, 2026-11-30)
+    pair_locked(key, fn ->
+      fresh = not :ets.member(@conversations, key)
+      # (tests: a moment between that look and the write)
+      hook(:open_checked)
+      :ets.insert(@conversations, {key, System.system_time(:second)})
+      # (a new one begins now — over anything a deleted one's race left
+      # behind; one there already keeps where it began, none known staying
+      # none)
+      if fresh, do: :ets.insert(@since, {key, next_id()})
+      index(key)
+    end)
+
     :ok
+  end
+
+  # a NEW conversation, begun by `from_id`'s message `id`: counted as theirs,
+  # and where it begins (@since)
+  defp begun(from_id, key, id) do
+    :ets.insert(@since, {key, id})
+    mark_started(from_id, key)
+  end
+
+  @doc """
+  Where this chat begins: every message of it has an id at least this
+  (@since). 0 when unknown — then nothing a phone kept is dropped.
+  """
+  def since(user_id, peer_id) when is_integer(user_id) and is_integer(peer_id),
+    do: since_of(pair_key(user_id, peer_id))
+
+  def since(_user_id, _peer_id), do: 0
+
+  defp since_of(key) do
+    case :ets.lookup(@since, key) do
+      [{_, id}] -> id
+      [] -> 0
+    end
   end
 
   @doc """
@@ -306,17 +483,13 @@ defmodule Hoodride.Chat do
       {a, b} = key
       peer_id = if a == user_id, do: b, else: a
 
-      messages =
-        @messages
-        |> :ets.lookup(key)
-        |> Enum.map(fn {_k, id, sender, text, ts} ->
-          %{id: id, from: sender, text: text, ts: ts}
-        end)
-        |> Enum.sort_by(& &1.id)
+      # (what waits for me only: the rest is on the phones)
+      messages = waiting_of(key, peer_id)
 
       %{
         peer_id: peer_id,
         last_activity: last,
+        since: since_of(key),
         messages: messages,
         peer_spot: spot_of(key, peer_id)
       }
@@ -324,61 +497,11 @@ defmodule Hoodride.Chat do
   end
 
   @doc """
-  Light reload (owner, 2026-11-08): a conversation from conversations_for/1
-  as a SUMMARY for the chat list — no texts. `last`: the newest message's
-  id, time, whether it's mine, and a preview (preview/1); nil when there's
-  none yet (a ride's chat). `theirs`: the partner's messages' ids and
-  times, which is what unread counts. Both from the newest @max_history —
-  the same messages conversation_messages/2 gives (a send between its
-  insert and its trim can leave one more for a moment).
-  """
-  def summary(%{messages: messages} = c, user_id) do
-    kept = Enum.take(messages, -@max_history)
-
-    last =
-      case List.last(kept) do
-        nil -> nil
-        m -> %{id: m.id, ts: m.ts, mine: m.from == user_id, preview: preview(m.text)}
-      end
-
-    c
-    |> Map.delete(:messages)
-    |> Map.merge(%{
-      last: last,
-      theirs: for(m <- kept, m.from == c.peer_id, do: %{id: m.id, ts: m.ts})
-    })
-  end
-
-  @preview_chars Hoodride.Limits.chat_preview_chars()
-  @preview_bytes Hoodride.Limits.chat_preview_bytes()
-
-  @doc """
-  The start of a message for the chat list: whole characters (graphemes —
-  never half an emoji), as many as fit in #{@preview_chars} characters AND
-  #{@preview_bytes} bytes (one "character" can be dozens of bytes). A first
-  character bigger than that on its own: "".
-  """
-  def preview(text), do: preview(text, 0, [])
-
-  defp preview(_rest, @preview_chars, acc), do: acc |> Enum.reverse() |> IO.iodata_to_binary()
-
-  defp preview(rest, n, acc) do
-    case String.next_grapheme(rest) do
-      nil ->
-        acc |> Enum.reverse() |> IO.iodata_to_binary()
-
-      {g, more} ->
-        if IO.iodata_length(acc) + byte_size(g) > @preview_bytes,
-          do: acc |> Enum.reverse() |> IO.iodata_to_binary(),
-          else: preview(more, n + 1, [g | acc])
-    end
-  end
-
-  @doc """
   One conversation's messages, for its opening (`GET /api/chat`): `peer` is
   the request's text, compared with the caller's own conversations' partner
-  ids as text — "012", "12abc" or a list never match. The newest
-  @max_history, oldest first, today's shape. `:none` for anything that
+  ids as text — "012", "12abc" or a list never match. What waits there for
+  the caller (the partner's, not yet on the caller's phone — store and
+  forward, 4b), oldest first. `:none` for anything that
   isn't the caller's conversation now (the index row and the conversation
   itself are both checked: an index row can outlive its conversation for a
   moment, see @by_user). No copy of any other conversation.
@@ -391,7 +514,9 @@ defmodule Hoodride.Chat do
 
     case found do
       [key] ->
-        if :ets.member(@conversations, key), do: {:ok, messages_of(key)}, else: :none
+        if :ets.member(@conversations, key),
+          do: {:ok, waiting_of(key, peer_of(key, user_id))},
+          else: :none
 
       _ ->
         :none
@@ -410,9 +535,11 @@ defmodule Hoodride.Chat do
   added even when it's older than the page.
 
   → `%{conversations: [as conversations_for/1], more: cursor | nil,
-  unread_rest: %{peer_id => n}}` — `more`: where the next page starts (this
-  page's last chat); `unread_rest`: the partner's messages past your "read
-  up to" in each chat after this page that has any — the 💬 badge counts them unloaded. Only the
+  unread_rest: %{peer_id => n}, rest: [[peer_id, since, ids]]}` — `more`:
+  where the next page starts (this page's last chat); `unread_rest`: what
+  still waits for you in each chat after this page that has any (an app
+  from before store and forward counts its 💬 from it); `rest`: every chat
+  after this page, where it begins and the ids waiting there. Only the
   page's chats are read in full; the rest by their ids.
   """
   def page(user_id, before, limit, open_peer \\ nil) do
@@ -456,69 +583,33 @@ defmodule Hoodride.Chat do
           into: %{},
           do: {peer, n}
         ),
-      # any "read up to" in any of my chats: then a phone with no bookmarks
-      # of its own starts from the server's, not "everything read"
-      read_known: Enum.any?(mine, fn {_, _, key} -> :ets.member(@reads, {key, user_id}) end)
+      # (store and forward, 4b) every chat past this page: `[peer, since,
+      # waiting ids]` — what's on my phone but unread my phone counts
+      # itself, from its own copy (nothing kept from before `since` is
+      # this chat's), with what still waits (by id: nothing counted twice).
+      # Ids only, a chat's box at most
+      rest:
+        for(
+          {_, peer, key} = c <- rest,
+          c not in extra,
+          do: [peer, since_of(key), Enum.map(waiting_of(key, peer), & &1.id)]
+        )
     }
   end
 
-  defp conversation(user_id, {last, peer_id, key}) do
+  defp conversation(_user_id, {last, peer_id, key}) do
     %{
       peer_id: peer_id,
       last_activity: last,
-      messages: messages_of(key),
-      peer_spot: spot_of(key, peer_id),
-      read: read_of(user_id, key)
+      since: since_of(key),
+      # (what waits for me only: the rest is on the phones)
+      messages: waiting_of(key, peer_id),
+      peer_spot: spot_of(key, peer_id)
     }
   end
 
-  # the partner's kept messages past my "read up to" (all of them: none yet)
-  defp unread(user_id, peer_id, key) do
-    mark = read_of(user_id, key)
-
-    @messages
-    |> :ets.lookup(key)
-    |> Enum.sort_by(fn {_, id, _, _, _} -> id end)
-    |> Enum.take(-@max_history)
-    |> Enum.count(fn {_, id, sender, _, ts} -> sender == peer_id and past?([ts, id], mark) end)
-  end
-
-  defp past?(_m, nil), do: true
-  defp past?([ts, id], [mts, mid]), do: ts > mts or (ts == mts and id > mid)
-
-  @doc "My \"read up to\" in this chat: `[ts, id]`, or nil."
-  def read_of(user_id, {_, _} = key) do
-    case :ets.lookup(@reads, {key, user_id}) do
-      [{_, ts, id}] -> [ts, id]
-      [] -> nil
-    end
-  end
-
-  @doc """
-  "I've read this chat up to their message `id` (sent at `ts`)": kept if
-  it is one of the PARTNER's messages in our chat and later than what's
-  kept — never back. `:ok`, or `{:error, :none}` (no such chat or message).
-  """
-  def mark_read(user_id, peer_id, ts, id)
-      when is_integer(peer_id) and is_integer(ts) and is_integer(id) do
-    key = pair_key(user_id, peer_id)
-
-    cond do
-      user_id == peer_id or not :ets.member(@conversations, key) ->
-        {:error, :none}
-
-      :ets.match_object(@messages, {key, id, peer_id, :_, ts}) == [] ->
-        {:error, :none}
-
-      true ->
-        if past?([ts, id], read_of(user_id, key)),
-          do: :ets.insert(@reads, {{key, user_id}, ts, id})
-
-        :ok
-    end
-  end
-
-  def mark_read(_user_id, _peer_id, _ts, _id), do: {:error, :none}
+  # what waits for me in this chat: every one unread (it isn't on my phone yet)
+  defp unread(_user_id, peer_id, key), do: length(waiting_of(key, peer_id))
 
   defp hook(step) do
     if f = Application.get_env(:hoodride, :chat_hook), do: f.(step)
@@ -572,13 +663,17 @@ defmodule Hoodride.Chat do
     end
   end
 
-  defp messages_of(key) do
-    @messages
-    |> :ets.lookup(key)
-    |> Enum.map(fn {_k, id, sender, text, ts} -> %{id: id, from: sender, text: text, ts: ts} end)
+  # the messages from `sender` in this chat still waiting for the other,
+  # oldest first
+  defp waiting_of(key, sender) do
+    for(
+      {_k, id, ^sender, text, ts} <- :ets.lookup(@messages, key),
+      do: %{id: id, from: sender, text: text, ts: ts}
+    )
     |> Enum.sort_by(& &1.id)
-    |> Enum.take(-@max_history)
   end
+
+  defp peer_of({a, b}, user_id), do: if(a == user_id, do: b, else: a)
 
   # the peer's latest block in this conversation, with its age — counted on
   # the SERVER's clock, so a phone's wrong clock can't skew it
@@ -600,32 +695,6 @@ defmodule Hoodride.Chat do
 
   defp index({a, b} = key) do
     :ets.insert(@by_user, [{{a, key}}, {{b, key}}])
-  end
-
-  # the newest @max_history messages and at most @max_history_bytes of
-  # their text, oldest dropped first — the newest always kept (one message
-  # is at most Hoodride.Limits.message_bytes, under the byte cap)
-  defp trim_history(key) do
-    newest_first =
-      @messages
-      |> :ets.lookup(key)
-      |> Enum.sort_by(fn {_k, id, _s, _t, _ts} -> id end, :desc)
-
-    # the newest RUN only: once one doesn't fit, every older one goes too —
-    # never an older small message kept past a dropped big one (a history
-    # with a hole in it: the lightreload2 journey, 2026-11-12)
-    {_kept, _bytes, _full, drop} =
-      Enum.reduce(newest_first, {0, 0, false, []}, fn {_k, _id, _s, text, _ts} = obj,
-                                                      {n, bytes, full, drop} ->
-        size = byte_size(text)
-        fits = n == 0 or (n < @max_history and bytes + size <= @max_history_bytes)
-
-        if fits and not full,
-          do: {n + 1, bytes + size, false, drop},
-          else: {n, bytes, true, [obj | drop]}
-      end)
-
-    Enum.each(drop, &:ets.delete_object(@messages, &1))
   end
 
   @doc """
@@ -652,13 +721,14 @@ defmodule Hoodride.Chat do
       [_] ->
         # (tests: a pause just after the take)
         hook(:taken)
+        uncount(:ets.lookup(@messages, key))
         :ets.delete(@messages, key)
         :ets.delete(@spots, {key, a})
         :ets.delete(@spots, {key, b})
         :ets.delete_object(@started, {a, key})
         :ets.delete_object(@started, {b, key})
-        :ets.delete(@reads, {key, a})
-        :ets.delete(@reads, {key, b})
+        :ets.delete(@since, key)
+        forget_newest(key)
         # `by`: who tapped End chat (told); `:neutral`: no reason given — a
         # block (owner, 2026-11-15: "away" wasn't true, and who blocked isn't
         # said); nil: the cleanup, someone away (the app says so)
@@ -720,9 +790,14 @@ defmodule Hoodride.Chat do
       unless :ets.member(@conversations, key), do: :ets.delete_object(@spots, row)
     end)
 
-    # …and a "read up to" whose conversation is gone
-    each_match(@reads, [{{{:"$1", :_}, :_, :_}, [], [:"$_"]}], fn {{key, _}, _, _} = row ->
-      unless :ets.member(@conversations, key), do: :ets.delete_object(@reads, row)
+    # …and a sender's newest, its conversation gone
+    each_match(@newest, [{{{:"$1", :_}, :_}, [], [:"$_"]}], fn {{key, _}, _} = row ->
+      unless :ets.member(@conversations, key), do: :ets.delete_object(@newest, row)
+    end)
+
+    # …and where a chat began, its conversation gone
+    each_match(@since, [{{:_, :_}, [], [:"$_"]}], fn {key, _} = row ->
+      unless :ets.member(@conversations, key), do: :ets.delete_object(@since, row)
     end)
 
     # …and a "who started it" row whose conversation is gone
@@ -739,6 +814,8 @@ defmodule Hoodride.Chat do
       unless :ets.member(@conversations, key), do: :ets.delete_object(@messages, row)
     end)
 
+    # …and the waiting texts' bytes, counted again (anything that slipped)
+    recount_waiting()
     :ok
   end
 end

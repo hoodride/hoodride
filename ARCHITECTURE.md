@@ -929,8 +929,10 @@ Everything live is in ETS / process state. **Every piece of state has a death ru
 | Driver availability       | ETS + Presence      | explicit GO OFFLINE (instant) or grace expiry (~5 min after socket loss) |
 | Requests                  | memory              | resolution (accepted/declined/cancelled) or expiry (~5 min) — deleted, not archived |
 | Active rides              | GenServer per ride  | End ride, or abandoned sweep (both silent ~30 min) |
-| Conversations + messages  | ETS                 | EITHER party offline past grace (5 min, checked each minute), unless the two share a ride — the same rule that takes a car or hand off the map (owner's call 2026-10-23; until then it took BOTH gone, no open request, no ride). Both sides are told (`chat_closed`); a message sent to someone away 5+ min is lost with the chat (accepted) |
+| Conversations             | ETS                 | EITHER party offline past grace (5 min, checked each minute), unless the two share a ride — the same rule that takes a car or hand off the map (owner's call 2026-10-23; until then it took BOTH gone, no open request, no ride). Both sides are told (`chat_closed`); a message sent to someone away 5+ min is lost with the chat (accepted) |
 | Aggregate counts          | ETS (derived)       | recomputed each tick from fine table |
+| A message, on the server  | ETS                 | its recipient's phone says it has it ("got") — or the chat ends. Store and forward (4b, 2026-11-30): see "Chat: store and forward" |
+| A chat's history, on the phone | the browser's storage (HoodChatStore, per account and chat) | the chat ends (told, or found gone at a reload), sign-out, account deletion; beyond its newest 20 |
 | An open chat's messages, on the phone | the page's memory | beyond the newest 20 (the server's `chat_history`; `CHAT_KEEP` in app.js, LimitsTest keeps them equal) — the oldest dropped as new ones come (2026-11-19: an open chat kept every message) |
 | A person's record, on the phone (name, photo, car, last block) | the page's memory (`realPeersById`) | nothing points at it — not on the map, no chat, not the open chat or card, no ride or request, not the banner's or block sheet's (`peerInUse`) — for a quiet minute (`forgetUnusedPeers`, every 30 s; the minute: a reply on its way still finds the same record). Kept until a reload before 2026-11-19. A new holder of a person must join `peerInUse` — AppPeerHoldersTest finds them by name and fails until it does |
 | **User accounts**         | **SQLite**          | account deletion (the only durable data; block-list joins it later) |
@@ -961,7 +963,7 @@ Everything live is in ETS / process state. **Every piece of state has a death ru
   lost — then the same `hydrate` as a page load. The map, its position, the
   socket and the map sync are kept (they resync themselves). A short wifi
   blip loses nothing, and messages sent while disconnected now appear (they
-  come back from the chat history). After a restart the user gets ONE
+  come back as what still waits for this phone — store and forward, 4b). After a restart the user gets ONE
   banner for the most important thing lost (`HoodRehydrate`, rehydrate.js:
   ride > request > hand > shift); the ride channel's refused rejoin (which
   runs first) says it for a ride. Chrome-verified across 6 restarts (hand,
@@ -982,7 +984,11 @@ Everything live is in ETS / process state. **Every piece of state has a death ru
   for that chat OBJECT or dropped (a reload or a closed chat makes a new
   one). A chat left before it loads stays unread. Without `chats=list` the
   server answers in full, as before (older app copies, a rollback). Journeys:
-  lightreload.mjs, lightreload2.mjs.
+  lightreload.mjs, lightreload2.mjs. **Since store and forward (4b,
+  2026-11-30)** there are no summaries: the history is on the phone, and
+  every chat in a page comes with only what WAITS for this phone (at most
+  its box) — kept, then confirmed. A chat loads when opened (or written
+  to) only when that happens before its page of the list came.
 - Conversations are created on **first message**, not on opening a chat window
   (no empty-chat rows — bug found and fixed in the mock, applies to backend too),
   or at **ride start** (2026-10-23), empty, so the ride's own chat is a
@@ -2574,27 +2580,80 @@ again from the first page. No ceiling on how many chats you're in (owner:
 the per-account limits already bound memory; paging bounds each reload;
 spam is the block button's job).
 
-**"Read up to" on the server too.** The 💬 badge counts unread messages,
-and chats not loaded yet must count. The app keeps its per-chat bookmark
-([time, id] of their newest message you've seen — HoodReadStore) and now
-sends it (`read` on the user channel) as you read. The server keeps it in
-memory beside the chat (`:chat_reads`, deleted with it; only one of the
-PARTNER's messages in that chat; never moves back — Chat.mark_read). Each
-chat in a page carries yours (`read`); `unread_rest` counts their messages
-past it in each chat after the page that has any (`unread_more`: their
-sum). A new message in a chat not loaded yet makes it a chat "not loaded"
-(its earlier messages come when it's opened), and its count moves over
-from `unread_rest` — read, it's gone with it (owner asked "it's
-accurate?", 2026-11-14: it wasn't — such a chat opened with only the new
-message, and its old unread stayed in the total). `read_known` says whether the
-account has one anywhere — then a phone with no bookmarks of its own (a
-new phone) starts from the server's, not the first run's "everything
-read". The phone's and the server's are merged, the later per chat
-(HoodReadStore.merge). Tests: ChatPagingTest (15), readstore.test.mjs;
-journey `chatpages` (35 chats: 30 + 5 on scroll, the badge 35 throughout;
-the server's bookmark counted on a phone without its own; a chat not loaded
-writes again: its whole history, the badge right before and after reading,
-and after the older chats load).
+**"Read up to" — this phone's only (since 4b, 2026-11-30).** The 💬
+badge counts unread messages, and chats not loaded yet must count. The
+app keeps its per-chat bookmark ([time, id] of their newest message
+you've seen — HoodReadStore); the server kept one too, from 2026-11-14,
+only for this count — removed with store and forward (owner, 2026-11-30:
+no read receipts exist, nobody else ever saw it). Now each page carries
+`rest`: every chat after it, `[partner id, since, waiting ids]`, and the
+phone counts each one's unread itself — its own copy past its bookmark,
+plus what still waits that it doesn't have (by id: never twice). No
+bookmark (a new phone, cleared storage) = all unread: it's only what
+waited, never seen here. A new message in a chat not loaded yet makes it a
+chat "not loaded" — loaded at once, in the background (it's kept and
+confirmed then) — and its count moves over. (`unread_rest`/`unread_more`
+stay in the answer for app copies from before; the "read" event is
+answered ok, nothing kept, for one release.) Tests: ChatPagingTest,
+readstore.test.mjs; journeys `chatpages`, `readmarkpages`.
+
+## Chat: store and forward (4b, owner 2026-11-21/30, BUILT)
+
+The server keeps a chat message only until the RECIPIENT's phone says it
+has it; the history lives on the phones. WhatsApp/Signal's model — and the
+same rule XMPP stream management (XEP-0198) and Signal's queue use: a
+message is deleted on the receiver's acknowledgement, never on the push
+alone (a connection can look open after the phone is gone).
+
+- **On the server** (`Hoodride.Chat`): `:chat_messages` holds only what
+  waits. The phone saves what it's given, THEN says `got` on its user
+  channel — `{chats: [{peer, ids}]}`, up to 30 chats × 20 ids in one push
+  (one per chat spent the account's 30-event burst at a reload) →
+  `Chat.delivered/3`, under the pair's lock; only the recipient's word
+  frees a message. Until then it comes again with every reload.
+- **Limits** (`Hoodride.Limits`): per chat, per sender, at most 20 messages
+  and 6 KB waiting (`chat_history`, `chat_history_bytes`) — the next is
+  refused `full` ("{name} hasn't received your earlier messages yet — try
+  again later"), never an older one dropped. All chats together: 100 MB
+  (`chat_waiting_bytes`) = the table's own memory + the waiting texts'
+  bytes, counted as they come and go (a text over 64 bytes lives outside
+  the table — its size alone missed it) and counted again at each repair
+  pass. Past it, a message to someone NOT connected is refused `busy`
+  ("Message didn't send — try again"); to someone connected it still goes.
+- **Where a chat begins** (`:chat_since`, `Chat.since/2`): its first
+  message's id, or an id taken when a ride's chat opens (`Chat.open/2`,
+  under the pair's lock). Every message of the chat has an id at least
+  this; what a phone kept from before it is an ENDED chat's (it ended while
+  the phone was away, and the same two started again) — never shown in the
+  new one. Sent as `since` with each chat.
+- **Each sender's newest id** (`:chat_newest`): where a ride request's note
+  sits among the messages (`newest_id/2`) and whether someone wrote after
+  it (`sent_after?/3`) — the messages themselves leave once confirmed.
+- **On the phone** (`priv/static/chatstore.js`, HoodChatStore): per account
+  and chat (`hoodride_chat_<account>_<partner>`), the newest 20 — id, time,
+  whose, text; no names or photos. A reload merges what waited into it
+  (by id, from `since` on). Deleted when the chat ends (told, or not in a
+  reload's list — its page plus `rest`), at sign-out and at account
+  deletion; at most 300 chats kept. Storage blocked or full: nothing kept,
+  nothing breaks. A new phone (or cleared storage) has only what waits.
+- **A server restart ends every chat** (as before) — and with it each
+  phone's copy, at its next reload.
+- **Old app pages (one release).** The protocol went 3 → 4
+  (`WorldChannel @protocol`); today's app joins its user channel with
+  `{v: 4}`, saved on that connection as `acks` (`socket.assigns`,
+  `UserChannel`). A page from before — left open across the deploy: an
+  online driver's isn't reloaded for him — joins without it and never
+  says `got`: what waited at its join, and each message pushed to it,
+  count delivered 30 s later (`old_page_ack_ms`; long enough for its own
+  reload to have read them) — else whoever wrote to it was stuck at 20 and
+  told it hadn't received them. It keeps no history itself, so until its
+  user taps "Update available", a reconnect shows only what came in the
+  last ~30 s. Today's app never gets the timer. **To remove next release,
+  with the `read` no-op.**
+- Tests: ChatWaitingTest, LightReloadTest, ChatPagingTest,
+  chatstore.test.mjs; journeys `chatstore` (kept, confirmed, merged once;
+  a reply lost to a reconnect; a full box; ended here, away, past the
+  first page; a restart; sign-out), `msglimit`.
 
 ## Browser journeys (2026-10-30, BUILT)
 

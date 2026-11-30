@@ -30,6 +30,8 @@ defmodule Hoodride.LimitsTest do
     "batch" =>
       "hex-count notes an announcer takes together in one pass, merged per hex (Hoodride.AggAnnouncer)",
     "ns_per_ms" => "a unit",
+    "emoji_max_pieces" =>
+      "the longest real emoji, in code points (Emoji 18.0): a fact of Unicode the counter follows, not a limit on anyone (Hoodride.MsgCount)",
     "accept_wait_ms" =>
       "a rider's Cancel waits this long for an Accept already at work to finish (Hoodride.Requests)",
     "check_every" => "how often a ride looks for abandonment",

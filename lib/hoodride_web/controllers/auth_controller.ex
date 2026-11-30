@@ -635,10 +635,13 @@ defmodule HoodrideWeb.AuthController do
   # the database can't answer: 503, which the app retries (HoodBoot), never
   # a state with people missing.
   #
-  # Light reload (owner, 2026-11-08): `chats=list` (exactly) — each chat as
-  # a summary (Hoodride.Chat.summary/2: no texts), and `open_peer=<id>` the
-  # one chat on screen in full, so a reconnect keeps its place. Without it:
-  # every chat in full, as before (older app copies).
+  # Light reload (owner, 2026-11-08): `chats=list` (exactly) — the chat
+  # list in pages. Each chat with what WAITS for me there (store and forward,
+  # 4b: the history is on the phones — what waits is at most a chat's box,
+  # and comes at once, to be confirmed: "got") and `since`, where it begins
+  # (Hoodride.Chat.since/2). `open_peer=<id>`: that chat on the first page
+  # whatever its age. Without `chats=list`: every chat, no pages (older app
+  # copies).
   def state(conn, params) do
     # the app is in use: a week-old sign-in is replaced, the cookie renewed.
     # Never stored by a browser or a proxy (chats, a ride, who you are).
@@ -669,13 +672,13 @@ defmodule HoodrideWeb.AuthController do
             # (and gets no connection token until then)
             terms_agreed: terms_agreed,
             ride: ride_state(ride, u.id, people),
-            conversations: conversation_state(convos, people, wanted, u.id),
+            conversations: conversation_state(convos, people),
             # the chat list in pages (owner, 2026-11-14): where the next
             # starts (GET /api/chats?before=), and the unread in the rest
             more: cursor_text(page.more),
             unread_more: page.unread_rest |> Map.values() |> Enum.sum(),
             unread_rest: page.unread_rest,
-            read_known: page.read_known,
+            rest: page.rest,
             open_request: open_request_state(open, people),
             pending_requests: pending_request_state(pending, people, u.id),
             # live map presence, so a reload RESUMES a raised hand or an
@@ -770,7 +773,7 @@ defmodule HoodrideWeb.AuthController do
       conversations: Hoodride.Chat.conversations_for(user_id),
       more: nil,
       unread_rest: %{},
-      read_known: false
+      rest: []
     }
 
   defp chat_page(user_id, {:list, open}),
@@ -798,28 +801,18 @@ defmodule HoodrideWeb.AuthController do
 
   defp cursor_of(_), do: nil
 
-  # a summary, unless it's the full answer or the chat on screen
-  defp summary?(:full, _peer_id), do: false
-  defp summary?({:list, open}, peer_id), do: open != Integer.to_string(peer_id)
-
-  defp conversation_state(convos, people, wanted, user_id) do
+  defp conversation_state(convos, people) do
     for c <- convos, peer = people[c.peer_id], peer != nil do
       # the partner's latest block, if they shared one (not driving) — with
       # its age on the server's clock (ARCHITECTURE.md "Distances")
-      base = %{
+      %{
         peer: person(peer),
         last_activity: c.last_activity,
+        since: c.since,
         peer_spot: c.peer_spot,
-        # my "read up to" here, kept on the server (Hoodride.Chat.mark_read)
-        read: Map.get(c, :read)
+        # (what waits for me: the rest is on my phone — 4b)
+        messages: c.messages
       }
-
-      if summary?(wanted, c.peer_id) do
-        s = Hoodride.Chat.summary(c, user_id)
-        Map.merge(base, %{last: s.last, theirs: s.theirs})
-      else
-        Map.put(base, :messages, c.messages)
-      end
     end
   end
 
@@ -843,10 +836,12 @@ defmodule HoodrideWeb.AuthController do
 
           true ->
             case Hoodride.Chat.conversation_messages(user.id, params["peer"]) do
-              # (with the server's "read up to": a phone with no mark of its
-              # own counted every kept message unread — review, 2026-11-20)
+              # (what waits for me there: the rest is on my phone — 4b)
               {:ok, messages} ->
-                json(conn, %{messages: messages, read: chat_read(user.id, params["peer"])})
+                json(conn, %{
+                  messages: messages,
+                  since: Hoodride.Chat.since(user.id, String.to_integer(params["peer"]))
+                })
 
               :none ->
                 conn |> put_status(404) |> json(%{error: "none"})
@@ -855,18 +850,9 @@ defmodule HoodrideWeb.AuthController do
     end
   end
 
-  # this person's "read up to" in their chat with `peer` (its id as text —
-  # conversation_messages has just found it theirs)
-  defp chat_read(user_id, peer) do
-    case Integer.parse(peer) do
-      {id, ""} -> Hoodride.Chat.read_of(user_id, Hoodride.Chat.pair_key(user_id, id))
-      _ -> nil
-    end
-  end
-
   # GET /api/chats?before=<cursor> — the chat list's next page (owner,
-  # 2026-11-14): older chats as the list is scrolled, as summaries. The
-  # same budget and checks as /api/chat.
+  # 2026-11-14): older chats as the list is scrolled — each with what waits
+  # there, as the first page's. The same budget and checks as /api/chat.
   def chats(conn, params) do
     conn = put_resp_header(conn, "cache-control", "no-store")
 
@@ -878,11 +864,11 @@ defmodule HoodrideWeb.AuthController do
       case Accounts.profiles(Enum.map(page.conversations, & &1.peer_id)) do
         {:ok, people} ->
           json(conn, %{
-            conversations: conversation_state(page.conversations, people, {:list, nil}, user.id),
+            conversations: conversation_state(page.conversations, people),
             more: cursor_text(page.more),
             unread_more: page.unread_rest |> Map.values() |> Enum.sum(),
             unread_rest: page.unread_rest,
-            read_known: page.read_known,
+            rest: page.rest,
             now: System.system_time(:millisecond)
           })
 

@@ -91,7 +91,10 @@ defmodule HoodrideWeb.WorldChannel do
   # code against messages it can't read. Bump BOTH when a payload changes.
   # 2: cars travel as {id, cell, spot}; names only via reveal.
   # 3: map updates may arrive as one "batch" (see :map_batch_ms below).
-  @protocol 3
+  # 4: store and forward (chat 4b): the app confirms each message ("got"),
+  #    and says so on its user channel's join ({"v": 4}) — an older one
+  #    has what's pushed to it counted delivered (UserChannel handle_out).
+  @protocol 4
   def protocol, do: @protocol
 
   # a socket that lost the session is refused first (HoodrideWeb.SessionGate);

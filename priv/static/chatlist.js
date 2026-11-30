@@ -6,9 +6,10 @@
 // its last message came — "now", "2m", "1h" — redrawn as time passes.
 // Relative, not a clock time: Hood Ride's chats are short-lived.
 (function (root, factory) {
-  if (typeof module === "object" && module.exports) module.exports = factory();
-  else root.HoodChatList = factory();
-})(typeof self !== "undefined" ? self : this, function () {
+  // (the message box counts with HoodMsgCount — msgcount.js, loaded first)
+  if (typeof module === "object" && module.exports) module.exports = factory(require("./msgcount.js"));
+  else root.HoodChatList = factory(root.HoodMsgCount);
+})(typeof self !== "undefined" ? self : this, function (MsgCount) {
   // the words in the reader's language (i18n.js): HoodI18n in the page,
   // the file itself in the Node tests
   const I18n = typeof HoodI18n !== "undefined" ? HoodI18n : require("./i18n.js");
@@ -49,36 +50,45 @@
     return serverSeconds * 1000 - skewMs;
   }
 
-  // ── the message box's limit (2026-10-29). Counted as people see
-  // characters (👨‍👩‍👧‍👦 is one — the browser's maxlength counted 11), and a
-  // WARNING, never a cut: GOV.UK and the Scottish Government design systems
-  // ("non-destructive… a warning instead of losing any of it"). The counter
-  // shows from 80% (GOV.UK's threshold option). The server's own limits
-  // (UserChannel) are looser on purpose: phones and server can run
-  // different Unicode versions, which count some conjuncts differently.
-  const MAX_CHARS = 500;
-  const COUNT_FROM = 400;
+  // ── the message box's limit. A WARNING, never a cut: GOV.UK and the
+  // Scottish Government design systems ("non-destructive… a warning instead
+  // of losing any of it"). The counter shows from 80% (GOV.UK's threshold
+  // option).
+  //   - 160, counted as X counts a post (owner, 2026-11-22 — HoodMsgCount:
+  //     a letter 1, CJK and the rest 2, an emoji 2 however many pieces). An
+  //     SMS's length: an address and directions fit.
+  //   - 640 bytes, the server's own cap (Hoodride.Limits message_bytes): 160
+  //     of the heaviest letters weighing 1 are 480, 80 of the rest 320 — but
+  //     a message stuffed with heavy emoji (a family is 25 bytes) can weigh
+  //     160 and carry kilobytes; past 640 it's "too long" here too, never a
+  //     count that says it fits and then the server refusing it.
+  // The server counts the same way with the same rules (Hoodride.MsgCount).
+  const MAX_CHARS = 160;
+  const COUNT_FROM = 128;
+  const MAX_BYTES = 640;
 
-  let splitter = null; // { Seg, s }: made once, not per keystroke
-
-  // Seg: Intl.Segmenter, or null for browsers without it (before 2021;
-  // tests pass null) — then code points: a glued emoji counts as its
-  // pieces, stricter, never looser
-  function count(text, Seg = typeof Intl !== "undefined" ? Intl.Segmenter : null) {
-    if (!Seg) return [...text].length;
-    if (!splitter || splitter.Seg !== Seg) splitter = { Seg, s: new Seg(undefined, { granularity: "grapheme" }) };
-    return [...splitter.s.segment(text)].length;
+  function count(text) {
+    return MsgCount.count(text);
   }
 
-  // n characters → { show, over, text }
-  function limit(n) {
+  // UTF-8 bytes, as the server counts them
+  function bytes(text) {
+    return new TextEncoder().encode(String(text)).length;
+  }
+
+  // n characters (and its bytes, if known) → { show, over, text }
+  function limit(n, size = 0) {
+    if (size > MAX_BYTES) return { show: true, over: true, text: t("Too long — shorten your message to send") };
     const over = n > MAX_CHARS;
     return {
       show: n >= COUNT_FROM,
       over,
       text: over
-        ? tn("{count} character too many", "{count} characters too many", n - MAX_CHARS)
-        : tn("{count} character left", "{count} characters left", MAX_CHARS - n),
+        // (no unit: the count is X's — a CJK letter or an emoji 2 — so
+        // "20 characters left" promised a Japanese user twice the room;
+        // owner, 2026-11-30)
+        ? tn("{count} too many", "{count} too many", n - MAX_CHARS)
+        : tn("{count} left", "{count} left", MAX_CHARS - n),
     };
   }
 
@@ -114,5 +124,5 @@
       .map((c) => ({ id: c.id, draft: c.draft || "" }));
   }
 
-  return { ago, newestFirst, skew, localAt, MAX_CHARS, COUNT_FROM, count, limit, unreadLabel, preview, carried };
+  return { ago, newestFirst, skew, localAt, MAX_CHARS, COUNT_FROM, MAX_BYTES, count, bytes, limit, unreadLabel, preview, carried };
 });

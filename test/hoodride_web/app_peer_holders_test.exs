@@ -31,7 +31,8 @@ defmodule HoodrideWeb.AppPeerHoldersTest do
   @not_people %{
     "realPeersById" => "the records themselves (what's being forgotten)",
     "aggData" => "map counts by hex: `p` there is a hex's count, not a person",
-    "demoBlocked" => "the demo's pretend people — never in realPeersById"
+    "demoBlocked" => "the demo's pretend people — never in realPeersById",
+    "gotWaiting" => "message ids to confirm (\"got\"), by the person's id — no person held"
   }
 
   defp in_use_body do

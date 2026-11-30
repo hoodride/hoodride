@@ -95,34 +95,7 @@ await journey("chatolder2: a page-2 chat opened early counted once; a reload nev
   check(abe.errors.length === 0, "no page errors", abe.errors);
   await abe.close();
 
-  // (review, 2026-11-20) a chat's messages came without the server's "read
-  // up to": loaded off screen on a phone with none of its own marks, every
-  // kept message counted unread
-  step("Bea: a page-2 chat read up to its first message, then a second; another phone (no marks of its own) opens it from a card, leaves before it loads: 1 unread, not 2");
-  const { p: bea, id: beaId } = await crowded(browser, "BT-Ol2Bea", 35);
-  await scrollList(bea);
-  await bea.waitFor(`chats.size === 35 && !olderLoading`, "all 35 loaded", 10000);
-  const b = await bea.eval(`[...realPeersById.values()].find((p) => p.name === "BT-C1").id`);
-  await bea.eval(`openChat(realPeersById.get(${b})), true`);
-  await bea.waitFor(`chats.get(realPeersById.get(${b})).unread === 0 && !!chats.get(realPeersById.get(${b})).serverRead`, "read, the server told");
-  await bea.eval(`closeChat(), true`);
-  await server(`crowd_says 1 ${beaId} second`);
-  // (30 others write after it — a second later: a chat's time is in whole
-  // seconds — back past page 1)
-  await new Promise((r) => setTimeout(r, 1100));
-  for (let i = 2; i <= 31; i++) await server(`crowd_says ${i} ${beaId} bump`);
-  await bea.eval(`HoodReadStore.forget(window.localStorage, state.realUser.id), softReload(), true`);
-  await bea.waitFor(`hydrated && !reloading && chats.size === 30`, "reloaded: page 1 only");
-  check(!(await bea.eval(`chats.has(realPeersById.get(${b}))`)) && (await bea.eval(`unreadRest.get(${b})`)) === 1, "that chat: past the page, 1 unread (the server count)", await bea.eval(`[chats.has(realPeersById.get(${b})), unreadRest.get(${b}), [...chats.keys()].map((p) => p.name).slice(25)]`));
-  const beaHeld = await bea.holdResponses("*/api/chat?peer=*");
-  await bea.eval(`openChat(ensurePeer({ id: ${b}, name: "BT-C1" })), true`);
-  await bea.waitFor(`chats.has(realPeersById.get(${b})) && chats.get(realPeersById.get(${b})).unread === 1`, "opened, its 1 taken over");
-  await bea.eval(`closeChat(), true`);
-  await beaHeld.release();
-  await bea.waitFor(`chats.get(realPeersById.get(${b})).loaded === true`, "its messages arrived (off screen)", 15000);
-  await scrollList(bea);
-  await bea.waitFor(`chats.size === 35 && !olderLoading`, "page 2 arrived", 10000);
-  await bea.eval(`applyReadState(), true`);
-  check((await bea.eval(`chats.get(realPeersById.get(${b})).unread`)) === 1, "1 unread — the server's read mark kept, not every kept message", await bea.eval(`chats.get(realPeersById.get(${b})).unread`));
-  check(bea.errors.length === 0, "no page errors", bea.errors);
+  // (Bea — a chat's messages loaded without the server's "read up to" — went
+  // with that mark: store and forward, 4b, owner 2026-11-30. What's read is
+  // this phone's alone; the history with it)
 });

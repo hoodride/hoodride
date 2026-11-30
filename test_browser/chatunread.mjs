@@ -142,7 +142,6 @@ await journey("chatunread: a chat ended while not loaded — its unread leaves t
   step("…an older chat READ, then past the page again after a reload (no unread): it ends — the count unchanged");
   await tom.eval(`openChat(realPeersById.get(${left[2]})), true`);
   await tom.waitFor(`chats.get(realPeersById.get(${left[2]})).loaded === true && chats.get(realPeersById.get(${left[2]})).unread === 0`, "read");
-  await tom.waitFor(`!!chats.get(realPeersById.get(${left[2]})).serverRead`, "the server told");
   await tom.eval(`closeChat(), true`);
   await tom.eval(`softReload(), true`);
   await tom.waitFor(`hydrated && !reloading && !chats.has(realPeersById.get(${left[2]}))`, "past the page again");

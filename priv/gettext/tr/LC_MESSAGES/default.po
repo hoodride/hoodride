@@ -789,6 +789,10 @@ msgstr "Bu sayfa mevcut değil."
 msgid "Too late — the request was withdrawn"
 msgstr "Çok geç: istek geri çekildi"
 
+#: priv/static/app.js, priv/static/chatlist.js
+msgid "Too long — shorten your message to send"
+msgstr "Mesaj çok uzun: göndermek için mesajını kısalt"
+
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/app.js
 msgid "Try again"
 msgstr "Tekrar dene"
@@ -1116,22 +1120,10 @@ msgstr[0] "Burada {count} araç"
 msgstr[1] "Burada {count} araç"
 
 #: priv/static/chatlist.js
-msgid "{count} character left"
-msgid_plural "{count} characters left"
-msgstr[0] "{count} karakter kaldı"
-msgstr[1] "{count} karakter kaldı"
-
-#: priv/static/chatlist.js
-msgid "{count} character too many"
-msgid_plural "{count} characters too many"
-msgstr[0] "{count} karakter fazla"
-msgstr[1] "{count} karakter fazla"
-
-#: priv/static/app.js
-msgid "{count} character too many — shorten your message to send"
-msgid_plural "{count} characters too many — shorten your message to send"
-msgstr[0] "{count} karakter fazla — göndermek için mesajını kısalt"
-msgstr[1] "{count} karakter fazla — göndermek için mesajını kısalt"
+msgid "{count} left"
+msgid_plural "{count} left"
+msgstr[0] "{count} kaldı"
+msgstr[1] "{count} kaldı"
 
 #: priv/static/app.js
 msgid "{count} person here"
@@ -1144,6 +1136,18 @@ msgid "{count} person needs a ride here"
 msgid_plural "{count} people need a ride here"
 msgstr[0] "Burada {count} kişi araç arıyor"
 msgstr[1] "Burada {count} kişi araç arıyor"
+
+#: priv/static/chatlist.js
+msgid "{count} too many"
+msgid_plural "{count} too many"
+msgstr[0] "{count} fazla"
+msgstr[1] "{count} fazla"
+
+#: priv/static/app.js
+msgid "{count} too many — shorten your message to send"
+msgid_plural "{count} too many — shorten your message to send"
+msgstr[0] "{count} fazla — göndermek için mesajını kısalt"
+msgstr[1] "{count} fazla — göndermek için mesajını kısalt"
 
 #: priv/static/distance.js
 msgid "{distance} away"
@@ -1161,6 +1165,10 @@ msgstr "{name} sohbeti bitirdi"
 #: priv/static/app.js
 msgid "{name} has arrived"
 msgstr "{name} geldi"
+
+#: priv/static/app.js
+msgid "{name} hasn't received your earlier messages yet — try again later"
+msgstr "{name} önceki mesajlarını henüz almadı. Daha sonra tekrar dene"
 
 #: priv/static/app.js
 msgid "{name} is on a ride right now"

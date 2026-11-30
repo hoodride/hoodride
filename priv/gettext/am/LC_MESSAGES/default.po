@@ -789,6 +789,10 @@ msgstr "ይህ ገጽ የለም።"
 msgid "Too late — the request was withdrawn"
 msgstr "ዘግይቷል — ጥያቄው ተሰርዟል"
 
+#: priv/static/app.js, priv/static/chatlist.js
+msgid "Too long — shorten your message to send"
+msgstr "መልእክቱ በጣም ረጅም ነው — ለመላክ መልእክትዎን ያሳጥሩ"
+
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/app.js
 msgid "Try again"
 msgstr "እንደገና ይሞክሩ"
@@ -1116,22 +1120,10 @@ msgstr[0] "እዚህ {count} መኪና"
 msgstr[1] "እዚህ {count} መኪኖች"
 
 #: priv/static/chatlist.js
-msgid "{count} character left"
-msgid_plural "{count} characters left"
-msgstr[0] "{count} ቁምፊ ቀርቷል"
-msgstr[1] "{count} ቁምፊዎች ቀርተዋል"
-
-#: priv/static/chatlist.js
-msgid "{count} character too many"
-msgid_plural "{count} characters too many"
-msgstr[0] "{count} ቁምፊ በልጧል"
-msgstr[1] "{count} ቁምፊዎች በልጠዋል"
-
-#: priv/static/app.js
-msgid "{count} character too many — shorten your message to send"
-msgid_plural "{count} characters too many — shorten your message to send"
-msgstr[0] "{count} ቁምፊ በልጧል — ለመላክ መልእክትዎን ያሳጥሩ"
-msgstr[1] "{count} ቁምፊዎች በልጠዋል — ለመላክ መልእክትዎን ያሳጥሩ"
+msgid "{count} left"
+msgid_plural "{count} left"
+msgstr[0] "{count} ቀርቷል"
+msgstr[1] "{count} ቀርቷል"
 
 #: priv/static/app.js
 msgid "{count} person here"
@@ -1144,6 +1136,18 @@ msgid "{count} person needs a ride here"
 msgid_plural "{count} people need a ride here"
 msgstr[0] "እዚህ {count} ሰው ጉዞ ይፈልጋል"
 msgstr[1] "እዚህ {count} ሰዎች ጉዞ ይፈልጋሉ"
+
+#: priv/static/chatlist.js
+msgid "{count} too many"
+msgid_plural "{count} too many"
+msgstr[0] "{count} በልጧል"
+msgstr[1] "{count} በልጧል"
+
+#: priv/static/app.js
+msgid "{count} too many — shorten your message to send"
+msgid_plural "{count} too many — shorten your message to send"
+msgstr[0] "{count} በልጧል — ለመላክ መልእክትዎን ያሳጥሩ"
+msgstr[1] "{count} በልጧል — ለመላክ መልእክትዎን ያሳጥሩ"
 
 #: priv/static/distance.js
 msgid "{distance} away"
@@ -1161,6 +1165,10 @@ msgstr "{name} ቻቱን ጨርሰዋል"
 #: priv/static/app.js
 msgid "{name} has arrived"
 msgstr "{name} ደርሰዋል"
+
+#: priv/static/app.js
+msgid "{name} hasn't received your earlier messages yet — try again later"
+msgstr "{name} ቀደም ብለው የላኩትን መልእክቶች ገና አልተቀበሉም — ቆየት ብለው ይሞክሩ"
 
 #: priv/static/app.js
 msgid "{name} is on a ride right now"

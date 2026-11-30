@@ -101,7 +101,6 @@ await journey("chatolder: chats older than the pages loaded — opened early, a 
   const c1 = await quinn.eval(`[...realPeersById.values()].find((p) => p.name === "BT-C1").id`);
   await quinn.eval(`closeChat(), openChat(realPeersById.get(${c1})), true`);
   await quinn.waitFor(`chats.get(realPeersById.get(${c1})).loaded === true && chats.get(realPeersById.get(${c1})).unread === 0`, "BT-C1 read");
-  await quinn.waitFor(`!!chats.get(realPeersById.get(${c1})).serverRead`, "the server told");
   await quinn.eval(`closeChat(), true`);
   await quinn.eval(`softReload(), true`);
   await quinn.waitFor(`hydrated && !reloading && chats.size === 30 && !chats.has(realPeersById.get(${c1})) && !unreadRest.has(${c1})`, "BT-C1 past the page again, nothing counted for it");

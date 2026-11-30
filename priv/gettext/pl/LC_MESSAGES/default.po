@@ -789,6 +789,10 @@ msgstr "Ta strona nie istnieje."
 msgid "Too late — the request was withdrawn"
 msgstr "Za późno: prośba została wycofana"
 
+#: priv/static/app.js, priv/static/chatlist.js
+msgid "Too long — shorten your message to send"
+msgstr "Wiadomość jest za długa: skróć wiadomość, aby ją wysłać"
+
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/app.js
 msgid "Try again"
 msgstr "Spróbuj ponownie"
@@ -1118,25 +1122,11 @@ msgstr[1] "{count} samochody tutaj"
 msgstr[2] "{count} samochodów tutaj"
 
 #: priv/static/chatlist.js
-msgid "{count} character left"
-msgid_plural "{count} characters left"
-msgstr[0] "Pozostał {count} znak"
-msgstr[1] "Pozostały {count} znaki"
-msgstr[2] "Pozostało {count} znaków"
-
-#: priv/static/chatlist.js
-msgid "{count} character too many"
-msgid_plural "{count} characters too many"
-msgstr[0] "{count} znak za dużo"
-msgstr[1] "{count} znaki za dużo"
-msgstr[2] "{count} znaków za dużo"
-
-#: priv/static/app.js
-msgid "{count} character too many — shorten your message to send"
-msgid_plural "{count} characters too many — shorten your message to send"
-msgstr[0] "{count} znak za dużo — skróć wiadomość, aby ją wysłać"
-msgstr[1] "{count} znaki za dużo — skróć wiadomość, aby ją wysłać"
-msgstr[2] "{count} znaków za dużo — skróć wiadomość, aby ją wysłać"
+msgid "{count} left"
+msgid_plural "{count} left"
+msgstr[0] "Zostało: {count}"
+msgstr[1] "Zostało: {count}"
+msgstr[2] "Zostało: {count}"
 
 #: priv/static/app.js
 msgid "{count} person here"
@@ -1151,6 +1141,20 @@ msgid_plural "{count} people need a ride here"
 msgstr[0] "{count} osoba potrzebuje tu przejazdu"
 msgstr[1] "{count} osoby potrzebują tu przejazdu"
 msgstr[2] "{count} osób potrzebuje tu przejazdu"
+
+#: priv/static/chatlist.js
+msgid "{count} too many"
+msgid_plural "{count} too many"
+msgstr[0] "Za dużo o {count}"
+msgstr[1] "Za dużo o {count}"
+msgstr[2] "Za dużo o {count}"
+
+#: priv/static/app.js
+msgid "{count} too many — shorten your message to send"
+msgid_plural "{count} too many — shorten your message to send"
+msgstr[0] "Za dużo o {count} — skróć wiadomość, aby ją wysłać"
+msgstr[1] "Za dużo o {count} — skróć wiadomość, aby ją wysłać"
+msgstr[2] "Za dużo o {count} — skróć wiadomość, aby ją wysłać"
 
 #: priv/static/distance.js
 msgid "{distance} away"
@@ -1168,6 +1172,10 @@ msgstr "{name} zakończył(a) czat"
 #: priv/static/app.js
 msgid "{name} has arrived"
 msgstr "{name} jest na miejscu"
+
+#: priv/static/app.js
+msgid "{name} hasn't received your earlier messages yet — try again later"
+msgstr "{name} nie dostał(a) jeszcze Twoich wcześniejszych wiadomości. Spróbuj później"
 
 #: priv/static/app.js
 msgid "{name} is on a ride right now"
