@@ -365,8 +365,6 @@ defmodule Hoodride.WarmStartTest do
   # (each load's own number — Hoodride.SessionTokens/Blocks read_loaded —
   # differs from load to load by design: who's loaded is what must match)
   defp without_load_number(:session_token_loaded, {id, _n}), do: {id}
-  # (blocks: the list itself must match; when it was loaded differs)
-  defp without_load_number(:block_loaded, {id, list, _at}), do: {id, list}
   defp without_load_number(_t, row), do: row
 
   describe "preloaded = read on demand (never a different answer)" do
@@ -615,6 +613,9 @@ defmodule Hoodride.WarmStartTest do
       [a, b] = [user("ws-sfb-a"), user("ws-sfb-b")]
       :ok = Blocks.block(a.id, b.id)
       restart()
+      # (b around — just left, in the grace: kept in memory once read; someone
+      # not around is read for each check alone, never kept — 2026-11-29)
+      :ets.insert(:geo_presence, {b.id, :grace, System.monotonic_time(:second)})
 
       {res, n} =
         reads("blocks", fn ->

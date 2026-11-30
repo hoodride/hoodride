@@ -3218,14 +3218,15 @@ here say the rest.
   lock too, so a block can't fall between a load's read and its write.
 - **Packed, own lists only (feature #4a, owner 2026-11-27):** memory holds
   one row per person, `{id, <<the ids THEY blocked, sorted, 8 bytes
-  each>>, loaded_at}`, found by binary search. "Did either block the
-  other?" = b in a's list or a in b's — both loaded first. The rows naming
+  each>>}`, found by binary search. "Did either block the other?" = b in
+  a's list or a in b's — a's loaded first (the one asking is around). The rows naming
   someone are no longer read: 5,000 accounts blocking one person cost her
   nothing (before: all 5,000 came into memory each time she was in use).
   Bound: people in use × the 200 cap, ~1.6 KB each at the cap, nothing
-  for most. A row is kept through the presence grace after its load (a
-  check loads the other person too — in a restart's burst, maybe not in
-  yet: dropping them early read them twice). Each block gets a time of its
+  for most. Only people AROUND are kept (self-review, 2026-11-29): the
+  other person's list, if they're not around, is read for that check
+  alone — 1,000 made-up ids messaged left a row each before (memory an
+  attacker drives). Each block gets a time of its
   own among the blocker's (never a tie — the Blocked list is newest first
   without the row number). The server takes connections without a cap of
   its own (Bandit/ThousandIsland defaults, ~1.6 M): the bound in

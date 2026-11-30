@@ -107,7 +107,7 @@ defmodule Hoodride.SweeperMemoryTest do
     for id <- 1..n do
       :ets.insert(:geo_presence, {id, :online, now})
       :ets.insert(:session_token_loaded, {id, 0})
-      :ets.insert(:block_loaded, {id, <<>>, now})
+      :ets.insert(:block_loaded, {id, <<>>})
       # what's kept about each sign-in, beside it (links, fresh): their
       # tokens still there, so nothing to forget
       h = <<id::256>>
@@ -145,16 +145,12 @@ defmodule Hoodride.SweeperMemoryTest do
     n = 4_000
     :ok = Hoodride.Blocks.reset_memory()
 
-    long_ago =
-      System.monotonic_time(:second) - div(Hoodride.Limits.presence_grace_ms(), 1000) - 10
-
     for id <- 1..n do
       :ets.insert(:session_token_loaded, {id, 0})
       # (a person's own blocks: one packed row — 2026-11-27)
-      # (loaded long ago: past the grace after its load)
       :ets.insert(
         :block_loaded,
-        {id, Hoodride.Blocks.pack(for k <- 1..3, do: 10_000_000 + id * 10 + k), long_ago}
+        {id, Hoodride.Blocks.pack(for k <- 1..3, do: 10_000_000 + id * 10 + k)}
       )
 
       for k <- 1..3 do

@@ -28,11 +28,6 @@ defmodule Hoodride.BlocksTest do
   # memory as after a restart: nothing loaded
   defp forget_memory, do: Blocks.reset_memory()
 
-  # the Sweeper's clock past the grace a row gets after its load (a check
-  # loads the other person too — kept that long: Hoodride.Blocks @loaded)
-  defp past_grace,
-    do: System.monotonic_time(:second) + div(Hoodride.Limits.presence_grace_ms(), 1000) + 1
-
   describe "a block" do
     test "either way: neither sees the other; nobody else is touched" do
       [ann, bob, cat] = [user("bl-ann"), user("bl-bob"), user("bl-cat")]
@@ -229,7 +224,7 @@ defmodule Hoodride.BlocksTest do
       [ann, bob] = [user("me2-ann"), user("me2-bob")]
       :ok = Blocks.block(ann.id, bob.id)
       assert Blocks.blocked?(ann.id, bob.id)
-      Blocks.sweep(past_grace())
+      Blocks.sweep()
       refute Blocks.loaded?(ann.id)
     end
 
@@ -363,7 +358,7 @@ defmodule Hoodride.BlocksTest do
 
       check = Task.async(fn -> Blocks.check(ann.id, bob.id) end)
       assert_receive {:paused, pid}, 2_000
-      Blocks.sweep(past_grace())
+      Blocks.sweep()
       refute Blocks.loaded?(ann.id)
       send(pid, :go)
       assert Task.await(check) == true, "a blocked person read as not blocked"
@@ -390,7 +385,7 @@ defmodule Hoodride.BlocksTest do
           :ok
       end)
 
-      sweep = Task.async(fn -> Blocks.sweep(past_grace()) end)
+      sweep = Task.async(fn -> Blocks.sweep() end)
       assert_receive {:dropping, pid}, 2_000
       check = Task.async(fn -> Blocks.check(ann.id, bob.id) end)
 
@@ -433,7 +428,7 @@ defmodule Hoodride.BlocksTest do
 
       check = Task.async(fn -> Blocks.check(ann.id, bob.id) end)
       assert_receive {:checked, pid}, 2_000
-      Blocks.sweep(past_grace())
+      Blocks.sweep()
       refute Blocks.loaded?(ann.id)
       send(pid, :go)
       assert_receive {:read_done, ^pid}, 2_000
@@ -709,7 +704,7 @@ defmodule Hoodride.BlocksTest do
 
     forget_memory()
     :ok = Blocks.preload(ann.id)
-    assert [{_, <<>>, _}] = :ets.lookup(:block_loaded, ann.id), "her own list: empty"
+    assert [{_, <<>>}] = :ets.lookup(:block_loaded, ann.id), "her own list: empty"
     assert :ets.info(:block_loaded, :size) == 1, "nobody else's in memory"
 
     for id <- Enum.take_random(ids, 20) do
@@ -733,10 +728,30 @@ defmodule Hoodride.BlocksTest do
     assert Blocks.unpack(list) == [10, 20, 30]
   end
 
+  # (self-review of #4a, 2026-11-29) a check reads the OTHER person's list
+  # too; kept in memory only if they're around — 1,000 made-up ids messaged
+  # or asked (each check one read) left a row each for minutes: memory an
+  # attacker drives, ~600 rows a minute an account
+  test "checks against people not around (made-up ids) keep nothing of theirs in memory" do
+    me = user("ka-me")
+    forget_memory()
+    :ok = Blocks.preload(me.id)
+
+    for i <- 1..1_000, do: refute(Blocks.blocked?(me.id, 9_000_000_000_000 + i))
+
+    assert :ets.info(:block_loaded, :size) == 1, "only my own list kept"
+
+    # (…and a block BY someone not around still counts: read, not kept)
+    other = user("ka-other")
+    Repo.insert_all("blocks", [%{blocker_id: other.id, blocked_id: me.id, inserted_at: 1}])
+    assert Blocks.blocked?(me.id, other.id)
+    refute Blocks.loaded?(other.id)
+  end
+
   # (packed lists, 2026-11-27: is `id` in `owner`'s own list in memory?)
   defp in_list?(owner, id) do
     case :ets.lookup(:block_loaded, owner) do
-      [{_, list, _}] -> Blocks.has?(list, id)
+      [{_, list}] -> Blocks.has?(list, id)
       _ -> false
     end
   end
@@ -749,7 +764,7 @@ defmodule Hoodride.BlocksTest do
     # 50,000 others' lists in memory
     :ets.insert(
       :block_loaded,
-      for(i <- 1..50_000, do: {2_000_000_000 + i, Blocks.pack([3_000_000_000 + i]), 0})
+      for(i <- 1..50_000, do: {2_000_000_000 + i, Blocks.pack([3_000_000_000 + i])})
     )
 
     {crowded, left} = delete_blocked_account("dsc2")

@@ -62,15 +62,14 @@ defmodule Hoodride.Blocks do
 
   alias Hoodride.{Repo, Throttle}
 
-  # {user_id, packed, loaded_at}: this person's OWN blocks in memory — the
-  # ids they blocked, sorted, 8 bytes each (pack/1); a row with <<>>: blocks
-  # nobody. loaded_at (the presence clock, seconds): the Sweeper keeps a row
-  # through the presence grace after its load — a check loads the OTHER
-  # person too, maybe not in yet (a restart's burst: everyone coming back),
-  # and dropping them before they joined read them twice (ReconnectBurstTest)
+  # {user_id, packed}: this person's OWN blocks in memory — the ids they
+  # blocked, sorted, 8 bytes each (pack/1); a row with <<>>: blocks nobody.
+  # Only people AROUND are kept (Hoodride.Presence.around?): a check reads
+  # the OTHER person's list too, and kept it for anyone — 1,000 made-up ids
+  # messaged left a row each (self-review, 2026-11-29: memory an attacker
+  # drives). Someone not around is read for that check alone
   @loaded :block_loaded
   @cap Hoodride.Limits.blocks_per_person()
-  @grace div(Hoodride.Limits.presence_grace_ms(), 1000)
 
   def init_table do
     # (one call per table: Hoodride.EtsTablesTest counts them)
@@ -95,18 +94,20 @@ defmodule Hoodride.Blocks do
   def check(a, b) when is_integer(a) and is_integer(b), do: check_loaded(a, b, 3)
   def check(_a, _b), do: false
 
-  # both loaded, then both lists read — each row whole, in one step. One
-  # dropped between its load and its read (the Sweeper): loaded again; three
-  # times running (never seen): :unknown — treated as blocked
+  # `a` (the one asking — around: they're connected) loaded; `b`'s list from
+  # memory, or loaded if they're around, else read for this check alone. Each
+  # row whole, in one step. One dropped between its load and its read (the
+  # Sweeper): again; three times running (never seen): :unknown — treated as
+  # blocked
   defp check_loaded(_a, _b, 0), do: :unknown
 
   defp check_loaded(a, b, tries) do
-    with :ok <- ensure(a), :ok <- ensure(b) do
+    with :ok <- ensure(a), {:ok, lb} <- other_list(b) do
       # (tests: a pause between "loaded" and the read)
       hook(:checked)
 
-      case {own(a), own(b)} do
-        {la, lb} when is_binary(la) and is_binary(lb) ->
+      case own(a) do
+        la when is_binary(la) and is_binary(lb) ->
           blocked = has?(la, b) or has?(lb, a)
           # (tests: a pause after the read)
           hook(:read_done)
@@ -120,10 +121,42 @@ defmodule Hoodride.Blocks do
     end
   end
 
+  # the other person's list: in memory; or loaded (kept) if they're around;
+  # or read once, not kept — {:ok, packed}, nil (dropped meanwhile: again),
+  # or :unavailable (the database)
+  defp other_list(b) do
+    cond do
+      loaded?(b) ->
+        {:ok, own(b)}
+
+      Hoodride.Presence.around?(b) ->
+        with :ok <- load(b), do: {:ok, own(b)}
+
+      true ->
+        read_once(b)
+    end
+  end
+
+  defp read_once(user_id) do
+    hook(:read)
+    {:ok, pack(own_ids(user_id))}
+  rescue
+    e ->
+      if Repo.down?(e) do
+        Logger.warning(
+          "blocks: couldn't read someone's from the database — treated as blocked for now"
+        )
+
+        :unavailable
+      else
+        reraise(e, __STACKTRACE__)
+      end
+  end
+
   # this person's packed list in memory, or nil: not loaded
   defp own(user_id) do
     case :ets.lookup(@loaded, user_id) do
-      [{_, list, _}] -> list
+      [{_, list}] -> list
       _ -> nil
     end
   end
@@ -156,7 +189,7 @@ defmodule Hoodride.Blocks do
         ids = own_ids(user_id)
 
         hook(:loaded)
-        :ets.insert(@loaded, {user_id, pack(ids), now_s()})
+        :ets.insert(@loaded, {user_id, pack(ids)})
         :ok
       end
     end)
@@ -192,8 +225,7 @@ defmodule Hoodride.Blocks do
           |> Repo.all()
           |> Enum.group_by(&elem(&1, 0), &elem(&1, 1))
 
-        at = now_s()
-        :ets.insert(@loaded, for(id <- ids, do: {id, pack(Map.get(by_blocker, id, [])), at}))
+        :ets.insert(@loaded, for(id <- ids, do: {id, pack(Map.get(by_blocker, id, []))}))
         :ok
     end
   end
@@ -234,13 +266,11 @@ defmodule Hoodride.Blocks do
   # this person's list, changed (≤ 200 ids, ≤ 20 changes a day): written
   # whole, only if it's in memory (not loaded: the next load reads it)
   defp put_own(user_id, fun) do
-    case :ets.lookup(@loaded, user_id) do
-      [{_, list, at}] -> :ets.insert(@loaded, {user_id, pack(fun.(unpack(list))), at})
-      _ -> :ok
+    case own(user_id) do
+      nil -> :ok
+      list -> :ets.insert(@loaded, {user_id, pack(fun.(unpack(list)))})
     end
   end
-
-  defp now_s, do: System.monotonic_time(:second)
 
   # ---------- changes ----------
 
@@ -470,13 +500,11 @@ defmodule Hoodride.Blocks do
   def sweep(now \\ System.monotonic_time(:second)) do
     # a page at a time (Hoodride.ETS.each_match) — never a copy of everyone
     # loaded (SweeperMemoryTest, 2026-11-18)
-    Hoodride.ETS.each_match(@loaded, [{{:"$1", :_, :"$2"}, [], [{{:"$1", :"$2"}}]}], fn {user_id,
-                                                                                         at} ->
+    Hoodride.ETS.each_match(@loaded, [{{:"$1", :_}, [], [:"$1"]}], fn user_id ->
       # a person whose lock is busy (a read on a slow database holds it):
       # skipped, caught next pass — waiting stalled the whole pass and every
       # step after it (independent review, 2026-11-18)
-      # (and kept through the grace after its load: see @loaded)
-      if now - at > @grace and not Hoodride.Presence.around?(user_id, now),
+      if not Hoodride.Presence.around?(user_id, now),
         do: :global.trans({{__MODULE__, user_id}, self()}, fn -> drop(user_id) end, [node()], 0)
     end)
   end
