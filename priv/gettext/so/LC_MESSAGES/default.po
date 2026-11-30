@@ -205,14 +205,6 @@ msgstr "Ku xirmaya…"
 msgid "Connection problem — retrying"
 msgstr "Cillad xiriir — mar kale ayaa la isku dayayaa"
 
-#: priv/static/rehydrate.js
-msgid "Connection reset — tap GO ONLINE to drive again"
-msgstr "Xiriirka dib ayaa loo bilaabay — taabo KHADKA GAL si aad mar kale u waddo"
-
-#: priv/static/rehydrate.js
-msgid "Connection reset — tap ✋ again if you still need a ride"
-msgstr "Xiriirka dib ayaa loo bilaabay — mar kale taabo ✋ haddii aad weli safar u baahan tahay"
-
 #: priv/static/index.html
 msgid "Continue with Facebook"
 msgstr "Ku sii wad Facebook"
@@ -873,6 +865,10 @@ msgstr "Ma arki doontaan midba midka kale, wada sheekaysigiinna iyo safar kastan
 msgid "You'll be able to see and message each other again."
 msgstr "Mar kale waad is arki kartaan oo fariimo is dirsan kartaan."
 
+#: priv/static/rehydrate.js
+msgid "You're no longer online — tap GO ONLINE to drive again"
+msgstr "Mar dambe kuma jirtid khadka — taabo KHADKA GAL si aad mar kale u waddo"
+
 #: priv/static/app.js
 msgid "You've arrived · picking up {name}"
 msgstr "Waad timid · waxaad soo qaadaysaa {name}"
@@ -924,6 +920,10 @@ msgstr "Codsigaaga safarku wuu dhammaaday — mar kale codso haddii aad weli u b
 #: priv/static/app.js
 msgid "Your rider"
 msgstr "Rakaabkaaga"
+
+#: priv/static/rehydrate.js
+msgid "Your ✋ ended — tap ✋ again if you still need a ride"
+msgstr "✋-gaagu wuu dhammaaday — mar kale taabo ✋ haddii aad weli safar u baahan tahay"
 
 #: priv/static/app.js
 msgid "Zoom in to see who's around"

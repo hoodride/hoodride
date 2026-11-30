@@ -205,14 +205,6 @@ msgstr "Pripájanie…"
 msgid "Connection problem — retrying"
 msgstr "Problém s pripojením – skúšame to znova"
 
-#: priv/static/rehydrate.js
-msgid "Connection reset — tap GO ONLINE to drive again"
-msgstr "Spojenie sa prerušilo – ťukni na PREJSŤ ONLINE a jazdi ďalej"
-
-#: priv/static/rehydrate.js
-msgid "Connection reset — tap ✋ again if you still need a ride"
-msgstr "Spojenie sa prerušilo – ak stále potrebuješ odvoz, ťukni znova na ✋"
-
 #: priv/static/index.html
 msgid "Continue with Facebook"
 msgstr "Pokračovať cez Facebook"
@@ -873,6 +865,10 @@ msgstr "Navzájom sa neuvidíte a váš chat aj prípadná jazda sa skončia."
 msgid "You'll be able to see and message each other again."
 msgstr "Znova sa uvidíte a budete si môcť písať."
 
+#: priv/static/rehydrate.js
+msgid "You're no longer online — tap GO ONLINE to drive again"
+msgstr "Už nie si online – ťukni na PREJSŤ ONLINE a jazdi ďalej"
+
 #: priv/static/app.js
 msgid "You've arrived · picking up {name}"
 msgstr "Si na mieste · vyzdvihuješ: {name}"
@@ -924,6 +920,10 @@ msgstr "Tvoja žiadosť o jazdu skončila. Ak jazdu stále potrebuješ, požiada
 #: priv/static/app.js
 msgid "Your rider"
 msgstr "Tvoj spolujazdec"
+
+#: priv/static/rehydrate.js
+msgid "Your ✋ ended — tap ✋ again if you still need a ride"
+msgstr "Tvoja ✋ už nie je aktívna – ak stále potrebuješ odvoz, ťukni znova na ✋"
 
 #: priv/static/app.js
 msgid "Zoom in to see who's around"

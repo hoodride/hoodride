@@ -205,14 +205,6 @@ msgstr "N ap konekte…"
 msgid "Connection problem — retrying"
 msgstr "Pwoblèm koneksyon — n ap eseye ankò"
 
-#: priv/static/rehydrate.js
-msgid "Connection reset — tap GO ONLINE to drive again"
-msgstr "Koneksyon an rekòmanse — peze ANTRE AN LIY pou kondui ankò"
-
-#: priv/static/rehydrate.js
-msgid "Connection reset — tap ✋ again if you still need a ride"
-msgstr "Koneksyon an rekòmanse — peze ✋ ankò si ou toujou bezwen woulib"
-
 #: priv/static/index.html
 msgid "Continue with Facebook"
 msgstr "Kontinye ak Facebook"
@@ -873,6 +865,10 @@ msgstr "Nou p ap wè youn lòt, epi chat nou ak nenpòt woulib ap fini."
 msgid "You'll be able to see and message each other again."
 msgstr "N ap ka wè youn lòt epi voye mesaj ankò."
 
+#: priv/static/rehydrate.js
+msgid "You're no longer online — tap GO ONLINE to drive again"
+msgstr "Ou pa an liy ankò — peze ANTRE AN LIY pou kondui ankò"
+
 #: priv/static/app.js
 msgid "You've arrived · picking up {name}"
 msgstr "Ou rive · w ap pran {name}"
@@ -924,6 +920,10 @@ msgstr "Demann woulib ou fini — mande ankò si ou toujou bezwen yon woulib"
 #: priv/static/app.js
 msgid "Your rider"
 msgstr "Pasaje ou"
+
+#: priv/static/rehydrate.js
+msgid "Your ✋ ended — tap ✋ again if you still need a ride"
+msgstr "✋ ou a fini — peze ✋ ankò si ou toujou bezwen woulib"
 
 #: priv/static/app.js
 msgid "Zoom in to see who's around"

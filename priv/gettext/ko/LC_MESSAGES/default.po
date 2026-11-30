@@ -205,14 +205,6 @@ msgstr "연결 중…"
 msgid "Connection problem — retrying"
 msgstr "연결에 문제가 있어요. 다시 시도하는 중"
 
-#: priv/static/rehydrate.js
-msgid "Connection reset — tap GO ONLINE to drive again"
-msgstr "연결이 재설정됐어요. 다시 운전하려면 온라인 전환을 탭하세요"
-
-#: priv/static/rehydrate.js
-msgid "Connection reset — tap ✋ again if you still need a ride"
-msgstr "연결이 재설정됐어요. 아직 차가 필요하면 ✋를 다시 탭하세요"
-
 #: priv/static/index.html
 msgid "Continue with Facebook"
 msgstr "Facebook으로 계속하기"
@@ -873,6 +865,10 @@ msgstr "서로 볼 수 없게 되고, 채팅과 진행 중인 탑승이 끝나�
 msgid "You'll be able to see and message each other again."
 msgstr "다시 서로 보고 메시지를 주고받을 수 있어요."
 
+#: priv/static/rehydrate.js
+msgid "You're no longer online — tap GO ONLINE to drive again"
+msgstr "이제 온라인 상태가 아니에요. 다시 운전하려면 온라인 전환을 탭하세요"
+
 #: priv/static/app.js
 msgid "You've arrived · picking up {name}"
 msgstr "도착했어요 · {name} 님 픽업 중"
@@ -924,6 +920,10 @@ msgstr "탑승 요청이 끝났어요. 아직 필요하면 다시 요청하세�
 #: priv/static/app.js
 msgid "Your rider"
 msgstr "내 탑승자"
+
+#: priv/static/rehydrate.js
+msgid "Your ✋ ended — tap ✋ again if you still need a ride"
+msgstr "✋가 끝났어요. 아직 차가 필요하면 ✋를 다시 탭하세요"
 
 #: priv/static/app.js
 msgid "Zoom in to see who's around"

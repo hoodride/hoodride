@@ -205,14 +205,6 @@ msgstr "Bağlanılıyor…"
 msgid "Connection problem — retrying"
 msgstr "Bağlantı sorunu. Yeniden deneniyor"
 
-#: priv/static/rehydrate.js
-msgid "Connection reset — tap GO ONLINE to drive again"
-msgstr "Bağlantı sıfırlandı. Yeniden sürücü olmak için ÇEVRİMİÇİ OL'a dokun"
-
-#: priv/static/rehydrate.js
-msgid "Connection reset — tap ✋ again if you still need a ride"
-msgstr "Bağlantı sıfırlandı. Hâlâ araç lazımsa ✋ simgesine tekrar dokun"
-
 #: priv/static/index.html
 msgid "Continue with Facebook"
 msgstr "Facebook ile devam et"
@@ -873,6 +865,10 @@ msgstr "Birbirinizi görmeyeceksiniz; sohbetiniz ve varsa yolculuk sona erecek."
 msgid "You'll be able to see and message each other again."
 msgstr "Birbirinizi yeniden görebilir ve mesajlaşabilirsiniz."
 
+#: priv/static/rehydrate.js
+msgid "You're no longer online — tap GO ONLINE to drive again"
+msgstr "Artık çevrimiçi değilsin. Yeniden sürücü olmak için ÇEVRİMİÇİ OL'a dokun"
+
 #: priv/static/app.js
 msgid "You've arrived · picking up {name}"
 msgstr "Vardın · yolcu alınıyor: {name}"
@@ -924,6 +920,10 @@ msgstr "Yolculuk isteğin sona erdi. Hâlâ yolculuğa ihtiyacın varsa tekrar i
 #: priv/static/app.js
 msgid "Your rider"
 msgstr "Yolcun"
+
+#: priv/static/rehydrate.js
+msgid "Your ✋ ended — tap ✋ again if you still need a ride"
+msgstr "✋ işaretin sona erdi. Hâlâ araç lazımsa ✋ simgesine tekrar dokun"
 
 #: priv/static/app.js
 msgid "Zoom in to see who's around"

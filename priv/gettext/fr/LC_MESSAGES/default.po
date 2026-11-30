@@ -205,14 +205,6 @@ msgstr "Connexion…"
 msgid "Connection problem — retrying"
 msgstr "Problème de connexion. Nouvelle tentative"
 
-#: priv/static/rehydrate.js
-msgid "Connection reset — tap GO ONLINE to drive again"
-msgstr "Connexion réinitialisée. Touchez PASSER EN LIGNE pour conduire à nouveau"
-
-#: priv/static/rehydrate.js
-msgid "Connection reset — tap ✋ again if you still need a ride"
-msgstr "Connexion réinitialisée. Touchez à nouveau ✋ si vous avez toujours besoin d'un trajet"
-
 #: priv/static/index.html
 msgid "Continue with Facebook"
 msgstr "Continuer avec Facebook"
@@ -873,6 +865,10 @@ msgstr "Vous ne vous verrez plus, et votre discussion et tout trajet en cours pr
 msgid "You'll be able to see and message each other again."
 msgstr "Vous pourrez de nouveau vous voir et vous écrire."
 
+#: priv/static/rehydrate.js
+msgid "You're no longer online — tap GO ONLINE to drive again"
+msgstr "Vous n'êtes plus en ligne. Touchez PASSER EN LIGNE pour conduire à nouveau"
+
 #: priv/static/app.js
 msgid "You've arrived · picking up {name}"
 msgstr "Vous y êtes · prise en charge de {name}"
@@ -924,6 +920,10 @@ msgstr "Ta demande de trajet est terminée. Redemande si tu as encore besoin d'u
 #: priv/static/app.js
 msgid "Your rider"
 msgstr "Votre passager"
+
+#: priv/static/rehydrate.js
+msgid "Your ✋ ended — tap ✋ again if you still need a ride"
+msgstr "Votre ✋ a pris fin. Touchez à nouveau ✋ si vous avez toujours besoin d'un trajet"
 
 #: priv/static/app.js
 msgid "Zoom in to see who's around"

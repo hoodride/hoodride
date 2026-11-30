@@ -205,14 +205,6 @@ msgstr "Menghubungkan…"
 msgid "Connection problem — retrying"
 msgstr "Masalah koneksi — mencoba lagi"
 
-#: priv/static/rehydrate.js
-msgid "Connection reset — tap GO ONLINE to drive again"
-msgstr "Koneksi direset — ketuk AKTIFKAN untuk mengemudi lagi"
-
-#: priv/static/rehydrate.js
-msgid "Connection reset — tap ✋ again if you still need a ride"
-msgstr "Koneksi direset — ketuk ✋ lagi jika Anda masih butuh tumpangan"
-
 #: priv/static/index.html
 msgid "Continue with Facebook"
 msgstr "Lanjutkan dengan Facebook"
@@ -873,6 +865,10 @@ msgstr "Kalian tidak akan saling melihat, dan chat kalian serta tumpangan apa pu
 msgid "You'll be able to see and message each other again."
 msgstr "Kalian akan bisa saling melihat dan mengirim pesan lagi."
 
+#: priv/static/rehydrate.js
+msgid "You're no longer online — tap GO ONLINE to drive again"
+msgstr "Anda tidak lagi aktif — ketuk AKTIFKAN untuk mengemudi lagi"
+
 #: priv/static/app.js
 msgid "You've arrived · picking up {name}"
 msgstr "Anda sudah sampai · menjemput {name}"
@@ -924,6 +920,10 @@ msgstr "Permintaan perjalananmu sudah berakhir — minta lagi kalau masih butuh 
 #: priv/static/app.js
 msgid "Your rider"
 msgstr "Penumpang Anda"
+
+#: priv/static/rehydrate.js
+msgid "Your ✋ ended — tap ✋ again if you still need a ride"
+msgstr "✋ Anda sudah berakhir — ketuk ✋ lagi jika Anda masih butuh tumpangan"
 
 #: priv/static/app.js
 msgid "Zoom in to see who's around"

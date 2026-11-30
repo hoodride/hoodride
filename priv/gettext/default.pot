@@ -202,14 +202,6 @@ msgstr ""
 msgid "Connection problem — retrying"
 msgstr ""
 
-#: priv/static/rehydrate.js
-msgid "Connection reset — tap GO ONLINE to drive again"
-msgstr ""
-
-#: priv/static/rehydrate.js
-msgid "Connection reset — tap ✋ again if you still need a ride"
-msgstr ""
-
 #: priv/static/index.html
 msgid "Continue with Facebook"
 msgstr ""
@@ -870,6 +862,10 @@ msgstr ""
 msgid "You'll be able to see and message each other again."
 msgstr ""
 
+#: priv/static/rehydrate.js
+msgid "You're no longer online — tap GO ONLINE to drive again"
+msgstr ""
+
 #: priv/static/app.js
 msgid "You've arrived · picking up {name}"
 msgstr ""
@@ -920,6 +916,10 @@ msgstr ""
 
 #: priv/static/app.js
 msgid "Your rider"
+msgstr ""
+
+#: priv/static/rehydrate.js
+msgid "Your ✋ ended — tap ✋ again if you still need a ride"
 msgstr ""
 
 #: priv/static/app.js

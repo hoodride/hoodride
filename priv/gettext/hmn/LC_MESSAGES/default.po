@@ -205,14 +205,6 @@ msgstr "Tab tom txuas…"
 msgid "Connection problem — retrying"
 msgstr "Kev txuas muaj teeb meem — tab tom sim dua"
 
-#: priv/static/rehydrate.js
-msgid "Connection reset — tap GO ONLINE to drive again"
-msgstr "Kev txuas rov pib dua — nias MUS ONLINE txhawm rau tsav dua"
-
-#: priv/static/rehydrate.js
-msgid "Connection reset — tap ✋ again if you still need a ride"
-msgstr "Kev txuas rov pib dua — nias ✋ dua yog koj tseem xav caij tsheb"
-
 #: priv/static/index.html
 msgid "Continue with Facebook"
 msgstr "Siv Facebook mus ntxiv"
@@ -873,6 +865,10 @@ msgstr "Neb yuav tsis pom ib leeg, thiab neb txoj kev sib tham thiab txhua txoj 
 msgid "You'll be able to see and message each other again."
 msgstr "Neb yuav pom thiab xa lus rau ib leeg tau dua."
 
+#: priv/static/rehydrate.js
+msgid "You're no longer online — tap GO ONLINE to drive again"
+msgstr "Koj tsis online lawm — nias MUS ONLINE txhawm rau tsav dua"
+
 #: priv/static/app.js
 msgid "You've arrived · picking up {name}"
 msgstr "Koj tuaj txog lawm · tab tom tos {name}"
@@ -924,6 +920,10 @@ msgstr "Koj daim ntawv thov caij tsheb tas lawm — thov dua yog tias koj tseem 
 #: priv/static/app.js
 msgid "Your rider"
 msgstr "Koj tus caij tsheb"
+
+#: priv/static/rehydrate.js
+msgid "Your ✋ ended — tap ✋ again if you still need a ride"
+msgstr "Koj tus ✋ tas lawm — nias ✋ dua yog koj tseem xav caij tsheb"
 
 #: priv/static/app.js
 msgid "Zoom in to see who's around"

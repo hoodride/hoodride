@@ -205,14 +205,6 @@ msgstr "Se conectează…"
 msgid "Connection problem — retrying"
 msgstr "Problemă de conexiune – reîncercăm"
 
-#: priv/static/rehydrate.js
-msgid "Connection reset — tap GO ONLINE to drive again"
-msgstr "Conexiunea s-a resetat – atinge INTRĂ ONLINE ca să conduci din nou"
-
-#: priv/static/rehydrate.js
-msgid "Connection reset — tap ✋ again if you still need a ride"
-msgstr "Conexiunea s-a resetat – atinge din nou ✋ dacă încă ai nevoie de o cursă"
-
 #: priv/static/index.html
 msgid "Continue with Facebook"
 msgstr "Continuă cu Facebook"
@@ -873,6 +865,10 @@ msgstr "Nu vă veți mai vedea, iar chatul vostru și orice cursă se vor înche
 msgid "You'll be able to see and message each other again."
 msgstr "Vă veți putea vedea și scrie din nou."
 
+#: priv/static/rehydrate.js
+msgid "You're no longer online — tap GO ONLINE to drive again"
+msgstr "Nu mai ești online – atinge INTRĂ ONLINE ca să conduci din nou"
+
 #: priv/static/app.js
 msgid "You've arrived · picking up {name}"
 msgstr "Ai ajuns · preiei: {name}"
@@ -924,6 +920,10 @@ msgstr "Cererea ta de cursă s-a încheiat. Cere din nou dacă mai ai nevoie de 
 #: priv/static/app.js
 msgid "Your rider"
 msgstr "Pasagerul tău"
+
+#: priv/static/rehydrate.js
+msgid "Your ✋ ended — tap ✋ again if you still need a ride"
+msgstr "✋-ul tău s-a încheiat – atinge din nou ✋ dacă încă ai nevoie de o cursă"
 
 #: priv/static/app.js
 msgid "Zoom in to see who's around"

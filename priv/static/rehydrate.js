@@ -52,11 +52,13 @@
     // (not "message them": after a restart the chat is gone too)
     // (what happened, never why: a snapshot can't tell a restart from a
     // decline, her own cancel or block, or a ride — the guesses kept being
-    // wrong: owner, 2026-11-26)
+    // wrong: owner, 2026-11-26. The ✋ and the shift too, 2026-11-30:
+    // "Connection reset" was a guess — a car whose positions stopped
+    // coming while connected is taken off the map with no reset at all)
     ride: () => t("Your ride ended"),
     request: () => t("Your ride request ended — ask again if you still need a ride"),
-    hand: () => t("Connection reset — tap ✋ again if you still need a ride"),
-    shift: () => t("Connection reset — tap GO ONLINE to drive again"),
+    hand: () => t("Your ✋ ended — tap ✋ again if you still need a ride"),
+    shift: () => t("You're no longer online — tap GO ONLINE to drive again"),
   };
 
   // one banner, for the most important loss (they're exclusive in practice)

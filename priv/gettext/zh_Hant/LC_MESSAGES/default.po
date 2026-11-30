@@ -205,14 +205,6 @@ msgstr "連線中…"
 msgid "Connection problem — retrying"
 msgstr "連線發生問題，正在重試"
 
-#: priv/static/rehydrate.js
-msgid "Connection reset — tap GO ONLINE to drive again"
-msgstr "連線已重設，輕觸「上線」即可繼續開車"
-
-#: priv/static/rehydrate.js
-msgid "Connection reset — tap ✋ again if you still need a ride"
-msgstr "連線已重設，如果你仍需要搭車，請再輕觸一次 ✋"
-
 #: priv/static/index.html
 msgid "Continue with Facebook"
 msgstr "使用 Facebook 繼續"
@@ -873,6 +865,10 @@ msgstr "你們將看不到彼此，你們的聊天和任何行程都會結束。
 msgid "You'll be able to see and message each other again."
 msgstr "你們將能再次看到彼此並互傳訊息。"
 
+#: priv/static/rehydrate.js
+msgid "You're no longer online — tap GO ONLINE to drive again"
+msgstr "你已下線，輕觸「上線」即可繼續開車"
+
 #: priv/static/app.js
 msgid "You've arrived · picking up {name}"
 msgstr "你已抵達 · 正在接{name}"
@@ -924,6 +920,10 @@ msgstr "你的乘車請求已結束。如果還需要，請再次請求"
 #: priv/static/app.js
 msgid "Your rider"
 msgstr "你的乘客"
+
+#: priv/static/rehydrate.js
+msgid "Your ✋ ended — tap ✋ again if you still need a ride"
+msgstr "你的 ✋ 已結束，如果你仍需要搭車，請再輕觸一次 ✋"
 
 #: priv/static/app.js
 msgid "Zoom in to see who's around"

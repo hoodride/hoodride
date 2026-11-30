@@ -205,14 +205,6 @@ msgstr "కనెక్ట్ చేస్తోంది…"
 msgid "Connection problem — retrying"
 msgstr "కనెక్షన్ సమస్య. మళ్లీ ట్రై చేస్తోంది"
 
-#: priv/static/rehydrate.js
-msgid "Connection reset — tap GO ONLINE to drive again"
-msgstr "కనెక్షన్ రీసెట్ అయింది. మళ్లీ డ్రైవ్ చేయడానికి ఆన్‌లైన్‌కు వెళ్లండి బటన్‌ను ట్యాప్ చేయండి"
-
-#: priv/static/rehydrate.js
-msgid "Connection reset — tap ✋ again if you still need a ride"
-msgstr "కనెక్షన్ రీసెట్ అయింది. మీకు ఇంకా రైడ్ కావాలంటే ✋ను మళ్లీ ట్యాప్ చేయండి"
-
 #: priv/static/index.html
 msgid "Continue with Facebook"
 msgstr "Facebookతో కొనసాగించండి"
@@ -873,6 +865,10 @@ msgstr "మీరు ఒకరినొకరు చూడలేరు, మీ �
 msgid "You'll be able to see and message each other again."
 msgstr "మీరు మళ్లీ ఒకరినొకరు చూడగలరు, మెసేజ్ చేసుకోగలరు."
 
+#: priv/static/rehydrate.js
+msgid "You're no longer online — tap GO ONLINE to drive again"
+msgstr "మీరు ఇప్పుడు ఆన్‌లైన్‌లో లేరు. మళ్లీ డ్రైవ్ చేయడానికి ఆన్‌లైన్‌కు వెళ్లండి బటన్‌ను ట్యాప్ చేయండి"
+
 #: priv/static/app.js
 msgid "You've arrived · picking up {name}"
 msgstr "మీరు చేరుకున్నారు · {name}ను పికప్ చేస్తున్నారు"
@@ -924,6 +920,10 @@ msgstr "మీ రైడ్ అభ్యర్థన ముగిసింది
 #: priv/static/app.js
 msgid "Your rider"
 msgstr "మీ ప్రయాణికుడు"
+
+#: priv/static/rehydrate.js
+msgid "Your ✋ ended — tap ✋ again if you still need a ride"
+msgstr "మీ ✋ ముగిసింది. మీకు ఇంకా రైడ్ కావాలంటే ✋ను మళ్లీ ట్యాప్ చేయండి"
 
 #: priv/static/app.js
 msgid "Zoom in to see who's around"

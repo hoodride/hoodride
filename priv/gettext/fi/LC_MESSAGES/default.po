@@ -205,14 +205,6 @@ msgstr "Yhdistetään…"
 msgid "Connection problem — retrying"
 msgstr "Yhteysongelma. Yritetään uudelleen"
 
-#: priv/static/rehydrate.js
-msgid "Connection reset — tap GO ONLINE to drive again"
-msgstr "Yhteys katkesi. Napauta LINJOILLE, niin voit ajaa taas"
-
-#: priv/static/rehydrate.js
-msgid "Connection reset — tap ✋ again if you still need a ride"
-msgstr "Yhteys katkesi. Napauta ✋ uudelleen, jos tarvitset yhä kyydin"
-
 #: priv/static/index.html
 msgid "Continue with Facebook"
 msgstr "Jatka Facebookilla"
@@ -873,6 +865,10 @@ msgstr "Ette näe toisianne, ja keskustelunne sekä mahdollinen kyyti päättyv�
 msgid "You'll be able to see and message each other again."
 msgstr "Näette taas toisenne ja voitte lähettää viestejä."
 
+#: priv/static/rehydrate.js
+msgid "You're no longer online — tap GO ONLINE to drive again"
+msgstr "Et ole enää linjoilla. Napauta LINJOILLE, niin voit ajaa taas"
+
 #: priv/static/app.js
 msgid "You've arrived · picking up {name}"
 msgstr "Olet perillä · noudetaan: {name}"
@@ -924,6 +920,10 @@ msgstr "Kyytipyyntösi päättyi. Pyydä uudelleen, jos tarvitset vielä kyydin"
 #: priv/static/app.js
 msgid "Your rider"
 msgstr "Matkustajasi"
+
+#: priv/static/rehydrate.js
+msgid "Your ✋ ended — tap ✋ again if you still need a ride"
+msgstr "✋-merkkisi päättyi. Napauta ✋ uudelleen, jos tarvitset yhä kyydin"
 
 #: priv/static/app.js
 msgid "Zoom in to see who's around"

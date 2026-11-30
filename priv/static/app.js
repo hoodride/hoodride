@@ -6382,9 +6382,11 @@ function endRide() {
           // Accept having failed: round 18; the next Request tap ends the
           // wish)
           if (e && e.reason === "accepted") {
+            // (±20%, as every timer that asks the server — 4c jitter
+            // audit, 2026-11-30; test_js/timers.test.mjs)
             setTimeout(() => {
               if (stillAsked()) softReload();
-            }, ACCEPTED_WAIT_MS);
+            }, HoodSync.jittered(ACCEPTED_WAIT_MS, 0.2, Math.random));
             return;
           }
           if (e && e.reason === "rate_limited") return transientBanner(t("⏳ Slow down a sec"));
@@ -7807,7 +7809,9 @@ function sendBlockAction(ask) {
     } catch (_) {} // unreachable: asked again
     if (superseded()) return;
     if (blocking === (mode === "block")) return done();
-    if (i + 1 < SETTLE_AT.length) return void setTimeout(() => settle(i + 1), SETTLE_AT[i + 1] - SETTLE_AT[i]);
+    // (each wait ±20%, as every timer that asks the server — 4c jitter
+    // audit, 2026-11-30; test_js/timers.test.mjs)
+    if (i + 1 < SETTLE_AT.length) return void setTimeout(() => settle(i + 1), HoodSync.jittered(SETTLE_AT[i + 1] - SETTLE_AT[i], 0.2, Math.random));
     if (blocking != null) return refused(null);
     // (never an answer: not known — said so, the list a tap away; not
     // "being blocked" now)

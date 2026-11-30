@@ -5,8 +5,12 @@
 //   - fetch only the rows on screen (lazy loading: IntersectionObserver)
 //   - coalesce the lookups of one moment into ONE request (the DataLoader
 //     pattern: collect the ids asked for in this tick, send them together)
-//   - when the server says "not yet", wait exactly the time it gives — one
-//     queue, one timer, never every row retrying on its own clock
+//   - when the server says "not yet", wait the time it gives — one queue,
+//     one timer, never every row retrying on its own clock — plus a small
+//     random spread AFTER it (never before: early is refused again), so
+//     phones told the same wait don't come back together (4c jitter audit,
+//     2026-11-30: "never subtract jitter from the server delay"; the map
+//     sync's own retry_ms handling, sync.js, does the same)
 // Before this, every row asked for itself, the rows over the budget all
 // retried together on a flat 2 s timer, most were refused again, and a
 // crowded pile filled in two names at a time.
@@ -21,12 +25,16 @@
   // the most ids in one request — the server's sync burst (WorldChannel
   // @sync_burst; test/hoodride_web/channels/reveal_batch_test.exs checks they match)
   const MAX = 20;
+  // (as sync.js RETRY_SLACK_MS / RETRY_JITTER_MS)
+  const RETRY_SLACK_MS = 50;
+  const RETRY_JITTER_MS = 250;
 
   // send(ids, reply): ask the server; reply(answer) with the server's
   //   {users, unavailable, later, retry_ms}, or reply(null) on no answer
   // wanted(id): still on screen and still nameless?
   // onUser(user) / onGone(id): one result each; onChange(): after an answer
-  function create({ send, wanted, onUser, onGone, onChange, defer, setTimer }) {
+  function create({ send, wanted, onUser, onGone, onChange, defer, setTimer, random }) {
+    random = random || Math.random;
     defer = defer || ((f) => Promise.resolve().then(f));
     setTimer = setTimer || ((f, ms) => setTimeout(f, ms));
     let pending = new Set(); // asked for, not sent yet (in order)
@@ -77,13 +85,14 @@
       (answer.unavailable || []).forEach(onGone);
       const later = answer.later || [];
       if (later.length) {
-        // first in line next time, after exactly the wait the server gave
+        // first in line next time, after the wait the server gave (and a
+        // little more, at random)
         pending = new Set([...later, ...pending]);
         waiting = true;
         setTimer(() => {
           waiting = false;
           schedule();
-        }, Math.max(answer.retry_ms || 0, 1));
+        }, Math.max(answer.retry_ms || 0, 1) + RETRY_SLACK_MS + random() * RETRY_JITTER_MS);
       } else if (pending.size) {
         schedule();
       }

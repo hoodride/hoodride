@@ -84,12 +84,15 @@ test("several losses at once: the most important one is told (ride > request > h
 // (owner, 2026-11-26) a request or ride gone from a snapshot is said as what
 // happened — never why: a decline, her own cancel or block, a ride, a restart
 // all look the same, and the guesses kept being wrong
-test("a request or a ride gone: said as a fact ('ended'), never a reason", () => {
-  for (const k of ["ride", "request"]) {
-    assert.match(R.lostBanner([k]), /ended/i);
-    assert.doesNotMatch(R.lostBanner([k]), /lost|unexpectedly|connection/i);
+// (owner, 2026-11-30: the ✋ and the shift too — "Connection reset" was a
+// guess: a car whose positions stopped coming while connected is taken off
+// the map with no reset at all)
+test("anything gone: said as a fact, never a reason", () => {
+  for (const k of ["ride", "request", "hand", "shift"]) {
+    assert.doesNotMatch(R.lostBanner([k]), /lost|unexpectedly|connection|reset/i, k);
   }
-  for (const k of ["hand", "shift"]) assert.match(R.lostBanner([k]), /connection/i);
+  for (const k of ["ride", "request", "hand"]) assert.match(R.lostBanner([k]), /ended/i, k);
+  assert.match(R.lostBanner(["shift"]), /no longer online/i);
 });
 
 // A refused ride join used to end the ride locally whatever the reason. A

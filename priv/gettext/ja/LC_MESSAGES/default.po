@@ -205,14 +205,6 @@ msgstr "接続しています…"
 msgid "Connection problem — retrying"
 msgstr "接続に問題があります。再試行しています"
 
-#: priv/static/rehydrate.js
-msgid "Connection reset — tap GO ONLINE to drive again"
-msgstr "接続がリセットされました。もう一度運転するには「オンラインにする」をタップしてください"
-
-#: priv/static/rehydrate.js
-msgid "Connection reset — tap ✋ again if you still need a ride"
-msgstr "接続がリセットされました。まだ乗車が必要な場合は、もう一度 ✋ をタップしてください"
-
 #: priv/static/index.html
 msgid "Continue with Facebook"
 msgstr "Facebook で続行"
@@ -873,6 +865,10 @@ msgstr "お互いに見えなくなり、チャットと進行中の相乗りは
 msgid "You'll be able to see and message each other again."
 msgstr "再びお互いが見え、メッセージを送り合えるようになります。"
 
+#: priv/static/rehydrate.js
+msgid "You're no longer online — tap GO ONLINE to drive again"
+msgstr "オンラインではなくなりました。もう一度運転するには「オンラインにする」をタップしてください"
+
 #: priv/static/app.js
 msgid "You've arrived · picking up {name}"
 msgstr "到着しました · {name}さんをお迎え中"
@@ -924,6 +920,10 @@ msgstr "乗車リクエストは終了しました。まだ必要なら、もう
 #: priv/static/app.js
 msgid "Your rider"
 msgstr "あなたの乗客"
+
+#: priv/static/rehydrate.js
+msgid "Your ✋ ended — tap ✋ again if you still need a ride"
+msgstr "✋ は終了しました。まだ乗車が必要な場合は、もう一度 ✋ をタップしてください"
 
 #: priv/static/app.js
 msgid "Zoom in to see who's around"

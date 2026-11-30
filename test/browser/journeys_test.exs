@@ -324,6 +324,16 @@ defmodule HoodrideWeb.BrowserJourneysTest do
 
   # this person has no car saved (one account per tab: a refused save left
   # it alone)
+  # the server takes someone's car AND ✋ off the map — as it does with a car
+  # whose positions stopped coming while connected, or after a restart:
+  # the phone is told nothing (journey lostfacts)
+  defp server("drop_marks " <> id) do
+    id = String.to_integer(id)
+    Hoodride.Geo.driver_offline_now(id)
+    Hoodride.Geo.hand_down_now(id)
+    "ok"
+  end
+
   defp server("no_car " <> id) do
     case Hoodride.Accounts.car_of(String.to_integer(id)) do
       {:ok, nil} -> "ok"

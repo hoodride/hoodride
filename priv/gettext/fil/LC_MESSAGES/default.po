@@ -205,14 +205,6 @@ msgstr "Kumokonekta…"
 msgid "Connection problem — retrying"
 msgstr "Problema sa koneksyon — sinusubukan ulit"
 
-#: priv/static/rehydrate.js
-msgid "Connection reset — tap GO ONLINE to drive again"
-msgstr "Na-reset ang koneksyon — i-tap ang MAG-ONLINE para magmaneho ulit"
-
-#: priv/static/rehydrate.js
-msgid "Connection reset — tap ✋ again if you still need a ride"
-msgstr "Na-reset ang koneksyon — i-tap ulit ang ✋ kung kailangan mo pa ng sakay"
-
 #: priv/static/index.html
 msgid "Continue with Facebook"
 msgstr "Magpatuloy gamit ang Facebook"
@@ -873,6 +865,10 @@ msgstr "Hindi kayo magkikita sa isa't isa, at matatapos ang chat ninyo at anuman
 msgid "You'll be able to see and message each other again."
 msgstr "Makikita at mamemensahe ninyo ulit ang isa't isa."
 
+#: priv/static/rehydrate.js
+msgid "You're no longer online — tap GO ONLINE to drive again"
+msgstr "Hindi ka na online — i-tap ang MAG-ONLINE para magmaneho ulit"
+
 #: priv/static/app.js
 msgid "You've arrived · picking up {name}"
 msgstr "Nakarating ka na · susunduin si {name}"
@@ -924,6 +920,10 @@ msgstr "Natapos na ang hiling mong sakay — humiling ulit kung kailangan mo pa 
 #: priv/static/app.js
 msgid "Your rider"
 msgstr "Ang pasahero mo"
+
+#: priv/static/rehydrate.js
+msgid "Your ✋ ended — tap ✋ again if you still need a ride"
+msgstr "Natapos na ang ✋ mo — i-tap ulit ang ✋ kung kailangan mo pa ng sakay"
 
 #: priv/static/app.js
 msgid "Zoom in to see who's around"

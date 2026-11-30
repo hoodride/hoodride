@@ -205,14 +205,6 @@ msgstr "Підключення…"
 msgid "Connection problem — retrying"
 msgstr "Проблема зі з’єднанням. Пробуємо знову"
 
-#: priv/static/rehydrate.js
-msgid "Connection reset — tap GO ONLINE to drive again"
-msgstr "З’єднання скинуто. Торкніться «ВИЙТИ НА ЛІНІЮ», щоб знову підвозити"
-
-#: priv/static/rehydrate.js
-msgid "Connection reset — tap ✋ again if you still need a ride"
-msgstr "З’єднання скинуто. Торкніться ✋ ще раз, якщо поїздка досі потрібна"
-
 #: priv/static/index.html
 msgid "Continue with Facebook"
 msgstr "Продовжити з Facebook"
@@ -873,6 +865,10 @@ msgstr "Ви не бачитимете одне одного, а ваш чат �
 msgid "You'll be able to see and message each other again."
 msgstr "Ви знову зможете бачити одне одного й листуватися."
 
+#: priv/static/rehydrate.js
+msgid "You're no longer online — tap GO ONLINE to drive again"
+msgstr "Ви більше не на лінії. Торкніться «ВИЙТИ НА ЛІНІЮ», щоб знову підвозити"
+
 #: priv/static/app.js
 msgid "You've arrived · picking up {name}"
 msgstr "Ви на місці · забираєте пасажира: {name}"
@@ -924,6 +920,10 @@ msgstr "Запит на поїздку завершено. Попроси ще �
 #: priv/static/app.js
 msgid "Your rider"
 msgstr "Ваш пасажир"
+
+#: priv/static/rehydrate.js
+msgid "Your ✋ ended — tap ✋ again if you still need a ride"
+msgstr "Ваш ✋ завершено. Торкніться ✋ ще раз, якщо поїздка досі потрібна"
 
 #: priv/static/app.js
 msgid "Zoom in to see who's around"

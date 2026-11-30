@@ -205,14 +205,6 @@ msgstr "กำลังเชื่อมต่อ…"
 msgid "Connection problem — retrying"
 msgstr "การเชื่อมต่อมีปัญหา กำลังลองอีกครั้ง"
 
-#: priv/static/rehydrate.js
-msgid "Connection reset — tap GO ONLINE to drive again"
-msgstr "การเชื่อมต่อถูกรีเซ็ต แตะ ออนไลน์ เพื่อขับต่อ"
-
-#: priv/static/rehydrate.js
-msgid "Connection reset — tap ✋ again if you still need a ride"
-msgstr "การเชื่อมต่อถูกรีเซ็ต แตะ ✋ อีกครั้งหากยังต้องการรถ"
-
 #: priv/static/index.html
 msgid "Continue with Facebook"
 msgstr "ดำเนินการต่อด้วย Facebook"
@@ -873,6 +865,10 @@ msgstr "คุณจะไม่เห็นกันอีก และแช�
 msgid "You'll be able to see and message each other again."
 msgstr "คุณจะกลับมาเห็นกันและส่งข้อความหากันได้อีกครั้ง"
 
+#: priv/static/rehydrate.js
+msgid "You're no longer online — tap GO ONLINE to drive again"
+msgstr "คุณไม่ได้ออนไลน์แล้ว แตะ ออนไลน์ เพื่อขับต่อ"
+
 #: priv/static/app.js
 msgid "You've arrived · picking up {name}"
 msgstr "คุณมาถึงแล้ว · กำลังรับ {name}"
@@ -924,6 +920,10 @@ msgstr "คำขอเดินทางของคุณสิ้นสุด
 #: priv/static/app.js
 msgid "Your rider"
 msgstr "ผู้โดยสารของคุณ"
+
+#: priv/static/rehydrate.js
+msgid "Your ✋ ended — tap ✋ again if you still need a ride"
+msgstr "✋ ของคุณสิ้นสุดแล้ว แตะ ✋ อีกครั้งหากยังต้องการรถ"
 
 #: priv/static/app.js
 msgid "Zoom in to see who's around"

@@ -14,7 +14,7 @@ const require = createRequire(import.meta.url);
 const { MAX, create } = require("../priv/static/reveal_queue.js");
 
 // a queue with a fake server, a fake "this tick" and fake timers
-function harness({ wanted = () => true } = {}) {
+function harness({ wanted = () => true, random = () => 0 } = {}) {
   const h = { sent: [], replies: [], deferred: [], timers: [], users: [], gone: [], changes: 0 };
   h.q = create({
     send: (ids, reply) => {
@@ -27,6 +27,7 @@ function harness({ wanted = () => true } = {}) {
     onChange: () => h.changes++,
     defer: (f) => h.deferred.push(f),
     setTimer: (f, ms) => h.timers.push({ f, ms }),
+    random,
   });
   h.tick = () => h.deferred.splice(0).forEach((f) => f());
   h.answer = (a) => h.replies.shift()(a);
@@ -55,7 +56,7 @@ test("at most MAX ids per request; the rest go after the answer", () => {
   assert.deepEqual(h.sent[1], ids.slice(MAX));
 });
 
-test("'not yet': ONE retry after exactly the server's wait, those rows first", () => {
+test("'not yet': ONE retry after the server's wait, those rows first", () => {
   const h = harness();
   [1, 2, 3, 4].forEach(h.q.want);
   h.tick();
@@ -64,11 +65,8 @@ test("'not yet': ONE retry after exactly the server's wait, those rows first", (
   h.q.want(6);
   h.tick();
   assert.equal(h.sent.length, 1, "nothing is sent while the server's wait runs");
-  assert.deepEqual(
-    h.timers.map((t) => t.ms),
-    [917],
-    "one timer for the whole list, the server's exact wait"
-  );
+  assert.equal(h.timers.length, 1, "one timer for the whole list");
+  assert.ok(h.timers[0].ms >= 917, "never before the server's wait");
   h.fire();
   h.tick();
   assert.deepEqual(h.sent[1], [3, 4, 5, 6]);
@@ -131,4 +129,21 @@ test("every answer lets the list redraw", () => {
   h.tick();
   h.answer({ users: [user(1)], unavailable: [], later: [] });
   assert.equal(h.changes, 1);
+});
+
+// (4c jitter audit, 2026-11-30) the server's wait is a minimum: a small
+// random spread AFTER it — never before (never early: refused again) —
+// so phones told the same wait don't come back in the same moment
+// (Retry-After guidance: "never subtract jitter from the server delay")
+test("'not yet': the server's wait plus a small random spread after it, never less", () => {
+  const waits = [0, 0.5, 0.999].map((r) => {
+    const h = harness({ random: () => r });
+    h.q.want(1);
+    h.tick();
+    h.answer({ users: [], unavailable: [], later: [1], retry_ms: 1000 });
+    return h.timers[0].ms;
+  });
+  assert.ok(waits.every((w) => w >= 1000), `never early: ${waits}`);
+  assert.ok(waits[0] < waits[1] && waits[1] < waits[2], `spread by the random: ${waits}`);
+  assert.ok(waits[2] <= 1000 + 300, `a small spread: ${waits}`);
 });

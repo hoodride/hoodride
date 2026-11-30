@@ -205,14 +205,6 @@ msgstr "በመገናኘት ላይ…"
 msgid "Connection problem — retrying"
 msgstr "የግንኙነት ችግር — እንደገና በመሞከር ላይ"
 
-#: priv/static/rehydrate.js
-msgid "Connection reset — tap GO ONLINE to drive again"
-msgstr "ግንኙነቱ ተቋርጧል — እንደገና ለማሽከርከር «መስመር ላይ ይሁኑ»ን ይንኩ"
-
-#: priv/static/rehydrate.js
-msgid "Connection reset — tap ✋ again if you still need a ride"
-msgstr "ግንኙነቱ ተቋርጧል — አሁንም ጉዞ ከፈለጉ ✋ን እንደገና ይንኩ"
-
 #: priv/static/index.html
 msgid "Continue with Facebook"
 msgstr "በFacebook ይቀጥሉ"
@@ -873,6 +865,10 @@ msgstr "እርስ በርሳችሁ አትተያዩም፤ ውይይታችሁና �
 msgid "You'll be able to see and message each other again."
 msgstr "እንደገና እርስ በርሳችሁ መተያየትና መልዕክት መላላክ ትችላላችሁ።"
 
+#: priv/static/rehydrate.js
+msgid "You're no longer online — tap GO ONLINE to drive again"
+msgstr "ከአሁን በኋላ መስመር ላይ አይደሉም — እንደገና ለማሽከርከር «መስመር ላይ ይሁኑ»ን ይንኩ"
+
 #: priv/static/app.js
 msgid "You've arrived · picking up {name}"
 msgstr "ደርሰዋል · {name}ን በመውሰድ ላይ"
@@ -924,6 +920,10 @@ msgstr "የጉዞ ጥያቄዎ አብቅቷል — አሁንም ጉዞ ካስፈ
 #: priv/static/app.js
 msgid "Your rider"
 msgstr "ተሳፋሪዎ"
+
+#: priv/static/rehydrate.js
+msgid "Your ✋ ended — tap ✋ again if you still need a ride"
+msgstr "የእርስዎ ✋ አብቅቷል — አሁንም ጉዞ ከፈለጉ ✋ን እንደገና ይንኩ"
 
 #: priv/static/app.js
 msgid "Zoom in to see who's around"

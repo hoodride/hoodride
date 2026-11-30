@@ -205,14 +205,6 @@ msgstr "Csatlakozás…"
 msgid "Connection problem — retrying"
 msgstr "Kapcsolati hiba – újrapróbálkozás"
 
-#: priv/static/rehydrate.js
-msgid "Connection reset — tap GO ONLINE to drive again"
-msgstr "A kapcsolat újraindult – koppints az ONLINE LESZEK gombra, hogy újra vezethess"
-
-#: priv/static/rehydrate.js
-msgid "Connection reset — tap ✋ again if you still need a ride"
-msgstr "A kapcsolat újraindult – koppints újra a ✋ jelre, ha még kell fuvar"
-
 #: priv/static/index.html
 msgid "Continue with Facebook"
 msgstr "Folytatás a Facebookkal"
@@ -873,6 +865,10 @@ msgstr "Nem fogjátok látni egymást, és a csevegésetek és az esetleges fuva
 msgid "You'll be able to see and message each other again."
 msgstr "Újra láthatjátok egymást, és üzenhettek egymásnak."
 
+#: priv/static/rehydrate.js
+msgid "You're no longer online — tap GO ONLINE to drive again"
+msgstr "Már nem vagy online – koppints az ONLINE LESZEK gombra, hogy újra vezethess"
+
 #: priv/static/app.js
 msgid "You've arrived · picking up {name}"
 msgstr "Megérkeztél · {name} felvétele"
@@ -924,6 +920,10 @@ msgstr "Az utazási kérésed véget ért. Kérj újra, ha még szükséged van 
 #: priv/static/app.js
 msgid "Your rider"
 msgstr "Az utasod"
+
+#: priv/static/rehydrate.js
+msgid "Your ✋ ended — tap ✋ again if you still need a ride"
+msgstr "A ✋ jelzésed véget ért – koppints újra a ✋ jelre, ha még kell fuvar"
 
 #: priv/static/app.js
 msgid "Zoom in to see who's around"

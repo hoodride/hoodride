@@ -205,14 +205,6 @@ msgstr "Povezivanje…"
 msgid "Connection problem — retrying"
 msgstr "Problem s vezom – pokušavamo ponovno"
 
-#: priv/static/rehydrate.js
-msgid "Connection reset — tap GO ONLINE to drive again"
-msgstr "Veza je prekinuta – dodirni UKLJUČI SE da nastaviš voziti"
-
-#: priv/static/rehydrate.js
-msgid "Connection reset — tap ✋ again if you still need a ride"
-msgstr "Veza je prekinuta – dodirni ✋ ponovno ako ti još treba prijevoz"
-
 #: priv/static/index.html
 msgid "Continue with Facebook"
 msgstr "Nastavi putem Facebooka"
@@ -873,6 +865,10 @@ msgstr "Nećete se vidjeti, a vaš chat i bilo koja vožnja završit će."
 msgid "You'll be able to see and message each other again."
 msgstr "Opet ćete se moći vidjeti i slati poruke."
 
+#: priv/static/rehydrate.js
+msgid "You're no longer online — tap GO ONLINE to drive again"
+msgstr "Više nisi uključen – dodirni UKLJUČI SE da nastaviš voziti"
+
 #: priv/static/app.js
 msgid "You've arrived · picking up {name}"
 msgstr "Na mjestu si · preuzimaš: {name}"
@@ -924,6 +920,10 @@ msgstr "Tvoj zahtjev za vožnju je završio. Zatraži ponovno ako ti vožnja jo�
 #: priv/static/app.js
 msgid "Your rider"
 msgstr "Tvoj putnik"
+
+#: priv/static/rehydrate.js
+msgid "Your ✋ ended — tap ✋ again if you still need a ride"
+msgstr "Tvoj ✋ je završio – dodirni ✋ ponovno ako ti još treba prijevoz"
 
 #: priv/static/app.js
 msgid "Zoom in to see who's around"

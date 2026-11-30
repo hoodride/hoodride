@@ -205,14 +205,6 @@ msgstr "Inaunganisha…"
 msgid "Connection problem — retrying"
 msgstr "Tatizo la muunganisho — inajaribu tena"
 
-#: priv/static/rehydrate.js
-msgid "Connection reset — tap GO ONLINE to drive again"
-msgstr "Muunganisho umewekwa upya — gusa ANZA KAZI ili uendeshe tena"
-
-#: priv/static/rehydrate.js
-msgid "Connection reset — tap ✋ again if you still need a ride"
-msgstr "Muunganisho umewekwa upya — gusa ✋ tena kama bado unahitaji usafiri"
-
 #: priv/static/index.html
 msgid "Continue with Facebook"
 msgstr "Endelea na Facebook"
@@ -873,6 +865,10 @@ msgstr "Hamtaonana, na gumzo lenu pamoja na safari yoyote vitakwisha."
 msgid "You'll be able to see and message each other again."
 msgstr "Mtaweza kuonana na kutumiana ujumbe tena."
 
+#: priv/static/rehydrate.js
+msgid "You're no longer online — tap GO ONLINE to drive again"
+msgstr "Haupo kazini tena — gusa ANZA KAZI ili uendeshe tena"
+
 #: priv/static/app.js
 msgid "You've arrived · picking up {name}"
 msgstr "Umefika · unamchukua {name}"
@@ -924,6 +920,10 @@ msgstr "Ombi lako la safari limeisha — omba tena kama bado unahitaji safari"
 #: priv/static/app.js
 msgid "Your rider"
 msgstr "Abiria wako"
+
+#: priv/static/rehydrate.js
+msgid "Your ✋ ended — tap ✋ again if you still need a ride"
+msgstr "✋ yako imeisha — gusa ✋ tena kama bado unahitaji usafiri"
 
 #: priv/static/app.js
 msgid "Zoom in to see who's around"

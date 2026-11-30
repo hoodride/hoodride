@@ -205,14 +205,6 @@ msgstr "ସଂଯୋଗ କରାଯାଉଛି…"
 msgid "Connection problem — retrying"
 msgstr "ସଂଯୋଗରେ ସମସ୍ୟା — ପୁଣି ଚେଷ୍ଟା କରାଯାଉଛି"
 
-#: priv/static/rehydrate.js
-msgid "Connection reset — tap GO ONLINE to drive again"
-msgstr "ସଂଯୋଗ ରିସେଟ ହୋଇଛି — ପୁଣି ଡ୍ରାଇଭ କରିବାକୁ “ଅନଲାଇନ ହୁଅନ୍ତୁ” ଟାପ କରନ୍ତୁ"
-
-#: priv/static/rehydrate.js
-msgid "Connection reset — tap ✋ again if you still need a ride"
-msgstr "ସଂଯୋଗ ରିସେଟ ହୋଇଛି — ଯଦି ଆପଣଙ୍କୁ ଏବେ ବି ରାଇଡ ଦରକାର, ✋ ପୁଣି ଟାପ କରନ୍ତୁ"
-
 #: priv/static/index.html
 msgid "Continue with Facebook"
 msgstr "Facebook ସହ ଜାରି ରଖନ୍ତୁ"
@@ -873,6 +865,10 @@ msgstr "ଆପଣମାନେ ପରସ୍ପରକୁ ଦେଖିପାରି�
 msgid "You'll be able to see and message each other again."
 msgstr "ଆପଣମାନେ ପୁଣି ପରସ୍ପରକୁ ଦେଖିପାରିବେ ଓ ମେସେଜ କରିପାରିବେ।"
 
+#: priv/static/rehydrate.js
+msgid "You're no longer online — tap GO ONLINE to drive again"
+msgstr "ଆପଣ ଆଉ ଅନଲାଇନ ନାହାଁନ୍ତି — ପୁଣି ଡ୍ରାଇଭ କରିବାକୁ “ଅନଲାଇନ ହୁଅନ୍ତୁ” ଟାପ କରନ୍ତୁ"
+
 #: priv/static/app.js
 msgid "You've arrived · picking up {name}"
 msgstr "ଆପଣ ପହଞ୍ଚିଗଲେ · {name} ଙ୍କୁ ପିକଅପ କରାଯାଉଛି"
@@ -924,6 +920,10 @@ msgstr "ଆପଣଙ୍କ ଯାତ୍ରା ଅନୁରୋଧ ଶେଷ ହ�
 #: priv/static/app.js
 msgid "Your rider"
 msgstr "ଆପଣଙ୍କ ଯାତ୍ରୀ"
+
+#: priv/static/rehydrate.js
+msgid "Your ✋ ended — tap ✋ again if you still need a ride"
+msgstr "ଆପଣଙ୍କ ✋ ଶେଷ ହେଲା — ଯଦି ଆପଣଙ୍କୁ ଏବେ ବି ରାଇଡ ଦରକାର, ✋ ପୁଣି ଟାପ କରନ୍ତୁ"
 
 #: priv/static/app.js
 msgid "Zoom in to see who's around"

@@ -205,14 +205,6 @@ msgstr "Opretter forbindelse…"
 msgid "Connection problem — retrying"
 msgstr "Forbindelsesproblem. Prøver igen"
 
-#: priv/static/rehydrate.js
-msgid "Connection reset — tap GO ONLINE to drive again"
-msgstr "Forbindelsen blev nulstillet. Tryk på GÅ ONLINE for at køre igen"
-
-#: priv/static/rehydrate.js
-msgid "Connection reset — tap ✋ again if you still need a ride"
-msgstr "Forbindelsen blev nulstillet. Tryk på ✋ igen, hvis du stadig har brug for et lift"
-
 #: priv/static/index.html
 msgid "Continue with Facebook"
 msgstr "Fortsæt med Facebook"
@@ -873,6 +865,10 @@ msgstr "I kan ikke se hinanden, og jeres chat og en eventuel tur slutter."
 msgid "You'll be able to see and message each other again."
 msgstr "I kan se og skrive til hinanden igen."
 
+#: priv/static/rehydrate.js
+msgid "You're no longer online — tap GO ONLINE to drive again"
+msgstr "Du er ikke længere online. Tryk på GÅ ONLINE for at køre igen"
+
 #: priv/static/app.js
 msgid "You've arrived · picking up {name}"
 msgstr "Du er fremme · henter {name}"
@@ -924,6 +920,10 @@ msgstr "Din turanmodning er slut. Spørg igen, hvis du stadig har brug for en tu
 #: priv/static/app.js
 msgid "Your rider"
 msgstr "Din passager"
+
+#: priv/static/rehydrate.js
+msgid "Your ✋ ended — tap ✋ again if you still need a ride"
+msgstr "Din ✋ er slut. Tryk på ✋ igen, hvis du stadig har brug for et lift"
 
 #: priv/static/app.js
 msgid "Zoom in to see who's around"

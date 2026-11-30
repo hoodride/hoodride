@@ -205,14 +205,6 @@ msgstr "Σύνδεση…"
 msgid "Connection problem — retrying"
 msgstr "Πρόβλημα σύνδεσης — νέα προσπάθεια"
 
-#: priv/static/rehydrate.js
-msgid "Connection reset — tap GO ONLINE to drive again"
-msgstr "Η σύνδεση διακόπηκε — πάτησε ΣΕ ΥΠΗΡΕΣΙΑ για να οδηγήσεις ξανά"
-
-#: priv/static/rehydrate.js
-msgid "Connection reset — tap ✋ again if you still need a ride"
-msgstr "Η σύνδεση διακόπηκε — πάτησε ξανά ✋ αν χρειάζεσαι ακόμα διαδρομή"
-
 #: priv/static/index.html
 msgid "Continue with Facebook"
 msgstr "Συνέχεια με Facebook"
@@ -873,6 +865,10 @@ msgstr "Δεν θα βλέπετε ο ένας τον άλλον, και η συ
 msgid "You'll be able to see and message each other again."
 msgstr "Θα μπορείτε ξανά να βλέπετε ο ένας τον άλλον και να στέλνετε μηνύματα."
 
+#: priv/static/rehydrate.js
+msgid "You're no longer online — tap GO ONLINE to drive again"
+msgstr "Δεν είσαι πλέον σε υπηρεσία — πάτησε ΣΕ ΥΠΗΡΕΣΙΑ για να οδηγήσεις ξανά"
+
 #: priv/static/app.js
 msgid "You've arrived · picking up {name}"
 msgstr "Έφτασες · παραλαβή: {name}"
@@ -924,6 +920,10 @@ msgstr "Το αίτημα διαδρομής σου έληξε. Ζήτα ξαν�
 #: priv/static/app.js
 msgid "Your rider"
 msgstr "Ο επιβάτης σου"
+
+#: priv/static/rehydrate.js
+msgid "Your ✋ ended — tap ✋ again if you still need a ride"
+msgstr "Το ✋ σου έληξε — πάτησε ξανά ✋ αν χρειάζεσαι ακόμα διαδρομή"
 
 #: priv/static/app.js
 msgid "Zoom in to see who's around"
