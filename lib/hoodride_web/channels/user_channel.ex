@@ -617,10 +617,17 @@ defmodule HoodrideWeb.UserChannel do
   def handle_info(_other, socket), do: {:noreply, socket}
 
   @impl true
-  def terminate(_reason, socket) do
+  # only a channel that JOINED: Phoenix calls this after a refused join too
+  # (Phoenix.Channel.Server: {:error, reply} → {:stop, :shutdown}) — the
+  # grace started for someone never on, told "busy" once (memory short) and
+  # let in at the next try as "back within the grace" (journey memorybusy,
+  # 2026-12-01)
+  def terminate(_reason, %Phoenix.Socket{joined: true} = socket) do
     Geo.user_disconnected(socket.assigns.user_id)
     :ok
   end
+
+  def terminate(_reason, _socket), do: :ok
 
   # Cold contact = reaching someone you have NO conversation and NO open
   # request with. It must be someone on your screen (HoodrideWeb.Reach), and

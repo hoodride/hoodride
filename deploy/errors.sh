@@ -4,6 +4,8 @@
 #   client error: …         the app's error reports (WHAT broke, never who)
 #   repair: …               the sweeper fixed something that should never be
 #   sweep step … failed     a clean-up step crashed (the rest still ran)
+#   memory: …               new people turned away while memory was short, and
+#                           let in again (Hoodride.Admission), with the readings
 # Run from this machine:
 #   deploy/errors.sh                  the last 24 hours
 #   deploy/errors.sh "2 hours ago"    any journalctl --since
@@ -24,15 +26,25 @@ since_q=$(printf '%q' "$SINCE")
 # read as a member of systemd-journal (deploy/sudo_rules.sh), no sudo. Not a
 # member: journalctl would show NOTHING and this would say "nothing went
 # wrong" — so that's a failure too
-if ! log=$(ssh ${key[@]+"${key[@]}"} "$HOST" "id -nG | grep -qw systemd-journal && journalctl -u hoodride --since $since_q -o cat --no-pager"); then
+# (HOODRIDE_LOG_FILE: a log file read instead — the tests, never the server)
+if [ -n "${HOODRIDE_LOG_FILE:-}" ]; then
+  log=$(cat "$HOODRIDE_LOG_FILE") || exit 2
+elif ! log=$(ssh ${key[@]+"${key[@]}"} "$HOST" "id -nG | grep -qw systemd-journal && journalctl -u hoodride --since $since_q -o cat --no-pager"); then
   echo "FAIL: couldn't read the server's log (ssh refused, or not in systemd-journal: deploy/sudo_rules.sh) — nothing checked"
   exit 2
 fi
 
-found=$(printf '%s\n' "$log" |
-  grep -E 'client error:|repair: |sweep step .* failed|sign-in: ' |
-  sed -E 's/^.*\[(warning|error)\] //; s/ build=[0-9a-f]+//' |
+lines=$(printf '%s\n' "$log" |
+  grep -E 'client error:|repair: |sweep step .* failed|sign-in: |memory: (refusing|accepting) ' |
+  sed -E 's/^.*\[(warning|error)\] //; s/ build=[0-9a-f]+//')
+
+# a load report's facts ([how: …; after 3s] — loadcheck.js) differ phone to
+# phone: grouped WITHOUT them (else ten alike were ten lines of 1), and the
+# facts counted on their own below
+found=$(printf '%s\n' "$lines" | sed -E 's/ \[how: [^]]*\]//' | grep -v '^$' |
   sort | uniq -c | sort -rn | head -50)
+facts=$(printf '%s\n' "$lines" | grep -oE '\[how: [^]]*\]' | sed -E 's/^\[//; s/\]$//' |
+  sort | uniq -c | sort -rn | head -20)
 
 if [ -z "$found" ]; then
   echo "nothing went wrong since $SINCE"
@@ -41,4 +53,8 @@ fi
 
 echo "since $SINCE (count, what):"
 echo "$found"
+if [ -n "$facts" ]; then
+  echo "the load reports' facts (count, facts):"
+  echo "$facts"
+fi
 exit 1

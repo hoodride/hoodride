@@ -12,6 +12,10 @@ defmodule HoodrideWeb.SessionGate do
     2. a socket that lost the session (Hoodride.SessionStamp: an automatic
        reconnect while a newer choice exists) is refused with
        `session_moved` and closed. Its app shows "Use here".
+    3. memory short when it connected, and someone new (Hoodride.Admission):
+       `busy`, with `retry_min_ms`/`retry_max_ms` — the app comes back at a
+       random moment in that window — and closed: an open connection holds
+       memory too.
 
   Closed by the server too, because Phoenix's client re-tries a refused join
   while its socket is open — an old app or a script would otherwise keep
@@ -27,12 +31,16 @@ defmodule HoodrideWeb.SessionGate do
       assigns[:moved] == true ->
         refuse(socket, "session_moved")
 
+      assigns[:busy] == true ->
+        {min, max} = Hoodride.Admission.retry_window()
+        refuse(socket, "busy", %{retry_min_ms: min, retry_max_ms: max})
+
       true ->
         :ok
     end
   end
 
-  defp refuse(socket, reason) do
+  defp refuse(socket, reason, extra \\ %{}) do
     # the transport writes this join's reply first, then reads this
     send(socket.transport_pid, %Phoenix.Socket.Broadcast{
       topic: "user_socket:#{socket.assigns.user_id}",
@@ -40,6 +48,6 @@ defmodule HoodrideWeb.SessionGate do
       payload: %{}
     })
 
-    {:error, %{reason: reason}}
+    {:error, Map.put(extra, :reason, reason)}
   end
 end

@@ -125,8 +125,15 @@ await journey("chatolder: chats older than the pages loaded — opened early, a 
   // over; a page fetched AFTER that still carried its count — counted twice
   step("Rex: 65 chats; one past page 2 (with unread) opened from a card, its messages slow; then page 2 loads: its unread counted once");
   const { p: rex } = await crowded(browser, "BT-OlRex", 65);
-  const beyond = await rex.eval(`fetch("/api/chats?before=" + encodeURIComponent(chatsMore)).then((r) => r.json()).then((b) => Object.keys(b.unread_rest).map(Number))`);
-  check(beyond.length === 5, "5 past page 2", beyond);
+  // the chats past page 2: the page's `rest` — each unread on THIS phone.
+  // Not the server's `unread_rest` (what still WAITS there, for an app from
+  // before store and forward): once the phone has them and said "got" it's
+  // empty, though they're unread here (precommit 2026-12-01: "got []" —
+  // page 2 right, its 5 past it all confirmed, the phone counting 35)
+  const page2 = await rex.eval(`(async () => { const cursor = chatsMore; const r = await fetch("/api/chats?before=" + encodeURIComponent(cursor)); const b = await r.json(); return { cursor, status: r.status, n: (b.conversations || []).length, more: b.more, rest: b.rest, chats: chats.size, olderLoading, unreadRest: unreadRest.size }; })()`);
+  const beyond = (page2.rest || []).map((r) => r[0]);
+  check(beyond.length === 5, "5 past page 2", page2);
+  check((await rex.eval(`${JSON.stringify(beyond)}.every((id) => unreadRest.has(id))`)), "each unread on this phone", page2);
   const x = beyond[0];
   const beforeRex = await total(rex);
   const rexHeld = await rex.holdResponses("*/api/chat?peer=*");

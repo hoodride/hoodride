@@ -44,6 +44,9 @@ config :hoodride, dev_login: true
 
 # no Sweeper tick: tests sweep on purpose (Hoodride.Sweeper.sweep_now/0)
 config :hoodride, :sweep_every_ms, :manual
+# no memory check tick either: tests check on purpose (Hoodride.Admission
+# check_now/force) — no tick between a test's reading and its check
+config :hoodride, :admission_checks, false
 config :hoodride, :oauth_redirect_from_request, true
 
 # tests: no pause after the restart notice (HoodrideWeb.RestartNotice)

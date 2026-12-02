@@ -230,4 +230,15 @@ client error: forged", "build" => "b 1"})
     assert C.scrub("TypeError: x is undefined, mail a@b.example, call 555 1234") ==
              "TypeError: x is undefined, mail <email>, call <n>"
   end
+
+  # (owner, 2026-11-30) a "file missing" report's facts (loadcheck.js
+  # facts/1) reach the log whole: no number of 2+ digits in them, and room
+  # left under the 200 characters for two files
+  test "a load report's facts survive the scrub and the cap" do
+    msg =
+      "file missing: icons.js chatmerge.js (reloading, try 1) " <>
+        "[how: failed cut; sw: yes; online: yes; net: cellular/slow-2g; after over 9s]"
+
+    assert HoodrideWeb.ClientErrorController.scrub(msg) == msg
+  end
 end

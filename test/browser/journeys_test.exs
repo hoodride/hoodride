@@ -69,6 +69,8 @@ defmodule HoodrideWeb.BrowserJourneysTest do
     on_exit(fn -> Application.delete_env(:hoodride, :account_deletion_hook) end)
     # (and a block's save pause, after server("block_slow …"))
     on_exit(fn -> Application.delete_env(:hoodride, :blocks_hook) end)
+    # (and memory short, after server("memory_short"))
+    on_exit(fn -> memory_fine() end)
 
     # the server's side of a failure: every socket connect and channel join,
     # when and how long it took (a join stuck "joining" under load, 2026-11-02).
@@ -228,6 +230,16 @@ defmodule HoodrideWeb.BrowserJourneysTest do
   # a message sent as soon as the box has room (store and forward, 4b):
   # :full until the receiving phone confirms ("got") — tried again every
   # 50 ms, for 10 s at most
+  # what the receiver's state is when a box stays full (a failing journey's
+  # clue): connected? and how many wait for them, per sender
+  defp waiting_note(to) do
+    per_peer =
+      for c <- Hoodride.Chat.conversations_for(to),
+          do: {c.peer_id, Enum.map(Hoodride.Chat.waiting_for(to, c.peer_id), & &1.text)}
+
+    "receiver connected: #{Hoodride.Geo.connected?(to)}, waiting per sender: #{inspect(per_peer)}"
+  end
+
   defp send_when_room(sender, to, text, tries \\ 200) do
     case Hoodride.Chat.send_message(sender, to, text) do
       {:error, :full} when tries > 0 ->
@@ -297,6 +309,41 @@ defmodule HoodrideWeb.BrowserJourneysTest do
   # client so a sign-in start goes to Google (the journey stops it there)
   # phones and tablets only, as in production (HoodDevice) — every other
   # journey's browser is a desktop, so it's on only here
+  # memory short (Hoodride.Admission): new people told "busy" and closed;
+  # they come back in 4–5 s here (the real window is 10–30 s)
+  defp server("memory_short") do
+    # (clear of the app's own backoff, ~1 s at the first try: a retry
+    # before 4 s is the app not waiting the server's window — review
+    # 2026-12-01)
+    Application.put_env(:hoodride, :busy_retry_min_ms, 4_000)
+    Application.put_env(:hoodride, :busy_retry_max_ms, 5_000)
+    Hoodride.Admission.force(true)
+    "ok"
+  end
+
+  defp server("memory_fine") do
+    memory_fine()
+    "ok"
+  end
+
+  # someone no longer around: their grace over at once (only a ride or a
+  # request can keep them now)
+  # — once their last channel is gone: its goodbye (terminate) STARTS the
+  # grace, and a page left a moment ago can still be closing (memorybusy,
+  # 2026-12-01: the grace came after the forget, Bob let in as "back")
+  defp server("forget_presence " <> id) do
+    id = String.to_integer(id)
+
+    gone =
+      Enum.any?(1..100, fn _ ->
+        if Hoodride.Geo.connected?(id), do: Process.sleep(50), else: true
+        not Hoodride.Geo.connected?(id)
+      end)
+
+    Hoodride.Geo.forget_presence(id)
+    if gone, do: "ok", else: "still connected after 5 s"
+  end
+
   defp server("any_device_off") do
     Application.put_env(:hoodride, :any_device, false)
     "ok"
@@ -510,10 +557,18 @@ defmodule HoodrideWeb.BrowserJourneysTest do
     prefix = List.first(rest) || "m"
     sender = Hoodride.Accounts.get_user(String.to_integer(from))
 
-    for i <- 1..String.to_integer(n),
-        do: {:ok, _} = send_when_room(sender, String.to_integer(to), "#{prefix}#{i}")
+    # (a refusal answered, not raised: the journey fails at ITS step, with
+    # its steps and the server's joins printed — a raise here hid both)
+    Enum.reduce_while(1..String.to_integer(n), "ok", fn i, ok ->
+      case send_when_room(sender, String.to_integer(to), "#{prefix}#{i}") do
+        {:ok, _} ->
+          {:cont, ok}
 
-    "ok"
+        other ->
+          {:halt,
+           "message #{prefix}#{i}: #{inspect(other)} — #{waiting_note(String.to_integer(to))}"}
+      end
+    end)
   end
 
   # `n` new people each message this person once — BT-C1 the quietest, a
@@ -790,6 +845,12 @@ defmodule HoodrideWeb.BrowserJourneysTest do
   end
 
   defp server(other), do: "unknown request: #{other}"
+
+  defp memory_fine do
+    Hoodride.Admission.reset()
+    Application.delete_env(:hoodride, :busy_retry_min_ms)
+    Application.delete_env(:hoodride, :busy_retry_max_ms)
+  end
 
   defp turnstile_off do
     for k <- [

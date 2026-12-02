@@ -72,7 +72,7 @@ defmodule HoodrideWeb.SameUserWiringTest do
 
   test "not_yours: the user channel steps aside; the ride channel's is left alone" do
     assert @app =~
-             ~s[else if (e && e.reason === "not_yours") onSessionMoved();\n      else transientBanner(t("Connection problem — retrying"));]
+             ~s[else if (e && e.reason === "not_yours") onSessionMoved();\n      else if (HoodSync.busyNotice(e)) onServerBusy(HoodSync.busyNotice(e));\n      else transientBanner(t("Connection problem — retrying"));]
 
     assert length(Regex.scan(~r/"not_yours"\) onSessionMoved/, @app)) == 1
   end

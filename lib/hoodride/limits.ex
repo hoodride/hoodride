@@ -84,6 +84,26 @@ defmodule Hoodride.Limits do
     {:map, :position_stale_ms, 3 * @minute,
      "A car whose position stopped arriving while connected is removed after this (a stuck app)."},
 
+    # ---------- memory: new people turned away (Hoodride.Admission) ----------
+    # (owner, 2026-11-30: a cap that follows the memory, not a fixed number.
+    # Each can be changed on the running server — `config :hoodride, name,
+    # value` / Application.put_env — read at every check)
+    {:memory, :memory_refuse_share, 50,
+     "Percent of the machine's RAM the app may use before NEW people are turned away (\"busy\", try again) — everyone already on keeps going (RabbitMQ's watermark, Envoy's overload manager)."},
+    {:memory, :memory_resume_share, 40,
+     "…and new people are let in again only under this percent (the margin: Kubernetes' evictionMinimumReclaim — no flapping at the line)."},
+    {:memory, :memory_refuse_available, 100 * 1024 * 1024,
+     "Bytes the machine must still have available (Linux MemAvailable) — under it, new people are turned away too: what the app's own count misses (memory the VM keeps after use, swap, a deploy building beside it). Kubernetes' default hard line."},
+    {:memory, :memory_resume_available, 150 * 1024 * 1024,
+     "…and let in again only over this (the margin, as above)."},
+    {:memory, :memory_refuse_hold_ms, @minute,
+     "Once turned on, at least this long before letting new people in again (Kubernetes' eviction-pressure-transition-period: no flapping)."},
+    {:memory, :connections_max, 2_500,
+     "Connections at most, whatever the memory says — the backstop (Envoy's edge best practices: a memory trigger AND a fixed limit). Overload run 2026-12-01 (1 core, as the server): ~215 KB the app uses / ~265 KB of the process per person, so on the 1 GB server memory turns people away first, at ~1,700-1,900; 2,500 is about where 1 GB runs out — it bites only if the readings ever fail. A bigger server: raise it (CPU was 22% of the core at 2,000)."},
+    {:memory, :busy_retry_min_ms, 10 * @second,
+     "A turned-away app comes back at a random moment in this window: from…"},
+    {:memory, :busy_retry_max_ms, 30 * @second,
+     "…to (spread: not everyone at once when it clears — AWS's backoff with jitter). At most the app's own cap on a server's window (sync.js RESTART_MAX_MS)."},
     # ---------- actions on the live connection (per account) ----------
     {:live, :events_per_minute, 120,
      "Actions a minute on the user connection (position updates, ✋, requests, messages…)."},

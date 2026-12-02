@@ -473,3 +473,16 @@ test("another site's muted 'Script error.' (no file, no line, no error): never s
   fire({ message: "Uncaught TypeError: Script error.", filename: "", lineno: 0, colno: 0, error: thrown });
   assert.deepEqual(got, ["Script error.", "Uncaught TypeError: x is undefined", thrown]);
 });
+
+// (owner, 2026-11-30: two lone "file missing" reports on Android said
+// nothing of HOW) a file cut off is told apart from one that failed to
+// load: cutScripts() names the cut ones (they stay in failedScripts too)
+test("cut off vs failed to load: the cut ones named apart", () => {
+  const { E, throwIn, failLoad } = pageWithErrors();
+  throwIn("https://hoodride.app/icons.js?vsn=1", new SyntaxError("Unexpected end of input"));
+  failLoad("https://hoodride.app/bowser.js?vsn=1");
+  assert.deepEqual([...E.failedScripts()], ["icons.js", "bowser.js"]);
+  assert.deepEqual([...E.cutScripts()], ["icons.js"]);
+  E.cutScripts().push("x.js");
+  assert.deepEqual([...E.cutScripts()], ["icons.js"]);
+});

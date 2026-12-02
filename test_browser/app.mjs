@@ -210,6 +210,19 @@ export async function bannerHasCar(p) {
 export const showsCar = (p, selector) =>
   p.eval(`(() => { const e = document.querySelector(${JSON.stringify(selector)}); return !!e && !!e.querySelector('img[src^="car.png"]') && !e.textContent.includes("\u{1F697}"); })()`);
 
+// nothing from `from` still waits for `to` on the server: every message
+// `to`'s phone got, confirmed ("got" — sent ~250 ms after one comes). Before
+// a journey drops `to`'s connection and sends more: one not confirmed yet
+// stays waiting (resent on reconnect — as designed) and takes room in the
+// box of 20 (2026-12-01: chatread's 20 more refused at the 19th — w19 and w20
+// still unconfirmed at the drop; proven by a 3 s confirm delay)
+export async function allConfirmed(to, from, ms = 10000) {
+  const until = Date.now() + ms;
+  let left;
+  while ((left = await serverAsk(`waiting ${to} ${from}`)) !== "0" && Date.now() < until) await new Promise((r) => setTimeout(r, 100));
+  check(left === "0", `everything from ${from} confirmed by ${to}'s phone`, left);
+}
+
 export async function dropAndWait(p) {
   await p.drop();
   await bannerIs(p, "Reconnecting to Hood Ride…", "the connection dropped").catch(async (e) => {

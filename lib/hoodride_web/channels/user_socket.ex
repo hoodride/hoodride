@@ -147,7 +147,19 @@ defmodule HoodrideWeb.UserSocket do
         # sign-out ran can't keep going
         |> assign(:token_hash, token_hash(user))
 
-      {:ok, admit(socket, user.id, choice?(params), stamp(params))}
+      # memory short (Hoodride.Admission): someone NEW is told "busy" at
+      # every join (HoodrideWeb.SessionGate) and closed — never registered,
+      # so never counted, nor fencing the account's other device. Decided
+      # here, once per connection: a refused connect can't say why (the
+      # browser hides it), a join can
+      # (one that never joins — a script — is closed after the usual
+      # deadline, as a moved one)
+      if Hoodride.Admission.refuse?(user.id) do
+        Process.send_after(self(), disconnect(user.id), join_deadline_ms())
+        {:ok, assign(socket, :busy, true)}
+      else
+        {:ok, admit(socket, user.id, choice?(params), stamp(params))}
+      end
     else
       {:deny, _} -> {:error, :rate_limited}
     end

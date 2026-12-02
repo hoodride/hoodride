@@ -551,6 +551,10 @@ function onTheWayDistance(peer) {
 }
 
 function contextBanner() {
+  // the server said it's busy (memory short: new people wait — never
+  // anyone in a ride): said until a join gets in, so the tries in between
+  // don't flash the usual line (owner, 2026-11-30)
+  if (!DEMO && serverBusy) return t("Hood Ride is busy — trying again…");
   // the connection is down: say so first (the reconnect then re-reads
   // everything) — in a ride after the ride's own line, so who's coming
   // and which car stay on screen
@@ -1544,7 +1548,24 @@ let socketTokenAt = -Infinity;
 // failed connects since the socket was last open (onError)
 let failsSinceOpen = 0;
 // {min, max} ms after the server says "restarting" (a deploy), until connected
+// — or "busy" at a join (memory short): the next reconnect lands inside it
 let restartNotice = null;
+// the server said "busy" at a join (Hoodride.Admission): it closes this
+// connection, and the app comes back at a moment inside its window — until a
+// join gets in
+let serverBusy = false;
+
+function onServerBusy(notice) {
+  restartNotice = notice;
+  serverBusy = true;
+  if (!bannerTimer) setBanner(contextBanner());
+}
+
+function onJoinedIn() {
+  if (!serverBusy) return;
+  serverBusy = false;
+  if (!bannerTimer) setBanner(contextBanner());
+}
 
 async function refreshSocketToken() {
   socketTokenAt = performance.now();
@@ -1614,6 +1635,13 @@ async function connectSocket() {
   // "Reconnecting…"); after that at most once a minute (a server down for a
   // while isn't asked by every phone every few seconds)
   socket.onError(() => {
+    // a try that didn't reach the server: "busy" was its word for an
+    // earlier one, not this — the line goes (the server closing after
+    // "busy" is a close, never an error: review 2026-12-01)
+    if (serverBusy) {
+      serverBusy = false;
+      if (!bannerTimer) setBanner(contextBanner());
+    }
     connWatch.down();
     connectionLost();
     const since = performance.now() - socketTokenAt;
@@ -1782,6 +1810,7 @@ async function connectSocket() {
   userChannel
     .join()
     .receive("ok", (reply) => {
+      onJoinedIn();
       // this tab's stamp: from now on its connects are automatic
       if (reply && reply.stamp) sessionStamp = reply.stamp;
       if (hydrated) softReload();
@@ -1793,6 +1822,7 @@ async function connectSocket() {
       // this browser signed in as another account meanwhile: step aside
       // (one account per tab — the "retrying" loop it used to be)
       else if (e && e.reason === "not_yours") onSessionMoved();
+      else if (HoodSync.busyNotice(e)) onServerBusy(HoodSync.busyNotice(e));
       else transientBanner(t("Connection problem — retrying"));
     });
 }
@@ -2549,6 +2579,7 @@ function joinWorldChannel() {
   // runs on the first join AND every automatic rejoin; the reply says
   // which role the server holds us in
   worldChannel.join().receive("ok", (reply) => {
+    onJoinedIn();
     // a tab left open across a deploy: its code can't read the new messages
     if (reply && HoodBrowse.versionMismatch(reply.v, PROTOCOL)) showUpdateAvailable();
     if (reply && reply.build) serverBuild = reply.build;
@@ -2561,6 +2592,7 @@ function joinWorldChannel() {
   }).receive("error", (e) => {
     if (signedOutReply(e)) onJoinSignedOut();
     else if (sessionMovedReply(e)) onSessionMoved();
+    else if (HoodSync.busyNotice(e)) onServerBusy(HoodSync.busyNotice(e));
   });
 }
 

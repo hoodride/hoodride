@@ -479,7 +479,7 @@ test("in a page: app.js unfinished after a crash — reloaded, its crash report 
   for (const [, name] of L.MAKES) if (name !== "HoodAppRan" && !(name in ctx)) ctx[name] = {};
   vm.runInNewContext(readFileSync(new URL("../priv/static/loadcheck.js", import.meta.url), "utf8"), vm.createContext(ctx));
   for (let i = 0; i < 5; i++) await new Promise((r) => setImmediate(r));
-  assert.deepEqual(events, ["settle false", "file missing: app.js (reloading, try 1)", "reload"]);
+  assert.deepEqual(events, ["settle false", "file missing: app.js (reloading, try 1) [how: crashed; sw: no; online: ?; net: ?; after ?]", "reload"]);
 });
 
 // (eighteenth review) app.js's LAST statement is the marker, and nothing
@@ -498,4 +498,71 @@ test("app.js the only NEEDED file that crashed counts (a language's words crashi
   const every = new Set(L.MAKES.map(([, n]) => n));
   const has = (n) => every.has(n) && n !== "HoodAppRan";
   assert.deepEqual(L.missing({ has, failed: [], crashed: ["i18n-ja.js", "app.js"], unreadable: [] }), ["app.js"]);
+});
+
+// (owner, 2026-11-30: two lone "file missing" reports, Chrome/android,
+// healed by one reload — nothing in them said whether the phone's network
+// or something of ours) the report adds facts, at its END (the words before
+// stay as they were): how each file was missing — failed to load, cut off,
+// unreadable, crashed as it ran (app.js unfinished), or no error at all
+// ("empty") — whether the offline worker
+// served the page, online, the network's kind, and how long after the page
+// began. Never a number the server's scrub would take (2+ digits)
+test("the report's facts: how each file was missing, and the phone's network", () => {
+  const f = L.facts({
+    miss: ["icons.js", "chatmerge.js", "bowser.js", "car.js", "app.js"],
+    heard: true,
+    failed: ["icons.js", "bowser.js"],
+    cut: ["bowser.js"],
+    unreadable: ["car.js"],
+    crashed: ["app.js"],
+    nav: { onLine: true, serviceWorker: { controller: {} }, connection: { type: "cellular", effectiveType: "4g" } },
+    ms: 3400,
+  });
+  // (the first 3, the files the report names — "+more" for the rest)
+  assert.equal(f, "how: failed empty cut; sw: yes; online: yes; net: cellular/4g; after 3s");
+  assert.match(L.facts({ miss: ["car.js", "app.js"], heard: true, failed: [], cut: [], unreadable: ["car.js"], crashed: ["app.js"], nav: {}, ms: 1 }), /^how: unreadable crashed;/);
+  // nothing known: said so
+  assert.equal(L.facts({ miss: ["a.js"], heard: false, failed: [], cut: [], unreadable: [], nav: {}, ms: null }), "how: ?; sw: no; online: ?; net: ?; after ?");
+  // every file missing the same way (here: no reporter, all of them): once
+  const all = L.MAKES.map(([file]) => file);
+  assert.match(L.facts({ miss: all, heard: false, failed: [], cut: [], unreadable: [], nav: {}, ms: 1 }), /^how: \?; sw/);
+  assert.match(L.facts({ miss: ["a.js", "b.js"], heard: true, failed: ["a.js", "b.js"], cut: [], unreadable: [], nav: {}, ms: 1 }), /^how: failed; sw/);
+  // offline, no type (Chrome on a desktop has only effectiveType), slow
+  assert.equal(
+    L.facts({ miss: ["a.js"], heard: true, failed: ["a.js"], cut: [], unreadable: [], nav: { onLine: false, connection: { effectiveType: "slow-2g" } }, ms: 25000 }),
+    "how: failed; sw: no; online: no; net: ?/slow-2g; after over 9s"
+  );
+  // reading the worker throws (Firefox, cookies blocked): "?", never a throw
+  const nav = { onLine: true };
+  Object.defineProperty(nav, "serviceWorker", { get: () => { throw new Error("SecurityError"); } });
+  assert.match(L.facts({ miss: ["a.js"], heard: true, failed: [], cut: [], unreadable: [], nav, ms: 0 }), /sw: \?; .*after 0s$/);
+  // a strange value from the browser: only plain word characters kept
+  assert.match(L.facts({ miss: ["a.js"], heard: true, failed: [], cut: [], unreadable: [], nav: { connection: { type: "wi fi<x>", effectiveType: "4g" } }, ms: 1 }), /net: wifix\/4g/);
+});
+
+test("the report: the facts in brackets after the words it always had", () => {
+  assert.equal(
+    L.report(["bowser.js"], { action: "reload", attempt: 1 }, "how: failed; sw: no; online: yes; net: ?; after 2s").message,
+    "file missing: bowser.js (reloading, try 1) [how: failed; sw: no; online: yes; net: ?; after 2s]"
+  );
+  // no facts: as before
+  assert.equal(L.report(["a.js"], { action: "message", attempt: 2 }).message, "file missing: a.js (gave up)");
+});
+
+// the server keeps 200 characters (Limits :error_report_chars): with many
+// files missing — the phone's network the likeliest, the facts most needed —
+// the facts came last and were cut off (review 2026-12-01). The first 3
+// files are named, then "+more"; the facts cover those
+test("the report fits the server's 200 characters with its facts, however many files", () => {
+  const files = [...L.MAKES.map(([f]) => f)].sort((a, b) => b.length - a.length);
+  const nav = { serviceWorker: { controller: {} }, onLine: true, connection: { type: "wimaxwimaxwi", effectiveType: "slow-2gslow-" } };
+  const words = ["unreadable", "crashed", "unreadable", "crashed"];
+  const f = L.facts({ miss: files, heard: true, failed: [], cut: [], unreadable: files.filter((_, i) => i % 2 === 0), crashed: files.filter((_, i) => i % 2 === 1), nav, ms: 60000 });
+  const msg = L.report(files, { action: "run", attempt: 2 }, f).message;
+  assert.ok(msg.length <= 200, `${msg.length}: ${msg}`);
+  assert.match(msg, /^file missing: googlerefresh\.js \S+ \S+ \+more \(gave up: runs without it\) \[how: /);
+  assert.match(msg, new RegExp(`how: ${words.slice(0, 3).join(" ")}; .*after over 9s\\]$`));
+  // three or fewer: all named, as before
+  assert.equal(L.report(["a.js", "b.js", "c.js"], { action: "message", attempt: 2 }).message, "file missing: a.js b.js c.js (gave up)");
 });

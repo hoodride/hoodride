@@ -36,6 +36,8 @@ defmodule Hoodride.LimitsTest do
       "a rider's Cancel waits this long for an Accept already at work to finish (Hoodride.Requests)",
     "check_every" => "how often a ride looks for abandonment",
     "every_ms" => "how often the sweeper runs",
+    "check_ms" => "how often the memory readings are taken (Hoodride.Admission)",
+    "mb" => "a unit",
     "minute" => "a unit",
     "hour" => "a unit",
     "day" => "a unit",

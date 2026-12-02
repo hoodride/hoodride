@@ -47,6 +47,9 @@ await journey("loadfail: a file that didn't arrive — reloaded, or said so, nev
   check((await ann.eval(`sessionStorage.getItem("hoodride-load-retry")`)) === null, "the reload count cleared once it started");
   cascadeOnly(ann, /HoodSendFilter is not defined|\(reading 'HEARTBEAT_MS'\)/);
   await server("client_error_has client error: LoadError: file missing: sendfilter.js");
+  // (owner, 2026-11-30) and HOW it was missing, with the phone's network:
+  // failed to load, a first visit (no offline worker yet), online
+  await server("client_error_has file missing: sendfilter.js (reloading, try 1) [how: failed; sw: no; online: yes; net: ");
   step("…the report names the file; the crashes after it aren't reported");
   await server("client_error_none HoodSendFilter is not defined");
   await server("client_error_none HEARTBEAT_MS");
@@ -143,9 +146,10 @@ await journey("loadfail: a file that didn't arrive — reloaded, or said so, nev
   await gus.close();
 
   step("the files before the reporter count too: the map's library, and the reporter itself, each failing once");
-  for (const [file, who] of [
-    ["maplibre-gl.js", "BT-LoadEve"],
-    ["errors.js", "BT-LoadFay"],
+  // (how: with the reporter missing, nobody heard — "?")
+  for (const [file, who, how] of [
+    ["maplibre-gl.js", "BT-LoadEve", "failed"],
+    ["errors.js", "BT-LoadFay", "?"],
   ]) {
     await server("client_error_share_reset");
     const p = await browser.visitor(who);
@@ -155,7 +159,7 @@ await journey("loadfail: a file that didn't arrive — reloaded, or said so, nev
     check(f.count() === 1 && (await p.eval(reloaded)) === "reload", `${file}: failed once, reloaded`, [f.count(), await p.eval(reloaded)]);
     await f.stop();
     check(p.errors.length === 0, `${file}: no page errors`, p.errors);
-    await server(`client_error_has file missing: ${file} (reloading, try 1)`);
+    await server(`client_error_has file missing: ${file} (reloading, try 1) [how: ${how}; sw: no;`);
     await p.close();
   }
 
@@ -196,12 +200,12 @@ await journey("loadfail: a file that didn't arrive — reloaded, or said so, nev
   // mid-way — not a failed load, yet as missing; our own bug in a file is
   // NOT (a crash: reported, no reload, never "check your connection")
   const real = await (await fetch(`${BASE}/sendfilter.js`)).text();
-  for (const [what, body, who] of [
-    ["empty", "", "BT-LoadJo"],
+  for (const [what, body, who, how] of [
+    ["empty", "", "BT-LoadJo", "empty"],
     // (cut where code is open — after a "){" past half-way: "Unexpected end
     // of input" in every browser. Cut mid-string, Chrome's words are an old
     // Chrome's for 60_000 too: reported as a crash, never reloaded)
-    ["cut off half-way", real.slice(0, real.indexOf("){", Math.floor(real.length / 2)) + 2), "BT-LoadKim"],
+    ["cut off half-way", real.slice(0, real.indexOf("){", Math.floor(real.length / 2)) + 2), "BT-LoadKim", "cut"],
   ]) {
     step(`sendfilter.js arrives ${what}, once: the page reloads by itself and starts`);
     await server("client_error_share_reset");
@@ -211,7 +215,7 @@ await journey("loadfail: a file that didn't arrive — reloaded, or said so, nev
     await p.waitFor(started, `${what}: the app started after one reload`, 15000);
     check(broken.count() === 1 && (await p.eval(reloaded)) === "reload", `${what}: arrived broken once, reloaded`, [broken.count(), await p.eval(reloaded)]);
     check((await p.eval(shown)) === null, `${what}: no message`);
-    await server("client_error_has file missing: sendfilter.js (reloading, try 1)");
+    await server(`client_error_has file missing: sendfilter.js (reloading, try 1) [how: ${how};`);
     await broken.stop();
     cascadeOnly(p, /HoodSendFilter is not defined|\(reading 'HEARTBEAT_MS'\)|SyntaxError: Unexpected end of input/);
     await p.close();

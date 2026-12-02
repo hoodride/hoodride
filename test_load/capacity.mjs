@@ -365,6 +365,12 @@ if (process.argv[2] === "shard") {
         else this.got(event, payload);
         // like the app: a planned restart -> reconnect inside its window
         if (event === "restarting") this.notice = { min: payload.min_ms, max: payload.max_ms };
+        // memory short (Hoodride.Admission): refused "busy" — marked HERE,
+        // not after the await below: the server's close frame comes in the
+        // same read as this reply, and MiniWS hands both over in one go (the
+        // close before any await resumes) — a refusal counted as a drop
+        // (overload run 2026-12-01: 38 "dropped" that were all newcomers)
+        if (event === "phx_reply" && payload && payload.response && payload.response.reason === "busy") this.closedByUs = true;
         if (event === "phx_reply" && this.waiting.has(r)) {
           const f = this.waiting.get(r);
           this.waiting.delete(r);
@@ -395,6 +401,7 @@ if (process.argv[2] === "shard") {
           // MiniWS says why: an HTTP status, or the socket error's code
           this.ws.onerror = (e) => rej(new Error(`connect failed: ${e.message}`));
         });
+        // (a "busy" refusal is marked in onmessage above)
         const u = await this.push(`user:${this.user.me.id}`, "phx_join", {}, "1");
         if (u.status !== "ok") throw new Error(`user join: ${JSON.stringify(u.response)}`);
         const w = await this.push("world", "phx_join", {}, "2");
@@ -590,6 +597,9 @@ if (process.argv[2] === "shard") {
   for (const target of STEPS) {
     const add = target - have;
     if (add <= 0) continue;
+    // STEP_CMD: a command run before each step's arrivals, given the step's
+    // size (e.g. to make the server's memory short before one step)
+    if (process.env.STEP_CMD) execSync(`${process.env.STEP_CMD} ${target}`, { stdio: "inherit" });
     process.stdout.write(`  ${target.toLocaleString()} people: logging in ${add}… `);
     await Promise.all(shards.map((s, i) => s.ask({ cmd: "login", count: split(add)[i] })));
     process.stdout.write("arriving… ");

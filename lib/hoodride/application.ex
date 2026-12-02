@@ -30,6 +30,7 @@ defmodule Hoodride.Application do
     Hoodride.SessionStamp.init_table()
     Hoodride.SessionTokens.init_table()
     Hoodride.Blocks.init_table()
+    Hoodride.Admission.init_table()
     # the build is fixed at boot: files edited later are the NEXT build
     HoodrideWeb.Build.current()
     # prod: the stamped page and sw.js too, once (HoodrideWeb.PageController.prepare/1)
@@ -101,6 +102,8 @@ defmodule Hoodride.Application do
       # shared per-user rate counters (Hoodride.Throttle); cleans itself
       {Hoodride.RateLimit, clean_period: :timer.minutes(1)},
       Hoodride.Sweeper,
+      # new people turned away while memory is short (checked every second)
+      Hoodride.Admission,
       # Start to serve requests, typically the last entry
       HoodrideWeb.Endpoint
     ]

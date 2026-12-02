@@ -81,7 +81,23 @@
       notice.min >= 0 &&
       notice.max >= notice.min;
     if (!ok) return reconnectBackoff(attempt, random);
-    return Math.min(RESTART_MAX_MS, notice.min + random() * (notice.max - notice.min));
+    // past the cap: shrunk to fit, the same proportions — clipped, every
+    // phone came back at exactly the cap, all at once (review 2026-12-01)
+    const k = notice.max > RESTART_MAX_MS ? RESTART_MAX_MS / notice.max : 1;
+    return Math.min(RESTART_MAX_MS, (notice.min + random() * (notice.max - notice.min)) * k);
+  }
+
+  // Memory short on the server (owner, 2026-11-30): a NEW connection is
+  // answered "busy" at its join, with a window ({retry_min_ms,
+  // retry_max_ms}), and closed. The window becomes the next reconnect's —
+  // restartWait's, as a planned restart's: a random moment in it (never
+  // everyone at once when it clears). Any other refusal, or a malformed
+  // one: null
+  function busyNotice(reply) {
+    if (!reply || reply.reason !== "busy") return null;
+    const min = reply.retry_min_ms;
+    const max = reply.retry_max_ms;
+    return Number.isFinite(min) && Number.isFinite(max) ? { min, max } : null;
   }
 
   // The live connection as the person sees it: "lost" only once it has been
@@ -359,6 +375,7 @@
     spreadBackoff,
     reconnectBackoff,
     restartWait,
+    busyNotice,
     RESTART_MAX_MS,
     createConnWatch,
     LOST_AFTER_MS,

@@ -21,12 +21,12 @@ defmodule HoodrideWeb.SignedOutWiringTest do
   test "the user, map and ride joins all handle signed_out FIRST" do
     user =
       handler(
-        ~r/\.receive\("error", \(e\) => \{\n      if \(signedOutReply\(e\)\) onJoinSignedOut\(\);\n      else if \(sessionMovedReply\(e\)\) onSessionMoved\(\);\n(?:      \/\/.*\n)*      else if \(e && e\.reason === "not_yours"\) onSessionMoved\(\);\n      else transientBanner/
+        ~r/\.receive\("error", \(e\) => \{\n      if \(signedOutReply\(e\)\) onJoinSignedOut\(\);\n      else if \(sessionMovedReply\(e\)\) onSessionMoved\(\);\n(?:      \/\/.*\n)*      else if \(e && e\.reason === "not_yours"\) onSessionMoved\(\);\n(?:      else if \(HoodSync\.busyNotice\(e\)\) .*\n)?      else transientBanner/
       )
 
     world =
       handler(
-        ~r/\}\)\.receive\("error", \(e\) => \{\n    if \(signedOutReply\(e\)\) onJoinSignedOut\(\);\n    else if \(sessionMovedReply\(e\)\) onSessionMoved\(\);\n  \}\);/
+        ~r/\}\)\.receive\("error", \(e\) => \{\n    if \(signedOutReply\(e\)\) onJoinSignedOut\(\);\n    else if \(sessionMovedReply\(e\)\) onSessionMoved\(\);\n(?:    else if \(HoodSync\.busyNotice\(e\)\) .*\n)?  \}\);/
       )
 
     ride =

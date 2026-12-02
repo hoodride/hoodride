@@ -428,6 +428,10 @@ msgctxt "car color, describing a car"
 msgid "Green"
 msgstr "አረንጓዴ"
 
+#: priv/static/app.js
+msgid "Hood Ride is busy — trying again…"
+msgstr "Hood Ride ሥራ በዝቶበታል — እንደገና በመሞከር ላይ…"
+
 #: priv/static/index.html
 msgid "Hood Ride on Discord"
 msgstr "Hood Ride በDiscord ላይ"

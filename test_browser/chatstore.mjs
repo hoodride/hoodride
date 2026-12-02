@@ -6,7 +6,7 @@
 // or while away), at a restart (every chat ends), at sign-out. A full
 // waiting box (20 messages or 6 KB) says so, and the text stays.
 import { journey, step, check, server, serverAsk } from "./cdp.mjs";
-import { goOnline, sees, openChatWith, typeText, box, send, dropAndWait, restoreAndWait, signOut } from "./app.mjs";
+import { goOnline, sees, openChatWith, typeText, box, send, dropAndWait, restoreAndWait, signOut, allConfirmed } from "./app.mjs";
 
 const chatOf = (id) => `chats.get(realPeersById.get(${id}))`;
 const texts = (p, id) => p.eval(`${chatOf(id)} ? ${chatOf(id)}.msgs.map((m) => m.text) : null`);
@@ -38,7 +38,8 @@ await journey("chatstore: the history on the phone — kept, confirmed, merged o
   await bea.waitFor(`(() => { const k = HoodChatStore.read(window.localStorage, state.realUser.id, ${annId}).msgs.map((m) => m.text); return k.includes("hi Ann") && k.includes("on my way"); })()`, "both kept on her phone");
   for (let i = 0; i < 50 && (await waiting(beaId, annId)) > 0; i++) await new Promise((r) => setTimeout(r, 100));
   check((await waiting(beaId, annId)) === 0, "Ann's reply confirmed: gone from the server");
-  check((await waiting(annId, beaId)) === 0, "…and Bea's, on Ann's phone: gone too");
+  // …and Bea's, on Ann's phone: gone too (confirmed ~250 ms after it came)
+  await allConfirmed(annId, beaId);
 
   // (review of 4b, round 3) the reply to her send lost to a reconnect: the
   // reload rebuilt the chat without it (the server keeps none of her own,
@@ -90,6 +91,7 @@ await journey("chatstore: the history on the phone — kept, confirmed, merged o
   await send(bea);
   await bea.waitFor(`!!window.__heldOk`, "the server answered (held)");
   await bea.eval(`(delete userChannel.push, true)`);
+  await allConfirmed(beaId, annId);
   await dropAndWait(bea);
   await server(`many_msgs ${annId} ${beaId} 18 u`);
   await restoreAndWait(bea);
@@ -112,6 +114,7 @@ await journey("chatstore: the history on the phone — kept, confirmed, merged o
   check(same(await texts(bea, annId), ["hi Ann", "on my way", "lost reply", "still there?", ...Array.from({ length: 18 }, (_, i) => `u${i + 1}`)].slice(-20)), "her history, in order (the newest 20)", await texts(bea, annId));
 
   step("Bea's connection drops; Ann writes 2; Bea's back: the 2 after her history, once each — then confirmed");
+  await allConfirmed(beaId, annId);
   await dropAndWait(bea);
   await typeText(ann, "here");
   await send(ann);
@@ -130,6 +133,7 @@ await journey("chatstore: the history on the phone — kept, confirmed, merged o
   check((await bea.eval(`${chatOf(annId)}.unread`)) === 2, "still 2 unread (read only as seen)");
 
   step("Bea away; Ann's earlier messages fill what may wait for her: the next is refused, said, and the text stays");
+  await allConfirmed(beaId, annId);
   await dropAndWait(bea);
   const went = Number(await serverAsk(`fill_box ${annId} ${beaId}`));
   check(went === 20, "20 went, then the box was full", went);

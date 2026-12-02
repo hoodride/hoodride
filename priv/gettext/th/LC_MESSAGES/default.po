@@ -428,6 +428,10 @@ msgctxt "car color, describing a car"
 msgid "Green"
 msgstr "เขียว"
 
+#: priv/static/app.js
+msgid "Hood Ride is busy — trying again…"
+msgstr "Hood Ride มีผู้ใช้หนาแน่น กำลังลองอีกครั้ง…"
+
 #: priv/static/index.html
 msgid "Hood Ride on Discord"
 msgstr "Hood Ride บน Discord"

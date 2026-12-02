@@ -169,6 +169,21 @@ test("restart notice: a window is capped, so a bad one can't park phones for min
   assert.equal(S.restartWait(1, { min: 4000, max: 600000 }, () => 1), S.RESTART_MAX_MS);
 });
 
+// the server's window can be changed while it runs (Limits busy_retry_*):
+// one past the cap sent every waiting phone back at exactly 30 s — all at
+// once (review 2026-12-01). Shrunk to fit instead, the same proportions:
+// still spread
+test("restart notice: a window past the cap is shrunk to fit — still spread, never all at one moment", () => {
+  const n = { min: 40000, max: 60000 };
+  const lo = S.restartWait(1, n, () => 0);
+  const hi = S.restartWait(1, n, () => 1);
+  assert.equal(hi, S.RESTART_MAX_MS);
+  assert.equal(lo, 20000);
+  assert.ok(S.restartWait(1, n, () => 0.5) > lo && S.restartWait(1, n, () => 0.5) < hi);
+  // one that fits: untouched
+  assert.equal(S.restartWait(1, { min: 10000, max: 30000 }, () => 0), 10000);
+});
+
 test("periodic jitter: ±20% around the period", () => {
   assert.equal(S.jittered(20000, 0.2, () => 0), 16000);
   assert.equal(S.jittered(20000, 0.2, () => 1), 24000);
@@ -1333,4 +1348,29 @@ test("spreadBackoff: doubling to a cap, each within ±20% — never the same for
   const many = new Set(Array.from({ length: 50 }, () => S.spreadBackoff(1, 5000, 60000)));
   assert.ok(many.size > 40, `spread out: ${many.size} different of 50`);
   for (const w of many) assert.ok(w >= 4000 && w <= 6000, `within ±20%: ${w}`);
+});
+
+// (owner, 2026-11-30) memory short: a NEW connection is answered "busy" at
+// its join, with a window, and closed (HoodrideWeb.SessionGate). The window
+// becomes the reconnect's — the same as a planned restart's: a random moment
+// in it, never everyone at once when it clears
+test("busy: the server's window becomes the next reconnect's", () => {
+  const n = S.busyNotice({ reason: "busy", retry_min_ms: 10000, retry_max_ms: 30000 });
+  assert.deepEqual(n, { min: 10000, max: 30000 });
+  assert.equal(S.restartWait(1, n, () => 0), 10000);
+  assert.equal(S.restartWait(1, n, () => 1), 30000);
+  // any other refusal, or a malformed one: none
+  assert.equal(S.busyNotice({ reason: "session_moved" }), null);
+  assert.equal(S.busyNotice({ reason: "busy" }), null);
+  assert.equal(S.busyNotice({ reason: "busy", retry_min_ms: "x", retry_max_ms: 5 }), null);
+  assert.equal(S.busyNotice(null), null);
+  assert.equal(S.busyNotice(undefined), null);
+});
+
+test("busy: the server's longest window fits the app's cap on a window", async () => {
+  const { readFileSync } = await import("node:fs");
+  const limits = readFileSync(new URL("../lib/hoodride/limits.ex", import.meta.url), "utf8");
+  const max = /:busy_retry_max_ms, (\d+) \* @second/.exec(limits);
+  assert.ok(max, "busy_retry_max_ms in limits.ex");
+  assert.ok(Number(max[1]) * 1000 <= S.RESTART_MAX_MS, "the app would cut the window short");
 });

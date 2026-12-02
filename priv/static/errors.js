@@ -187,6 +187,9 @@
   // after it. HoodLoadCheck (loadcheck.js) acts on them; while any is
   // missing the crashes it sets off aren't reported (the app's handler)
   const failed = [];
+  // …of them, those that arrived CUT OFF (the rest failed to load at all):
+  // told apart in the report (owner, 2026-11-30)
+  const cut = [];
   // …and those that CRASHED as they ran (TypeError…): a bug, not a missing
   // file — HoodLoadCheck never takes one for missing (owner, 2026-11-19)
   const crashed = [];
@@ -201,6 +204,9 @@
   }
   function failedScripts() {
     return failed.slice();
+  }
+  function cutScripts() {
+    return cut.slice();
   }
   function crashedScripts() {
     return crashed.slice();
@@ -301,6 +307,7 @@
         if (!file) return;
         if (cutOff(ev.error, ev.message)) {
           failed.push(file);
+          cut.push(file);
           // (both forms the app's handler may get: the error, or its words)
           cuts.add(keyOf(ev.error || ev.message));
           cuts.add(keyOf(ev.message));
@@ -325,5 +332,5 @@
     flush();
   }
 
-  return { create, scrub, places, isNetwork, attach, settle, settledYet, whenSettled, failedScripts, crashedScripts, unreadableScripts, unreadableWords, fileOf, languageFile, appFileMissing };
+  return { create, scrub, places, isNetwork, attach, settle, settledYet, whenSettled, failedScripts, cutScripts, crashedScripts, unreadableScripts, unreadableWords, fileOf, languageFile, appFileMissing };
 });

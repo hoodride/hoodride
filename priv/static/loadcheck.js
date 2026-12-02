@@ -166,14 +166,58 @@
     return { action: "reload", attempt: count.n + 1 };
   }
 
-  // the one report: which files, and what's done about it
-  function report(miss, { action, attempt }) {
+  // the one report: which files, and what's done about it — then the
+  // facts (below), in brackets: the words before them stay as they were
+  // At most NAMED files, then "+more": the server keeps 200 characters, and
+  // with many missing the facts at the end were cut off (review 2026-12-01)
+  const NAMED = 3;
+  const named = (miss) => (miss.length > NAMED ? [...miss.slice(0, NAMED), "+more"] : miss);
+
+  function report(miss, { action, attempt }, facts) {
     return {
       kind: "LoadError",
-      message: `file missing: ${miss.join(" ")} (${action === "reload" ? `reloading, try ${attempt}` : action === "run" ? "gave up: runs without it" : "gave up"})`,
+      message: `file missing: ${named(miss).join(" ")} (${action === "reload" ? `reloading, try ${attempt}` : action === "run" ? "gave up: runs without it" : "gave up"})${facts ? ` [${facts}]` : ""}`,
       at: [],
       where: "start",
     };
+  }
+
+  // what tells the phone's network from something of ours (owner,
+  // 2026-11-30: two lone reports, Chrome/android, healed by one reload, said
+  // nothing of it): how each file was missing — failed to load, cut off,
+  // unreadable, crashed as it ran, or no error at all ("empty"); "?" with no
+  // reporter to have heard — whether the offline worker served the page,
+  // online, the network's kind (Chrome's navigator.connection: type /
+  // effectiveType), and how long after the page began (whole seconds, at
+  // most 9: the server scrubs numbers of 2+ digits). Never throws
+  function facts({ miss, heard, failed, cut, unreadable, crashed, nav, ms }) {
+    const has = (list, f) => (list || []).includes(f);
+    // (the named files' — report)
+    const how = miss.slice(0, NAMED).map((f) =>
+      !heard ? "?" : has(cut, f) ? "cut" : has(failed, f) ? "failed" : has(unreadable, f) ? "unreadable" : has(crashed, f) ? "crashed" : "empty"
+    );
+    const plain = (v) => String(v || "").replace(/[^\w-]/g, "").slice(0, 12) || "?";
+    let sw;
+    try {
+      sw = nav && nav.serviceWorker && nav.serviceWorker.controller ? "yes" : "no";
+    } catch (_) {
+      sw = "?";
+    }
+    let online, net;
+    try {
+      online = nav && nav.onLine === true ? "yes" : nav && nav.onLine === false ? "no" : "?";
+      const c = nav && nav.connection;
+      net = c ? `${c.type ? plain(c.type) : "?"}/${plain(c.effectiveType)}` : "?";
+    } catch (_) {
+      online = online || "?";
+      net = "?";
+    }
+    const s = typeof ms === "number" && ms >= 0 ? Math.floor(ms / 1000) : null;
+    const after = s === null ? "?" : s > 9 ? "over 9s" : `${s}s`;
+    // all the same: said once (a long list would push the facts past the
+    // server's 200 characters)
+    const same = how.every((w) => w === how[0]);
+    return `how: ${same ? how[0] || "?" : how.join(" ")}; sw: ${sw}; online: ${online}; net: ${net}; after ${after}`;
   }
 
   // the report for a browser too old for our code: which files it couldn't
@@ -266,7 +310,16 @@
     };
     const d = decide({ missing: miss, store, now: Date.now() });
     if (d.action === "ok") return;
-    if (!demo(location.search)) send(report(miss, d));
+    if (!demo(location.search)) {
+      let ms = null;
+      try {
+        ms = typeof performance !== "undefined" && performance.now ? performance.now() : null;
+      } catch (_) {
+        // no clock: "?"
+      }
+      const cut = heard && HoodErrors.cutScripts ? HoodErrors.cutScripts() : [];
+      send(report(miss, d, facts({ miss, heard: !!heard, failed: heardFailed, cut, unreadable, crashed, nav: navigator, ms })));
+    }
     if (d.action === "reload") return refresh(miss).then(() => location.reload());
     if (d.action === "run") return;
     const el = document.getElementById("load-fail");
@@ -375,5 +428,5 @@
     }
   }
 
-  return { missing, decide, report, oldReport, oldFiles, browserName, olderThanUs, languageFile, optional, demo, refreshFrom, REFRESH_MS, KEY, RELOADS, WINDOW_MS, MAKES };
+  return { missing, decide, report, facts, oldReport, oldFiles, browserName, olderThanUs, languageFile, optional, demo, refreshFrom, REFRESH_MS, KEY, RELOADS, WINDOW_MS, MAKES };
 });

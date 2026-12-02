@@ -2655,6 +2655,134 @@ alone (a connection can look open after the phone is gone).
   a reply lost to a reconnect; a full box; ended here, away, past the
   first page; a restart; sign-out), `msglimit`.
 
+## Memory: new people turned away (owner 2026-11-30, BUILT)
+
+A cap that follows the server's memory, not a fixed number (owner). While
+memory is short, someone NEW is told the server is busy and comes back by
+itself; everyone already on keeps going. Researched until nothing new turned
+up (2026-11-30); the standard, and where each piece comes from:
+
+- **Shed early and cheaply; keep who's served** — Google SRE "Handling
+  overload" (reject what you can't serve, gracefully; memory pressure is a
+  signal), AWS Builders' Library "Using load shedding to avoid overload"
+  (cheap rejection; thresholds changeable while running; prove it with an
+  overload test).
+- **New connections refused on memory** — Envoy's overload manager
+  (`tcp_listener_accept` on its `fixed_heap` monitor), RabbitMQ's memory
+  watermark (blocks publishers at 60% of RAM; "does not prevent … using
+  more than the computed limit").
+- **No flapping** — Kubernetes' node-pressure eviction: a margin
+  (`evictionMinimumReclaim`) and a minimum time on
+  (`eviction-pressure-transition-period`).
+- **A fixed backstop too** — Envoy's edge best practices use both a memory
+  trigger and a global connection limit.
+
+**How it works** (`Hoodride.Admission`, checked every second):
+
+- Two readings. (1) The memory the app USES (`:erlang.memory(:total)`): it
+  falls as people leave. Deliberately not the process's size as Linux sees
+  it (RSS): the VM keeps memory it freed for reuse, so RSS can stay high
+  long after people have gone — a limit on it can get stuck refusing
+  (RabbitMQ users hit exactly this); RSS also leaves out what's in swap.
+  (2) What the MACHINE still has (`/proc/meminfo` MemAvailable): what the
+  first misses — memory the VM keeps, swap, a deploy building beside it.
+  Kubernetes' default hard line is the same reading, 100 MiB.
+- On when the app uses `memory_refuse_share` (50%) of RAM, or the machine
+  has under `memory_refuse_available` (100 MB). Off only when BOTH clear —
+  under `memory_resume_share` (40%) and over `memory_resume_available`
+  (150 MB) — and at least `memory_refuse_hold_ms` (1 min) after it went on.
+  Backstop: `connections_max` connections, whatever memory says. All in
+  `Hoodride.Limits`, each changeable on the running server
+  (`Application.put_env`; read at every check). Not Linux (no
+  /proc/meminfo): the share can't be judged — the backstop only.
+- One log line each way, with the readings (`memory: refusing new
+  connections — used … MB of … MB, … MB available` / `… accepting … again`);
+  `deploy/errors.sh` shows them.
+
+**Who's turned away — decided once per connection, at connect**
+(`HoodrideWeb.UserSocket`): only someone NOT around (`Hoodride.Presence`).
+Never: anyone connected (another tab, a device swap), back within the
+presence grace (a dropped signal — their things are still in memory, so
+letting them back costs nothing), in a ride, or with a request open (SRE's
+"criticality": shed the least important first; a ride is never cut off).
+
+**How it's said** (`HoodrideWeb.SessionGate`, the first check of every
+join): `{reason: "busy", retry_min_ms, retry_max_ms}` (10–30 s), then the
+connection is closed — an idle open connection holds memory too (one that
+never joins is closed after the usual join deadline). Refused at the JOIN,
+not the connect: a browser hides why a connection was refused (WHATWG: the
+script only ever sees 1006), so the app could never tell "busy" from "no
+signal". Such a connection is never registered (`SocketStamps`): it isn't
+counted toward the backstop and doesn't fence the account's other device.
+
+**The app** (`app.js` onServerBusy, `sync.js` busyNotice): the window
+becomes the next reconnect's (`restartWait`, as a planned restart's — a
+random moment in it, so not everyone comes back at once when it clears;
+AWS: backoff with jitter; the server's window fits the app's own 30 s cap,
+`RESTART_MAX_MS` — a JS test reads limits.ex). The status line says "Hood
+Ride is busy — trying again…" (the server said so — facts rule) until a
+join gets in — no flash of "Reconnecting…" between the tries.
+
+**Ruled out:** RSS alone (can stick, above); Linux memory pressure (PSI —
+fires once the machine is already struggling: right for systemd-oomd's
+killing, late for turning people away); Netflix's adaptive limits (latency-
+driven, for request services, not memory held by long connections); a
+systemd `MemoryHigh` on the service (throttles everyone already on).
+
+Tests: AdmissionTest (readings, levels, margin, hold, log, who's turned
+away, backstop), AdmissionJoinTest (busy at both joins, closed, never
+registered; grace and connected get in), sync.test.mjs (busyNotice; the
+window fits the app's cap); journey `memorybusy` (a newcomer told busy and
+in by itself when it clears; one in a ride gets in; someone on all along
+untouched — proven by breaking the ride bypass and the line's clearing).
+
+**Fixed before shipping (2026-12-01):**
+- *A refused newcomer was let in at the next try.* Phoenix calls a channel's
+  `terminate/2` after a REFUSED join too ({:error, reply} → {:stop,
+  :shutdown}); the user channel's "gone: start the grace" ran for someone
+  never on, so the next try was "back within the grace". `terminate` now acts
+  only for a socket that joined (caught by the journey in the precommit; the
+  overload tool never retries).
+- *The flag could stay on for good* if the checker restarted while on (the
+  flag outlives it): written at every check now. Tests: no tick
+  (`admission_checks: false`), only check_now/force.
+- *The app:* a try that fails at the network (`socket.onError`) drops the
+  busy line — "busy" was the server's word for an earlier try; a window past
+  the app's 30 s cap is shrunk to fit (same proportions), not clipped (every
+  phone back at exactly 30 s). The journey's window is 4–5 s, clear of the
+  app's ~1 s backoff, and it checks no try comes sooner (proven by dropping
+  the window's hand-over: tries at 0.06–0.9 s).
+- Still as before: switching back to the app (visibilitychange) reconnects
+  at once, inside or not — one extra refused connect per switch, as for a
+  planned restart.
+
+**Overload run (2026-12-01, WSL, the loadtest release pinned to ONE core
+like the server; `test_load/capacity.mjs`, steps 500→2,000 then memory made
+short before 2,500 by raising `memory_refuse_available` on the running
+server):**
+
+| people | app uses (`:erlang.memory`) | process (RSS) | CPU (of 1 core) | sync p99 |
+|---|---|---|---|---|
+| 0 | ~130 MB | ~200 MB | — | — |
+| 500 | ~180 MB | 282 MB | 4% | 11 ms |
+| 1,000 | ~280 MB | 402 MB | 11% | 20 ms |
+| 1,500 | ~390 MB | 530 MB | 16% | 20 ms |
+| 2,000 | ~500 MB | 676 MB | 22% | 29 ms |
+| 2,000 + 500 refused | ~495 MB | 686 MB | 20% | 28 ms |
+
+About 215 KB the app uses and 265 KB of the process per person. On the
+server (984 MB, ~557 MB available with the app idle, 2.5 GB swap) the
+"available under 100 MB" line comes first, at roughly 1,700 people, the 50%
+share at roughly 1,900 — memory, not CPU, is the limit on this server.
+Refused: all 500 newcomers told busy, none counted in, the 2,000 already on
+untouched (none dropped, sync p99 unchanged); a refusal costs next to
+nothing (~9 MB for 500). Backstop `connections_max` = 2,500 — about where
+1 GB runs out, so it bites only if the readings ever fail; raise it with a
+bigger server. (The tool first counted 38 refusals as "dropped": the busy
+reply and the close frame arrive in one read and its socket handed both over
+before the await that marked the refusal resumed — fixed in the tool,
+re-run: 0 dropped.)
+
 ## Browser journeys (2026-10-30, BUILT)
 
 The glue in `app.js` can't be loaded by the Node tests, and the Elixir tests

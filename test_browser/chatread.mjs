@@ -8,7 +8,7 @@
 // exactly where you were (scrolled up), the "New messages" line above what's
 // still unread. Nothing is read while the app is out of sight.
 import { journey, step, check, server, BASE } from "./cdp.mjs";
-import { dropAndWait, restoreAndWait } from "./app.mjs";
+import { dropAndWait, restoreAndWait, allConfirmed } from "./app.mjs";
 
 const chatOf = (id) => `chats.get(realPeersById.get(${id}))`;
 const unread = (p, id) => p.eval(`${chatOf(id)}.unread`);
@@ -167,6 +167,7 @@ await journey("chatread: unread read only as seen; the count goes down as you sc
 
   // …the same after a reconnect (a phone locked: the connection drops)
   step("at the bottom, the connection drops, Fay writes 20, it comes back: at the 'New messages' line, only what's on screen read");
+  await allConfirmed(ritaId, fayId);
   await dropAndWait(rita);
   await server(`many_msgs ${fayId} ${ritaId} 20 v`);
   await restoreAndWait(rita);
@@ -189,6 +190,7 @@ await journey("chatread: unread read only as seen; the count goes down as you sc
   await scrollBy(rita, -200);
   check((await view(rita)).top.startsWith("note"), "(only notes from the top of the screen down)", await view(rita));
   check(!(await rita.eval(`chatStick.stuck`)), "(scrolled up)");
+  await allConfirmed(ritaId, fayId);
   await dropAndWait(rita);
   await server(`many_msgs ${fayId} ${ritaId} 20 u`);
   await restoreAndWait(rita);
