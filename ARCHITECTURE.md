@@ -2781,6 +2781,43 @@ reply and the close frame arrive in one read and its socket handed both over
 before the await that marked the refusal resumed — fixed in the tool,
 re-run: 0 dropped.)
 
+**Where a person's memory goes — and why it's left as is (owner,
+2026-12-01).** Measured the same way (1,000 people, one core; the server's
+own report by process type during a hold, `:erlang.memory` categories):
+
+| per person (VM's count) | typical (~34 cells) | worst (~107 cells, zoom 12.5) | watching nothing (≈ in a ride / offline driver) |
+|---|---|---|---|
+| connection process (WebSocket) | 52 KB | 169 KB | 11 KB |
+| map channel (WorldChannel) | 70 KB | 133 KB | 4 KB |
+| user channel | 3 KB | 3 KB | 3 KB |
+| map subscriptions (PubSub, 2 tables, ~280 B a cell) | 11 KB | 31 KB | 2 KB |
+| system (socket buffers…) | ~24 KB | ~45 KB | ~14 KB |
+| **total** | **~150 KB** | **~350 KB** | **~35 KB** |
+
+Almost all of it is the WORKING SPACE of the two busiest processes, sized
+for the map traffic passing through them — not kept data (shared binaries
+~1 KB, no message backlog). It grows with how busy the city is (~240 KB
+a person by process size at 2,000 in the overload run). `ERL_FULLSWEEP_AFTER
+20` changed nothing (278 vs 264 MB): there's no old garbage to sweep.
+Why the space stays: Erlang shrinks a heap only once its live data is
+under a QUARTER of it (erts `erl_gc.c`, OTP 29: `minor_collection` —
+`HEAP_SIZE > 3000` words and `4 * need_after < HEAP_SIZE`, and over 8000
+words or bigger than the old heap, then to 3× live; `adjust_after_fullsweep`
+— under 25%, to 2× live), so a busy heap can sit at up to 4× its live data;
+a quiet one shrinks (Phoenix/Bandit hibernate after 15 s), and a person
+gone frees it all.
+
+The fix, if ever needed: compact the connection and the map channel when
+over a size, every few seconds (Phoenix documents `send(transport_pid,
+:garbage_collect)` "after processing large messages"; never after every
+message — the Erlang docs: "improper use may seriously degrade system
+performance"); estimated ~150 → ~70–100 KB, at some CPU. NOT DONE: the
+standard advice is defaults until memory is a real cost, measured first
+(Erlang Efficiency Guide); the 1 GB server holds ~1,700–1,900 at once, the
+cap guards past that, and more memory is a few dollars. Revisit when
+`deploy/errors.sh` shows `memory: refusing new connections`, or peaks of
+several hundred online at once.
+
 ## Browser journeys (2026-10-30, BUILT)
 
 The glue in `app.js` can't be loaded by the Node tests, and the Elixir tests
