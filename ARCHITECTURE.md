@@ -2593,8 +2593,10 @@ bookmark (a new phone, cleared storage) = all unread: it's only what
 waited, never seen here. A new message in a chat not loaded yet makes it a
 chat "not loaded" — loaded at once, in the background (it's kept and
 confirmed then) — and its count moves over. (`unread_rest`/`unread_more`
-stay in the answer for app copies from before; the "read" event is
-answered ok, nothing kept, for one release.) Tests: ChatPagingTest,
+stay in the answer for app copies from before — they count only what
+still WAITS, so they say nothing of what's unread on a phone; the "read"
+event, answered ok for one release, is gone: refused as any unknown
+event, 2026-12-01.) Tests: ChatPagingTest,
 readstore.test.mjs; journeys `chatpages`, `readmarkpages`.
 
 ## Chat: store and forward (4b, owner 2026-11-21/30, BUILT)
@@ -2638,18 +2640,14 @@ alone (a connection can look open after the phone is gone).
   nothing breaks. A new phone (or cleared storage) has only what waits.
 - **A server restart ends every chat** (as before) — and with it each
   phone's copy, at its next reload.
-- **Old app pages (one release).** The protocol went 3 → 4
-  (`WorldChannel @protocol`); today's app joins its user channel with
-  `{v: 4}`, saved on that connection as `acks` (`socket.assigns`,
-  `UserChannel`). A page from before — left open across the deploy: an
-  online driver's isn't reloaded for him — joins without it and never
-  says `got`: what waited at its join, and each message pushed to it,
-  count delivered 30 s later (`old_page_ack_ms`; long enough for its own
-  reload to have read them) — else whoever wrote to it was stuck at 20 and
-  told it hadn't received them. It keeps no history itself, so until its
-  user taps "Update available", a reconnect shows only what came in the
-  last ~30 s. Today's app never gets the timer. **To remove next release,
-  with the `read` no-op.**
+- **Old app pages: the one-release shim, removed (owner, 2026-12-01).**
+  For the release after 4b, a page from before (joined without `{v: 4}`,
+  never says `got`) had what was pushed to it counted delivered 30 s
+  later. Gone, with the `read` no-op and the `msg` intercept it needed:
+  such a page's messages wait for `got` like anyone's, and its reload (the
+  map's join reply asks it to update) brings them. Not refused outright
+  (owner's choice): a page that old is days stale by now, and the update
+  prompt already covers it.
 - Tests: ChatWaitingTest, LightReloadTest, ChatPagingTest,
   chatstore.test.mjs; journeys `chatstore` (kept, confirmed, merged once;
   a reply lost to a reconnect; a full box; ended here, away, past the
@@ -3418,9 +3416,9 @@ here say the rest.
   without the row number). The server takes connections without a cap of
   its own (Bandit/ThousandIsland defaults, ~1.6 M): the bound in
   practice is the one-socket-per-account rule and sign-up.
-- **Next release — the table as WITHOUT ROWID (owner, 2026-11-22; nothing
-  reads the row number since 2026-11-27, so it can go in the release
-  AFTER that one — expand, then contract):**
+- **The table as WITHOUT ROWID (owner, 2026-11-22; BUILT 2026-12-01,
+  migration 20261202030507 — nothing read the row number since
+  2026-11-27: expand, then contract):**
   (blocker_id, blocked_id) becomes the primary key and the unused `id`
   goes, so each pair is stored once instead of twice (table + unique
   index). SQLite's advice ([withoutrowid](https://www.sqlite.org/withoutrowid.html)):

@@ -370,19 +370,6 @@ defmodule Hoodride.Chat do
   def delivered(_user_id, _peer_id, _ids), do: :ok
 
   @doc """
-  What waits for `user_id` now, in every chat: `[{peer_id, [id]}]` — an app
-  page from before store and forward joining (HoodrideWeb.UserChannel):
-  these count delivered a while later, once its reload has read them.
-  """
-  def waiting_ids_for(user_id) when is_integer(user_id) do
-    for {{^user_id, {a, b} = key}} <- :ets.match_object(@by_user, {{user_id, :_}}),
-        peer = if(a == user_id, do: b, else: a),
-        ids = :ets.select(@messages, [{{key, :"$1", peer, :_, :_}, [], [:"$1"]}]),
-        ids != [],
-        do: {peer, ids}
-  end
-
-  @doc """
   The waiting texts' bytes counted again from the table (the repair pass;
   tests, after emptying it).
   """

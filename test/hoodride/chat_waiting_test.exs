@@ -168,12 +168,14 @@ defmodule Hoodride.ChatWaitingTest do
     assert waiting(bob, cy) == ["still there?"]
   end
 
-  test "an old app's 'read' is still answered ok (one release), and nothing is kept for it" do
+  # (4b's one-release shim, removed the release after — owner, 2026-12-01:)
+  # an old app's "read" is refused as any unknown event, nothing kept
+  test "'read' is no longer an event: refused, nothing kept" do
     [ann, bob] = [user("cw-ann8"), user("cw-bob8")]
     chan = tab(bob)
     {:ok, %{id: id, ts: ts}} = Chat.send_message(me(ann), bob.id, "hi")
     ref = push(chan, "read", %{"peer" => ann.id, "ts" => ts, "id" => id})
-    assert_reply ref, :ok
+    assert_reply ref, :error, _
     assert :ets.whereis(:chat_reads) == :undefined, "no read marks kept on the server"
   end
 
@@ -360,21 +362,12 @@ defmodule Hoodride.ChatWaitingTest do
     assert refused >= 80, "only #{refused} of 200 refused"
   end
 
-  # (review of 4b, 2026-11-30) an app page from before store and forward —
-  # left open across the deploy (an online driver's isn't reloaded for him)
-  # — never says "got": what was pushed to it waited for ever, and 20 later
-  # its sender was told it hadn't been received (it was on screen). Such a
-  # page joins without the protocol: a message pushed to it counts as
-  # delivered, as it did before; the map's join reply tells it to update
+  # (review of 4b, 2026-11-30) an app page from before store and forward
+  # had what was pushed to it counted delivered a while later (it never
+  # says "got"). That one-release shim is gone (owner, 2026-12-01): such a
+  # page's messages wait for "got" like everyone's — its reload (the map's
+  # join reply asks it to update) brings them
   describe "an app page from before (no protocol on its join)" do
-    defp eventually(check, until \\ System.monotonic_time(:millisecond) + 2_000) do
-      cond do
-        check.() -> true
-        System.monotonic_time(:millisecond) > until -> false
-        true -> eventually(check, until)
-      end
-    end
-
     defp tab_with(user, params) do
       {:ok, s} =
         connect(HoodrideWeb.UserSocket, %{},
@@ -385,54 +378,24 @@ defmodule Hoodride.ChatWaitingTest do
       chan
     end
 
-    # (review of 4b, rounds 3–4) delivered at once, it was gone before the
-    # old page's own reload read it (the old app reloads on every join, and
-    # on news like a push): delivered a while later instead — read by then
-    test "a message pushed to it: still there for its reload, delivered a while later" do
+    test "a message pushed to it waits for 'got' — never counted delivered on its own" do
       [ann, bob] = [user("old-ann"), user("old-bob")]
-      chan = tab_with(bob, %{})
-      {:ok, %{id: id}} = Chat.send_message(me(ann), bob.id, "hi")
-      assert_push "msg", %{id: ^id}
-      _ = :sys.get_state(chan.channel_pid)
-      assert waiting(bob, ann) == ["hi"]
-      # (the while: its timer's message, sent now)
-      send(chan.channel_pid, {:old_page_got, ann.id, [id]})
-      _ = :sys.get_state(chan.channel_pid)
-      assert waiting(bob, ann) == []
-    end
-
-    test "what waited while it was away: still there for its reload, then delivered — what came later stays" do
-      [ann, bob] = [user("old-ann3"), user("old-bob3")]
-      for i <- 1..3, do: {:ok, _} = Chat.send_message(me(ann), bob.id, "m#{i}")
-      chan = tab_with(bob, %{})
-      assert length(waiting(bob, ann)) == 3
-      send(chan.channel_pid, {:old_page_got_all, Chat.waiting_ids_for(bob.id)})
-      _ = :sys.get_state(chan.channel_pid)
-      assert waiting(bob, ann) == []
-    end
-
-    test "the while: its timers are set — at the join, and with each push" do
-      [ann, bob] = [user("old-ann4"), user("old-bob4")]
-      Application.put_env(:hoodride, :old_page_ack_ms, 0)
-      on_exit(fn -> Application.delete_env(:hoodride, :old_page_ack_ms) end)
       {:ok, _} = Chat.send_message(me(ann), bob.id, "before")
       chan = tab_with(bob, %{})
-      {:ok, _} = Chat.send_message(me(ann), bob.id, "after")
-      assert_push "msg", %{text: "after"}
-      # (a 0 ms timer still comes as a message of its own: looked for, 2 s at most)
-      assert eventually(fn ->
-               _ = :sys.get_state(chan.channel_pid)
-               waiting(bob, ann) == []
-             end)
-    end
-
-    test "today's app (protocol #{HoodrideWeb.WorldChannel.protocol()}): it waits for the phone's 'got'" do
-      [ann, bob] = [user("old-ann2"), user("old-bob2")]
-      chan = tab_with(bob, %{"v" => HoodrideWeb.WorldChannel.protocol()})
       {:ok, %{id: id}} = Chat.send_message(me(ann), bob.id, "hi")
       assert_push "msg", %{id: ^id}
+      # (the old timers' messages, were any left: nothing delivered by them)
+      send(chan.channel_pid, {:old_page_got, ann.id, [id]})
+      send(chan.channel_pid, {:old_page_got_all, [{ann.id, [id]}]})
       _ = :sys.get_state(chan.channel_pid)
-      assert waiting(bob, ann) == ["hi"]
+      assert waiting(bob, ann) == ["before", "hi"]
+    end
+
+    test "the shim's code is gone" do
+      src = File.read!("lib/hoodride_web/channels/user_channel.ex")
+      refute src =~ "old_page"
+      refute src =~ ":acks"
+      refute function_exported?(Chat, :waiting_ids_for, 1)
     end
   end
 end

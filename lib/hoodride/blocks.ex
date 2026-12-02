@@ -10,22 +10,18 @@ defmodule Hoodride.Blocks do
   the one who blocked unblocks, or either account is deleted (the
   database's cascade). Only who and when.
 
-  NEXT, NOT BUILT (owner, 2026-11-22): the table to WITHOUT ROWID, with
-  (blocker_id, blocked_id) as its primary key instead of the unused `id` —
+  WITHOUT ROWID (owner, 2026-11-22; built 2026-12-01 — migration
+  20261202030507): (blocker_id, blocked_id) is the primary key, no `id` —
   one copy of each pair, not two (table + unique index). SQLite's own
   advice (sqlite.org/withoutrowid.html): it suits a two-column key with
-  small rows, it isn't a default — measure, and keep it where it helps.
-  Measured on a scratch copy, 1,000,000 fake blocks: 76.6 → 51.5 bytes a
-  block (−33%); "did A block B?" and adding a block the same; the
-  Blocked list and "who blocked me" ~2x faster. Nothing here uses the row
-  number (every read, insert and delete goes by the two ids), and no
-  autoincrement or update hook needs it. SQLite can't switch a table in
-  place: a NEW migration copies the rows into the new table and rebuilds
-  the `blocked_id` index — cheap while the table is young. Built with the
-  memory packing, with a test that every block and the newest-first order
-  come through the copy. Nothing reads the row number any more (the
-  Blocked list's pages break ties by the blocked id — 2026-11-27): the
-  rebuild can ship in the NEXT release (expand, then contract).
+  small rows. Measured on a scratch copy, 1,000,000 fake blocks: 76.6 →
+  51.5 bytes a block (−33%); "did A block B?" and adding a block the same;
+  the Blocked list and "who blocked me" ~2x faster. Nothing uses a row
+  number (every read, insert and delete goes by the two ids; the Blocked
+  list's pages break ties by the blocked id). The migration copies the
+  rows into the new table and rebuilds the `blocked_id` index
+  (Hoodride.BlocksWithoutRowidTest: every block and the newest-first order
+  come through the copy).
 
   MEMORY HOLDS THE BLOCKS OF PEOPLE IN USE — "cache-aside": a person's OWN
   list (whom they blocked, ≤ `Limits.blocks_per_person`) is read from the
@@ -442,8 +438,8 @@ defmodule Hoodride.Blocks do
   in pages, as the chat list). `before`: `{inserted_at, blocked_id}` —
   only older blocks than that one; nil for the first page. → `%{ids, more}`,
   `more` the cursor of this page's last block, or nil. (Ties broken by the
-  blocked id, not the row number — the table can go WITHOUT ROWID in a
-  later release: expand, then contract, owner 2026-11-11; feature #4a)
+  blocked id — the table has no row number: WITHOUT ROWID since
+  2026-12-01)
   """
   def page(me, before, limit) do
     older =
