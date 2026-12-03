@@ -170,5 +170,34 @@ await journey("payments: a driver's payment methods — tags, needed to go onlin
   const demoCard = await dee.eval(`[...document.querySelectorAll("#peer-pay .pay-tag")].map((e) => e.textContent)`);
   check(JSON.stringify(demoCard) === JSON.stringify(["Cash", "Cash App", "Zelle"]), "as on her card", demoCard);
 
+  // (owner, 2026-12-03) the box for the next one sits beside the last
+  // bubble when it fits — it went to a line of its own once the bubbles
+  // wrapped (they were one block: #pay-chips), so the 5th went a line lower
+  step("the form: once the bubbles wrap, the box for the next one stays on the last bubble's line when there's room");
+  await dee.eval(`(openPaySheet(), true)`);
+  await dee.waitFor(`paySheetOpen()`, "the form");
+  const rows = (p) =>
+    p.eval(`(() => {
+      const box = document.getElementById("pay-box"), input = document.getElementById("pay-input");
+      const chips = [...document.querySelectorAll("#pay-chips .pay-tag")];
+      const last = chips[chips.length - 1].getBoundingClientRect();
+      const cs = getComputedStyle(box), b = box.getBoundingClientRect();
+      const right = b.right - parseFloat(cs.paddingRight) - parseFloat(cs.borderRightWidth);
+      return {
+        lines: new Set(chips.map((c) => Math.round(c.getBoundingClientRect().top))).size,
+        room: right - last.right - parseFloat(cs.columnGap || cs.gap) >= parseFloat(getComputedStyle(input).minWidth),
+        beside: Math.abs(input.getBoundingClientRect().top - last.top) < last.height,
+      };
+    })()`);
+  let shape = null;
+  for (const tag of ["Bank transfer", "Apple Pay", "Cash", "Pix"]) {
+    await type(dee, tag);
+    shape = await rows(dee);
+    if (shape.lines >= 2 && shape.room) break;
+  }
+  check(shape.lines >= 2 && shape.room, "(the bubbles wrapped, with room after the last)", shape);
+  check(shape.beside, "the box beside the last bubble, not a line lower", shape);
+  await dee.eval(`(closePaySheet(), true)`);
+
   check(dan.errors.length === 0 && rita.errors.length === 0 && dee.errors.length === 0, "no page errors", [...dan.errors, ...rita.errors, ...dee.errors]);
 });

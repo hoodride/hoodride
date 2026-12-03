@@ -570,6 +570,9 @@ html.on-map, html.on-map body { touch-action: pan-x pan-y; }
   padding: 6px 8px; min-height: 44px; border-radius: 10px;
   border: 1px solid #3a3a3c; background: #2c2c2e; cursor: text;
 }
+/* the bubbles and the box flow as one row: their wrapper took the whole
+   width once they wrapped, the box a line of its own (owner, 2026-12-03) */
+.pay-box > .pay-tags { display: contents; }
 .pay-box input {
   flex: 1 1 8em; min-width: 8em; min-height: 32px;
   border: 0; outline: none; background: transparent; color: var(--text);
