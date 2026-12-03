@@ -177,6 +177,16 @@ defmodule Hoodride.Limits do
      "A Turnstile pass at most this long (Cloudflare's limit): anything else is refused without asking Cloudflare."},
     {:sizes, :http_body_bytes, 64_000, "Bytes in one request's body."},
     {:sizes, :car_text_chars, 24, "Characters in each of a car's make, model and color."},
+
+    # ---------- a driver's payment methods (Hoodride.Payments) ----------
+    {:payments, :payment_tags_max, 5,
+     "Payment methods a driver may list (owner, 2026-12-02): drivers take 2-4; five fit a phone card in about two lines."},
+    {:payments, :payment_tag_min, 2,
+     "Shortest payment method, counted as X counts (Hoodride.MsgCount) — no one-letter tags."},
+    {:payments, :payment_tag_max, 24,
+     "Longest payment method, counted as X counts (CJK and emoji 2): fits \"Transferência bancária\" (22)."},
+    {:payments, :payment_tag_bytes, 96,
+     "Bytes in one payment method — the backstop (24 × 4): no one 'character' built from hundreds of hidden pieces."},
     {:sizes, :avatar_bytes, 512_000, "A profile photo fetched from Google is refused over this."},
     {:sizes, :avatar_fetch_ms, 3 * @second, "Waiting for that photo at most this long."},
     {:sizes, :avatar_px, 128, "Profile photos are kept this size (pixels)."},

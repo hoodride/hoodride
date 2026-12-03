@@ -8,7 +8,7 @@
 // Here the reload's answer is made slow (the question reaches the server at
 // once), and the tap lands while it's on its way.
 import { journey, step, check, server as onServer } from "./cdp.mjs";
-import { bannerLike, goOnline, onMapOnServer, sees, openChatWith, typeText, send } from "./app.mjs";
+import { bannerLike, goOnline, onMapOnServer, sees, openChatWith, typeText, send, savePayments } from "./app.mjs";
 
 // a reload as a rejoin starts one, its answer 1.5 s on the way; `act` while
 // it's loading; then wait until it's applied
@@ -99,6 +99,7 @@ await journey("tapreload: what you do while the app reloads stays done", async (
   const dora = await browser.person("BT-Dora", DORA_AT);
   const car = { color: "Gray", make: "Honda", model: "Civic" };
   check(await dora.eval(`fetch("/api/car", {method: "POST", headers: {"content-type": "application/json"}, body: ${JSON.stringify(JSON.stringify(car))}}).then(r => r.ok)`), "Dora's car saved");
+  await savePayments(dora);
   await dora.open();
   await dora.click("btn-mode");
   await dora.waitFor(`state.mode === "driver" && state.myCar !== undefined`, "Dora: driver mode, car known");

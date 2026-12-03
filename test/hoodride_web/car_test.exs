@@ -63,7 +63,8 @@ defmodule HoodrideWeb.CarTest do
 
     test "nothing set yet: null", %{conn: conn} do
       assert json_response(get(signed_in(conn, user("car-b")), "/api/car"), 200) == %{
-               "car" => nil
+               "car" => nil,
+               "payments" => []
              }
     end
 
@@ -272,7 +273,7 @@ defmodule HoodrideWeb.CarTest do
     html = File.read!("priv/static/privacy.html")
     assert html =~ ~r/your car's color, make and model/i
     assert html =~ "Never your license plate"
-    assert html =~ "Other drivers don't see it"
+    assert html =~ "Other drivers don't see them"
   end
 
   # a US app: US spelling wherever people read it (owner, 2026-10-30) —

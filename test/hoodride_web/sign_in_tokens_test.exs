@@ -207,15 +207,14 @@ defmodule HoodrideWeb.SignInTokensTest do
     # (the 2026-11-08 server review's ghost car, its last gap — 2026-11-20):
     # the check above runs when the channel TAKES the update; the sign-out
     # can land after that and before the map writer places it (the car's
-    # first update reads the database — has_car?). The sign-out's "off the
+    # first update reads the database — ready_to_drive?). The sign-out's "off the
     # map" then found nothing, and the update put the car back: a ghost,
     # requestable, until the sweeper's grace (~5 min)
     for {event, what} <- [{"driver_update", "car"}, {"hand_up", "✋"}] do
       test "signed out between the channel's check and the map: no ghost #{what}" do
         u = user("tk-gap-#{unquote(event)}")
 
-        {:ok, _} =
-          Accounts.set_car(u.id, %{"color" => "Blue", "make" => "Toyota", "model" => "Camry"})
+        :ok = TestHelpers.give_car(u.id)
 
         {:ok, socket} =
           Phoenix.ChannelTest.connect(HoodrideWeb.UserSocket, %{},

@@ -22,6 +22,10 @@ msgid "Accepting…"
 msgstr "Menerima…"
 
 #: priv/static/app.js
+msgid "Add at least one"
+msgstr "Tambahkan setidaknya satu"
+
+#: priv/static/app.js
 msgid "Add it before you drive"
 msgstr "Tambahkan sebelum mengemudi"
 
@@ -30,8 +34,16 @@ msgid "Add your car"
 msgstr "Tambahkan mobil Anda"
 
 #: priv/static/app.js
+msgid "Already added"
+msgstr "Sudah ditambahkan"
+
+#: priv/static/app.js
 msgid "Asked the first time you navigate"
 msgstr "Ditanyakan saat pertama kali Anda menavigasi"
+
+#: priv/static/app.js
+msgid "At least {min} characters"
+msgstr "Minimal {min} karakter"
 
 #: priv/static/index.html
 msgid "Back"
@@ -132,6 +144,10 @@ msgstr "Batalkan permintaan tumpangan Anda dulu"
 #: priv/static/app.js
 msgid "Cancel your ride request first."
 msgstr "Batalkan permintaan tumpangan Anda dulu."
+
+#: priv/static/app.js
+msgid "Cash"
+msgstr "Tunai"
 
 #: priv/static/index.html
 msgid "Center on my location"
@@ -379,6 +395,10 @@ msgid "Finish your current ride first"
 msgstr "Selesaikan perjalanan Anda saat ini dulu"
 
 #: priv/static/app.js
+msgid "Free"
+msgstr "Gratis"
+
+#: priv/static/app.js
 msgid "GO OFFLINE"
 msgstr "NONAKTIFKAN"
 
@@ -444,6 +464,10 @@ msgstr "Hood Ride dibuka di perangkat lain"
 msgid "Hood Ride works on your phone"
 msgstr "Hood Ride berjalan di ponsel Anda"
 
+#: priv/static/app.js
+msgid "How riders can pay"
+msgstr "Cara penumpang bisa membayar"
+
 #: priv/static/index.html
 msgid "I agree"
 msgstr "Saya setuju"
@@ -451,6 +475,10 @@ msgstr "Saya setuju"
 #: priv/static/index.html
 msgid "I'm here"
 msgstr "Saya sudah sampai"
+
+#: priv/static/app.js
+msgid "Just the name — share links, handles and numbers in chat"
+msgstr "Namanya saja — bagikan tautan, nama pengguna, dan nomor di chat"
 
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/index.html
 msgid "Language"
@@ -579,6 +607,10 @@ msgstr "Halaman tidak ditemukan"
 msgid "Page not found — Hood Ride"
 msgstr "Halaman tidak ditemukan — Hood Ride"
 
+#: priv/static/app.js, priv/static/index.html
+msgid "Payment I accept"
+msgstr "Pembayaran yang saya terima"
+
 #: priv/static/app.js
 msgid "Picking up {name} · tap 🧭 to navigate"
 msgstr "Menjemput {name} · ketuk 🧭 untuk navigasi"
@@ -670,6 +702,14 @@ msgstr "Penumpang tidak dapat melihat Anda. {why}"
 #: priv/static/app.js
 msgid "Riders look for it when you pick them up. Add it to go online."
 msgstr "Penumpang mencarinya saat Anda menjemput mereka. Tambahkan untuk mulai aktif."
+
+#: priv/static/app.js, priv/static/index.html
+msgid "Riders see these on your card"
+msgstr "Penumpang melihat ini di kartu Anda"
+
+#: priv/static/app.js
+msgid "Riders see these on your card. Add one to go online."
+msgstr "Penumpang melihat ini di kartu Anda. Tambahkan satu untuk online."
 
 #: priv/static/app.js, priv/static/index.html
 msgid "Riders see this so they can find you"
@@ -797,9 +837,17 @@ msgstr "Terlambat — permintaan sudah ditarik"
 msgid "Too long — shorten your message to send"
 msgstr "Pesan terlalu panjang — persingkat pesan Anda untuk mengirim"
 
+#: priv/static/app.js
+msgid "Too long — {max} characters at most"
+msgstr "Terlalu panjang — maksimal {max} karakter"
+
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/app.js
 msgid "Try again"
 msgstr "Coba lagi"
+
+#: priv/static/index.html
+msgid "Type how riders can pay"
+msgstr "Ketik cara penumpang bisa membayar"
 
 #: priv/static/index.html
 msgid "Type {word} to confirm"
@@ -1154,6 +1202,10 @@ msgstr "{distance} dari sini"
 msgctxt "car description, no color"
 msgid "{make} {model}"
 msgstr "{make} {model}"
+
+#: priv/static/app.js
+msgid "{max} at most"
+msgstr "Maksimal {max}"
 
 #: priv/static/browse.js
 msgid "{name} ended the chat"

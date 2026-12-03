@@ -8,7 +8,7 @@
 // of your own ends it.
 // The rules themselves (the steps, the box rule): test_js/nearby.test.mjs.
 import { journey, step, check, HOME } from "./cdp.mjs";
-import { goOnline, bannerIs } from "./app.mjs";
+import { goOnline, bannerIs, savePayments } from "./app.mjs";
 import { firstStepShowing } from "./cover.mjs";
 
 // `km` north and east of home
@@ -173,6 +173,7 @@ await journey("findnearest: the map shows you the nearest", async (browser) => {
   await ed.reduceMotion(true);
   const car = { color: "Red", make: "Kia", model: "Soul" };
   check(await ed.eval(`fetch("/api/car", {method: "POST", headers: {"content-type": "application/json"}, body: ${JSON.stringify(JSON.stringify(car))}}).then(r => r.ok)`), "Ed's car saved");
+  await savePayments(ed);
   await ed.open();
   await ed.click("btn-mode");
   await ed.waitFor(`state.mode === "driver" && state.myCar !== undefined && worldChannel && worldChannel.state === "joined"`, "Ed: driver mode, car known");

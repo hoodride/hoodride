@@ -62,7 +62,7 @@ const AGG_RESES = [7, 5]; // aggregate-tier ladder, tried in order when markers 
 const MAX_WATCHED_CELLS = 110;
 // the wire protocol this app speaks — must equal the server's
 // (HoodrideWeb.WorldChannel @protocol); a mismatch offers a reload
-const PROTOCOL = 4;
+const PROTOCOL = 5;
 // messages an open chat keeps: the server's own (Limits.chat_history —
 // LimitsTest checks the two agree)
 const CHAT_KEEP = 20;
@@ -879,9 +879,15 @@ function renderSettings() {
   // your car: read when Settings opens, not on every page load. In the
   // demo too (owner, 2026-11-13): kept on the page, never sent (saveCar)
   if (DEMO && state.myCar === undefined) state.myCar = null;
+  if (DEMO && state.myPayments === undefined) state.myPayments = [];
   renderCarNote();
+  renderPayNote();
   renderNavAppNote();
-  if (!DEMO && state.myCar === undefined) loadMyCar().then(renderCarNote);
+  if (!DEMO && state.myCar === undefined)
+    loadMyCar().then(() => {
+      renderCarNote();
+      renderPayNote();
+    });
 }
 
 // ----- delete account: a second, explicit step -----
@@ -1086,7 +1092,10 @@ function loadMyCar() {
     try {
       const res = await apiFetch("/api/car");
       if (!res.ok) return false;
-      state.myCar = (await res.json()).car;
+      const body = await res.json();
+      state.myCar = body.car;
+      // (with the car: "Payment I accept" — none from a server before it)
+      state.myPayments = Array.isArray(body.payments) ? body.payments : [];
       return true;
     } catch (_) {
       return false;
@@ -1184,8 +1193,231 @@ async function saveCar(e) {
   const goOnline = $("car-sheet").dataset.goOnline === "1";
   closeCarSheet();
   renderCarNote();
-  if (goOnline && state.mode === "driver" && !state.online && !state.ride) locTap("online");
+  // (then the payment methods, if none yet — goOnlineWithCar asks for them)
+  if (goOnline && state.mode === "driver" && !state.online && !state.ride) goOnlineWithCar();
 }
+
+// ----- "Payment I accept" (owner, 2026-12-02 — HoodPayments) -----
+// How riders can pay: tags as on YouTube — typed, Enter or comma makes a
+// bubble with ✕, Backspace in the empty box takes the last one off. 1 to
+// 5; needed to go online, as the car is (the server refuses "no_payment").
+// Read with the car (/api/car), saved on its own (/api/payments). Offered:
+// only "Free" and "Cash" (no brand names — a driver's country is unknown).
+// undefined = not read yet, [] = none
+let payDraft = [];
+let paySheetOpener = null;
+// the two offered, in the driver's language (literal: the translators'
+// list is read from t("…") calls)
+const PAY_WORDS = { Free: () => t("Free"), Cash: () => t("Cash") };
+
+function renderPayNote() {
+  const p = state.myPayments;
+  $("pay-note").textContent = p === undefined ? "" : p.length ? p.join(" · ") : t("Add it before you drive");
+}
+
+function paySheetOpen() {
+  return !$("pay-sheet").classList.contains("hidden");
+}
+
+function openPaySheet({ goOnline = false } = {}) {
+  payDraft = [...(state.myPayments || [])];
+  $("pay-input").value = "";
+  $("pay-error").classList.add("hidden");
+  $("pay-title").textContent = goOnline ? t("How riders can pay") : t("Payment I accept");
+  $("pay-why").textContent = goOnline
+    ? t("Riders see these on your card. Add one to go online.")
+    : t("Riders see these on your card");
+  $("pay-save").textContent = goOnline ? t("Save & go online") : t("Save");
+  $("pay-save").disabled = false;
+  $("pay-sheet").dataset.goOnline = goOnline ? "1" : "";
+  paySheetOpener = goOnline ? $("btn-mode") : $("btn-pay");
+  renderPayDraft();
+  $("pay-backdrop").classList.remove("hidden");
+  $("pay-sheet").classList.remove("hidden");
+  $("pay-title").focus();
+}
+
+function closePaySheet(e) {
+  $("pay-sheet").classList.add("hidden");
+  $("pay-backdrop").classList.add("hidden");
+  returnFocus(paySheetOpener, e);
+  if (reloadAfterCarForm) location.reload();
+}
+
+// the bubbles, the count, and what's still offered
+function renderPayDraft() {
+  $("pay-chips").replaceChildren(
+    ...payDraft.map((tag, i) => {
+      const chip = document.createElement("span");
+      chip.className = "pay-tag";
+      const text = document.createElement("span");
+      text.dir = "auto";
+      text.textContent = tag;
+      const x = document.createElement("button");
+      x.type = "button";
+      x.className = "pay-tag-x";
+      x.textContent = "✕";
+      x.addEventListener("click", () => {
+        payDraft.splice(i, 1);
+        $("pay-error").classList.add("hidden");
+        renderPayDraft();
+        $("pay-input").focus();
+      });
+      chip.append(text, x);
+      return chip;
+    })
+  );
+  const full = payDraft.length >= HoodPayments.MAX_TAGS;
+  $("pay-input").classList.toggle("hidden", full);
+  $("pay-count").textContent = `${payDraft.length}/${HoodPayments.MAX_TAGS}`;
+  $("pay-suggest").replaceChildren(
+    ...(full
+      ? []
+      : HoodPayments.SUGGEST.map((s) => PAY_WORDS[s]())
+          .filter((s) => !payDraft.some((d) => d.toLowerCase() === s.toLowerCase()))
+          .map((s) => {
+            const b = document.createElement("button");
+            b.type = "button";
+            b.className = "pay-suggest-chip";
+            b.textContent = "+ " + s;
+            b.addEventListener("click", () => {
+              addPayTag(s);
+              $("pay-input").focus();
+            });
+            return b;
+          }))
+  );
+}
+
+// the words for the server's reasons (HoodPayments / Hoodride.Payments)
+function payProblem(why) {
+  switch (why) {
+    case "short":
+      return t("At least {min} characters", { min: HoodPayments.MIN });
+    case "long":
+      return t("Too long — {max} characters at most", { max: HoodPayments.MAX });
+    case "contact":
+      return t("Just the name — share links, handles and numbers in chat");
+    case "duplicate":
+      return t("Already added");
+    case "count":
+      return t("{max} at most", { max: HoodPayments.MAX_TAGS });
+    case "none":
+      return t("Add at least one");
+    default:
+      return t("Couldn't save right now — try again in a moment.");
+  }
+}
+
+function payError(msg) {
+  $("pay-error").textContent = msg;
+  $("pay-error").classList.remove("hidden");
+}
+
+// one tag (or several pasted with commas): kept as a bubble, or the box
+// keeps the text and says why → true when everything typed was added
+function addPayTag(text) {
+  const pieces = String(text).split(/[,，、]/);
+  for (let i = 0; i < pieces.length; i++) {
+    const piece = pieces[i];
+    if (!HoodPayments.tidy(piece)) continue;
+    // full: the rest dropped, and said — never left in a box that's hidden
+    // once five are set, which Save then kept refusing (review round 2)
+    if (payDraft.length >= HoodPayments.MAX_TAGS) {
+      $("pay-input").value = "";
+      renderPayDraft();
+      payError(payProblem("count"));
+      return false;
+    }
+    const r = HoodPayments.problem(piece, payDraft);
+    if (r.problem) {
+      // what's kept so far drawn; this piece and the rest left to fix
+      // (review 2026-12-02: a paste "Cash, V, Zelle" lost Zelle, Cash unseen)
+      renderPayDraft();
+      $("pay-input").value = pieces.slice(i).map((p) => p.trim()).filter(Boolean).join(", ");
+      payError(payProblem(r.problem));
+      return false;
+    }
+    payDraft.push(r.ok);
+  }
+  $("pay-input").value = "";
+  $("pay-error").classList.add("hidden");
+  renderPayDraft();
+  return true;
+}
+
+async function savePayments(e) {
+  e.preventDefault();
+  // what's still typed counts as a tag (Save without pressing Enter)
+  if ($("pay-input").value.trim() && !addPayTag($("pay-input").value)) return;
+  if (!payDraft.length) return payError(t("Add at least one"));
+  const goOnline = $("pay-sheet").dataset.goOnline === "1";
+  // the demo: the same checks, kept on this page only — no account, no server
+  if (DEMO) {
+    state.myPayments = [...payDraft];
+    closePaySheet();
+    return renderPayNote();
+  }
+  $("pay-save").disabled = true;
+  let res;
+  try {
+    res = await apiFetch("/api/payments", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ payments: payDraft }),
+    });
+  } catch (_) {
+    $("pay-save").disabled = false;
+    return payError(t("Couldn't reach Hood Ride — check your connection and try again."));
+  }
+  $("pay-save").disabled = false;
+  if (res.status === 401) return location.reload(); // signed out meanwhile
+  const body = await res.json().catch(() => ({}));
+  if (res.status === 400 && Array.isArray(body.tags) && body.tags[0]) return payError(payProblem(body.tags[0].why));
+  if (res.status === 400 && body.error) return payError(payProblem(body.error));
+  if (!res.ok) return payError(t("Couldn't save right now — try again in a moment."));
+  state.myPayments = Array.isArray(body.payments) ? body.payments : [...payDraft];
+  closePaySheet();
+  renderPayNote();
+  if (goOnline && state.mode === "driver" && !state.online && !state.ride) goOnlineWithCar();
+}
+
+// (never mid-conversion: Safari sends the Enter that confirms a Japanese or
+// Chinese conversion with isComposing false but keyCode 229 — review
+// 2026-12-02; WebKit bug 165004)
+const composing = (e) => e.isComposing || e.keyCode === 229;
+$("pay-input").addEventListener("keydown", (e) => {
+  if (composing(e)) return;
+  if (e.key === "Enter" || e.key === ",") {
+    e.preventDefault();
+    if ($("pay-input").value.trim()) addPayTag($("pay-input").value);
+  } else if (e.key === "Backspace" && $("pay-input").value === "" && payDraft.length) {
+    payDraft.pop();
+    $("pay-error").classList.add("hidden");
+    renderPayDraft();
+  }
+});
+// a comma typed or pasted (a phone keyboard sends no keydown for it)
+// only a comma JUST typed or pasted splits — one already in the box (a
+// paste's leftover being fixed) waits for Enter (review round 2: typing a
+// letter into "V, Zelle" saved "Ve" and "Zelle")
+const COMMA = /[,，、]/;
+$("pay-input").addEventListener("input", (e) => {
+  if (e.isComposing) return;
+  if (e.inputType === "insertFromPaste" || COMMA.test(e.data || "")) addPayTag($("pay-input").value);
+});
+// …and a conversion that ends in a "、" (a Japanese keyboard's comma)
+$("pay-input").addEventListener("compositionend", (e) => {
+  if (COMMA.test(e.data || "")) addPayTag($("pay-input").value);
+});
+$("pay-box").addEventListener("click", () => $("pay-input").focus());
+$("pay-sheet").addEventListener("submit", savePayments);
+$("pay-cancel").addEventListener("click", closePaySheet);
+$("pay-backdrop").addEventListener("click", closePaySheet);
+$("btn-pay").addEventListener("click", () => openPaySheet());
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && paySheetOpen()) closePaySheet(e);
+});
 
 HoodCar.COLORS.forEach((c) => $("car-color").add(new Option(HoodCar.colorName(c), c)));
 // ----- the Make suggestions (HoodCar.suggest): our own list under the box -----
@@ -1395,6 +1627,8 @@ function ensurePeer(profile) {
   peer.unusedSince = null;
   // a driver's car, as their rider sees it (only riders are sent one)
   if ("car" in profile) peer.car = carOf(profile);
+  // …and how they take payment (riders only are sent it, with the car)
+  if ("payments" in profile) peer.payments = paymentsOf(profile);
   return peer;
 }
 
@@ -1403,6 +1637,12 @@ function ensurePeer(profile) {
 // only the English description
 function carOf(x) {
   return x.car_parts ? HoodCar.describe(x.car_parts) : x.car;
+}
+
+// a driver's payment methods as sent (owner, 2026-12-02): text only, at most
+// the server's five
+function paymentsOf(x) {
+  return Array.isArray(x.payments) ? x.payments.filter((p) => typeof p === "string").slice(0, HoodPayments.MAX_TAGS) : [];
 }
 
 // ===== Socket + user channel =====
@@ -1532,7 +1772,8 @@ function refusedReload(why) {
   // a deletion's answer decides (deleteAccount); its "signed out" message
   // stays until closed
   if (deleteInFlight || deleteSignedOut) refusedWhileDeleting = true;
-  else if (why === "terms" && carSheetOpen()) reloadAfterCarForm = true;
+  // (the payment form too — review 2026-12-02: its tags were lost)
+  else if (why === "terms" && (carSheetOpen() || paySheetOpen())) reloadAfterCarForm = true;
   else location.reload();
   return true;
 }
@@ -3067,6 +3308,7 @@ function revealPeer(peer, done) {
       peer.name = u.name;
       peer.photo = u.photo;
       if ("car" in u) peer.car = carOf(u);
+      if ("payments" in u) peer.payments = paymentsOf(u);
       done("ok");
     })
     // "busy": the database couldn't answer — the person isn't gone, so say
@@ -3428,6 +3670,7 @@ const pileNames = HoodRevealQueue.create({
       e.peer.name = u.name;
       e.peer.photo = u.photo;
       if ("car" in u) e.peer.car = carOf(u);
+      if ("payments" in u) e.peer.payments = paymentsOf(u);
     }
   },
   // they're leaving; their marker goes with driver_left / hand_down
@@ -3564,6 +3807,16 @@ function pushDriverUpdate() {
     .receive("error", (e) => {
       const reason = e && e.reason;
       if (reason === "no_car") return;
+      // the server has no payment methods for us though this page thought
+      // so: never "online" with no car on the map — offline, and asked
+      // (review 2026-12-02)
+      if (reason === "no_payment") {
+        state.myPayments = [];
+        if (state.online) setOnline(false);
+        refreshControls();
+        if (!paySheetOpen()) openPaySheet({ goOnline: true });
+        return;
+      }
       if (reason === "busy") return void setTimeout(again, Math.max(500, Number(e.retry_ms) || 1000));
       again();
     })
@@ -3787,6 +4040,7 @@ function joinRideChannel() {
     peer.name = name;
     peer.photo = photo;
     if ("car" in p) peer.car = carOf(p);
+    if ("payments" in p) peer.payments = paymentsOf(p);
     setBanner(contextBanner());
     // their chat on screen: its heading; the list (however it was opened):
     // their row — the heading is "Chats" there, and stays so (owner,
@@ -4458,6 +4712,18 @@ function openPeerCard(peer) {
         : t("✋ needs a ride")
   );
   $("peer-where").textContent = [seen, dist].filter(Boolean).join(" · ");
+  // a driver's payment methods, as typed (owner, 2026-12-02)
+  const pays = kind === "driver" && Array.isArray(peer.payments) ? peer.payments : [];
+  $("peer-pay").replaceChildren(
+    ...pays.map((p) => {
+      const b = document.createElement("span");
+      b.className = "pay-tag";
+      b.dir = "auto";
+      b.textContent = p;
+      return b;
+    })
+  );
+  $("peer-pay").classList.toggle("hidden", pays.length === 0);
   $("peer-card").classList.remove("hidden");
 }
 
@@ -6725,7 +6991,7 @@ function mapOutOfSight() {
   // isn't back until it's gone
   if (shown("settings-sheet", true) || onScreen("settings-sheet") || document.getElementById("session-moved")) return true;
   // (the block dialogs too — asked first, the list: owner, 2026-11-15)
-  return ["car-sheet", "nav-sheet", "lang-sheet", "block-sheet", "blocked-sheet"].some((id) => shown(id, false));
+  return ["car-sheet", "pay-sheet", "nav-sheet", "lang-sheet", "block-sheet", "blocked-sheet"].some((id) => shown(id, false));
 }
 const NEAR_STEP = 0.5; // each step: half a zoom level wider (twice the ground)
 const NEAR_STEP_MS = 300; // each step's zoom: quick, the steps read as one move
@@ -7160,9 +7426,11 @@ $("btn-online").addEventListener("click", () => {
 // car"). Usually already known (read when you became a driver), so the tap
 // goes straight on; otherwise asked once.
 async function goOnlineWithCar() {
-  if (state.myCar === undefined && !(await loadMyCar()))
+  if ((state.myCar === undefined || state.myPayments === undefined) && !(await loadMyCar()))
     return transientBanner(t("Couldn't reach Hood Ride — try again"));
   if (!state.myCar) return openCarSheet({ goOnline: true });
+  // …and how riders can pay (owner, 2026-12-02: as the car), after it
+  if (!(state.myPayments && state.myPayments.length)) return openPaySheet({ goOnline: true });
   locTap("online");
 }
 

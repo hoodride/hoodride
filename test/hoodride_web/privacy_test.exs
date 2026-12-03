@@ -142,10 +142,11 @@ defmodule HoodrideWeb.PrivacyTest do
     # 2026-11-14: Cloudflare Turnstile on the sign-in screen;
     # 2026-11-15: blocks — who you block, kept until you unblock;
     # 2026-11-30: store and forward — your chats' recent messages on your
-    # device)
+    # device; 2026-12-02: drivers' payment methods, shown to riders, kept
+    # with the account; Hood Ride doesn't handle payments)
     test "the effective date is the date of the last change", %{conn: conn} do
       html = conn |> get("/privacy") |> html_response(200)
-      assert html =~ "Effective November 30, 2026"
+      assert html =~ "Effective December 2, 2026"
     end
 
     # blocks (owner, 2026-11-15): what's kept, that the person isn't told,

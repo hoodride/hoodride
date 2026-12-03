@@ -92,7 +92,7 @@ defmodule Hoodride.RestartGapsTest do
 
       without_name(Hoodride.Repo, fn ->
         assert Accounts.profile(u.id) == {:error, :unavailable}
-        assert Accounts.has_car?(u.id) == {:error, :unavailable}
+        assert Accounts.ready_to_drive?(u.id) == {:error, :unavailable}
       end)
 
       assert %{id: _} = Accounts.profile(u.id)

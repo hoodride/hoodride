@@ -22,6 +22,10 @@ msgid "Accepting…"
 msgstr "正在接受…"
 
 #: priv/static/app.js
+msgid "Add at least one"
+msgstr "请至少添加一个"
+
+#: priv/static/app.js
 msgid "Add it before you drive"
 msgstr "开车前请先添加"
 
@@ -30,8 +34,16 @@ msgid "Add your car"
 msgstr "添加你的车"
 
 #: priv/static/app.js
+msgid "Already added"
+msgstr "已添加"
+
+#: priv/static/app.js
 msgid "Asked the first time you navigate"
 msgstr "首次导航时询问"
+
+#: priv/static/app.js
+msgid "At least {min} characters"
+msgstr "至少 {min} 个字符"
 
 #: priv/static/index.html
 msgid "Back"
@@ -132,6 +144,10 @@ msgstr "请先取消你的搭车请求"
 #: priv/static/app.js
 msgid "Cancel your ride request first."
 msgstr "请先取消你的搭车请求。"
+
+#: priv/static/app.js
+msgid "Cash"
+msgstr "现金"
 
 #: priv/static/index.html
 msgid "Center on my location"
@@ -379,6 +395,10 @@ msgid "Finish your current ride first"
 msgstr "请先完成当前行程"
 
 #: priv/static/app.js
+msgid "Free"
+msgstr "免费"
+
+#: priv/static/app.js
 msgid "GO OFFLINE"
 msgstr "下线"
 
@@ -444,6 +464,10 @@ msgstr "Hood Ride 已在另一台设备上打开"
 msgid "Hood Ride works on your phone"
 msgstr "Hood Ride 需在手机上使用"
 
+#: priv/static/app.js
+msgid "How riders can pay"
+msgstr "乘客可以怎么付款"
+
 #: priv/static/index.html
 msgid "I agree"
 msgstr "我同意"
@@ -451,6 +475,10 @@ msgstr "我同意"
 #: priv/static/index.html
 msgid "I'm here"
 msgstr "我到了"
+
+#: priv/static/app.js
+msgid "Just the name — share links, handles and numbers in chat"
+msgstr "只填名称——链接、用户名和号码请在聊天里发"
 
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/index.html
 msgid "Language"
@@ -579,6 +607,10 @@ msgstr "找不到页面"
 msgid "Page not found — Hood Ride"
 msgstr "找不到页面 — Hood Ride"
 
+#: priv/static/app.js, priv/static/index.html
+msgid "Payment I accept"
+msgstr "我接受的付款方式"
+
 #: priv/static/app.js
 msgid "Picking up {name} · tap 🧭 to navigate"
 msgstr "正在接{name} · 点按 🧭 开始导航"
@@ -670,6 +702,14 @@ msgstr "乘客看不到你。{why}"
 #: priv/static/app.js
 msgid "Riders look for it when you pick them up. Add it to go online."
 msgstr "乘客上车时会找这辆车。添加后即可上线。"
+
+#: priv/static/app.js, priv/static/index.html
+msgid "Riders see these on your card"
+msgstr "乘客会在你的名片上看到这些"
+
+#: priv/static/app.js
+msgid "Riders see these on your card. Add one to go online."
+msgstr "乘客会在你的名片上看到这些。添加一个即可上线。"
 
 #: priv/static/app.js, priv/static/index.html
 msgid "Riders see this so they can find you"
@@ -797,9 +837,17 @@ msgstr "太晚了，请求已被撤回"
 msgid "Too long — shorten your message to send"
 msgstr "消息太长，请缩短消息后再发送"
 
+#: priv/static/app.js
+msgid "Too long — {max} characters at most"
+msgstr "太长了——最多 {max} 个字符"
+
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/app.js
 msgid "Try again"
 msgstr "重试"
+
+#: priv/static/index.html
+msgid "Type how riders can pay"
+msgstr "输入乘客可以怎么付款"
 
 #: priv/static/index.html
 msgid "Type {word} to confirm"
@@ -1154,6 +1202,10 @@ msgstr "距离 {distance}"
 msgctxt "car description, no color"
 msgid "{make} {model}"
 msgstr "{make} {model}"
+
+#: priv/static/app.js
+msgid "{max} at most"
+msgstr "最多 {max} 个"
 
 #: priv/static/browse.js
 msgid "{name} ended the chat"

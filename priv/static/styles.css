@@ -547,6 +547,42 @@ html.on-map, html.on-map body { touch-action: pan-x pan-y; }
 .car-suggest li[aria-selected="true"], .car-suggest li:hover { background: #3a3a3c; }
 .drawer-row:disabled .settings-label { color: var(--muted); }
 
+/* "Payment I accept" (owner, 2026-12-02): tags as on YouTube — bubbles in a
+   box that looks like the car's fields, the input after them; ✕ and the
+   suggestions full 44 px taps (design systems: chips 2+ characters, the
+   limit shown before it's reached — the "n/5" count) */
+.pay-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.pay-tag {
+  display: inline-flex; align-items: center; gap: 2px; max-width: 100%;
+  padding-block: 4px; padding-inline: 10px 4px; border-radius: 999px;
+  background: #3a3a3c; color: var(--text); font-size: 14px; line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+/* on a driver's card: read-only, a little smaller, under the car */
+.pay-tags-card { margin-top: 6px; }
+.pay-tags-card .pay-tag { padding: 3px 10px; font-size: 13px; }
+.pay-tag-x {
+  min-width: 44px; min-height: 44px; margin-block: -12px; margin-inline: 0 -4px;
+  border: 0; background: none; color: var(--muted); font-size: 14px; cursor: pointer;
+}
+.pay-box {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+  padding: 6px 8px; min-height: 44px; border-radius: 10px;
+  border: 1px solid #3a3a3c; background: #2c2c2e; cursor: text;
+}
+.pay-box input {
+  flex: 1 1 8em; min-width: 8em; min-height: 32px;
+  border: 0; outline: none; background: transparent; color: var(--text);
+  font: inherit; font-size: 16px; /* 16px: iOS doesn't zoom in */
+}
+.pay-under { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: -6px; }
+.pay-suggest { display: flex; flex-wrap: wrap; gap: 6px; }
+.pay-suggest-chip {
+  min-height: 44px; padding: 0 14px; border-radius: 999px;
+  border: 1px dashed #5a5a5e; background: none; color: var(--text); font: inherit; font-size: 14px; cursor: pointer;
+}
+.pay-count { font-size: 13px; white-space: nowrap; }
+
 .banner {
   position: absolute;
   top: calc(62px + env(safe-area-inset-top));

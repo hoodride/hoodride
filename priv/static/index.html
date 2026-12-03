@@ -138,6 +138,9 @@
       <div class="peer-info">
         <strong id="peer-name"></strong>
         <span id="peer-meta" class="muted peer-meta"><span id="peer-what"></span><span id="peer-where"></span></span>
+        <!-- a driver's payment methods, as their riders see them (owner,
+             2026-12-02 — "Payment I accept"): bubbles, as typed -->
+        <span id="peer-pay" class="pay-tags pay-tags-card hidden"></span>
         <!-- block (owner, 2026-11-15 — HoodBlocks in app.js): asks first -->
         <button id="peer-block" type="button" class="peer-block hidden" data-t>Block</button>
       </div>
@@ -184,6 +187,11 @@
         <button id="btn-car" class="drawer-row">
           <span class="settings-label" data-t><img class="car-icon" src="car.png" alt="" />Your car</span>
           <span id="car-note" class="muted settings-note"></span>
+        </button>
+        <!-- how riders can pay (owner, 2026-12-02): needed to go online, as the car -->
+        <button id="btn-pay" class="drawer-row">
+          <span class="settings-label" data-t><img class="emoji-icon" src="coin.svg" alt="" data-emoji="&#x1FA99;" />Payment I accept</span>
+          <span id="pay-note" class="muted settings-note"></span>
         </button>
         <!-- which map app Navigate opens (owner, 2026-11-02; HoodNavLink) -->
         <button id="btn-navapp" class="drawer-row">
@@ -285,6 +293,27 @@
       <p id="car-error" class="delete-error hidden" role="alert"></p>
       <button id="car-save" class="btn btn-primary" type="submit" data-t>Save</button>
       <button id="car-cancel" class="btn btn-small" type="button" data-t>Cancel</button>
+    </form>
+
+    <!-- "Payment I accept" (owner, 2026-12-02 — HoodPayments): tags as on
+         YouTube — type, Enter or comma: a bubble with ✕. From Settings, and
+         from Go online when none is set yet (after the car) -->
+    <div id="pay-backdrop" class="car-backdrop hidden"></div>
+    <form id="pay-sheet" class="car-sheet hidden" role="dialog" aria-modal="true" aria-labelledby="pay-title" novalidate>
+      <h2 id="pay-title" tabindex="-1" data-t>Payment I accept</h2>
+      <p id="pay-why" class="muted" data-t>Riders see these on your card</p>
+      <div id="pay-box" class="pay-box">
+        <span id="pay-chips" class="pay-tags"></span>
+        <input id="pay-input" autocomplete="off" autocapitalize="words" enterkeyhint="done"
+               placeholder="Type how riders can pay" data-t-attr="placeholder" />
+      </div>
+      <div class="pay-under">
+        <span id="pay-suggest" class="pay-suggest"></span>
+        <span id="pay-count" class="muted pay-count"></span>
+      </div>
+      <p id="pay-error" class="delete-error hidden" role="alert"></p>
+      <button id="pay-save" class="btn btn-primary" type="submit" data-t>Save</button>
+      <button id="pay-cancel" class="btn btn-small" type="button" data-t>Cancel</button>
     </form>
 
     <!-- chat panel -->
@@ -402,6 +431,7 @@
   <script src="icons.js"></script>
   <script src="avatar.js"></script>
   <script src="msgcount.js"></script>
+  <script src="payments.js"></script>
   <script src="chatlist.js"></script>
   <script src="chatmerge.js"></script>
   <script src="chatscroll.js"></script>

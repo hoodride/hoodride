@@ -22,6 +22,10 @@ msgid "Accepting…"
 msgstr "Elfogadás…"
 
 #: priv/static/app.js
+msgid "Add at least one"
+msgstr "Adj meg legalább egyet"
+
+#: priv/static/app.js
 msgid "Add it before you drive"
 msgstr "Add meg, mielőtt vezetsz"
 
@@ -30,8 +34,16 @@ msgid "Add your car"
 msgstr "Add meg az autódat"
 
 #: priv/static/app.js
+msgid "Already added"
+msgstr "Már hozzáadtad"
+
+#: priv/static/app.js
 msgid "Asked the first time you navigate"
 msgstr "Az első navigáláskor kérdezzük meg"
+
+#: priv/static/app.js
+msgid "At least {min} characters"
+msgstr "Legalább {min} karakter"
 
 #: priv/static/index.html
 msgid "Back"
@@ -132,6 +144,10 @@ msgstr "Előbb vond vissza a fuvarkérésedet"
 #: priv/static/app.js
 msgid "Cancel your ride request first."
 msgstr "Előbb vond vissza a fuvarkérésedet."
+
+#: priv/static/app.js
+msgid "Cash"
+msgstr "Készpénz"
 
 #: priv/static/index.html
 msgid "Center on my location"
@@ -379,6 +395,10 @@ msgid "Finish your current ride first"
 msgstr "Előbb fejezd be a mostani fuvarodat"
 
 #: priv/static/app.js
+msgid "Free"
+msgstr "Ingyenes"
+
+#: priv/static/app.js
 msgid "GO OFFLINE"
 msgstr "OFFLINE LESZEK"
 
@@ -444,6 +464,10 @@ msgstr "A Hood Ride-ot megnyitották egy másik eszközön"
 msgid "Hood Ride works on your phone"
 msgstr "A Hood Ride a telefonodon működik"
 
+#: priv/static/app.js
+msgid "How riders can pay"
+msgstr "Hogyan fizethetnek az utasok"
+
 #: priv/static/index.html
 msgid "I agree"
 msgstr "Elfogadom"
@@ -451,6 +475,10 @@ msgstr "Elfogadom"
 #: priv/static/index.html
 msgid "I'm here"
 msgstr "Itt vagyok"
+
+#: priv/static/app.js
+msgid "Just the name — share links, handles and numbers in chat"
+msgstr "Csak a nevét – linkeket, felhasználóneveket és számokat a csevegésben ossz meg"
 
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/index.html
 msgid "Language"
@@ -579,6 +607,10 @@ msgstr "Az oldal nem található"
 msgid "Page not found — Hood Ride"
 msgstr "Az oldal nem található — Hood Ride"
 
+#: priv/static/app.js, priv/static/index.html
+msgid "Payment I accept"
+msgstr "Elfogadott fizetési módok"
+
 #: priv/static/app.js
 msgid "Picking up {name} · tap 🧭 to navigate"
 msgstr "{name} felvétele · koppints a 🧭 ikonra a navigációhoz"
@@ -670,6 +702,14 @@ msgstr "Az utasok nem látnak. {why}"
 #: priv/static/app.js
 msgid "Riders look for it when you pick them up. Add it to go online."
 msgstr "Az utasok ez alapján keresnek, amikor felveszed őket. Add meg, hogy online lehess."
+
+#: priv/static/app.js, priv/static/index.html
+msgid "Riders see these on your card"
+msgstr "Az utasok ezeket látják a kártyádon"
+
+#: priv/static/app.js
+msgid "Riders see these on your card. Add one to go online."
+msgstr "Az utasok ezeket látják a kártyádon. Adj meg egyet, hogy online lehess."
 
 #: priv/static/app.js, priv/static/index.html
 msgid "Riders see this so they can find you"
@@ -797,9 +837,17 @@ msgstr "Túl késő – a kérést visszavonták"
 msgid "Too long — shorten your message to send"
 msgstr "Túl hosszú az üzenet – rövidítsd le az üzenetet, hogy elküldhesd"
 
+#: priv/static/app.js
+msgid "Too long — {max} characters at most"
+msgstr "Túl hosszú – legfeljebb {max} karakter"
+
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/app.js
 msgid "Try again"
 msgstr "Újra"
+
+#: priv/static/index.html
+msgid "Type how riders can pay"
+msgstr "Írd be, hogyan fizethetnek az utasok"
 
 #: priv/static/index.html
 msgid "Type {word} to confirm"
@@ -1161,6 +1209,10 @@ msgstr "{distance} távolságra"
 msgctxt "car description, no color"
 msgid "{make} {model}"
 msgstr "{make} {model}"
+
+#: priv/static/app.js
+msgid "{max} at most"
+msgstr "Legfeljebb {max}"
 
 #: priv/static/browse.js
 msgid "{name} ended the chat"

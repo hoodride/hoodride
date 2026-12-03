@@ -71,14 +71,16 @@ defmodule HoodrideWeb.RevealBatchTest do
                    name: "rb-a",
                    photo: "https://example.test/rb-a.png",
                    car: nil,
-                   car_parts: nil
+                   car_parts: nil,
+                   payments: []
                  },
                  %{
                    id: b.id,
                    name: "rb-b",
                    photo: "https://example.test/rb-b.png",
                    car: nil,
-                   car_parts: nil
+                   car_parts: nil,
+                   payments: []
                  }
                ],
                & &1.id

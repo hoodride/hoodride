@@ -49,6 +49,11 @@ await journey("settings: the drawer, your car, Go online without one", async (br
     return true;
   })()`);
   await dan.waitFor(`!carSheetOpen()`, "the form closed");
+  // then how riders can pay (owner, 2026-12-02: needed too — after the car)
+  await dan.waitFor(`paySheetOpen()`, "the payment form, after the car");
+  check(await dan.eval(`!state.online`), "not online yet");
+  await dan.eval(`(document.getElementById("pay-input").value = "Cash", document.getElementById("pay-sheet").requestSubmit(), true)`);
+  await dan.waitFor(`!paySheetOpen()`, "the payment form closed");
   await dan.waitFor(`state.online`, "online", 15000);
 
   step("Settings: the car, as riders read it — no 'Other'");

@@ -22,6 +22,10 @@ msgid "Accepting…"
 msgstr "수락 중…"
 
 #: priv/static/app.js
+msgid "Add at least one"
+msgstr "하나 이상 추가하세요"
+
+#: priv/static/app.js
 msgid "Add it before you drive"
 msgstr "운전하기 전에 추가하세요"
 
@@ -30,8 +34,16 @@ msgid "Add your car"
 msgstr "차량 추가"
 
 #: priv/static/app.js
+msgid "Already added"
+msgstr "이미 추가했어요"
+
+#: priv/static/app.js
 msgid "Asked the first time you navigate"
 msgstr "처음 길 안내할 때 묻기"
+
+#: priv/static/app.js
+msgid "At least {min} characters"
+msgstr "{min}자 이상"
 
 #: priv/static/index.html
 msgid "Back"
@@ -132,6 +144,10 @@ msgstr "먼저 탑승 요청을 취소하세요"
 #: priv/static/app.js
 msgid "Cancel your ride request first."
 msgstr "먼저 탑승 요청을 취소하세요."
+
+#: priv/static/app.js
+msgid "Cash"
+msgstr "현금"
 
 #: priv/static/index.html
 msgid "Center on my location"
@@ -379,6 +395,10 @@ msgid "Finish your current ride first"
 msgstr "먼저 현재 운행을 마치세요"
 
 #: priv/static/app.js
+msgid "Free"
+msgstr "무료"
+
+#: priv/static/app.js
 msgid "GO OFFLINE"
 msgstr "오프라인 전환"
 
@@ -444,6 +464,10 @@ msgstr "다른 기기에서 Hood Ride가 열렸어요"
 msgid "Hood Ride works on your phone"
 msgstr "Hood Ride는 휴대폰에서 이용할 수 있어요"
 
+#: priv/static/app.js
+msgid "How riders can pay"
+msgstr "승객이 결제하는 방법"
+
 #: priv/static/index.html
 msgid "I agree"
 msgstr "동의합니다"
@@ -451,6 +475,10 @@ msgstr "동의합니다"
 #: priv/static/index.html
 msgid "I'm here"
 msgstr "도착했어요"
+
+#: priv/static/app.js
+msgid "Just the name — share links, handles and numbers in chat"
+msgstr "이름만 적어 주세요. 링크·아이디·번호는 채팅으로 알려 주세요"
 
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/index.html
 msgid "Language"
@@ -579,6 +607,10 @@ msgstr "페이지를 찾을 수 없어요"
 msgid "Page not found — Hood Ride"
 msgstr "페이지를 찾을 수 없어요 — Hood Ride"
 
+#: priv/static/app.js, priv/static/index.html
+msgid "Payment I accept"
+msgstr "받는 결제 방법"
+
 #: priv/static/app.js
 msgid "Picking up {name} · tap 🧭 to navigate"
 msgstr "{name} 님 픽업 중 · 🧭를 탭해 길 안내"
@@ -670,6 +702,14 @@ msgstr "탑승자에게 내 위치가 보이지 않아요. {why}"
 #: priv/static/app.js
 msgid "Riders look for it when you pick them up. Add it to go online."
 msgstr "탑승자가 픽업할 때 이 차량을 찾아요. 차량을 추가하면 온라인으로 전환할 수 있어요."
+
+#: priv/static/app.js, priv/static/index.html
+msgid "Riders see these on your card"
+msgstr "승객이 내 카드에서 이걸 봐요"
+
+#: priv/static/app.js
+msgid "Riders see these on your card. Add one to go online."
+msgstr "승객이 내 카드에서 이걸 봐요. 온라인으로 전환하려면 하나를 추가하세요."
 
 #: priv/static/app.js, priv/static/index.html
 msgid "Riders see this so they can find you"
@@ -797,9 +837,17 @@ msgstr "너무 늦었어요. 요청이 취소됐어요"
 msgid "Too long — shorten your message to send"
 msgstr "메시지가 너무 길어요. 메시지를 줄여서 보내세요"
 
+#: priv/static/app.js
+msgid "Too long — {max} characters at most"
+msgstr "너무 길어요 — 최대 {max}자"
+
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/app.js
 msgid "Try again"
 msgstr "다시 시도"
+
+#: priv/static/index.html
+msgid "Type how riders can pay"
+msgstr "승객이 결제하는 방법을 입력하세요"
 
 #: priv/static/index.html
 msgid "Type {word} to confirm"
@@ -1154,6 +1202,10 @@ msgstr "{distance} 거리"
 msgctxt "car description, no color"
 msgid "{make} {model}"
 msgstr "{make} {model}"
+
+#: priv/static/app.js
+msgid "{max} at most"
+msgstr "최대 {max}개"
 
 #: priv/static/browse.js
 msgid "{name} ended the chat"

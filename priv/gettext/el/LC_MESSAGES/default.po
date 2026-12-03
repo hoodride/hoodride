@@ -22,6 +22,10 @@ msgid "Accepting…"
 msgstr "Αποδοχή…"
 
 #: priv/static/app.js
+msgid "Add at least one"
+msgstr "Προσθέστε τουλάχιστον έναν"
+
+#: priv/static/app.js
 msgid "Add it before you drive"
 msgstr "Πρόσθεσέ το πριν οδηγήσεις"
 
@@ -30,8 +34,16 @@ msgid "Add your car"
 msgstr "Πρόσθεσε το αυτοκίνητό σου"
 
 #: priv/static/app.js
+msgid "Already added"
+msgstr "Έχει ήδη προστεθεί"
+
+#: priv/static/app.js
 msgid "Asked the first time you navigate"
 msgstr "Θα σε ρωτήσουμε την πρώτη φορά που θα κάνεις πλοήγηση"
+
+#: priv/static/app.js
+msgid "At least {min} characters"
+msgstr "Τουλάχιστον {min} χαρακτήρες"
 
 #: priv/static/index.html
 msgid "Back"
@@ -132,6 +144,10 @@ msgstr "Ακύρωσε πρώτα το αίτημα διαδρομής σου"
 #: priv/static/app.js
 msgid "Cancel your ride request first."
 msgstr "Ακύρωσε πρώτα το αίτημα διαδρομής σου."
+
+#: priv/static/app.js
+msgid "Cash"
+msgstr "Μετρητά"
 
 #: priv/static/index.html
 msgid "Center on my location"
@@ -379,6 +395,10 @@ msgid "Finish your current ride first"
 msgstr "Τελείωσε πρώτα την τρέχουσα διαδρομή σου"
 
 #: priv/static/app.js
+msgid "Free"
+msgstr "Δωρεάν"
+
+#: priv/static/app.js
 msgid "GO OFFLINE"
 msgstr "ΕΚΤΟΣ ΥΠΗΡΕΣΙΑΣ"
 
@@ -444,6 +464,10 @@ msgstr "Το Hood Ride άνοιξε σε άλλη συσκευή"
 msgid "Hood Ride works on your phone"
 msgstr "Το Hood Ride λειτουργεί στο κινητό σου"
 
+#: priv/static/app.js
+msgid "How riders can pay"
+msgstr "Πώς μπορούν να πληρώσουν οι επιβάτες"
+
 #: priv/static/index.html
 msgid "I agree"
 msgstr "Συμφωνώ"
@@ -451,6 +475,10 @@ msgstr "Συμφωνώ"
 #: priv/static/index.html
 msgid "I'm here"
 msgstr "Είμαι εδώ"
+
+#: priv/static/app.js
+msgid "Just the name — share links, handles and numbers in chat"
+msgstr "Μόνο το όνομα — μοιραστείτε συνδέσμους, ονόματα χρήστη και αριθμούς στη συνομιλία"
 
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/index.html
 msgid "Language"
@@ -579,6 +607,10 @@ msgstr "Η σελίδα δεν βρέθηκε"
 msgid "Page not found — Hood Ride"
 msgstr "Η σελίδα δεν βρέθηκε — Hood Ride"
 
+#: priv/static/app.js, priv/static/index.html
+msgid "Payment I accept"
+msgstr "Τρόποι πληρωμής που δέχομαι"
+
 #: priv/static/app.js
 msgid "Picking up {name} · tap 🧭 to navigate"
 msgstr "Παραλαβή: {name} · πάτησε 🧭 για πλοήγηση"
@@ -670,6 +702,14 @@ msgstr "Οι επιβάτες δεν σε βλέπουν. {why}"
 #: priv/static/app.js
 msgid "Riders look for it when you pick them up. Add it to go online."
 msgstr "Οι επιβάτες το αναζητούν όταν τους παραλαμβάνεις. Πρόσθεσέ το για να μπεις σε υπηρεσία."
+
+#: priv/static/app.js, priv/static/index.html
+msgid "Riders see these on your card"
+msgstr "Οι επιβάτες τα βλέπουν στην κάρτα σας"
+
+#: priv/static/app.js
+msgid "Riders see these on your card. Add one to go online."
+msgstr "Οι επιβάτες τα βλέπουν στην κάρτα σας. Προσθέστε έναν για να συνδεθείτε."
 
 #: priv/static/app.js, priv/static/index.html
 msgid "Riders see this so they can find you"
@@ -797,9 +837,17 @@ msgstr "Πολύ αργά — το αίτημα ανακλήθηκε"
 msgid "Too long — shorten your message to send"
 msgstr "Πολύ μεγάλο μήνυμα — συντόμευσε το μήνυμά σου για να σταλεί"
 
+#: priv/static/app.js
+msgid "Too long — {max} characters at most"
+msgstr "Πολύ μεγάλο — έως {max} χαρακτήρες"
+
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/app.js
 msgid "Try again"
 msgstr "Δοκίμασε ξανά"
+
+#: priv/static/index.html
+msgid "Type how riders can pay"
+msgstr "Γράψτε πώς μπορούν να πληρώσουν οι επιβάτες"
 
 #: priv/static/index.html
 msgid "Type {word} to confirm"
@@ -1161,6 +1209,10 @@ msgstr "σε απόσταση {distance}"
 msgctxt "car description, no color"
 msgid "{make} {model}"
 msgstr "{make} {model}"
+
+#: priv/static/app.js
+msgid "{max} at most"
+msgstr "Έως {max}"
 
 #: priv/static/browse.js
 msgid "{name} ended the chat"

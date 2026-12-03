@@ -22,6 +22,10 @@ msgid "Accepting…"
 msgstr "N ap aksepte…"
 
 #: priv/static/app.js
+msgid "Add at least one"
+msgstr "Ajoute omwen youn"
+
+#: priv/static/app.js
 msgid "Add it before you drive"
 msgstr "Ajoute l anvan ou kondui"
 
@@ -30,8 +34,16 @@ msgid "Add your car"
 msgstr "Ajoute machin ou"
 
 #: priv/static/app.js
+msgid "Already added"
+msgstr "Li deja ajoute"
+
+#: priv/static/app.js
 msgid "Asked the first time you navigate"
 msgstr "Y ap mande ou premye fwa ou navige"
+
+#: priv/static/app.js
+msgid "At least {min} characters"
+msgstr "Omwen {min} karaktè"
 
 #: priv/static/index.html
 msgid "Back"
@@ -132,6 +144,10 @@ msgstr "Anile demann woulib ou a anvan"
 #: priv/static/app.js
 msgid "Cancel your ride request first."
 msgstr "Anile demann woulib ou a anvan."
+
+#: priv/static/app.js
+msgid "Cash"
+msgstr "Kach"
 
 #: priv/static/index.html
 msgid "Center on my location"
@@ -379,6 +395,10 @@ msgid "Finish your current ride first"
 msgstr "Fini woulib w ap fè a anvan"
 
 #: priv/static/app.js
+msgid "Free"
+msgstr "Gratis"
+
+#: priv/static/app.js
 msgid "GO OFFLINE"
 msgstr "SOTI AN LIY"
 
@@ -444,6 +464,10 @@ msgstr "Hood Ride louvri sou yon lòt aparèy"
 msgid "Hood Ride works on your phone"
 msgstr "Hood Ride mache sou telefòn ou"
 
+#: priv/static/app.js
+msgid "How riders can pay"
+msgstr "Ki jan pasaje yo ka peye"
+
 #: priv/static/index.html
 msgid "I agree"
 msgstr "Mwen dakò"
@@ -451,6 +475,10 @@ msgstr "Mwen dakò"
 #: priv/static/index.html
 msgid "I'm here"
 msgstr "Mwen la"
+
+#: priv/static/app.js
+msgid "Just the name — share links, handles and numbers in chat"
+msgstr "Jis non an — pataje lyen, non itilizatè ak nimewo nan chat la"
 
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/index.html
 msgid "Language"
@@ -579,6 +607,10 @@ msgstr "Paj la pa egziste"
 msgid "Page not found — Hood Ride"
 msgstr "Paj la pa egziste — Hood Ride"
 
+#: priv/static/app.js, priv/static/index.html
+msgid "Payment I accept"
+msgstr "Peman mwen aksepte"
+
 #: priv/static/app.js
 msgid "Picking up {name} · tap 🧭 to navigate"
 msgstr "W ap pran {name} · peze 🧭 pou navige"
@@ -670,6 +702,14 @@ msgstr "Pasaje yo pa ka wè ou. {why}"
 #: priv/static/app.js
 msgid "Riders look for it when you pick them up. Add it to go online."
 msgstr "Pasaje yo chèche l lè ou vin pran yo. Ajoute l pou antre an liy."
+
+#: priv/static/app.js, priv/static/index.html
+msgid "Riders see these on your card"
+msgstr "Pasaje yo wè sa yo sou kat ou"
+
+#: priv/static/app.js
+msgid "Riders see these on your card. Add one to go online."
+msgstr "Pasaje yo wè sa yo sou kat ou. Ajoute youn pou w ka konekte."
 
 #: priv/static/app.js, priv/static/index.html
 msgid "Riders see this so they can find you"
@@ -797,9 +837,17 @@ msgstr "Twò ta — demann lan te anile"
 msgid "Too long — shorten your message to send"
 msgstr "Mesaj la twò long — rakousi mesaj ou a pou voye l"
 
+#: priv/static/app.js
+msgid "Too long — {max} characters at most"
+msgstr "Twò long — {max} karaktè pou pi plis"
+
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/app.js
 msgid "Try again"
 msgstr "Eseye ankò"
+
+#: priv/static/index.html
+msgid "Type how riders can pay"
+msgstr "Ekri ki jan pasaje yo ka peye"
 
 #: priv/static/index.html
 msgid "Type {word} to confirm"
@@ -1154,6 +1202,10 @@ msgstr "a {distance}"
 msgctxt "car description, no color"
 msgid "{make} {model}"
 msgstr "{make} {model}"
+
+#: priv/static/app.js
+msgid "{max} at most"
+msgstr "{max} pou pi plis"
 
 #: priv/static/browse.js
 msgid "{name} ended the chat"

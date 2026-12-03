@@ -22,6 +22,10 @@ msgid "Accepting…"
 msgstr "Prijímanie…"
 
 #: priv/static/app.js
+msgid "Add at least one"
+msgstr "Pridajte aspoň jednu"
+
+#: priv/static/app.js
 msgid "Add it before you drive"
 msgstr "Pridaj ho, skôr než začneš jazdiť"
 
@@ -30,8 +34,16 @@ msgid "Add your car"
 msgstr "Pridaj svoje auto"
 
 #: priv/static/app.js
+msgid "Already added"
+msgstr "Už je pridané"
+
+#: priv/static/app.js
 msgid "Asked the first time you navigate"
 msgstr "Opýtame sa pri prvej navigácii"
+
+#: priv/static/app.js
+msgid "At least {min} characters"
+msgstr "Aspoň {min} znaky"
 
 #: priv/static/index.html
 msgid "Back"
@@ -132,6 +144,10 @@ msgstr "Najprv zruš svoju žiadosť o odvoz"
 #: priv/static/app.js
 msgid "Cancel your ride request first."
 msgstr "Najprv zruš svoju žiadosť o odvoz."
+
+#: priv/static/app.js
+msgid "Cash"
+msgstr "Hotovosť"
 
 #: priv/static/index.html
 msgid "Center on my location"
@@ -379,6 +395,10 @@ msgid "Finish your current ride first"
 msgstr "Najprv dokonči aktuálnu jazdu"
 
 #: priv/static/app.js
+msgid "Free"
+msgstr "Zadarmo"
+
+#: priv/static/app.js
 msgid "GO OFFLINE"
 msgstr "PREJSŤ OFFLINE"
 
@@ -444,6 +464,10 @@ msgstr "Hood Ride je teraz otvorený na inom zariadení"
 msgid "Hood Ride works on your phone"
 msgstr "Hood Ride funguje v telefóne"
 
+#: priv/static/app.js
+msgid "How riders can pay"
+msgstr "Ako môžu cestujúci platiť"
+
 #: priv/static/index.html
 msgid "I agree"
 msgstr "Súhlasím"
@@ -451,6 +475,10 @@ msgstr "Súhlasím"
 #: priv/static/index.html
 msgid "I'm here"
 msgstr "Som tu"
+
+#: priv/static/app.js
+msgid "Just the name — share links, handles and numbers in chat"
+msgstr "Len názov – odkazy, prezývky a čísla zdieľajte v chate"
 
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/index.html
 msgid "Language"
@@ -579,6 +607,10 @@ msgstr "Stránka sa nenašla"
 msgid "Page not found — Hood Ride"
 msgstr "Stránka sa nenašla — Hood Ride"
 
+#: priv/static/app.js, priv/static/index.html
+msgid "Payment I accept"
+msgstr "Platby, ktoré prijímam"
+
 #: priv/static/app.js
 msgid "Picking up {name} · tap 🧭 to navigate"
 msgstr "Vyzdvihuješ: {name} · ťuknutím na 🧭 spustíš navigáciu"
@@ -670,6 +702,14 @@ msgstr "Spolujazdci ťa nevidia. {why}"
 #: priv/static/app.js
 msgid "Riders look for it when you pick them up. Add it to go online."
 msgstr "Spolujazdci podľa neho spoznajú, že ideš po nich. Bez neho nemôžeš prejsť online."
+
+#: priv/static/app.js, priv/static/index.html
+msgid "Riders see these on your card"
+msgstr "Cestujúci to uvidia na vašej karte"
+
+#: priv/static/app.js
+msgid "Riders see these on your card. Add one to go online."
+msgstr "Cestujúci to uvidia na vašej karte. Pridajte aspoň jednu, aby ste mohli byť online."
 
 #: priv/static/app.js, priv/static/index.html
 msgid "Riders see this so they can find you"
@@ -797,9 +837,17 @@ msgstr "Neskoro – žiadosť bola stiahnutá"
 msgid "Too long — shorten your message to send"
 msgstr "Správa je príliš dlhá – skráť správu, aby sa dala odoslať"
 
+#: priv/static/app.js
+msgid "Too long — {max} characters at most"
+msgstr "Príliš dlhé – najviac {max} znakov"
+
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/app.js
 msgid "Try again"
 msgstr "Skúsiť znova"
+
+#: priv/static/index.html
+msgid "Type how riders can pay"
+msgstr "Napíšte, ako môžu cestujúci platiť"
 
 #: priv/static/index.html
 msgid "Type {word} to confirm"
@@ -1168,6 +1216,10 @@ msgstr "{distance} odtiaľto"
 msgctxt "car description, no color"
 msgid "{make} {model}"
 msgstr "{make} {model}"
+
+#: priv/static/app.js
+msgid "{max} at most"
+msgstr "Najviac {max}"
 
 #: priv/static/browse.js
 msgid "{name} ended the chat"

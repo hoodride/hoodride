@@ -22,6 +22,10 @@ msgid "Accepting…"
 msgstr "Tab tom txais…"
 
 #: priv/static/app.js
+msgid "Add at least one"
+msgstr "Ntxiv tsawg kawg ib qho"
+
+#: priv/static/app.js
 msgid "Add it before you drive"
 msgstr "Ntxiv ua ntej koj tsav tsheb"
 
@@ -30,8 +34,16 @@ msgid "Add your car"
 msgstr "Ntxiv koj lub tsheb"
 
 #: priv/static/app.js
+msgid "Already added"
+msgstr "Twb ntxiv lawm"
+
+#: priv/static/app.js
 msgid "Asked the first time you navigate"
 msgstr "Yuav nug thawj zaug koj qhia kev"
+
+#: priv/static/app.js
+msgid "At least {min} characters"
+msgstr "Tsawg kawg {min} tus ntawv"
 
 #: priv/static/index.html
 msgid "Back"
@@ -132,6 +144,10 @@ msgstr "Tso tseg koj kev thov caij tsheb ua ntej"
 #: priv/static/app.js
 msgid "Cancel your ride request first."
 msgstr "Tso tseg koj kev thov caij tsheb ua ntej."
+
+#: priv/static/app.js
+msgid "Cash"
+msgstr "Nyiaj ntsuab"
 
 #: priv/static/index.html
 msgid "Center on my location"
@@ -379,6 +395,10 @@ msgid "Finish your current ride first"
 msgstr "Ua kom tiav koj kev caij tsheb no ua ntej"
 
 #: priv/static/app.js
+msgid "Free"
+msgstr "Pub dawb"
+
+#: priv/static/app.js
 msgid "GO OFFLINE"
 msgstr "MUS OFFLINE"
 
@@ -444,6 +464,10 @@ msgstr "Hood Ride raug qhib rau lwm lub cuab yeej"
 msgid "Hood Ride works on your phone"
 msgstr "Hood Ride siv tau hauv koj lub xov tooj"
 
+#: priv/static/app.js
+msgid "How riders can pay"
+msgstr "Cov neeg caij tsheb them tau li cas"
+
 #: priv/static/index.html
 msgid "I agree"
 msgstr "Kuv pom zoo"
@@ -451,6 +475,10 @@ msgstr "Kuv pom zoo"
 #: priv/static/index.html
 msgid "I'm here"
 msgstr "Kuv tuaj txog lawm"
+
+#: priv/static/app.js
+msgid "Just the name — share links, handles and numbers in chat"
+msgstr "Tsuas yog lub npe xwb — qhia cov link, handle thiab tus xov tooj hauv chat"
 
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/index.html
 msgid "Language"
@@ -579,6 +607,10 @@ msgstr "Nrhiav tsis tau nplooj no"
 msgid "Page not found — Hood Ride"
 msgstr "Nrhiav tsis tau nplooj no — Hood Ride"
 
+#: priv/static/app.js, priv/static/index.html
+msgid "Payment I accept"
+msgstr "Txoj kev them nyiaj kuv txais"
+
 #: priv/static/app.js
 msgid "Picking up {name} · tap 🧭 to navigate"
 msgstr "Tab tom mus tos {name} · nias 🧭 txhawm rau qhia kev"
@@ -670,6 +702,14 @@ msgstr "Cov caij tsheb pom tsis tau koj. {why}"
 #: priv/static/app.js
 msgid "Riders look for it when you pick them up. Add it to go online."
 msgstr "Cov caij tsheb saib nrhiav nws thaum koj tuaj tos lawv. Ntxiv nws txhawm rau mus online."
+
+#: priv/static/app.js, priv/static/index.html
+msgid "Riders see these on your card"
+msgstr "Cov neeg caij tsheb pom cov no ntawm koj daim card"
+
+#: priv/static/app.js
+msgid "Riders see these on your card. Add one to go online."
+msgstr "Cov neeg caij tsheb pom cov no ntawm koj daim card. Ntxiv ib qho kom mus online."
 
 #: priv/static/app.js, priv/static/index.html
 msgid "Riders see this so they can find you"
@@ -797,9 +837,17 @@ msgstr "Lig dhau lawm — kev thov raug rho tawm lawm"
 msgid "Too long — shorten your message to send"
 msgstr "Cov lus ntev dhau — txiav cov lus kom luv mam li xa tau"
 
+#: priv/static/app.js
+msgid "Too long — {max} characters at most"
+msgstr "Ntev dhau lawm — ntau tshaj {max} tus ntawv"
+
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/app.js
 msgid "Try again"
 msgstr "Sim dua"
+
+#: priv/static/index.html
+msgid "Type how riders can pay"
+msgstr "Sau seb cov neeg caij tsheb them tau li cas"
 
 #: priv/static/index.html
 msgid "Type {word} to confirm"
@@ -1154,6 +1202,10 @@ msgstr "deb {distance}"
 msgctxt "car description, no color"
 msgid "{make} {model}"
 msgstr "{make} {model}"
+
+#: priv/static/app.js
+msgid "{max} at most"
+msgstr "Ntau tshaj {max}"
 
 #: priv/static/browse.js
 msgid "{name} ended the chat"

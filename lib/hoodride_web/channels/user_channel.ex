@@ -90,8 +90,12 @@ defmodule HoodrideWeb.UserChannel do
   # the EXACT id as text: "user:abc" used to crash the join, and "user:0<id>"
   # or "user:+<id>" joined a topic nothing is ever sent to (server review,
   # 2026-11-08)
-  defp do_join("user:" <> id, _params, socket) do
+  defp do_join("user:" <> id, params, socket) do
     if id == Integer.to_string(socket.assigns.user_id) do
+      # an app that knows payment methods are needed to go online (protocol
+      # 5) — an older page goes online with the car alone, for one release
+      socket = assign(socket, :knows_payments, knows_payments?(params))
+
       # the live-channel directory IS presence: this entry vanishes with the
       # process (clean close, crash, or dirty socket death alike), so a spare
       # tab closing can never mark a still-connected user as departing
@@ -487,7 +491,9 @@ defmodule HoodrideWeb.UserChannel do
       # every-few-seconds update, and going online again, read nothing
       # (the database busy: "busy" and when to try again — never a crash)
       true ->
-        case socket.assigns[:has_car] == true or Hoodride.Accounts.has_car?(me) do
+        # a car AND a way to pay (owner, 2026-12-02: as the car) — kept
+        # on the connection once true: neither can be removed once saved
+        case ready_to_drive(socket, me) do
           true ->
             placing_hook()
 
@@ -503,12 +509,15 @@ defmodule HoodrideWeb.UserChannel do
             # here made every update time out and go twice: final review,
             # 2026-11-26. Not placed — signed out or a ride started in the
             # moment: no answer, as before — never "ok" for a car not there)
-            socket = assign(socket, :has_car, true)
+            socket = assign(socket, :ready, true)
 
             if Geo.driver_on_map?(me), do: {:reply, :ok, socket}, else: {:noreply, socket}
 
-          false ->
+          :no_car ->
             {:reply, {:error, %{reason: "no_car"}}, socket}
+
+          :no_payment ->
+            {:reply, {:error, %{reason: "no_payment"}}, socket}
 
           {:error, :unavailable} ->
             # (said in the log: a car not placed — the app tries again when
@@ -521,6 +530,21 @@ defmodule HoodrideWeb.UserChannel do
         end
     end
   end
+
+  # a car AND a way to pay (Accounts.ready_to_drive?/1), kept on the
+  # connection once true. (ONE release, owner 2026-12-02: a page from before
+  # payment methods — no protocol 5 on its join — can't ask for them; it
+  # would show "online" with no car on the map. It goes on with the car
+  # alone, as before, and is asked once it reloads.)
+  defp ready_to_drive(socket, me) do
+    case socket.assigns[:ready] == true or Hoodride.Accounts.ready_to_drive?(me) do
+      :no_payment -> if socket.assigns[:knows_payments] == true, do: :no_payment, else: true
+      other -> other
+    end
+  end
+
+  defp knows_payments?(%{"v" => v}) when is_integer(v), do: v >= 5
+  defp knows_payments?(_), do: false
 
   # An older session being replaced: tell the app FIRST (so it turns off
   # auto-reconnect — otherwise two devices would keep kicking each other),

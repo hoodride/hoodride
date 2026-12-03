@@ -395,6 +395,20 @@ defmodule HoodrideWeb.BrowserJourneysTest do
     "ok"
   end
 
+  # this person's payment methods gone from the server (the app may still
+  # think it has some): its next update is refused "no_payment"
+  defp server("clear_payments " <> id) do
+    id = String.to_integer(id)
+    import Ecto.Query
+
+    {1, _} =
+      Hoodride.Repo.update_all(from(u in Hoodride.Accounts.User, where: u.id == ^id),
+        set: [payments: nil]
+      )
+
+    "ok"
+  end
+
   defp server("no_car " <> id) do
     case Hoodride.Accounts.car_of(String.to_integer(id)) do
       {:ok, nil} -> "ok"

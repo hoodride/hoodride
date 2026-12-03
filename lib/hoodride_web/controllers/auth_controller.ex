@@ -731,6 +731,7 @@ defmodule HoodrideWeb.AuthController do
       person(d)
       |> Map.put(:car, Accounts.car_label(d))
       |> Map.put(:car_parts, Accounts.car_parts(d))
+      |> Map.put(:payments, Accounts.payments(d))
 
   # {ride state, partner id}, nil, or :busy (alive but slow to answer)
   defp ride_of(user_id) do

@@ -106,7 +106,10 @@ defmodule Hoodride.TestHelpers do
     |> Phoenix.ConnTest.dispatch(HoodrideWeb.Endpoint, :post, path, Jason.encode!(body))
   end
 
-  @doc "A car on file for `user_id`: going online needs one (step 5)."
+  @doc """
+  What going online needs on file for `user_id`: a car (step 5) and a way
+  riders can pay ("Payment I accept", owner 2026-12-02).
+  """
   def give_car(user_id) do
     {:ok, _} =
       Hoodride.Accounts.set_car(user_id, %{
@@ -115,6 +118,7 @@ defmodule Hoodride.TestHelpers do
         "model" => "Camry"
       })
 
+    {:ok, _} = Hoodride.Accounts.set_payments(user_id, ["Cash"])
     :ok
   end
 

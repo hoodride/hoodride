@@ -22,6 +22,10 @@ msgid "Accepting…"
 msgstr "Inakubali…"
 
 #: priv/static/app.js
+msgid "Add at least one"
+msgstr "Ongeza angalau moja"
+
+#: priv/static/app.js
 msgid "Add it before you drive"
 msgstr "Liongeze kabla ya kuendesha"
 
@@ -30,8 +34,16 @@ msgid "Add your car"
 msgstr "Ongeza gari lako"
 
 #: priv/static/app.js
+msgid "Already added"
+msgstr "Tayari imeongezwa"
+
+#: priv/static/app.js
 msgid "Asked the first time you navigate"
 msgstr "Utaulizwa mara ya kwanza unapofungua maelekezo"
+
+#: priv/static/app.js
+msgid "At least {min} characters"
+msgstr "Angalau herufi {min}"
 
 #: priv/static/index.html
 msgid "Back"
@@ -132,6 +144,10 @@ msgstr "Ghairi kwanza ombi lako la usafiri"
 #: priv/static/app.js
 msgid "Cancel your ride request first."
 msgstr "Ghairi kwanza ombi lako la usafiri."
+
+#: priv/static/app.js
+msgid "Cash"
+msgstr "Pesa taslimu"
 
 #: priv/static/index.html
 msgid "Center on my location"
@@ -379,6 +395,10 @@ msgid "Finish your current ride first"
 msgstr "Maliza kwanza safari uliyo nayo sasa"
 
 #: priv/static/app.js
+msgid "Free"
+msgstr "Bure"
+
+#: priv/static/app.js
 msgid "GO OFFLINE"
 msgstr "MALIZA KAZI"
 
@@ -444,6 +464,10 @@ msgstr "Hood Ride imefunguliwa kwenye kifaa kingine"
 msgid "Hood Ride works on your phone"
 msgstr "Hood Ride inafanya kazi kwenye simu yako"
 
+#: priv/static/app.js
+msgid "How riders can pay"
+msgstr "Jinsi abiria wanavyoweza kulipa"
+
 #: priv/static/index.html
 msgid "I agree"
 msgstr "Nakubali"
@@ -451,6 +475,10 @@ msgstr "Nakubali"
 #: priv/static/index.html
 msgid "I'm here"
 msgstr "Nimefika"
+
+#: priv/static/app.js
+msgid "Just the name — share links, handles and numbers in chat"
+msgstr "Jina tu — shiriki viungo, majina ya mtumiaji na namba kwenye gumzo"
 
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/index.html
 msgid "Language"
@@ -579,6 +607,10 @@ msgstr "Ukurasa haupatikani"
 msgid "Page not found — Hood Ride"
 msgstr "Ukurasa haupatikani — Hood Ride"
 
+#: priv/static/app.js, priv/static/index.html
+msgid "Payment I accept"
+msgstr "Malipo ninayokubali"
+
 #: priv/static/app.js
 msgid "Picking up {name} · tap 🧭 to navigate"
 msgstr "Unamchukua {name} · gusa 🧭 ili upate maelekezo"
@@ -670,6 +702,14 @@ msgstr "Abiria hawakuoni. {why}"
 #: priv/static/app.js
 msgid "Riders look for it when you pick them up. Add it to go online."
 msgstr "Abiria hulitafuta unapowachukua. Liongeze ili uanze kazi."
+
+#: priv/static/app.js, priv/static/index.html
+msgid "Riders see these on your card"
+msgstr "Abiria huona haya kwenye kadi yako"
+
+#: priv/static/app.js
+msgid "Riders see these on your card. Add one to go online."
+msgstr "Abiria huona haya kwenye kadi yako. Ongeza moja ili uwe mtandaoni."
 
 #: priv/static/app.js, priv/static/index.html
 msgid "Riders see this so they can find you"
@@ -797,9 +837,17 @@ msgstr "Umechelewa — ombi limeondolewa"
 msgid "Too long — shorten your message to send"
 msgstr "Ujumbe ni mrefu mno — fupisha ujumbe wako ili uutume"
 
+#: priv/static/app.js
+msgid "Too long — {max} characters at most"
+msgstr "Ndefu mno — herufi {max} zaidi"
+
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/app.js
 msgid "Try again"
 msgstr "Jaribu tena"
+
+#: priv/static/index.html
+msgid "Type how riders can pay"
+msgstr "Andika jinsi abiria wanavyoweza kulipa"
 
 #: priv/static/index.html
 msgid "Type {word} to confirm"
@@ -1161,6 +1209,10 @@ msgstr "umbali wa {distance}"
 msgctxt "car description, no color"
 msgid "{make} {model}"
 msgstr "{make} {model}"
+
+#: priv/static/app.js
+msgid "{max} at most"
+msgstr "Zisizozidi {max}"
 
 #: priv/static/browse.js
 msgid "{name} ended the chat"

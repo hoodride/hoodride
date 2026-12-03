@@ -22,6 +22,10 @@ msgid "Accepting…"
 msgstr "Tinatanggap…"
 
 #: priv/static/app.js
+msgid "Add at least one"
+msgstr "Magdagdag ng kahit isa"
+
+#: priv/static/app.js
 msgid "Add it before you drive"
 msgstr "Idagdag ito bago ka magmaneho"
 
@@ -30,8 +34,16 @@ msgid "Add your car"
 msgstr "Idagdag ang kotse mo"
 
 #: priv/static/app.js
+msgid "Already added"
+msgstr "Naidagdag na"
+
+#: priv/static/app.js
 msgid "Asked the first time you navigate"
 msgstr "Itatanong sa unang beses na mag-navigate ka"
+
+#: priv/static/app.js
+msgid "At least {min} characters"
+msgstr "Kahit {min} na character"
 
 #: priv/static/index.html
 msgid "Back"
@@ -132,6 +144,10 @@ msgstr "Kanselahin muna ang request mo ng sakay"
 #: priv/static/app.js
 msgid "Cancel your ride request first."
 msgstr "Kanselahin muna ang request mo ng sakay."
+
+#: priv/static/app.js
+msgid "Cash"
+msgstr "Cash"
 
 #: priv/static/index.html
 msgid "Center on my location"
@@ -379,6 +395,10 @@ msgid "Finish your current ride first"
 msgstr "Tapusin muna ang kasalukuyang sakay mo"
 
 #: priv/static/app.js
+msgid "Free"
+msgstr "Libre"
+
+#: priv/static/app.js
 msgid "GO OFFLINE"
 msgstr "MAG-OFFLINE"
 
@@ -444,6 +464,10 @@ msgstr "Nabuksan ang Hood Ride sa ibang device"
 msgid "Hood Ride works on your phone"
 msgstr "Gumagana ang Hood Ride sa phone mo"
 
+#: priv/static/app.js
+msgid "How riders can pay"
+msgstr "Paano makakabayad ang mga pasahero"
+
 #: priv/static/index.html
 msgid "I agree"
 msgstr "Sumasang-ayon ako"
@@ -451,6 +475,10 @@ msgstr "Sumasang-ayon ako"
 #: priv/static/index.html
 msgid "I'm here"
 msgstr "Nandito na ako"
+
+#: priv/static/app.js
+msgid "Just the name — share links, handles and numbers in chat"
+msgstr "Pangalan lang — ibahagi sa chat ang mga link, handle at numero"
 
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/index.html
 msgid "Language"
@@ -579,6 +607,10 @@ msgstr "Hindi nahanap ang page"
 msgid "Page not found — Hood Ride"
 msgstr "Hindi nahanap ang page — Hood Ride"
 
+#: priv/static/app.js, priv/static/index.html
+msgid "Payment I accept"
+msgstr "Mga bayad na tinatanggap ko"
+
 #: priv/static/app.js
 msgid "Picking up {name} · tap 🧭 to navigate"
 msgstr "Susunduin si {name} · i-tap ang 🧭 para mag-navigate"
@@ -670,6 +702,14 @@ msgstr "Hindi ka nakikita ng mga pasahero. {why}"
 #: priv/static/app.js
 msgid "Riders look for it when you pick them up. Add it to go online."
 msgstr "Hinahanap ito ng mga pasahero kapag sinusundo mo sila. Idagdag ito para mag-online."
+
+#: priv/static/app.js, priv/static/index.html
+msgid "Riders see these on your card"
+msgstr "Nakikita ito ng mga pasahero sa card mo"
+
+#: priv/static/app.js
+msgid "Riders see these on your card. Add one to go online."
+msgstr "Nakikita ito ng mga pasahero sa card mo. Magdagdag ng isa para mag-online."
 
 #: priv/static/app.js, priv/static/index.html
 msgid "Riders see this so they can find you"
@@ -797,9 +837,17 @@ msgstr "Huli na — binawi na ang request"
 msgid "Too long — shorten your message to send"
 msgstr "Masyadong mahaba ang mensahe — paikliin ang mensahe mo para maipadala"
 
+#: priv/static/app.js
+msgid "Too long — {max} characters at most"
+msgstr "Masyadong mahaba — hanggang {max} na character lang"
+
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/app.js
 msgid "Try again"
 msgstr "Subukan ulit"
+
+#: priv/static/index.html
+msgid "Type how riders can pay"
+msgstr "I-type kung paano makakabayad ang mga pasahero"
 
 #: priv/static/index.html
 msgid "Type {word} to confirm"
@@ -1161,6 +1209,10 @@ msgstr "{distance} ang layo"
 msgctxt "car description, no color"
 msgid "{make} {model}"
 msgstr "{make} {model}"
+
+#: priv/static/app.js
+msgid "{max} at most"
+msgstr "Hanggang {max}"
 
 #: priv/static/browse.js
 msgid "{name} ended the chat"

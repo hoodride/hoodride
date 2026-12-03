@@ -62,20 +62,58 @@ defmodule Hoodride.Accounts do
   end
 
   @doc """
-  Does this account have a car on file? Going online needs one (step 5,
-  owner 2026-11-13: the app asked, the server never checked). A car can't
-  be removed once saved (all three fields are required), so a yes stays yes.
+  May this account go online? A car AND a way riders can pay (owner,
+  2026-12-02: as the car — "Payment I accept"). → `true`, `:no_car` (asked
+  first), `:no_payment`, or `{:error, :unavailable}` (the database couldn't
+  answer). Neither can be removed once saved (a car needs all three fields;
+  payments 1 to 5), so a `true` stays true — the driver's connection keeps it.
   """
-  # → true | false | {:error, :unavailable} (the database couldn't answer:
-  # it used to raise, and crashed the driver's connection — 2026-11-13)
-  def has_car?(user_id) do
-    Application.get_env(:hoodride, :car_lookup, &car_on_file?/1).(user_id)
+  def ready_to_drive?(user_id) do
+    Application.get_env(:hoodride, :car_lookup, &ready_on_file/1).(user_id)
   rescue
     e -> if Hoodride.Repo.down?(e), do: {:error, :unavailable}, else: reraise(e, __STACKTRACE__)
   end
 
-  defp car_on_file?(user_id),
-    do: Repo.exists?(from(u in User, where: u.id == ^user_id and not is_nil(u.car_make)))
+  defp ready_on_file(user_id) do
+    case Repo.one(from(u in User, where: u.id == ^user_id, select: {u.car_make, u.payments})) do
+      {make, _} when is_nil(make) -> :no_car
+      {_, p} when p in [nil, []] -> :no_payment
+      {_, _} -> true
+      # no such account (being deleted): no car
+      nil -> :no_car
+    end
+  end
+
+  @doc """
+  Save a driver's payment methods (Hoodride.Payments) → `{:ok, tags}`
+  (tidied), `{:error, :invalid, reason}` — `:count`, `:bad`, or
+  `[{index, why}]` — nothing changed; or `{:error, :unavailable}`.
+  """
+  def set_payments(user_id, tags) do
+    with {:ok, tidy} <- Hoodride.Payments.check(tags),
+         {1, _} <-
+           Repo.update_all(from(u in User, where: u.id == ^user_id), set: [payments: tidy]) do
+      {:ok, tidy}
+    else
+      {:error, why} -> {:error, :invalid, why}
+      # no such account (it was signed in a moment ago: it's being deleted)
+      {0, _} -> {:error, :unavailable}
+    end
+  rescue
+    e -> if Hoodride.Repo.down?(e), do: {:error, :unavailable}, else: reraise(e, __STACKTRACE__)
+  end
+
+  @doc "A driver's payment methods as riders read them (`[]` when none)."
+  def payments(%User{payments: p}) when is_list(p), do: p
+  def payments(_), do: []
+
+  @doc "A driver's own car and payment methods (Settings, going online) → `{:ok, %{car, payments}}`."
+  def driving_profile(user_id) do
+    u = get_user(user_id)
+    {:ok, %{car: car(u), payments: payments(u)}}
+  rescue
+    e -> if Hoodride.Repo.down?(e), do: {:error, :unavailable}, else: reraise(e, __STACKTRACE__)
+  end
 
   @doc """
   The account agrees to the current Terms of Use (Hoodride.Terms): when and

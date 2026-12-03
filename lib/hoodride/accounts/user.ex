@@ -13,6 +13,9 @@ defmodule Hoodride.Accounts.User do
     field :car_color, :string
     field :car_make, :string
     field :car_model, :string
+    # "Payment I accept": 1-5 short names riders read (Hoodride.Payments;
+    # nil until a driver saves some)
+    field :payments, {:array, :string}
     # the Terms of Use agreed to (Hoodride.Terms): when (ms) and which version
     field :terms_accepted_at, :integer
     field :terms_version, :string

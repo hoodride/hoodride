@@ -23,7 +23,6 @@ defmodule HoodrideWeb.AreasFromSpotTest do
   @cell2 "882a1072c9fffff"
   @la_cell "8829a1d757fffff"
   @la_wider ["8729a1d75ffffff", "8529a1d7fffffff"]
-  @car %{"color" => "Blue", "make" => "Toyota", "model" => "Camry"}
 
   setup do
     :ok = Ecto.Adapters.SQL.Sandbox.checkout(Hoodride.Repo)
@@ -31,7 +30,7 @@ defmodule HoodrideWeb.AreasFromSpotTest do
     Hoodride.TestHelpers.scrub_live_state()
 
     user = user!("afs-driver")
-    {:ok, _} = Hoodride.Accounts.set_car(user.id, @car)
+    :ok = Hoodride.TestHelpers.give_car(user.id)
     %{user: user, chan: join!(user)}
   end
 
@@ -171,7 +170,8 @@ defmodule HoodrideWeb.AreasFromSpotTest do
       ref = push(chan, "driver_update", %{"spot" => @spot})
       assert_reply ref, :error, %{reason: "no_car"}
 
-      {:ok, _} = Hoodride.Accounts.set_car(later.id, @car)
+      # (and a way to pay: going online needs both — owner, 2026-12-02)
+      :ok = Hoodride.TestHelpers.give_car(later.id)
       push(chan, "driver_update", %{"spot" => @spot})
       settled(chan)
       assert Hoodride.Geo.driver_cell(later.id) == @cell
@@ -182,7 +182,7 @@ defmodule HoodrideWeb.AreasFromSpotTest do
     # connection, on every reconnect's first update
     test "the database busy at the car check: 'busy', the connection stays, then it counts" do
       driver = user!("afs-busy")
-      {:ok, _} = Hoodride.Accounts.set_car(driver.id, @car)
+      :ok = Hoodride.TestHelpers.give_car(driver.id)
       chan = join!(driver)
 
       Application.put_env(:hoodride, :car_lookup, fn _ ->

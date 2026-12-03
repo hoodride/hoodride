@@ -82,7 +82,9 @@ defmodule HoodrideWeb.SignedOutWiringTest do
       )
 
     assert f =~ "if (!why) return false;"
-    assert f =~ ~s[if (why === "terms" && carSheetOpen()) reloadAfterCarForm = true;
+    # (the payment form too — 2026-12-02: its tags were lost)
+    assert f =~
+             ~s[if (why === "terms" && (carSheetOpen() || paySheetOpen())) reloadAfterCarForm = true;
   else location.reload();]
 
     [o] =

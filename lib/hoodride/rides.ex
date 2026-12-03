@@ -277,7 +277,8 @@ defmodule Hoodride.Rides.Ride do
       name: p.name,
       photo: p.photo,
       car: Hoodride.Accounts.car_label(p),
-      car_parts: Hoodride.Accounts.car_parts(p)
+      car_parts: Hoodride.Accounts.car_parts(p),
+      payments: Hoodride.Accounts.payments(p)
     }
 
   defp person(p, :rider), do: %{id: p.id, name: p.name, photo: p.photo}

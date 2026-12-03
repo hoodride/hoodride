@@ -239,6 +239,8 @@ defmodule HoodrideWeb.GoogleRefreshWiringTest do
     assert Regex.scan(~r/\bloc\.tap(Hand|Online)\(\)/, @app) |> length() == 2,
            "only locTap calls the locator's taps"
 
-    assert length(Regex.scan(~r/locTap\("(hand|online)"\)/, @app)) == 4
+    # (3: saving the car or the payment methods goes on through
+    # goOnlineWithCar, which asks what's still missing — 2026-12-02)
+    assert length(Regex.scan(~r/locTap\("(hand|online)"\)/, @app)) == 3
   end
 end

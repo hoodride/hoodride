@@ -22,6 +22,10 @@ msgid "Accepting…"
 msgstr "Aqbalaya…"
 
 #: priv/static/app.js
+msgid "Add at least one"
+msgstr "Ku dar ugu yaraan hal"
+
+#: priv/static/app.js
 msgid "Add it before you drive"
 msgstr "Ku dar ka hor intaadan wadin"
 
@@ -30,8 +34,16 @@ msgid "Add your car"
 msgstr "Ku dar baabuurkaaga"
 
 #: priv/static/app.js
+msgid "Already added"
+msgstr "Horey ayaa loo daray"
+
+#: priv/static/app.js
 msgid "Asked the first time you navigate"
 msgstr "Waa lagu weydiin doonaa marka ugu horreysa ee aad jihayso"
+
+#: priv/static/app.js
+msgid "At least {min} characters"
+msgstr "Ugu yaraan {min} xaraf"
 
 #: priv/static/index.html
 msgid "Back"
@@ -132,6 +144,10 @@ msgstr "Marka hore jooji codsiga safarka"
 #: priv/static/app.js
 msgid "Cancel your ride request first."
 msgstr "Marka hore jooji codsiga safarka."
+
+#: priv/static/app.js
+msgid "Cash"
+msgstr "Lacag caddaan ah"
 
 #: priv/static/index.html
 msgid "Center on my location"
@@ -379,6 +395,10 @@ msgid "Finish your current ride first"
 msgstr "Marka hore dhammee safarka aad hadda ku jirto"
 
 #: priv/static/app.js
+msgid "Free"
+msgstr "Bilaash"
+
+#: priv/static/app.js
 msgid "GO OFFLINE"
 msgstr "KHADKA KA BAX"
 
@@ -444,6 +464,10 @@ msgstr "Hood Ride waxaa laga furay qalab kale"
 msgid "Hood Ride works on your phone"
 msgstr "Hood Ride wuxuu ku shaqeeyaa taleefankaaga"
 
+#: priv/static/app.js
+msgid "How riders can pay"
+msgstr "Sida rakaabku u bixin karaan"
+
 #: priv/static/index.html
 msgid "I agree"
 msgstr "Waan ogolahay"
@@ -451,6 +475,10 @@ msgstr "Waan ogolahay"
 #: priv/static/index.html
 msgid "I'm here"
 msgstr "Waan joogaa"
+
+#: priv/static/app.js
+msgid "Just the name — share links, handles and numbers in chat"
+msgstr "Magaca oo keliya — xiriirada, magacyada isticmaalaha iyo lambarrada ku wadaag sheekada"
 
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/index.html
 msgid "Language"
@@ -579,6 +607,10 @@ msgstr "Bogga lama helin"
 msgid "Page not found — Hood Ride"
 msgstr "Bogga lama helin — Hood Ride"
 
+#: priv/static/app.js, priv/static/index.html
+msgid "Payment I accept"
+msgstr "Lacag-bixinta aan aqbalo"
+
 #: priv/static/app.js
 msgid "Picking up {name} · tap 🧭 to navigate"
 msgstr "Waxaad soo qaadaysaa {name} · taabo 🧭 si aad u jihayso"
@@ -670,6 +702,14 @@ msgstr "Rakaabku kuma arki karaan. {why}"
 #: priv/static/app.js
 msgid "Riders look for it when you pick them up. Add it to go online."
 msgstr "Rakaabku way raadiyaan marka aad soo qaaddo. Ku dar si aad khadka u gasho."
+
+#: priv/static/app.js, priv/static/index.html
+msgid "Riders see these on your card"
+msgstr "Rakaabku waxay kuwan ku arkaan kaarkaaga"
+
+#: priv/static/app.js
+msgid "Riders see these on your card. Add one to go online."
+msgstr "Rakaabku waxay kuwan ku arkaan kaarkaaga. Ku dar hal si aad online u noqoto."
 
 #: priv/static/app.js, priv/static/index.html
 msgid "Riders see this so they can find you"
@@ -797,9 +837,17 @@ msgstr "Waa goor dambe — codsiga waa la laabtay"
 msgid "Too long — shorten your message to send"
 msgstr "Fariintu aad bay u dheer tahay — gaabi fariintaada si aad u dirto"
 
+#: priv/static/app.js
+msgid "Too long — {max} characters at most"
+msgstr "Aad bay u dheer tahay — ugu badnaan {max} xaraf"
+
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/app.js
 msgid "Try again"
 msgstr "Isku day mar kale"
+
+#: priv/static/index.html
+msgid "Type how riders can pay"
+msgstr "Qor sida rakaabku u bixin karaan"
 
 #: priv/static/index.html
 msgid "Type {word} to confirm"
@@ -1161,6 +1209,10 @@ msgstr "{distance} u jira"
 msgctxt "car description, no color"
 msgid "{make} {model}"
 msgstr "{make} {model}"
+
+#: priv/static/app.js
+msgid "{max} at most"
+msgstr "Ugu badnaan {max}"
 
 #: priv/static/browse.js
 msgid "{name} ended the chat"

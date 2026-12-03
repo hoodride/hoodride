@@ -22,6 +22,10 @@ msgid "Accepting…"
 msgstr "Aceptando…"
 
 #: priv/static/app.js
+msgid "Add at least one"
+msgstr "Añade al menos uno"
+
+#: priv/static/app.js
 msgid "Add it before you drive"
 msgstr "Agrégalo antes de manejar"
 
@@ -30,8 +34,16 @@ msgid "Add your car"
 msgstr "Agrega tu auto"
 
 #: priv/static/app.js
+msgid "Already added"
+msgstr "Ya está añadido"
+
+#: priv/static/app.js
 msgid "Asked the first time you navigate"
 msgstr "Se te pregunta la primera vez que navegas"
+
+#: priv/static/app.js
+msgid "At least {min} characters"
+msgstr "Al menos {min} caracteres"
 
 #: priv/static/index.html
 msgid "Back"
@@ -132,6 +144,10 @@ msgstr "Primero cancela tu solicitud de viaje"
 #: priv/static/app.js
 msgid "Cancel your ride request first."
 msgstr "Primero cancela tu solicitud de viaje."
+
+#: priv/static/app.js
+msgid "Cash"
+msgstr "Efectivo"
 
 #: priv/static/index.html
 msgid "Center on my location"
@@ -379,6 +395,10 @@ msgid "Finish your current ride first"
 msgstr "Primero termina tu viaje actual"
 
 #: priv/static/app.js
+msgid "Free"
+msgstr "Gratis"
+
+#: priv/static/app.js
 msgid "GO OFFLINE"
 msgstr "DESCONECTARSE"
 
@@ -444,6 +464,10 @@ msgstr "Hood Ride se abrió en otro dispositivo"
 msgid "Hood Ride works on your phone"
 msgstr "Hood Ride funciona en tu teléfono"
 
+#: priv/static/app.js
+msgid "How riders can pay"
+msgstr "Cómo pueden pagar los pasajeros"
+
 #: priv/static/index.html
 msgid "I agree"
 msgstr "Acepto"
@@ -451,6 +475,10 @@ msgstr "Acepto"
 #: priv/static/index.html
 msgid "I'm here"
 msgstr "Ya llegué"
+
+#: priv/static/app.js
+msgid "Just the name — share links, handles and numbers in chat"
+msgstr "Solo el nombre: comparte enlaces, usuarios y números en el chat"
 
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/index.html
 msgid "Language"
@@ -579,6 +607,10 @@ msgstr "Página no encontrada"
 msgid "Page not found — Hood Ride"
 msgstr "Página no encontrada — Hood Ride"
 
+#: priv/static/app.js, priv/static/index.html
+msgid "Payment I accept"
+msgstr "Pagos que acepto"
+
 #: priv/static/app.js
 msgid "Picking up {name} · tap 🧭 to navigate"
 msgstr "Recogiendo a {name} · toca 🧭 para navegar"
@@ -670,6 +702,14 @@ msgstr "Los pasajeros no te ven. {why}"
 #: priv/static/app.js
 msgid "Riders look for it when you pick them up. Add it to go online."
 msgstr "Los pasajeros lo buscan cuando los recoges. Agrégalo para conectarte."
+
+#: priv/static/app.js, priv/static/index.html
+msgid "Riders see these on your card"
+msgstr "Los pasajeros ven esto en tu tarjeta"
+
+#: priv/static/app.js
+msgid "Riders see these on your card. Add one to go online."
+msgstr "Los pasajeros ven esto en tu tarjeta. Añade uno para conectarte."
 
 #: priv/static/app.js, priv/static/index.html
 msgid "Riders see this so they can find you"
@@ -797,9 +837,17 @@ msgstr "Demasiado tarde: la solicitud fue retirada"
 msgid "Too long — shorten your message to send"
 msgstr "Mensaje demasiado largo: acorta tu mensaje para enviarlo"
 
+#: priv/static/app.js
+msgid "Too long — {max} characters at most"
+msgstr "Demasiado largo: {max} caracteres como máximo"
+
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/app.js
 msgid "Try again"
 msgstr "Reintentar"
+
+#: priv/static/index.html
+msgid "Type how riders can pay"
+msgstr "Escribe cómo pueden pagar los pasajeros"
 
 #: priv/static/index.html
 msgid "Type {word} to confirm"
@@ -1168,6 +1216,10 @@ msgstr "a {distance}"
 msgctxt "car description, no color"
 msgid "{make} {model}"
 msgstr "{make} {model}"
+
+#: priv/static/app.js
+msgid "{max} at most"
+msgstr "{max} como máximo"
 
 #: priv/static/browse.js
 msgid "{name} ended the chat"

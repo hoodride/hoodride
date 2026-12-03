@@ -60,6 +60,7 @@
     ["icons.js", "HoodIcons"],
     ["avatar.js", "HoodAvatar"],
     ["msgcount.js", "HoodMsgCount"],
+    ["payments.js", "HoodPayments"],
     ["chatlist.js", "HoodChatList"],
     ["chatmerge.js", "HoodChatMerge"],
     ["chatscroll.js", "HoodChatScroll"],

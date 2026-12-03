@@ -22,6 +22,10 @@ msgid "Accepting…"
 msgstr "Đang nhận…"
 
 #: priv/static/app.js
+msgid "Add at least one"
+msgstr "Thêm ít nhất một"
+
+#: priv/static/app.js
 msgid "Add it before you drive"
 msgstr "Hãy thêm xe trước khi lái"
 
@@ -30,8 +34,16 @@ msgid "Add your car"
 msgstr "Thêm xe của bạn"
 
 #: priv/static/app.js
+msgid "Already added"
+msgstr "Đã thêm rồi"
+
+#: priv/static/app.js
 msgid "Asked the first time you navigate"
 msgstr "Sẽ được hỏi vào lần đầu bạn chỉ đường"
+
+#: priv/static/app.js
+msgid "At least {min} characters"
+msgstr "Ít nhất {min} ký tự"
 
 #: priv/static/index.html
 msgid "Back"
@@ -132,6 +144,10 @@ msgstr "Hãy hủy yêu cầu chuyến đi trước"
 #: priv/static/app.js
 msgid "Cancel your ride request first."
 msgstr "Hãy hủy yêu cầu chuyến đi trước."
+
+#: priv/static/app.js
+msgid "Cash"
+msgstr "Tiền mặt"
 
 #: priv/static/index.html
 msgid "Center on my location"
@@ -379,6 +395,10 @@ msgid "Finish your current ride first"
 msgstr "Hãy hoàn tất chuyến đi hiện tại trước"
 
 #: priv/static/app.js
+msgid "Free"
+msgstr "Miễn phí"
+
+#: priv/static/app.js
 msgid "GO OFFLINE"
 msgstr "TẮT NHẬN CHUYẾN"
 
@@ -444,6 +464,10 @@ msgstr "Hood Ride đã được mở trên thiết bị khác"
 msgid "Hood Ride works on your phone"
 msgstr "Hood Ride dùng trên điện thoại của bạn"
 
+#: priv/static/app.js
+msgid "How riders can pay"
+msgstr "Cách hành khách có thể trả tiền"
+
 #: priv/static/index.html
 msgid "I agree"
 msgstr "Tôi đồng ý"
@@ -451,6 +475,10 @@ msgstr "Tôi đồng ý"
 #: priv/static/index.html
 msgid "I'm here"
 msgstr "Tôi đến rồi"
+
+#: priv/static/app.js
+msgid "Just the name — share links, handles and numbers in chat"
+msgstr "Chỉ ghi tên — gửi liên kết, tên người dùng và số điện thoại trong trò chuyện"
 
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/index.html
 msgid "Language"
@@ -579,6 +607,10 @@ msgstr "Không tìm thấy trang"
 msgid "Page not found — Hood Ride"
 msgstr "Không tìm thấy trang — Hood Ride"
 
+#: priv/static/app.js, priv/static/index.html
+msgid "Payment I accept"
+msgstr "Cách thanh toán tôi nhận"
+
 #: priv/static/app.js
 msgid "Picking up {name} · tap 🧭 to navigate"
 msgstr "Đang đón {name} · nhấn 🧭 để chỉ đường"
@@ -670,6 +702,14 @@ msgstr "Hành khách không thấy bạn. {why}"
 #: priv/static/app.js
 msgid "Riders look for it when you pick them up. Add it to go online."
 msgstr "Hành khách sẽ tìm xe này khi bạn đến đón. Hãy thêm xe để bật nhận chuyến."
+
+#: priv/static/app.js, priv/static/index.html
+msgid "Riders see these on your card"
+msgstr "Hành khách thấy những mục này trên thẻ của bạn"
+
+#: priv/static/app.js
+msgid "Riders see these on your card. Add one to go online."
+msgstr "Hành khách thấy những mục này trên thẻ của bạn. Thêm một mục để trực tuyến."
 
 #: priv/static/app.js, priv/static/index.html
 msgid "Riders see this so they can find you"
@@ -797,9 +837,17 @@ msgstr "Quá muộn — yêu cầu đã bị rút lại"
 msgid "Too long — shorten your message to send"
 msgstr "Tin nhắn quá dài — hãy rút ngắn tin nhắn để gửi"
 
+#: priv/static/app.js
+msgid "Too long — {max} characters at most"
+msgstr "Quá dài — tối đa {max} ký tự"
+
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/app.js
 msgid "Try again"
 msgstr "Thử lại"
+
+#: priv/static/index.html
+msgid "Type how riders can pay"
+msgstr "Nhập cách hành khách có thể trả tiền"
 
 #: priv/static/index.html
 msgid "Type {word} to confirm"
@@ -1154,6 +1202,10 @@ msgstr "cách {distance}"
 msgctxt "car description, no color"
 msgid "{make} {model}"
 msgstr "{make} {model}"
+
+#: priv/static/app.js
+msgid "{max} at most"
+msgstr "Tối đa {max}"
 
 #: priv/static/browse.js
 msgid "{name} ended the chat"

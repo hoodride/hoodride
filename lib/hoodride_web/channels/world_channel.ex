@@ -94,7 +94,13 @@ defmodule HoodrideWeb.WorldChannel do
   # 4: store and forward (chat 4b): the app confirms each message ("got"),
   #    and says so on its user channel's join ({"v": 4}) — an older one
   #    has what's pushed to it counted delivered (UserChannel handle_out).
-  @protocol 4
+  #    (That shim is gone, 2026-12-01.)
+  # 5: "Payment I accept" (owner, 2026-12-02): going online needs a way to
+  #    pay; an app that knows says so on its user channel's join ({"v": 5}).
+  #    An older page, open across the deploy, can't ask for them: it goes
+  #    online with just the car, as before, for ONE release (UserChannel
+  #    driver_update) — then that goes too.
+  @protocol 5
   def protocol, do: @protocol
 
   # a socket that lost the session is refused first (HoodrideWeb.SessionGate);
@@ -331,7 +337,9 @@ defmodule HoodrideWeb.WorldChannel do
       name: u.name,
       photo: u.photo,
       car: Hoodride.Accounts.car_label(u),
-      car_parts: Hoodride.Accounts.car_parts(u)
+      car_parts: Hoodride.Accounts.car_parts(u),
+      # how riders can pay (owner, 2026-12-02): where the car goes, only
+      payments: Hoodride.Accounts.payments(u)
     }
 
   defp revealed(u, _role), do: %{id: u.id, name: u.name, photo: u.photo}

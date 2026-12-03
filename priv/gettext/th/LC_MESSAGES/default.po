@@ -22,6 +22,10 @@ msgid "Accepting…"
 msgstr "กำลังรับ…"
 
 #: priv/static/app.js
+msgid "Add at least one"
+msgstr "เพิ่มอย่างน้อยหนึ่งรายการ"
+
+#: priv/static/app.js
 msgid "Add it before you drive"
 msgstr "เพิ่มข้อมูลรถก่อนขับ"
 
@@ -30,8 +34,16 @@ msgid "Add your car"
 msgstr "เพิ่มรถของคุณ"
 
 #: priv/static/app.js
+msgid "Already added"
+msgstr "เพิ่มแล้ว"
+
+#: priv/static/app.js
 msgid "Asked the first time you navigate"
 msgstr "ระบบจะถามในครั้งแรกที่คุณนำทาง"
+
+#: priv/static/app.js
+msgid "At least {min} characters"
+msgstr "อย่างน้อย {min} ตัวอักษร"
 
 #: priv/static/index.html
 msgid "Back"
@@ -132,6 +144,10 @@ msgstr "ยกเลิกคำขอเรียกรถก่อน"
 #: priv/static/app.js
 msgid "Cancel your ride request first."
 msgstr "โปรดยกเลิกคำขอเรียกรถก่อน"
+
+#: priv/static/app.js
+msgid "Cash"
+msgstr "เงินสด"
 
 #: priv/static/index.html
 msgid "Center on my location"
@@ -379,6 +395,10 @@ msgid "Finish your current ride first"
 msgstr "จบการเดินทางปัจจุบันก่อน"
 
 #: priv/static/app.js
+msgid "Free"
+msgstr "ฟรี"
+
+#: priv/static/app.js
 msgid "GO OFFLINE"
 msgstr "ออฟไลน์"
 
@@ -444,6 +464,10 @@ msgstr "Hood Ride ถูกเปิดในอุปกรณ์อื่น"
 msgid "Hood Ride works on your phone"
 msgstr "Hood Ride ใช้งานบนโทรศัพท์ของคุณ"
 
+#: priv/static/app.js
+msgid "How riders can pay"
+msgstr "ผู้โดยสารจ่ายได้อย่างไร"
+
 #: priv/static/index.html
 msgid "I agree"
 msgstr "ฉันยอมรับ"
@@ -451,6 +475,10 @@ msgstr "ฉันยอมรับ"
 #: priv/static/index.html
 msgid "I'm here"
 msgstr "ฉันมาถึงแล้ว"
+
+#: priv/static/app.js
+msgid "Just the name — share links, handles and numbers in chat"
+msgstr "ใส่แค่ชื่อ — ส่งลิงก์ ชื่อผู้ใช้ และเบอร์ในแชท"
 
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/index.html
 msgid "Language"
@@ -579,6 +607,10 @@ msgstr "ไม่พบหน้านี้"
 msgid "Page not found — Hood Ride"
 msgstr "ไม่พบหน้านี้ — Hood Ride"
 
+#: priv/static/app.js, priv/static/index.html
+msgid "Payment I accept"
+msgstr "การชำระเงินที่ฉันรับ"
+
 #: priv/static/app.js
 msgid "Picking up {name} · tap 🧭 to navigate"
 msgstr "กำลังไปรับ {name} · แตะ 🧭 เพื่อนำทาง"
@@ -670,6 +702,14 @@ msgstr "ผู้โดยสารมองไม่เห็นคุณ {why}
 #: priv/static/app.js
 msgid "Riders look for it when you pick them up. Add it to go online."
 msgstr "ผู้โดยสารจะมองหารถคันนี้ตอนคุณไปรับ เพิ่มข้อมูลรถเพื่อออนไลน์"
+
+#: priv/static/app.js, priv/static/index.html
+msgid "Riders see these on your card"
+msgstr "ผู้โดยสารเห็นข้อมูลนี้ในการ์ดของคุณ"
+
+#: priv/static/app.js
+msgid "Riders see these on your card. Add one to go online."
+msgstr "ผู้โดยสารเห็นข้อมูลนี้ในการ์ดของคุณ เพิ่มหนึ่งรายการเพื่อออนไลน์"
 
 #: priv/static/app.js, priv/static/index.html
 msgid "Riders see this so they can find you"
@@ -797,9 +837,17 @@ msgstr "ช้าไปแล้ว คำขอถูกถอนแล้ว"
 msgid "Too long — shorten your message to send"
 msgstr "ข้อความยาวเกินไป โปรดทำให้ข้อความสั้นลงเพื่อส่ง"
 
+#: priv/static/app.js
+msgid "Too long — {max} characters at most"
+msgstr "ยาวเกินไป — ไม่เกิน {max} ตัวอักษร"
+
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/app.js
 msgid "Try again"
 msgstr "ลองอีกครั้ง"
+
+#: priv/static/index.html
+msgid "Type how riders can pay"
+msgstr "พิมพ์ว่าผู้โดยสารจ่ายได้อย่างไร"
 
 #: priv/static/index.html
 msgid "Type {word} to confirm"
@@ -1154,6 +1202,10 @@ msgstr "ห่างออกไป {distance}"
 msgctxt "car description, no color"
 msgid "{make} {model}"
 msgstr "{make} {model}"
+
+#: priv/static/app.js
+msgid "{max} at most"
+msgstr "ไม่เกิน {max}"
 
 #: priv/static/browse.js
 msgid "{name} ended the chat"

@@ -42,11 +42,22 @@ export async function onMapOnServer(p) {
 }
 
 // a driver with a car, online (the browser's location is the home block)
+// How riders can pay, saved straight to the server (POST /api/payments):
+// going online needs them as it needs the car (owner, 2026-12-02)
+export async function savePayments(p, payments = ["Cash"]) {
+  const paid = await p.eval(
+    `fetch("/api/payments", {method: "POST", headers: {"content-type": "application/json"}, body: ${JSON.stringify(JSON.stringify({ payments }))}}).then(r => r.ok)`
+  );
+  check(paid, `${p.name}: payment methods saved`);
+}
+
 export async function goOnline(p, car = { color: "Blue", make: "Toyota", model: "Prius" }) {
   const saved = await p.eval(
     `fetch("/api/car", {method: "POST", headers: {"content-type": "application/json"}, body: ${q(JSON.stringify(car))}}).then(r => r.ok)`
   );
   check(saved, `${p.name}: car saved`);
+  // …and how riders can pay: going online needs both (owner, 2026-12-02)
+  await savePayments(p);
   // a fresh page reads the car again (state.myCar)
   await p.open();
   if ((await p.eval("state.mode")) !== "driver") await p.click("btn-mode");

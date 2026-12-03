@@ -62,6 +62,7 @@ defmodule HoodrideWeb.Router do
     post "/terms/accept", AuthController, :accept_terms
     post "/account/delete", AuthController, :delete_account
     post "/car", CarController, :update
+    post "/payments", CarController, :payments
     post "/dev_login", AuthController, :dev_login
   end
 

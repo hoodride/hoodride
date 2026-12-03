@@ -2548,6 +2548,72 @@ model, plate; Uber paints the map car in its colour; rider safety advice:
   saving goes online (on the map); the second Go online asks nothing;
   Settings shows and edits it; a right-to-left override sent as a JSON
   escape is refused (400).
+* (The "server doesn't check" above is old: since step 5 the server refuses
+  a car update with `no_car` — `Accounts.ready_to_drive?/1`, kept on the
+  connection once true.)
+
+## Payment I accept (owner 2026-12-02, BUILT)
+
+How riders can pay a driver: **tags, as on YouTube** — typed, Enter or a
+comma makes a bubble with ✕, Backspace in the empty box takes the last one
+off. Hood Ride never handles money; it's a note riders read before asking.
+
+* **Rules (server, `Hoodride.Payments`; the app's `payments.js` checks the
+  same at once — one shared fixture, `test/fixtures/payment_tags.json`):**
+  1 to **5** tags; each tidied as a name is (hidden characters and
+  direction tricks dropped, NFC, spaces squeezed), then **2 to 24 counted
+  as X counts** (the chat's own counter, `Hoodride.MsgCount`: CJK and emoji
+  2 — "Transferência bancária" is 22, "微信支付" 8) plus a **96-byte**
+  backstop; no two alike, capitals ignored. **Names only:** links (a
+  scheme, `www.`, a `word.word` domain), emails and @handles, `$cashtags`
+  and phone numbers (5+ digits, any script) are refused — every rider who
+  taps the car reads them; a handle goes in chat once a ride's agreed. All
+  limits in `Hoodride.Limits` (`payment_tags_max` …); a JS test reads them
+  from there.
+* **Offered: only "Free" and "Cash"** (translated), as tappable chips —
+  owner: no brand names, a driver's country is unknown (Venmo means
+  nothing in Kenya). Anything else is typed. "Free" for neighbors giving
+  lifts; combinable ("Free" + "Cash" reads as "tips welcome").
+* **Required to go online, as the car is:** Go online → the car form if
+  none, then this one ("How riders can pay" / "Save & go online"); the
+  server refuses a driver update with `no_payment` (after `no_car`). Saved
+  payments can't become empty (an empty list is refused), so a yes stays
+  yes, as the car's.
+* **One release only — pages from before (owner, 2026-12-02):** a page open
+  across the deploy runs the old app, which can't ask for payment methods;
+  refused, it would show "online" with no car on the map. So today's app
+  joins with protocol **5** (`{"v": 5}`) and only such a page is asked; an
+  older one (4, or none) goes online with the car alone, as before, until
+  it reloads (the protocol bump offers "Update available"). Riders just see
+  no payment bubbles on it meanwhile. **To remove next release**
+  (`UserChannel.ready_to_drive/2`'s `:knows_payments`).
+* **Told honestly:** a "no_payment" refusal (the app thought it had some)
+  takes the app offline and opens the form — never "online" with no car.
+* **Stored** as a JSON list on the user row (`users.payments`, an add-only
+  migration); `POST /api/payments` (JSON only, its one field); read with the
+  car (`GET /api/car` → `{car, payments}`). Deleted with the account.
+* **Who sees them: wherever the car goes, riders only** — the card
+  (`reveal`), the ride (`ride_started`), /api/state's ride and open
+  request. Shown as bubbles under the car on the card, exactly as typed
+  (never translated). Other drivers never get them.
+* **Privacy page (owner-approved wording, 51 languages, effective
+  2026-12-02):** the riders row adds "and the ways you take payment … and
+  know how to pay … Other drivers don't see them. Hood Ride doesn't handle
+  payments or ask for payment details: you and your riders settle up
+  yourselves"; the account row adds "your car and the ways you take payment
+  if you drive" (the car was missing there too).
+* **Icon:** 🪙 coin (Fluent Emoji, MIT, as the others) — owner: not a
+  dollar sign, a driver's country is unknown.
+* Design guidance followed (2026-12-02 research): chips 2+ characters,
+  the limit shown before it's reached ("2/5"), a refused tag keeps its text
+  with the reason, 44 px taps (Visa, Red Hat, Material, Semrush, Discourse's
+  20-character default — 24 here for other languages' longer words).
+* Tests: PaymentsTest (rules, the shared fixture), PaymentsApiTest (save,
+  refusals, the gate, who sees them), payments.test.mjs (the same fixture,
+  limits read from limits.ex); journey `payments` (Go online asks after the
+  car, + Cash, a link refused, comma, duplicate, Backspace, ✕, saved and
+  online, the rider's card shows them, 5/5 hides the box, none refused —
+  proven by breaking the go-online ask and the card).
 
 ## Chat list
 

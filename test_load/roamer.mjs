@@ -31,6 +31,12 @@ async function main() {
     headers: { "content-type": "application/json", cookie },
     body: JSON.stringify({ color: "Blue", make: "Toyota", model: "Camry" }),
   });
+  // …and a way riders can pay: going online needs both (owner, 2026-12-02)
+  await fetch(`${BASE}/api/payments`, {
+    method: "POST",
+    headers: { "content-type": "application/json", cookie },
+    body: JSON.stringify({ payments: ["Cash"] }),
+  });
   const me = (await (await fetch(`${BASE}/api/me`, { headers: { cookie } })).json()).user;
   const token = (await (await fetch(`${BASE}/api/socket_token`, { headers: { cookie } })).json())
     .token;

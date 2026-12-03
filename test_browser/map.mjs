@@ -2,7 +2,7 @@
 // tap lists them by name; zoomed out, cars become counts; the map opens
 // where you left it.
 import { journey, step, check, HOME } from "./cdp.mjs";
-import { goOnline, sees, showsCar, pinPulse, noPulse, holdAnswers, letAnswersGo, dropAndWait, restoreAndWait } from "./app.mjs";
+import { goOnline, sees, showsCar, pinPulse, noPulse, holdAnswers, letAnswersGo, dropAndWait, restoreAndWait, savePayments } from "./app.mjs";
 
 // in the page: is the 📍 on this button pulsing (past its 1 s delay)?
 const PULSING = `(id) => { const i = document.querySelector("#" + id + ' img[data-emoji="\u{1F4CD}"]'); const a = i ? i.getAnimations().filter((x) => x.animationName === "seeking") : []; return a.length > 0 && a[0].effect.getComputedTiming().progress !== null; }`;
@@ -233,6 +233,7 @@ await journey("map: a pile, zoomed-out counts, where the map opens", async (brow
     await zed.eval(`fetch("/api/car", {method: "POST", headers: {"content-type": "application/json"}, body: ${JSON.stringify(JSON.stringify({ color: "Red", make: "Honda", model: "Fit" }))}}).then(r => r.ok)`),
     "Zed's car saved"
   );
+  await savePayments(zed);
   await zed.open();
   if ((await zed.eval("state.mode")) !== "driver") await zed.click("btn-mode");
   await zed.waitFor(`state.mode === "driver" && state.myCar !== undefined`, "driver mode, car known");

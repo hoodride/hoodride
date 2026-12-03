@@ -22,6 +22,10 @@ msgid "Accepting…"
 msgstr "Hyväksytään…"
 
 #: priv/static/app.js
+msgid "Add at least one"
+msgstr "Lisää vähintään yksi"
+
+#: priv/static/app.js
 msgid "Add it before you drive"
 msgstr "Lisää se ennen kuin ajat"
 
@@ -30,8 +34,16 @@ msgid "Add your car"
 msgstr "Lisää autosi"
 
 #: priv/static/app.js
+msgid "Already added"
+msgstr "Jo lisätty"
+
+#: priv/static/app.js
 msgid "Asked the first time you navigate"
 msgstr "Kysytään, kun navigoit ensimmäisen kerran"
+
+#: priv/static/app.js
+msgid "At least {min} characters"
+msgstr "Vähintään {min} merkkiä"
 
 #: priv/static/index.html
 msgid "Back"
@@ -132,6 +144,10 @@ msgstr "Peru ensin kyytipyyntösi"
 #: priv/static/app.js
 msgid "Cancel your ride request first."
 msgstr "Peru ensin kyytipyyntösi."
+
+#: priv/static/app.js
+msgid "Cash"
+msgstr "Käteinen"
 
 #: priv/static/index.html
 msgid "Center on my location"
@@ -379,6 +395,10 @@ msgid "Finish your current ride first"
 msgstr "Lopeta ensin nykyinen kyytisi"
 
 #: priv/static/app.js
+msgid "Free"
+msgstr "Ilmainen"
+
+#: priv/static/app.js
 msgid "GO OFFLINE"
 msgstr "POIS LINJOILTA"
 
@@ -444,6 +464,10 @@ msgstr "Hood Ride avattiin toisella laitteella"
 msgid "Hood Ride works on your phone"
 msgstr "Hood Ride toimii puhelimessasi"
 
+#: priv/static/app.js
+msgid "How riders can pay"
+msgstr "Miten matkustajat voivat maksaa"
+
 #: priv/static/index.html
 msgid "I agree"
 msgstr "Hyväksyn"
@@ -451,6 +475,10 @@ msgstr "Hyväksyn"
 #: priv/static/index.html
 msgid "I'm here"
 msgstr "Olen täällä"
+
+#: priv/static/app.js
+msgid "Just the name — share links, handles and numbers in chat"
+msgstr "Vain nimi – jaa linkit, käyttäjänimet ja numerot chatissa"
 
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/index.html
 msgid "Language"
@@ -579,6 +607,10 @@ msgstr "Sivua ei löytynyt"
 msgid "Page not found — Hood Ride"
 msgstr "Sivua ei löytynyt — Hood Ride"
 
+#: priv/static/app.js, priv/static/index.html
+msgid "Payment I accept"
+msgstr "Hyväksymäni maksutavat"
+
 #: priv/static/app.js
 msgid "Picking up {name} · tap 🧭 to navigate"
 msgstr "Noudetaan: {name} · navigoi napauttamalla 🧭"
@@ -670,6 +702,14 @@ msgstr "Matkustajat eivät näe sinua. {why}"
 #: priv/static/app.js
 msgid "Riders look for it when you pick them up. Add it to go online."
 msgstr "Matkustajat etsivät sitä, kun noudat heidät. Lisää se, niin pääset linjoille."
+
+#: priv/static/app.js, priv/static/index.html
+msgid "Riders see these on your card"
+msgstr "Matkustajat näkevät nämä kortillasi"
+
+#: priv/static/app.js
+msgid "Riders see these on your card. Add one to go online."
+msgstr "Matkustajat näkevät nämä kortillasi. Lisää yksi, niin voit mennä linjoille."
 
 #: priv/static/app.js, priv/static/index.html
 msgid "Riders see this so they can find you"
@@ -797,9 +837,17 @@ msgstr "Liian myöhään: pyyntö peruttiin"
 msgid "Too long — shorten your message to send"
 msgstr "Viesti on liian pitkä: lyhennä viestiä, jotta voit lähettää sen"
 
+#: priv/static/app.js
+msgid "Too long — {max} characters at most"
+msgstr "Liian pitkä – enintään {max} merkkiä"
+
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/app.js
 msgid "Try again"
 msgstr "Yritä uudelleen"
+
+#: priv/static/index.html
+msgid "Type how riders can pay"
+msgstr "Kirjoita, miten matkustajat voivat maksaa"
 
 #: priv/static/index.html
 msgid "Type {word} to confirm"
@@ -1161,6 +1209,10 @@ msgstr "{distance} päässä"
 msgctxt "car description, no color"
 msgid "{make} {model}"
 msgstr "{make} {model}"
+
+#: priv/static/app.js
+msgid "{max} at most"
+msgstr "Enintään {max}"
 
 #: priv/static/browse.js
 msgid "{name} ended the chat"

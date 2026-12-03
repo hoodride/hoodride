@@ -24,7 +24,6 @@ defmodule HoodrideWeb.BlocksEnforcedTest do
 
   @spot "892a1072c67ffff"
   @cell "882a1072c7fffff"
-  @car %{"color" => "Blue", "make" => "Toyota", "model" => "Camry"}
 
   setup do
     :ok = Ecto.Adapters.SQL.Sandbox.checkout(Hoodride.Repo)
@@ -43,7 +42,7 @@ defmodule HoodrideWeb.BlocksEnforcedTest do
 
   defp driver!(key) do
     u = user!(key)
-    {:ok, _} = Hoodride.Accounts.set_car(u.id, @car)
+    :ok = Hoodride.TestHelpers.give_car(u.id)
     u
   end
 

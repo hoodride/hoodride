@@ -9,7 +9,7 @@ defmodule HoodrideWeb.IconsTest do
   use ExUnit.Case, async: true
 
   @static Path.expand("../../priv/static", __DIR__)
-  @icons ~w(hand.svg pin.svg compass.svg chat.svg hand-avatar.svg person.svg)
+  @icons ~w(hand.svg pin.svg compass.svg chat.svg hand-avatar.svg person.svg coin.svg)
   @emoji ["✋", "\u{1F4CD}", "\u{1F9ED}", "\u{1F4AC}"]
 
   test "the pictures: SVG, nothing that runs, nothing fetched from elsewhere" do

@@ -1,0 +1,187 @@
+{
+  "_about": "A driver's payment tags (owner, 2026-12-02): each case one tag, checked after the tags before it. `ok`: the tag as kept (tidied); `problem`: why it's refused. Read by test/hoodride/payments_test.exs AND test_js/payments.test.mjs — the server and the app must agree.",
+  "cases": [
+    {
+      "tag": "Cash",
+      "ok": "Cash"
+    },
+    {
+      "tag": "  Cash   App  ",
+      "ok": "Cash App"
+    },
+    {
+      "tag": "Ca​sh",
+      "ok": "Cash"
+    },
+    {
+      "tag": "Free",
+      "ok": "Free"
+    },
+    {
+      "tag": "M-Pesa",
+      "ok": "M-Pesa"
+    },
+    {
+      "tag": "Pix",
+      "ok": "Pix"
+    },
+    {
+      "tag": "UPI",
+      "ok": "UPI"
+    },
+    {
+      "tag": "Transferência bancária",
+      "ok": "Transferência bancária"
+    },
+    {
+      "tag": "微信支付",
+      "ok": "微信支付"
+    },
+    {
+      "tag": "Cash 💵",
+      "ok": "Cash 💵"
+    },
+    {
+      "tag": "Tips welcome 2",
+      "ok": "Tips welcome 2"
+    },
+    {
+      "tag": "St. Mary card",
+      "ok": "St. Mary card"
+    },
+    {
+      "tag": "abcdefghijklmnopqrstuvwx",
+      "ok": "abcdefghijklmnopqrstuvwx"
+    },
+    {
+      "tag": "支付宝支付宝支付宝支付宝",
+      "ok": "支付宝支付宝支付宝支付宝"
+    },
+    {
+      "tag": "C",
+      "problem": "short"
+    },
+    {
+      "tag": "",
+      "problem": "short"
+    },
+    {
+      "tag": "   ",
+      "problem": "short"
+    },
+    {
+      "tag": "​​",
+      "problem": "short"
+    },
+    {
+      "tag": "abcdefghijklmnopqrstuvwxy",
+      "problem": "long"
+    },
+    {
+      "tag": "支付宝支付宝支付宝支付宝支",
+      "problem": "long"
+    },
+    {
+      "tag": "👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦",
+      "problem": "long"
+    },
+    {
+      "tag": "venmo.com/jake",
+      "problem": "contact"
+    },
+    {
+      "tag": "paypal.me/jake",
+      "problem": "contact"
+    },
+    {
+      "tag": "Cash.App",
+      "problem": "contact"
+    },
+    {
+      "tag": "www.cashapp",
+      "problem": "contact"
+    },
+    {
+      "tag": "https://x.y",
+      "problem": "contact"
+    },
+    {
+      "tag": "jake@gmail.com",
+      "problem": "contact"
+    },
+    {
+      "tag": "@jake",
+      "problem": "contact"
+    },
+    {
+      "tag": "$jake123",
+      "problem": "contact"
+    },
+    {
+      "tag": "555-123-4567",
+      "problem": "contact"
+    },
+    {
+      "tag": "Call 5551234",
+      "problem": "contact"
+    },
+    {
+      "tag": "٥٥٥١٢٣٤",
+      "problem": "contact"
+    },
+    {
+      "tag": "venmo．com",
+      "problem": "contact"
+    },
+    {
+      "tag": "name＠x",
+      "problem": "contact"
+    },
+    {
+      "tag": "＄cashtag",
+      "problem": "contact"
+    },
+    {
+      "tag": "venmo․com",
+      "problem": "contact"
+    },
+    {
+      "tag": "venmo.️com",
+      "problem": "contact"
+    },
+    {
+      "tag": "https:/️/x",
+      "problem": "contact"
+    },
+    {
+      "tag": "①②③④⑤",
+      "problem": "contact"
+    },
+    {
+      "tag": "Cash 💵️",
+      "ok": "Cash 💵️"
+    },
+    {
+      "tag": "cash",
+      "before": [
+        "Cash"
+      ],
+      "problem": "duplicate"
+    },
+    {
+      "tag": " CASH ",
+      "before": [
+        "Venmo",
+        "cash"
+      ],
+      "problem": "duplicate"
+    },
+    {
+      "tag": "Cash App",
+      "before": [
+        "Cash"
+      ],
+      "ok": "Cash App"
+    }
+  ]
+}
