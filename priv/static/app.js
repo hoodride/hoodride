@@ -369,11 +369,12 @@ function allDrafts() {
 }
 
 // ===== Mock peers (demo) =====
+// (payments: as real drivers would write them — owner, 2026-12-03)
 const DRIVER_SEEDS = [
-  { name: "DeShawn", car: HoodCar.describe({ color: "Gray", make: "Honda", model: "Civic" }), emoji: "😎", bg: "#4a90d9" },
-  { name: "Maria", car: HoodCar.describe({ color: "Red", make: "Toyota", model: "Corolla" }), emoji: "😊", bg: "#d94a8c" },
-  { name: "Tony", car: HoodCar.describe({ color: "Black", make: "Ford", model: "F-150" }), emoji: "🧢", bg: "#50b86c" },
-  { name: "Keisha", car: HoodCar.describe({ color: "White", make: "Nissan", model: "Altima" }), emoji: "💛", bg: "#b08ae0" },
+  { name: "DeShawn", car: HoodCar.describe({ color: "Gray", make: "Honda", model: "Civic" }), payments: ["Cash", "Venmo"], emoji: "😎", bg: "#4a90d9" },
+  { name: "Maria", car: HoodCar.describe({ color: "Red", make: "Toyota", model: "Corolla" }), payments: ["Cash", "Cash App", "Zelle"], emoji: "😊", bg: "#d94a8c" },
+  { name: "Tony", car: HoodCar.describe({ color: "Black", make: "Ford", model: "F-150" }), payments: ["Cash"], emoji: "🧢", bg: "#50b86c" },
+  { name: "Keisha", car: HoodCar.describe({ color: "White", make: "Nissan", model: "Altima" }), payments: ["Cash", "Venmo", "Cash App"], emoji: "💛", bg: "#b08ae0" },
 ];
 const HAND_RIDER = { name: "Jaylen", emoji: "🙋", bg: "#e0a030" };
 const REQUEST_RIDER = { name: "Aaliyah", emoji: "💃", bg: "#d9534a" };

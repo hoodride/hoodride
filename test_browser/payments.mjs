@@ -3,7 +3,7 @@
 // Backspace in the empty box takes the last off), 1 to 5, names only;
 // offered just "Free" and "Cash". Needed to go online, as the car is —
 // asked right after it. Riders see them on the driver's card.
-import { journey, step, check, server } from "./cdp.mjs";
+import { journey, step, check, server, BASE } from "./cdp.mjs";
 import { sees } from "./app.mjs";
 
 const chips = (p) => p.eval(`[...document.querySelectorAll("#pay-chips .pay-tag > span")].map((e) => e.textContent)`);
@@ -152,5 +152,23 @@ await journey("payments: a driver's payment methods — tags, needed to go onlin
   await dan.waitFor(`paySheetOpen()`, "asked how riders can pay", 15000);
   await dan.waitFor(`!state.online`, "not online");
 
-  check(dan.errors.length === 0 && rita.errors.length === 0, "no page errors", [...dan.errors, ...rita.errors]);
+  // (owner, 2026-12-03) the demo's pretend drivers take payment as real ones
+  // would write it — someone trying the demo sees the feature on a card
+  step("the demo: a pretend driver's card shows how riders can pay");
+  const dee = await browser.visitor("BT-PayDemo");
+  await dee.goto(`${BASE}/?demo`);
+  await dee.waitFor(`typeof DEMO !== "undefined" && DEMO && !!map && drivers.length === 4`, "the demo's pretend drivers", 15000);
+  const demoPays = await dee.eval(`drivers.map((d) => d.name + ": " + d.payments.join(", "))`);
+  check(
+    JSON.stringify(demoPays) ===
+      JSON.stringify(["DeShawn: Cash, Venmo", "Maria: Cash, Cash App, Zelle", "Tony: Cash", "Keisha: Cash, Venmo, Cash App"]),
+    "each with their own",
+    demoPays
+  );
+  await dee.eval(`(openPeerCard(drivers[1]), true)`);
+  await dee.waitFor(`!document.getElementById("peer-pay").classList.contains("hidden")`, "payment methods on Maria's card");
+  const demoCard = await dee.eval(`[...document.querySelectorAll("#peer-pay .pay-tag")].map((e) => e.textContent)`);
+  check(JSON.stringify(demoCard) === JSON.stringify(["Cash", "Cash App", "Zelle"]), "as on her card", demoCard);
+
+  check(dan.errors.length === 0 && rita.errors.length === 0 && dee.errors.length === 0, "no page errors", [...dan.errors, ...rita.errors, ...dee.errors]);
 });
