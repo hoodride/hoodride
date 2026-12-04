@@ -34,6 +34,10 @@ msgstr ""
 msgid "Add your car"
 msgstr ""
 
+#: priv/static/index.html
+msgid "Add your phone number?"
+msgstr ""
+
 #: priv/static/app.js
 msgid "Already added"
 msgstr ""
@@ -757,6 +761,10 @@ msgid "Riders see this so they can find you"
 msgstr ""
 
 #: priv/static/index.html
+msgid "Riders who leave something in your car can call you. It's sent only to the people you ride with, and never shown on your card."
+msgstr ""
+
+#: priv/static/index.html
 msgid "Rides from your neighborhood"
 msgstr ""
 
@@ -832,6 +840,10 @@ msgstr ""
 #: priv/static/car.js
 msgctxt "car color, describing a car"
 msgid "Silver"
+msgstr ""
+
+#: priv/static/index.html
+msgid "Skip"
 msgstr ""
 
 #: priv/static/index.html

@@ -37,6 +37,10 @@ msgstr "Hãy thêm xe trước khi lái"
 msgid "Add your car"
 msgstr "Thêm xe của bạn"
 
+#: priv/static/index.html
+msgid "Add your phone number?"
+msgstr "Thêm số điện thoại của bạn?"
+
 #: priv/static/app.js
 msgid "Already added"
 msgstr "Đã thêm rồi"
@@ -760,6 +764,10 @@ msgid "Riders see this so they can find you"
 msgstr "Hành khách sẽ thấy thông tin này để tìm bạn"
 
 #: priv/static/index.html
+msgid "Riders who leave something in your car can call you. It's sent only to the people you ride with, and never shown on your card."
+msgstr "Hành khách bỏ quên đồ trên xe bạn có thể gọi cho bạn. Số chỉ được gửi cho người đi cùng bạn, và không bao giờ hiện trên thẻ của bạn."
+
+#: priv/static/index.html
 msgid "Rides from your neighborhood"
 msgstr "Đi chung xe với hàng xóm"
 
@@ -836,6 +844,10 @@ msgstr "Bạc"
 msgctxt "car color, describing a car"
 msgid "Silver"
 msgstr "bạc"
+
+#: priv/static/index.html
+msgid "Skip"
+msgstr "Bỏ qua"
 
 #: priv/static/index.html
 msgid "Source code on GitHub"

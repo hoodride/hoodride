@@ -37,6 +37,10 @@ msgstr "운전하기 전에 추가하세요"
 msgid "Add your car"
 msgstr "차량 추가"
 
+#: priv/static/index.html
+msgid "Add your phone number?"
+msgstr "전화번호를 추가할까요?"
+
 #: priv/static/app.js
 msgid "Already added"
 msgstr "이미 추가했어요"
@@ -760,6 +764,10 @@ msgid "Riders see this so they can find you"
 msgstr "탑승자가 나를 찾을 수 있도록 표시돼요"
 
 #: priv/static/index.html
+msgid "Riders who leave something in your car can call you. It's sent only to the people you ride with, and never shown on your card."
+msgstr "차에 물건을 두고 내린 탑승자가 전화할 수 있어요. 함께 타는 사람에게만 전송되며, 카드에는 절대 표시되지 않아요."
+
+#: priv/static/index.html
 msgid "Rides from your neighborhood"
 msgstr "우리 동네 이웃과 함께 타요"
 
@@ -836,6 +844,10 @@ msgstr "은색"
 msgctxt "car color, describing a car"
 msgid "Silver"
 msgstr "은색"
+
+#: priv/static/index.html
+msgid "Skip"
+msgstr "건너뛰기"
 
 #: priv/static/index.html
 msgid "Source code on GitHub"

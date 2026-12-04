@@ -37,6 +37,10 @@ msgstr "Add meg, mielőtt vezetsz"
 msgid "Add your car"
 msgstr "Add meg az autódat"
 
+#: priv/static/index.html
+msgid "Add your phone number?"
+msgstr "Megadod a telefonszámodat?"
+
 #: priv/static/app.js
 msgid "Already added"
 msgstr "Már hozzáadtad"
@@ -760,6 +764,10 @@ msgid "Riders see this so they can find you"
 msgstr "Az utasok ezt látják, hogy megtaláljanak"
 
 #: priv/static/index.html
+msgid "Riders who leave something in your car can call you. It's sent only to the people you ride with, and never shown on your card."
+msgstr "Az utasok, akik valamit az autódban felejtenek, felhívhatnak. Csak azoknak küldjük el, akikkel utazol, és soha nem jelenik meg a kártyádon."
+
+#: priv/static/index.html
 msgid "Rides from your neighborhood"
 msgstr "Fuvarok a környékedről"
 
@@ -836,6 +844,10 @@ msgstr "Ezüst"
 msgctxt "car color, describing a car"
 msgid "Silver"
 msgstr "ezüst"
+
+#: priv/static/index.html
+msgid "Skip"
+msgstr "Kihagyás"
 
 #: priv/static/index.html
 msgid "Source code on GitHub"

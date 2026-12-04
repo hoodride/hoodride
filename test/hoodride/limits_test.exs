@@ -138,7 +138,9 @@ defmodule Hoodride.LimitsTest do
 
   test "a phone number: the app's check is the server's (tripstore.js)" do
     assert File.read!("priv/static/tripstore.js") =~ "const MAX_CHARS = #{Limits.phone_chars()};"
-    assert File.read!("priv/static/tripstore.js") =~ "const MIN_DIGITS = #{Limits.phone_digits_min()};"
+
+    assert File.read!("priv/static/tripstore.js") =~
+             "const MIN_DIGITS = #{Limits.phone_digits_min()};"
   end
 
   test "the app's error reports: the same caps (errors.js)" do

@@ -343,6 +343,28 @@ function page(cdp, sessionId, name, browserContextId) {
       const before = loads;
       await send("Page.navigate", { url });
       await p.waitForLoad(before);
+      await p.phoneAsked();
+    },
+    // a driver's one-time "Add your phone number?" (owner, 2026-12-03) is
+    // answered already for every test person — it pops up at the first Go
+    // online, over what the journey looks at. phoneask.mjs takes it back
+    // (askPhoneAgain) to test it. The demo keeps it on the page: set again
+    // at every load
+    async phoneAsked() {
+      await p
+        .eval(`(() => {
+          if (typeof DEMO !== "undefined" && DEMO && typeof demoPhoneAsked !== "undefined") demoPhoneAsked = true;
+          if (typeof state !== "undefined" && state.realUser) localStorage.setItem("hoodride_phoneasked_" + state.realUser.id, "1");
+          return true;
+        })()`)
+        .catch(() => {});
+    },
+    async askPhoneAgain() {
+      await p.eval(`(() => {
+        if (typeof DEMO !== "undefined" && DEMO) demoPhoneAsked = false;
+        else localStorage.removeItem("hoodride_phoneasked_" + state.realUser.id);
+        return true;
+      })()`);
     },
     // a phone-sized view (CSS pixels, drawn at `scale`) — for the README's
     // picture (test_browser/screenshot.mjs)
@@ -556,6 +578,7 @@ function page(cdp, sessionId, name, browserContextId) {
       const before = loads;
       await send("Page.reload", {});
       await p.waitForLoad(before);
+      await p.phoneAsked();
     },
     async waitForLoad(before) {
       const until = Date.now() + 15000;
@@ -597,6 +620,8 @@ function page(cdp, sessionId, name, browserContextId) {
         `fetch("/api/dev_login", {method: "POST", headers: {"content-type": "application/json"}, body: JSON.stringify({name: ${JSON.stringify(name)}})}).then(r => r.ok)`
       );
       check(ok, `${name}: dev sign-in`);
+      // (the one-time number ask answered for this account: phoneAsked)
+      await p.eval(`fetch("/api/me").then((r) => r.json()).then((b) => (localStorage.setItem("hoodride_phoneasked_" + b.user.id, "1"), true))`);
       // a new account: the Terms first ("I agree"), then the map
       await p.goto(`${BASE}/`);
       await p.waitFor(
@@ -622,6 +647,7 @@ function page(cdp, sessionId, name, browserContextId) {
       if (!(await p.eval(`fetch(document.querySelector("link[href^=\\"styles.css\\"]").href).then((r) => r.headers.get("x-minified") === "1")`)))
         throw new Error(`${name}: styles.css isn't the minified one`);
       await p.waitFor(`typeof liveNow === "function" && liveNow() && !!state.realUser`, "the app connected", 15000);
+      await p.phoneAsked();
     },
     // this person's account id
     id: () => p.eval("state.realUser.id"),

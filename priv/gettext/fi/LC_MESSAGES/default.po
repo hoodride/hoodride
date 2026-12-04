@@ -37,6 +37,10 @@ msgstr "Lisää se ennen kuin ajat"
 msgid "Add your car"
 msgstr "Lisää autosi"
 
+#: priv/static/index.html
+msgid "Add your phone number?"
+msgstr "Lisätäänkö puhelinnumerosi?"
+
 #: priv/static/app.js
 msgid "Already added"
 msgstr "Jo lisätty"
@@ -760,6 +764,10 @@ msgid "Riders see this so they can find you"
 msgstr "Matkustajat näkevät tämän, jotta he löytävät sinut"
 
 #: priv/static/index.html
+msgid "Riders who leave something in your car can call you. It's sent only to the people you ride with, and never shown on your card."
+msgstr "Matkustajat, jotka unohtavat jotain autoosi, voivat soittaa sinulle. Se lähetetään vain niille, joiden kanssa matkustat, eikä sitä koskaan näytetä kortillasi."
+
+#: priv/static/index.html
 msgid "Rides from your neighborhood"
 msgstr "Kyytejä naapureilta"
 
@@ -836,6 +844,10 @@ msgstr "Hopea"
 msgctxt "car color, describing a car"
 msgid "Silver"
 msgstr "hopeanvärinen"
+
+#: priv/static/index.html
+msgid "Skip"
+msgstr "Ohita"
 
 #: priv/static/index.html
 msgid "Source code on GitHub"

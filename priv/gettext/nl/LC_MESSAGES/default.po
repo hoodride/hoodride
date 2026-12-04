@@ -37,6 +37,10 @@ msgstr "Voeg hem toe voordat je gaat rijden"
 msgid "Add your car"
 msgstr "Voeg je auto toe"
 
+#: priv/static/index.html
+msgid "Add your phone number?"
+msgstr "Je telefoonnummer toevoegen?"
+
 #: priv/static/app.js
 msgid "Already added"
 msgstr "Al toegevoegd"
@@ -760,6 +764,10 @@ msgid "Riders see this so they can find you"
 msgstr "Passagiers zien dit zodat ze je kunnen vinden"
 
 #: priv/static/index.html
+msgid "Riders who leave something in your car can call you. It's sent only to the people you ride with, and never shown on your card."
+msgstr "Passagiers die iets in je auto laten liggen, kunnen je bellen. Het wordt alleen gestuurd naar wie met je meerijdt, en nooit op je kaart getoond."
+
+#: priv/static/index.html
 msgid "Rides from your neighborhood"
 msgstr "Ritjes met je buren"
 
@@ -836,6 +844,10 @@ msgstr "Zilver"
 msgctxt "car color, describing a car"
 msgid "Silver"
 msgstr "zilverkleurige"
+
+#: priv/static/index.html
+msgid "Skip"
+msgstr "Overslaan"
 
 #: priv/static/index.html
 msgid "Source code on GitHub"

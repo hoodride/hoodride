@@ -37,6 +37,10 @@ msgstr "Додайте її, перш ніж підвозити"
 msgid "Add your car"
 msgstr "Додайте машину"
 
+#: priv/static/index.html
+msgid "Add your phone number?"
+msgstr "Додати ваш номер телефону?"
+
 #: priv/static/app.js
 msgid "Already added"
 msgstr "Уже додано"
@@ -760,6 +764,10 @@ msgid "Riders see this so they can find you"
 msgstr "Це бачать пасажири, щоб знайти вас"
 
 #: priv/static/index.html
+msgid "Riders who leave something in your car can call you. It's sent only to the people you ride with, and never shown on your card."
+msgstr "Пасажири, які щось забудуть у вашому авто, зможуть вам зателефонувати. Він надсилається лише тим, з ким ви їдете, і ніколи не показується у вашій картці."
+
+#: priv/static/index.html
 msgid "Rides from your neighborhood"
 msgstr "Поїздки з сусідами"
 
@@ -836,6 +844,10 @@ msgstr "Сріблястий"
 msgctxt "car color, describing a car"
 msgid "Silver"
 msgstr "сріблястий"
+
+#: priv/static/index.html
+msgid "Skip"
+msgstr "Пропустити"
 
 #: priv/static/index.html
 msgid "Source code on GitHub"

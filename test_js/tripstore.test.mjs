@@ -153,3 +153,23 @@ test("cleanPhone: invisible formatting marks around a pasted number are taken ou
   assert.equal(S.cleanPhone("\u202D+1 (555) 010-2000\u202C"), "+1 (555) 010-2000");
   assert.equal(S.cleanPhone("\u200E555 010 2000"), "555 010 2000");
 });
+
+// (owner, 2026-12-03) drivers are asked for their number once, after their
+// first Go online — Add or Skip, remembered per account on this phone,
+// gone with the rest at sign-out
+test("asked for the number: remembered per account, wiped at sign-out", () => {
+  const s = memory();
+  assert.equal(S.askedPhone(s, 1), false);
+  S.markAskedPhone(s, 1);
+  assert.equal(S.askedPhone(s, 1), true);
+  assert.equal(S.askedPhone(s, 2), false, "another account's isn't yours");
+  S.forgetAccount(s, 1);
+  assert.equal(S.askedPhone(s, 1), false);
+  S.markAskedPhone(s, 3);
+  S.forgetAll(s);
+  assert.equal(S.askedPhone(s, 3), false);
+  // storage blocked: never asked as far as it knows — and nothing breaks
+  const bad = { getItem() { throw new Error("blocked"); }, setItem() { throw new Error("blocked"); }, removeItem() {}, key: () => null, length: 0 };
+  assert.equal(S.askedPhone(bad, 1), false);
+  S.markAskedPhone(bad, 1);
+});

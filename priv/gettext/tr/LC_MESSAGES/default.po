@@ -37,6 +37,10 @@ msgstr "Sürücü olmadan önce aracını ekle"
 msgid "Add your car"
 msgstr "Aracını ekle"
 
+#: priv/static/index.html
+msgid "Add your phone number?"
+msgstr "Telefon numaranı eklemek ister misin?"
+
 #: priv/static/app.js
 msgid "Already added"
 msgstr "Zaten eklendi"
@@ -760,6 +764,10 @@ msgid "Riders see this so they can find you"
 msgstr "Yolcular seni bulabilmek için bunu görür"
 
 #: priv/static/index.html
+msgid "Riders who leave something in your car can call you. It's sent only to the people you ride with, and never shown on your card."
+msgstr "Arabanda bir şey unutan yolcular seni arayabilir. Yalnızca birlikte yolculuk ettiğin kişilere gönderilir ve kartında asla görünmez."
+
+#: priv/static/index.html
 msgid "Rides from your neighborhood"
 msgstr "Mahallenden yolculuklar"
 
@@ -836,6 +844,10 @@ msgstr "Gümüş"
 msgctxt "car color, describing a car"
 msgid "Silver"
 msgstr "gümüş"
+
+#: priv/static/index.html
+msgid "Skip"
+msgstr "Atla"
 
 #: priv/static/index.html
 msgid "Source code on GitHub"

@@ -331,6 +331,16 @@
       <button id="phone-cancel" class="btn btn-small" type="button" data-t>Cancel</button>
     </form>
 
+    <!-- a driver's first Go online (owner, 2026-12-03): asked once for their
+         number — optional, Skip remembered (HoodTripStore.askedPhone) -->
+    <div id="phoneask-backdrop" class="car-backdrop hidden"></div>
+    <div id="phoneask-sheet" class="car-sheet hidden" role="dialog" aria-modal="true" aria-labelledby="phoneask-title">
+      <h2 id="phoneask-title" tabindex="-1" data-t>Add your phone number?</h2>
+      <p class="muted" data-t>Riders who leave something in your car can call you. It's sent only to the people you ride with, and never shown on your card.</p>
+      <button id="phoneask-add" class="btn btn-primary" type="button" data-t>Add</button>
+      <button id="phoneask-skip" class="btn btn-small" type="button" data-t>Skip</button>
+    </div>
+
     <!-- "Trips": newest first, kept on this phone until you sign out -->
     <div id="trips-backdrop" class="car-backdrop hidden"></div>
     <div id="trips-sheet" class="car-sheet hidden" role="dialog" aria-modal="true" aria-labelledby="trips-title">

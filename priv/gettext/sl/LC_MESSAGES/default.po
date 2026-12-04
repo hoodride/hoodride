@@ -37,6 +37,10 @@ msgstr "Dodaj ga, preden začneš voziti"
 msgid "Add your car"
 msgstr "Dodaj svoj avto"
 
+#: priv/static/index.html
+msgid "Add your phone number?"
+msgstr "Dodaš svojo telefonsko številko?"
+
 #: priv/static/app.js
 msgid "Already added"
 msgstr "Že dodano"
@@ -760,6 +764,10 @@ msgid "Riders see this so they can find you"
 msgstr "Sopotniki to vidijo, da te lažje najdejo"
 
 #: priv/static/index.html
+msgid "Riders who leave something in your car can call you. It's sent only to the people you ride with, and never shown on your card."
+msgstr "Potniki, ki v tvojem avtu kaj pozabijo, te bodo lahko poklicali. Pošlje se samo tistim, s katerimi se pelješ, in nikoli ni prikazana na tvoji kartici."
+
+#: priv/static/index.html
 msgid "Rides from your neighborhood"
 msgstr "Prevozi s sosedi"
 
@@ -836,6 +844,10 @@ msgstr "Srebrn"
 msgctxt "car color, describing a car"
 msgid "Silver"
 msgstr "srebrni"
+
+#: priv/static/index.html
+msgid "Skip"
+msgstr "Preskoči"
 
 #: priv/static/index.html
 msgid "Source code on GitHub"

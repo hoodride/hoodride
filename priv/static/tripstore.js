@@ -19,6 +19,8 @@
 })(typeof self !== "undefined" ? self : this, function () {
   const TRIPS = "hoodride_trips_";
   const PHONE = "hoodride_myphone_";
+  // a driver asked for their number once (Add or Skip), per account
+  const ASKED = "hoodride_phoneasked_";
   const MAX = 1000;
   // what a number may look like (owner, 2026-12-03): digits, a leading +,
   // spaces ( ) - . — at least 4 digits (Niue's landlines are 4), no digit
@@ -70,6 +72,22 @@
     } catch (_) {
       return false;
     }
+  }
+
+  // asked already, on this phone (storage blocked: as if never asked)
+  function askedPhone(storage, userId) {
+    if (!storage || userId == null) return false;
+    try {
+      return storage.getItem(ASKED + userId) === "1";
+    } catch (_) {
+      return false;
+    }
+  }
+  function markAskedPhone(storage, userId) {
+    if (!storage || userId == null) return;
+    try {
+      storage.setItem(ASKED + userId, "1");
+    } catch (_) {}
   }
 
   const str = (v, max) => (typeof v === "string" && v.length <= max ? v : null);
@@ -163,7 +181,7 @@
   function drop(storage, userId) {
     if (!storage) return;
     try {
-      [...keysWith(storage, TRIPS, userId), ...keysWith(storage, PHONE, userId)].forEach((k) => storage.removeItem(k));
+      [TRIPS, PHONE, ASKED].flatMap((prefix) => keysWith(storage, prefix, userId)).forEach((k) => storage.removeItem(k));
     } catch (_) {}
   }
 
@@ -178,5 +196,5 @@
     drop(storage, null);
   }
 
-  return { MAX, cleanPhone, telHref, readPhone, savePhone, read, update, forgetAccount, forgetAll };
+  return { MAX, cleanPhone, telHref, readPhone, savePhone, askedPhone, markAskedPhone, read, update, forgetAccount, forgetAll };
 });

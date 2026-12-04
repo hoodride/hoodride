@@ -37,6 +37,10 @@ msgstr "Adaug-o înainte să conduci"
 msgid "Add your car"
 msgstr "Adaugă-ți mașina"
 
+#: priv/static/index.html
+msgid "Add your phone number?"
+msgstr "Adaugi numărul tău de telefon?"
+
 #: priv/static/app.js
 msgid "Already added"
 msgstr "Deja adăugat"
@@ -760,6 +764,10 @@ msgid "Riders see this so they can find you"
 msgstr "Pasagerii văd asta ca să te găsească"
 
 #: priv/static/index.html
+msgid "Riders who leave something in your car can call you. It's sent only to the people you ride with, and never shown on your card."
+msgstr "Pasagerii care uită ceva în mașina ta te vor putea suna. E trimis doar persoanelor cu care mergi și nu apare niciodată pe cardul tău."
+
+#: priv/static/index.html
 msgid "Rides from your neighborhood"
 msgstr "Curse cu vecinii tăi"
 
@@ -836,6 +844,10 @@ msgstr "Argintie"
 msgctxt "car color, describing a car"
 msgid "Silver"
 msgstr "argintiu"
+
+#: priv/static/index.html
+msgid "Skip"
+msgstr "Omite"
 
 #: priv/static/index.html
 msgid "Source code on GitHub"

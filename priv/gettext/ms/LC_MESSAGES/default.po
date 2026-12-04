@@ -37,6 +37,10 @@ msgstr "Tambahkannya sebelum anda memandu"
 msgid "Add your car"
 msgstr "Tambah kereta anda"
 
+#: priv/static/index.html
+msgid "Add your phone number?"
+msgstr "Tambah nombor telefon anda?"
+
 #: priv/static/app.js
 msgid "Already added"
 msgstr "Sudah ditambah"
@@ -760,6 +764,10 @@ msgid "Riders see this so they can find you"
 msgstr "Penumpang melihat ini supaya mereka dapat mencari anda"
 
 #: priv/static/index.html
+msgid "Riders who leave something in your car can call you. It's sent only to the people you ride with, and never shown on your card."
+msgstr "Penumpang yang tertinggal barang dalam kereta anda boleh menelefon anda. Ia hanya dihantar kepada orang yang menumpang bersama anda, dan tidak pernah ditunjukkan pada kad anda."
+
+#: priv/static/index.html
 msgid "Rides from your neighborhood"
 msgstr "Tumpangan daripada kejiranan anda"
 
@@ -836,6 +844,10 @@ msgstr "Perak"
 msgctxt "car color, describing a car"
 msgid "Silver"
 msgstr "perak"
+
+#: priv/static/index.html
+msgid "Skip"
+msgstr "Langkau"
 
 #: priv/static/index.html
 msgid "Source code on GitHub"

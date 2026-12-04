@@ -37,6 +37,10 @@ msgstr "Ku dar ka hor intaadan wadin"
 msgid "Add your car"
 msgstr "Ku dar baabuurkaaga"
 
+#: priv/static/index.html
+msgid "Add your phone number?"
+msgstr "Ma ku daraysaa lambarka taleefankaaga?"
+
 #: priv/static/app.js
 msgid "Already added"
 msgstr "Horey ayaa loo daray"
@@ -760,6 +764,10 @@ msgid "Riders see this so they can find you"
 msgstr "Rakaabku way arkaan tan si ay kuu helaan"
 
 #: priv/static/index.html
+msgid "Riders who leave something in your car can call you. It's sent only to the people you ride with, and never shown on your card."
+msgstr "Rakaabka wax ku illoobay gaarigaaga ayaa ku soo wici kara. Waxaa loo diraa oo keliya dadka aad la safarto, weligeedna kaarkaaga kuma muuqato."
+
+#: priv/static/index.html
 msgid "Rides from your neighborhood"
 msgstr "Safarro xaafaddaada ah"
 
@@ -836,6 +844,10 @@ msgstr "Qalin"
 msgctxt "car color, describing a car"
 msgid "Silver"
 msgstr "qalin ah"
+
+#: priv/static/index.html
+msgid "Skip"
+msgstr "Ka bood"
 
 #: priv/static/index.html
 msgid "Source code on GitHub"

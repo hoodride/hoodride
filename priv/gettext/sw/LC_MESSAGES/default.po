@@ -37,6 +37,10 @@ msgstr "Liongeze kabla ya kuendesha"
 msgid "Add your car"
 msgstr "Ongeza gari lako"
 
+#: priv/static/index.html
+msgid "Add your phone number?"
+msgstr "Ungependa kuongeza namba yako ya simu?"
+
 #: priv/static/app.js
 msgid "Already added"
 msgstr "Tayari imeongezwa"
@@ -760,6 +764,10 @@ msgid "Riders see this so they can find you"
 msgstr "Abiria wanaona hii ili waweze kukupata"
 
 #: priv/static/index.html
+msgid "Riders who leave something in your car can call you. It's sent only to the people you ride with, and never shown on your card."
+msgstr "Abiria watakaosahau kitu kwenye gari lako wataweza kukupigia. Hutumwa kwa watu unaosafiri nao pekee, na haionyeshwi kamwe kwenye kadi yako."
+
+#: priv/static/index.html
 msgid "Rides from your neighborhood"
 msgstr "Safari kutoka mtaani kwako"
 
@@ -836,6 +844,10 @@ msgstr "Fedha"
 msgctxt "car color, describing a car"
 msgid "Silver"
 msgstr "ya fedha"
+
+#: priv/static/index.html
+msgid "Skip"
+msgstr "Ruka"
 
 #: priv/static/index.html
 msgid "Source code on GitHub"

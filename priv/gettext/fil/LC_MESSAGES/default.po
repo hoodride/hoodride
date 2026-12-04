@@ -37,6 +37,10 @@ msgstr "Idagdag ito bago ka magmaneho"
 msgid "Add your car"
 msgstr "Idagdag ang kotse mo"
 
+#: priv/static/index.html
+msgid "Add your phone number?"
+msgstr "Idagdag ang numero ng phone mo?"
+
 #: priv/static/app.js
 msgid "Already added"
 msgstr "Naidagdag na"
@@ -760,6 +764,10 @@ msgid "Riders see this so they can find you"
 msgstr "Nakikita ito ng mga pasahero para mahanap ka nila"
 
 #: priv/static/index.html
+msgid "Riders who leave something in your car can call you. It's sent only to the people you ride with, and never shown on your card."
+msgstr "Matatawagan ka ng mga pasaherong may naiwan sa kotse mo. Ipinapadala lang ito sa mga kasama mo sa biyahe, at hindi kailanman ipinapakita sa card mo."
+
+#: priv/static/index.html
 msgid "Rides from your neighborhood"
 msgstr "Mga sakay mula sa kapitbahayan mo"
 
@@ -836,6 +844,10 @@ msgstr "Pilak"
 msgctxt "car color, describing a car"
 msgid "Silver"
 msgstr "pilak"
+
+#: priv/static/index.html
+msgid "Skip"
+msgstr "Laktawan"
 
 #: priv/static/index.html
 msgid "Source code on GitHub"

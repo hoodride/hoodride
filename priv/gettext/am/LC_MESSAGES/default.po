@@ -37,6 +37,10 @@ msgstr "ከማሽከርከርዎ በፊት ያክሉት"
 msgid "Add your car"
 msgstr "መኪናዎን ያክሉ"
 
+#: priv/static/index.html
+msgid "Add your phone number?"
+msgstr "ስልክ ቁጥርዎን ያክላሉ?"
+
 #: priv/static/app.js
 msgid "Already added"
 msgstr "አስቀድሞ ታክሏል"
@@ -760,6 +764,10 @@ msgid "Riders see this so they can find you"
 msgstr "ተሳፋሪዎች እርስዎን እንዲያገኙ ይህን ያያሉ"
 
 #: priv/static/index.html
+msgid "Riders who leave something in your car can call you. It's sent only to the people you ride with, and never shown on your card."
+msgstr "በመኪናዎ ውስጥ የሆነ ነገር የሚረሱ ተሳፋሪዎች ሊደውሉልዎ ይችላሉ። የሚላከው አብረውት ለሚጓዙት ሰዎች ብቻ ነው፤ በካርድዎ ላይ በጭራሽ አይታይም።"
+
+#: priv/static/index.html
 msgid "Rides from your neighborhood"
 msgstr "የሰፈርዎ ጉዞዎች"
 
@@ -836,6 +844,10 @@ msgstr "ብርማ"
 msgctxt "car color, describing a car"
 msgid "Silver"
 msgstr "ብርማ"
+
+#: priv/static/index.html
+msgid "Skip"
+msgstr "ዝለል"
 
 #: priv/static/index.html
 msgid "Source code on GitHub"

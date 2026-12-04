@@ -91,7 +91,11 @@ defmodule HoodrideWeb.RidePhoneTest do
 
   # (owner, 2026-12-03) at least 4 digits (Niue's landlines), no digit
   # maximum (a number with its 00 / 011 exit code), at most 32 characters
-  test "short island numbers and long ones with an exit code are passed on", %{rider: r, driver: d, ride_id: id} do
+  test "short island numbers and long ones with an exit code are passed on", %{
+    rider: r,
+    driver: d,
+    ride_id: id
+  } do
     {:ok, _, rchan} = join(connect_as(r), "ride:#{id}", %{})
     {:ok, _, dchan} = join(connect_as(d), "ride:#{id}", %{})
 

@@ -37,6 +37,10 @@ msgstr "Ajoute l anvan ou kondui"
 msgid "Add your car"
 msgstr "Ajoute machin ou"
 
+#: priv/static/index.html
+msgid "Add your phone number?"
+msgstr "Ajoute nimewo telefòn ou?"
+
 #: priv/static/app.js
 msgid "Already added"
 msgstr "Li deja ajoute"
@@ -760,6 +764,10 @@ msgid "Riders see this so they can find you"
 msgstr "Pasaje yo wè sa pou yo ka jwenn ou"
 
 #: priv/static/index.html
+msgid "Riders who leave something in your car can call you. It's sent only to the people you ride with, and never shown on your card."
+msgstr "Pasaje ki bliye yon bagay nan machin ou ap ka rele w. Yo voye l sèlman bay moun w ap vwayaje avè yo, epi li pa janm parèt sou kat ou."
+
+#: priv/static/index.html
 msgid "Rides from your neighborhood"
 msgstr "Woulib nan katye ou"
 
@@ -836,6 +844,10 @@ msgstr "Ajan"
 msgctxt "car color, describing a car"
 msgid "Silver"
 msgstr "ajan"
+
+#: priv/static/index.html
+msgid "Skip"
+msgstr "Sote"
 
 #: priv/static/index.html
 msgid "Source code on GitHub"

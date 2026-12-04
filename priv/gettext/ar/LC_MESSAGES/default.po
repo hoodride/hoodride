@@ -37,6 +37,10 @@ msgstr "أضِفها قبل أن تبدأ القيادة"
 msgid "Add your car"
 msgstr "أضِف سيارتك"
 
+#: priv/static/index.html
+msgid "Add your phone number?"
+msgstr "هل تضيف رقم هاتفك؟"
+
 #: priv/static/app.js
 msgid "Already added"
 msgstr "مضافة بالفعل"
@@ -760,6 +764,10 @@ msgid "Riders see this so they can find you"
 msgstr "يراها الركاب ليتمكنوا من العثور عليك"
 
 #: priv/static/index.html
+msgid "Riders who leave something in your car can call you. It's sent only to the people you ride with, and never shown on your card."
+msgstr "يستطيع الركاب الذين ينسون شيئًا في سيارتك الاتصال بك. يُرسل فقط إلى من تركب معهم، ولا يظهر أبدًا على بطاقتك."
+
+#: priv/static/index.html
 msgid "Rides from your neighborhood"
 msgstr "توصيلات من حيّك"
 
@@ -836,6 +844,10 @@ msgstr "فضية"
 msgctxt "car color, describing a car"
 msgid "Silver"
 msgstr "فضية"
+
+#: priv/static/index.html
+msgid "Skip"
+msgstr "تخطٍّ"
 
 #: priv/static/index.html
 msgid "Source code on GitHub"

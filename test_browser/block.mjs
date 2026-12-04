@@ -60,6 +60,17 @@ await journey("block: blocked from the card — off each other's maps, the chat 
   await ann.click("blocked-close");
   await ann.eval(`closeSettings(), true`);
 
+  // every banner Bob sees from here: "Chat with BT-Ann ended" shows a few
+  // seconds — a busy machine's pause could fall across all of it between
+  // two looks (precommit 2026-12-03: failed once, never alone). Asked of
+  // the record; if it's ever missing there too, the app never said it
+  await bob.eval(`(() => {
+    window.__banners = [];
+    const b = document.getElementById("banner");
+    new MutationObserver(() => b.textContent && window.__banners.push(b.textContent)).observe(b, { childList: true, characterData: true, subtree: true });
+    return true;
+  })()`);
+
   step("Ann taps his car: 'Block' on the card — asked first, then done");
   await ann.eval(`(openMarkerCard(realPeersById.get(${bobId}), "driver"), true)`);
   await ann.waitFor(`!document.getElementById("peer-card").classList.contains("hidden") && !document.getElementById("peer-block").classList.contains("hidden")`, "the card, with Block");
@@ -76,7 +87,9 @@ await journey("block: blocked from the card — off each other's maps, the chat 
   check(!(await ann.eval(`chats.has(realPeersById.get(${bobId}))`)), "Ann: no chat with Bob");
   await bob.waitFor(`!chats.has(realPeersById.get(${annId}))`, "Bob: the chat closed");
   // a neutral line: not "blocked", and not "away" (Ann was here)
-  await bob.waitFor(`document.getElementById("banner").textContent === "Chat with BT-Ann ended"`, "Bob: 'Chat with BT-Ann ended'");
+  await bob.waitFor(`window.__banners.includes("Chat with BT-Ann ended")`, "Bob: 'Chat with BT-Ann ended'").catch(async (e) => {
+    throw new Error(`${e.message.split(" — last:")[0]} — banners seen: ${JSON.stringify(await bob.eval("window.__banners"))}`);
+  });
 
   step("Bob writing to Ann: the ordinary 'unavailable'");
   const reply = await bob.eval(`new Promise((ok) => userChannel.push("send_msg", { to: ${annId}, text: "hello?" }).receive("ok", () => ok("ok")).receive("error", (e) => ok(e.reason)).receive("timeout", () => ok("timeout")))`);

@@ -37,6 +37,10 @@ msgstr "Ntxiv ua ntej koj tsav tsheb"
 msgid "Add your car"
 msgstr "Ntxiv koj lub tsheb"
 
+#: priv/static/index.html
+msgid "Add your phone number?"
+msgstr "Ntxiv koj tus xov tooj?"
+
 #: priv/static/app.js
 msgid "Already added"
 msgstr "Twb ntxiv lawm"
@@ -760,6 +764,10 @@ msgid "Riders see this so they can find you"
 msgstr "Cov caij tsheb pom qhov no kom lawv nrhiav tau koj"
 
 #: priv/static/index.html
+msgid "Riders who leave something in your car can call you. It's sent only to the people you ride with, and never shown on your card."
+msgstr "Cov neeg caij tsheb uas tseg dab tsi hauv koj lub tsheb yuav hu tau rau koj. Nws tsuas xa rau cov neeg koj caij nrog xwb, thiab yeej tsis pom rau ntawm koj daim npav."
+
+#: priv/static/index.html
 msgid "Rides from your neighborhood"
 msgstr "Caij tsheb nrog neeg zej zog"
 
@@ -836,6 +844,10 @@ msgstr "Xim nyiaj"
 msgctxt "car color, describing a car"
 msgid "Silver"
 msgstr "xim nyiaj"
+
+#: priv/static/index.html
+msgid "Skip"
+msgstr "Hla"
 
 #: priv/static/index.html
 msgid "Source code on GitHub"

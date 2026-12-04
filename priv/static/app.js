@@ -1549,7 +1549,9 @@ function noteDemoTrip(peer, role) {
 function phoneSheetOpen() {
   return !$("phone-sheet").classList.contains("hidden");
 }
-function openPhoneSheet() {
+let phoneSheetOpener = null;
+function openPhoneSheet(opener = $("btn-phone")) {
+  phoneSheetOpener = opener;
   const p = myPhone();
   $("phone-input").value = p || "";
   $("phone-error").classList.add("hidden");
@@ -1561,7 +1563,7 @@ function openPhoneSheet() {
 function closePhoneSheet(e) {
   $("phone-sheet").classList.add("hidden");
   $("phone-backdrop").classList.add("hidden");
-  returnFocus($("btn-phone"), e);
+  returnFocus(phoneSheetOpener || $("btn-phone"), e);
 }
 function phoneError(msg) {
   $("phone-error").textContent = msg;
@@ -1587,9 +1589,53 @@ $("phone-remove").addEventListener("click", (e) => {
 $("phone-input").addEventListener("input", () => $("phone-error").classList.add("hidden"));
 $("phone-cancel").addEventListener("click", closePhoneSheet);
 $("phone-backdrop").addEventListener("click", closePhoneSheet);
-$("btn-phone").addEventListener("click", openPhoneSheet);
+$("btn-phone").addEventListener("click", () => openPhoneSheet());
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && phoneSheetOpen()) closePhoneSheet(e);
+});
+
+// ----- a driver's first Go online: asked once for their number (owner,
+// 2026-12-03 — optional; riders who leave something in the car can call).
+// Add opens the number form; Skip (or closing it) is remembered per
+// account on this phone; asked again after signing out. The demo: once
+// per page. Never over another form or in a ride. -----
+let demoPhoneAsked = false;
+// answered on this page — what a phone that keeps nothing (storage
+// blocked) still remembers until the page goes (review, 2026-12-03)
+let phoneAskedHere = false;
+function phoneAskOpen() {
+  return !$("phoneask-sheet").classList.contains("hidden");
+}
+function maybeAskDriverPhone() {
+  // (never over a form, a drawer, the chat or a card: it took the focus —
+  // and the keyboard — from a message being typed; asked next time)
+  if (myPhone() || state.ride || mapOutOfSight() || panelOpen()) return;
+  if (DEMO ? demoPhoneAsked : !state.realUser || phoneAskedHere || HoodTripStore.askedPhone(storageOrNull(), state.realUser.id)) return;
+  $("phoneask-backdrop").classList.remove("hidden");
+  $("phoneask-sheet").classList.remove("hidden");
+  $("phoneask-title").focus();
+}
+// offline again before it was answered (the server refused, or Go
+// offline): the question goes, unanswered — asked at the next Go online
+function dropPhoneAsk() {
+  if (!phoneAskOpen()) return;
+  $("phoneask-sheet").classList.add("hidden");
+  $("phoneask-backdrop").classList.add("hidden");
+}
+function answerPhoneAsk(e, add) {
+  phoneAskedHere = true;
+  if (DEMO) demoPhoneAsked = true;
+  else if (state.realUser) HoodTripStore.markAskedPhone(storageOrNull(), state.realUser.id);
+  $("phoneask-sheet").classList.add("hidden");
+  $("phoneask-backdrop").classList.add("hidden");
+  if (add) openPhoneSheet($("btn-online"));
+  else returnFocus($("btn-online"), e);
+}
+$("phoneask-add").addEventListener("click", (e) => answerPhoneAsk(e, true));
+$("phoneask-skip").addEventListener("click", (e) => answerPhoneAsk(e, false));
+$("phoneask-backdrop").addEventListener("click", (e) => answerPhoneAsk(e, false));
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && phoneAskOpen()) answerPhoneAsk(e, false);
 });
 
 // ----- "Trips" -----
@@ -2915,6 +2961,11 @@ function hydrate(st) {
     // so the seed never outlived it — one rule now.)
     lastGeoSent = null;
   }
+
+  // the re-read left you offline (the car taken off the map while the
+  // connection was down): a question about going online goes with it —
+  // asked at the next Go online (review, 2026-12-03)
+  if (!state.online) dropPhoneAsk();
 
   refreshControls();
   hydrated = true;
@@ -7337,7 +7388,7 @@ function mapOutOfSight() {
   // isn't back until it's gone
   if (shown("settings-sheet", true) || onScreen("settings-sheet") || document.getElementById("session-moved")) return true;
   // (the block dialogs too — asked first, the list: owner, 2026-11-15)
-  return ["car-sheet", "pay-sheet", "phone-sheet", "trips-sheet", "nav-sheet", "lang-sheet", "block-sheet", "blocked-sheet"].some((id) => shown(id, false));
+  return ["car-sheet", "pay-sheet", "phone-sheet", "phoneask-sheet", "trips-sheet", "nav-sheet", "lang-sheet", "block-sheet", "blocked-sheet"].some((id) => shown(id, false));
 }
 const NEAR_STEP = 0.5; // each step: half a zoom level wider (twice the ground)
 const NEAR_STEP_MS = 300; // each step's zoom: quick, the steps read as one move
@@ -7792,6 +7843,8 @@ function setOnline(on) {
   if (state.online) {
     setBanner(contextBanner());
     requestWakeLock();
+    // the first time: asked for a number riders can call (once)
+    maybeAskDriverPhone();
     // going on duty: centred on you, and the nearest ✋ found (findNearest
     // — the same as Need a ride's)
     findNearest(state.me);
@@ -7806,6 +7859,8 @@ function setOnline(on) {
   } else {
     stopFindNearest();
     setBanner(null);
+    // (a question about going online, over an offline map: gone)
+    dropPhoneAsk();
     // offline = unavailable: no dangling card to message/accept ghosts through
     closeMapOverlays();
     if (DEMO) {

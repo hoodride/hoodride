@@ -37,6 +37,10 @@ msgstr "ڈرائیو کرنے سے پہلے اسے شامل کریں"
 msgid "Add your car"
 msgstr "اپنی گاڑی شامل کریں"
 
+#: priv/static/index.html
+msgid "Add your phone number?"
+msgstr "اپنا فون نمبر شامل کریں؟"
+
 #: priv/static/app.js
 msgid "Already added"
 msgstr "پہلے ہی شامل ہے"
@@ -760,6 +764,10 @@ msgid "Riders see this so they can find you"
 msgstr "مسافر اسے دیکھتے ہیں تاکہ آپ کو ڈھونڈ سکیں"
 
 #: priv/static/index.html
+msgid "Riders who leave something in your car can call you. It's sent only to the people you ride with, and never shown on your card."
+msgstr "جو مسافر آپ کی گاڑی میں کچھ بھول جائیں، وہ آپ کو کال کر سکیں گے۔ یہ صرف آپ کے ہم سفروں کو بھیجا جاتا ہے، اور آپ کے کارڈ پر کبھی نہیں دکھایا جاتا۔"
+
+#: priv/static/index.html
 msgid "Rides from your neighborhood"
 msgstr "آپ کے محلے کی سواریاں"
 
@@ -836,6 +844,10 @@ msgstr "سلور"
 msgctxt "car color, describing a car"
 msgid "Silver"
 msgstr "سلور"
+
+#: priv/static/index.html
+msgid "Skip"
+msgstr "چھوڑیں"
 
 #: priv/static/index.html
 msgid "Source code on GitHub"

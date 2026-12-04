@@ -37,6 +37,10 @@ msgstr "Πρόσθεσέ το πριν οδηγήσεις"
 msgid "Add your car"
 msgstr "Πρόσθεσε το αυτοκίνητό σου"
 
+#: priv/static/index.html
+msgid "Add your phone number?"
+msgstr "Προσθήκη του αριθμού τηλεφώνου σου;"
+
 #: priv/static/app.js
 msgid "Already added"
 msgstr "Έχει ήδη προστεθεί"
@@ -760,6 +764,10 @@ msgid "Riders see this so they can find you"
 msgstr "Οι επιβάτες το βλέπουν για να σε βρουν"
 
 #: priv/static/index.html
+msgid "Riders who leave something in your car can call you. It's sent only to the people you ride with, and never shown on your card."
+msgstr "Οι επιβάτες που ξεχνούν κάτι στο αυτοκίνητό σου θα μπορούν να σε καλέσουν. Στέλνεται μόνο σε όσους ταξιδεύουν μαζί σου και δεν εμφανίζεται ποτέ στην κάρτα σου."
+
+#: priv/static/index.html
 msgid "Rides from your neighborhood"
 msgstr "Διαδρομές από τη γειτονιά σου"
 
@@ -836,6 +844,10 @@ msgstr "Ασημί"
 msgctxt "car color, describing a car"
 msgid "Silver"
 msgstr "ασημί"
+
+#: priv/static/index.html
+msgid "Skip"
+msgstr "Παράλειψη"
 
 #: priv/static/index.html
 msgid "Source code on GitHub"

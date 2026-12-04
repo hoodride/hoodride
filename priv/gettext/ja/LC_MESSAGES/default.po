@@ -37,6 +37,10 @@ msgstr "運転する前に追加してください"
 msgid "Add your car"
 msgstr "車を追加"
 
+#: priv/static/index.html
+msgid "Add your phone number?"
+msgstr "電話番号を登録しますか？"
+
 #: priv/static/app.js
 msgid "Already added"
 msgstr "追加済みです"
@@ -760,6 +764,10 @@ msgid "Riders see this so they can find you"
 msgstr "乗客があなたを見つけられるように表示されます"
 
 #: priv/static/index.html
+msgid "Riders who leave something in your car can call you. It's sent only to the people you ride with, and never shown on your card."
+msgstr "車に忘れ物をした乗客があなたに電話できます。一緒に乗る人にだけ送られ、カードには表示されません。"
+
+#: priv/static/index.html
 msgid "Rides from your neighborhood"
 msgstr "ご近所どうしの相乗り"
 
@@ -836,6 +844,10 @@ msgstr "シルバー"
 msgctxt "car color, describing a car"
 msgid "Silver"
 msgstr "シルバー"
+
+#: priv/static/index.html
+msgid "Skip"
+msgstr "スキップ"
 
 #: priv/static/index.html
 msgid "Source code on GitHub"
