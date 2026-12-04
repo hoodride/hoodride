@@ -21,6 +21,10 @@ msgstr "Tinatanggap ang sakay…"
 msgid "Accepting…"
 msgstr "Tinatanggap…"
 
+#: priv/static/index.html
+msgid "Add"
+msgstr "Idagdag"
+
 #: priv/static/app.js
 msgid "Add at least one"
 msgstr "Magdagdag ng kahit isa"
@@ -48,10 +52,6 @@ msgstr "Kahit {min} na character"
 #: priv/static/index.html
 msgid "Back"
 msgstr "Bumalik"
-
-#: priv/static/app.js
-msgid "Back to the sign-in page"
-msgstr "Bumalik sa page ng pag-sign in"
 
 #: priv/static/index.html
 msgid "Before you start"
@@ -310,6 +310,10 @@ msgid "Couldn't refresh right now — try again later"
 msgstr "Hindi ma-refresh ngayon — subukan ulit mamaya"
 
 #: priv/static/app.js
+msgid "Couldn't save it on this phone"
+msgstr "Hindi ito ma-save sa phone na ito"
+
+#: priv/static/app.js
 msgid "Couldn't save right now — try again in a moment."
 msgstr "Hindi ma-save ngayon — subukan ulit sa ilang sandali."
 
@@ -480,6 +484,10 @@ msgstr "Nandito na ako"
 msgid "Just the name — share links, handles and numbers in chat"
 msgstr "Pangalan lang — ibahagi sa chat ang mga link, handle at numero"
 
+#: priv/static/index.html
+msgid "Kept on this phone until you sign out"
+msgstr "Itinatago sa phone na ito hanggang mag-sign out ka"
+
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/index.html
 msgid "Language"
 msgstr "Wika"
@@ -549,6 +557,10 @@ msgid "Model"
 msgstr "Modelo"
 
 #: priv/static/index.html
+msgid "My phone number"
+msgstr "Numero ng phone ko"
+
+#: priv/static/index.html
 msgid "Navigate"
 msgstr "Mag-navigate"
 
@@ -560,9 +572,17 @@ msgstr "App sa pag-navigate"
 msgid "Need a ride"
 msgstr "Kailangan ng sakay"
 
+#: priv/static/app.js
+msgid "Neighbor"
+msgstr "Kapitbahay"
+
 #: priv/static/index.html
 msgid "Neighbors giving neighbors rides. See cars and people who need a ride nearby, message each other, and ride together."
 msgstr "Magkakapitbahay na nagpapasakay sa isa't isa. Tingnan ang mga kotse at taong malapit na nangangailangan ng sakay, mag-message sa isa't isa, at sumakay nang magkasama."
+
+#: priv/static/index.html
+msgid "Never shown on your card. Kept on this phone until you sign out."
+msgstr "Hindi kailanman ipinapakita sa card mo. Itinatago sa phone na ito hanggang mag-sign out ka."
 
 #: priv/static/app.js
 msgid "New messages"
@@ -573,16 +593,32 @@ msgid "No languages found"
 msgstr "Walang nakitang wika"
 
 #: priv/static/app.js
+msgid "No phone number"
+msgstr "Walang numero ng phone"
+
+#: priv/static/app.js
+msgid "No trips yet"
+msgstr "Wala pang biyahe"
+
+#: priv/static/app.js
+msgid "None yet"
+msgstr "Wala pa"
+
+#: priv/static/app.js
+msgid "Not added"
+msgstr "Hindi pa naidagdag"
+
+#: priv/static/app.js
 msgid "Not available"
 msgstr "Hindi available"
-
-#: priv/static/app.js, priv/static/index.html
-msgid "On all your devices"
-msgstr "Sa lahat ng device mo"
 
 #: priv/static/index.html
 msgid "Open directions in"
 msgstr "Buksan ang direksyon sa"
+
+#: priv/static/index.html
+msgid "Optional. When a ride starts, it's sent to the person you ride with, so they can call you if something's left behind. They keep it in their trips."
+msgstr "Opsyonal. Kapag nagsimula ang biyahe, ipapadala ito sa kasama mo sa biyahe, para matawagan ka nila kung may naiwan. Itatago nila ito sa mga biyahe nila."
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -658,6 +694,14 @@ msgstr "pula"
 #: priv/static/index.html
 msgid "Refresh from Google"
 msgstr "I-refresh mula sa Google"
+
+#: priv/static/index.html
+msgid "Remove my number"
+msgstr "Alisin ang numero ko"
+
+#: priv/static/index.html
+msgid "Removing it later stops it being sent on new rides; people you've already ridden with keep it."
+msgstr "Kapag inalis mo ito mamaya, hindi na ito ipapadala sa mga bagong biyahe; itatago pa rin ito ng mga nakasabay mo na."
 
 #: priv/static/app.js
 msgid "Request cancelled"
@@ -771,6 +815,10 @@ msgstr "Ipakita o itago ang mga credit ng mapa"
 msgid "Sign out"
 msgstr "Mag-sign out"
 
+#: priv/static/index.html
+msgid "Sign out on all your devices?"
+msgstr "Mag-sign out sa lahat ng device mo?"
+
 #: lib/hoodride_web/controllers/auth_controller.ex
 msgid "Sign-in is busy right now — try again in a moment."
 msgstr "Abala ang pag-sign in ngayon — subukan ulit maya-maya."
@@ -804,6 +852,10 @@ msgstr "I-tap para alisin"
 #: priv/static/index.html
 msgid "Terms"
 msgstr "Mga Tuntunin"
+
+#: priv/static/app.js
+msgid "That doesn't look like a phone number"
+msgstr "Mukhang hindi iyan numero ng phone"
 
 #: priv/static/app.js
 msgid "That driver isn't around anymore"
@@ -841,13 +893,17 @@ msgstr "Masyadong mahaba ang mensahe — paikliin ang mensahe mo para maipadala"
 msgid "Too long — {max} characters at most"
 msgstr "Masyadong mahaba — hanggang {max} na character lang"
 
+#: priv/static/index.html
+msgid "Trips"
+msgstr "Mga biyahe"
+
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/app.js
 msgid "Try again"
 msgstr "Subukan ulit"
 
 #: priv/static/index.html
-msgid "Type how riders can pay"
-msgstr "I-type kung paano makakabayad ang mga pasahero"
+msgid "Type one, then tap + Add"
+msgstr "Mag-type ng isa, saka i-tap ang + Idagdag"
 
 #: priv/static/index.html
 msgid "Type {word} to confirm"
@@ -910,8 +966,16 @@ msgid "You can refresh your name and photo after your ride"
 msgstr "Puwede mong i-refresh ang pangalan at larawan mo pagkatapos ng sakay mo"
 
 #: priv/static/app.js
+msgid "You drove · {when}"
+msgstr "Nagmaneho ka · {when}"
+
+#: priv/static/app.js
 msgid "You haven't blocked anyone"
 msgstr "Wala kang na-block"
+
+#: priv/static/app.js
+msgid "You rode · {when}"
+msgstr "Sumakay ka · {when}"
 
 #: priv/static/app.js
 msgid "You won't see each other, and your chat and any ride will end."
@@ -920,6 +984,10 @@ msgstr "Hindi kayo magkikita sa isa't isa, at matatapos ang chat ninyo at anuman
 #: priv/static/app.js
 msgid "You'll be able to see and message each other again."
 msgstr "Makikita at mamemensahe ninyo ulit ang isa't isa."
+
+#: priv/static/index.html
+msgid "You'll be taken off the map, and your chats and trips on this phone will be removed."
+msgstr "Aalisin ka sa mapa, at mabubura ang mga chat at biyahe mo sa phone na ito."
 
 #: priv/static/rehydrate.js
 msgid "You're no longer online — tap GO ONLINE to drive again"
@@ -1020,6 +1088,10 @@ msgstr "kulay"
 #: priv/static/app.js
 msgid "cool, I'll watch for you"
 msgstr "Sige, aabangan kita"
+
+#: priv/static/app.js
+msgid "e.g. {example}"
+msgstr "hal. {example}"
 
 #: priv/static/app.js
 msgid "got it, heading to your pin 📍"

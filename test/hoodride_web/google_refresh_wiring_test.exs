@@ -190,7 +190,7 @@ defmodule HoodrideWeb.GoogleRefreshWiringTest do
   end
 
   test "signing out forgets it" do
-    [logout] = Regex.run(~r/\$\("btn-logout"\)\.addEventListener\("click".*?\n}\);\n/s, @app)
+    [logout] = Regex.run(~r/async function signOutEverywhere\(\) \{.*?\n\}\n/s, @app)
     assert logout =~ "HoodGoogleRefresh.forget(storageOrNull());"
   end
 

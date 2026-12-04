@@ -52,6 +52,10 @@ defmodule HoodrideWeb.NearCoversTest do
     "car-sheet" => "the car form: a dialog (mapOutOfSight)",
     "pay-backdrop" => "the payment form: a dialog with its own backdrop",
     "pay-sheet" => "the payment form: a dialog (mapOutOfSight)",
+    "phone-backdrop" => "your phone number: a dialog with its own backdrop",
+    "phone-sheet" => "your phone number: a dialog (mapOutOfSight)",
+    "trips-backdrop" => "the Trips list: a dialog with its own backdrop",
+    "trips-sheet" => "the Trips list: a dialog (mapOutOfSight)",
     "block-backdrop" => "block / unblock, asked first: a dialog with its own backdrop",
     "block-sheet" => "block / unblock, asked first: a dialog (mapOutOfSight)",
     "blocked-backdrop" => "the Blocked people list: a dialog with its own backdrop",
@@ -644,7 +648,7 @@ defmodule HoodrideWeb.NearCoversTest do
 
     # (the block dialogs too, 2026-11-15)
     assert o =~
-             ~s{return ["car-sheet", "pay-sheet", "nav-sheet", "lang-sheet", "block-sheet", "blocked-sheet"].some((id) => shown(id, false));}
+             ~s{return ["car-sheet", "pay-sheet", "phone-sheet", "trips-sheet", "nav-sheet", "lang-sheet", "block-sheet", "blocked-sheet"].some((id) => shown(id, false));}
   end
 
   test "the old strip model (and the watch's old fixed wait) is gone everywhere — the app, the tests, the journeys" do

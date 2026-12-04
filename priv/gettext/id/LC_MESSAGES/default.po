@@ -21,6 +21,10 @@ msgstr "Menerima perjalanan…"
 msgid "Accepting…"
 msgstr "Menerima…"
 
+#: priv/static/index.html
+msgid "Add"
+msgstr "Tambah"
+
 #: priv/static/app.js
 msgid "Add at least one"
 msgstr "Tambahkan setidaknya satu"
@@ -48,10 +52,6 @@ msgstr "Minimal {min} karakter"
 #: priv/static/index.html
 msgid "Back"
 msgstr "Kembali"
-
-#: priv/static/app.js
-msgid "Back to the sign-in page"
-msgstr "Kembali ke halaman masuk"
 
 #: priv/static/index.html
 msgid "Before you start"
@@ -310,6 +310,10 @@ msgid "Couldn't refresh right now — try again later"
 msgstr "Tidak dapat memperbarui saat ini — coba lagi nanti"
 
 #: priv/static/app.js
+msgid "Couldn't save it on this phone"
+msgstr "Tidak dapat menyimpannya di ponsel ini"
+
+#: priv/static/app.js
 msgid "Couldn't save right now — try again in a moment."
 msgstr "Tidak dapat menyimpan saat ini — coba lagi sebentar lagi."
 
@@ -480,6 +484,10 @@ msgstr "Saya sudah sampai"
 msgid "Just the name — share links, handles and numbers in chat"
 msgstr "Namanya saja — bagikan tautan, nama pengguna, dan nomor di chat"
 
+#: priv/static/index.html
+msgid "Kept on this phone until you sign out"
+msgstr "Disimpan di ponsel ini sampai Anda keluar"
+
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/index.html
 msgid "Language"
 msgstr "Bahasa"
@@ -549,6 +557,10 @@ msgid "Model"
 msgstr "Model"
 
 #: priv/static/index.html
+msgid "My phone number"
+msgstr "Nomor telepon saya"
+
+#: priv/static/index.html
 msgid "Navigate"
 msgstr "Navigasi"
 
@@ -560,9 +572,17 @@ msgstr "Aplikasi navigasi"
 msgid "Need a ride"
 msgstr "Butuh tumpangan"
 
+#: priv/static/app.js
+msgid "Neighbor"
+msgstr "Tetangga"
+
 #: priv/static/index.html
 msgid "Neighbors giving neighbors rides. See cars and people who need a ride nearby, message each other, and ride together."
 msgstr "Tetangga memberi tumpangan untuk tetangga. Lihat mobil dan orang di sekitar yang butuh tumpangan, saling kirim pesan, dan berangkat bersama."
+
+#: priv/static/index.html
+msgid "Never shown on your card. Kept on this phone until you sign out."
+msgstr "Tidak pernah ditampilkan di kartu Anda. Disimpan di ponsel ini sampai Anda keluar."
 
 #: priv/static/app.js
 msgid "New messages"
@@ -573,16 +593,32 @@ msgid "No languages found"
 msgstr "Bahasa tidak ditemukan"
 
 #: priv/static/app.js
+msgid "No phone number"
+msgstr "Tidak ada nomor telepon"
+
+#: priv/static/app.js
+msgid "No trips yet"
+msgstr "Belum ada perjalanan"
+
+#: priv/static/app.js
+msgid "None yet"
+msgstr "Belum ada"
+
+#: priv/static/app.js
+msgid "Not added"
+msgstr "Belum ditambahkan"
+
+#: priv/static/app.js
 msgid "Not available"
 msgstr "Tidak tersedia"
-
-#: priv/static/app.js, priv/static/index.html
-msgid "On all your devices"
-msgstr "Di semua perangkat Anda"
 
 #: priv/static/index.html
 msgid "Open directions in"
 msgstr "Buka petunjuk arah di"
+
+#: priv/static/index.html
+msgid "Optional. When a ride starts, it's sent to the person you ride with, so they can call you if something's left behind. They keep it in their trips."
+msgstr "Opsional. Saat perjalanan dimulai, nomor ini dikirim ke orang yang naik bersama Anda, agar mereka bisa menelepon jika ada barang tertinggal. Mereka menyimpannya di perjalanan mereka."
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -658,6 +694,14 @@ msgstr "merah"
 #: priv/static/index.html
 msgid "Refresh from Google"
 msgstr "Perbarui dari Google"
+
+#: priv/static/index.html
+msgid "Remove my number"
+msgstr "Hapus nomor saya"
+
+#: priv/static/index.html
+msgid "Removing it later stops it being sent on new rides; people you've already ridden with keep it."
+msgstr "Jika dihapus nanti, nomor ini tidak lagi dikirim pada perjalanan baru; orang yang pernah naik bersama Anda tetap menyimpannya."
 
 #: priv/static/app.js
 msgid "Request cancelled"
@@ -771,6 +815,10 @@ msgstr "Tampilkan atau sembunyikan kredit peta"
 msgid "Sign out"
 msgstr "Keluar"
 
+#: priv/static/index.html
+msgid "Sign out on all your devices?"
+msgstr "Keluar di semua perangkat Anda?"
+
 #: lib/hoodride_web/controllers/auth_controller.ex
 msgid "Sign-in is busy right now — try again in a moment."
 msgstr "Proses masuk sedang sibuk — coba lagi sebentar lagi."
@@ -804,6 +852,10 @@ msgstr "Ketuk untuk menghapus"
 #: priv/static/index.html
 msgid "Terms"
 msgstr "Ketentuan"
+
+#: priv/static/app.js
+msgid "That doesn't look like a phone number"
+msgstr "Itu tidak terlihat seperti nomor telepon"
 
 #: priv/static/app.js
 msgid "That driver isn't around anymore"
@@ -841,13 +893,17 @@ msgstr "Pesan terlalu panjang — persingkat pesan Anda untuk mengirim"
 msgid "Too long — {max} characters at most"
 msgstr "Terlalu panjang — maksimal {max} karakter"
 
+#: priv/static/index.html
+msgid "Trips"
+msgstr "Perjalanan"
+
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/app.js
 msgid "Try again"
 msgstr "Coba lagi"
 
 #: priv/static/index.html
-msgid "Type how riders can pay"
-msgstr "Ketik cara penumpang bisa membayar"
+msgid "Type one, then tap + Add"
+msgstr "Ketik satu, lalu ketuk + Tambah"
 
 #: priv/static/index.html
 msgid "Type {word} to confirm"
@@ -910,8 +966,16 @@ msgid "You can refresh your name and photo after your ride"
 msgstr "Anda bisa memperbarui nama dan foto setelah perjalanan"
 
 #: priv/static/app.js
+msgid "You drove · {when}"
+msgstr "Anda menyetir · {when}"
+
+#: priv/static/app.js
 msgid "You haven't blocked anyone"
 msgstr "Anda belum memblokir siapa pun"
+
+#: priv/static/app.js
+msgid "You rode · {when}"
+msgstr "Anda menumpang · {when}"
 
 #: priv/static/app.js
 msgid "You won't see each other, and your chat and any ride will end."
@@ -920,6 +984,10 @@ msgstr "Kalian tidak akan saling melihat, dan chat kalian serta tumpangan apa pu
 #: priv/static/app.js
 msgid "You'll be able to see and message each other again."
 msgstr "Kalian akan bisa saling melihat dan mengirim pesan lagi."
+
+#: priv/static/index.html
+msgid "You'll be taken off the map, and your chats and trips on this phone will be removed."
+msgstr "Anda akan dihapus dari peta, dan chat serta perjalanan Anda di ponsel ini akan dihapus."
 
 #: priv/static/rehydrate.js
 msgid "You're no longer online — tap GO ONLINE to drive again"
@@ -1020,6 +1088,10 @@ msgstr "warna"
 #: priv/static/app.js
 msgid "cool, I'll watch for you"
 msgstr "Sip, aku tunggu ya"
+
+#: priv/static/app.js
+msgid "e.g. {example}"
+msgstr "mis. {example}"
 
 #: priv/static/app.js
 msgid "got it, heading to your pin 📍"

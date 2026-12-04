@@ -193,6 +193,17 @@
           <span class="settings-label" data-t><img class="emoji-icon" src="coin.svg" alt="" data-emoji="&#x1FA99;" />Payment I accept</span>
           <span id="pay-note" class="muted settings-note"></span>
         </button>
+        <!-- your number, for your ride partner's trips (owner, 2026-12-03):
+             kept on this phone only (HoodTripStore), never on your card -->
+        <button id="btn-phone" class="drawer-row">
+          <span class="settings-label" data-t><img class="emoji-icon" src="phone.svg" alt="" data-emoji="&#x1F4F1;" />My phone number</span>
+          <span id="phone-note" class="muted settings-note"></span>
+        </button>
+        <!-- who you rode with, kept on this phone until you sign out -->
+        <button id="btn-trips" class="drawer-row">
+          <span class="settings-label" data-t><img class="emoji-icon" src="trips.svg" alt="" data-emoji="&#x1F9FE;" />Trips</span>
+          <span id="trips-note" class="muted settings-note"></span>
+        </button>
         <!-- which map app Navigate opens (owner, 2026-11-02; HoodNavLink) -->
         <button id="btn-navapp" class="drawer-row">
           <span class="settings-label" data-t><img class="emoji-icon" src="compass.svg" alt="" data-emoji="&#x1F9ED;" />Navigation app</span>
@@ -205,22 +216,20 @@
         </button>
       </nav>
       <div class="drawer-bottom">
-        <button id="btn-logout" class="drawer-row settings-danger">
-          <span class="settings-label" data-t>Sign out</span>
-          <span id="logout-note" class="muted settings-note" data-t>On all your devices</span>
-        </button>
         <!-- the code (GitHub) and the community (Discord, Discord's own white
-             symbol): their own line between Sign out and the legal links, with
-             room on all sides — so Delete account stays last and alone
-             (owner, 2026-11-04) -->
+             symbol), with room on all sides -->
         <p class="drawer-source"><a class="source-link" href="https://github.com/hoodride/hoodride" target="_blank" rel="noopener" title="Source code on GitHub" aria-label="Source code on GitHub" data-t-attr="title aria-label"><img src="github-invertocat-white.svg" alt="" width="16" height="16" /></a><a class="source-link" href="https://discord.gg/ehce7eGQFt" target="_blank" rel="noopener" title="Hood Ride on Discord" aria-label="Hood Ride on Discord" data-t-attr="title aria-label"><img src="discord-symbol-white.svg" alt="" width="21" height="16" /></a></p>
-        <!-- delete account: a small link, not a big row — rare and permanent
-             (its confirm step follows); blocked in a ride like sign out -->
         <!-- the people you blocked: always here (owner, 2026-11-18), on a line
              of its own — beside the legal links it didn't fit one line on a
              360 px phone (test_browser/settings.mjs) -->
         <p id="blocked-wrap" class="drawer-blocked muted"><button id="btn-blocked" class="link-button" data-t>Blocked people</button></p>
-        <p class="drawer-legal muted"><a href="/terms" data-t>Terms</a> · <a href="/privacy" data-t>Privacy Policy</a><span id="delete-wrap"> · <button id="btn-delete" class="link-button" data-t>Delete account</button></span></p>
+        <p class="drawer-legal muted"><a href="/terms" data-t>Terms</a> · <a href="/privacy" data-t>Privacy Policy</a></p>
+        <!-- the account: last, small links — signing out is rare, and a big
+             red row invited it (owner, 2026-12-03); each asks first. The
+             demo: "Leave demo" alone (no account) -->
+        <p class="drawer-account muted"><span id="delete-wrap"><button id="btn-delete" class="link-button" data-t>Delete account</button> · </span><button id="btn-logout" class="link-button" data-t>Sign out</button></p>
+        <!-- in a ride, or a request waiting: why neither works yet -->
+        <p id="account-note" class="drawer-account-note muted hidden"></p>
       </div>
       <!-- delete: a second, explicit step (it can't be undone) -->
       <div id="delete-confirm" class="drawer-confirm" role="alertdialog" aria-labelledby="delete-title" aria-describedby="delete-desc">
@@ -235,6 +244,15 @@
         <p id="delete-error" class="delete-error hidden" role="alert"></p>
         <button id="delete-yes" class="btn btn-danger" disabled data-t>Delete my account</button>
         <button id="delete-cancel" class="btn btn-small" data-t>Cancel</button>
+      </div>
+      <!-- sign out: asked first, like delete (owner, 2026-12-03) — the facts,
+           no typed word (signing in again undoes it) -->
+      <div id="signout-confirm" class="drawer-confirm" role="alertdialog" aria-labelledby="signout-title" aria-describedby="signout-desc">
+        <h2 id="signout-title" data-t>Sign out on all your devices?</h2>
+        <p id="signout-desc" data-t>You'll be taken off the map, and your chats and trips on this phone will be removed.</p>
+        <p id="signout-error" class="delete-error hidden" role="alert"></p>
+        <button id="signout-yes" class="btn btn-primary" data-t>Sign out</button>
+        <button id="signout-cancel" class="btn btn-small" data-t>Cancel</button>
       </div>
     </aside>
 
@@ -295,17 +313,49 @@
       <button id="car-cancel" class="btn btn-small" type="button" data-t>Cancel</button>
     </form>
 
+    <!-- "My phone number" (owner, 2026-12-03 — HoodTripStore): optional,
+         kept on this phone, sent to your ride partner when a ride starts -->
+    <div id="phone-backdrop" class="car-backdrop hidden"></div>
+    <form id="phone-sheet" class="car-sheet hidden" role="dialog" aria-modal="true" aria-labelledby="phone-title" novalidate>
+      <h2 id="phone-title" tabindex="-1" data-t>My phone number</h2>
+      <p class="muted" data-t>Optional. When a ride starts, it's sent to the person you ride with, so they can call you if something's left behind. They keep it in their trips.</p>
+      <!-- how long, next to the box: what makes keeping it past the visit
+           your informed choice (WP29 Opinion 04/2012 §3.6) — and that
+           removing it doesn't undo what was sent (GDPR Art. 7(3)) -->
+      <p class="muted" data-t>Never shown on your card. Kept on this phone until you sign out.</p>
+      <p class="muted" data-t>Removing it later stops it being sent on new rides; people you've already ridden with keep it.</p>
+      <input id="phone-input" class="phone-input" type="tel" autocomplete="tel" maxlength="32" enterkeyhint="done" aria-labelledby="phone-title" />
+      <p id="phone-error" class="delete-error hidden" role="alert"></p>
+      <button id="phone-save" class="btn btn-primary" type="submit" data-t>Save</button>
+      <button id="phone-remove" class="btn btn-small hidden" type="button" data-t>Remove my number</button>
+      <button id="phone-cancel" class="btn btn-small" type="button" data-t>Cancel</button>
+    </form>
+
+    <!-- "Trips": newest first, kept on this phone until you sign out -->
+    <div id="trips-backdrop" class="car-backdrop hidden"></div>
+    <div id="trips-sheet" class="car-sheet hidden" role="dialog" aria-modal="true" aria-labelledby="trips-title">
+      <h2 id="trips-title" tabindex="-1" data-t>Trips</h2>
+      <p class="muted" data-t>Kept on this phone until you sign out</p>
+      <div id="trips-list" class="trips-list"></div>
+      <button id="trips-close" class="btn btn-small" type="button" data-t>Close</button>
+    </div>
+
     <!-- "Payment I accept" (owner, 2026-12-02 — HoodPayments): tags as on
          YouTube — type, Enter or comma: a bubble with ✕. From Settings, and
          from Go online when none is set yet (after the car) -->
     <div id="pay-backdrop" class="car-backdrop hidden"></div>
     <form id="pay-sheet" class="car-sheet hidden" role="dialog" aria-modal="true" aria-labelledby="pay-title" novalidate>
       <h2 id="pay-title" tabindex="-1" data-t>Payment I accept</h2>
+      <!-- how to add one: ABOVE the box, where it wraps and stays while
+           typing — a hint inside the box was cut off (owner, 2026-12-03) -->
+      <p id="pay-how" class="muted pay-how" data-t>Type one, then tap + Add</p>
       <p id="pay-why" class="muted" data-t>Riders see these on your card</p>
       <div id="pay-box" class="pay-box">
         <span id="pay-chips" class="pay-tags"></span>
-        <input id="pay-input" autocomplete="off" autocapitalize="words" enterkeyhint="done"
-               placeholder="Type how riders can pay" data-t-attr="placeholder" />
+        <!-- (the hint: a short example while there's no bubble — app.js) -->
+        <input id="pay-input" autocomplete="off" autocapitalize="words" enterkeyhint="done" />
+        <!-- once something's typed: Enter isn't obvious on a phone -->
+        <button id="pay-add" type="button" class="pay-add hidden">+ <span data-t>Add</span></button>
       </div>
       <div class="pay-under">
         <span id="pay-suggest" class="pay-suggest"></span>
@@ -427,6 +477,7 @@
   <script src="viewstore.js"></script>
   <script src="readstore.js"></script>
   <script src="chatstore.js"></script>
+  <script src="tripstore.js"></script>
   <script src="car.js"></script>
   <script src="icons.js"></script>
   <script src="avatar.js"></script>

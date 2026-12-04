@@ -21,6 +21,10 @@ msgstr "Rit accepteren…"
 msgid "Accepting…"
 msgstr "Accepteren…"
 
+#: priv/static/index.html
+msgid "Add"
+msgstr "Toevoegen"
+
 #: priv/static/app.js
 msgid "Add at least one"
 msgstr "Voeg er minstens één toe"
@@ -48,10 +52,6 @@ msgstr "Minstens {min} tekens"
 #: priv/static/index.html
 msgid "Back"
 msgstr "Terug"
-
-#: priv/static/app.js
-msgid "Back to the sign-in page"
-msgstr "Terug naar de inlogpagina"
 
 #: priv/static/index.html
 msgid "Before you start"
@@ -310,6 +310,10 @@ msgid "Couldn't refresh right now — try again later"
 msgstr "Vernieuwen lukt nu niet. Probeer het later opnieuw"
 
 #: priv/static/app.js
+msgid "Couldn't save it on this phone"
+msgstr "Kon het niet op deze telefoon bewaren"
+
+#: priv/static/app.js
 msgid "Couldn't save right now — try again in a moment."
 msgstr "Opslaan lukt nu niet. Probeer het zo meteen opnieuw."
 
@@ -480,6 +484,10 @@ msgstr "Ik ben er"
 msgid "Just the name — share links, handles and numbers in chat"
 msgstr "Alleen de naam: deel links, gebruikersnamen en nummers in de chat"
 
+#: priv/static/index.html
+msgid "Kept on this phone until you sign out"
+msgstr "Bewaard op deze telefoon tot je uitlogt"
+
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/index.html
 msgid "Language"
 msgstr "Taal"
@@ -549,6 +557,10 @@ msgid "Model"
 msgstr "Model"
 
 #: priv/static/index.html
+msgid "My phone number"
+msgstr "Mijn telefoonnummer"
+
+#: priv/static/index.html
 msgid "Navigate"
 msgstr "Navigeren"
 
@@ -560,9 +572,17 @@ msgstr "Navigatie-app"
 msgid "Need a ride"
 msgstr "Rit nodig"
 
+#: priv/static/app.js
+msgid "Neighbor"
+msgstr "Buur"
+
 #: priv/static/index.html
 msgid "Neighbors giving neighbors rides. See cars and people who need a ride nearby, message each other, and ride together."
 msgstr "Buren die buren een lift geven. Bekijk auto's en mensen in de buurt die een rit nodig hebben, stuur elkaar berichten en rij samen."
+
+#: priv/static/index.html
+msgid "Never shown on your card. Kept on this phone until you sign out."
+msgstr "Nooit te zien op je kaart. Bewaard op deze telefoon tot je uitlogt."
 
 #: priv/static/app.js
 msgid "New messages"
@@ -573,16 +593,32 @@ msgid "No languages found"
 msgstr "Geen talen gevonden"
 
 #: priv/static/app.js
+msgid "No phone number"
+msgstr "Geen telefoonnummer"
+
+#: priv/static/app.js
+msgid "No trips yet"
+msgstr "Nog geen ritten"
+
+#: priv/static/app.js
+msgid "None yet"
+msgstr "Nog geen"
+
+#: priv/static/app.js
+msgid "Not added"
+msgstr "Niet toegevoegd"
+
+#: priv/static/app.js
 msgid "Not available"
 msgstr "Niet beschikbaar"
-
-#: priv/static/app.js, priv/static/index.html
-msgid "On all your devices"
-msgstr "Op al je apparaten"
 
 #: priv/static/index.html
 msgid "Open directions in"
 msgstr "Route openen in"
+
+#: priv/static/index.html
+msgid "Optional. When a ride starts, it's sent to the person you ride with, so they can call you if something's left behind. They keep it in their trips."
+msgstr "Optioneel. Als een rit begint, wordt het gestuurd naar degene met wie je rijdt, zodat die je kan bellen als er iets is blijven liggen. Die bewaart het bij zijn ritten."
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -658,6 +694,14 @@ msgstr "rode"
 #: priv/static/index.html
 msgid "Refresh from Google"
 msgstr "Vernieuwen via Google"
+
+#: priv/static/index.html
+msgid "Remove my number"
+msgstr "Mijn nummer verwijderen"
+
+#: priv/static/index.html
+msgid "Removing it later stops it being sent on new rides; people you've already ridden with keep it."
+msgstr "Verwijder je het later, dan wordt het bij nieuwe ritten niet meer gestuurd; wie al met je heeft gereden, houdt het."
 
 #: priv/static/app.js
 msgid "Request cancelled"
@@ -771,6 +815,10 @@ msgstr "Bronvermelding van de kaart tonen of verbergen"
 msgid "Sign out"
 msgstr "Uitloggen"
 
+#: priv/static/index.html
+msgid "Sign out on all your devices?"
+msgstr "Uitloggen op al je apparaten?"
+
 #: lib/hoodride_web/controllers/auth_controller.ex
 msgid "Sign-in is busy right now — try again in a moment."
 msgstr "Inloggen is nu erg druk. Probeer het zo opnieuw."
@@ -804,6 +852,10 @@ msgstr "Tik om te verwijderen"
 #: priv/static/index.html
 msgid "Terms"
 msgstr "Voorwaarden"
+
+#: priv/static/app.js
+msgid "That doesn't look like a phone number"
+msgstr "Dat lijkt geen telefoonnummer"
 
 #: priv/static/app.js
 msgid "That driver isn't around anymore"
@@ -841,13 +893,17 @@ msgstr "Bericht te lang: maak je bericht korter om het te versturen"
 msgid "Too long — {max} characters at most"
 msgstr "Te lang: maximaal {max} tekens"
 
+#: priv/static/index.html
+msgid "Trips"
+msgstr "Ritten"
+
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/app.js
 msgid "Try again"
 msgstr "Opnieuw proberen"
 
 #: priv/static/index.html
-msgid "Type how riders can pay"
-msgstr "Typ hoe passagiers kunnen betalen"
+msgid "Type one, then tap + Add"
+msgstr "Typ er één en tik op + Toevoegen"
 
 #: priv/static/index.html
 msgid "Type {word} to confirm"
@@ -910,8 +966,16 @@ msgid "You can refresh your name and photo after your ride"
 msgstr "Je kunt je naam en foto na je rit vernieuwen"
 
 #: priv/static/app.js
+msgid "You drove · {when}"
+msgstr "Gereden · {when}"
+
+#: priv/static/app.js
 msgid "You haven't blocked anyone"
 msgstr "Je hebt niemand geblokkeerd"
+
+#: priv/static/app.js
+msgid "You rode · {when}"
+msgstr "Meegereden · {when}"
 
 #: priv/static/app.js
 msgid "You won't see each other, and your chat and any ride will end."
@@ -920,6 +984,10 @@ msgstr "Jullie zien elkaar niet meer, en jullie chat en een eventuele rit stoppe
 #: priv/static/app.js
 msgid "You'll be able to see and message each other again."
 msgstr "Jullie kunnen elkaar weer zien en berichten sturen."
+
+#: priv/static/index.html
+msgid "You'll be taken off the map, and your chats and trips on this phone will be removed."
+msgstr "Je verdwijnt van de kaart en je chats en ritten op deze telefoon worden verwijderd."
 
 #: priv/static/rehydrate.js
 msgid "You're no longer online — tap GO ONLINE to drive again"
@@ -1020,6 +1088,10 @@ msgstr "kleur"
 #: priv/static/app.js
 msgid "cool, I'll watch for you"
 msgstr "Top, ik let op je"
+
+#: priv/static/app.js
+msgid "e.g. {example}"
+msgstr "bijv. {example}"
 
 #: priv/static/app.js
 msgid "got it, heading to your pin 📍"

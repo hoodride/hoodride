@@ -21,6 +21,10 @@ msgstr "Inakubali safari…"
 msgid "Accepting…"
 msgstr "Inakubali…"
 
+#: priv/static/index.html
+msgid "Add"
+msgstr "Ongeza"
+
 #: priv/static/app.js
 msgid "Add at least one"
 msgstr "Ongeza angalau moja"
@@ -48,10 +52,6 @@ msgstr "Angalau herufi {min}"
 #: priv/static/index.html
 msgid "Back"
 msgstr "Rudi"
-
-#: priv/static/app.js
-msgid "Back to the sign-in page"
-msgstr "Rudi kwenye ukurasa wa kuingia"
 
 #: priv/static/index.html
 msgid "Before you start"
@@ -310,6 +310,10 @@ msgid "Couldn't refresh right now — try again later"
 msgstr "Imeshindwa kusasisha sasa hivi — jaribu tena baadaye"
 
 #: priv/static/app.js
+msgid "Couldn't save it on this phone"
+msgstr "Imeshindwa kuihifadhi kwenye simu hii"
+
+#: priv/static/app.js
 msgid "Couldn't save right now — try again in a moment."
 msgstr "Imeshindwa kuhifadhi sasa hivi — jaribu tena baada ya muda mfupi."
 
@@ -480,6 +484,10 @@ msgstr "Nimefika"
 msgid "Just the name — share links, handles and numbers in chat"
 msgstr "Jina tu — shiriki viungo, majina ya mtumiaji na namba kwenye gumzo"
 
+#: priv/static/index.html
+msgid "Kept on this phone until you sign out"
+msgstr "Huhifadhiwa kwenye simu hii hadi utakapoondoka"
+
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/index.html
 msgid "Language"
 msgstr "Lugha"
@@ -549,6 +557,10 @@ msgid "Model"
 msgstr "Modeli"
 
 #: priv/static/index.html
+msgid "My phone number"
+msgstr "Namba yangu ya simu"
+
+#: priv/static/index.html
 msgid "Navigate"
 msgstr "Elekeza njia"
 
@@ -560,9 +572,17 @@ msgstr "Programu ya maelekezo"
 msgid "Need a ride"
 msgstr "Nahitaji usafiri"
 
+#: priv/static/app.js
+msgid "Neighbor"
+msgstr "Jirani"
+
 #: priv/static/index.html
 msgid "Neighbors giving neighbors rides. See cars and people who need a ride nearby, message each other, and ride together."
 msgstr "Majirani wakiwapa majirani usafiri. Ona magari na watu wanaohitaji usafiri karibu nawe, tumianeni ujumbe, na msafiri pamoja."
+
+#: priv/static/index.html
+msgid "Never shown on your card. Kept on this phone until you sign out."
+msgstr "Haionyeshwi kamwe kwenye kadi yako. Huhifadhiwa kwenye simu hii hadi utakapoondoka."
 
 #: priv/static/app.js
 msgid "New messages"
@@ -573,16 +593,32 @@ msgid "No languages found"
 msgstr "Hakuna lugha iliyopatikana"
 
 #: priv/static/app.js
+msgid "No phone number"
+msgstr "Hakuna namba ya simu"
+
+#: priv/static/app.js
+msgid "No trips yet"
+msgstr "Bado hakuna safari"
+
+#: priv/static/app.js
+msgid "None yet"
+msgstr "Bado hakuna"
+
+#: priv/static/app.js
+msgid "Not added"
+msgstr "Haijaongezwa"
+
+#: priv/static/app.js
 msgid "Not available"
 msgstr "Haipatikani"
-
-#: priv/static/app.js, priv/static/index.html
-msgid "On all your devices"
-msgstr "Kwenye vifaa vyako vyote"
 
 #: priv/static/index.html
 msgid "Open directions in"
 msgstr "Fungua maelekezo kwenye"
+
+#: priv/static/index.html
+msgid "Optional. When a ride starts, it's sent to the person you ride with, so they can call you if something's left behind. They keep it in their trips."
+msgstr "Si lazima. Safari inapoanza, hutumwa kwa mtu unayesafiri naye, ili akupigie simu ikiwa kitu kimesahaulika. Huihifadhi kwenye safari zake."
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -658,6 +694,14 @@ msgstr "nyekundu"
 #: priv/static/index.html
 msgid "Refresh from Google"
 msgstr "Sasisha kutoka Google"
+
+#: priv/static/index.html
+msgid "Remove my number"
+msgstr "Ondoa namba yangu"
+
+#: priv/static/index.html
+msgid "Removing it later stops it being sent on new rides; people you've already ridden with keep it."
+msgstr "Ukiiondoa baadaye, haitatumwa tena kwenye safari mpya; watu uliosafiri nao tayari wataendelea kuwa nayo."
 
 #: priv/static/app.js
 msgid "Request cancelled"
@@ -771,6 +815,10 @@ msgstr "Onyesha au ficha wachangiaji wa ramani"
 msgid "Sign out"
 msgstr "Ondoka"
 
+#: priv/static/index.html
+msgid "Sign out on all your devices?"
+msgstr "Ungependa kuondoka kwenye vifaa vyako vyote?"
+
 #: lib/hoodride_web/controllers/auth_controller.ex
 msgid "Sign-in is busy right now — try again in a moment."
 msgstr "Kuingia kuna msongamano sasa hivi — jaribu tena baada ya muda mfupi."
@@ -804,6 +852,10 @@ msgstr "Gusa ili uondoe"
 #: priv/static/index.html
 msgid "Terms"
 msgstr "Masharti"
+
+#: priv/static/app.js
+msgid "That doesn't look like a phone number"
+msgstr "Hiyo haionekani kama namba ya simu"
 
 #: priv/static/app.js
 msgid "That driver isn't around anymore"
@@ -841,13 +893,17 @@ msgstr "Ujumbe ni mrefu mno — fupisha ujumbe wako ili uutume"
 msgid "Too long — {max} characters at most"
 msgstr "Ndefu mno — herufi {max} zaidi"
 
+#: priv/static/index.html
+msgid "Trips"
+msgstr "Safari"
+
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/app.js
 msgid "Try again"
 msgstr "Jaribu tena"
 
 #: priv/static/index.html
-msgid "Type how riders can pay"
-msgstr "Andika jinsi abiria wanavyoweza kulipa"
+msgid "Type one, then tap + Add"
+msgstr "Andika moja, kisha gusa + Ongeza"
 
 #: priv/static/index.html
 msgid "Type {word} to confirm"
@@ -910,8 +966,16 @@ msgid "You can refresh your name and photo after your ride"
 msgstr "Unaweza kusasisha jina na picha yako baada ya safari yako"
 
 #: priv/static/app.js
+msgid "You drove · {when}"
+msgstr "Uliendesha · {when}"
+
+#: priv/static/app.js
 msgid "You haven't blocked anyone"
 msgstr "Hujamzuia mtu yeyote"
+
+#: priv/static/app.js
+msgid "You rode · {when}"
+msgstr "Ulipanda · {when}"
 
 #: priv/static/app.js
 msgid "You won't see each other, and your chat and any ride will end."
@@ -920,6 +984,10 @@ msgstr "Hamtaonana, na gumzo lenu pamoja na safari yoyote vitakwisha."
 #: priv/static/app.js
 msgid "You'll be able to see and message each other again."
 msgstr "Mtaweza kuonana na kutumiana ujumbe tena."
+
+#: priv/static/index.html
+msgid "You'll be taken off the map, and your chats and trips on this phone will be removed."
+msgstr "Utaondolewa kwenye ramani, na mazungumzo na safari zako kwenye simu hii zitafutwa."
 
 #: priv/static/rehydrate.js
 msgid "You're no longer online — tap GO ONLINE to drive again"
@@ -1020,6 +1088,10 @@ msgstr "rangi"
 #: priv/static/app.js
 msgid "cool, I'll watch for you"
 msgstr "Poa, nitakusubiri"
+
+#: priv/static/app.js
+msgid "e.g. {example}"
+msgstr "k.m. {example}"
 
 #: priv/static/app.js
 msgid "got it, heading to your pin 📍"

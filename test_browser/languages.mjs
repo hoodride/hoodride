@@ -51,6 +51,8 @@ await journey("languages: no English left in a made-up language, nothing cut off
   const NAMES = [
     /Hood Ride|Google Maps|Apple Maps|Samsung Internet|\b(Google|Facebook|GitHub|Discord|Waze|Safari|Chrome|Firefox|Edge|Brave|Instagram)\b/g,
     /\b(DeShawn|Maria|Tony|Keisha|Jaylen|Aaliyah|BT-\w+)\b/g,
+    // the demo drivers' payment apps: brands (Cash itself is translated)
+    /\b(Venmo|Cash App|Zelle)\b/g,
     // the demo's cars: the car description is the server's, in English
     // (stage 2) — whole, before the makes alone
     /Gray Honda Civic|Red Toyota Corolla|Black Ford F-150|White Nissan Altima/g,

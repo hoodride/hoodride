@@ -197,7 +197,10 @@ export async function signOut(p) {
     new MutationObserver(() => b.textContent && window.__banners.push(b.textContent)).observe(b, { childList: true, characterData: true, subtree: true });
     return true;
   })()`);
+  // (owner, 2026-12-03) Sign out asks first: the confirm step, then Sign out
   await p.click("btn-logout");
+  await p.waitFor(`document.getElementById("settings-sheet").dataset.confirm === "signout" && document.getElementById("settings-sheet").classList.contains("confirming")`, `${p.name}: asked first`);
+  await p.click("signout-yes");
   try {
     await p.waitFor(
       `typeof state !== "undefined" && !state.realUser && !document.getElementById("auth-buttons").classList.contains("hidden")`,
@@ -206,7 +209,7 @@ export async function signOut(p) {
     );
   } catch (e) {
     const why = await p
-      .eval(`({ server: window.__logout === undefined ? "no answer yet" : window.__logout, banners: window.__banners, signedIn: typeof state !== "undefined" && !!state.realUser, buttonDisabled: document.getElementById("btn-logout").disabled })`)
+      .eval(`({ server: window.__logout === undefined ? "no answer yet" : window.__logout, banners: window.__banners, signedIn: typeof state !== "undefined" && !!state.realUser, buttonDisabled: document.getElementById("signout-yes").disabled, said: document.getElementById("signout-error").textContent })`)
       .catch(() => "the page couldn't be read");
     throw new Error(`${e.message.split(" — last:")[0]} — ${q(why)}`);
   }

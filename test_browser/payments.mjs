@@ -199,5 +199,83 @@ await journey("payments: a driver's payment methods — tags, needed to go onlin
   check(shape.beside, "the box beside the last bubble, not a line lower", shape);
   await dee.eval(`(closePaySheet(), true)`);
 
+  // (owner, 2026-12-03) the hint in the box ran past its edge — cut off
+  // beside a bubble (an input's placeholder never wraps)
+  step("the hint in the box is never cut off: empty, and beside a bubble");
+  const hintFits = (p) =>
+    p.eval(`(() => {
+      const i = document.getElementById("pay-input");
+      if (i.classList.contains("hidden") || i.value || !i.placeholder) return { shown: false, fits: true };
+      const cs = getComputedStyle(i);
+      const ctx = document.createElement("canvas").getContext("2d");
+      ctx.font = cs.font;
+      const need = ctx.measureText(i.placeholder).width;
+      const room = i.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      return { shown: true, fits: need <= room, need: Math.round(need), room: Math.round(room), hint: i.placeholder };
+    })()`);
+  await dee.phone(360, 740); // a common phone's width (the desktop's was wide enough)
+  await dee.eval(`(state.myPayments = [], openPaySheet(), true)`);
+  await dee.waitFor(`paySheetOpen()`, "the form, empty");
+  const empty = await hintFits(dee);
+  check(empty.fits, "empty: the hint fits", empty);
+  check(empty.hint === "e.g. Cash", "empty: a short example", empty);
+  check((await dee.eval(`document.getElementById("pay-how").textContent`)) === "Type one, then tap + Add", "how to add one: above the box");
+  // after each tag the box sits wherever the last line leaves room — down
+  // to its narrowest (8em): the hint must fit every time
+  for (const tag of ["Cash", "Venmo", "Cash App", "Zelle"]) {
+    await type(dee, tag);
+    const beside = await hintFits(dee);
+    check(beside.fits, `after ${tag}: the hint fits (or isn't there)`, beside);
+  }
+  check((await dee.eval(`document.getElementById("pay-input").placeholder`)) === "", "with bubbles: no hint in the box");
+  await dee.eval(`(closePaySheet(), true)`);
+
+  // (owner, 2026-12-03) Enter isn't obvious on a phone: + Add, once
+  // something's typed — the bubble, the box emptied, the keyboard kept
+  step("+ Add: shown once something's typed; tapped, the bubble — no Enter needed");
+  await dee.eval(`(state.myPayments = [], openPaySheet(), true)`);
+  await dee.waitFor(`paySheetOpen()`, "the form, empty");
+  const addShown = () => dee.eval(`!document.getElementById("pay-add").classList.contains("hidden")`);
+  check(!(await addShown()), "nothing typed: no + Add");
+  await dee.eval(`(() => { const i = document.getElementById("pay-input"); i.focus(); i.value = "Venmo"; i.dispatchEvent(new InputEvent("input", { inputType: "insertText", data: "o", bubbles: true })); return true; })()`);
+  check(await addShown(), "typed: + Add");
+  await dee.eval(`(document.getElementById("pay-add").click(), true)`);
+  check(JSON.stringify(await chips(dee)) === JSON.stringify(["Venmo"]), "the bubble", await chips(dee));
+  check((await dee.eval(`document.getElementById("pay-input").value`)) === "", "the box emptied");
+  check(!(await addShown()), "+ Add gone again");
+  check(await dee.eval(`document.activeElement === document.getElementById("pay-input")`), "still typing in the box (the keyboard stays)");
+  // a refused one: + Add stays with the text, to fix
+  await dee.eval(`(() => { const i = document.getElementById("pay-input"); i.value = "V"; i.dispatchEvent(new InputEvent("input", { inputType: "insertText", data: "V", bubbles: true })); return true; })()`);
+  await dee.eval(`(document.getElementById("pay-add").click(), true)`);
+  check((await err(dee)) === "At least 2 characters", "refused, said", await err(dee));
+  check(await addShown(), "+ Add still there, the text to fix");
+  await dee.eval(`(closePaySheet(), true)`);
+
+  // (review 2026-12-03) a Korean keyboard is always mid-syllable; Japanese
+  // or Chinese before converting: + Add then changed the box while the
+  // keyboard was still composing — iOS Safari's keyboard stuck (WebKit bug
+  // 255857). The word is first finished (the box let go), then added, and
+  // the box taken back
+  step("+ Add mid-composition (Korean, Japanese, Chinese): the keyboard finishes the word first, then the bubble");
+  await dee.eval(`(state.myPayments = [], openPaySheet(), true)`);
+  await dee.waitFor(`paySheetOpen()`, "the form, empty");
+  await dee.eval(`(() => {
+    const i = document.getElementById("pay-input");
+    i.focus();
+    window.__payLog = [];
+    i.addEventListener("blur", () => window.__payLog.push("let go:" + payDraft.length), { once: true });
+    i.dispatchEvent(new CompositionEvent("compositionstart", { data: "" }));
+    i.value = "카드";
+    i.dispatchEvent(new InputEvent("input", { inputType: "insertCompositionText", data: "카드", isComposing: true, bubbles: true }));
+    return true;
+  })()`);
+  check(await addShown(), "+ Add shown while composing");
+  await dee.eval(`(document.getElementById("pay-add").click(), true)`);
+  const imeLog = await dee.eval(`window.__payLog`);
+  check(JSON.stringify(imeLog) === JSON.stringify(["let go:0"]), "the box let go BEFORE anything changed (the word finished)", imeLog);
+  check(JSON.stringify(await chips(dee)) === JSON.stringify(["카드"]), "then the bubble", await chips(dee));
+  check(await dee.eval(`document.activeElement === document.getElementById("pay-input")`), "and the box taken back, to type the next");
+  await dee.eval(`(closePaySheet(), true)`);
+
   check(dan.errors.length === 0 && rita.errors.length === 0 && dee.errors.length === 0, "no page errors", [...dan.errors, ...rita.errors, ...dee.errors]);
 });

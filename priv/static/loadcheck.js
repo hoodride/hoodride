@@ -56,6 +56,7 @@
     ["viewstore.js", "HoodViewStore"],
     ["readstore.js", "HoodReadStore"],
     ["chatstore.js", "HoodChatStore"],
+    ["tripstore.js", "HoodTripStore"],
     ["car.js", "HoodCar"],
     ["icons.js", "HoodIcons"],
     ["avatar.js", "HoodAvatar"],

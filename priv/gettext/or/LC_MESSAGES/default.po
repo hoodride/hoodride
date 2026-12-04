@@ -21,6 +21,10 @@ msgstr "ରାଇଡ ଗ୍ରହଣ କରାଯାଉଛି…"
 msgid "Accepting…"
 msgstr "ଗ୍ରହଣ କରାଯାଉଛି…"
 
+#: priv/static/index.html
+msgid "Add"
+msgstr "ଯୋଡ଼ନ୍ତୁ"
+
 #: priv/static/app.js
 msgid "Add at least one"
 msgstr "ଅତି କମରେ ଗୋଟିଏ ଯୋଡନ୍ତୁ"
@@ -48,10 +52,6 @@ msgstr "ଅତି କମରେ {min}ଟି ଅକ୍ଷର"
 #: priv/static/index.html
 msgid "Back"
 msgstr "ପଛକୁ"
-
-#: priv/static/app.js
-msgid "Back to the sign-in page"
-msgstr "ସାଇନ ଇନ ପେଜକୁ ଫେରନ୍ତୁ"
 
 #: priv/static/index.html
 msgid "Before you start"
@@ -310,6 +310,10 @@ msgid "Couldn't refresh right now — try again later"
 msgstr "ବର୍ତ୍ତମାନ ରିଫ୍ରେସ କରିହେଲା ନାହିଁ — ପରେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ"
 
 #: priv/static/app.js
+msgid "Couldn't save it on this phone"
+msgstr "ଏହି ଫୋନରେ ସେଭ କରିହେଲା ନାହିଁ"
+
+#: priv/static/app.js
 msgid "Couldn't save right now — try again in a moment."
 msgstr "ବର୍ତ୍ତମାନ ସେଭ କରିହେଲା ନାହିଁ — ଟିକେ ପରେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।"
 
@@ -480,6 +484,10 @@ msgstr "ମୁଁ ପହଞ୍ଚିଗଲି"
 msgid "Just the name — share links, handles and numbers in chat"
 msgstr "କେବଳ ନାମ — ଲିଙ୍କ, ହ୍ୟାଣ୍ଡଲ ଓ ନମ୍ବର ଚାଟରେ ସେୟାର କରନ୍ତୁ"
 
+#: priv/static/index.html
+msgid "Kept on this phone until you sign out"
+msgstr "ଆପଣ ସାଇନ ଆଉଟ କରିବା ପର୍ଯ୍ୟନ୍ତ ଏହି ଫୋନରେ ରଖାଯାଏ"
+
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/index.html
 msgid "Language"
 msgstr "ଭାଷା"
@@ -549,6 +557,10 @@ msgid "Model"
 msgstr "ମଡେଲ"
 
 #: priv/static/index.html
+msgid "My phone number"
+msgstr "ମୋ ଫୋନ ନମ୍ବର"
+
+#: priv/static/index.html
 msgid "Navigate"
 msgstr "ନାଭିଗେଟ କରନ୍ତୁ"
 
@@ -560,9 +572,17 @@ msgstr "ନାଭିଗେସନ ଆପ"
 msgid "Need a ride"
 msgstr "ରାଇଡ ଦରକାର"
 
+#: priv/static/app.js
+msgid "Neighbor"
+msgstr "ପଡ଼ୋଶୀ"
+
 #: priv/static/index.html
 msgid "Neighbors giving neighbors rides. See cars and people who need a ride nearby, message each other, and ride together."
 msgstr "ପଡ଼ୋଶୀଙ୍କୁ ପଡ଼ୋଶୀଙ୍କ ରାଇଡ। ପାଖରେ ଥିବା କାର ଏବଂ ରାଇଡ ଦରକାର ଥିବା ଲୋକଙ୍କୁ ଦେଖନ୍ତୁ, ପରସ୍ପରକୁ ମେସେଜ ପଠାନ୍ତୁ ଏବଂ ଏକାଠି ଯାତ୍ରା କରନ୍ତୁ।"
+
+#: priv/static/index.html
+msgid "Never shown on your card. Kept on this phone until you sign out."
+msgstr "ଆପଣଙ୍କ କାର୍ଡରେ କେବେ ଦେଖାଯାଏ ନାହିଁ। ଆପଣ ସାଇନ ଆଉଟ କରିବା ପର୍ଯ୍ୟନ୍ତ ଏହି ଫୋନରେ ରଖାଯାଏ।"
 
 #: priv/static/app.js
 msgid "New messages"
@@ -573,16 +593,32 @@ msgid "No languages found"
 msgstr "କୌଣସି ଭାଷା ମିଳିଲା ନାହିଁ"
 
 #: priv/static/app.js
+msgid "No phone number"
+msgstr "ଫୋନ ନମ୍ବର ନାହିଁ"
+
+#: priv/static/app.js
+msgid "No trips yet"
+msgstr "ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ଯାତ୍ରା ନାହିଁ"
+
+#: priv/static/app.js
+msgid "None yet"
+msgstr "ଏପର୍ଯ୍ୟନ୍ତ ନାହିଁ"
+
+#: priv/static/app.js
+msgid "Not added"
+msgstr "ଯୋଗ କରାଯାଇନାହିଁ"
+
+#: priv/static/app.js
 msgid "Not available"
 msgstr "ଉପଲବ୍ଧ ନାହିଁ"
-
-#: priv/static/app.js, priv/static/index.html
-msgid "On all your devices"
-msgstr "ଆପଣଙ୍କ ସମସ୍ତ ଡିଭାଇସରେ"
 
 #: priv/static/index.html
 msgid "Open directions in"
 msgstr "ରାସ୍ତା ଏଥିରେ ଖୋଲନ୍ତୁ"
+
+#: priv/static/index.html
+msgid "Optional. When a ride starts, it's sent to the person you ride with, so they can call you if something's left behind. They keep it in their trips."
+msgstr "ଇଚ୍ଛାଧୀନ। ରାଇଡ ଆରମ୍ଭ ହେଲେ, ଏହା ଆପଣଙ୍କ ସହ ଯାତ୍ରା କରୁଥିବା ବ୍ୟକ୍ତିଙ୍କୁ ପଠାଯାଏ, ଯେପରି କିଛି ଛାଡ଼ିଗଲେ ସେମାନେ ଆପଣଙ୍କୁ କଲ କରିପାରିବେ। ସେମାନେ ଏହାକୁ ସେମାନଙ୍କ ଯାତ୍ରାରେ ରଖନ୍ତି।"
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -658,6 +694,14 @@ msgstr "ନାଲି"
 #: priv/static/index.html
 msgid "Refresh from Google"
 msgstr "Google ରୁ ରିଫ୍ରେସ କରନ୍ତୁ"
+
+#: priv/static/index.html
+msgid "Remove my number"
+msgstr "ମୋ ନମ୍ବର ହଟାନ୍ତୁ"
+
+#: priv/static/index.html
+msgid "Removing it later stops it being sent on new rides; people you've already ridden with keep it."
+msgstr "ପରେ ହଟାଇଲେ ନୂଆ ଯାତ୍ରାରେ ଏହା ପଠାଯିବ ନାହିଁ; ଯେଉଁମାନଙ୍କ ସହ ଆପଣ ଆଗରୁ ଯାତ୍ରା କରିଛନ୍ତି, ସେମାନେ ଏହାକୁ ରଖିବେ।"
 
 #: priv/static/app.js
 msgid "Request cancelled"
@@ -771,6 +815,10 @@ msgstr "ମ୍ୟାପର କ୍ରେଡିଟ ଦେଖାନ୍ତୁ କି
 msgid "Sign out"
 msgstr "ସାଇନ ଆଉଟ କରନ୍ତୁ"
 
+#: priv/static/index.html
+msgid "Sign out on all your devices?"
+msgstr "ଆପଣଙ୍କ ସମସ୍ତ ଡିଭାଇସରୁ ସାଇନ ଆଉଟ କରିବେ?"
+
 #: lib/hoodride_web/controllers/auth_controller.ex
 msgid "Sign-in is busy right now — try again in a moment."
 msgstr "ସାଇନ ଇନ ଏବେ ବ୍ୟସ୍ତ ଅଛି — ଟିକେ ପରେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।"
@@ -804,6 +852,10 @@ msgstr "କାଢ଼ିବାକୁ ଟାପ କରନ୍ତୁ"
 #: priv/static/index.html
 msgid "Terms"
 msgstr "ସର୍ତ୍ତାବଳୀ"
+
+#: priv/static/app.js
+msgid "That doesn't look like a phone number"
+msgstr "ଏହା ଫୋନ ନମ୍ବର ପରି ଲାଗୁନାହିଁ"
 
 #: priv/static/app.js
 msgid "That driver isn't around anymore"
@@ -841,13 +893,17 @@ msgstr "ମେସେଜ ବହୁତ ଲମ୍ବା — ପଠାଇବାକ�
 msgid "Too long — {max} characters at most"
 msgstr "ବହୁତ ଲମ୍ବା — ସର୍ବାଧିକ {max}ଟି ଅକ୍ଷର"
 
+#: priv/static/index.html
+msgid "Trips"
+msgstr "ଯାତ୍ରା"
+
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/app.js
 msgid "Try again"
 msgstr "ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ"
 
 #: priv/static/index.html
-msgid "Type how riders can pay"
-msgstr "ଯାତ୍ରୀମାନେ କିପରି ଦେୟ ଦେଇପାରିବେ ଲେଖନ୍ତୁ"
+msgid "Type one, then tap + Add"
+msgstr "ଗୋଟିଏ ଲେଖନ୍ତୁ, ତାପରେ + ଯୋଡ଼ନ୍ତୁ ଟ୍ୟାପ୍ କରନ୍ତୁ"
 
 #: priv/static/index.html
 msgid "Type {word} to confirm"
@@ -910,8 +966,16 @@ msgid "You can refresh your name and photo after your ride"
 msgstr "ରାଇଡ ପରେ ଆପଣ ଆପଣଙ୍କ ନାମ ଏବଂ ଫଟୋ ରିଫ୍ରେସ କରିପାରିବେ"
 
 #: priv/static/app.js
+msgid "You drove · {when}"
+msgstr "ଆପଣ ଚଳାଇଲେ · {when}"
+
+#: priv/static/app.js
 msgid "You haven't blocked anyone"
 msgstr "ଆପଣ କାହାକୁ ବ୍ଲକ କରିନାହାନ୍ତି"
+
+#: priv/static/app.js
+msgid "You rode · {when}"
+msgstr "ଆପଣ ଚଢ଼ିଲେ · {when}"
 
 #: priv/static/app.js
 msgid "You won't see each other, and your chat and any ride will end."
@@ -920,6 +984,10 @@ msgstr "ଆପଣମାନେ ପରସ୍ପରକୁ ଦେଖିପାରି�
 #: priv/static/app.js
 msgid "You'll be able to see and message each other again."
 msgstr "ଆପଣମାନେ ପୁଣି ପରସ୍ପରକୁ ଦେଖିପାରିବେ ଓ ମେସେଜ କରିପାରିବେ।"
+
+#: priv/static/index.html
+msgid "You'll be taken off the map, and your chats and trips on this phone will be removed."
+msgstr "ଆପଣଙ୍କୁ ମାନଚିତ୍ରରୁ ହଟାଯିବ, ଏବଂ ଏହି ଫୋନରେ ଥିବା ଆପଣଙ୍କ ଚାଟ ଓ ଯାତ୍ରା ଡିଲିଟ ହେବ।"
 
 #: priv/static/rehydrate.js
 msgid "You're no longer online — tap GO ONLINE to drive again"
@@ -1020,6 +1088,10 @@ msgstr "ରଙ୍ଗ"
 #: priv/static/app.js
 msgid "cool, I'll watch for you"
 msgstr "ଠିକ ଅଛି, ମୁଁ ଆପଣଙ୍କୁ ଅପେକ୍ଷା କରିବି"
+
+#: priv/static/app.js
+msgid "e.g. {example}"
+msgstr "ଯେପରି {example}"
 
 #: priv/static/app.js
 msgid "got it, heading to your pin 📍"

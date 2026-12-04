@@ -67,10 +67,12 @@ defmodule HoodrideWeb.SourceLinkTest do
 
     assert File.read!("README.md") =~ "(#{@discord})"
 
-    {logout, _} = :binary.match(html, ~s(id="btn-logout"))
+    # (owner, 2026-12-03) the code and community links first, the account
+    # last: Delete account · Sign out
     {cat, _} = :binary.match(html, ~s(<p class="drawer-source">))
     {delete, _} = :binary.match(html, ~s(id="btn-delete"))
-    assert logout < cat and cat < delete
+    {logout, _} = :binary.match(html, ~s(id="btn-logout"))
+    assert cat < delete and delete < logout
 
     # and it's the README's repository
     assert File.read!("README.md") =~ "git clone #{@repo}.git"

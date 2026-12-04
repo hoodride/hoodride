@@ -21,6 +21,10 @@ msgstr "S'està acceptant el viatge…"
 msgid "Accepting…"
 msgstr "S'està acceptant…"
 
+#: priv/static/index.html
+msgid "Add"
+msgstr "Afegeix"
+
 #: priv/static/app.js
 msgid "Add at least one"
 msgstr "Afegeix-ne almenys un"
@@ -48,10 +52,6 @@ msgstr "Com a mínim {min} caràcters"
 #: priv/static/index.html
 msgid "Back"
 msgstr "Enrere"
-
-#: priv/static/app.js
-msgid "Back to the sign-in page"
-msgstr "Torna a la pàgina d'inici de sessió"
 
 #: priv/static/index.html
 msgid "Before you start"
@@ -310,6 +310,10 @@ msgid "Couldn't refresh right now — try again later"
 msgstr "No s'ha pogut actualitzar ara. Torna-ho a provar més tard"
 
 #: priv/static/app.js
+msgid "Couldn't save it on this phone"
+msgstr "No s'ha pogut desar en aquest telèfon"
+
+#: priv/static/app.js
 msgid "Couldn't save right now — try again in a moment."
 msgstr "No s'ha pogut desar ara. Torna-ho a provar d'aquí a un moment."
 
@@ -480,6 +484,10 @@ msgstr "Ja hi soc"
 msgid "Just the name — share links, handles and numbers in chat"
 msgstr "Només el nom: comparteix enllaços, usuaris i números al xat"
 
+#: priv/static/index.html
+msgid "Kept on this phone until you sign out"
+msgstr "Es guarden en aquest telèfon fins que tanquis la sessió"
+
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/index.html
 msgid "Language"
 msgstr "Idioma"
@@ -549,6 +557,10 @@ msgid "Model"
 msgstr "Model"
 
 #: priv/static/index.html
+msgid "My phone number"
+msgstr "El meu número de telèfon"
+
+#: priv/static/index.html
 msgid "Navigate"
 msgstr "Navega"
 
@@ -560,9 +572,17 @@ msgstr "App de navegació"
 msgid "Need a ride"
 msgstr "Necessito un viatge"
 
+#: priv/static/app.js
+msgid "Neighbor"
+msgstr "Veí"
+
 #: priv/static/index.html
 msgid "Neighbors giving neighbors rides. See cars and people who need a ride nearby, message each other, and ride together."
 msgstr "Veïns que porten veïns. Mira els cotxes i les persones properes que necessiten un viatge, envieu-vos missatges i viatgeu junts."
+
+#: priv/static/index.html
+msgid "Never shown on your card. Kept on this phone until you sign out."
+msgstr "Mai no es mostra a la teva targeta. Es guarda en aquest telèfon fins que tanquis la sessió."
 
 #: priv/static/app.js
 msgid "New messages"
@@ -573,16 +593,32 @@ msgid "No languages found"
 msgstr "No s'ha trobat cap idioma"
 
 #: priv/static/app.js
+msgid "No phone number"
+msgstr "Sense número de telèfon"
+
+#: priv/static/app.js
+msgid "No trips yet"
+msgstr "Encara no hi ha viatges"
+
+#: priv/static/app.js
+msgid "None yet"
+msgstr "Encara cap"
+
+#: priv/static/app.js
+msgid "Not added"
+msgstr "No afegit"
+
+#: priv/static/app.js
 msgid "Not available"
 msgstr "No disponible"
-
-#: priv/static/app.js, priv/static/index.html
-msgid "On all your devices"
-msgstr "En tots els teus dispositius"
 
 #: priv/static/index.html
 msgid "Open directions in"
 msgstr "Obre les indicacions a"
+
+#: priv/static/index.html
+msgid "Optional. When a ride starts, it's sent to the person you ride with, so they can call you if something's left behind. They keep it in their trips."
+msgstr "Opcional. Quan comença un viatge, s'envia a la persona amb qui vas, perquè et pugui trucar si es deixa alguna cosa. El guarda als seus viatges."
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -658,6 +694,14 @@ msgstr "vermell"
 #: priv/static/index.html
 msgid "Refresh from Google"
 msgstr "Actualitza des de Google"
+
+#: priv/static/index.html
+msgid "Remove my number"
+msgstr "Elimina el meu número"
+
+#: priv/static/index.html
+msgid "Removing it later stops it being sent on new rides; people you've already ridden with keep it."
+msgstr "Si l'elimines més endavant, deixarà d'enviar-se en viatges nous; les persones amb qui ja has viatjat el conserven."
 
 #: priv/static/app.js
 msgid "Request cancelled"
@@ -771,6 +815,10 @@ msgstr "Mostra o amaga els crèdits del mapa"
 msgid "Sign out"
 msgstr "Tanca la sessió"
 
+#: priv/static/index.html
+msgid "Sign out on all your devices?"
+msgstr "Vols tancar la sessió a tots els teus dispositius?"
+
 #: lib/hoodride_web/controllers/auth_controller.ex
 msgid "Sign-in is busy right now — try again in a moment."
 msgstr "L'inici de sessió està saturat ara mateix. Torna-ho a provar d'aquí a un moment."
@@ -804,6 +852,10 @@ msgstr "Toca per treure'l"
 #: priv/static/index.html
 msgid "Terms"
 msgstr "Condicions"
+
+#: priv/static/app.js
+msgid "That doesn't look like a phone number"
+msgstr "Això no sembla un número de telèfon"
 
 #: priv/static/app.js
 msgid "That driver isn't around anymore"
@@ -841,13 +893,17 @@ msgstr "Missatge massa llarg: escurça el missatge per enviar-lo"
 msgid "Too long — {max} characters at most"
 msgstr "Massa llarg: {max} caràcters com a màxim"
 
+#: priv/static/index.html
+msgid "Trips"
+msgstr "Viatges"
+
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/app.js
 msgid "Try again"
 msgstr "Torna-ho a provar"
 
 #: priv/static/index.html
-msgid "Type how riders can pay"
-msgstr "Escriu com poden pagar els passatgers"
+msgid "Type one, then tap + Add"
+msgstr "Escriu-ne un i toca + Afegeix"
 
 #: priv/static/index.html
 msgid "Type {word} to confirm"
@@ -910,8 +966,16 @@ msgid "You can refresh your name and photo after your ride"
 msgstr "Podràs actualitzar el nom i la foto després del viatge"
 
 #: priv/static/app.js
+msgid "You drove · {when}"
+msgstr "Vas conduir · {when}"
+
+#: priv/static/app.js
 msgid "You haven't blocked anyone"
 msgstr "No has bloquejat ningú"
+
+#: priv/static/app.js
+msgid "You rode · {when}"
+msgstr "Vas anar-hi · {when}"
 
 #: priv/static/app.js
 msgid "You won't see each other, and your chat and any ride will end."
@@ -920,6 +984,10 @@ msgstr "No us veureu l'un a l'altre, i el vostre xat i qualsevol viatge s'acabar
 #: priv/static/app.js
 msgid "You'll be able to see and message each other again."
 msgstr "Us podreu tornar a veure i enviar missatges."
+
+#: priv/static/index.html
+msgid "You'll be taken off the map, and your chats and trips on this phone will be removed."
+msgstr "Sortiràs del mapa i se suprimiran els teus xats i viatges d'aquest telèfon."
 
 #: priv/static/rehydrate.js
 msgid "You're no longer online — tap GO ONLINE to drive again"
@@ -1020,6 +1088,10 @@ msgstr "color"
 #: priv/static/app.js
 msgid "cool, I'll watch for you"
 msgstr "Genial, estaré atent"
+
+#: priv/static/app.js
+msgid "e.g. {example}"
+msgstr "p. ex. {example}"
 
 #: priv/static/app.js
 msgid "got it, heading to your pin 📍"

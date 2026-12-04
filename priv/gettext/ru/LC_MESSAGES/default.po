@@ -21,6 +21,10 @@ msgstr "Принимаем поездку…"
 msgid "Accepting…"
 msgstr "Принимаем…"
 
+#: priv/static/index.html
+msgid "Add"
+msgstr "Добавить"
+
 #: priv/static/app.js
 msgid "Add at least one"
 msgstr "Добавьте хотя бы один"
@@ -48,10 +52,6 @@ msgstr "Не меньше {min} символов"
 #: priv/static/index.html
 msgid "Back"
 msgstr "Назад"
-
-#: priv/static/app.js
-msgid "Back to the sign-in page"
-msgstr "Вернуться на страницу входа"
 
 #: priv/static/index.html
 msgid "Before you start"
@@ -310,6 +310,10 @@ msgid "Couldn't refresh right now — try again later"
 msgstr "Сейчас не удалось обновить. Попробуйте позже"
 
 #: priv/static/app.js
+msgid "Couldn't save it on this phone"
+msgstr "Не удалось сохранить на этом телефоне"
+
+#: priv/static/app.js
 msgid "Couldn't save right now — try again in a moment."
 msgstr "Сейчас не удалось сохранить. Попробуйте чуть позже."
 
@@ -480,6 +484,10 @@ msgstr "Я на месте"
 msgid "Just the name — share links, handles and numbers in chat"
 msgstr "Только название — ссылки, ники и номера отправляйте в чате"
 
+#: priv/static/index.html
+msgid "Kept on this phone until you sign out"
+msgstr "Хранятся на этом телефоне, пока вы не выйдете"
+
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/index.html
 msgid "Language"
 msgstr "Язык"
@@ -549,6 +557,10 @@ msgid "Model"
 msgstr "Модель"
 
 #: priv/static/index.html
+msgid "My phone number"
+msgstr "Мой номер телефона"
+
+#: priv/static/index.html
 msgid "Navigate"
 msgstr "Маршрут"
 
@@ -560,9 +572,17 @@ msgstr "Приложение для навигации"
 msgid "Need a ride"
 msgstr "Нужна поездка"
 
+#: priv/static/app.js
+msgid "Neighbor"
+msgstr "Сосед"
+
 #: priv/static/index.html
 msgid "Neighbors giving neighbors rides. See cars and people who need a ride nearby, message each other, and ride together."
 msgstr "Соседи подвозят соседей. Смотрите, какие машины рядом и кому нужна поездка, переписывайтесь и езжайте вместе."
+
+#: priv/static/index.html
+msgid "Never shown on your card. Kept on this phone until you sign out."
+msgstr "Никогда не показывается в вашей карточке. Хранится на этом телефоне, пока вы не выйдете."
 
 #: priv/static/app.js
 msgid "New messages"
@@ -573,16 +593,32 @@ msgid "No languages found"
 msgstr "Языки не найдены"
 
 #: priv/static/app.js
+msgid "No phone number"
+msgstr "Нет номера телефона"
+
+#: priv/static/app.js
+msgid "No trips yet"
+msgstr "Поездок пока нет"
+
+#: priv/static/app.js
+msgid "None yet"
+msgstr "Пока нет"
+
+#: priv/static/app.js
+msgid "Not added"
+msgstr "Не добавлен"
+
+#: priv/static/app.js
 msgid "Not available"
 msgstr "Недоступно"
-
-#: priv/static/app.js, priv/static/index.html
-msgid "On all your devices"
-msgstr "На всех ваших устройствах"
 
 #: priv/static/index.html
 msgid "Open directions in"
 msgstr "Открыть маршрут в"
+
+#: priv/static/index.html
+msgid "Optional. When a ride starts, it's sent to the person you ride with, so they can call you if something's left behind. They keep it in their trips."
+msgstr "Необязательно. Когда поездка начинается, номер отправляется человеку, с которым вы едете, чтобы он мог позвонить, если что-то забыто. Он сохраняет его в своих поездках."
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -658,6 +694,14 @@ msgstr "красный"
 #: priv/static/index.html
 msgid "Refresh from Google"
 msgstr "Обновить из Google"
+
+#: priv/static/index.html
+msgid "Remove my number"
+msgstr "Удалить мой номер"
+
+#: priv/static/index.html
+msgid "Removing it later stops it being sent on new rides; people you've already ridden with keep it."
+msgstr "Если удалить его позже, он перестанет отправляться в новых поездках; те, с кем вы уже ездили, его сохранят."
 
 #: priv/static/app.js
 msgid "Request cancelled"
@@ -771,6 +815,10 @@ msgstr "Показать или скрыть авторов карты"
 msgid "Sign out"
 msgstr "Выйти"
 
+#: priv/static/index.html
+msgid "Sign out on all your devices?"
+msgstr "Выйти на всех ваших устройствах?"
+
 #: lib/hoodride_web/controllers/auth_controller.ex
 msgid "Sign-in is busy right now — try again in a moment."
 msgstr "Вход сейчас перегружен. Попробуйте ещё раз чуть позже."
@@ -804,6 +852,10 @@ msgstr "Нажмите, чтобы убрать"
 #: priv/static/index.html
 msgid "Terms"
 msgstr "Условия использования"
+
+#: priv/static/app.js
+msgid "That doesn't look like a phone number"
+msgstr "Это не похоже на номер телефона"
 
 #: priv/static/app.js
 msgid "That driver isn't around anymore"
@@ -841,13 +893,17 @@ msgstr "Сообщение слишком длинное: сократите с�
 msgid "Too long — {max} characters at most"
 msgstr "Слишком длинно — не больше {max} символов"
 
+#: priv/static/index.html
+msgid "Trips"
+msgstr "Поездки"
+
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/app.js
 msgid "Try again"
 msgstr "Повторить"
 
 #: priv/static/index.html
-msgid "Type how riders can pay"
-msgstr "Напишите, как пассажиры могут заплатить"
+msgid "Type one, then tap + Add"
+msgstr "Введите способ и нажмите + Добавить"
 
 #: priv/static/index.html
 msgid "Type {word} to confirm"
@@ -910,8 +966,16 @@ msgid "You can refresh your name and photo after your ride"
 msgstr "Обновить имя и фото можно после поездки"
 
 #: priv/static/app.js
+msgid "You drove · {when}"
+msgstr "Вы вели · {when}"
+
+#: priv/static/app.js
 msgid "You haven't blocked anyone"
 msgstr "Вы никого не заблокировали"
+
+#: priv/static/app.js
+msgid "You rode · {when}"
+msgstr "Вы ехали · {when}"
 
 #: priv/static/app.js
 msgid "You won't see each other, and your chat and any ride will end."
@@ -920,6 +984,10 @@ msgstr "Вы не будете видеть друг друга, а ваш ча�
 #: priv/static/app.js
 msgid "You'll be able to see and message each other again."
 msgstr "Вы снова сможете видеть друг друга и переписываться."
+
+#: priv/static/index.html
+msgid "You'll be taken off the map, and your chats and trips on this phone will be removed."
+msgstr "Вы пропадёте с карты, а ваши чаты и поездки на этом телефоне будут удалены."
 
 #: priv/static/rehydrate.js
 msgid "You're no longer online — tap GO ONLINE to drive again"
@@ -1020,6 +1088,10 @@ msgstr "цвет"
 #: priv/static/app.js
 msgid "cool, I'll watch for you"
 msgstr "Отлично, буду высматривать"
+
+#: priv/static/app.js
+msgid "e.g. {example}"
+msgstr "например, {example}"
 
 #: priv/static/app.js
 msgid "got it, heading to your pin 📍"

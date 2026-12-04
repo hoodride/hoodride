@@ -54,7 +54,7 @@ defmodule HoodrideWeb.RideChannel do
   # limit, fire-and-forget events are dropped; replying ones say so.
   @ride_per_minute Hoodride.Limits.ride_per_minute()
   @ride_burst Hoodride.Limits.ride_burst()
-  @noreply_events ~w(pos set_pin clear_pin end_ride)
+  @noreply_events ~w(pos set_pin clear_pin end_ride phone)
 
   @impl true
   def handle_in(name, payload, socket) do
@@ -81,6 +81,30 @@ defmodule HoodrideWeb.RideChannel do
     end
 
     {:noreply, socket}
+  end
+
+  # YOUR PHONE NUMBER, if you added one (owner, 2026-12-03): kept on your
+  # own phone; sent here at ride start (and at every (re)join, and when the
+  # partner joins: "partner_here") so your partner can reach you about
+  # something left behind. Passed on, never kept — not in the ride, not in a
+  # table — and never logged ("phone" is a filtered parameter). Only while
+  # the sender holds a seat in THIS ride; the receiver's seat is checked in
+  # handle_out, as a position's. The same format check as the app's
+  # (tripstore.js cleanPhone): digits, a leading +, spaces ( ) - . — at
+  # least 4 digits, at most phone_chars characters (owner, 2026-12-03)
+  defp event("phone", %{"phone" => phone}, socket) when is_binary(phone) do
+    case clean_phone(phone) do
+      nil ->
+        {:reply, {:error, %{reason: "bad_request"}}, socket}
+
+      clean ->
+        %{user_id: user_id, ride_id: ride_id} = socket.assigns
+
+        if Rides.ride_id_of_user(user_id) == ride_id,
+          do: broadcast_from!(socket, "peer_phone", %{from: user_id, phone: clean})
+
+        {:noreply, socket}
+    end
   end
 
   defp event("set_pin", %{"lat" => lat, "lng" => lng}, socket)
@@ -111,6 +135,19 @@ defmodule HoodrideWeb.RideChannel do
     {:reply, {:error, %{reason: "bad_request"}}, socket}
   end
 
+  @phone_chars Hoodride.Limits.phone_chars()
+  @phone_digits_min Hoodride.Limits.phone_digits_min()
+  defp clean_phone(raw) do
+    # (invisible formatting marks out first, as the app does: a number
+    # copied from Contacts on a Mac comes wrapped in direction marks)
+    s = raw |> String.replace(~r/\p{Cf}/u, "") |> String.trim() |> String.replace(~r/\s+/u, " ")
+    digits = s |> String.replace(~r/\D/, "") |> String.length()
+
+    if s != "" and String.length(s) <= @phone_chars and
+         Regex.match?(~r/\A\+?[0-9 ()\-.]+\z/, s) and digits >= @phone_digits_min,
+       do: s
+  end
+
   # THE JOIN GAP: Phoenix subscribes to the topic only AFTER join/3 returns,
   # so a ride ending in between broadcast "ended" to nobody here — the join
   # succeeded onto a dead ride (the monster test caught a rider sitting in
@@ -129,6 +166,10 @@ defmodule HoodrideWeb.RideChannel do
     %{user_id: user_id, ride_id: ride_id} = socket.assigns
 
     if Rides.ride_id_of_user(user_id) == ride_id do
+      # the partner's app sends its number again (it may have gone out
+      # before we were here to hear it)
+      broadcast_from!(socket, "partner_here", %{from: user_id})
+
       case Rides.peer_position(ride_id, user_id) do
         %{} = p -> push(socket, "peer_pos", p)
         nil -> :ok
@@ -155,7 +196,7 @@ defmodule HoodrideWeb.RideChannel do
   # the RECEIVER's seat — every end frees the seats before it broadcasts —
   # an exact position reaches only someone still seated in this ride. A
   # ride is two people at ~1 position a second: the extra hop is nothing.
-  intercept ["ended", "peer_pos"]
+  intercept ["ended", "peer_pos", "peer_phone"]
 
   @impl true
   def handle_out("ended", payload, socket) do
@@ -163,9 +204,9 @@ defmodule HoodrideWeb.RideChannel do
     {:stop, :normal, socket}
   end
 
-  def handle_out("peer_pos", payload, socket) do
+  def handle_out(event, payload, socket) when event in ["peer_pos", "peer_phone"] do
     if Rides.ride_id_of_user(socket.assigns.user_id) == socket.assigns.ride_id,
-      do: push(socket, "peer_pos", payload)
+      do: push(socket, event, payload)
 
     {:noreply, socket}
   end

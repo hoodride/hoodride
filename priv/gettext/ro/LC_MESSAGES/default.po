@@ -21,6 +21,10 @@ msgstr "Se acceptă cursa…"
 msgid "Accepting…"
 msgstr "Se acceptă…"
 
+#: priv/static/index.html
+msgid "Add"
+msgstr "Adaugă"
+
 #: priv/static/app.js
 msgid "Add at least one"
 msgstr "Adaugă cel puțin una"
@@ -48,10 +52,6 @@ msgstr "Cel puțin {min} caractere"
 #: priv/static/index.html
 msgid "Back"
 msgstr "Înapoi"
-
-#: priv/static/app.js
-msgid "Back to the sign-in page"
-msgstr "Înapoi la pagina de conectare"
 
 #: priv/static/index.html
 msgid "Before you start"
@@ -310,6 +310,10 @@ msgid "Couldn't refresh right now — try again later"
 msgstr "Nu s-a putut reîmprospăta acum – încearcă mai târziu"
 
 #: priv/static/app.js
+msgid "Couldn't save it on this phone"
+msgstr "Nu s-a putut salva pe acest telefon"
+
+#: priv/static/app.js
 msgid "Couldn't save right now — try again in a moment."
 msgstr "Nu s-a putut salva acum – încearcă din nou peste câteva clipe."
 
@@ -480,6 +484,10 @@ msgstr "Am ajuns"
 msgid "Just the name — share links, handles and numbers in chat"
 msgstr "Doar numele – trimite linkuri, nume de utilizator și numere în chat"
 
+#: priv/static/index.html
+msgid "Kept on this phone until you sign out"
+msgstr "Păstrate pe acest telefon până te deconectezi"
+
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/index.html
 msgid "Language"
 msgstr "Limbă"
@@ -549,6 +557,10 @@ msgid "Model"
 msgstr "Model"
 
 #: priv/static/index.html
+msgid "My phone number"
+msgstr "Numărul meu de telefon"
+
+#: priv/static/index.html
 msgid "Navigate"
 msgstr "Navighează"
 
@@ -560,9 +572,17 @@ msgstr "Aplicație de navigare"
 msgid "Need a ride"
 msgstr "Am nevoie de o cursă"
 
+#: priv/static/app.js
+msgid "Neighbor"
+msgstr "Vecin"
+
 #: priv/static/index.html
 msgid "Neighbors giving neighbors rides. See cars and people who need a ride nearby, message each other, and ride together."
 msgstr "Vecini care își duc vecinii. Vezi mașinile și oamenii din apropiere care au nevoie de o cursă, scrieți-vă și mergeți împreună."
+
+#: priv/static/index.html
+msgid "Never shown on your card. Kept on this phone until you sign out."
+msgstr "Nu apare niciodată pe cardul tău. Păstrat pe acest telefon până te deconectezi."
 
 #: priv/static/app.js
 msgid "New messages"
@@ -573,16 +593,32 @@ msgid "No languages found"
 msgstr "Nu s-au găsit limbi"
 
 #: priv/static/app.js
+msgid "No phone number"
+msgstr "Fără număr de telefon"
+
+#: priv/static/app.js
+msgid "No trips yet"
+msgstr "Nicio cursă încă"
+
+#: priv/static/app.js
+msgid "None yet"
+msgstr "Niciuna încă"
+
+#: priv/static/app.js
+msgid "Not added"
+msgstr "Neadăugat"
+
+#: priv/static/app.js
 msgid "Not available"
 msgstr "Indisponibil"
-
-#: priv/static/app.js, priv/static/index.html
-msgid "On all your devices"
-msgstr "Pe toate dispozitivele tale"
 
 #: priv/static/index.html
 msgid "Open directions in"
 msgstr "Deschide indicațiile în"
+
+#: priv/static/index.html
+msgid "Optional. When a ride starts, it's sent to the person you ride with, so they can call you if something's left behind. They keep it in their trips."
+msgstr "Opțional. Când începe o cursă, e trimis persoanei cu care mergi, ca să te poată suna dacă rămâne ceva în mașină. Îl păstrează în cursele sale."
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -658,6 +694,14 @@ msgstr "roșu"
 #: priv/static/index.html
 msgid "Refresh from Google"
 msgstr "Reîmprospătează de la Google"
+
+#: priv/static/index.html
+msgid "Remove my number"
+msgstr "Șterge numărul meu"
+
+#: priv/static/index.html
+msgid "Removing it later stops it being sent on new rides; people you've already ridden with keep it."
+msgstr "Dacă îl ștergi mai târziu, nu mai e trimis la cursele noi; cei cu care ai mers deja îl păstrează."
 
 #: priv/static/app.js
 msgid "Request cancelled"
@@ -771,6 +815,10 @@ msgstr "Afișează sau ascunde sursele hărții"
 msgid "Sign out"
 msgstr "Deconectează-te"
 
+#: priv/static/index.html
+msgid "Sign out on all your devices?"
+msgstr "Te deconectezi pe toate dispozitivele tale?"
+
 #: lib/hoodride_web/controllers/auth_controller.ex
 msgid "Sign-in is busy right now — try again in a moment."
 msgstr "Conectarea e aglomerată acum – încearcă din nou peste câteva clipe."
@@ -804,6 +852,10 @@ msgstr "Atinge ca să elimini"
 #: priv/static/index.html
 msgid "Terms"
 msgstr "Termenii"
+
+#: priv/static/app.js
+msgid "That doesn't look like a phone number"
+msgstr "Nu pare a fi un număr de telefon"
 
 #: priv/static/app.js
 msgid "That driver isn't around anymore"
@@ -841,13 +893,17 @@ msgstr "Mesaj prea lung – scurtează mesajul ca să-l poți trimite"
 msgid "Too long — {max} characters at most"
 msgstr "Prea lung – cel mult {max} caractere"
 
+#: priv/static/index.html
+msgid "Trips"
+msgstr "Curse"
+
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/app.js
 msgid "Try again"
 msgstr "Încearcă din nou"
 
 #: priv/static/index.html
-msgid "Type how riders can pay"
-msgstr "Scrie cum pot plăti pasagerii"
+msgid "Type one, then tap + Add"
+msgstr "Scrie una, apoi atinge + Adaugă"
 
 #: priv/static/index.html
 msgid "Type {word} to confirm"
@@ -910,8 +966,16 @@ msgid "You can refresh your name and photo after your ride"
 msgstr "Poți reîmprospăta numele și fotografia după cursă"
 
 #: priv/static/app.js
+msgid "You drove · {when}"
+msgstr "Ai condus · {when}"
+
+#: priv/static/app.js
 msgid "You haven't blocked anyone"
 msgstr "Nu ai blocat pe nimeni"
+
+#: priv/static/app.js
+msgid "You rode · {when}"
+msgstr "Ai mers · {when}"
 
 #: priv/static/app.js
 msgid "You won't see each other, and your chat and any ride will end."
@@ -920,6 +984,10 @@ msgstr "Nu vă veți mai vedea, iar chatul vostru și orice cursă se vor înche
 #: priv/static/app.js
 msgid "You'll be able to see and message each other again."
 msgstr "Vă veți putea vedea și scrie din nou."
+
+#: priv/static/index.html
+msgid "You'll be taken off the map, and your chats and trips on this phone will be removed."
+msgstr "Vei dispărea de pe hartă, iar chaturile și cursele tale de pe acest telefon vor fi șterse."
 
 #: priv/static/rehydrate.js
 msgid "You're no longer online — tap GO ONLINE to drive again"
@@ -1020,6 +1088,10 @@ msgstr "culoare"
 #: priv/static/app.js
 msgid "cool, I'll watch for you"
 msgstr "Super, stau cu ochii după tine"
+
+#: priv/static/app.js
+msgid "e.g. {example}"
+msgstr "de ex. {example}"
 
 #: priv/static/app.js
 msgid "got it, heading to your pin 📍"

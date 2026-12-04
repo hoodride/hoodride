@@ -21,6 +21,10 @@ msgstr "பயணத்தை ஏற்கிறது…"
 msgid "Accepting…"
 msgstr "ஏற்கிறது…"
 
+#: priv/static/index.html
+msgid "Add"
+msgstr "சேர்"
+
 #: priv/static/app.js
 msgid "Add at least one"
 msgstr "குறைந்தது ஒன்றைச் சேர்க்கவும்"
@@ -48,10 +52,6 @@ msgstr "குறைந்தது {min} எழுத்துகள்"
 #: priv/static/index.html
 msgid "Back"
 msgstr "பின்செல்"
-
-#: priv/static/app.js
-msgid "Back to the sign-in page"
-msgstr "உள்நுழைவுப் பக்கத்திற்குத் திரும்பு"
 
 #: priv/static/index.html
 msgid "Before you start"
@@ -310,6 +310,10 @@ msgid "Couldn't refresh right now — try again later"
 msgstr "இப்போது புதுப்பிக்க முடியவில்லை. பிறகு மீண்டும் முயலவும்"
 
 #: priv/static/app.js
+msgid "Couldn't save it on this phone"
+msgstr "இந்த ஃபோனில் சேமிக்க முடியவில்லை"
+
+#: priv/static/app.js
 msgid "Couldn't save right now — try again in a moment."
 msgstr "இப்போது சேமிக்க முடியவில்லை. சிறிது நேரத்தில் மீண்டும் முயலவும்."
 
@@ -480,6 +484,10 @@ msgstr "வந்துவிட்டேன்"
 msgid "Just the name — share links, handles and numbers in chat"
 msgstr "பெயர் மட்டும் — இணைப்புகள், பயனர்பெயர்கள், எண்களை அரட்டையில் பகிருங்கள்"
 
+#: priv/static/index.html
+msgid "Kept on this phone until you sign out"
+msgstr "நீங்கள் வெளியேறும் வரை இந்த ஃபோனில் வைக்கப்படும்"
+
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/index.html
 msgid "Language"
 msgstr "மொழி"
@@ -549,6 +557,10 @@ msgid "Model"
 msgstr "மாடல்"
 
 #: priv/static/index.html
+msgid "My phone number"
+msgstr "என் தொலைபேசி எண்"
+
+#: priv/static/index.html
 msgid "Navigate"
 msgstr "வழிகாட்டு"
 
@@ -560,9 +572,17 @@ msgstr "வழிகாட்டல் ஆப்ஸ்"
 msgid "Need a ride"
 msgstr "பயணம் வேண்டும்"
 
+#: priv/static/app.js
+msgid "Neighbor"
+msgstr "அண்டை வீட்டார்"
+
 #: priv/static/index.html
 msgid "Neighbors giving neighbors rides. See cars and people who need a ride nearby, message each other, and ride together."
 msgstr "அக்கம்பக்கத்தினருக்கு அக்கம்பக்கத்தினரே பயணம் தருகிறார்கள். அருகிலுள்ள கார்களையும் பயணம் தேவைப்படுபவர்களையும் பார்த்து, ஒருவருக்கொருவர் மெசேஜ் அனுப்பி, சேர்ந்து பயணியுங்கள்."
+
+#: priv/static/index.html
+msgid "Never shown on your card. Kept on this phone until you sign out."
+msgstr "உங்கள் கார்டில் ஒருபோதும் காட்டப்படாது. நீங்கள் வெளியேறும் வரை இந்த ஃபோனில் வைக்கப்படும்."
 
 #: priv/static/app.js
 msgid "New messages"
@@ -573,16 +593,32 @@ msgid "No languages found"
 msgstr "மொழிகள் எதுவும் கிடைக்கவில்லை"
 
 #: priv/static/app.js
+msgid "No phone number"
+msgstr "தொலைபேசி எண் இல்லை"
+
+#: priv/static/app.js
+msgid "No trips yet"
+msgstr "இன்னும் பயணங்கள் இல்லை"
+
+#: priv/static/app.js
+msgid "None yet"
+msgstr "இன்னும் இல்லை"
+
+#: priv/static/app.js
+msgid "Not added"
+msgstr "சேர்க்கப்படவில்லை"
+
+#: priv/static/app.js
 msgid "Not available"
 msgstr "கிடைக்கவில்லை"
-
-#: priv/static/app.js, priv/static/index.html
-msgid "On all your devices"
-msgstr "உங்கள் எல்லாச் சாதனங்களிலும்"
 
 #: priv/static/index.html
 msgid "Open directions in"
 msgstr "வழிகளை இதில் திற"
+
+#: priv/static/index.html
+msgid "Optional. When a ride starts, it's sent to the person you ride with, so they can call you if something's left behind. They keep it in their trips."
+msgstr "விருப்பத்துக்குரியது. பயணம் தொடங்கும்போது, உங்களுடன் பயணிப்பவருக்கு இது அனுப்பப்படும், ஏதாவது விட்டுச் சென்றால் அவர் உங்களை அழைக்கலாம். அவர் இதைத் தன் பயணங்களில் வைத்திருப்பார்."
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -658,6 +694,14 @@ msgstr "சிவப்பு நிற"
 #: priv/static/index.html
 msgid "Refresh from Google"
 msgstr "Google இலிருந்து புதுப்பி"
+
+#: priv/static/index.html
+msgid "Remove my number"
+msgstr "என் எண்ணை அகற்று"
+
+#: priv/static/index.html
+msgid "Removing it later stops it being sent on new rides; people you've already ridden with keep it."
+msgstr "பின்னர் அகற்றினால் புதிய பயணங்களில் அனுப்பப்படாது; ஏற்கனவே உங்களுடன் பயணித்தவர்களிடம் அது இருக்கும்."
 
 #: priv/static/app.js
 msgid "Request cancelled"
@@ -771,6 +815,10 @@ msgstr "வரைபடத்தின் கிரெடிட்களைக�
 msgid "Sign out"
 msgstr "வெளியேறு"
 
+#: priv/static/index.html
+msgid "Sign out on all your devices?"
+msgstr "உங்கள் எல்லாச் சாதனங்களிலும் வெளியேறவா?"
+
 #: lib/hoodride_web/controllers/auth_controller.ex
 msgid "Sign-in is busy right now — try again in a moment."
 msgstr "உள்நுழைவு இப்போது நெரிசலாக உள்ளது. சிறிது நேரத்தில் மீண்டும் முயலவும்."
@@ -804,6 +852,10 @@ msgstr "அகற்ற தட்டவும்"
 #: priv/static/index.html
 msgid "Terms"
 msgstr "விதிமுறைகள்"
+
+#: priv/static/app.js
+msgid "That doesn't look like a phone number"
+msgstr "இது தொலைபேசி எண் போலத் தெரியவில்லை"
 
 #: priv/static/app.js
 msgid "That driver isn't around anymore"
@@ -841,13 +893,17 @@ msgstr "மெசேஜ் மிக நீளமாக உள்ளது. அ�
 msgid "Too long — {max} characters at most"
 msgstr "மிக நீளம் — அதிகபட்சம் {max} எழுத்துகள்"
 
+#: priv/static/index.html
+msgid "Trips"
+msgstr "பயணங்கள்"
+
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/app.js
 msgid "Try again"
 msgstr "மீண்டும் முயலவும்"
 
 #: priv/static/index.html
-msgid "Type how riders can pay"
-msgstr "பயணிகள் எப்படிப் பணம் செலுத்தலாம் என்று எழுதுங்கள்"
+msgid "Type one, then tap + Add"
+msgstr "ஒன்றை எழுதி, + சேர் என்பதைத் தட்டவும்"
 
 #: priv/static/index.html
 msgid "Type {word} to confirm"
@@ -910,8 +966,16 @@ msgid "You can refresh your name and photo after your ride"
 msgstr "பயணம் முடிந்ததும் உங்கள் பெயரையும் படத்தையும் புதுப்பிக்கலாம்"
 
 #: priv/static/app.js
+msgid "You drove · {when}"
+msgstr "நீங்கள் ஓட்டினீர்கள் · {when}"
+
+#: priv/static/app.js
 msgid "You haven't blocked anyone"
 msgstr "நீங்கள் யாரையும் தடுக்கவில்லை"
+
+#: priv/static/app.js
+msgid "You rode · {when}"
+msgstr "நீங்கள் பயணித்தீர்கள் · {when}"
 
 #: priv/static/app.js
 msgid "You won't see each other, and your chat and any ride will end."
@@ -920,6 +984,10 @@ msgstr "நீங்கள் ஒருவரையொருவர் பார�
 #: priv/static/app.js
 msgid "You'll be able to see and message each other again."
 msgstr "நீங்கள் மீண்டும் ஒருவரையொருவர் பார்க்கவும் செய்தி அனுப்பவும் முடியும்."
+
+#: priv/static/index.html
+msgid "You'll be taken off the map, and your chats and trips on this phone will be removed."
+msgstr "நீங்கள் வரைபடத்திலிருந்து நீக்கப்படுவீர்கள், இந்த ஃபோனில் உள்ள உங்கள் அரட்டைகளும் பயணங்களும் அழிக்கப்படும்."
 
 #: priv/static/rehydrate.js
 msgid "You're no longer online — tap GO ONLINE to drive again"
@@ -1020,6 +1088,10 @@ msgstr "நிறம்"
 #: priv/static/app.js
 msgid "cool, I'll watch for you"
 msgstr "சரி, உங்களுக்காகப் பார்த்துட்டு இருக்கேன்"
+
+#: priv/static/app.js
+msgid "e.g. {example}"
+msgstr "எ.கா. {example}"
 
 #: priv/static/app.js
 msgid "got it, heading to your pin 📍"

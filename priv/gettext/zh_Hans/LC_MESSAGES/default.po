@@ -21,6 +21,10 @@ msgstr "正在接受行程…"
 msgid "Accepting…"
 msgstr "正在接受…"
 
+#: priv/static/index.html
+msgid "Add"
+msgstr "添加"
+
 #: priv/static/app.js
 msgid "Add at least one"
 msgstr "请至少添加一个"
@@ -48,10 +52,6 @@ msgstr "至少 {min} 个字符"
 #: priv/static/index.html
 msgid "Back"
 msgstr "返回"
-
-#: priv/static/app.js
-msgid "Back to the sign-in page"
-msgstr "返回登录页面"
 
 #: priv/static/index.html
 msgid "Before you start"
@@ -310,6 +310,10 @@ msgid "Couldn't refresh right now — try again later"
 msgstr "暂时无法刷新，请稍后再试"
 
 #: priv/static/app.js
+msgid "Couldn't save it on this phone"
+msgstr "无法保存在这部手机上"
+
+#: priv/static/app.js
 msgid "Couldn't save right now — try again in a moment."
 msgstr "暂时无法保存，请稍后再试。"
 
@@ -480,6 +484,10 @@ msgstr "我到了"
 msgid "Just the name — share links, handles and numbers in chat"
 msgstr "只填名称——链接、用户名和号码请在聊天里发"
 
+#: priv/static/index.html
+msgid "Kept on this phone until you sign out"
+msgstr "保存在这部手机上，直到你退出登录"
+
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/index.html
 msgid "Language"
 msgstr "语言"
@@ -549,6 +557,10 @@ msgid "Model"
 msgstr "车型"
 
 #: priv/static/index.html
+msgid "My phone number"
+msgstr "我的手机号"
+
+#: priv/static/index.html
 msgid "Navigate"
 msgstr "导航"
 
@@ -560,9 +572,17 @@ msgstr "导航应用"
 msgid "Need a ride"
 msgstr "我要搭车"
 
+#: priv/static/app.js
+msgid "Neighbor"
+msgstr "邻居"
+
 #: priv/static/index.html
 msgid "Neighbors giving neighbors rides. See cars and people who need a ride nearby, message each other, and ride together."
 msgstr "邻里互助，顺路搭车。查看附近的车辆和需要搭车的人，互发消息，一起出行。"
+
+#: priv/static/index.html
+msgid "Never shown on your card. Kept on this phone until you sign out."
+msgstr "绝不会显示在你的名片上。保存在这部手机上，直到你退出登录。"
 
 #: priv/static/app.js
 msgid "New messages"
@@ -573,16 +593,32 @@ msgid "No languages found"
 msgstr "未找到语言"
 
 #: priv/static/app.js
+msgid "No phone number"
+msgstr "没有电话号码"
+
+#: priv/static/app.js
+msgid "No trips yet"
+msgstr "还没有行程"
+
+#: priv/static/app.js
+msgid "None yet"
+msgstr "暂无"
+
+#: priv/static/app.js
+msgid "Not added"
+msgstr "未添加"
+
+#: priv/static/app.js
 msgid "Not available"
 msgstr "不可用"
-
-#: priv/static/app.js, priv/static/index.html
-msgid "On all your devices"
-msgstr "在你的所有设备上"
 
 #: priv/static/index.html
 msgid "Open directions in"
 msgstr "在以下应用中打开路线"
+
+#: priv/static/index.html
+msgid "Optional. When a ride starts, it's sent to the person you ride with, so they can call you if something's left behind. They keep it in their trips."
+msgstr "选填。行程开始时，号码会发给和你同行的人，如果有东西落下，对方可以打给你。对方会把它保存在自己的行程里。"
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -658,6 +694,14 @@ msgstr "红色"
 #: priv/static/index.html
 msgid "Refresh from Google"
 msgstr "从 Google 刷新"
+
+#: priv/static/index.html
+msgid "Remove my number"
+msgstr "删除我的号码"
+
+#: priv/static/index.html
+msgid "Removing it later stops it being sent on new rides; people you've already ridden with keep it."
+msgstr "以后删除它，新的行程就不会再发送；已经和你同行过的人仍会保留。"
 
 #: priv/static/app.js
 msgid "Request cancelled"
@@ -771,6 +815,10 @@ msgstr "显示或隐藏地图版权信息"
 msgid "Sign out"
 msgstr "退出登录"
 
+#: priv/static/index.html
+msgid "Sign out on all your devices?"
+msgstr "要在你的所有设备上退出登录吗？"
+
 #: lib/hoodride_web/controllers/auth_controller.ex
 msgid "Sign-in is busy right now — try again in a moment."
 msgstr "登录当前繁忙，请稍后重试。"
@@ -804,6 +852,10 @@ msgstr "点按即可移除"
 #: priv/static/index.html
 msgid "Terms"
 msgstr "服务条款"
+
+#: priv/static/app.js
+msgid "That doesn't look like a phone number"
+msgstr "这看起来不像电话号码"
 
 #: priv/static/app.js
 msgid "That driver isn't around anymore"
@@ -841,13 +893,17 @@ msgstr "消息太长，请缩短消息后再发送"
 msgid "Too long — {max} characters at most"
 msgstr "太长了——最多 {max} 个字符"
 
+#: priv/static/index.html
+msgid "Trips"
+msgstr "行程"
+
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/app.js
 msgid "Try again"
 msgstr "重试"
 
 #: priv/static/index.html
-msgid "Type how riders can pay"
-msgstr "输入乘客可以怎么付款"
+msgid "Type one, then tap + Add"
+msgstr "输入一个，然后点按“+ 添加”"
 
 #: priv/static/index.html
 msgid "Type {word} to confirm"
@@ -910,8 +966,16 @@ msgid "You can refresh your name and photo after your ride"
 msgstr "行程结束后即可刷新你的名字和头像"
 
 #: priv/static/app.js
+msgid "You drove · {when}"
+msgstr "你开车 · {when}"
+
+#: priv/static/app.js
 msgid "You haven't blocked anyone"
 msgstr "你没有屏蔽任何人"
+
+#: priv/static/app.js
+msgid "You rode · {when}"
+msgstr "你乘车 · {when}"
 
 #: priv/static/app.js
 msgid "You won't see each other, and your chat and any ride will end."
@@ -920,6 +984,10 @@ msgstr "你们将看不到彼此，你们的聊天和任何行程都将结束。
 #: priv/static/app.js
 msgid "You'll be able to see and message each other again."
 msgstr "你们将能再次看到彼此并互发消息。"
+
+#: priv/static/index.html
+msgid "You'll be taken off the map, and your chats and trips on this phone will be removed."
+msgstr "你将从地图上消失，这部手机上的聊天和行程也会被删除。"
 
 #: priv/static/rehydrate.js
 msgid "You're no longer online — tap GO ONLINE to drive again"
@@ -1020,6 +1088,10 @@ msgstr "颜色"
 #: priv/static/app.js
 msgid "cool, I'll watch for you"
 msgstr "好的，我留意着你"
+
+#: priv/static/app.js
+msgid "e.g. {example}"
+msgstr "例如：{example}"
 
 #: priv/static/app.js
 msgid "got it, heading to your pin 📍"

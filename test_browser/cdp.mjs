@@ -700,6 +700,11 @@ function page(cdp, sessionId, name, browserContextId) {
       await send("Network.emulateNetworkConditions", conditions);
       await workersNetwork(conditions);
     },
+    // a slow phone (or a busy machine): the page's CPU `rate` times slower;
+    // 1 puts it back (Chrome DevTools Protocol, Emulation.setCPUThrottlingRate)
+    async cpuSlow(rate) {
+      await send("Emulation.setCPUThrottlingRate", { rate });
+    },
     async throttle(bytesPerSec) {
       await send("Network.enable");
       await send("Network.emulateNetworkConditions", { offline: false, latency: 0, downloadThroughput: bytesPerSec, uploadThroughput: bytesPerSec });

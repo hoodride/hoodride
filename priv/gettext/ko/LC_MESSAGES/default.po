@@ -21,6 +21,10 @@ msgstr "탑승 수락 중…"
 msgid "Accepting…"
 msgstr "수락 중…"
 
+#: priv/static/index.html
+msgid "Add"
+msgstr "추가"
+
 #: priv/static/app.js
 msgid "Add at least one"
 msgstr "하나 이상 추가하세요"
@@ -48,10 +52,6 @@ msgstr "{min}자 이상"
 #: priv/static/index.html
 msgid "Back"
 msgstr "뒤로"
-
-#: priv/static/app.js
-msgid "Back to the sign-in page"
-msgstr "로그인 페이지로 돌아가기"
 
 #: priv/static/index.html
 msgid "Before you start"
@@ -310,6 +310,10 @@ msgid "Couldn't refresh right now — try again later"
 msgstr "지금은 새로고침할 수 없어요. 나중에 다시 시도해 주세요"
 
 #: priv/static/app.js
+msgid "Couldn't save it on this phone"
+msgstr "이 휴대폰에 저장하지 못했어요"
+
+#: priv/static/app.js
 msgid "Couldn't save right now — try again in a moment."
 msgstr "지금은 저장할 수 없어요. 잠시 후 다시 시도해 주세요."
 
@@ -480,6 +484,10 @@ msgstr "도착했어요"
 msgid "Just the name — share links, handles and numbers in chat"
 msgstr "이름만 적어 주세요. 링크·아이디·번호는 채팅으로 알려 주세요"
 
+#: priv/static/index.html
+msgid "Kept on this phone until you sign out"
+msgstr "로그아웃할 때까지 이 휴대폰에 저장됩니다"
+
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/index.html
 msgid "Language"
 msgstr "언어"
@@ -549,6 +557,10 @@ msgid "Model"
 msgstr "모델"
 
 #: priv/static/index.html
+msgid "My phone number"
+msgstr "내 전화번호"
+
+#: priv/static/index.html
 msgid "Navigate"
 msgstr "길 안내"
 
@@ -560,9 +572,17 @@ msgstr "내비게이션 앱"
 msgid "Need a ride"
 msgstr "태워 주세요"
 
+#: priv/static/app.js
+msgid "Neighbor"
+msgstr "이웃"
+
 #: priv/static/index.html
 msgid "Neighbors giving neighbors rides. See cars and people who need a ride nearby, message each other, and ride together."
 msgstr "이웃이 이웃을 태워 주는 서비스예요. 근처의 차량과 차가 필요한 사람을 확인하고, 서로 메시지를 보내고, 함께 이동하세요."
+
+#: priv/static/index.html
+msgid "Never shown on your card. Kept on this phone until you sign out."
+msgstr "카드에는 절대 표시되지 않아요. 로그아웃할 때까지 이 휴대폰에 저장됩니다."
 
 #: priv/static/app.js
 msgid "New messages"
@@ -573,16 +593,32 @@ msgid "No languages found"
 msgstr "언어를 찾을 수 없음"
 
 #: priv/static/app.js
+msgid "No phone number"
+msgstr "전화번호 없음"
+
+#: priv/static/app.js
+msgid "No trips yet"
+msgstr "아직 이용 기록이 없어요"
+
+#: priv/static/app.js
+msgid "None yet"
+msgstr "아직 없음"
+
+#: priv/static/app.js
+msgid "Not added"
+msgstr "추가 안 됨"
+
+#: priv/static/app.js
 msgid "Not available"
 msgstr "이용 불가"
-
-#: priv/static/app.js, priv/static/index.html
-msgid "On all your devices"
-msgstr "모든 기기에서"
 
 #: priv/static/index.html
 msgid "Open directions in"
 msgstr "길 안내 열기"
+
+#: priv/static/index.html
+msgid "Optional. When a ride starts, it's sent to the person you ride with, so they can call you if something's left behind. They keep it in their trips."
+msgstr "선택 사항입니다. 탑승이 시작되면 함께 타는 사람에게 전송되어, 두고 내린 물건이 있을 때 전화할 수 있어요. 상대방의 이용 기록에 저장됩니다."
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -658,6 +694,14 @@ msgstr "빨간색"
 #: priv/static/index.html
 msgid "Refresh from Google"
 msgstr "Google에서 새로고침"
+
+#: priv/static/index.html
+msgid "Remove my number"
+msgstr "내 번호 삭제"
+
+#: priv/static/index.html
+msgid "Removing it later stops it being sent on new rides; people you've already ridden with keep it."
+msgstr "나중에 삭제하면 새 탑승부터는 전송되지 않아요. 이미 함께 탄 사람들은 계속 가지고 있어요."
 
 #: priv/static/app.js
 msgid "Request cancelled"
@@ -771,6 +815,10 @@ msgstr "지도 출처 표시 또는 숨기기"
 msgid "Sign out"
 msgstr "로그아웃"
 
+#: priv/static/index.html
+msgid "Sign out on all your devices?"
+msgstr "모든 기기에서 로그아웃할까요?"
+
 #: lib/hoodride_web/controllers/auth_controller.ex
 msgid "Sign-in is busy right now — try again in a moment."
 msgstr "지금 로그인이 몰려 있어요. 잠시 후 다시 시도해 주세요."
@@ -804,6 +852,10 @@ msgstr "탭하여 삭제"
 #: priv/static/index.html
 msgid "Terms"
 msgstr "이용약관"
+
+#: priv/static/app.js
+msgid "That doesn't look like a phone number"
+msgstr "전화번호 형식이 아닌 것 같아요"
 
 #: priv/static/app.js
 msgid "That driver isn't around anymore"
@@ -841,13 +893,17 @@ msgstr "메시지가 너무 길어요. 메시지를 줄여서 보내세요"
 msgid "Too long — {max} characters at most"
 msgstr "너무 길어요 — 최대 {max}자"
 
+#: priv/static/index.html
+msgid "Trips"
+msgstr "이용 기록"
+
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/app.js
 msgid "Try again"
 msgstr "다시 시도"
 
 #: priv/static/index.html
-msgid "Type how riders can pay"
-msgstr "승객이 결제하는 방법을 입력하세요"
+msgid "Type one, then tap + Add"
+msgstr "하나 입력한 뒤 + 추가를 탭하세요"
 
 #: priv/static/index.html
 msgid "Type {word} to confirm"
@@ -910,8 +966,16 @@ msgid "You can refresh your name and photo after your ride"
 msgstr "운행이 끝난 후 이름과 사진을 새로고침할 수 있어요"
 
 #: priv/static/app.js
+msgid "You drove · {when}"
+msgstr "운전 · {when}"
+
+#: priv/static/app.js
 msgid "You haven't blocked anyone"
 msgstr "차단한 사람이 없어요"
+
+#: priv/static/app.js
+msgid "You rode · {when}"
+msgstr "탑승 · {when}"
 
 #: priv/static/app.js
 msgid "You won't see each other, and your chat and any ride will end."
@@ -920,6 +984,10 @@ msgstr "서로 볼 수 없게 되고, 채팅과 진행 중인 탑승이 끝나�
 #: priv/static/app.js
 msgid "You'll be able to see and message each other again."
 msgstr "다시 서로 보고 메시지를 주고받을 수 있어요."
+
+#: priv/static/index.html
+msgid "You'll be taken off the map, and your chats and trips on this phone will be removed."
+msgstr "지도에서 사라지고, 이 휴대폰의 채팅과 이용 기록이 삭제됩니다."
 
 #: priv/static/rehydrate.js
 msgid "You're no longer online — tap GO ONLINE to drive again"
@@ -1020,6 +1088,10 @@ msgstr "색상"
 #: priv/static/app.js
 msgid "cool, I'll watch for you"
 msgstr "좋아요, 잘 보고 있을게요"
+
+#: priv/static/app.js
+msgid "e.g. {example}"
+msgstr "예: {example}"
 
 #: priv/static/app.js
 msgid "got it, heading to your pin 📍"

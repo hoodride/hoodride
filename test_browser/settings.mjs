@@ -13,19 +13,24 @@ await journey("settings: the drawer, your car, Go online without one", async (br
   check((await dan.eval(`document.getElementById("settings-name").textContent`)) === "BT-Dan", "his name");
   await dan.waitFor(`document.getElementById("car-note").textContent === "Add it before you drive"`, "no car yet");
   check(await dan.eval(`document.getElementById("settings-change").classList.contains("hidden")`), "no Change box for a dev account");
-  check((await dan.eval(`document.getElementById("logout-note").textContent`)) === "On all your devices", "sign out: on all devices");
-  // the GitHub mark between Sign out and the legal links, at least 24 px
-  // from each (WCAG 2.2's spacing for small targets) — Delete account stays
-  // last and alone (owner, 2026-11-04), on a small phone and a usual one
+  // (owner, 2026-12-03) no big red Sign out row: the account last, small
+  // links — Delete account · Sign out — each asking first
+  check((await dan.eval(`document.querySelector(".drawer-account").innerText.trim()`)) === "Delete account · Sign out", "the account line, last: Delete account · Sign out", await dan.eval(`document.querySelector(".drawer-account").innerText.trim()`));
+  check(await dan.eval(`!document.querySelector("#settings-sheet .settings-danger") && getComputedStyle(document.getElementById("btn-logout")).color === getComputedStyle(document.getElementById("btn-delete")).color`), "Sign out: a small link like Delete account, not red");
+  check(await dan.eval(`document.getElementById("account-note").offsetParent === null`), "no note while nothing's waiting");
+  // the GitHub and Discord marks at least 24 px from the account links and
+  // each other (WCAG 2.2's spacing for small targets); the account line
+  // last, on one line — on a small phone and a usual one
   for (const width of [360, 390]) {
     await dan.phone(width, 740);
     const gaps = await dan.eval(`(() => {
       const box = (e) => e.getBoundingClientRect();
       const gap = (a, b) => Math.round(Math.max(b.top - a.bottom, a.top - b.bottom, b.left - a.right, a.left - b.right));
       const [cat, dc] = [...document.querySelectorAll(".drawer-source img")].map(box), out = box(document.getElementById("btn-logout")), del = box(document.getElementById("btn-delete"));
-      return { signOut: Math.min(gap(out, cat), gap(out, dc)), delete: Math.min(gap(cat, del), gap(dc, del)), apart: gap(cat, dc), deleteLast: del.top > Math.max(cat.bottom, dc.bottom), oneLine: Math.round(box(document.querySelector(".drawer-legal")).height) < 30, blocked: !!document.getElementById("btn-blocked").offsetParent, blockedOneLine: Math.round(box(document.getElementById("blocked-wrap")).height) < 30, blockedAbove: box(document.getElementById("blocked-wrap")).bottom <= box(document.querySelector(".drawer-legal")).top };
+      const legal = box(document.querySelector(".drawer-legal")), account = box(document.querySelector(".drawer-account"));
+      return { signOut: Math.min(gap(out, cat), gap(out, dc)), delete: Math.min(gap(cat, del), gap(dc, del)), apart: gap(cat, dc), accountLast: account.top >= legal.bottom && del.top > Math.max(cat.bottom, dc.bottom), oneLine: Math.round(legal.height) < 30 && Math.round(account.height) < 30 && Math.abs(out.top - del.top) < 4, blocked: !!document.getElementById("btn-blocked").offsetParent, blockedOneLine: Math.round(box(document.getElementById("blocked-wrap")).height) < 30, blockedAbove: box(document.getElementById("blocked-wrap")).bottom <= legal.top };
     })()`);
-    check(gaps.signOut >= 24 && gaps.delete >= 24 && gaps.apart >= 24 && gaps.deleteLast && gaps.oneLine, `${width} px: GitHub and Discord ≥ 24 px from Sign out, Delete and each other; Delete last, on one line`, gaps);
+    check(gaps.signOut >= 24 && gaps.delete >= 24 && gaps.apart >= 24 && gaps.accountLast && gaps.oneLine, `${width} px: GitHub and Discord ≥ 24 px from Sign out, Delete and each other; the account line last, each line one line`, gaps);
     // (owner, 2026-11-18) "Blocked people" always there, on its own line just above
     check(gaps.blocked && gaps.blockedOneLine && gaps.blockedAbove, `${width} px: Blocked people on its own line, above the legal links`, gaps);
   }

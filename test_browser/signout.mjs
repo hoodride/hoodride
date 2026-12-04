@@ -4,7 +4,7 @@
 // during a ride or while your own request waits, even when the phone hadn't
 // heard of it yet (a waiting request, a ride).
 import { journey, step, check, HOME } from "./cdp.mjs";
-import { goOnline, sees, openChatWith, bannerIs, signOut } from "./app.mjs";
+import { goOnline, sees, openChatWith, signOut, bannerIs } from "./app.mjs";
 
 
 await journey("signout: off the map at once; refused in a ride or a waiting request", async (browser) => {
@@ -19,6 +19,117 @@ await journey("signout: off the map at once; refused in a ride or a waiting requ
   // a ✋ on the map is the hand picture (icons.js), not the emoji
   // (drawn just after Dan's app has her: wait for it)
   await dan.waitFor(`[...pileMarkers.values()].some((pm) => pm.el.querySelector('img[src^="hand.svg"]') && !pm.el.textContent.includes("✋"))`, "Dan's map: the hand picture");
+
+  // (owner, 2026-12-03) a small link beside Delete account, asked first —
+  // the big red row invited it
+  step("Sign out asks first: the facts; Cancel keeps her signed in, on the map");
+  await rita.click("btn-account");
+  await rita.waitFor(`settingsOpen()`, "Settings open");
+  check((await rita.eval(`document.querySelector(".drawer-account").innerText.trim()`)) === "Delete account · Sign out", "the account line: Delete account · Sign out", await rita.eval(`document.querySelector(".drawer-account").innerText.trim()`));
+  await rita.click("btn-logout");
+  await rita.waitFor(`document.getElementById("signout-yes").offsetParent !== null`, "the confirm step");
+  check((await rita.eval(`document.getElementById("signout-title").textContent`)) === "Sign out on all your devices?", "the question");
+  check((await rita.eval(`document.getElementById("signout-desc").textContent`)) === "You'll be taken off the map, and your chats and trips on this phone will be removed.", "the facts");
+  check(await rita.eval(`document.activeElement === document.getElementById("signout-cancel")`), "Cancel: the safe choice, focused");
+  check(await rita.eval(`document.getElementById("delete-yes").offsetParent === null`), "not the delete step");
+  // (a mark on this page: a sign-out reloads it, and the mark goes)
+  await rita.eval(`(window.__staysHere = true, true)`);
+  await rita.click("signout-cancel");
+  await rita.waitFor(`!document.getElementById("settings-sheet").classList.contains("confirming")`, "back to Settings");
+  // anything a tap set off has had time to arrive and answer
+  await new Promise((r) => setTimeout(r, 2000));
+  check(await rita.eval(`window.__staysHere === true && !!state.realUser`), "the page never reloaded: still here, signed in");
+  const still = await rita.eval(`fetch("/api/me").then((r) => r.json())`);
+  check(!!still.user && still.user.id === ritaId, "still signed in", still);
+  check(await rita.eval(`state.handRaised`), "her ✋ still up");
+  await rita.eval(`closeSettings(), true`);
+
+  // (review 2026-12-03) the server's answer arriving after Settings closed:
+  // it went into the hidden panel — no word at all, still signed in. Said
+  // on the map instead (as before the confirm step)
+  step("a sign-out that fails after Settings closed: said anyway; a retry starts without the old error");
+  const answerLogout = (status, ms) =>
+    rita.eval(`(() => {
+      window.__fetch = window.__fetch || window.fetch;
+      window.fetch = (u, o) => String(u).startsWith("/api/logout")
+        ? new Promise((r) => setTimeout(() => r(new Response(JSON.stringify({ error: "x" }), { status: ${status}, headers: { "content-type": "application/json" } })), ${ms}))
+        : window.__fetch(u, o);
+      return true;
+    })()`);
+  await answerLogout(500, 800);
+  await rita.click("btn-account");
+  await rita.waitFor(`settingsOpen()`, "Settings open");
+  await rita.click("btn-logout");
+  await rita.click("signout-yes");
+  await rita.eval(`closeSettings(), true`);
+  await bannerIs(rita, "Couldn't sign out — try again", "the drawer closed meanwhile");
+  // in the confirm step: said there; tapped again, the old error goes at once
+  await answerLogout(500, 0);
+  await rita.click("btn-account");
+  await rita.waitFor(`settingsOpen()`, "Settings open");
+  await rita.click("btn-logout");
+  await rita.click("signout-yes");
+  await rita.waitFor(`document.getElementById("signout-error").textContent === "Couldn't sign out — try again" && !document.getElementById("signout-error").classList.contains("hidden")`, "said in the confirm step");
+  await answerLogout(500, 1500);
+  await rita.click("signout-yes");
+  check(await rita.eval(`document.getElementById("signout-error").classList.contains("hidden")`), "retrying: the old error gone while it waits");
+  // (review round 2, 2026-12-03) while it waits, the step's Cancel waits too:
+  // back in the drawer, its answer was a banner under the drawer, unseen —
+  // and Delete account could start beside it
+  check(await rita.eval(`document.getElementById("signout-cancel").disabled`), "while it waits: Cancel waits too");
+  await rita.waitFor(`!document.getElementById("signout-error").classList.contains("hidden")`, "said again");
+  check(await rita.eval(`!document.getElementById("signout-cancel").disabled`), "answered: Cancel back");
+  // closed while it waits, then reopened: neither account link until it answers
+  await answerLogout(500, 2500);
+  await rita.click("signout-yes");
+  await rita.eval(`closeSettings(), true`);
+  await rita.click("btn-account");
+  await rita.waitFor(`settingsOpen()`, "Settings open again");
+  check(await rita.eval(`document.getElementById("btn-delete").disabled && document.getElementById("btn-logout").disabled`), "a sign-out waiting: Delete account and Sign out greyed out");
+  await rita.eval(`closeSettings(), true`);
+  await bannerIs(rita, "Couldn't sign out — try again", "its answer, on the map");
+  await rita.click("btn-account");
+  await rita.waitFor(`settingsOpen() && !document.getElementById("btn-delete").disabled && !document.getElementById("btn-logout").disabled`, "answered: both back");
+  await rita.eval(`(window.fetch = window.__fetch, closeSettings(), true)`);
+
+  // (review 2026-12-03) a deletion still waiting (it can take ~30 s) and
+  // Sign out tapped: the deletion's "you've been signed out" went into the
+  // hidden delete panel, and a second request raced it. Not offered then
+  step("a deletion waiting: Sign out isn't offered; its answer still lands (signed out → the sign-in screen)");
+  await rita.eval(`(() => {
+    window.__fetch = window.__fetch || window.fetch;
+    window.__logoutTried = false;
+    window.fetch = (u, o) => {
+      if (String(u).startsWith("/api/logout")) window.__logoutTried = true;
+      return String(u).startsWith("/api/account/delete")
+        ? new Promise((r) => setTimeout(() => r(new Response(JSON.stringify({ error: "failed_signed_out" }), { status: 500, headers: { "content-type": "application/json" } })), 2500))
+        : window.__fetch(u, o);
+    };
+    window.__staysHere = true;
+    return true;
+  })()`);
+  await rita.click("btn-account");
+  await rita.waitFor(`settingsOpen()`, "Settings open");
+  await rita.click("btn-delete");
+  await rita.eval(`(() => { const i = document.getElementById("delete-typed"); i.value = "DELETE"; i.dispatchEvent(new Event("input", { bubbles: true })); return true; })()`);
+  await rita.click("delete-yes");
+  await rita.eval(`closeSettings(), true`);
+  await rita.click("btn-account");
+  await rita.waitFor(`settingsOpen()`, "Settings open again");
+  // (review round 2) not a link that does nothing: greyed out, both
+  check(await rita.eval(`document.getElementById("btn-logout").disabled && document.getElementById("btn-delete").disabled`), "a deletion waiting: Sign out and Delete account greyed out");
+  await rita.click("btn-logout");
+  check(await rita.eval(`!document.getElementById("settings-sheet").classList.contains("confirming") && !window.__logoutTried`), "no sign-out step while the deletion waits");
+  // the deletion's answer: signed out, the erase failed — not left unsaid in
+  // a hidden panel: the page goes on to the sign-in screen
+  await rita.waitFor(`window.__staysHere !== true`, "the page moved on (reloaded)", 10000);
+  // (connected, as open() waits: its start-up done — the seen requests are
+  // pruned then, and a mark made before it went with them)
+  await rita.waitFor(`typeof liveNow === "function" && liveNow() && !!state.realUser`, "back, still signed in (the server never signed her out)", 15000);
+  if (!(await rita.eval(`state.handRaised`))) {
+    await rita.click("btn-hand");
+    await rita.waitFor("state.handRaised", "✋ up again");
+  }
 
   step("Rita signs out: her ✋ leaves Dan's map at once — and the requests she'd seen (as a driver) leave this phone");
   // (who asked her for a ride, and when: privacy page, "Signing out removes
@@ -41,9 +152,18 @@ await journey("signout: off the map at once; refused in a ride or a waiting requ
   await ria.eval(`closeChat(), true`);
 
   step("Ria's phone hasn't heard of her request (as in a race): the server refuses the sign-out");
+  // first, as her phone knows it: both account links off, the note says why
+  await ria.click("btn-account");
+  await ria.waitFor(`settingsOpen()`, "Settings open");
+  const busyLine = await ria.eval(`({ out: document.getElementById("btn-logout").disabled, del: document.getElementById("btn-delete").disabled, note: document.getElementById("account-note").offsetParent !== null ? document.getElementById("account-note").textContent : "" })`);
+  check(busyLine.out && busyLine.del && busyLine.note === "Cancel your ride request first", "waiting: Sign out and Delete account off, and why", busyLine);
   await ria.eval(`(state.ride = null, renderSettings(), true)`);
   await ria.click("btn-logout");
-  await bannerIs(ria, "Cancel your ride request first");
+  await ria.waitFor(`document.getElementById("signout-yes").offsetParent !== null`, "the confirm step");
+  await ria.click("signout-yes");
+  // the server's refusal, said in the confirm step
+  await ria.waitFor(`!document.getElementById("signout-error").classList.contains("hidden") && document.getElementById("signout-error").textContent === "Cancel your ride request first"`, "said: Cancel your ride request first");
+  await ria.eval(`closeSettings(), true`);
   const me = await ria.eval(`fetch("/api/me").then((r) => r.json())`);
   check(!!me.user && me.user.id === riaId, "Ria still signed in", me);
   check(await dan.eval(`realPeersById.get(${riaId}).pending`), "Dan still has her request");
@@ -81,9 +201,14 @@ await journey("signout: off the map at once; refused in a ride or a waiting requ
 
   step("Rob's phone has lost track of the ride: the server refuses the sign-out");
   // (as the app itself drops a ride: the ride channel left, then the ride)
-  await rob.eval(`(realRideCleanup(), renderSettings(), true)`);
+  await rob.eval(`(realRideCleanup(), true)`);
+  await rob.click("btn-account");
+  await rob.waitFor(`settingsOpen()`, "Settings open");
   await rob.click("btn-logout");
-  await bannerIs(rob, "End your ride first");
+  await rob.waitFor(`document.getElementById("signout-yes").offsetParent !== null`, "the confirm step");
+  await rob.click("signout-yes");
+  await rob.waitFor(`document.getElementById("signout-error").textContent === "End your ride first"`, "said: End your ride first");
+  await rob.eval(`closeSettings(), true`);
   const robMe = await rob.eval(`fetch("/api/me").then((r) => r.json())`);
   check(!!robMe.user && robMe.user.id === robId, "Rob still signed in", robMe);
   await rob.open();

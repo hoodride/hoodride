@@ -21,6 +21,10 @@ msgstr "Αποδοχή διαδρομής…"
 msgid "Accepting…"
 msgstr "Αποδοχή…"
 
+#: priv/static/index.html
+msgid "Add"
+msgstr "Προσθήκη"
+
 #: priv/static/app.js
 msgid "Add at least one"
 msgstr "Προσθέστε τουλάχιστον έναν"
@@ -48,10 +52,6 @@ msgstr "Τουλάχιστον {min} χαρακτήρες"
 #: priv/static/index.html
 msgid "Back"
 msgstr "Πίσω"
-
-#: priv/static/app.js
-msgid "Back to the sign-in page"
-msgstr "Πίσω στη σελίδα σύνδεσης"
 
 #: priv/static/index.html
 msgid "Before you start"
@@ -310,6 +310,10 @@ msgid "Couldn't refresh right now — try again later"
 msgstr "Δεν ήταν δυνατή η ανανέωση τώρα — δοκίμασε ξανά αργότερα"
 
 #: priv/static/app.js
+msgid "Couldn't save it on this phone"
+msgstr "Δεν ήταν δυνατή η αποθήκευση σε αυτό το τηλέφωνο"
+
+#: priv/static/app.js
 msgid "Couldn't save right now — try again in a moment."
 msgstr "Δεν ήταν δυνατή η αποθήκευση τώρα — δοκίμασε ξανά σε λίγο."
 
@@ -480,6 +484,10 @@ msgstr "Είμαι εδώ"
 msgid "Just the name — share links, handles and numbers in chat"
 msgstr "Μόνο το όνομα — μοιραστείτε συνδέσμους, ονόματα χρήστη και αριθμούς στη συνομιλία"
 
+#: priv/static/index.html
+msgid "Kept on this phone until you sign out"
+msgstr "Αποθηκεύονται σε αυτό το τηλέφωνο μέχρι να αποσυνδεθείς"
+
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/index.html
 msgid "Language"
 msgstr "Γλώσσα"
@@ -549,6 +557,10 @@ msgid "Model"
 msgstr "Μοντέλο"
 
 #: priv/static/index.html
+msgid "My phone number"
+msgstr "Ο αριθμός τηλεφώνου μου"
+
+#: priv/static/index.html
 msgid "Navigate"
 msgstr "Πλοήγηση"
 
@@ -560,9 +572,17 @@ msgstr "Εφαρμογή πλοήγησης"
 msgid "Need a ride"
 msgstr "Χρειάζομαι διαδρομή"
 
+#: priv/static/app.js
+msgid "Neighbor"
+msgstr "Γείτονας"
+
 #: priv/static/index.html
 msgid "Neighbors giving neighbors rides. See cars and people who need a ride nearby, message each other, and ride together."
 msgstr "Γείτονες μεταφέρουν γείτονες. Δες αυτοκίνητα και ανθρώπους κοντά σου που χρειάζονται διαδρομή, στείλτε μηνύματα και πηγαίνετε μαζί."
+
+#: priv/static/index.html
+msgid "Never shown on your card. Kept on this phone until you sign out."
+msgstr "Δεν εμφανίζεται ποτέ στην κάρτα σου. Αποθηκεύεται σε αυτό το τηλέφωνο μέχρι να αποσυνδεθείς."
 
 #: priv/static/app.js
 msgid "New messages"
@@ -573,16 +593,32 @@ msgid "No languages found"
 msgstr "Δεν βρέθηκαν γλώσσες"
 
 #: priv/static/app.js
+msgid "No phone number"
+msgstr "Χωρίς αριθμό τηλεφώνου"
+
+#: priv/static/app.js
+msgid "No trips yet"
+msgstr "Καμία διαδρομή ακόμα"
+
+#: priv/static/app.js
+msgid "None yet"
+msgstr "Καμία ακόμα"
+
+#: priv/static/app.js
+msgid "Not added"
+msgstr "Δεν έχει προστεθεί"
+
+#: priv/static/app.js
 msgid "Not available"
 msgstr "Μη διαθέσιμο"
-
-#: priv/static/app.js, priv/static/index.html
-msgid "On all your devices"
-msgstr "Σε όλες τις συσκευές σου"
 
 #: priv/static/index.html
 msgid "Open directions in"
 msgstr "Άνοιγμα οδηγιών σε"
+
+#: priv/static/index.html
+msgid "Optional. When a ride starts, it's sent to the person you ride with, so they can call you if something's left behind. They keep it in their trips."
+msgstr "Προαιρετικό. Όταν ξεκινά μια διαδρομή, στέλνεται στο άτομο με το οποίο ταξιδεύεις, για να μπορεί να σε καλέσει αν ξεχαστεί κάτι. Το κρατά στις διαδρομές του."
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -658,6 +694,14 @@ msgstr "κόκκινο"
 #: priv/static/index.html
 msgid "Refresh from Google"
 msgstr "Ανανέωση από Google"
+
+#: priv/static/index.html
+msgid "Remove my number"
+msgstr "Αφαίρεση του αριθμού μου"
+
+#: priv/static/index.html
+msgid "Removing it later stops it being sent on new rides; people you've already ridden with keep it."
+msgstr "Αν τον αφαιρέσεις αργότερα, δεν θα στέλνεται σε νέες διαδρομές· όσοι έχουν ήδη ταξιδέψει μαζί σου τον κρατούν."
 
 #: priv/static/app.js
 msgid "Request cancelled"
@@ -771,6 +815,10 @@ msgstr "Εμφάνιση ή απόκρυψη των αναφορών του χά
 msgid "Sign out"
 msgstr "Αποσύνδεση"
 
+#: priv/static/index.html
+msgid "Sign out on all your devices?"
+msgstr "Αποσύνδεση σε όλες τις συσκευές σου;"
+
 #: lib/hoodride_web/controllers/auth_controller.ex
 msgid "Sign-in is busy right now — try again in a moment."
 msgstr "Η σύνδεση έχει πολύ κίνηση αυτή τη στιγμή — δοκίμασε ξανά σε λίγο."
@@ -804,6 +852,10 @@ msgstr "Πάτησε για αφαίρεση"
 #: priv/static/index.html
 msgid "Terms"
 msgstr "Όροι"
+
+#: priv/static/app.js
+msgid "That doesn't look like a phone number"
+msgstr "Δεν μοιάζει με αριθμό τηλεφώνου"
 
 #: priv/static/app.js
 msgid "That driver isn't around anymore"
@@ -841,13 +893,17 @@ msgstr "Πολύ μεγάλο μήνυμα — συντόμευσε το μήν�
 msgid "Too long — {max} characters at most"
 msgstr "Πολύ μεγάλο — έως {max} χαρακτήρες"
 
+#: priv/static/index.html
+msgid "Trips"
+msgstr "Διαδρομές"
+
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/app.js
 msgid "Try again"
 msgstr "Δοκίμασε ξανά"
 
 #: priv/static/index.html
-msgid "Type how riders can pay"
-msgstr "Γράψτε πώς μπορούν να πληρώσουν οι επιβάτες"
+msgid "Type one, then tap + Add"
+msgstr "Γράψτε έναν και πατήστε + Προσθήκη"
 
 #: priv/static/index.html
 msgid "Type {word} to confirm"
@@ -910,8 +966,16 @@ msgid "You can refresh your name and photo after your ride"
 msgstr "Μπορείς να ανανεώσεις το όνομα και τη φωτογραφία σου μετά τη διαδρομή"
 
 #: priv/static/app.js
+msgid "You drove · {when}"
+msgstr "Οδήγησες · {when}"
+
+#: priv/static/app.js
 msgid "You haven't blocked anyone"
 msgstr "Δεν έχεις αποκλείσει κανέναν"
+
+#: priv/static/app.js
+msgid "You rode · {when}"
+msgstr "Ταξίδεψες · {when}"
 
 #: priv/static/app.js
 msgid "You won't see each other, and your chat and any ride will end."
@@ -920,6 +984,10 @@ msgstr "Δεν θα βλέπετε ο ένας τον άλλον, και η συ
 #: priv/static/app.js
 msgid "You'll be able to see and message each other again."
 msgstr "Θα μπορείτε ξανά να βλέπετε ο ένας τον άλλον και να στέλνετε μηνύματα."
+
+#: priv/static/index.html
+msgid "You'll be taken off the map, and your chats and trips on this phone will be removed."
+msgstr "Θα αφαιρεθείς από τον χάρτη και οι συνομιλίες και οι διαδρομές σου σε αυτό το τηλέφωνο θα διαγραφούν."
 
 #: priv/static/rehydrate.js
 msgid "You're no longer online — tap GO ONLINE to drive again"
@@ -1020,6 +1088,10 @@ msgstr "χρώμα"
 #: priv/static/app.js
 msgid "cool, I'll watch for you"
 msgstr "Τέλεια, θα σε περιμένω"
+
+#: priv/static/app.js
+msgid "e.g. {example}"
+msgstr "π.χ. {example}"
 
 #: priv/static/app.js
 msgid "got it, heading to your pin 📍"

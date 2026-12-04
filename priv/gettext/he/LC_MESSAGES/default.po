@@ -21,6 +21,10 @@ msgstr "מאשרים את הנסיעה…"
 msgid "Accepting…"
 msgstr "מאשרים…"
 
+#: priv/static/index.html
+msgid "Add"
+msgstr "הוספה"
+
 #: priv/static/app.js
 msgid "Add at least one"
 msgstr "יש להוסיף לפחות אחד"
@@ -48,10 +52,6 @@ msgstr "לפחות {min} תווים"
 #: priv/static/index.html
 msgid "Back"
 msgstr "חזרה"
-
-#: priv/static/app.js
-msgid "Back to the sign-in page"
-msgstr "חזרה לדף הכניסה"
 
 #: priv/static/index.html
 msgid "Before you start"
@@ -310,6 +310,10 @@ msgid "Couldn't refresh right now — try again later"
 msgstr "אי אפשר לרענן כרגע — כדאי לנסות שוב מאוחר יותר"
 
 #: priv/static/app.js
+msgid "Couldn't save it on this phone"
+msgstr "לא ניתן לשמור בטלפון הזה"
+
+#: priv/static/app.js
 msgid "Couldn't save right now — try again in a moment."
 msgstr "אי אפשר לשמור כרגע — כדאי לנסות שוב בעוד רגע."
 
@@ -480,6 +484,10 @@ msgstr "הגעתי"
 msgid "Just the name — share links, handles and numbers in chat"
 msgstr "רק השם — קישורים, שמות משתמש ומספרים שולחים בצ׳אט"
 
+#: priv/static/index.html
+msgid "Kept on this phone until you sign out"
+msgstr "נשמרות בטלפון הזה עד שתצא/י מהחשבון"
+
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/index.html
 msgid "Language"
 msgstr "שפה"
@@ -549,6 +557,10 @@ msgid "Model"
 msgstr "דגם"
 
 #: priv/static/index.html
+msgid "My phone number"
+msgstr "מספר הטלפון שלי"
+
+#: priv/static/index.html
 msgid "Navigate"
 msgstr "ניווט"
 
@@ -560,9 +572,17 @@ msgstr "אפליקציית ניווט"
 msgid "Need a ride"
 msgstr "דרושה נסיעה"
 
+#: priv/static/app.js
+msgid "Neighbor"
+msgstr "שכן"
+
 #: priv/static/index.html
 msgid "Neighbors giving neighbors rides. See cars and people who need a ride nearby, message each other, and ride together."
 msgstr "שכנים מסיעים שכנים. רואים מכוניות ואנשים בסביבה שצריכים נסיעה, שולחים הודעות ונוסעים יחד."
+
+#: priv/static/index.html
+msgid "Never shown on your card. Kept on this phone until you sign out."
+msgstr "אף פעם לא מוצג בכרטיס שלך. נשמר בטלפון הזה עד שתצא/י מהחשבון."
 
 #: priv/static/app.js
 msgid "New messages"
@@ -573,16 +593,32 @@ msgid "No languages found"
 msgstr "לא נמצאו שפות"
 
 #: priv/static/app.js
+msgid "No phone number"
+msgstr "אין מספר טלפון"
+
+#: priv/static/app.js
+msgid "No trips yet"
+msgstr "עדיין אין נסיעות"
+
+#: priv/static/app.js
+msgid "None yet"
+msgstr "עדיין אין"
+
+#: priv/static/app.js
+msgid "Not added"
+msgstr "לא נוסף"
+
+#: priv/static/app.js
 msgid "Not available"
 msgstr "לא זמין"
-
-#: priv/static/app.js, priv/static/index.html
-msgid "On all your devices"
-msgstr "בכל המכשירים שלך"
 
 #: priv/static/index.html
 msgid "Open directions in"
 msgstr "פתיחת מסלול ב-"
+
+#: priv/static/index.html
+msgid "Optional. When a ride starts, it's sent to the person you ride with, so they can call you if something's left behind. They keep it in their trips."
+msgstr "לא חובה. כשנסיעה מתחילה, הוא נשלח לאדם שאיתו נוסעים, כדי שיוכל להתקשר אם משהו נשכח. הוא שומר אותו בנסיעות שלו."
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -658,6 +694,14 @@ msgstr "אדומה"
 #: priv/static/index.html
 msgid "Refresh from Google"
 msgstr "רענון מ-Google"
+
+#: priv/static/index.html
+msgid "Remove my number"
+msgstr "להסיר את המספר שלי"
+
+#: priv/static/index.html
+msgid "Removing it later stops it being sent on new rides; people you've already ridden with keep it."
+msgstr "הסרה מאוחרת יותר תעצור את שליחתו בנסיעות חדשות; מי שכבר נסעת איתם ישמרו אותו."
 
 #: priv/static/app.js
 msgid "Request cancelled"
@@ -771,6 +815,10 @@ msgstr "הצגה או הסתרה של הקרדיטים של המפה"
 msgid "Sign out"
 msgstr "יציאה"
 
+#: priv/static/index.html
+msgid "Sign out on all your devices?"
+msgstr "לצאת בכל המכשירים שלך?"
+
 #: lib/hoodride_web/controllers/auth_controller.ex
 msgid "Sign-in is busy right now — try again in a moment."
 msgstr "הכניסה עמוסה כרגע — כדאי לנסות שוב בעוד רגע."
@@ -804,6 +852,10 @@ msgstr "מקישים כדי להסיר"
 #: priv/static/index.html
 msgid "Terms"
 msgstr "התנאים"
+
+#: priv/static/app.js
+msgid "That doesn't look like a phone number"
+msgstr "זה לא נראה כמו מספר טלפון"
 
 #: priv/static/app.js
 msgid "That driver isn't around anymore"
@@ -841,13 +893,17 @@ msgstr "ההודעה ארוכה מדי — צריך לקצר את ההודעה �
 msgid "Too long — {max} characters at most"
 msgstr "ארוך מדי — עד {max} תווים"
 
+#: priv/static/index.html
+msgid "Trips"
+msgstr "נסיעות"
+
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/app.js
 msgid "Try again"
 msgstr "נסה שוב"
 
 #: priv/static/index.html
-msgid "Type how riders can pay"
-msgstr "כתבו איך הנוסעים יכולים לשלם"
+msgid "Type one, then tap + Add"
+msgstr "כתבו אחת ואז הקישו על + הוספה"
 
 #: priv/static/index.html
 msgid "Type {word} to confirm"
@@ -910,8 +966,16 @@ msgid "You can refresh your name and photo after your ride"
 msgstr "אפשר לרענן את השם והתמונה אחרי הנסיעה"
 
 #: priv/static/app.js
+msgid "You drove · {when}"
+msgstr "נהגת · {when}"
+
+#: priv/static/app.js
 msgid "You haven't blocked anyone"
 msgstr "לא חסמת אף אחד"
+
+#: priv/static/app.js
+msgid "You rode · {when}"
+msgstr "נסעת · {when}"
 
 #: priv/static/app.js
 msgid "You won't see each other, and your chat and any ride will end."
@@ -920,6 +984,10 @@ msgstr "לא תראו זה את זה, והצ'אט שלכם וכל נסיעה י�
 #: priv/static/app.js
 msgid "You'll be able to see and message each other again."
 msgstr "תוכלו שוב לראות זה את זה ולשלוח הודעות."
+
+#: priv/static/index.html
+msgid "You'll be taken off the map, and your chats and trips on this phone will be removed."
+msgstr "המיקום שלך יוסר מהמפה, והצ׳אטים והנסיעות שלך בטלפון הזה יימחקו."
 
 #: priv/static/rehydrate.js
 msgid "You're no longer online — tap GO ONLINE to drive again"
@@ -1020,6 +1088,10 @@ msgstr "צבע"
 #: priv/static/app.js
 msgid "cool, I'll watch for you"
 msgstr "מעולה, אני מחכה לך"
+
+#: priv/static/app.js
+msgid "e.g. {example}"
+msgstr "למשל {example}"
 
 #: priv/static/app.js
 msgid "got it, heading to your pin 📍"

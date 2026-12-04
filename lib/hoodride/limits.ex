@@ -187,6 +187,11 @@ defmodule Hoodride.Limits do
      "Longest payment method, counted as X counts (CJK and emoji 2): fits \"Transferência bancária\" (22)."},
     {:payments, :payment_tag_bytes, 96,
      "Bytes in one payment method — the backstop (24 × 4): no one 'character' built from hundreds of hidden pieces."},
+    # ---------- your phone number, passed to your ride partner (Trips) ----------
+    {:rides, :phone_chars, 32,
+     "Longest phone number passed on at ride start (owner, 2026-12-03): no digit maximum (a number may be written with its 00 / 011 exit code), at least 4 digits (Niue's landlines) — the app's own check (tripstore.js) the same."},
+    {:rides, :phone_digits_min, 4,
+     "Fewest digits in a phone number (owner, 2026-12-03): Niue's landlines are 4 — fewer is a number half typed."},
     {:sizes, :avatar_bytes, 512_000, "A profile photo fetched from Google is refused over this."},
     {:sizes, :avatar_fetch_ms, 3 * @second, "Waiting for that photo at most this long."},
     {:sizes, :avatar_px, 128, "Profile photos are kept this size (pixels)."},

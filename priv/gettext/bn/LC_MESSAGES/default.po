@@ -21,6 +21,10 @@ msgstr "রাইড গ্রহণ করা হচ্ছে…"
 msgid "Accepting…"
 msgstr "গ্রহণ করা হচ্ছে…"
 
+#: priv/static/index.html
+msgid "Add"
+msgstr "যোগ করুন"
+
 #: priv/static/app.js
 msgid "Add at least one"
 msgstr "অন্তত একটি যোগ করুন"
@@ -48,10 +52,6 @@ msgstr "অন্তত {min}টি অক্ষর"
 #: priv/static/index.html
 msgid "Back"
 msgstr "ফিরে যান"
-
-#: priv/static/app.js
-msgid "Back to the sign-in page"
-msgstr "সাইন-ইন পেজে ফিরে যান"
 
 #: priv/static/index.html
 msgid "Before you start"
@@ -310,6 +310,10 @@ msgid "Couldn't refresh right now — try again later"
 msgstr "এখন রিফ্রেশ করা যায়নি — পরে আবার চেষ্টা করুন"
 
 #: priv/static/app.js
+msgid "Couldn't save it on this phone"
+msgstr "এই ফোনে সেভ করা যায়নি"
+
+#: priv/static/app.js
 msgid "Couldn't save right now — try again in a moment."
 msgstr "এখন সেভ করা যায়নি — একটু পরে আবার চেষ্টা করুন।"
 
@@ -480,6 +484,10 @@ msgstr "আমি এসে গেছি"
 msgid "Just the name — share links, handles and numbers in chat"
 msgstr "শুধু নাম — লিঙ্ক, হ্যান্ডেল আর নম্বর চ্যাটে শেয়ার করুন"
 
+#: priv/static/index.html
+msgid "Kept on this phone until you sign out"
+msgstr "সাইন আউট না করা পর্যন্ত এই ফোনে রাখা হয়"
+
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/index.html
 msgid "Language"
 msgstr "ভাষা"
@@ -549,6 +557,10 @@ msgid "Model"
 msgstr "মডেল"
 
 #: priv/static/index.html
+msgid "My phone number"
+msgstr "আমার ফোন নম্বর"
+
+#: priv/static/index.html
 msgid "Navigate"
 msgstr "নেভিগেট করুন"
 
@@ -560,9 +572,17 @@ msgstr "নেভিগেশন অ্যাপ"
 msgid "Need a ride"
 msgstr "রাইড দরকার"
 
+#: priv/static/app.js
+msgid "Neighbor"
+msgstr "প্রতিবেশী"
+
 #: priv/static/index.html
 msgid "Neighbors giving neighbors rides. See cars and people who need a ride nearby, message each other, and ride together."
 msgstr "প্রতিবেশীরাই প্রতিবেশীদের রাইড দেন। কাছাকাছি গাড়ি আর রাইড খুঁজছেন এমন মানুষদের দেখুন, একে অপরকে মেসেজ করুন, একসাথে যান।"
+
+#: priv/static/index.html
+msgid "Never shown on your card. Kept on this phone until you sign out."
+msgstr "আপনার কার্ডে কখনও দেখানো হয় না। সাইন আউট না করা পর্যন্ত এই ফোনে রাখা হয়।"
 
 #: priv/static/app.js
 msgid "New messages"
@@ -573,16 +593,32 @@ msgid "No languages found"
 msgstr "কোনো ভাষা পাওয়া যায়নি"
 
 #: priv/static/app.js
+msgid "No phone number"
+msgstr "ফোন নম্বর নেই"
+
+#: priv/static/app.js
+msgid "No trips yet"
+msgstr "এখনও কোনো যাত্রা নেই"
+
+#: priv/static/app.js
+msgid "None yet"
+msgstr "এখনও নেই"
+
+#: priv/static/app.js
+msgid "Not added"
+msgstr "যোগ করা হয়নি"
+
+#: priv/static/app.js
 msgid "Not available"
 msgstr "উপলভ্য নয়"
-
-#: priv/static/app.js, priv/static/index.html
-msgid "On all your devices"
-msgstr "আপনার সব ডিভাইসে"
 
 #: priv/static/index.html
 msgid "Open directions in"
 msgstr "দিকনির্দেশ খুলুন এতে"
+
+#: priv/static/index.html
+msgid "Optional. When a ride starts, it's sent to the person you ride with, so they can call you if something's left behind. They keep it in their trips."
+msgstr "ঐচ্ছিক। রাইড শুরু হলে এটি আপনার সহযাত্রীকে পাঠানো হয়, যাতে কিছু ফেলে গেলে তাঁরা আপনাকে কল করতে পারেন। তাঁরা এটি তাঁদের যাত্রার তালিকায় রাখেন।"
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -658,6 +694,14 @@ msgstr "লাল"
 #: priv/static/index.html
 msgid "Refresh from Google"
 msgstr "Google থেকে রিফ্রেশ করুন"
+
+#: priv/static/index.html
+msgid "Remove my number"
+msgstr "আমার নম্বর সরান"
+
+#: priv/static/index.html
+msgid "Removing it later stops it being sent on new rides; people you've already ridden with keep it."
+msgstr "পরে সরিয়ে দিলে নতুন রাইডে আর পাঠানো হবে না; যাঁদের সঙ্গে আগে চড়েছেন, তাঁদের কাছে এটি থেকে যাবে।"
 
 #: priv/static/app.js
 msgid "Request cancelled"
@@ -771,6 +815,10 @@ msgstr "ম্যাপের ক্রেডিট দেখান বা ল�
 msgid "Sign out"
 msgstr "সাইন-আউট করুন"
 
+#: priv/static/index.html
+msgid "Sign out on all your devices?"
+msgstr "আপনার সব ডিভাইসে সাইন-আউট করবেন?"
+
 #: lib/hoodride_web/controllers/auth_controller.ex
 msgid "Sign-in is busy right now — try again in a moment."
 msgstr "সাইন-ইন এখন ব্যস্ত — একটু পরে আবার চেষ্টা করুন।"
@@ -804,6 +852,10 @@ msgstr "সরাতে ট্যাপ করুন"
 #: priv/static/index.html
 msgid "Terms"
 msgstr "শর্তাবলী"
+
+#: priv/static/app.js
+msgid "That doesn't look like a phone number"
+msgstr "এটি ফোন নম্বর বলে মনে হচ্ছে না"
 
 #: priv/static/app.js
 msgid "That driver isn't around anymore"
@@ -841,13 +893,17 @@ msgstr "মেসেজ অনেক বড় — পাঠাতে মেস�
 msgid "Too long — {max} characters at most"
 msgstr "খুব দীর্ঘ — সর্বোচ্চ {max}টি অক্ষর"
 
+#: priv/static/index.html
+msgid "Trips"
+msgstr "যাত্রা"
+
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/app.js
 msgid "Try again"
 msgstr "আবার চেষ্টা করুন"
 
 #: priv/static/index.html
-msgid "Type how riders can pay"
-msgstr "যাত্রীরা কীভাবে পেমেন্ট করতে পারেন লিখুন"
+msgid "Type one, then tap + Add"
+msgstr "একটি লিখুন, তারপর + যোগ করুন ট্যাপ করুন"
 
 #: priv/static/index.html
 msgid "Type {word} to confirm"
@@ -910,8 +966,16 @@ msgid "You can refresh your name and photo after your ride"
 msgstr "রাইডের পরে আপনার নাম ও ছবি রিফ্রেশ করতে পারবেন"
 
 #: priv/static/app.js
+msgid "You drove · {when}"
+msgstr "আপনি চালিয়েছেন · {when}"
+
+#: priv/static/app.js
 msgid "You haven't blocked anyone"
 msgstr "আপনি কাউকে ব্লক করেননি"
+
+#: priv/static/app.js
+msgid "You rode · {when}"
+msgstr "আপনি চড়েছেন · {when}"
 
 #: priv/static/app.js
 msgid "You won't see each other, and your chat and any ride will end."
@@ -920,6 +984,10 @@ msgstr "আপনারা একে অপরকে দেখতে পাব�
 #: priv/static/app.js
 msgid "You'll be able to see and message each other again."
 msgstr "আপনারা আবার একে অপরকে দেখতে ও মেসেজ করতে পারবেন।"
+
+#: priv/static/index.html
+msgid "You'll be taken off the map, and your chats and trips on this phone will be removed."
+msgstr "আপনাকে ম্যাপ থেকে সরিয়ে দেওয়া হবে, আর এই ফোনে আপনার চ্যাট ও যাত্রাগুলো মুছে যাবে।"
 
 #: priv/static/rehydrate.js
 msgid "You're no longer online — tap GO ONLINE to drive again"
@@ -1020,6 +1088,10 @@ msgstr "রং"
 #: priv/static/app.js
 msgid "cool, I'll watch for you"
 msgstr "দারুণ, আমি খেয়াল রাখছি"
+
+#: priv/static/app.js
+msgid "e.g. {example}"
+msgstr "যেমন {example}"
 
 #: priv/static/app.js
 msgid "got it, heading to your pin 📍"

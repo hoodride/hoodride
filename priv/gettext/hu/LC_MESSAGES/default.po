@@ -21,6 +21,10 @@ msgstr "Fuvar elfogadása…"
 msgid "Accepting…"
 msgstr "Elfogadás…"
 
+#: priv/static/index.html
+msgid "Add"
+msgstr "Hozzáadás"
+
 #: priv/static/app.js
 msgid "Add at least one"
 msgstr "Adj meg legalább egyet"
@@ -48,10 +52,6 @@ msgstr "Legalább {min} karakter"
 #: priv/static/index.html
 msgid "Back"
 msgstr "Vissza"
-
-#: priv/static/app.js
-msgid "Back to the sign-in page"
-msgstr "Vissza a bejelentkezési oldalra"
 
 #: priv/static/index.html
 msgid "Before you start"
@@ -310,6 +310,10 @@ msgid "Couldn't refresh right now — try again later"
 msgstr "Most nem sikerült frissíteni – próbáld újra később"
 
 #: priv/static/app.js
+msgid "Couldn't save it on this phone"
+msgstr "Nem sikerült menteni ezen a telefonon"
+
+#: priv/static/app.js
 msgid "Couldn't save right now — try again in a moment."
 msgstr "Most nem sikerült menteni – próbáld újra egy kicsit később."
 
@@ -480,6 +484,10 @@ msgstr "Itt vagyok"
 msgid "Just the name — share links, handles and numbers in chat"
 msgstr "Csak a nevét – linkeket, felhasználóneveket és számokat a csevegésben ossz meg"
 
+#: priv/static/index.html
+msgid "Kept on this phone until you sign out"
+msgstr "Ezen a telefonon maradnak, amíg ki nem jelentkezel"
+
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/index.html
 msgid "Language"
 msgstr "Nyelv"
@@ -549,6 +557,10 @@ msgid "Model"
 msgstr "Modell"
 
 #: priv/static/index.html
+msgid "My phone number"
+msgstr "A telefonszámom"
+
+#: priv/static/index.html
 msgid "Navigate"
 msgstr "Navigálás"
 
@@ -560,9 +572,17 @@ msgstr "Navigációs app"
 msgid "Need a ride"
 msgstr "Fuvar kell"
 
+#: priv/static/app.js
+msgid "Neighbor"
+msgstr "Szomszéd"
+
 #: priv/static/index.html
 msgid "Neighbors giving neighbors rides. See cars and people who need a ride nearby, message each other, and ride together."
 msgstr "Szomszéd viszi a szomszédot. Nézd meg a közeli autókat és a fuvart kereső embereket, írjatok egymásnak, és utazzatok együtt."
+
+#: priv/static/index.html
+msgid "Never shown on your card. Kept on this phone until you sign out."
+msgstr "Soha nem jelenik meg a kártyádon. Ezen a telefonon marad, amíg ki nem jelentkezel."
 
 #: priv/static/app.js
 msgid "New messages"
@@ -573,16 +593,32 @@ msgid "No languages found"
 msgstr "Nincs találat"
 
 #: priv/static/app.js
+msgid "No phone number"
+msgstr "Nincs telefonszám"
+
+#: priv/static/app.js
+msgid "No trips yet"
+msgstr "Még nincs út"
+
+#: priv/static/app.js
+msgid "None yet"
+msgstr "Még nincs"
+
+#: priv/static/app.js
+msgid "Not added"
+msgstr "Nincs megadva"
+
+#: priv/static/app.js
 msgid "Not available"
 msgstr "Nem elérhető"
-
-#: priv/static/app.js, priv/static/index.html
-msgid "On all your devices"
-msgstr "Minden eszközödön"
 
 #: priv/static/index.html
 msgid "Open directions in"
 msgstr "Útvonal megnyitása itt:"
+
+#: priv/static/index.html
+msgid "Optional. When a ride starts, it's sent to the person you ride with, so they can call you if something's left behind. They keep it in their trips."
+msgstr "Nem kötelező. Amikor egy út elindul, elküldjük annak, akivel utazol, hogy fel tudjon hívni, ha valami ott marad. Ő az útjai között tartja."
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -658,6 +694,14 @@ msgstr "piros"
 #: priv/static/index.html
 msgid "Refresh from Google"
 msgstr "Frissítés a Google-ból"
+
+#: priv/static/index.html
+msgid "Remove my number"
+msgstr "Számom eltávolítása"
+
+#: priv/static/index.html
+msgid "Removing it later stops it being sent on new rides; people you've already ridden with keep it."
+msgstr "Ha később eltávolítod, új utaknál már nem küldjük el; akikkel már utaztál, megtartják."
 
 #: priv/static/app.js
 msgid "Request cancelled"
@@ -771,6 +815,10 @@ msgstr "Térképforrások megjelenítése vagy elrejtése"
 msgid "Sign out"
 msgstr "Kijelentkezés"
 
+#: priv/static/index.html
+msgid "Sign out on all your devices?"
+msgstr "Kijelentkezel minden eszközödön?"
+
 #: lib/hoodride_web/controllers/auth_controller.ex
 msgid "Sign-in is busy right now — try again in a moment."
 msgstr "A bejelentkezés most túlterhelt – próbáld újra egy kicsit később."
@@ -804,6 +852,10 @@ msgstr "Koppints az eltávolításhoz"
 #: priv/static/index.html
 msgid "Terms"
 msgstr "Feltételek"
+
+#: priv/static/app.js
+msgid "That doesn't look like a phone number"
+msgstr "Ez nem tűnik telefonszámnak"
 
 #: priv/static/app.js
 msgid "That driver isn't around anymore"
@@ -841,13 +893,17 @@ msgstr "Túl hosszú az üzenet – rövidítsd le az üzenetet, hogy elküldhes
 msgid "Too long — {max} characters at most"
 msgstr "Túl hosszú – legfeljebb {max} karakter"
 
+#: priv/static/index.html
+msgid "Trips"
+msgstr "Utak"
+
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/app.js
 msgid "Try again"
 msgstr "Újra"
 
 #: priv/static/index.html
-msgid "Type how riders can pay"
-msgstr "Írd be, hogyan fizethetnek az utasok"
+msgid "Type one, then tap + Add"
+msgstr "Írj be egyet, majd koppints a + Hozzáadás gombra"
 
 #: priv/static/index.html
 msgid "Type {word} to confirm"
@@ -910,8 +966,16 @@ msgid "You can refresh your name and photo after your ride"
 msgstr "A nevedet és a fotódat a fuvar után frissítheted"
 
 #: priv/static/app.js
+msgid "You drove · {when}"
+msgstr "Vezettél · {when}"
+
+#: priv/static/app.js
 msgid "You haven't blocked anyone"
 msgstr "Senkit sem tiltottál le"
+
+#: priv/static/app.js
+msgid "You rode · {when}"
+msgstr "Utaztál · {when}"
 
 #: priv/static/app.js
 msgid "You won't see each other, and your chat and any ride will end."
@@ -920,6 +984,10 @@ msgstr "Nem fogjátok látni egymást, és a csevegésetek és az esetleges fuva
 #: priv/static/app.js
 msgid "You'll be able to see and message each other again."
 msgstr "Újra láthatjátok egymást, és üzenhettek egymásnak."
+
+#: priv/static/index.html
+msgid "You'll be taken off the map, and your chats and trips on this phone will be removed."
+msgstr "Eltűnsz a térképről, és a csevegéseid és útjaid ezen a telefonon törlődnek."
 
 #: priv/static/rehydrate.js
 msgid "You're no longer online — tap GO ONLINE to drive again"
@@ -1020,6 +1088,10 @@ msgstr "szín"
 #: priv/static/app.js
 msgid "cool, I'll watch for you"
 msgstr "Szuper, figyelek rád"
+
+#: priv/static/app.js
+msgid "e.g. {example}"
+msgstr "pl. {example}"
 
 #: priv/static/app.js
 msgid "got it, heading to your pin 📍"

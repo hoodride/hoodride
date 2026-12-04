@@ -21,6 +21,10 @@ msgstr "Prihvaćanje vožnje…"
 msgid "Accepting…"
 msgstr "Prihvaćanje…"
 
+#: priv/static/index.html
+msgid "Add"
+msgstr "Dodaj"
+
 #: priv/static/app.js
 msgid "Add at least one"
 msgstr "Dodajte barem jedan"
@@ -48,10 +52,6 @@ msgstr "Barem {min} znaka"
 #: priv/static/index.html
 msgid "Back"
 msgstr "Natrag"
-
-#: priv/static/app.js
-msgid "Back to the sign-in page"
-msgstr "Natrag na stranicu za prijavu"
 
 #: priv/static/index.html
 msgid "Before you start"
@@ -310,6 +310,10 @@ msgid "Couldn't refresh right now — try again later"
 msgstr "Osvježavanje trenutačno nije uspjelo – pokušaj kasnije"
 
 #: priv/static/app.js
+msgid "Couldn't save it on this phone"
+msgstr "Nije moguće spremiti na ovaj telefon"
+
+#: priv/static/app.js
 msgid "Couldn't save right now — try again in a moment."
 msgstr "Spremanje trenutačno nije uspjelo – pokušaj za koji trenutak."
 
@@ -480,6 +484,10 @@ msgstr "Tu sam"
 msgid "Just the name — share links, handles and numbers in chat"
 msgstr "Samo naziv – poveznice, korisnička imena i brojeve podijelite u chatu"
 
+#: priv/static/index.html
+msgid "Kept on this phone until you sign out"
+msgstr "Čuvaju se na ovom telefonu dok se ne odjaviš"
+
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/index.html
 msgid "Language"
 msgstr "Jezik"
@@ -549,6 +557,10 @@ msgid "Model"
 msgstr "Model"
 
 #: priv/static/index.html
+msgid "My phone number"
+msgstr "Moj broj telefona"
+
+#: priv/static/index.html
 msgid "Navigate"
 msgstr "Navigiraj"
 
@@ -560,9 +572,17 @@ msgstr "Aplikacija za navigaciju"
 msgid "Need a ride"
 msgstr "Treba mi prijevoz"
 
+#: priv/static/app.js
+msgid "Neighbor"
+msgstr "Susjed"
+
 #: priv/static/index.html
 msgid "Neighbors giving neighbors rides. See cars and people who need a ride nearby, message each other, and ride together."
 msgstr "Susjedi voze susjede. Pogledaj aute i ljude u blizini kojima treba prijevoz, dopisujte se i vozite se zajedno."
+
+#: priv/static/index.html
+msgid "Never shown on your card. Kept on this phone until you sign out."
+msgstr "Nikad se ne prikazuje na tvojoj kartici. Čuva se na ovom telefonu dok se ne odjaviš."
 
 #: priv/static/app.js
 msgid "New messages"
@@ -573,16 +593,32 @@ msgid "No languages found"
 msgstr "Nije pronađen nijedan jezik"
 
 #: priv/static/app.js
+msgid "No phone number"
+msgstr "Nema broja telefona"
+
+#: priv/static/app.js
+msgid "No trips yet"
+msgstr "Još nema vožnji"
+
+#: priv/static/app.js
+msgid "None yet"
+msgstr "Još nijedna"
+
+#: priv/static/app.js
+msgid "Not added"
+msgstr "Nije dodan"
+
+#: priv/static/app.js
 msgid "Not available"
 msgstr "Nije dostupno"
-
-#: priv/static/app.js, priv/static/index.html
-msgid "On all your devices"
-msgstr "Na svim tvojim uređajima"
 
 #: priv/static/index.html
 msgid "Open directions in"
 msgstr "Otvori upute u aplikaciji"
+
+#: priv/static/index.html
+msgid "Optional. When a ride starts, it's sent to the person you ride with, so they can call you if something's left behind. They keep it in their trips."
+msgstr "Neobavezno. Kad vožnja počne, šalje se osobi s kojom se voziš, da te može nazvati ako nešto ostane u autu. Ona ga čuva u svojim vožnjama."
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -658,6 +694,14 @@ msgstr "crveni"
 #: priv/static/index.html
 msgid "Refresh from Google"
 msgstr "Osvježi s Googlea"
+
+#: priv/static/index.html
+msgid "Remove my number"
+msgstr "Ukloni moj broj"
+
+#: priv/static/index.html
+msgid "Removing it later stops it being sent on new rides; people you've already ridden with keep it."
+msgstr "Ako ga kasnije ukloniš, više se neće slati na novim vožnjama; oni s kojima si se već vozio/la zadržavaju ga."
 
 #: priv/static/app.js
 msgid "Request cancelled"
@@ -771,6 +815,10 @@ msgstr "Prikaži ili sakrij izvore karte"
 msgid "Sign out"
 msgstr "Odjavi se"
 
+#: priv/static/index.html
+msgid "Sign out on all your devices?"
+msgstr "Odjaviti se na svim tvojim uređajima?"
+
 #: lib/hoodride_web/controllers/auth_controller.ex
 msgid "Sign-in is busy right now — try again in a moment."
 msgstr "Prijava je trenutno preopterećena – pokušaj ponovno za trenutak."
@@ -804,6 +852,10 @@ msgstr "Dodirni za uklanjanje"
 #: priv/static/index.html
 msgid "Terms"
 msgstr "Uvjeti"
+
+#: priv/static/app.js
+msgid "That doesn't look like a phone number"
+msgstr "To ne izgleda kao broj telefona"
 
 #: priv/static/app.js
 msgid "That driver isn't around anymore"
@@ -841,13 +893,17 @@ msgstr "Poruka je preduga – skrati poruku da je možeš poslati"
 msgid "Too long — {max} characters at most"
 msgstr "Predugo – najviše {max} znakova"
 
+#: priv/static/index.html
+msgid "Trips"
+msgstr "Vožnje"
+
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/app.js
 msgid "Try again"
 msgstr "Pokušaj ponovno"
 
 #: priv/static/index.html
-msgid "Type how riders can pay"
-msgstr "Upišite kako putnici mogu platiti"
+msgid "Type one, then tap + Add"
+msgstr "Upišite jedan pa dodirnite + Dodaj"
 
 #: priv/static/index.html
 msgid "Type {word} to confirm"
@@ -910,8 +966,16 @@ msgid "You can refresh your name and photo after your ride"
 msgstr "Ime i fotografiju možeš osvježiti nakon vožnje"
 
 #: priv/static/app.js
+msgid "You drove · {when}"
+msgstr "Vozio/la si · {when}"
+
+#: priv/static/app.js
 msgid "You haven't blocked anyone"
 msgstr "Nikoga nisi blokirao/la"
+
+#: priv/static/app.js
+msgid "You rode · {when}"
+msgstr "Vozio/la si se · {when}"
 
 #: priv/static/app.js
 msgid "You won't see each other, and your chat and any ride will end."
@@ -920,6 +984,10 @@ msgstr "Nećete se vidjeti, a vaš chat i bilo koja vožnja završit će."
 #: priv/static/app.js
 msgid "You'll be able to see and message each other again."
 msgstr "Opet ćete se moći vidjeti i slati poruke."
+
+#: priv/static/index.html
+msgid "You'll be taken off the map, and your chats and trips on this phone will be removed."
+msgstr "Nestat ćeš s karte, a tvoji chatovi i vožnje na ovom telefonu bit će izbrisani."
 
 #: priv/static/rehydrate.js
 msgid "You're no longer online — tap GO ONLINE to drive again"
@@ -1020,6 +1088,10 @@ msgstr "boja"
 #: priv/static/app.js
 msgid "cool, I'll watch for you"
 msgstr "Super, gledat ću kad dolaziš"
+
+#: priv/static/app.js
+msgid "e.g. {example}"
+msgstr "npr. {example}"
 
 #: priv/static/app.js
 msgid "got it, heading to your pin 📍"

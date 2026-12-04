@@ -246,6 +246,8 @@ let rideActionInFlight = null;
 let socket = null;
 let userChannel = null;
 let rideChannel = null;
+// the ride's channel set aside by a re-read (resetMirror), for this turn only
+let keptRideChannel = null;
 // the live connection: "Reconnecting…" while it's down (sync.js), and ✋ /
 // Go online refused until it's back — never "they can see you" when the
 // server heard nothing (owner, 2026-10-30)
@@ -819,6 +821,10 @@ $("settings-refresh-link").addEventListener("click", () => HoodGoogleRefresh.tak
 let deleteInFlight = false;
 let refusedWhileDeleting = false;
 let deleteSignedOut = false;
+// a sign-out in flight (signOutEverywhere). Either one waiting: neither
+// account link until it answers (review round 2, 2026-12-03 — the two
+// raced, and an answer could land unseen)
+let signOutInFlight = false;
 function busyView() {
   return {
     mode: state.mode,
@@ -868,13 +874,15 @@ function renderSettings() {
   const blocked = requested ? t("Cancel your ride request first") : t("End your ride first");
   // the demo: "Leave demo", any time, and no account to delete (owner,
   // 2026-11-02)
-  $("btn-logout").querySelector(".settings-label").textContent = DEMO ? t("Leave demo") : t("Sign out");
-  $("btn-logout").disabled = busy && !DEMO;
-  $("logout-note").textContent = DEMO ? t("Back to the sign-in page") : busy ? blocked : t("On all your devices");
+  $("btn-logout").textContent = DEMO ? t("Leave demo") : t("Sign out");
+  const waiting = signOutInFlight || deleteInFlight;
+  $("btn-logout").disabled = (busy || waiting) && !DEMO;
   $("delete-wrap").classList.toggle("hidden", DEMO);
   // the server refuses it then too (409): the same rule as signing out —
-  // the sign-out row's note just above says why
-  $("btn-delete").disabled = busy;
+  // the note under the two says why
+  $("btn-delete").disabled = busy || waiting;
+  $("account-note").textContent = busy && !DEMO ? blocked : "";
+  $("account-note").classList.toggle("hidden", !busy || DEMO);
   // a ride started while the confirmation was open: back out of it
   if (busy) hideDeleteConfirm();
   // your car: read when Settings opens, not on every page load. In the
@@ -884,6 +892,8 @@ function renderSettings() {
   renderCarNote();
   renderPayNote();
   renderNavAppNote();
+  renderPhoneNote();
+  renderTripsNote();
   if (!DEMO && state.myCar === undefined)
     loadMyCar().then(() => {
       renderCarNote();
@@ -909,12 +919,13 @@ const deleteTyped = () => {
 };
 
 function showDeleteConfirm() {
-  if (state.ride) return;
+  if (state.ride || signOutInFlight) return; // (a sign-out waiting: its answer first)
   $("delete-error").classList.add("hidden");
   // every time empty and locked: never left half-typed from last time
   $("delete-typed").value = "";
   $("delete-yes").disabled = true;
   const sheet = $("settings-sheet");
+  sheet.dataset.confirm = "delete";
   sheet.classList.add("confirming");
   // the question and its warning first: at the top — sideways the drawer
   // scrolls, you'd come from "Delete account" at its bottom, and focusing
@@ -925,6 +936,7 @@ function showDeleteConfirm() {
   $("delete-cancel").focus({ preventScroll: true });
 }
 
+// (either confirm step: delete or sign out — back to the drawer)
 function hideDeleteConfirm() {
   $("settings-sheet").classList.remove("confirming");
   // signed out by a deletion that then failed: on to the sign-in screen
@@ -943,12 +955,13 @@ function hideDeleteConfirm() {
 async function deleteAccount() {
   // (one at a time: a second, started while one waits, came back "signed
   // out" at once and reloaded under the first — twenty-third review)
-  if (state.ride || !deleteTyped() || deleteSignedOut || deleteInFlight) return;
+  if (state.ride || !deleteTyped() || deleteSignedOut || deleteInFlight || signOutInFlight) return;
   $("delete-yes").disabled = true;
   const fail = (msg) => {
     $("delete-error").textContent = msg;
     $("delete-error").classList.remove("hidden");
     $("delete-yes").disabled = !deleteTyped();
+    renderSettings(); // (the account links back, if the drawer's showing them)
   };
   // (signed out meanwhile — here or elsewhere — and this one didn't sign
   // out: the reload that refusal would have made)
@@ -984,6 +997,7 @@ async function deleteAccount() {
     HoodViewStore.forget(storageOrNull(), state.realUser.id);
     HoodReadStore.forget(storageOrNull(), state.realUser.id);
     HoodChatStore.forgetAccount(storageOrNull(), state.realUser.id);
+    HoodTripStore.forgetAccount(storageOrNull(), state.realUser.id);
     forgetSeenReqs(storageOrNull(), state.realUser.id);
     loc.stop();
     auth.signOut();
@@ -998,7 +1012,10 @@ async function deleteAccount() {
     // (the confirm step closed meanwhile — the drawer shut while it waited:
     // the message would go into a hidden panel and the app stay on, signed
     // out; the sign-in screen instead — twenty-second review)
-    if (!settingsOpen() || !$("settings-sheet").classList.contains("confirming")) return location.reload();
+    // (its OWN step — the sign-out one open instead hid it too: review
+    // 2026-12-03)
+    const sheet = $("settings-sheet");
+    if (!settingsOpen() || !sheet.classList.contains("confirming") || sheet.dataset.confirm !== "delete") return location.reload();
     deleteSignedOut = true;
     $("delete-yes").disabled = true;
     $("delete-error").textContent = t("Couldn't delete your account. You've been signed out — sign in again to try again.");
@@ -1016,6 +1033,7 @@ async function deleteAccount() {
 $("btn-delete").addEventListener("click", showDeleteConfirm);
 $("delete-cancel").addEventListener("click", () => {
   hideDeleteConfirm();
+  renderSettings(); // (a deletion still waiting: the links greyed out)
   $("btn-delete").focus();
 });
 $("delete-yes").addEventListener("click", deleteAccount);
@@ -1270,6 +1288,10 @@ function renderPayDraft() {
   );
   const full = payDraft.length >= HoodPayments.MAX_TAGS;
   $("pay-input").classList.toggle("hidden", full);
+  // the hint inside the box: a short example, only while there's no bubble
+  // (how to add one is said above the box — owner, 2026-12-03)
+  $("pay-input").placeholder = payDraft.length ? "" : t("e.g. {example}", { example: PAY_WORDS.Cash() });
+  syncPayAdd();
   $("pay-count").textContent = `${payDraft.length}/${HoodPayments.MAX_TAGS}`;
   $("pay-suggest").replaceChildren(
     ...(full
@@ -1336,6 +1358,7 @@ function addPayTag(text) {
       // (review 2026-12-02: a paste "Cash, V, Zelle" lost Zelle, Cash unseen)
       renderPayDraft();
       $("pay-input").value = pieces.slice(i).map((p) => p.trim()).filter(Boolean).join(", ");
+      syncPayAdd();
       payError(payProblem(r.problem));
       return false;
     }
@@ -1345,6 +1368,12 @@ function addPayTag(text) {
   $("pay-error").classList.add("hidden");
   renderPayDraft();
   return true;
+}
+
+// + Add: shown once something's typed (and there's room for it)
+function syncPayAdd() {
+  const show = !!$("pay-input").value.trim() && payDraft.length < HoodPayments.MAX_TAGS;
+  $("pay-add").classList.toggle("hidden", !show);
 }
 
 async function savePayments(e) {
@@ -1404,8 +1433,28 @@ $("pay-input").addEventListener("keydown", (e) => {
 // letter into "V, Zelle" saved "Ve" and "Zelle")
 const COMMA = /[,，、]/;
 $("pay-input").addEventListener("input", (e) => {
+  syncPayAdd();
   if (e.isComposing) return;
   if (e.inputType === "insertFromPaste" || COMMA.test(e.data || "")) addPayTag($("pay-input").value);
+});
+// + Add: the typed text, as Enter would; the keyboard stays up (the tap
+// never takes the focus from the box)
+$("pay-add").addEventListener("pointerdown", (e) => e.preventDefault());
+// (review 2026-12-03) a word still being composed — a Korean keyboard is
+// always mid-syllable; Japanese or Chinese before converting: the box lets
+// go first, so the keyboard finishes the word. Changing the box while it
+// composed left iOS Safari's keyboard stuck (WebKit bug 255857)
+let payComposing = false;
+$("pay-input").addEventListener("compositionstart", () => (payComposing = true));
+$("pay-input").addEventListener("compositionend", () => (payComposing = false));
+$("pay-add").addEventListener("click", (e) => {
+  e.stopPropagation();
+  if (payComposing) {
+    $("pay-input").blur();
+    payComposing = false;
+  }
+  if ($("pay-input").value.trim()) addPayTag($("pay-input").value);
+  $("pay-input").focus();
 });
 // …and a conversion that ends in a "、" (a Japanese keyboard's comma)
 $("pay-input").addEventListener("compositionend", (e) => {
@@ -1418,6 +1467,209 @@ $("pay-backdrop").addEventListener("click", closePaySheet);
 $("btn-pay").addEventListener("click", () => openPaySheet());
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && paySheetOpen()) closePaySheet(e);
+});
+
+// ===== Your phone number and Trips (owner, 2026-12-03 — HoodTripStore) =====
+// Your number: optional, kept on this phone only, never on your card. When
+// a ride starts the app sends it over the ride's channel to your partner
+// (the server passes it on, keeps no copy). Trips: who you rode with, and
+// their number if they added one — for something left behind — kept here
+// until you sign out. The demo: on the page only, never sent.
+let demoPhone = null;
+const demoTrips = [];
+function myPhone() {
+  if (DEMO) return demoPhone;
+  return state.realUser ? HoodTripStore.readPhone(storageOrNull(), state.realUser.id) : null;
+}
+function myTrips() {
+  if (DEMO) return demoTrips.slice().sort((a, b) => b.at - a.at);
+  return state.realUser ? HoodTripStore.read(storageOrNull(), state.realUser.id) : [];
+}
+// saved: true (empty or null: removed)
+function setMyPhone(value) {
+  if (DEMO) return (demoPhone = value || null), true;
+  return !!state.realUser && HoodTripStore.savePhone(storageOrNull(), state.realUser.id, value);
+}
+function renderPhoneNote() {
+  const p = myPhone();
+  $("phone-note").textContent = p || t("Not added");
+  // (a number reads left to right, in Arabic or Hebrew too)
+  $("phone-note").dir = p ? "ltr" : "";
+}
+function renderTripsNote() {
+  const n = myTrips().length;
+  $("trips-note").textContent = n ? n.toLocaleString(HoodI18n.lang()) : t("None yet");
+}
+
+// this ride's trip, on this phone: the partner as known now (their name may
+// come later — the ride channel's "peer"; their number later still)
+// — only what's KNOWN: the server's stand-in when its database stalled
+// ("Neighbor", no photo, no car — Rides) never writes over what the trip has
+// (review round 3, 2026-12-03); a trip that has nothing shows t("Neighbor")
+function tripFields(peer, role) {
+  // (you rode: they drove — their car and how they take payment)
+  const drove = role === "rider";
+  const out = { role, peer: peer.id };
+  if (peer.name && peer.name !== "…" && peer.name !== "Neighbor") out.name = peer.name;
+  if (peer.photo) out.photo = peer.photo;
+  if (drove && peer.car) out.car = peer.car;
+  if (drove && peer.payments && peer.payments.length) out.payments = peer.payments;
+  return out;
+}
+function noteTrip(fields) {
+  if (DEMO || !state.realUser || !state.ride || !state.ride.id) return;
+  HoodTripStore.update(storageOrNull(), state.realUser.id, state.ride.id, fields);
+}
+// your number to your ride partner — at every (re)join, when they join
+// ("partner_here"), and when you add it mid-ride
+function sendMyPhone() {
+  if (DEMO || !rideChannel || !state.ride || !state.ride.id) return;
+  const phone = myPhone();
+  if (phone) rideChannel.push("phone", { phone });
+}
+// the demo's pretend trip: a made-up number — +1 and a 555-01xx line, the
+// block kept for fiction (NANPA); with the +1 it can't be dialed as a local
+// number anywhere (review: "(555) 010-…" is a Mexico City number's shape)
+function noteDemoTrip(peer, role) {
+  const n = demoTrips.length;
+  demoTrips.push({
+    ride: "demo" + n,
+    at: Date.now(),
+    // (what the store's tidy gives a real trip: every field there)
+    name: "",
+    photo: null,
+    car: null,
+    payments: [],
+    ...tripFields({ ...peer, id: -1 - n }, role),
+    phone: `+1 202-555-01${String(34 + n * 7).padStart(2, "0").slice(-2)}`,
+  });
+}
+
+// ----- "My phone number" -----
+function phoneSheetOpen() {
+  return !$("phone-sheet").classList.contains("hidden");
+}
+function openPhoneSheet() {
+  const p = myPhone();
+  $("phone-input").value = p || "";
+  $("phone-error").classList.add("hidden");
+  $("phone-remove").classList.toggle("hidden", !p);
+  $("phone-backdrop").classList.remove("hidden");
+  $("phone-sheet").classList.remove("hidden");
+  $("phone-title").focus();
+}
+function closePhoneSheet(e) {
+  $("phone-sheet").classList.add("hidden");
+  $("phone-backdrop").classList.add("hidden");
+  returnFocus($("btn-phone"), e);
+}
+function phoneError(msg) {
+  $("phone-error").textContent = msg;
+  $("phone-error").classList.remove("hidden");
+}
+function savePhone(e) {
+  e.preventDefault();
+  const raw = $("phone-input").value;
+  const clean = raw.trim() ? HoodTripStore.cleanPhone(raw) : null;
+  if (raw.trim() && !clean) return phoneError(t("That doesn't look like a phone number"));
+  if (!setMyPhone(clean)) return phoneError(t("Couldn't save it on this phone"));
+  // in a ride now: your partner gets it now too
+  sendMyPhone();
+  renderPhoneNote();
+  closePhoneSheet(e);
+}
+$("phone-sheet").addEventListener("submit", savePhone);
+$("phone-remove").addEventListener("click", (e) => {
+  if (!setMyPhone(null)) return phoneError(t("Couldn't save it on this phone"));
+  renderPhoneNote();
+  closePhoneSheet(e);
+});
+$("phone-input").addEventListener("input", () => $("phone-error").classList.add("hidden"));
+$("phone-cancel").addEventListener("click", closePhoneSheet);
+$("phone-backdrop").addEventListener("click", closePhoneSheet);
+$("btn-phone").addEventListener("click", openPhoneSheet);
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && phoneSheetOpen()) closePhoneSheet(e);
+});
+
+// ----- "Trips" -----
+function tripsSheetOpen() {
+  return !$("trips-sheet").classList.contains("hidden");
+}
+function tripWhen(at) {
+  try {
+    return new Intl.DateTimeFormat(HoodI18n.lang(), { dateStyle: "medium", timeStyle: "short" }).format(at);
+  } catch (_) {
+    return new Date(at).toLocaleString();
+  }
+}
+function tripLine(cls, text) {
+  const el = document.createElement("span");
+  el.className = cls;
+  el.dir = "auto";
+  el.textContent = text;
+  return el;
+}
+function tripRow(tr) {
+  const row = document.createElement("div");
+  row.className = "trip-row";
+  const img = document.createElement("img");
+  img.className = "avatar avatar-mini";
+  img.loading = "lazy";
+  img.alt = "";
+  img.dataset.name = tr.name || "";
+  img.src = tr.photo || HoodAvatar.url(tr.name);
+  const text = document.createElement("div");
+  text.className = "trip-text";
+  const name = document.createElement("strong");
+  name.dir = "auto";
+  name.textContent = tr.name || t("Neighbor");
+  const when = tripWhen(tr.at);
+  text.append(name, tripLine("trip-when muted", tr.role === "rider" ? t("You rode · {when}", { when }) : t("You drove · {when}", { when })));
+  if (tr.car) text.append(tripLine("trip-car", tr.car));
+  if (tr.payments.length) text.append(tripLine("trip-pay muted", tr.payments.join(" · ")));
+  const href = HoodTripStore.telHref(tr.phone);
+  if (href) {
+    const call = document.createElement("a");
+    call.className = "trip-call";
+    call.href = href;
+    const num = document.createElement("span");
+    num.dir = "ltr";
+    num.textContent = tr.phone;
+    // (the phone picture: a tap calls)
+    call.append(iconImg({ emoji: "\u{1F4F1}", src: "phone.svg" }), num);
+    text.append(call);
+  } else text.append(tripLine("trip-nophone muted", t("No phone number")));
+  row.append(img, text);
+  return row;
+}
+function renderTrips() {
+  const trips = myTrips();
+  if (!trips.length) {
+    const p = document.createElement("p");
+    p.className = "trips-empty muted";
+    p.textContent = t("No trips yet");
+    return $("trips-list").replaceChildren(p);
+  }
+  $("trips-list").replaceChildren(...trips.map(tripRow));
+}
+function openTripsSheet() {
+  renderTrips();
+  $("trips-list").scrollTop = 0;
+  $("trips-backdrop").classList.remove("hidden");
+  $("trips-sheet").classList.remove("hidden");
+  $("trips-title").focus();
+}
+function closeTripsSheet(e) {
+  $("trips-sheet").classList.add("hidden");
+  $("trips-backdrop").classList.add("hidden");
+  returnFocus($("btn-trips"), e);
+}
+$("trips-close").addEventListener("click", closeTripsSheet);
+$("trips-backdrop").addEventListener("click", closeTripsSheet);
+$("btn-trips").addEventListener("click", openTripsSheet);
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && tripsSheetOpen()) closeTripsSheet(e);
 });
 
 HoodCar.COLORS.forEach((c) => $("car-color").add(new Option(HoodCar.colorName(c), c)));
@@ -1516,40 +1768,87 @@ document.addEventListener("keydown", (e) => {
   drawer.addEventListener("pointercancel", () => (start = null));
 })();
 
-$("btn-logout").addEventListener("click", async () => {
-  // the demo has no account: this row leaves it, for the sign-in page — no
+$("btn-logout").addEventListener("click", () => {
+  // the demo has no account: this leaves it, for the sign-in page — no
   // server, nothing to forget (owner, 2026-11-02: it did nothing here)
   if (DEMO) {
     location.href = "/";
     return;
   }
-  if (state.ride) return; // (the row is disabled then; belt and braces)
+  if (state.ride) return; // (disabled then; belt and braces)
+  showSignOutConfirm();
+});
+
+// Sign out asks first, like Delete account (owner, 2026-12-03: the big red
+// row invited it): the facts, Cancel the safe choice
+function showSignOutConfirm() {
+  // (a deletion waiting — up to ~30 s: its answer decides; a sign-out
+  // beside it raced it and hid its message — review 2026-12-03)
+  if (state.ride || deleteInFlight) return;
+  $("signout-error").classList.add("hidden");
+  $("signout-yes").disabled = signOutInFlight;
+  const sheet = $("settings-sheet");
+  sheet.dataset.confirm = "signout";
+  sheet.classList.add("confirming");
+  // the question at the top (as delete's — sideways the drawer scrolls)
+  sheet.scrollTop = 0;
+  $("signout-cancel").focus({ preventScroll: true });
+}
+$("signout-cancel").addEventListener("click", () => {
+  hideDeleteConfirm();
+  renderSettings();
+  $("btn-logout").focus();
+});
+$("signout-yes").addEventListener("click", signOutEverywhere);
+
+async function signOutEverywhere() {
+  if (state.ride || signOutInFlight || deleteInFlight) return;
+  const fail = (msg) => {
+    $("signout-yes").disabled = false;
+    $("signout-cancel").disabled = false;
+    renderSettings(); // the links back
+    // (review 2026-12-03) Settings closed while it waited: said on the map —
+    // never into a hidden panel, still signed in with no word why
+    const sheet = $("settings-sheet");
+    if (!settingsOpen() || !sheet.classList.contains("confirming") || sheet.dataset.confirm !== "signout")
+      return transientBanner(msg);
+    $("signout-error").textContent = msg;
+    $("signout-error").classList.remove("hidden");
+  };
+  $("signout-yes").disabled = true;
+  // (Cancel waits for the answer too: back in the drawer it landed unseen)
+  $("signout-cancel").disabled = true;
+  $("signout-error").classList.add("hidden"); // (a retry: the last error goes)
   // the server signs out first; only then does this phone forget anything.
   // If it couldn't, NOTHING changed (still signed in everywhere): say so,
   // never reload into a half-signed-out app
   let res;
+  signOutInFlight = true;
   try {
     res = await apiFetch("/api/logout", { method: "POST", headers: { "content-type": "application/json" }, body: "{}" });
   } catch (_) {
-    return transientBanner(t("Couldn't reach Hood Ride — try again"));
+    signOutInFlight = false;
+    return fail(t("Couldn't reach Hood Ride — try again"));
   }
+  signOutInFlight = false;
   if (!res.ok && res.status !== 401) {
     // refused by the server too (409): a ride or a request this phone hadn't heard of yet
     const reason = (await res.json().catch(() => ({}))).error;
-    if (reason === "in_ride") return transientBanner(t("End your ride first"));
-    if (reason === "request_waiting") return transientBanner(t("Cancel your ride request first"));
-    return transientBanner(t("Couldn't sign out — try again"));
+    if (reason === "in_ride") return fail(t("End your ride first"));
+    if (reason === "request_waiting") return fail(t("Cancel your ride request first"));
+    return fail(t("Couldn't sign out — try again"));
   }
   forgetStoredSpot(); // a shared phone: the next person doesn't inherit it
   HoodGoogleRefresh.forget(storageOrNull());
   HoodViewStore.forget(storageOrNull(), state.realUser.id); // privacy page: signing out removes it
   HoodReadStore.forget(storageOrNull(), state.realUser.id); // and which messages you've read
   HoodChatStore.forgetAccount(storageOrNull(), state.realUser.id); // and the chats kept here
+  HoodTripStore.forgetAccount(storageOrNull(), state.realUser.id); // and the trips, and your number
   forgetSeenReqs(storageOrNull(), state.realUser.id); // and the ride requests you'd seen
   loc.stop();
   auth.signOut();
   location.reload();
-});
+}
 
 // "Before you start": the Terms, agreed once (clickwrap; Hoodride.Terms).
 // Resolves when the server has saved it; a failure says so and the button
@@ -2585,6 +2884,8 @@ function hydrate(st) {
       id: st.ride.id,
       role: st.ride.role,
     };
+    // (its trip: written at its start — kept as it was, filled in if not)
+    noteTrip(tripFields(peer, st.ride.role));
     if (st.ride.pin) applyRemotePin(st.ride.pin);
     joinRideChannel();
   }
@@ -3126,9 +3427,20 @@ function resetMirror() {
   // an open card or pile list would point at the old mirror
   closeMapOverlays();
 
+  // the ride's channel: kept aside, not left — the snapshot just read is
+  // applied in this same turn (softReload: resetMirror(); hydrate(st)); the
+  // same ride there takes it back (joinRideChannel). Left, an End ride tapped
+  // while it was still joining went with it: just after a reload, the tap
+  // did nothing (journey ridejoin, 2026-12-03). Anything else: left, once
+  // this turn is over
   if (rideChannel) {
-    rideChannel.leave();
+    const kept = rideChannel;
+    keptRideChannel = kept;
     rideChannel = null;
+    queueMicrotask(() => {
+      if (keptRideChannel === kept) keptRideChannel = null;
+      if (rideChannel !== kept) kept.leave();
+    });
   }
   if (state.ride && state.ride.peer) {
     const entry = realEntries.get(state.ride.peer.id);
@@ -3980,6 +4292,8 @@ function startRealRide(r) {
   closeMapOverlays();
   rideTakesTheMap(peer, r.role);
   state.ride = { peer, status: "connected", id: r.ride_id, role: r.role };
+  // a trip on this phone, from now (Trips — HoodTripStore)
+  noteTrip(tripFields(peer, r.role));
   state.handRaised = false;
   syncGeoSubscriptions(); // tears down the browse layer for the ride
   ensureRidePeerEntry(peer);
@@ -3998,6 +4312,18 @@ function startRealRide(r) {
 
 function joinRideChannel() {
   if (!state.ride || !state.ride.id || !socket) return;
+  // a re-read of the same ride while its channel is still JOINING: taken
+  // back as it is — what waits on it (an End ride) goes on with it, and its
+  // join still hands over the partner's last position. One already joined
+  // holds nothing back: it's left and joined anew, as before — only a join
+  // hands the partner back after the rebuild cleared them (review,
+  // 2026-12-03: kept, the partner was gone from the map until they sent)
+  const kept = keptRideChannel;
+  keptRideChannel = null;
+  if (kept && !rideChannel && kept.topic === `ride:${state.ride.id}` && kept.state === "joining") {
+    rideChannel = kept;
+    return;
+  }
   lastRidePosSent = null; // a fresh ride always announces immediately
   // one ride channel at a time: an old one left open could clean up THIS
   // ride with its "ended" or its join error (HoodrideWeb.RideGuardsWiringTest)
@@ -4042,6 +4368,7 @@ function joinRideChannel() {
     peer.photo = photo;
     if ("car" in p) peer.car = carOf(p);
     if ("payments" in p) peer.payments = paymentsOf(p);
+    noteTrip(tripFields(peer, state.ride.role));
     setBanner(contextBanner());
     // their chat on screen: its heading; the list (however it was opened):
     // their row — the heading is "Chats" there, and stays so (owner,
@@ -4059,6 +4386,18 @@ function joinRideChannel() {
     // popped back up over the chat — owner, 2026-11-08)
     if (state.cardPeer === peer && !$("peer-card").classList.contains("hidden")) openPeerCard(peer);
     refreshControls();
+  });
+
+  // their phone number, if they added one (owner, 2026-12-03): into this
+  // ride's trip on this phone, for something left behind
+  rideChannel.on("peer_phone", ({ from, phone }) => {
+    if (!state.ride || state.ride.peer.id !== from) return;
+    const clean = HoodTripStore.cleanPhone(phone);
+    if (clean) noteTrip({ phone: clean });
+  });
+  // they've (re)joined: ours again — what went before may have reached nobody
+  rideChannel.on("partner_here", ({ from }) => {
+    if (state.ride && state.ride.peer.id === from) sendMyPhone();
   });
 
   // arrival is driver-declared (auto or button), announced to both phones
@@ -4082,6 +4421,7 @@ function joinRideChannel() {
       // every (re)join, not only the first: the partner hears us at once
       lastRidePosSent = HoodRidePos.afterJoin();
       pushRidePos();
+      sendMyPhone();
       if (!realEntries.get(state.ride.peer.id)) ensureRidePeerEntry(state.ride.peer);
     })
     .receive("error", (e) => {
@@ -4495,6 +4835,9 @@ function spawnWorld(reason) {
     const pos = offsetPos(state.me, Math.cos(angle) * dist, Math.sin(angle) * dist);
     const driver = {
       ...seed,
+      // (the reader's own word for Cash: a pretend driver writes as a
+      // driver near them would — the brands stay as they are)
+      payments: seed.payments.map((w) => (PAY_WORDS[w] ? PAY_WORDS[w]() : w)),
       kind: "driver",
       pos,
       photo: HoodAvatar.url(seed.name),
@@ -6659,6 +7002,7 @@ $("btn-ride-action").addEventListener("click", () => {
       // as in the real app (startRealRide): to the MAP — the chat one tap
       // away, the driver's message as a banner
       closeChat();
+      noteDemoTrip(peer, "rider");
       receiveMsg(peer, t("accepted! omw 🚗"));
       setBanner(contextBanner());
       refreshControls();
@@ -6680,6 +7024,7 @@ $("btn-ride-action").addEventListener("click", () => {
     // as in the real app (startRealRide): to the MAP — the chat one tap
     // away, the rider's message as a banner
     closeChat();
+    noteDemoTrip(peer, "driver");
     receiveMsg(peer, t("sweet, see you soon!"));
     setBanner(contextBanner());
   }
@@ -6992,7 +7337,7 @@ function mapOutOfSight() {
   // isn't back until it's gone
   if (shown("settings-sheet", true) || onScreen("settings-sheet") || document.getElementById("session-moved")) return true;
   // (the block dialogs too — asked first, the list: owner, 2026-11-15)
-  return ["car-sheet", "pay-sheet", "nav-sheet", "lang-sheet", "block-sheet", "blocked-sheet"].some((id) => shown(id, false));
+  return ["car-sheet", "pay-sheet", "phone-sheet", "trips-sheet", "nav-sheet", "lang-sheet", "block-sheet", "blocked-sheet"].some((id) => shown(id, false));
 }
 const NEAR_STEP = 0.5; // each step: half a zoom level wider (twice the ground)
 const NEAR_STEP_MS = 300; // each step's zoom: quick, the steps read as one move
@@ -8002,6 +8347,7 @@ const booting = HoodBoot.create({
     HoodViewStore.forgetAll(storageOrNull());
     HoodReadStore.forgetAll(storageOrNull());
     HoodChatStore.forgetAll(storageOrNull());
+    HoodTripStore.forgetAll(storageOrNull());
     forgetSeenReqs(storageOrNull());
     // …and the rest the Sign out button clears: the block, a refresh due
     forgetAllSpots(storageOrNull());

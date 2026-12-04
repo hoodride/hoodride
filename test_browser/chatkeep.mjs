@@ -13,6 +13,10 @@ await journey("chatkeep: an open chat keeps the newest 20 messages, as the serve
   const dee = await browser.visitor("BT-ChatKeep");
   await dee.goto(`${BASE}/?demo`);
   await dee.waitFor(`typeof DEMO !== "undefined" && DEMO && !!map && drivers.length > 1`, "the demo's pretend drivers", 15000);
+  // (precommit 2026-12-03: "reading, not at the newest" failed once under
+  // load, never alone — not even at 20x CPU slowdown. Unexplained: the
+  // chat's scroll and resize handling is logged, printed if it fails again)
+  await dee.eval(`(() => { window.__log = []; const at = () => Math.round(performance.now()); const s = chatStick.onScroll.bind(chatStick); chatStick.onScroll = (el) => (window.__log.push(["scroll", el.scrollTop, at()]), s(el)); const r = chatStick.resizeStarted.bind(chatStick); chatStick.resizeStarted = () => (window.__log.push(["resizeStart", at()]), r()); const d = chatStick.resizeDone.bind(chatStick); chatStick.resizeDone = () => (window.__log.push(["resizeDone", at()]), d()); return true; })()`);
 
   step("a chat open; the pretend driver writes 25 times");
   await dee.eval(`(openPeerCard(drivers[0]), true)`);
@@ -51,7 +55,7 @@ await journey("chatkeep: an open chat keeps the newest 20 messages, as the serve
       return true;
     })()`);
     await dee.eval(frames);
-    check(!(await dee.eval(`chatStick.stuck`)), `${how}: reading, not at the newest`);
+    check(!(await dee.eval(`chatStick.stuck`)), `${how}: reading, not at the newest`, await dee.eval(`({ now: Math.round(performance.now()), log: window.__log.slice(-12) })`));
     const place = await dee.eval(`(() => {
       const box = document.getElementById("chat-messages");
       window.__reading = [...box.querySelectorAll(".msg")][12];

@@ -57,7 +57,15 @@ config :esbuild,
 # Phoenix logs every socket connect WITH its params at :info, prod's level);
 # chat text. Phoenix logs every channel message with its params at :debug —
 # on in dev, and one level change away in prod.
-config :phoenix, :filter_parameters, ["password", "secret", "lat", "lng", "token", "text"]
+config :phoenix, :filter_parameters, [
+  "password",
+  "secret",
+  "lat",
+  "lng",
+  "token",
+  "text",
+  "phone"
+]
 
 # The rate budgets (requests, photos, chats, live-connection handshakes,
 # sign-in starts, refused sign-in codes, Google refreshes) are in

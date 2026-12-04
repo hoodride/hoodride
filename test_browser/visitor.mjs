@@ -324,8 +324,8 @@ await journey("visitor: the signed-out screen, signing in, the demo", async (bro
   check(await dee.eval(`state.myCar && state.myCar.model === "Civic"`), "kept on the page");
   check((await dee.eval(`window.__apiCalls.length`)) === 0 && (await dee.eval(`!socket`)), "nothing sent to the server", await dee.eval(`window.__apiCalls`));
 
-  const row = await dee.eval(`({ label: document.querySelector("#btn-logout .settings-label").textContent, note: document.getElementById("logout-note").textContent, enabled: !document.getElementById("btn-logout").disabled, del: getComputedStyle(document.getElementById("delete-wrap")).display, legal: document.querySelector(".drawer-legal").innerText.trim() })`);
-  check(row.label === "Leave demo" && row.note === "Back to the sign-in page" && row.enabled, "the row: Leave demo, back to the sign-in page", row);
+  const row = await dee.eval(`({ label: document.getElementById("btn-logout").textContent, account: document.querySelector(".drawer-account").innerText.trim(), enabled: !document.getElementById("btn-logout").disabled, del: getComputedStyle(document.getElementById("delete-wrap")).display, legal: document.querySelector(".drawer-legal").innerText.trim() })`);
+  check(row.label === "Leave demo" && row.account === "Leave demo" && row.enabled, "the account line: Leave demo, alone", row);
   check(row.del === "none" && row.legal === "Terms · Privacy Policy", "no Delete account (no account): just Terms · Privacy Policy", row);
   // the GitHub mark in the menu too, on its own line: drawn, small (the
   // text's size), the repo in a new tab

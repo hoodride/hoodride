@@ -203,21 +203,24 @@ defmodule HoodrideWeb.ChatRebuildTest do
     end
 
     test "erased on sign-out, account deletion, and a signed-out start" do
-      [logout] = Regex.run(~r/\$\("btn-logout"\)\.addEventListener\("click".*?\n\}\);\n/s, @app)
+      [logout] = Regex.run(~r/async function signOutEverywhere\(\) \{.*?\n\}\n/s, @app)
       assert logout =~ "HoodReadStore.forget(storageOrNull(), state.realUser.id);"
       # (and the chats kept on this phone — store and forward, 4b)
       assert logout =~ "HoodChatStore.forgetAccount(storageOrNull(), state.realUser.id);"
       # (and the ride requests seen as a driver: who asked, when — 2026-11-25)
       assert logout =~ "forgetSeenReqs(storageOrNull(), state.realUser.id);"
+      # (and the trips and your own phone number — owner, 2026-12-03)
+      assert logout =~ "HoodTripStore.forgetAccount(storageOrNull(), state.realUser.id);"
 
       # deleting the account: the same clean-up
       assert @app =~
-               "HoodViewStore.forget(storageOrNull(), state.realUser.id);\n    HoodReadStore.forget(storageOrNull(), state.realUser.id);\n    HoodChatStore.forgetAccount(storageOrNull(), state.realUser.id);\n    forgetSeenReqs(storageOrNull(), state.realUser.id);\n    loc.stop();"
+               "HoodViewStore.forget(storageOrNull(), state.realUser.id);\n    HoodReadStore.forget(storageOrNull(), state.realUser.id);\n    HoodChatStore.forgetAccount(storageOrNull(), state.realUser.id);\n    HoodTripStore.forgetAccount(storageOrNull(), state.realUser.id);\n    forgetSeenReqs(storageOrNull(), state.realUser.id);\n    loc.stop();"
 
       [out] = Regex.run(~r/onSignedOut: async \(\) => \{.*?\n  \},/s, @app)
       assert out =~ "HoodReadStore.forgetAll(storageOrNull());"
       assert out =~ "HoodChatStore.forgetAll(storageOrNull());"
       assert out =~ "forgetSeenReqs(storageOrNull());"
+      assert out =~ "HoodTripStore.forgetAll(storageOrNull());"
     end
   end
 

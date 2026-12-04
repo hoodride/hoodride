@@ -61,7 +61,7 @@ defmodule HoodrideWeb.MapStartTest do
   end
 
   test "signing out (here, elsewhere, or deleting the account) forgets it" do
-    [logout] = Regex.run(~r/\$\("btn-logout"\)\.addEventListener.*?\n}\);\n/s, @app)
+    [logout] = Regex.run(~r/async function signOutEverywhere\(\) \{.*?\n\}\n/s, @app)
     assert logout =~ "HoodViewStore.forget(storageOrNull(), state.realUser.id)"
     assert body("deleteAccount") =~ "HoodViewStore.forget(storageOrNull(), state.realUser.id)"
     # (a failed erase AFTER the sign-out: said so — not "please try again"

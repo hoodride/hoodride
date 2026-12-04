@@ -21,6 +21,10 @@ msgstr "กำลังรับงาน…"
 msgid "Accepting…"
 msgstr "กำลังรับ…"
 
+#: priv/static/index.html
+msgid "Add"
+msgstr "เพิ่ม"
+
 #: priv/static/app.js
 msgid "Add at least one"
 msgstr "เพิ่มอย่างน้อยหนึ่งรายการ"
@@ -48,10 +52,6 @@ msgstr "อย่างน้อย {min} ตัวอักษร"
 #: priv/static/index.html
 msgid "Back"
 msgstr "กลับ"
-
-#: priv/static/app.js
-msgid "Back to the sign-in page"
-msgstr "กลับไปที่หน้าลงชื่อเข้าใช้"
 
 #: priv/static/index.html
 msgid "Before you start"
@@ -310,6 +310,10 @@ msgid "Couldn't refresh right now — try again later"
 msgstr "รีเฟรชไม่ได้ในขณะนี้ โปรดลองอีกครั้งในภายหลัง"
 
 #: priv/static/app.js
+msgid "Couldn't save it on this phone"
+msgstr "บันทึกในโทรศัพท์เครื่องนี้ไม่ได้"
+
+#: priv/static/app.js
 msgid "Couldn't save right now — try again in a moment."
 msgstr "บันทึกไม่ได้ในขณะนี้ โปรดลองอีกครั้งในอีกสักครู่"
 
@@ -480,6 +484,10 @@ msgstr "ฉันมาถึงแล้ว"
 msgid "Just the name — share links, handles and numbers in chat"
 msgstr "ใส่แค่ชื่อ — ส่งลิงก์ ชื่อผู้ใช้ และเบอร์ในแชท"
 
+#: priv/static/index.html
+msgid "Kept on this phone until you sign out"
+msgstr "เก็บไว้ในโทรศัพท์เครื่องนี้จนกว่าคุณจะออกจากระบบ"
+
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/index.html
 msgid "Language"
 msgstr "ภาษา"
@@ -549,6 +557,10 @@ msgid "Model"
 msgstr "รุ่น"
 
 #: priv/static/index.html
+msgid "My phone number"
+msgstr "เบอร์โทรของฉัน"
+
+#: priv/static/index.html
 msgid "Navigate"
 msgstr "นำทาง"
 
@@ -560,9 +572,17 @@ msgstr "แอปนำทาง"
 msgid "Need a ride"
 msgstr "ต้องการรถ"
 
+#: priv/static/app.js
+msgid "Neighbor"
+msgstr "เพื่อนบ้าน"
+
 #: priv/static/index.html
 msgid "Neighbors giving neighbors rides. See cars and people who need a ride nearby, message each other, and ride together."
 msgstr "เพื่อนบ้านไปส่งเพื่อนบ้าน ดูรถและคนที่ต้องการรถในบริเวณใกล้เคียง ส่งข้อความหากัน แล้วเดินทางไปด้วยกัน"
+
+#: priv/static/index.html
+msgid "Never shown on your card. Kept on this phone until you sign out."
+msgstr "ไม่แสดงบนการ์ดของคุณเลย เก็บไว้ในโทรศัพท์เครื่องนี้จนกว่าคุณจะออกจากระบบ"
 
 #: priv/static/app.js
 msgid "New messages"
@@ -573,16 +593,32 @@ msgid "No languages found"
 msgstr "ไม่พบภาษา"
 
 #: priv/static/app.js
+msgid "No phone number"
+msgstr "ไม่มีเบอร์โทร"
+
+#: priv/static/app.js
+msgid "No trips yet"
+msgstr "ยังไม่มีการเดินทาง"
+
+#: priv/static/app.js
+msgid "None yet"
+msgstr "ยังไม่มี"
+
+#: priv/static/app.js
+msgid "Not added"
+msgstr "ยังไม่ได้เพิ่ม"
+
+#: priv/static/app.js
 msgid "Not available"
 msgstr "ไม่พร้อมใช้งาน"
-
-#: priv/static/app.js, priv/static/index.html
-msgid "On all your devices"
-msgstr "ในอุปกรณ์ทั้งหมดของคุณ"
 
 #: priv/static/index.html
 msgid "Open directions in"
 msgstr "เปิดเส้นทางใน"
+
+#: priv/static/index.html
+msgid "Optional. When a ride starts, it's sent to the person you ride with, so they can call you if something's left behind. They keep it in their trips."
+msgstr "ไม่บังคับ เมื่อเริ่มเดินทาง เบอร์นี้จะส่งไปยังคนที่คุณเดินทางด้วย เพื่อให้เขาโทรหาคุณได้หากมีของลืมไว้ เขาจะเก็บไว้ในการเดินทางของเขา"
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -658,6 +694,14 @@ msgstr "แดง"
 #: priv/static/index.html
 msgid "Refresh from Google"
 msgstr "รีเฟรชจาก Google"
+
+#: priv/static/index.html
+msgid "Remove my number"
+msgstr "ลบเบอร์ของฉัน"
+
+#: priv/static/index.html
+msgid "Removing it later stops it being sent on new rides; people you've already ridden with keep it."
+msgstr "ถ้าลบทีหลัง จะไม่ถูกส่งในการเดินทางครั้งใหม่ แต่คนที่เคยเดินทางกับคุณแล้วยังเก็บไว้"
 
 #: priv/static/app.js
 msgid "Request cancelled"
@@ -771,6 +815,10 @@ msgstr "แสดงหรือซ่อนเครดิตของแผน
 msgid "Sign out"
 msgstr "ออกจากระบบ"
 
+#: priv/static/index.html
+msgid "Sign out on all your devices?"
+msgstr "ออกจากระบบในอุปกรณ์ทั้งหมดของคุณไหม"
+
 #: lib/hoodride_web/controllers/auth_controller.ex
 msgid "Sign-in is busy right now — try again in a moment."
 msgstr "ขณะนี้มีผู้ลงชื่อเข้าใช้จำนวนมาก โปรดลองอีกครั้งในอีกสักครู่"
@@ -804,6 +852,10 @@ msgstr "แตะเพื่อนำออก"
 #: priv/static/index.html
 msgid "Terms"
 msgstr "ข้อกำหนด"
+
+#: priv/static/app.js
+msgid "That doesn't look like a phone number"
+msgstr "ดูไม่เหมือนเบอร์โทรศัพท์"
 
 #: priv/static/app.js
 msgid "That driver isn't around anymore"
@@ -841,13 +893,17 @@ msgstr "ข้อความยาวเกินไป โปรดทำใ�
 msgid "Too long — {max} characters at most"
 msgstr "ยาวเกินไป — ไม่เกิน {max} ตัวอักษร"
 
+#: priv/static/index.html
+msgid "Trips"
+msgstr "การเดินทาง"
+
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/app.js
 msgid "Try again"
 msgstr "ลองอีกครั้ง"
 
 #: priv/static/index.html
-msgid "Type how riders can pay"
-msgstr "พิมพ์ว่าผู้โดยสารจ่ายได้อย่างไร"
+msgid "Type one, then tap + Add"
+msgstr "พิมพ์หนึ่งรายการ แล้วแตะ + เพิ่ม"
 
 #: priv/static/index.html
 msgid "Type {word} to confirm"
@@ -910,8 +966,16 @@ msgid "You can refresh your name and photo after your ride"
 msgstr "คุณรีเฟรชชื่อและรูปภาพได้หลังจบการเดินทาง"
 
 #: priv/static/app.js
+msgid "You drove · {when}"
+msgstr "คุณขับ · {when}"
+
+#: priv/static/app.js
 msgid "You haven't blocked anyone"
 msgstr "คุณยังไม่ได้บล็อกใคร"
+
+#: priv/static/app.js
+msgid "You rode · {when}"
+msgstr "คุณโดยสาร · {when}"
 
 #: priv/static/app.js
 msgid "You won't see each other, and your chat and any ride will end."
@@ -920,6 +984,10 @@ msgstr "คุณจะไม่เห็นกันอีก และแช�
 #: priv/static/app.js
 msgid "You'll be able to see and message each other again."
 msgstr "คุณจะกลับมาเห็นกันและส่งข้อความหากันได้อีกครั้ง"
+
+#: priv/static/index.html
+msgid "You'll be taken off the map, and your chats and trips on this phone will be removed."
+msgstr "คุณจะถูกนำออกจากแผนที่ และแชทกับการเดินทางของคุณในโทรศัพท์เครื่องนี้จะถูกลบ"
 
 #: priv/static/rehydrate.js
 msgid "You're no longer online — tap GO ONLINE to drive again"
@@ -1020,6 +1088,10 @@ msgstr "สี"
 #: priv/static/app.js
 msgid "cool, I'll watch for you"
 msgstr "ได้เลย เดี๋ยวคอยดูนะ"
+
+#: priv/static/app.js
+msgid "e.g. {example}"
+msgstr "เช่น {example}"
 
 #: priv/static/app.js
 msgid "got it, heading to your pin 📍"

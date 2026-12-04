@@ -21,6 +21,10 @@ msgstr "Přijímání jízdy…"
 msgid "Accepting…"
 msgstr "Přijímání…"
 
+#: priv/static/index.html
+msgid "Add"
+msgstr "Přidat"
+
 #: priv/static/app.js
 msgid "Add at least one"
 msgstr "Přidejte alespoň jednu"
@@ -48,10 +52,6 @@ msgstr "Alespoň {min} znaky"
 #: priv/static/index.html
 msgid "Back"
 msgstr "Zpět"
-
-#: priv/static/app.js
-msgid "Back to the sign-in page"
-msgstr "Zpět na přihlašovací stránku"
 
 #: priv/static/index.html
 msgid "Before you start"
@@ -310,6 +310,10 @@ msgid "Couldn't refresh right now — try again later"
 msgstr "Teď se to nepodařilo aktualizovat – zkus to později"
 
 #: priv/static/app.js
+msgid "Couldn't save it on this phone"
+msgstr "V tomto telefonu se to nepodařilo uložit"
+
+#: priv/static/app.js
 msgid "Couldn't save right now — try again in a moment."
 msgstr "Teď se to nepodařilo uložit – zkus to za chvíli."
 
@@ -480,6 +484,10 @@ msgstr "Jsem tady"
 msgid "Just the name — share links, handles and numbers in chat"
 msgstr "Jen název – odkazy, přezdívky a čísla sdílejte v chatu"
 
+#: priv/static/index.html
+msgid "Kept on this phone until you sign out"
+msgstr "Uložené v tomto telefonu, dokud se neodhlásíš"
+
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/index.html
 msgid "Language"
 msgstr "Jazyk"
@@ -549,6 +557,10 @@ msgid "Model"
 msgstr "Model"
 
 #: priv/static/index.html
+msgid "My phone number"
+msgstr "Moje telefonní číslo"
+
+#: priv/static/index.html
 msgid "Navigate"
 msgstr "Navigovat"
 
@@ -560,9 +572,17 @@ msgstr "Navigační aplikace"
 msgid "Need a ride"
 msgstr "Potřebuju odvoz"
 
+#: priv/static/app.js
+msgid "Neighbor"
+msgstr "Soused"
+
 #: priv/static/index.html
 msgid "Neighbors giving neighbors rides. See cars and people who need a ride nearby, message each other, and ride together."
 msgstr "Sousedé vozí sousedy. Podívej se na auta a lidi v okolí, kteří potřebují odvoz, napište si a jeďte spolu."
+
+#: priv/static/index.html
+msgid "Never shown on your card. Kept on this phone until you sign out."
+msgstr "Nikdy se neukazuje na tvé kartě. Uložené v tomto telefonu, dokud se neodhlásíš."
 
 #: priv/static/app.js
 msgid "New messages"
@@ -573,16 +593,32 @@ msgid "No languages found"
 msgstr "Nenalezeny žádné jazyky"
 
 #: priv/static/app.js
+msgid "No phone number"
+msgstr "Bez telefonního čísla"
+
+#: priv/static/app.js
+msgid "No trips yet"
+msgstr "Zatím žádné jízdy"
+
+#: priv/static/app.js
+msgid "None yet"
+msgstr "Zatím žádné"
+
+#: priv/static/app.js
+msgid "Not added"
+msgstr "Nepřidáno"
+
+#: priv/static/app.js
 msgid "Not available"
 msgstr "Nedostupné"
-
-#: priv/static/app.js, priv/static/index.html
-msgid "On all your devices"
-msgstr "Na všech tvých zařízeních"
 
 #: priv/static/index.html
 msgid "Open directions in"
 msgstr "Otevřít navigaci v aplikaci"
+
+#: priv/static/index.html
+msgid "Optional. When a ride starts, it's sent to the person you ride with, so they can call you if something's left behind. They keep it in their trips."
+msgstr "Nepovinné. Když jízda začne, pošle se člověku, se kterým jedeš, aby ti mohl zavolat, kdyby něco zůstalo v autě. Uloží si ho ke svým jízdám."
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -658,6 +694,14 @@ msgstr "červený"
 #: priv/static/index.html
 msgid "Refresh from Google"
 msgstr "Načíst znovu z účtu Google"
+
+#: priv/static/index.html
+msgid "Remove my number"
+msgstr "Odebrat moje číslo"
+
+#: priv/static/index.html
+msgid "Removing it later stops it being sent on new rides; people you've already ridden with keep it."
+msgstr "Když ho později odebereš, na nových jízdách se už posílat nebude; lidé, se kterými jsi už jel(a), si ho nechají."
 
 #: priv/static/app.js
 msgid "Request cancelled"
@@ -771,6 +815,10 @@ msgstr "Zobrazit nebo skrýt zdroje mapy"
 msgid "Sign out"
 msgstr "Odhlásit se"
 
+#: priv/static/index.html
+msgid "Sign out on all your devices?"
+msgstr "Odhlásit se na všech tvých zařízeních?"
+
 #: lib/hoodride_web/controllers/auth_controller.ex
 msgid "Sign-in is busy right now — try again in a moment."
 msgstr "Přihlašování je teď přetížené – zkus to za chvíli znovu."
@@ -804,6 +852,10 @@ msgstr "Klepnutím odstraníš"
 #: priv/static/index.html
 msgid "Terms"
 msgstr "Podmínky"
+
+#: priv/static/app.js
+msgid "That doesn't look like a phone number"
+msgstr "Tohle nevypadá jako telefonní číslo"
 
 #: priv/static/app.js
 msgid "That driver isn't around anymore"
@@ -841,13 +893,17 @@ msgstr "Zpráva je moc dlouhá – zkrať zprávu, aby šla odeslat"
 msgid "Too long — {max} characters at most"
 msgstr "Příliš dlouhé – nejvýše {max} znaků"
 
+#: priv/static/index.html
+msgid "Trips"
+msgstr "Jízdy"
+
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/app.js
 msgid "Try again"
 msgstr "Zkusit znovu"
 
 #: priv/static/index.html
-msgid "Type how riders can pay"
-msgstr "Napište, jak mohou cestující platit"
+msgid "Type one, then tap + Add"
+msgstr "Napište jeden a klepněte na + Přidat"
 
 #: priv/static/index.html
 msgid "Type {word} to confirm"
@@ -910,8 +966,16 @@ msgid "You can refresh your name and photo after your ride"
 msgstr "Jméno a fotku můžeš aktualizovat po jízdě"
 
 #: priv/static/app.js
+msgid "You drove · {when}"
+msgstr "Řídil(a) jsi · {when}"
+
+#: priv/static/app.js
 msgid "You haven't blocked anyone"
 msgstr "Nikoho jsi nezablokoval(a)"
+
+#: priv/static/app.js
+msgid "You rode · {when}"
+msgstr "Jel(a) jsi · {when}"
 
 #: priv/static/app.js
 msgid "You won't see each other, and your chat and any ride will end."
@@ -920,6 +984,10 @@ msgstr "Navzájem se neuvidíte a váš chat i případná jízda skončí."
 #: priv/static/app.js
 msgid "You'll be able to see and message each other again."
 msgstr "Znovu se uvidíte a budete si moct psát."
+
+#: priv/static/index.html
+msgid "You'll be taken off the map, and your chats and trips on this phone will be removed."
+msgstr "Zmizíš z mapy a tvoje chaty a jízdy v tomto telefonu se smažou."
 
 #: priv/static/rehydrate.js
 msgid "You're no longer online — tap GO ONLINE to drive again"
@@ -1020,6 +1088,10 @@ msgstr "barva"
 #: priv/static/app.js
 msgid "cool, I'll watch for you"
 msgstr "Super, budu tě vyhlížet"
+
+#: priv/static/app.js
+msgid "e.g. {example}"
+msgstr "např. {example}"
 
 #: priv/static/app.js
 msgid "got it, heading to your pin 📍"

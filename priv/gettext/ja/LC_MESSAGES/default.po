@@ -21,6 +21,10 @@ msgstr "乗車を承諾しています…"
 msgid "Accepting…"
 msgstr "承諾しています…"
 
+#: priv/static/index.html
+msgid "Add"
+msgstr "追加"
+
 #: priv/static/app.js
 msgid "Add at least one"
 msgstr "1つ以上追加してください"
@@ -48,10 +52,6 @@ msgstr "{min}文字以上"
 #: priv/static/index.html
 msgid "Back"
 msgstr "戻る"
-
-#: priv/static/app.js
-msgid "Back to the sign-in page"
-msgstr "ログインページに戻る"
 
 #: priv/static/index.html
 msgid "Before you start"
@@ -310,6 +310,10 @@ msgid "Couldn't refresh right now — try again later"
 msgstr "今は更新できません。後でもう一度お試しください"
 
 #: priv/static/app.js
+msgid "Couldn't save it on this phone"
+msgstr "このスマホに保存できませんでした"
+
+#: priv/static/app.js
 msgid "Couldn't save right now — try again in a moment."
 msgstr "今は保存できません。しばらくしてからもう一度お試しください。"
 
@@ -480,6 +484,10 @@ msgstr "着きました"
 msgid "Just the name — share links, handles and numbers in chat"
 msgstr "名前だけにしてください。リンク・ユーザー名・番号はチャットで伝えましょう"
 
+#: priv/static/index.html
+msgid "Kept on this phone until you sign out"
+msgstr "ログアウトするまでこのスマホに保存されます"
+
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/index.html
 msgid "Language"
 msgstr "言語"
@@ -549,6 +557,10 @@ msgid "Model"
 msgstr "車種"
 
 #: priv/static/index.html
+msgid "My phone number"
+msgstr "自分の電話番号"
+
+#: priv/static/index.html
 msgid "Navigate"
 msgstr "ナビ"
 
@@ -560,9 +572,17 @@ msgstr "ナビアプリ"
 msgid "Need a ride"
 msgstr "乗せてほしい"
 
+#: priv/static/app.js
+msgid "Neighbor"
+msgstr "ご近所さん"
+
 #: priv/static/index.html
 msgid "Neighbors giving neighbors rides. See cars and people who need a ride nearby, message each other, and ride together."
 msgstr "ご近所どうしで送り合う相乗りアプリ。近くの車や乗せてほしい人を地図で見て、メッセージを送り合い、一緒に移動しましょう。"
+
+#: priv/static/index.html
+msgid "Never shown on your card. Kept on this phone until you sign out."
+msgstr "カードには表示されません。ログアウトするまでこのスマホに保存されます。"
 
 #: priv/static/app.js
 msgid "New messages"
@@ -573,16 +593,32 @@ msgid "No languages found"
 msgstr "言語が見つかりません"
 
 #: priv/static/app.js
+msgid "No phone number"
+msgstr "電話番号なし"
+
+#: priv/static/app.js
+msgid "No trips yet"
+msgstr "乗車履歴はまだありません"
+
+#: priv/static/app.js
+msgid "None yet"
+msgstr "まだありません"
+
+#: priv/static/app.js
+msgid "Not added"
+msgstr "未登録"
+
+#: priv/static/app.js
 msgid "Not available"
 msgstr "利用できません"
-
-#: priv/static/app.js, priv/static/index.html
-msgid "On all your devices"
-msgstr "すべてのデバイスで"
 
 #: priv/static/index.html
 msgid "Open directions in"
 msgstr "経路を開くアプリ"
+
+#: priv/static/index.html
+msgid "Optional. When a ride starts, it's sent to the person you ride with, so they can call you if something's left behind. They keep it in their trips."
+msgstr "任意です。乗車が始まると一緒に乗る相手に送られ、忘れ物があったときに電話できます。相手の乗車履歴に保存されます。"
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -658,6 +694,14 @@ msgstr "赤"
 #: priv/static/index.html
 msgid "Refresh from Google"
 msgstr "Google から更新"
+
+#: priv/static/index.html
+msgid "Remove my number"
+msgstr "電話番号を削除"
+
+#: priv/static/index.html
+msgid "Removing it later stops it being sent on new rides; people you've already ridden with keep it."
+msgstr "あとで削除すると、今後の乗車では送られなくなります。すでに一緒に乗った人の手元には残ります。"
 
 #: priv/static/app.js
 msgid "Request cancelled"
@@ -771,6 +815,10 @@ msgstr "地図のクレジットを表示または非表示"
 msgid "Sign out"
 msgstr "ログアウト"
 
+#: priv/static/index.html
+msgid "Sign out on all your devices?"
+msgstr "すべてのデバイスでログアウトしますか？"
+
 #: lib/hoodride_web/controllers/auth_controller.ex
 msgid "Sign-in is busy right now — try again in a moment."
 msgstr "現在ログインが混み合っています。少し待ってからもう一度お試しください。"
@@ -804,6 +852,10 @@ msgstr "タップして削除"
 #: priv/static/index.html
 msgid "Terms"
 msgstr "利用規約"
+
+#: priv/static/app.js
+msgid "That doesn't look like a phone number"
+msgstr "電話番号ではないようです"
 
 #: priv/static/app.js
 msgid "That driver isn't around anymore"
@@ -841,13 +893,17 @@ msgstr "メッセージが長すぎます。メッセージを短くしてから
 msgid "Too long — {max} characters at most"
 msgstr "長すぎます(最大{max}文字)"
 
+#: priv/static/index.html
+msgid "Trips"
+msgstr "乗車履歴"
+
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/app.js
 msgid "Try again"
 msgstr "もう一度試す"
 
 #: priv/static/index.html
-msgid "Type how riders can pay"
-msgstr "乗客の支払い方法を入力"
+msgid "Type one, then tap + Add"
+msgstr "1つ入力して「+ 追加」をタップ"
 
 #: priv/static/index.html
 msgid "Type {word} to confirm"
@@ -910,8 +966,16 @@ msgid "You can refresh your name and photo after your ride"
 msgstr "名前と写真は乗車後に更新できます"
 
 #: priv/static/app.js
+msgid "You drove · {when}"
+msgstr "運転 · {when}"
+
+#: priv/static/app.js
 msgid "You haven't blocked anyone"
 msgstr "ブロックした人はいません"
+
+#: priv/static/app.js
+msgid "You rode · {when}"
+msgstr "乗車 · {when}"
 
 #: priv/static/app.js
 msgid "You won't see each other, and your chat and any ride will end."
@@ -920,6 +984,10 @@ msgstr "お互いに見えなくなり、チャットと進行中の相乗りは
 #: priv/static/app.js
 msgid "You'll be able to see and message each other again."
 msgstr "再びお互いが見え、メッセージを送り合えるようになります。"
+
+#: priv/static/index.html
+msgid "You'll be taken off the map, and your chats and trips on this phone will be removed."
+msgstr "地図から外れ、このスマホ上のチャットと乗車履歴は削除されます。"
 
 #: priv/static/rehydrate.js
 msgid "You're no longer online — tap GO ONLINE to drive again"
@@ -1020,6 +1088,10 @@ msgstr "色"
 #: priv/static/app.js
 msgid "cool, I'll watch for you"
 msgstr "了解、気をつけて見てるね"
+
+#: priv/static/app.js
+msgid "e.g. {example}"
+msgstr "例：{example}"
 
 #: priv/static/app.js
 msgid "got it, heading to your pin 📍"

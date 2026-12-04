@@ -21,6 +21,10 @@ msgstr "Tab tom txais kev caij tsheb…"
 msgid "Accepting…"
 msgstr "Tab tom txais…"
 
+#: priv/static/index.html
+msgid "Add"
+msgstr "Ntxiv"
+
 #: priv/static/app.js
 msgid "Add at least one"
 msgstr "Ntxiv tsawg kawg ib qho"
@@ -48,10 +52,6 @@ msgstr "Tsawg kawg {min} tus ntawv"
 #: priv/static/index.html
 msgid "Back"
 msgstr "Rov qab"
-
-#: priv/static/app.js
-msgid "Back to the sign-in page"
-msgstr "Rov qab mus rau nplooj nkag"
 
 #: priv/static/index.html
 msgid "Before you start"
@@ -310,6 +310,10 @@ msgid "Couldn't refresh right now — try again later"
 msgstr "Tam sim no hloov kho tsis tau — sim dua tom qab"
 
 #: priv/static/app.js
+msgid "Couldn't save it on this phone"
+msgstr "Khaws tsis tau rau hauv lub xov tooj no"
+
+#: priv/static/app.js
 msgid "Couldn't save right now — try again in a moment."
 msgstr "Tam sim no khaws tsis tau — sim dua ib pliag ntxiv."
 
@@ -480,6 +484,10 @@ msgstr "Kuv tuaj txog lawm"
 msgid "Just the name — share links, handles and numbers in chat"
 msgstr "Tsuas yog lub npe xwb — qhia cov link, handle thiab tus xov tooj hauv chat"
 
+#: priv/static/index.html
+msgid "Kept on this phone until you sign out"
+msgstr "Khaws rau hauv lub xov tooj no mus txog thaum koj tawm"
+
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/index.html
 msgid "Language"
 msgstr "Hom lus"
@@ -549,6 +557,10 @@ msgid "Model"
 msgstr "Qauv"
 
 #: priv/static/index.html
+msgid "My phone number"
+msgstr "Kuv tus xov tooj"
+
+#: priv/static/index.html
 msgid "Navigate"
 msgstr "Qhia kev"
 
@@ -560,9 +572,17 @@ msgstr "App qhia kev"
 msgid "Need a ride"
 msgstr "Xav caij tsheb"
 
+#: priv/static/app.js
+msgid "Neighbor"
+msgstr "Neeg zej zog"
+
 #: priv/static/index.html
 msgid "Neighbors giving neighbors rides. See cars and people who need a ride nearby, message each other, and ride together."
 msgstr "Neeg zej zog pab neeg zej zog caij tsheb. Pom tsheb thiab cov neeg xav caij tsheb nyob ze, sib xa lus, thiab caij tsheb ua ke."
+
+#: priv/static/index.html
+msgid "Never shown on your card. Kept on this phone until you sign out."
+msgstr "Yeej tsis pom rau ntawm koj daim npav. Khaws rau hauv lub xov tooj no mus txog thaum koj tawm."
 
 #: priv/static/app.js
 msgid "New messages"
@@ -573,16 +593,32 @@ msgid "No languages found"
 msgstr "Nrhiav tsis tau hom lus"
 
 #: priv/static/app.js
+msgid "No phone number"
+msgstr "Tsis muaj xov tooj"
+
+#: priv/static/app.js
+msgid "No trips yet"
+msgstr "Tseem tsis tau muaj kev caij tsheb"
+
+#: priv/static/app.js
+msgid "None yet"
+msgstr "Tseem tsis tau muaj"
+
+#: priv/static/app.js
+msgid "Not added"
+msgstr "Tsis tau ntxiv"
+
+#: priv/static/app.js
 msgid "Not available"
 msgstr "Tsis muaj"
-
-#: priv/static/app.js, priv/static/index.html
-msgid "On all your devices"
-msgstr "Rau tag nrho koj cov cuab yeej"
 
 #: priv/static/index.html
 msgid "Open directions in"
 msgstr "Qhib kev qhia hauv"
+
+#: priv/static/index.html
+msgid "Optional. When a ride starts, it's sent to the person you ride with, so they can call you if something's left behind. They keep it in their trips."
+msgstr "Tsis yuam. Thaum kev caij tsheb pib, nws yuav raug xa mus rau tus neeg koj caij nrog, kom lawv hu tau rau koj yog muaj dab tsi tseg. Lawv khaws nws rau hauv lawv cov kev caij tsheb."
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -658,6 +694,14 @@ msgstr "liab"
 #: priv/static/index.html
 msgid "Refresh from Google"
 msgstr "Hloov kho los ntawm Google"
+
+#: priv/static/index.html
+msgid "Remove my number"
+msgstr "Tshem kuv tus xov tooj"
+
+#: priv/static/index.html
+msgid "Removing it later stops it being sent on new rides; people you've already ridden with keep it."
+msgstr "Yog koj tshem nws tom qab, nws yuav tsis raug xa rau kev caij tsheb tshiab; cov neeg koj twb caij nrog lawm tseem khaws nws."
 
 #: priv/static/app.js
 msgid "Request cancelled"
@@ -771,6 +815,10 @@ msgstr "Qhia lossis zais daim ntawv qhia chaw cov npe tshaj tawm"
 msgid "Sign out"
 msgstr "Tawm"
 
+#: priv/static/index.html
+msgid "Sign out on all your devices?"
+msgstr "Tawm ntawm tag nrho koj cov cuab yeej?"
+
 #: lib/hoodride_web/controllers/auth_controller.ex
 msgid "Sign-in is busy right now — try again in a moment."
 msgstr "Kev nkag tseem tibneeg coob — tos ib pliag thiaj sim dua."
@@ -804,6 +852,10 @@ msgstr "Nias kom rho tawm"
 #: priv/static/index.html
 msgid "Terms"
 msgstr "Cov Cai"
+
+#: priv/static/app.js
+msgid "That doesn't look like a phone number"
+msgstr "Qhov no tsis zoo li tus xov tooj"
 
 #: priv/static/app.js
 msgid "That driver isn't around anymore"
@@ -841,13 +893,17 @@ msgstr "Cov lus ntev dhau — txiav cov lus kom luv mam li xa tau"
 msgid "Too long — {max} characters at most"
 msgstr "Ntev dhau lawm — ntau tshaj {max} tus ntawv"
 
+#: priv/static/index.html
+msgid "Trips"
+msgstr "Kev caij tsheb"
+
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/app.js
 msgid "Try again"
 msgstr "Sim dua"
 
 #: priv/static/index.html
-msgid "Type how riders can pay"
-msgstr "Sau seb cov neeg caij tsheb them tau li cas"
+msgid "Type one, then tap + Add"
+msgstr "Ntaus ib qho, ces nias + Ntxiv"
 
 #: priv/static/index.html
 msgid "Type {word} to confirm"
@@ -910,8 +966,16 @@ msgid "You can refresh your name and photo after your ride"
 msgstr "Koj hloov kho tau koj lub npe thiab duab tom qab koj caij tsheb tas"
 
 #: priv/static/app.js
+msgid "You drove · {when}"
+msgstr "Koj tsav · {when}"
+
+#: priv/static/app.js
 msgid "You haven't blocked anyone"
 msgstr "Koj tsis tau thaiv leej twg"
+
+#: priv/static/app.js
+msgid "You rode · {when}"
+msgstr "Koj caij · {when}"
 
 #: priv/static/app.js
 msgid "You won't see each other, and your chat and any ride will end."
@@ -920,6 +984,10 @@ msgstr "Neb yuav tsis pom ib leeg, thiab neb txoj kev sib tham thiab txhua txoj 
 #: priv/static/app.js
 msgid "You'll be able to see and message each other again."
 msgstr "Neb yuav pom thiab xa lus rau ib leeg tau dua."
+
+#: priv/static/index.html
+msgid "You'll be taken off the map, and your chats and trips on this phone will be removed."
+msgstr "Koj yuav raug tshem tawm ntawm daim ntawv qhia, thiab koj cov kev sib tham thiab kev caij tsheb hauv lub xov tooj no yuav raug rho tawm."
 
 #: priv/static/rehydrate.js
 msgid "You're no longer online — tap GO ONLINE to drive again"
@@ -1020,6 +1088,10 @@ msgstr "xim"
 #: priv/static/app.js
 msgid "cool, I'll watch for you"
 msgstr "zoo, kuv yuav saib tos koj"
+
+#: priv/static/app.js
+msgid "e.g. {example}"
+msgstr "piv txwv {example}"
 
 #: priv/static/app.js
 msgid "got it, heading to your pin 📍"

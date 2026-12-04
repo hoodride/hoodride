@@ -21,6 +21,10 @@ msgstr "Yolculuk kabul ediliyor…"
 msgid "Accepting…"
 msgstr "Kabul ediliyor…"
 
+#: priv/static/index.html
+msgid "Add"
+msgstr "Ekle"
+
 #: priv/static/app.js
 msgid "Add at least one"
 msgstr "En az bir tane ekleyin"
@@ -48,10 +52,6 @@ msgstr "En az {min} karakter"
 #: priv/static/index.html
 msgid "Back"
 msgstr "Geri"
-
-#: priv/static/app.js
-msgid "Back to the sign-in page"
-msgstr "Giriş sayfasına dön"
 
 #: priv/static/index.html
 msgid "Before you start"
@@ -310,6 +310,10 @@ msgid "Couldn't refresh right now — try again later"
 msgstr "Şu anda yenilenemedi. Daha sonra tekrar dene"
 
 #: priv/static/app.js
+msgid "Couldn't save it on this phone"
+msgstr "Bu telefona kaydedilemedi"
+
+#: priv/static/app.js
 msgid "Couldn't save right now — try again in a moment."
 msgstr "Şu anda kaydedilemedi. Birazdan tekrar dene."
 
@@ -480,6 +484,10 @@ msgstr "Geldim"
 msgid "Just the name — share links, handles and numbers in chat"
 msgstr "Yalnızca adı — bağlantıları, kullanıcı adlarını ve numaraları sohbette paylaşın"
 
+#: priv/static/index.html
+msgid "Kept on this phone until you sign out"
+msgstr "Çıkış yapana kadar bu telefonda saklanır"
+
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/index.html
 msgid "Language"
 msgstr "Dil"
@@ -549,6 +557,10 @@ msgid "Model"
 msgstr "Model"
 
 #: priv/static/index.html
+msgid "My phone number"
+msgstr "Telefon numaram"
+
+#: priv/static/index.html
 msgid "Navigate"
 msgstr "Yol tarifi"
 
@@ -560,9 +572,17 @@ msgstr "Navigasyon uygulaması"
 msgid "Need a ride"
 msgstr "Araç lazım"
 
+#: priv/static/app.js
+msgid "Neighbor"
+msgstr "Komşu"
+
 #: priv/static/index.html
 msgid "Neighbors giving neighbors rides. See cars and people who need a ride nearby, message each other, and ride together."
 msgstr "Komşular komşuları götürüyor. Yakındaki araçları ve araç arayan kişileri gör, mesajlaşın ve birlikte yola çıkın."
+
+#: priv/static/index.html
+msgid "Never shown on your card. Kept on this phone until you sign out."
+msgstr "Kartında asla görünmez. Çıkış yapana kadar bu telefonda saklanır."
 
 #: priv/static/app.js
 msgid "New messages"
@@ -573,16 +593,32 @@ msgid "No languages found"
 msgstr "Dil bulunamadı"
 
 #: priv/static/app.js
+msgid "No phone number"
+msgstr "Telefon numarası yok"
+
+#: priv/static/app.js
+msgid "No trips yet"
+msgstr "Henüz yolculuk yok"
+
+#: priv/static/app.js
+msgid "None yet"
+msgstr "Henüz yok"
+
+#: priv/static/app.js
+msgid "Not added"
+msgstr "Eklenmedi"
+
+#: priv/static/app.js
 msgid "Not available"
 msgstr "Kullanılamıyor"
-
-#: priv/static/app.js, priv/static/index.html
-msgid "On all your devices"
-msgstr "Tüm cihazlarında"
 
 #: priv/static/index.html
 msgid "Open directions in"
 msgstr "Yol tarifini şurada aç"
+
+#: priv/static/index.html
+msgid "Optional. When a ride starts, it's sent to the person you ride with, so they can call you if something's left behind. They keep it in their trips."
+msgstr "İsteğe bağlı. Yolculuk başladığında birlikte yolculuk ettiğin kişiye gönderilir, böylece bir şey unutulursa seni arayabilir. Onu kendi yolculuklarında saklar."
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -658,6 +694,14 @@ msgstr "kırmızı"
 #: priv/static/index.html
 msgid "Refresh from Google"
 msgstr "Google'dan yenile"
+
+#: priv/static/index.html
+msgid "Remove my number"
+msgstr "Numaramı kaldır"
+
+#: priv/static/index.html
+msgid "Removing it later stops it being sent on new rides; people you've already ridden with keep it."
+msgstr "Sonra kaldırırsan yeni yolculuklarda gönderilmez; daha önce birlikte yolculuk ettiğin kişiler onu saklar."
 
 #: priv/static/app.js
 msgid "Request cancelled"
@@ -771,6 +815,10 @@ msgstr "Harita kaynaklarını göster veya gizle"
 msgid "Sign out"
 msgstr "Çıkış yap"
 
+#: priv/static/index.html
+msgid "Sign out on all your devices?"
+msgstr "Tüm cihazlarında çıkış yapılsın mı?"
+
 #: lib/hoodride_web/controllers/auth_controller.ex
 msgid "Sign-in is busy right now — try again in a moment."
 msgstr "Giriş şu anda çok yoğun. Biraz sonra tekrar dene."
@@ -804,6 +852,10 @@ msgstr "Kaldırmak için dokun"
 #: priv/static/index.html
 msgid "Terms"
 msgstr "Kullanım Koşulları"
+
+#: priv/static/app.js
+msgid "That doesn't look like a phone number"
+msgstr "Bu bir telefon numarasına benzemiyor"
 
 #: priv/static/app.js
 msgid "That driver isn't around anymore"
@@ -841,13 +893,17 @@ msgstr "Mesaj çok uzun: göndermek için mesajını kısalt"
 msgid "Too long — {max} characters at most"
 msgstr "Çok uzun — en fazla {max} karakter"
 
+#: priv/static/index.html
+msgid "Trips"
+msgstr "Yolculuklar"
+
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/app.js
 msgid "Try again"
 msgstr "Tekrar dene"
 
 #: priv/static/index.html
-msgid "Type how riders can pay"
-msgstr "Yolcuların nasıl ödeyebileceğini yazın"
+msgid "Type one, then tap + Add"
+msgstr "Birini yazın, sonra + Ekle'ye dokunun"
 
 #: priv/static/index.html
 msgid "Type {word} to confirm"
@@ -910,8 +966,16 @@ msgid "You can refresh your name and photo after your ride"
 msgstr "Adını ve fotoğrafını yolculuğundan sonra yenileyebilirsin"
 
 #: priv/static/app.js
+msgid "You drove · {when}"
+msgstr "Sürdün · {when}"
+
+#: priv/static/app.js
 msgid "You haven't blocked anyone"
 msgstr "Kimseyi engellemedin"
+
+#: priv/static/app.js
+msgid "You rode · {when}"
+msgstr "Yolcuydun · {when}"
 
 #: priv/static/app.js
 msgid "You won't see each other, and your chat and any ride will end."
@@ -920,6 +984,10 @@ msgstr "Birbirinizi görmeyeceksiniz; sohbetiniz ve varsa yolculuk sona erecek."
 #: priv/static/app.js
 msgid "You'll be able to see and message each other again."
 msgstr "Birbirinizi yeniden görebilir ve mesajlaşabilirsiniz."
+
+#: priv/static/index.html
+msgid "You'll be taken off the map, and your chats and trips on this phone will be removed."
+msgstr "Haritadan kaldırılacaksın ve bu telefondaki sohbetlerin ve yolculukların silinecek."
 
 #: priv/static/rehydrate.js
 msgid "You're no longer online — tap GO ONLINE to drive again"
@@ -1020,6 +1088,10 @@ msgstr "renk"
 #: priv/static/app.js
 msgid "cool, I'll watch for you"
 msgstr "Süper, gözüm yolda"
+
+#: priv/static/app.js
+msgid "e.g. {example}"
+msgstr "ör. {example}"
 
 #: priv/static/app.js
 msgid "got it, heading to your pin 📍"

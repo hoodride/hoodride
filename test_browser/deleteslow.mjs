@@ -62,8 +62,13 @@ await journey("deleteslow: a slow deletion's answer is the app's to show", async
   await openDelete(cat);
   await cat.click("delete-yes");
   await cat.eval(`closeSettings(), true`);
-  await openDelete(cat);
-  check(await cat.eval(`document.getElementById("delete-yes").disabled`), "the delete button locked while one waits");
+  // (review round 2, 2026-12-03) the account links themselves greyed out
+  // while it waits — not even the step opens
+  await cat.click("btn-account");
+  await cat.waitFor(`settingsOpen()`, "Settings open again");
+  check(await cat.eval(`document.getElementById("btn-delete").disabled && document.getElementById("btn-logout").disabled`), "Delete account and Sign out greyed out while one waits");
+  await cat.click("btn-delete");
+  check(await cat.eval(`!document.getElementById("settings-sheet").classList.contains("confirming")`), "the delete step doesn't open");
   const asked = await cat.eval(`(() => { let n = 0; const f = window.fetch; window.fetch = (u, o) => (String(u).includes("/api/account/delete") && n++, f(u, o)); deleteAccount(); window.fetch = f; return n; })()`);
   check(asked === 0, "a second deletion isn't sent", asked);
   await cat.waitFor(`typeof state !== "undefined" && !state.realUser && !document.getElementById("auth-buttons").classList.contains("hidden")`, "the first one's answer: signed out, the sign-in screen", 20000);
@@ -87,10 +92,13 @@ await journey("deleteslow: a slow deletion's answer is the app's to show", async
   await server("delete_slow ok");
   await ann.eval(`HoodModeStore.save(window.localStorage, state.realUser.id, "driver"), true`);
   await ann.eval(`(markReqSeen(900000001, 1234), true)`);
+  // (owner, 2026-12-03) her trips and her phone number go with the account
+  await ann.eval(`(HoodTripStore.update(localStorage, ${annId}, "r-ann", { role: "rider", peer: 5, name: "Dee" }), HoodTripStore.savePhone(localStorage, ${annId}, "5550100122"), true)`);
   check((await ann.eval(`window.localStorage.getItem("hoodride_mode_${annId}")`)) !== null, "a remembered mode");
   await openDelete(ann);
   await ann.click("delete-yes");
   await ann.waitFor(`typeof state !== "undefined" && !state.realUser && !document.getElementById("auth-buttons").classList.contains("hidden")`, "signed out, the sign-in screen", 20000);
   check((await ann.eval(`window.localStorage.getItem("hoodride_mode_${annId}")`)) === null, "the remembered mode gone from this phone");
+  check((await ann.eval(`Object.keys(localStorage).filter((k) => /^hoodride_(trips|myphone)_/.test(k)).length`)) === 0, "her trips and number gone from this phone", await ann.eval(`Object.keys(localStorage)`));
   check((await ann.eval(`Object.keys(localStorage).filter((k) => /seenreq/i.test(k)).length`)) === 0, "the seen requests gone from this phone", await ann.eval(`Object.keys(localStorage).filter((k) => /seenreq/i.test(k))`));
 });

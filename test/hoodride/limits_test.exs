@@ -136,6 +136,11 @@ defmodule Hoodride.LimitsTest do
     assert File.read!("priv/static/app.js") =~ "const CHAT_KEEP = #{Limits.chat_history()};"
   end
 
+  test "a phone number: the app's check is the server's (tripstore.js)" do
+    assert File.read!("priv/static/tripstore.js") =~ "const MAX_CHARS = #{Limits.phone_chars()};"
+    assert File.read!("priv/static/tripstore.js") =~ "const MIN_DIGITS = #{Limits.phone_digits_min()};"
+  end
+
   test "the app's error reports: the same caps (errors.js)" do
     js = File.read!("priv/static/errors.js")
     assert js =~ "const MAX_MESSAGE = #{Limits.error_report_chars()};"

@@ -117,6 +117,11 @@ defmodule HoodrideWeb.PrivacyTest do
                  "Who you've blocked",
                  "Until you unblock them, or either of you deletes your account"
                ],
+               # (2026-12-03: your number and trips — on your device only)
+               [
+                 "Your phone number and your trips",
+                 "Only on your device, until you sign out." <> _
+               ],
                ["Error logs", "14 days"]
              ] = rows
 
@@ -143,10 +148,30 @@ defmodule HoodrideWeb.PrivacyTest do
     # 2026-11-15: blocks — who you block, kept until you unblock;
     # 2026-11-30: store and forward — your chats' recent messages on your
     # device; 2026-12-02: drivers' payment methods, shown to riders, kept
-    # with the account; Hood Ride doesn't handle payments)
+    # with the account; Hood Ride doesn't handle payments; 2026-12-03: your
+    # phone number to your ride partner, your trips on your device)
     test "the effective date is the date of the last change", %{conn: conn} do
       html = conn |> get("/privacy") |> html_response(200)
-      assert html =~ "Effective December 2, 2026"
+      assert html =~ "Effective December 3, 2026"
+    end
+
+    # your phone number and Trips (owner, 2026-12-03): optional, on your
+    # device, passed on and never kept; your partner keeps it until they
+    # sign out; consent, and what withdrawing it can't undo
+    test "names your phone number and trips: where, who, how long, consent", %{conn: conn} do
+      html = conn |> get("/privacy") |> html_response(200)
+      assert html =~ "Hood Ride passes it on without keeping a copy."
+      assert html =~ "<strong>Your trips</strong> are kept on your device too"
+      assert html =~ "they keep it in their trips on their device, until they sign out."
+
+      assert html =~
+               "<tr><td>Your phone number and your trips</td><td>Only on your device, until you sign out."
+
+      assert html =~
+               "Hood Ride can't remove it from the device of someone you've already ridden with"
+
+      assert html =~ "<strong>Your consent:</strong> your phone number"
+      assert html =~ "this doesn't undo what was already sent."
     end
 
     # blocks (owner, 2026-11-15): what's kept, that the person isn't told,
@@ -380,13 +405,15 @@ defmodule HoodrideWeb.PrivacyTest do
       [drawer] = Regex.run(~r/<aside id="settings-sheet".*?<\/aside>/s, html)
       assert drawer =~ ~s(href="/privacy")
 
-      # delete account: a small link BELOW sign out, beside the policy — a
-      # rare, permanent action shouldn't be a big row (its confirm step stays)
-      {logout, _} = :binary.match(drawer, ~s(id="btn-logout"))
+      # delete account: a small link, never a big row — rare and permanent
+      # (its confirm step stays). Since 2026-12-03 (owner) on the account
+      # line, last, under the policy: Delete account · Sign out
+      {legal_at, _} = :binary.match(drawer, ~s(<p class="drawer-legal))
       {delete, _} = :binary.match(drawer, ~s(id="btn-delete"))
-      assert logout < delete
-      [legal] = Regex.run(~r/<p class="drawer-legal[^"]*">.*?<\/p>/s, drawer)
-      assert legal =~ ~s(id="btn-delete")
+      {logout, _} = :binary.match(drawer, ~s(id="btn-logout"))
+      assert legal_at < delete and delete < logout
+      [account] = Regex.run(~r/<p class="drawer-account[^"]*">.*?<\/p>/s, drawer)
+      assert account =~ ~s(id="btn-delete") and account =~ ~s(id="btn-logout")
     end
   end
 end
