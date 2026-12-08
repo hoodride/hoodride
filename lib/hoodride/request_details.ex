@@ -8,13 +8,16 @@ defmodule Hoodride.RequestDetails do
       for one when it has no location. Not chosen, its point is where she
       was at Send — a live GPS reading, marked `live: true` (owner,
       2026-12-07; an older app sent her block's middle: `live: false`), kept
-      in both phones' Trips after Accept.
+      in both phones' Trips after Accept. With a pickup address typed and
+      no pin the words are the pickup: only her block's middle is sent
+      (`live: false` — owner, 2026-12-08).
     * `pickup_text`, `dest_text` — typed addresses, never looked up
       anywhere (no geocoding): read by people.
     * `dest` — a pin, optional (it gives the trip's length and "Open in
       maps"); the destination's typed address is required.
     * `note` — what the driver should know to decide ("2 bags").
-    * `amount` — optional; empty or 0 is a free ride. No price cap.
+    * `amount` — optional; empty or 0 is a free ride. At most
+      `Limits.request_amount_max`.
 
   Each place comes as its exact point AND its block (the H3 area the map
   already uses for people, ~170 m — the server has no point-to-area math,

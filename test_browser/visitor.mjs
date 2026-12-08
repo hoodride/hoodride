@@ -98,9 +98,15 @@ await journey("visitor: the signed-out screen, signing in, the demo", async (bro
   // never asks (owner, 2026-11-02: no location prompt in a demo): its
   // pretend world is around its own fixed spot, not her
   const dee = await browser.visitor("BT-Dee", { latitude: 51.5074, longitude: -0.1278 });
+  // (the demo starts with no car — seen here; then the one the journeys
+  // drive with: Go online asks for it first, as the real app — the
+  // requestslist journey tests that)
+  dee.demoAsksCar = true;
   await dee.goto(`${BASE}/?demo=1`);
   await dee.waitFor(`typeof DEMO !== "undefined" && DEMO && !!map && drivers.length > 0`, "the demo's pretend drivers", 15000);
   check(await dee.eval(`!state.realUser && !socket`), "no account, no connection");
+  check(await dee.eval(`!state.myCar`), "the demo starts with no car");
+  await dee.demoCar();
   // (past the old 12 s location wait: nothing changes)
   await new Promise((r) => setTimeout(r, 2000));
   const around = await dee.eval(`({ me: [state.me.lat, state.me.lng], fix: state.haveFix, far: Math.max(...drivers.map((d) => metersBetween(DEFAULT_POS, d.pos))) })`);
@@ -252,10 +258,13 @@ await journey("visitor: the signed-out screen, signing in, the demo", async (bro
   })()`);
   // (as another part of the app redrawing the banner does)
   const redrawn = await dee.eval(`(setBanner(contextBanner()), document.getElementById("banner").textContent)`);
-  check(/is on the way/.test(redrawn) && / away/.test(redrawn), "redrawn by anything else: still the distance", redrawn);
+  check(/is on the way/.test(redrawn) && / away$| · nearby$/.test(redrawn), "redrawn by anything else: still the distance", redrawn);
   await new Promise((r) => setTimeout(r, 2500));
   const lines = await dee.eval(`window.__onTheWay`);
-  check(lines.every((t) => / away/.test(t)), "every 'on the way' line has the distance — never a flash without it", [...new Set(lines)]);
+  // (the distance as away() says it: "0.1 mi away", or under 0.1 mi
+  // "nearby" — the pretend driver who wrote first can be that close, and
+  // comes closer: it failed once on a true "nearby", 2026-12-08)
+  check(lines.every((t) => / away$| · nearby$/.test(t)), "every 'on the way' line has the distance — never a flash without it", [...new Set(lines)]);
   await dee.click("btn-endride");
   await dee.waitFor(`!state.ride`, "ended");
 
@@ -309,6 +318,8 @@ await journey("visitor: the signed-out screen, signing in, the demo", async (bro
   // kept on this page only — nothing sent to the server
   await dee.eval(`(() => { window.__apiCalls = []; const f = window.fetch; window.fetch = (u, ...a) => { if (String(u).includes("/api/")) window.__apiCalls.push(String(u)); return f(u, ...a); }; return true; })()`);
   check(await dee.eval(`getComputedStyle(document.getElementById("btn-car")).display !== "none"`), "Your car is in the demo's menu");
+  // (the car she drove with taken back: the form from empty, as at the start)
+  await dee.eval(`(state.myCar = null, renderCarNote(), true)`);
   check((await dee.eval(`document.getElementById("car-note").textContent`)) === "Add it before you drive", "no car yet", await dee.eval(`document.getElementById("car-note").textContent`));
   await dee.click("btn-car");
   await dee.waitFor(`carSheetOpen()`, "the car form");

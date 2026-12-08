@@ -43,3 +43,14 @@ test("how it reads: the reader's way; 0 or none: free", () => {
   // a currency code Intl doesn't take: the number and the code
   assert.equal(F.amountText(10, "en-US", "??", "Free ride"), "10 ??");
 });
+
+// (round CA review, 2026-12-07) the amount box's grey 0 is in the language's
+// own digits — Bengali ০, Marathi (Devanagari) ० — and a keyboard in those
+// languages types them: taken as the amount, not refused
+test("Bengali and Devanagari digits: an amount", () => {
+  assert.equal(F.parseAmount("১০"), 10);
+  assert.equal(F.parseAmount("১২.৫০"), 12.5);
+  assert.equal(F.parseAmount("१०"), 10);
+  assert.equal(F.parseAmount("७,५०"), 7.5);
+  assert.equal(F.parseAmount("০"), 0);
+});

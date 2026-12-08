@@ -150,6 +150,40 @@ await journey("requestslist: the 📋 Requests button and list, the request's ow
   await dan.waitFor(shownEl("requests-sheet"), "the list");
   const light = await rows(dan);
   check(JSON.stringify(light.map((r) => [r.name, r.chat])) === JSON.stringify([["BT-ListRia", "💬 Chat (1)"], ["BT-ListRosa", "💬 Chat"]]), "the counts, her chat a summary", light.map((r) => [r.name, r.chat]));
+  // (round CA review, 2026-12-07) …and with her request's line put back by
+  // a reload but ALREADY SEEN (he'd opened her chat before): not unread, so
+  // it never takes one off what she wrote — her "we're 3" still counts.
+  // (Read at once, as the row is drawn: opening the list loads her chat)
+  const seenNote = await dan.eval(`(() => {
+    closeRequestsSheet();
+    const peer = realPeersById.get(${riaId});
+    const c = chats.get(peer);
+    const note = c.msgs.filter((m) => m.id == null && !m.mine).pop();
+    const theirs = c.msgs.filter((m) => !m.mine && m.id != null).map((m) => ({ id: m.id, ts: m.ts }));
+    const saved = { loaded: c.loaded, summary: c.summary, msgs: c.msgs, unread: c.unread, restored: note.restored, answered: note.answered, seen: seenReqOf(${riaId}) };
+    const last = c.msgs.filter((m) => m.id != null).pop();
+    // (still the summary from before — the list's load not back yet: as is)
+    if (last) c.summary = { last: { id: last.id, ts: last.ts, mine: last.mine, preview: last.text }, theirs };
+    c.loaded = false;
+    c.msgs = [note];
+    note.restored = true;
+    if (note.req != null) markReqSeen(${riaId}, note.req);
+    else note.answered = true;
+    c.unread = 1;
+    const got = unreadAfterAsking(peer);
+    // (as it was, for the steps after)
+    Object.assign(c, { loaded: saved.loaded, summary: saved.summary, msgs: saved.msgs, unread: saved.unread });
+    note.restored = saved.restored;
+    note.answered = saved.answered;
+    const all = seenReqAll();
+    if (saved.seen == null) delete all[${riaId}];
+    else all[${riaId}] = saved.seen;
+    seenReqSave(all);
+    return got;
+  })()`);
+  check(seenNote === 1, "her request's line seen before: what she wrote still counts", seenNote);
+  await dan.click("btn-requests");
+  await dan.waitFor(shownEl("requests-sheet"), "the list");
 
   step("Chat on Ria's row: the list closes, her chat opens");
   await dan.eval(`(document.querySelector("#requests-list .req-row .req-row-chat").click(), true)`);
@@ -159,6 +193,11 @@ await journey("requestslist: the 📋 Requests button and list, the request's ow
   step("Accept on Rosa's row: the ride with Rosa — the button gone; Ria's request ends (one ride at a time)");
   await dan.click("btn-requests");
   await dan.waitFor(shownEl("requests-sheet"), "the list again");
+  // (owner, 2026-12-07) the count is what's UNREAD, as the chat button's:
+  // her chat just read (from her row), her row says plain "Chat" — it
+  // stayed "Chat (1)" for a message already read
+  const readRows = await rows(dan);
+  check(readRows[0].name === "BT-ListRia" && readRows[0].chat === "💬 Chat", "her chat read: no count", readRows.map((r) => [r.name, r.chat]));
   // (owner, 2026-12-04) Accept while the connection's down: said at once,
   // as every button that needs the server — nothing sent, the list as it was
   await dan.drop();
@@ -194,8 +233,9 @@ await journey("requestslist: the 📋 Requests button and list, the request's ow
   const after = await rows(dan);
   check(JSON.stringify(after.map((r) => r.name)) === JSON.stringify(["BT-ListRia", "BT-ListRosa"]), "the rows where they were", after.map((r) => r.name));
   // (round H3 review, 2026-12-05) the app's own "(request withdrawn)" line is
-  // not a message from her: her Chat still counts the one she wrote
-  check(after[0].chat === "💬 Chat (1)", "her Chat: still her one message", after[0].chat);
+  // not a message from her — nor, now (owner, 2026-12-07: unread only), her
+  // message already read: no count
+  check(after[0].chat === "💬 Chat", "her Chat: the withdrawn line not counted, her message read", after[0].chat);
   check(await dan.eval(`(() => { const b = document.querySelectorAll("#requests-list .req-row-accept"); return b[0].disabled && b[0].textContent === "Request ended" && !b[1].disabled; })()`), "hers ended, greyed; Rosa's Accept as it was");
   // (round D review, 2026-12-05) the Accept names the request seen ("req"),
   // and a start that failed leaves the request standing (the server put it
@@ -313,13 +353,141 @@ await journey("requestslist: the 📋 Requests button and list, the request's ow
   await dov.waitFor(`state.online`, "online again");
   check(!(await dov.eval(shownEl("btn-requests"))), "back online: no button — nothing waits");
 
+  // (owner, 2026-12-07) Decline in the list: requests no longer run out, and
+  // declining meant opening each chat. Small and quiet at the row's top
+  // right — far from Accept, at the bottom — so a slip never declines
+  step("Decline on a row (top right, away from Accept): she's told; the row greys in place, 'Request declined'");
+  const ray = await browser.person("BT-ListRay");
+  const rayId = await ray.id();
+  await sees(ray, dovId);
+  await openChatWith(ray, dovId);
+  await ray.waitFor(`document.getElementById("btn-ride-action").textContent === "Request ride"`, "Request ride");
+  await ray.click("btn-ride-action");
+  await ray.waitFor(`state.ride && state.ride.status === "requested"`, "Ray: requested");
+  await dov.waitFor(shownEl("btn-requests"), "Dov: the button");
+  await dov.click("btn-requests");
+  await dov.waitFor(shownEl("requests-sheet"), "Dov: the list");
+  const place = await dov.eval(`(() => {
+    const row = document.querySelector("#requests-list .req-row"), d = row.querySelector(".req-row-decline"), a = row.querySelector(".req-row-accept");
+    if (!d) return null;
+    const r = row.getBoundingClientRect(), dr = d.getBoundingClientRect(), ar = a.getBoundingClientRect();
+    return { text: d.textContent, topRight: dr.right >= r.right - 24 && dr.top <= r.top + 24, belowAccept: ar.top > dr.bottom };
+  })()`);
+  check(place && place.text.startsWith("Decline") && place.topRight && place.belowAccept, "Decline at the top right; Accept below, apart", place);
+  // (round CA review, 2026-12-07) a Decline on its way — a weak signal —
+  // said "Request ended" at once: it hadn't. And a refusal's message went
+  // within a second (the controls' next refresh hid it). And a newer
+  // request of hers arriving before the answer was then called "declined"
+  const rowState = () => dov.eval(`(() => { const row = document.querySelector("#requests-list .req-row"); return { ended: row.classList.contains("req-row-ended"), accept: row.querySelector(".req-row-accept").textContent, acceptOff: row.querySelector(".req-row-accept").disabled, declineOff: row.querySelector(".req-row-decline").disabled || row.querySelector(".req-row-decline").classList.contains("req-row-gone") }; })()`);
+  const stubDecline = (body) => dov.eval(`(() => {
+    const real = userChannel.push.bind(userChannel), realSoft = softReload;
+    window.softReload = () => {};
+    window.__restore = () => ((userChannel.push = real), (window.softReload = realSoft));
+    window.__cbs = {};
+    userChannel.push = (ev, payload) => {
+      if (ev !== "decline_request") return real(ev, payload);
+      userChannel.push = real;
+      const r = { receive: (kind, cb) => ((window.__cbs[kind] = cb), r) };
+      ${body}
+      return r;
+    };
+    return true;
+  })()`);
+  await stubDecline("");
+  await dov.eval(`(document.querySelector("#requests-list .req-row .req-row-decline").click(), true)`);
+  const waiting = await rowState();
+  check(!waiting.ended && waiting.accept === "Accept ride" && waiting.acceptOff && waiting.declineOff, "on its way: not 'ended' — as it was, both buttons off", waiting);
+  await dov.eval(`(window.__cbs.timeout(), true)`);
+  const back = await rowState();
+  check(!back.ended && back.accept === "Accept ride" && !back.declineOff, "unanswered: the request back, Decline again", back);
+  await dov.eval(`(window.__restore(), true)`);
+
+  await stubDecline("setTimeout(() => window.__cbs.error({ reason: \"rate_limited\" }), 0);");
+  await dov.eval(`(document.querySelector("#requests-list .req-row .req-row-decline").click(), true)`);
+  await dov.waitFor(`document.getElementById("requests-error").textContent === "⏳ Slow down a sec" && ${shownEl("requests-error")}`, "Dov: refused, said in the list");
+  await dov.eval(`(refreshControls(), true)`);
+  check(await dov.eval(shownEl("requests-error")), "the message stays (the controls' refresh, as a location reading brings)");
+  const refused = await rowState();
+  check(!refused.ended && refused.accept === "Accept ride", "refused: the request still stands — not 'ended'", refused);
+  await dov.eval(`(window.__restore(), true)`);
+  // (round CE review, 2026-12-08) refused for another reason while online
+  // ("try_again" — the server couldn't check who he is): "Can't reach…" was
+  // put up and hidden at once (it clears itself only when it came OFFLINE)
+  await dov.eval(`(document.getElementById("requests-error").classList.add("hidden"), true)`);
+  await stubDecline("setTimeout(() => window.__cbs.error({ reason: \"try_again\" }), 0);");
+  await dov.eval(`(document.querySelector("#requests-list .req-row .req-row-decline").click(), true)`);
+  await new Promise((r) => setTimeout(r, 300));
+  await dov.eval(`(refreshControls(), true)`);
+  check(await dov.eval(`${shownEl("requests-error")} && document.getElementById("requests-error").textContent === CANT_REACH()`), "refused online: its message stays (a refresh, as a location reading brings)");
+  await dov.eval(`(window.__restore(), document.getElementById("requests-error").classList.add("hidden"), true)`);
+
+  await stubDecline("");
+  await dov.eval(`(document.querySelector("#requests-list .req-row .req-row-decline").click(), true)`);
+  await dov.eval(`(() => {
+    const peer = realPeersById.get(${rayId});
+    // a newer request of hers, before the answer
+    peer.pendingReq = (peer.pendingReq || 0) + 1000;
+    peer.pending = true;
+    peer.declinedHere = null;
+    window.__cbs.ok({ done: true });
+    // …that one later ends (her cancel)
+    peer.pending = false;
+    refreshControls();
+    return true;
+  })()`);
+  const raced = await rowState();
+  check(raced.ended && raced.accept === "Request ended", "her newer request ended: 'Request ended', never 'declined'", raced);
+  await dov.eval(`(() => { window.__restore(); const peer = realPeersById.get(${rayId}); peer.pendingReq -= 1000; peer.pending = true; peer.declinedHere = null; refreshControls(); return true; })()`);
+  // (round CB review, 2026-12-08) a reconnect's state, read before the
+  // server had the Decline, put THIS request back as waiting; then its
+  // "declined" came: Accept stayed offered on a declined request
+  await stubDecline("");
+  await dov.eval(`(document.querySelector("#requests-list .req-row .req-row-decline").click(), true)`);
+  await dov.eval(`(() => {
+    const peer = realPeersById.get(${rayId});
+    peer.pending = true;
+    peer.declining = false;
+    refreshControls();
+    window.__cbs.ok({ done: true });
+    return true;
+  })()`);
+  const late = await rowState();
+  check(late.ended && late.accept === "Request declined", "its 'declined' after a reconnect: declined — no Accept left on it", late);
+  await dov.eval(`(() => { window.__restore(); const peer = realPeersById.get(${rayId}); peer.pending = true; peer.declinedHere = null; refreshControls(); return true; })()`);
+  const tallBefore = await dov.eval(`document.querySelector("#requests-list .req-row").getBoundingClientRect().height`);
+  await dov.eval(`(document.querySelector("#requests-list .req-row .req-row-decline").click(), true)`);
+  await ray.waitFor(`!state.ride`, "Ray: declined");
+  await dov.waitFor(`(() => { const row = document.querySelector("#requests-list .req-row"); return row.classList.contains("req-row-ended") && row.querySelector(".req-row-accept").textContent === "Request declined" && row.querySelector(".req-row-decline").classList.contains("req-row-gone"); })()`, "Dov: the row greyed in place, 'Request declined'");
+  // (round CB review, 2026-12-08) its Decline gone, the row lost its room
+  // (the button set its line's height): the rows below slid up — the list
+  // keeps every row where it was while it's open
+  const tallAfter = await dov.eval(`document.querySelector("#requests-list .req-row").getBoundingClientRect().height`);
+  check(Math.abs(tallAfter - tallBefore) < 0.5, "the greyed row keeps its height: nothing below slides", [tallBefore, tallAfter]);
+  check(!(await dov.eval(`realPeersById.get(${rayId}).pending`)), "no longer waiting");
+  await dov.eval(`(closeRequestsSheet(), true)`);
+
   step("the demo, as a driver: the pretend request in the list");
   const vic = await browser.visitor("BT-ListDemo");
+  vic.demoAsksCar = true;
   await vic.goto(`${BASE}/?demo`);
   await vic.waitFor(`typeof DEMO !== "undefined" && DEMO && !!map && drivers.length > 1 && !!state.me`, "the demo", 15000);
   await vic.click("btn-mode");
   await vic.waitFor(`state.mode === "driver"`, "Drive mode");
+  // (owner, 2026-12-08) back to riding: ✋, the app's own picture — as her
+  // "✋ Need a ride" — not a 🚶 each phone draws its own way
+  const ride = await vic.eval(`(() => { const b = document.getElementById("btn-mode"); const img = b.querySelector("img"); return { src: img ? img.getAttribute("src") : null, text: b.textContent.trim() }; })()`);
+  check(ride.src === "hand.svg" && ride.text === "Ride", "the Ride button: the ✋ picture", ride);
+  // (owner, 2026-12-08) Go online in the demo: the real app's way — no car
+  // yet: "Add your car", then how riders can pay, then online
   await vic.click("btn-online");
+  await vic.waitFor(shownEl("car-sheet"), "the demo asks for the car first");
+  check(!(await vic.eval(`state.online`)), "not online yet");
+  await vic.eval(`(() => { const c = document.getElementById("car-color"); c.value = c.options[1].value; document.getElementById("car-make").value = "Honda"; document.getElementById("car-model").value = "Civic"; return true; })()`);
+  await vic.click("car-save");
+  await vic.waitFor(shownEl("pay-sheet"), "then how riders can pay");
+  check(!(await vic.eval(`state.online`)), "still not online");
+  await vic.eval(`(document.getElementById("pay-input").value = "Cash", true)`);
+  await vic.click("pay-save");
   await vic.waitFor(`state.online`, "online");
   if (await vic.eval(shownEl("phoneask-sheet"))) await vic.click("phoneask-skip");
   await vic.waitFor(shownEl("btn-requests"), "the button", 30000);
@@ -327,12 +495,42 @@ await journey("requestslist: the 📋 Requests button and list, the request's ow
   await vic.waitFor(shownEl("requests-sheet"), "the list");
   const demoRows = await rows(vic);
   check(demoRows.length === 1 && demoRows[0].text.includes("Riverside Mall"), "her request", demoRows);
+  // (round CD review, 2026-12-08) her message after asking ("hey! I'm at the
+  // laundromat…", 6 s later) counted on her row, as the real app's: the
+  // demo's messages have no ids — all were taken for the app's own lines
+  await vic.waitFor(`(() => { const c = document.querySelector("#requests-list .req-row .req-row-chat"); return !!c && c.textContent.trim() === "Chat (1)"; })()`, "her row: Chat (1) — what she wrote", 15000);
   // (review round 2, 2026-12-04) a second pretend rider waiting too — the
   // demo's people have no id: each still its own row
   await vic.eval(`(window.__asker = { name: "Jaylen", kind: "rider", pending: true, reqAt: Date.now(), pos: state.me, photo: HoodAvatar.url("Jaylen"), visible: false }, receiveMsg(__asker, "can you grab me too?"), true)`);
   await vic.waitFor(`document.querySelectorAll("#requests-list .req-row").length === 2`, "two rows");
   check(JSON.stringify((await rows(vic)).map((r) => r.name)) === JSON.stringify(["Aaliyah", "Jaylen"]), "each its own row", (await rows(vic)).map((r) => r.name));
+  // (owner, 2026-12-08) a pretend rider you write to asks too — with the
+  // same full details as the one who asks by herself: where to, the trip's
+  // length, the amount, her note (it came with none)
+  await vic.eval(`(closeRequestsSheet(), window.__writer = { name: "Mateo", kind: "rider", pending: false, pos: offsetPos(state.me, 300, 200), photo: HoodAvatar.url("Mateo"), visible: false }, openChat(__writer), true)`);
+  await vic.eval(`(document.getElementById("chat-input").value = "need a ride?", document.getElementById("chat-form").requestSubmit(), true)`);
+  await vic.waitFor(`__writer.pending === true`, "Mateo asks", 10000);
+  const wd = JSON.parse(await vic.eval(`JSON.stringify(__writer.reqDetails || null)`));
+  check(wd && wd.dest_text === "Riverside Mall" && Number.isFinite(wd.trip_m) && wd.amount === 8 && !!wd.note && !!wd.dest_spot, "his request: full details, as hers", wd);
+  await vic.eval(`(closeChat(), true)`);
+  await vic.click("btn-requests");
+  await vic.waitFor(shownEl("requests-sheet"), "the list");
+  const three = await rows(vic);
+  const mateo = three.find((r) => r.name === "Mateo");
+  check(mateo && mateo.text.includes("Riverside Mall") && mateo.text.includes("$8.00"), "his row: where to and the amount", three);
   await vic.eval(`(document.querySelector("#requests-list .req-row .req-row-accept").click(), true)`);
   await vic.waitFor(`state.ride && state.ride.status === "connected"`, "the pretend ride");
+  // (round CB review, 2026-12-08) the ✋ you write to stands at her exact
+  // spot (exactPos) — her map marker at her block's middle (pos): her
+  // request, and the pretend Trips after, from where she really is
+  const spot = await vic.eval(`(() => {
+    const r = { name: "Imani", kind: "rider", pending: false, pos: offsetPos(state.me, 0, 0), exactPos: offsetPos(state.me, 140, 90), photo: HoodAvatar.url("Imani"), visible: false };
+    demoAsk(r);
+    const p = r.demoTrip.pickup;
+    chats.delete(r);
+    refreshControls();
+    return { p, exact: r.exactPos };
+  })()`);
+  check(spot.p.lat === spot.exact.lat && spot.p.lng === spot.exact.lng, "her pretend request: from her exact spot", spot);
   check([ria, rosa, dan, rex, dov, vic].every((p) => p.errors.length === 0), "no page errors", [ria.errors, rosa.errors, dan.errors, rex.errors, dov.errors, vic.errors]);
 });

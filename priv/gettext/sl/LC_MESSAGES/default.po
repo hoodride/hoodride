@@ -382,7 +382,7 @@ msgctxt "the word typed to delete the account"
 msgid "DELETE"
 msgstr "IZBRIŠI"
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Decline"
 msgstr "Zavrni"
 
@@ -547,10 +547,6 @@ msgstr "Pralnica na 3. ulici"
 #: priv/static/app.js
 msgid "Leave demo"
 msgstr "Zapusti predstavitev"
-
-#: priv/static/index.html
-msgid "Leave empty to ask for a free ride."
-msgstr "Pusti prazno, če prosiš za brezplačen prevoz."
 
 #: priv/static/app.js
 msgid "Loading older chats…"
@@ -980,6 +976,10 @@ msgstr "To je drug račun Google – če ga želiš uporabiti, se najprej odjavi
 #: priv/static/index.html
 msgid "The driver sees the addresses before accepting."
 msgstr "Voznik vidi naslove pred sprejetjem."
+
+#: priv/static/index.html
+msgid "The driver sees the amount before accepting. Leave empty to ask for a free ride."
+msgstr "Voznik vidi znesek pred sprejetjem. Pusti prazno, če prosiš za brezplačen prevoz."
 
 #: priv/static/index.html
 msgid "The driver sees this before accepting. Put addresses in Pickup and Destination."
@@ -1549,6 +1549,10 @@ msgid "✋ Need a ride"
 msgstr "✋ Potrebujem prevoz"
 
 #: priv/static/app.js
+msgid "✋ Ride"
+msgstr "✋ Pelji se"
+
+#: priv/static/app.js
 msgid "✋ Someone nearby needs a ride"
 msgstr "✋ Nekdo v bližini potrebuje prevoz"
 
@@ -1641,6 +1645,10 @@ msgid "📍 Picked on the map — change"
 msgstr "📍 Izbrano na zemljevidu — spremeni"
 
 #: priv/static/app.js
+msgid "📍 Pin it on the map"
+msgstr "📍 Izberi na zemljevidu"
+
+#: priv/static/app.js
 msgid "📍 Pin removed — your driver will come to you"
 msgstr "📍 Žebljiček odstranjen – voznik bo prišel do tebe"
 
@@ -1675,10 +1683,6 @@ msgstr "📍 Tvoja lokacija je le približna. Če si v zaprtem prostoru, pojdi v
 #: priv/static/app.js
 msgid "📩 requested a ride"
 msgstr "📩 prosi za prevoz"
-
-#: priv/static/app.js
-msgid "🚶 Ride"
-msgstr "🚶 Pelji se"
 
 #: priv/static/app.js
 msgid "🟢 You're online"

@@ -98,6 +98,10 @@
 
   const str = (v, max) => (typeof v === "string" && v.length <= max ? v : null);
 
+  // a price past any request's (the server's cap, Limits
+  // request_amount_max — the request form's AMOUNT_MAX): not one — dropped
+  const PRICE_MAX = 9999999;
+
   // one trip, only the known fields (anything else dropped)
   function tidyTrip(x) {
     if (!x || typeof x !== "object") return null;
@@ -116,6 +120,9 @@
       phone: cleanPhone(x.phone),
       pickup: tidyPlace(x.pickup),
       dest: tidyPlace(x.dest),
+      // the ride's price as the request set it — 0 a free ride; none (an
+      // older trip): no line (owner, 2026-12-07)
+      price: typeof x.price === "number" && Number.isFinite(x.price) && x.price >= 0 && x.price <= PRICE_MAX ? x.price : null,
     };
   }
 

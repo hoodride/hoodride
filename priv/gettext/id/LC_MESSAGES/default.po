@@ -382,7 +382,7 @@ msgctxt "the word typed to delete the account"
 msgid "DELETE"
 msgstr "HAPUS"
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Decline"
 msgstr "Tolak"
 
@@ -547,10 +547,6 @@ msgstr "Laundry di Jalan 3"
 #: priv/static/app.js
 msgid "Leave demo"
 msgstr "Keluar dari demo"
-
-#: priv/static/index.html
-msgid "Leave empty to ask for a free ride."
-msgstr "Biarkan kosong untuk meminta tumpangan gratis."
 
 #: priv/static/app.js
 msgid "Loading older chats…"
@@ -980,6 +976,10 @@ msgstr "Itu akun Google yang lain — keluar dulu untuk menggunakannya"
 #: priv/static/index.html
 msgid "The driver sees the addresses before accepting."
 msgstr "Pengemudi melihat alamat sebelum menerima."
+
+#: priv/static/index.html
+msgid "The driver sees the amount before accepting. Leave empty to ask for a free ride."
+msgstr "Pengemudi melihat jumlahnya sebelum menerima. Biarkan kosong untuk meminta tumpangan gratis."
 
 #: priv/static/index.html
 msgid "The driver sees this before accepting. Put addresses in Pickup and Destination."
@@ -1528,6 +1528,10 @@ msgid "✋ Need a ride"
 msgstr "✋ Butuh tumpangan"
 
 #: priv/static/app.js
+msgid "✋ Ride"
+msgstr "✋ Menumpang"
+
+#: priv/static/app.js
 msgid "✋ Someone nearby needs a ride"
 msgstr "✋ Seseorang di sekitar butuh tumpangan"
 
@@ -1620,6 +1624,10 @@ msgid "📍 Picked on the map — change"
 msgstr "📍 Dipilih di peta — ubah"
 
 #: priv/static/app.js
+msgid "📍 Pin it on the map"
+msgstr "📍 Pilih di peta"
+
+#: priv/static/app.js
 msgid "📍 Pin removed — your driver will come to you"
 msgstr "📍 Pin dihapus — pengemudi akan datang ke tempat Anda"
 
@@ -1654,10 +1662,6 @@ msgstr "📍 Lokasi Anda hanya perkiraan. Jika Anda di dalam ruangan, keluarlah 
 #: priv/static/app.js
 msgid "📩 requested a ride"
 msgstr "📩 meminta tumpangan"
-
-#: priv/static/app.js
-msgid "🚶 Ride"
-msgstr "🚶 Menumpang"
 
 #: priv/static/app.js
 msgid "🟢 You're online"

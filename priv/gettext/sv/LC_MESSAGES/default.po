@@ -382,7 +382,7 @@ msgctxt "the word typed to delete the account"
 msgid "DELETE"
 msgstr "RADERA"
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Decline"
 msgstr "Avböj"
 
@@ -547,10 +547,6 @@ msgstr "Tvättomaten på 3:e gatan"
 #: priv/static/app.js
 msgid "Leave demo"
 msgstr "Lämna demon"
-
-#: priv/static/index.html
-msgid "Leave empty to ask for a free ride."
-msgstr "Lämna tomt för att be om gratis skjuts."
 
 #: priv/static/app.js
 msgid "Loading older chats…"
@@ -980,6 +976,10 @@ msgstr "Det är ett annat Google-konto. Logga ut först för att använda det"
 #: priv/static/index.html
 msgid "The driver sees the addresses before accepting."
 msgstr "Föraren ser adresserna innan hen godkänner."
+
+#: priv/static/index.html
+msgid "The driver sees the amount before accepting. Leave empty to ask for a free ride."
+msgstr "Föraren ser beloppet innan hen godkänner. Lämna tomt för att be om gratis skjuts."
 
 #: priv/static/index.html
 msgid "The driver sees this before accepting. Put addresses in Pickup and Destination."
@@ -1535,6 +1535,10 @@ msgid "✋ Need a ride"
 msgstr "✋ Behöver skjuts"
 
 #: priv/static/app.js
+msgid "✋ Ride"
+msgstr "✋ Åk med"
+
+#: priv/static/app.js
 msgid "✋ Someone nearby needs a ride"
 msgstr "✋ Någon i närheten behöver skjuts"
 
@@ -1627,6 +1631,10 @@ msgid "📍 Picked on the map — change"
 msgstr "📍 Vald på kartan — ändra"
 
 #: priv/static/app.js
+msgid "📍 Pin it on the map"
+msgstr "📍 Välj på kartan"
+
+#: priv/static/app.js
 msgid "📍 Pin removed — your driver will come to you"
 msgstr "📍 Nålen togs bort: din förare kommer till dig"
 
@@ -1661,10 +1669,6 @@ msgstr "📍 Din plats är bara ungefärlig. Är du inomhus, gå ut — eller ko
 #: priv/static/app.js
 msgid "📩 requested a ride"
 msgstr "📩 bad om skjuts"
-
-#: priv/static/app.js
-msgid "🚶 Ride"
-msgstr "🚶 Åk med"
 
 #: priv/static/app.js
 msgid "🟢 You're online"

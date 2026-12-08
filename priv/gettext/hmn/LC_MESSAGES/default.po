@@ -382,7 +382,7 @@ msgctxt "the word typed to delete the account"
 msgid "DELETE"
 msgstr "RHO TAWM"
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Decline"
 msgstr "Tsis txais"
 
@@ -547,10 +547,6 @@ msgstr "Chaw ntxhua khaub ncaws ntawm txoj kev 3"
 #: priv/static/app.js
 msgid "Leave demo"
 msgstr "Tawm ntawm kev sim saib"
-
-#: priv/static/index.html
-msgid "Leave empty to ask for a free ride."
-msgstr "Tseg khoob yog koj thov kev caij tsheb pub dawb."
 
 #: priv/static/app.js
 msgid "Loading older chats…"
@@ -980,6 +976,10 @@ msgstr "Qhov no yog lwm tus account Google — tawm ua ntej mam li siv tau"
 #: priv/static/index.html
 msgid "The driver sees the addresses before accepting."
 msgstr "Tus tsav tsheb pom cov chaw nyob ua ntej txais."
+
+#: priv/static/index.html
+msgid "The driver sees the amount before accepting. Leave empty to ask for a free ride."
+msgstr "Tus tsav tsheb pom tus nqi ua ntej txais. Tseg khoob yog koj thov kev caij tsheb pub dawb."
 
 #: priv/static/index.html
 msgid "The driver sees this before accepting. Put addresses in Pickup and Destination."
@@ -1528,6 +1528,10 @@ msgid "✋ Need a ride"
 msgstr "✋ Xav caij tsheb"
 
 #: priv/static/app.js
+msgid "✋ Ride"
+msgstr "✋ Caij tsheb"
+
+#: priv/static/app.js
 msgid "✋ Someone nearby needs a ride"
 msgstr "✋ Muaj ib tug neeg nyob ze xav caij tsheb"
 
@@ -1620,6 +1624,10 @@ msgid "📍 Picked on the map — change"
 msgstr "📍 Xaiv ntawm daim ntawv qhia lawm — hloov"
 
 #: priv/static/app.js
+msgid "📍 Pin it on the map"
+msgstr "📍 Xaiv ntawm daim ntawv qhia"
+
+#: priv/static/app.js
 msgid "📍 Pin removed — your driver will come to you"
 msgstr "📍 Rho tus pin tawm lawm — koj tus tsav tsheb yuav tuaj cuag koj"
 
@@ -1654,10 +1662,6 @@ msgstr "📍 Koj qhov chaw nyob tsuas yog kwv yees xwb. Yog koj nyob hauv tsev, 
 #: priv/static/app.js
 msgid "📩 requested a ride"
 msgstr "📩 thov caij tsheb"
-
-#: priv/static/app.js
-msgid "🚶 Ride"
-msgstr "🚶 Caij tsheb"
 
 #: priv/static/app.js
 msgid "🟢 You're online"

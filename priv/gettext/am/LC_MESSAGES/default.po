@@ -382,7 +382,7 @@ msgctxt "the word typed to delete the account"
 msgid "DELETE"
 msgstr "ሰርዝ"
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Decline"
 msgstr "ውድቅ ያድርጉ"
 
@@ -547,10 +547,6 @@ msgstr "በ3ኛ መንገድ ያለው የልብስ ማጠቢያ"
 #: priv/static/app.js
 msgid "Leave demo"
 msgstr "ከማሳያው ይውጡ"
-
-#: priv/static/index.html
-msgid "Leave empty to ask for a free ride."
-msgstr "ነጻ ጉዞ ለመጠየቅ ባዶ ይተዉት።"
 
 #: priv/static/app.js
 msgid "Loading older chats…"
@@ -980,6 +976,10 @@ msgstr "ይህ ሌላ የGoogle መለያ ነው — ለመጠቀም መጀመ�
 #: priv/static/index.html
 msgid "The driver sees the addresses before accepting."
 msgstr "ሹፌሩ ከመቀበሉ በፊት አድራሻዎቹን ያያል።"
+
+#: priv/static/index.html
+msgid "The driver sees the amount before accepting. Leave empty to ask for a free ride."
+msgstr "ሹፌሩ ከመቀበሉ በፊት መጠኑን ያያል። ነጻ ጉዞ ለመጠየቅ ባዶ ይተዉት።"
 
 #: priv/static/index.html
 msgid "The driver sees this before accepting. Put addresses in Pickup and Destination."
@@ -1535,6 +1535,10 @@ msgid "✋ Need a ride"
 msgstr "✋ ጉዞ እፈልጋለሁ"
 
 #: priv/static/app.js
+msgid "✋ Ride"
+msgstr "✋ መሳፈር"
+
+#: priv/static/app.js
 msgid "✋ Someone nearby needs a ride"
 msgstr "✋ በአቅራቢያ አንድ ሰው ጉዞ ይፈልጋል"
 
@@ -1627,6 +1631,10 @@ msgid "📍 Picked on the map — change"
 msgstr "📍 በካርታው ላይ ተመርጧል — ቀይር"
 
 #: priv/static/app.js
+msgid "📍 Pin it on the map"
+msgstr "📍 በካርታው ላይ ይምረጡ"
+
+#: priv/static/app.js
 msgid "📍 Pin removed — your driver will come to you"
 msgstr "📍 ምልክቱ ተወግዷል — ሹፌርዎ ወደ እርስዎ ይመጣሉ"
 
@@ -1661,10 +1669,6 @@ msgstr "📍 አካባቢዎ ግምታዊ ብቻ ነው። ቤት ውስጥ ከ�
 #: priv/static/app.js
 msgid "📩 requested a ride"
 msgstr "📩 ጉዞ ጠይቀዋል"
-
-#: priv/static/app.js
-msgid "🚶 Ride"
-msgstr "🚶 መሳፈር"
 
 #: priv/static/app.js
 msgid "🟢 You're online"

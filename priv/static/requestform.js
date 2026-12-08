@@ -15,6 +15,10 @@
     return s
       .replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x0660))
       .replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 0x06f0))
+      // (…and Bengali (০-৯) and Devanagari (०-९): the grey 0 is in these
+      // for Bengali and Marathi — round CA review, 2026-12-07)
+      .replace(/[০-৯]/g, (d) => String(d.charCodeAt(0) - 0x09e6))
+      .replace(/[०-९]/g, (d) => String(d.charCodeAt(0) - 0x0966))
       .replace(/٫/g, ".");
   }
 

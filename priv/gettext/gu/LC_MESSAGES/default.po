@@ -382,7 +382,7 @@ msgctxt "the word typed to delete the account"
 msgid "DELETE"
 msgstr "ડિલીટ"
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Decline"
 msgstr "નકારો"
 
@@ -547,10 +547,6 @@ msgstr "3જી ગલીની લૉન્ડ્રી"
 #: priv/static/app.js
 msgid "Leave demo"
 msgstr "ડેમોમાંથી બહાર નીકળો"
-
-#: priv/static/index.html
-msgid "Leave empty to ask for a free ride."
-msgstr "મફત સવારી માગવા માટે ખાલી રાખો."
 
 #: priv/static/app.js
 msgid "Loading older chats…"
@@ -980,6 +976,10 @@ msgstr "આ બીજું Google એકાઉન્ટ છે. તેનો �
 #: priv/static/index.html
 msgid "The driver sees the addresses before accepting."
 msgstr "સ્વીકારતાં પહેલાં ડ્રાઇવર સરનામાં જુએ છે."
+
+#: priv/static/index.html
+msgid "The driver sees the amount before accepting. Leave empty to ask for a free ride."
+msgstr "સ્વીકારતાં પહેલાં ડ્રાઇવર રકમ જુએ છે. મફત સવારી માગવા માટે ખાલી રાખો."
 
 #: priv/static/index.html
 msgid "The driver sees this before accepting. Put addresses in Pickup and Destination."
@@ -1535,6 +1535,10 @@ msgid "✋ Need a ride"
 msgstr "✋ રાઇડ જોઈએ છે"
 
 #: priv/static/app.js
+msgid "✋ Ride"
+msgstr "✋ રાઇડ લો"
+
+#: priv/static/app.js
 msgid "✋ Someone nearby needs a ride"
 msgstr "✋ નજીકમાં કોઈકને રાઇડ જોઈએ છે"
 
@@ -1627,6 +1631,10 @@ msgid "📍 Picked on the map — change"
 msgstr "📍 નકશા પર પસંદ કર્યું — બદલો"
 
 #: priv/static/app.js
+msgid "📍 Pin it on the map"
+msgstr "📍 નકશા પર પસંદ કરો"
+
+#: priv/static/app.js
 msgid "📍 Pin removed — your driver will come to you"
 msgstr "📍 પિન કાઢી નાખી: તમારા ડ્રાઇવર તમારી પાસે આવશે"
 
@@ -1661,10 +1669,6 @@ msgstr "📍 તમારું સ્થાન માત્ર અંદાજ�
 #: priv/static/app.js
 msgid "📩 requested a ride"
 msgstr "📩 રાઇડની વિનંતી કરી"
-
-#: priv/static/app.js
-msgid "🚶 Ride"
-msgstr "🚶 રાઇડ લો"
 
 #: priv/static/app.js
 msgid "🟢 You're online"

@@ -382,7 +382,7 @@ msgctxt "the word typed to delete the account"
 msgid "DELETE"
 msgstr "TIRTIR"
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Decline"
 msgstr "Diid"
 
@@ -547,10 +547,6 @@ msgstr "Dhar-dhaqa waddada 3aad"
 #: priv/static/app.js
 msgid "Leave demo"
 msgstr "Ka bax tijaabada"
-
-#: priv/static/index.html
-msgid "Leave empty to ask for a free ride."
-msgstr "Ka tag madhan si aad u codsato gaadiid bilaash ah."
 
 #: priv/static/app.js
 msgid "Loading older chats…"
@@ -980,6 +976,10 @@ msgstr "Kani waa akoon Google oo kale — marka hore ka bax si aad u isticmaasho
 #: priv/static/index.html
 msgid "The driver sees the addresses before accepting."
 msgstr "Darawalku wuxuu arkaa cinwaannada ka hor inta uusan aqbalin."
+
+#: priv/static/index.html
+msgid "The driver sees the amount before accepting. Leave empty to ask for a free ride."
+msgstr "Darawalku wuxuu arkaa lacagta ka hor inta uusan aqbalin. Ka tag madhan si aad u codsato gaadiid bilaash ah."
 
 #: priv/static/index.html
 msgid "The driver sees this before accepting. Put addresses in Pickup and Destination."
@@ -1535,6 +1535,10 @@ msgid "✋ Need a ride"
 msgstr "✋ Safar baan u baahanahay"
 
 #: priv/static/app.js
+msgid "✋ Ride"
+msgstr "✋ Raac"
+
+#: priv/static/app.js
 msgid "✋ Someone nearby needs a ride"
 msgstr "✋ Qof kuu dhow ayaa safar u baahan"
 
@@ -1627,6 +1631,10 @@ msgid "📍 Picked on the map — change"
 msgstr "📍 Laga doortay khariidadda — beddel"
 
 #: priv/static/app.js
+msgid "📍 Pin it on the map"
+msgstr "📍 Ka dooro khariidadda"
+
+#: priv/static/app.js
 msgid "📍 Pin removed — your driver will come to you"
 msgstr "📍 Calaamadda waa la saaray — darawalkaagu adiga ayuu kuu imanayaa"
 
@@ -1661,10 +1669,6 @@ msgstr "📍 Goobtaadu waa qiyaas keliya. Haddii aad gudaha joogto, bannaanka u 
 #: priv/static/app.js
 msgid "📩 requested a ride"
 msgstr "📩 safar ayuu codsaday"
-
-#: priv/static/app.js
-msgid "🚶 Ride"
-msgstr "🚶 Raac"
 
 #: priv/static/app.js
 msgid "🟢 You're online"

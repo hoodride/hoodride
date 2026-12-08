@@ -382,7 +382,7 @@ msgctxt "the word typed to delete the account"
 msgid "DELETE"
 msgstr "ลบ"
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Decline"
 msgstr "ปฏิเสธ"
 
@@ -547,10 +547,6 @@ msgstr "ร้านซักผ้าถนนสาม"
 #: priv/static/app.js
 msgid "Leave demo"
 msgstr "ออกจากเดโม"
-
-#: priv/static/index.html
-msgid "Leave empty to ask for a free ride."
-msgstr "เว้นว่างไว้เพื่อขอเดินทางฟรี"
 
 #: priv/static/app.js
 msgid "Loading older chats…"
@@ -980,6 +976,10 @@ msgstr "นี่เป็นบัญชี Google อื่น ออกจา
 #: priv/static/index.html
 msgid "The driver sees the addresses before accepting."
 msgstr "คนขับเห็นที่อยู่ก่อนรับงาน"
+
+#: priv/static/index.html
+msgid "The driver sees the amount before accepting. Leave empty to ask for a free ride."
+msgstr "คนขับเห็นจำนวนเงินก่อนรับงาน เว้นว่างไว้เพื่อขอเดินทางฟรี"
 
 #: priv/static/index.html
 msgid "The driver sees this before accepting. Put addresses in Pickup and Destination."
@@ -1528,6 +1528,10 @@ msgid "✋ Need a ride"
 msgstr "✋ ต้องการรถ"
 
 #: priv/static/app.js
+msgid "✋ Ride"
+msgstr "✋ นั่งรถ"
+
+#: priv/static/app.js
 msgid "✋ Someone nearby needs a ride"
 msgstr "✋ มีคนใกล้ๆ ต้องการรถ"
 
@@ -1620,6 +1624,10 @@ msgid "📍 Picked on the map — change"
 msgstr "📍 เลือกบนแผนที่แล้ว — เปลี่ยน"
 
 #: priv/static/app.js
+msgid "📍 Pin it on the map"
+msgstr "📍 เลือกบนแผนที่"
+
+#: priv/static/app.js
 msgid "📍 Pin removed — your driver will come to you"
 msgstr "📍 นำหมุดออกแล้ว คนขับจะมาหาคุณเอง"
 
@@ -1654,10 +1662,6 @@ msgstr "📍 ตำแหน่งของคุณเป็นแบบโด�
 #: priv/static/app.js
 msgid "📩 requested a ride"
 msgstr "📩 ขอติดรถ"
-
-#: priv/static/app.js
-msgid "🚶 Ride"
-msgstr "🚶 นั่งรถ"
 
 #: priv/static/app.js
 msgid "🟢 You're online"

@@ -382,7 +382,7 @@ msgctxt "the word typed to delete the account"
 msgid "DELETE"
 msgstr "FUTA"
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Decline"
 msgstr "Kataa"
 
@@ -547,10 +547,6 @@ msgstr "Kufulia nguo mtaa wa 3"
 #: priv/static/app.js
 msgid "Leave demo"
 msgstr "Ondoka kwenye onyesho"
-
-#: priv/static/index.html
-msgid "Leave empty to ask for a free ride."
-msgstr "Acha wazi ili kuomba usafiri wa bure."
 
 #: priv/static/app.js
 msgid "Loading older chats…"
@@ -980,6 +976,10 @@ msgstr "Hiyo ni akaunti nyingine ya Google — ondoka kwanza ili uitumie"
 #: priv/static/index.html
 msgid "The driver sees the addresses before accepting."
 msgstr "Dereva huona anwani kabla ya kukubali."
+
+#: priv/static/index.html
+msgid "The driver sees the amount before accepting. Leave empty to ask for a free ride."
+msgstr "Dereva huona kiasi kabla ya kukubali. Acha wazi ili kuomba usafiri wa bure."
 
 #: priv/static/index.html
 msgid "The driver sees this before accepting. Put addresses in Pickup and Destination."
@@ -1535,6 +1535,10 @@ msgid "✋ Need a ride"
 msgstr "✋ Nahitaji usafiri"
 
 #: priv/static/app.js
+msgid "✋ Ride"
+msgstr "✋ Safiri"
+
+#: priv/static/app.js
 msgid "✋ Someone nearby needs a ride"
 msgstr "✋ Mtu aliye karibu anahitaji usafiri"
 
@@ -1627,6 +1631,10 @@ msgid "📍 Picked on the map — change"
 msgstr "📍 Imechaguliwa kwenye ramani — badilisha"
 
 #: priv/static/app.js
+msgid "📍 Pin it on the map"
+msgstr "📍 Chagua kwenye ramani"
+
+#: priv/static/app.js
 msgid "📍 Pin removed — your driver will come to you"
 msgstr "📍 Alama imeondolewa — dereva wako atakuja ulipo"
 
@@ -1661,10 +1669,6 @@ msgstr "📍 Mahali ulipo ni pa kukadiria tu. Ukiwa ndani, toka nje — au hakik
 #: priv/static/app.js
 msgid "📩 requested a ride"
 msgstr "📩 ameomba usafiri"
-
-#: priv/static/app.js
-msgid "🚶 Ride"
-msgstr "🚶 Safiri"
 
 #: priv/static/app.js
 msgid "🟢 You're online"

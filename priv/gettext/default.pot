@@ -379,7 +379,7 @@ msgctxt "the word typed to delete the account"
 msgid "DELETE"
 msgstr ""
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Decline"
 msgstr ""
 
@@ -543,10 +543,6 @@ msgstr ""
 
 #: priv/static/app.js
 msgid "Leave demo"
-msgstr ""
-
-#: priv/static/index.html
-msgid "Leave empty to ask for a free ride."
 msgstr ""
 
 #: priv/static/app.js
@@ -976,6 +972,10 @@ msgstr ""
 
 #: priv/static/index.html
 msgid "The driver sees the addresses before accepting."
+msgstr ""
+
+#: priv/static/index.html
+msgid "The driver sees the amount before accepting. Leave empty to ask for a free ride."
 msgstr ""
 
 #: priv/static/index.html
@@ -1532,6 +1532,10 @@ msgid "✋ Need a ride"
 msgstr ""
 
 #: priv/static/app.js
+msgid "✋ Ride"
+msgstr ""
+
+#: priv/static/app.js
 msgid "✋ Someone nearby needs a ride"
 msgstr ""
 
@@ -1624,6 +1628,10 @@ msgid "📍 Picked on the map — change"
 msgstr ""
 
 #: priv/static/app.js
+msgid "📍 Pin it on the map"
+msgstr ""
+
+#: priv/static/app.js
 msgid "📍 Pin removed — your driver will come to you"
 msgstr ""
 
@@ -1657,10 +1665,6 @@ msgstr ""
 
 #: priv/static/app.js
 msgid "📩 requested a ride"
-msgstr ""
-
-#: priv/static/app.js
-msgid "🚶 Ride"
 msgstr ""
 
 #: priv/static/app.js

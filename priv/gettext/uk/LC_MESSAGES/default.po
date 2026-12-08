@@ -382,7 +382,7 @@ msgctxt "the word typed to delete the account"
 msgid "DELETE"
 msgstr "ВИДАЛИТИ"
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Decline"
 msgstr "Відхилити"
 
@@ -547,10 +547,6 @@ msgstr "Пральня на 3-й вулиці"
 #: priv/static/app.js
 msgid "Leave demo"
 msgstr "Вийти з демо"
-
-#: priv/static/index.html
-msgid "Leave empty to ask for a free ride."
-msgstr "Залиште порожнім, щоб попросити безкоштовну поїздку."
 
 #: priv/static/app.js
 msgid "Loading older chats…"
@@ -980,6 +976,10 @@ msgstr "Це інший обліковий запис Google. Щоб увійт�
 #: priv/static/index.html
 msgid "The driver sees the addresses before accepting."
 msgstr "Водій бачить адреси до прийняття."
+
+#: priv/static/index.html
+msgid "The driver sees the amount before accepting. Leave empty to ask for a free ride."
+msgstr "Водій бачить суму до прийняття. Залиште порожнім, щоб попросити безкоштовну поїздку."
 
 #: priv/static/index.html
 msgid "The driver sees this before accepting. Put addresses in Pickup and Destination."
@@ -1542,6 +1542,10 @@ msgid "✋ Need a ride"
 msgstr "✋ Потрібна поїздка"
 
 #: priv/static/app.js
+msgid "✋ Ride"
+msgstr "✋ Поїхати"
+
+#: priv/static/app.js
 msgid "✋ Someone nearby needs a ride"
 msgstr "✋ Комусь поруч потрібна поїздка"
 
@@ -1634,6 +1638,10 @@ msgid "📍 Picked on the map — change"
 msgstr "📍 Вибрано на мапі — змінити"
 
 #: priv/static/app.js
+msgid "📍 Pin it on the map"
+msgstr "📍 Вибрати на мапі"
+
+#: priv/static/app.js
 msgid "📍 Pin removed — your driver will come to you"
 msgstr "📍 Мітку прибрано, водій приїде до вас"
 
@@ -1668,10 +1676,6 @@ msgstr "📍 Ваше місцезнаходження визначено лиш
 #: priv/static/app.js
 msgid "📩 requested a ride"
 msgstr "📩 просить підвезти"
-
-#: priv/static/app.js
-msgid "🚶 Ride"
-msgstr "🚶 Поїхати"
 
 #: priv/static/app.js
 msgid "🟢 You're online"

@@ -382,7 +382,7 @@ msgctxt "the word typed to delete the account"
 msgid "DELETE"
 msgstr "SİL"
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Decline"
 msgstr "Reddet"
 
@@ -547,10 +547,6 @@ msgstr "3. sokaktaki çamaşırhane"
 #: priv/static/app.js
 msgid "Leave demo"
 msgstr "Demodan çık"
-
-#: priv/static/index.html
-msgid "Leave empty to ask for a free ride."
-msgstr "Ücretsiz yolculuk istemek için boş bırak."
 
 #: priv/static/app.js
 msgid "Loading older chats…"
@@ -980,6 +976,10 @@ msgstr "Bu başka bir Google hesabı. Kullanmak için önce çıkış yap"
 #: priv/static/index.html
 msgid "The driver sees the addresses before accepting."
 msgstr "Sürücü adresleri kabul etmeden önce görür."
+
+#: priv/static/index.html
+msgid "The driver sees the amount before accepting. Leave empty to ask for a free ride."
+msgstr "Sürücü tutarı kabul etmeden önce görür. Ücretsiz yolculuk istemek için boş bırak."
 
 #: priv/static/index.html
 msgid "The driver sees this before accepting. Put addresses in Pickup and Destination."
@@ -1535,6 +1535,10 @@ msgid "✋ Need a ride"
 msgstr "✋ Araç lazım"
 
 #: priv/static/app.js
+msgid "✋ Ride"
+msgstr "✋ Yolcu ol"
+
+#: priv/static/app.js
 msgid "✋ Someone nearby needs a ride"
 msgstr "✋ Yakınlarda biri araç arıyor"
 
@@ -1627,6 +1631,10 @@ msgid "📍 Picked on the map — change"
 msgstr "📍 Haritada seçildi — değiştir"
 
 #: priv/static/app.js
+msgid "📍 Pin it on the map"
+msgstr "📍 Haritada seç"
+
+#: priv/static/app.js
 msgid "📍 Pin removed — your driver will come to you"
 msgstr "📍 İşaret kaldırıldı, sürücün yanına gelecek"
 
@@ -1661,10 +1669,6 @@ msgstr "📍 Konumun yalnızca yaklaşık. İçerideysen dışarı çık — ya 
 #: priv/static/app.js
 msgid "📩 requested a ride"
 msgstr "📩 yolculuk istedi"
-
-#: priv/static/app.js
-msgid "🚶 Ride"
-msgstr "🚶 Yolcu ol"
 
 #: priv/static/app.js
 msgid "🟢 You're online"

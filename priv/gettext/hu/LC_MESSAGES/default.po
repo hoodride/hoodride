@@ -382,7 +382,7 @@ msgctxt "the word typed to delete the account"
 msgid "DELETE"
 msgstr "TÖRLÉS"
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Decline"
 msgstr "Elutasítás"
 
@@ -547,10 +547,6 @@ msgstr "Mosoda a 3. utcában"
 #: priv/static/app.js
 msgid "Leave demo"
 msgstr "Kilépés a bemutatóból"
-
-#: priv/static/index.html
-msgid "Leave empty to ask for a free ride."
-msgstr "Hagyd üresen, ha ingyenes fuvart kérsz."
 
 #: priv/static/app.js
 msgid "Loading older chats…"
@@ -980,6 +976,10 @@ msgstr "Ez egy másik Google-fiók – a használatához előbb jelentkezz ki"
 #: priv/static/index.html
 msgid "The driver sees the addresses before accepting."
 msgstr "A sofőr elfogadás előtt látja a címeket."
+
+#: priv/static/index.html
+msgid "The driver sees the amount before accepting. Leave empty to ask for a free ride."
+msgstr "A sofőr elfogadás előtt látja az összeget. Hagyd üresen, ha ingyenes fuvart kérsz."
 
 #: priv/static/index.html
 msgid "The driver sees this before accepting. Put addresses in Pickup and Destination."
@@ -1535,6 +1535,10 @@ msgid "✋ Need a ride"
 msgstr "✋ Fuvar kell"
 
 #: priv/static/app.js
+msgid "✋ Ride"
+msgstr "✋ Utazás"
+
+#: priv/static/app.js
 msgid "✋ Someone nearby needs a ride"
 msgstr "✋ Valakinek a közelben fuvar kell"
 
@@ -1627,6 +1631,10 @@ msgid "📍 Picked on the map — change"
 msgstr "📍 Kiválasztva a térképen — módosítás"
 
 #: priv/static/app.js
+msgid "📍 Pin it on the map"
+msgstr "📍 Választás a térképen"
+
+#: priv/static/app.js
 msgid "📍 Pin removed — your driver will come to you"
 msgstr "📍 Jelölő eltávolítva – a sofőröd hozzád jön"
 
@@ -1661,10 +1669,6 @@ msgstr "📍 A helyzeted csak hozzávetőleges. Ha bent vagy, menj ki a szabadba
 #: priv/static/app.js
 msgid "📩 requested a ride"
 msgstr "📩 fuvart kért"
-
-#: priv/static/app.js
-msgid "🚶 Ride"
-msgstr "🚶 Utazás"
 
 #: priv/static/app.js
 msgid "🟢 You're online"

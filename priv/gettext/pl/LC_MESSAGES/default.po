@@ -382,7 +382,7 @@ msgctxt "the word typed to delete the account"
 msgid "DELETE"
 msgstr "USUŃ"
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Decline"
 msgstr "Odrzuć"
 
@@ -547,10 +547,6 @@ msgstr "Pralnia na 3. ulicy"
 #: priv/static/app.js
 msgid "Leave demo"
 msgstr "Zamknij demo"
-
-#: priv/static/index.html
-msgid "Leave empty to ask for a free ride."
-msgstr "Zostaw puste, by poprosić o darmowy przejazd."
 
 #: priv/static/app.js
 msgid "Loading older chats…"
@@ -980,6 +976,10 @@ msgstr "To inne konto Google. Najpierw się wyloguj, żeby go użyć"
 #: priv/static/index.html
 msgid "The driver sees the addresses before accepting."
 msgstr "Kierowca widzi adresy przed przyjęciem."
+
+#: priv/static/index.html
+msgid "The driver sees the amount before accepting. Leave empty to ask for a free ride."
+msgstr "Kierowca widzi kwotę przed przyjęciem. Zostaw puste, by poprosić o darmowy przejazd."
 
 #: priv/static/index.html
 msgid "The driver sees this before accepting. Put addresses in Pickup and Destination."
@@ -1542,6 +1542,10 @@ msgid "✋ Need a ride"
 msgstr "✋ Szukam przejazdu"
 
 #: priv/static/app.js
+msgid "✋ Ride"
+msgstr "✋ Jedź"
+
+#: priv/static/app.js
 msgid "✋ Someone nearby needs a ride"
 msgstr "✋ Ktoś w pobliżu potrzebuje przejazdu"
 
@@ -1634,6 +1638,10 @@ msgid "📍 Picked on the map — change"
 msgstr "📍 Wybrane na mapie — zmień"
 
 #: priv/static/app.js
+msgid "📍 Pin it on the map"
+msgstr "📍 Wybierz na mapie"
+
+#: priv/static/app.js
 msgid "📍 Pin removed — your driver will come to you"
 msgstr "📍 Znacznik usunięty, kierowca przyjedzie do Ciebie"
 
@@ -1668,10 +1676,6 @@ msgstr "📍 Twoja lokalizacja jest tylko przybliżona. Jeśli jesteś w środku
 #: priv/static/app.js
 msgid "📩 requested a ride"
 msgstr "📩 prosi o przejazd"
-
-#: priv/static/app.js
-msgid "🚶 Ride"
-msgstr "🚶 Jedź"
 
 #: priv/static/app.js
 msgid "🟢 You're online"

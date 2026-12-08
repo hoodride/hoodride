@@ -1237,8 +1237,12 @@ async function saveCar(e) {
   // the demo: the same checks, kept on this page only — no account, no server
   if (DEMO) {
     state.myCar = car;
+    const goOnline = $("car-sheet").dataset.goOnline === "1";
     closeCarSheet();
-    return renderCarNote();
+    renderCarNote();
+    // (then payments, then online — as the real app's)
+    if (goOnline && state.mode === "driver" && !state.online && !state.ride) goOnlineWithCar();
+    return;
   }
   $("car-save").disabled = true;
   let res;
@@ -1431,7 +1435,9 @@ async function savePayments(e) {
   if (DEMO) {
     state.myPayments = [...payDraft];
     closePaySheet();
-    return renderPayNote();
+    renderPayNote();
+    if (goOnline && state.mode === "driver" && !state.online && !state.ride) goOnlineWithCar();
+    return;
   }
   $("pay-save").disabled = true;
   let res;
@@ -1563,7 +1569,13 @@ function tripFields(peer, role) {
   // owner 2026-12-06): the words, her pins, and for "Current location"
   // where she was at Send (owner, 2026-12-07: sent with the request, the
   // driver given it only on Accept — Hoodride.RequestDetails)
-  if (state.ride && state.ride.trip) Object.assign(out, HoodTripStore.placesOf(state.ride.trip));
+  if (state.ride && state.ride.trip) {
+    Object.assign(out, HoodTripStore.placesOf(state.ride.trip));
+    // …and its price as the request set it — empty or 0: a free ride
+    // (owner, 2026-12-07)
+    const a = state.ride.trip.amount;
+    out.price = typeof a === "number" && a > 0 ? a : 0;
+  }
   return out;
 }
 function noteTrip(fields) {
@@ -1927,6 +1939,11 @@ function openRequestForm(peer) {
   renderRequestForm();
   renderRecentPlaces();
   showRequestForm();
+  // (a fresh form at its top: left scrolled down, the next opened there —
+  // Pickup and Destination out of sight. Back from the place picker keeps
+  // her place: not this path — round CD review, 2026-12-08)
+  $("req-body").scrollTop = 0;
+  $("req-sheet").scrollTop = 0;
 }
 // her recent places under each box (step 4, owner 2026-12-06): from her
 // rides as a rider (HoodTripStore.recentPlaces), newest first, three
@@ -1971,7 +1988,30 @@ function useRecentPlace(which, p) {
   $("req-error").classList.add("hidden");
   renderRequestForm();
 }
+// the amount box's currency symbol, on the side the currency writes it
+// ("$ 10", "10 kr") — the money-field standard: beside the box, never in
+// it; and a grey 0, in the language's own digits — empty is a free ride
+// (owner, 2026-12-07)
+function moneyBox() {
+  const lang = HoodI18n.lang();
+  let pre = CURRENCY;
+  let post = "";
+  try {
+    const parts = new Intl.NumberFormat(lang, { style: "currency", currency: CURRENCY }).formatToParts(1);
+    const cur = parts.findIndex((x) => x.type === "currency");
+    const num = parts.findIndex((x) => x.type === "integer");
+    if (cur >= 0) [pre, post] = cur < num ? [parts[cur].value, ""] : ["", parts[cur].value];
+  } catch (_) {}
+  $("req-cur-pre").textContent = pre;
+  $("req-cur-post").textContent = post;
+  let zero = "0";
+  try {
+    zero = new Intl.NumberFormat(lang).format(0);
+  } catch (_) {}
+  $("req-amount").placeholder = zero;
+}
 function showRequestForm() {
+  moneyBox();
   hideSharePrompt();
   $("req-backdrop").classList.remove("hidden");
   $("req-sheet").classList.remove("hidden");
@@ -1999,7 +2039,14 @@ function closeRequestForm(e) {
 function renderRequestForm() {
   syncReqGps();
   if (!reqForm) return;
-  setIconText($("req-pickup-pin"), reqForm.pickup ? t("📍 Picked on the map — change") : t("📍 Current location — change"));
+  // (words typed, no pin: not "Current location" — her point isn't sent,
+  // the words are the pickup: it offers the pin; emptied, "Current
+  // location" again — round CB review, owner 2026-12-08)
+  const typedPickup = !!$("req-pickup-text").value.trim();
+  setIconText(
+    $("req-pickup-pin"),
+    reqForm.pickup ? t("📍 Picked on the map — change") : typedPickup ? t("📍 Pin it on the map") : t("📍 Current location — change")
+  );
   setIconText($("req-dest-pin"), reqForm.dest ? t("🏁 Picked on the map — change") : t("🏁 Pick on the map"));
   $("req-pickup-clear").classList.toggle("hidden", !reqForm.pickup);
   $("req-dest-clear").classList.toggle("hidden", !reqForm.dest);
@@ -2103,7 +2150,9 @@ function armPick(which) {
   // app's placeholder, New York: a rider in Berlin landed on Manhattan at
   // street level, round E3 review, 2026-12-05)
   const at = (reqForm && reqForm[which]) || (DEMO ? state.me : loc.best) || map.getCenter();
-  map.easeTo({ center: [at.lng, at.lat], zoom: Math.max(map.getZoom(), PIN_ZOOM) });
+  // (at once — no zoom animation every time it opens: it jumps back out the
+  // same way; owner, 2026-12-07)
+  map.jumpTo({ center: [at.lng, at.lat], zoom: Math.max(map.getZoom(), PIN_ZOOM) });
   syncPickUi();
   setBanner(contextBanner());
 }
@@ -2215,9 +2264,18 @@ function readRequestForm() {
     // (GPS finding her: Send waits for the first live reading — waitForReqFix)
     return { wait: true };
   }
+  // (an address typed, no pin: the words ARE the pickup — her exact point
+  // isn't sent: Trips' "Open in maps" went where her phone was, not where
+  // she asked to be met. Only her block, as the driver has before Accept.
+  // A pin wins over words; the box empty: "Current location", her point —
+  // owner, 2026-12-08)
+  const typedPickup = !reqForm.pickup && !!$("req-pickup-text").value.trim();
   const pickup = reqForm.pickup
     ? { ...reqForm.pickup, chosen: true }
-    : ((b) => ({ lat: here.lat, lng: here.lng, spot: b.spot, chosen: false, live: true, area: { lat: b.lat, lng: b.lng } }))(blockPlace(here));
+    : ((b) =>
+        typedPickup
+          ? { lat: b.lat, lng: b.lng, spot: b.spot, chosen: false, live: false, area: { lat: b.lat, lng: b.lng } }
+          : { lat: here.lat, lng: here.lng, spot: b.spot, chosen: false, live: true, area: { lat: b.lat, lng: b.lng } })(blockPlace(here));
   if (!pickup) return { error: t("Set where to pick you up — tap 📍 and pick it on the map") };
   const destText = $("req-dest-text").value.trim();
   // (the address is required; the pin adds the length — owner, 2026-12-04)
@@ -2391,6 +2449,9 @@ function tripRow(tr) {
   // (a pin, or where she was at Send for "Current location"), else a
   // search for the words
   for (const [label, p] of [[t("Pickup"), tr.pickup], [t("Destination"), tr.dest]]) if (p) text.append(tripPlaceRow(label, p));
+  // the ride's price — just the price, as the driver saw it before
+  // accepting (owner, 2026-12-07); an older trip, none kept: no line
+  if (tr.price != null) text.append(tripLine("trip-price", amountText(tr.price)));
   const actions = phoneActions(tr.phone);
   if (actions) text.append(actions);
   else text.append(tripLine("trip-nophone muted", t("No phone number")));
@@ -2534,6 +2595,33 @@ function wroteAfterAsking(peer) {
     }
   return n;
 }
+// …of those, the ones still UNREAD — the number on a request's 💬 Chat, as
+// the chat button's own count: read anywhere (the map's chat, the list,
+// her row), it goes; it stayed "Chat (1)" for a message already read
+// (owner, 2026-12-07). The chat's unread counts this phone's own lines too
+// ("📩 requested a ride", "(request withdrawn)"): never hers
+function unreadAfterAsking(peer) {
+  const c = chats.get(peer);
+  if (!c || !c.unread) return 0;
+  // (the app's lines counted as unread by the chat's own rule: a line put
+  // back by a reload and already seen isn't — it took one off hers: round
+  // CA review, 2026-12-07. The demo's messages have no ids, hers too: there
+  // only the app's own lines by their words — round CD review, 2026-12-08)
+  const notes = DEMO ? demoUnreadNotes(c) : unreadNotes(c, state.realUser ? readMarkOf(peer, c) : null);
+  return Math.min(wroteAfterAsking(peer), Math.max(0, c.unread - notes));
+}
+function demoUnreadNotes(c) {
+  const own = [t("📩 requested a ride"), t("(request withdrawn)")];
+  let seen = 0;
+  let notes = 0;
+  for (let i = c.msgs.length - 1; i >= 0 && seen < c.unread; i--) {
+    const m = c.msgs[i];
+    if (m.mine) continue;
+    seen++;
+    if (m.id == null && own.includes(m.text)) notes++;
+  }
+  return notes;
+}
 function requestsSheetOpen() {
   return !$("requests-sheet").classList.contains("hidden");
 }
@@ -2554,6 +2642,35 @@ function requestRow(peer) {
   text.className = "trip-text";
   const name = document.createElement("strong");
   name.dir = "auto";
+  // (owner, 2026-12-07) Decline in the list — small and quiet at the row's
+  // top right, far from Accept at the bottom: a slip never declines
+  const head = document.createElement("div");
+  head.className = "req-row-head";
+  const decline = document.createElement("button");
+  decline.type = "button";
+  decline.className = "btn btn-small btn-quiet req-row-decline";
+  decline.textContent = t("Decline");
+  const say = (text) => {
+    $("requests-error").textContent = text;
+    // (put up while offline: it clears itself once back — a refusal while
+    // online stays till the next tap: round CE review, 2026-12-08)
+    $("requests-error").dataset.offline = liveNow() ? "" : "1";
+    $("requests-error").classList.remove("hidden");
+  };
+  decline.addEventListener("click", () => {
+    $("requests-error").classList.add("hidden");
+    // (the request declined — a newer one of hers come before the answer
+    // is not it: round CA review, 2026-12-07)
+    const req = peer.pendingReq;
+    declineRequest(peer, {
+      say: (text) => text !== t("Request declined") && say(text),
+      declined: () => {
+        if (peer.pendingReq === req && peer.pending !== true) peer.declinedHere = req ?? true;
+        row.update();
+      },
+    });
+  });
+  head.append(name, decline);
   const info = document.createElement("div");
   info.className = "req-row-info";
   const buttons = document.createElement("div");
@@ -2574,6 +2691,7 @@ function requestRow(peer) {
     // behind the sheet, the tap did nothing visible: round R4 review)
     if (!DEMO && !liveNow()) {
       $("requests-error").textContent = CANT_REACH();
+      $("requests-error").dataset.offline = liveNow() ? "" : "1";
       $("requests-error").classList.remove("hidden");
       return;
     }
@@ -2583,7 +2701,7 @@ function requestRow(peer) {
     rideAction(null, peer);
   });
   buttons.append(chat, accept);
-  text.append(name, info, buttons);
+  text.append(head, info, buttons);
   row.append(img, text);
   row.update = () => {
     const d = peer.reqDetails || {};
@@ -2609,7 +2727,7 @@ function requestRow(peer) {
       info.dataset.said = said;
       info.replaceChildren(...lines);
     }
-    const after = wroteAfterAsking(peer);
+    const after = unreadAfterAsking(peer);
     const chatLabel = after ? t("💬 Chat ({count})", { count: after }) : t("💬 Chat");
     if (chat.dataset.label !== chatLabel) {
       chat.dataset.label = chatLabel;
@@ -2617,10 +2735,16 @@ function requestRow(peer) {
     }
     // ended while the list is open: it stays where it was, greyed — the
     // rows below never slide up under a thumb (review, 2026-12-04)
-    const ended = peer.pending !== true;
+    // (a Decline on its way: as it was, both buttons off — round CA)
+    const declining = peer.pending !== true && !!peer.declining;
+    const ended = peer.pending !== true && !declining;
     row.classList.toggle("req-row-ended", ended);
-    accept.textContent = ended ? t("Request ended") : t("Accept ride");
-    accept.disabled = ended || !state.online || !!state.ride || !!rideActionInFlight;
+    // (declined here: said so, in place — owner, 2026-12-07)
+    accept.textContent = ended ? (peer.declinedHere != null ? t("Request declined") : t("Request ended")) : t("Accept ride");
+    // (gone, its room kept: the rows below never slide up — round CB)
+    decline.classList.toggle("req-row-gone", ended || !!rideActionInFlight);
+    decline.disabled = declining;
+    accept.disabled = ended || declining || !state.online || !!state.ride || !!rideActionInFlight;
   };
   row.update();
   return row;
@@ -3292,6 +3416,9 @@ async function connectSocket() {
     // review, 2026-11-24)
     const known = peer.pending === true && typeof req === "number" && peer.pendingReq === req;
     peer.pending = true;
+    // (a new request: not "declined here" — that was the last one)
+    peer.declinedHere = null;
+    peer.declining = false;
     // which request: a Decline names it, so a late one never ends a newer
     // request from the same rider (Requests.decline/3; 2026-11-22)
     peer.pendingReq = typeof req === "number" ? req : null;
@@ -3952,6 +4079,8 @@ function hydrate(st) {
     // picked doesn't age (review, 2026-12-04: hours old read as just now)
     rememberPickup(peer, r.details, r.spot);
     peer.pending = true;
+    peer.declinedHere = null;
+    peer.declining = false;
     peer.pendingReq = typeof r.req === "number" ? r.req : null;
     peer.reqAt = typeof r.ts === "number" ? HoodChatList.localAt(r.ts, chatSkew) : Date.now();
     // a pending request implies a driver context
@@ -8462,39 +8591,61 @@ function materializeRiderMarker(peer) {
 // review, 2026-12-07). Offline: refused, as Accept and Cancel are; said
 // done only once the server says so; refused or unanswered: said, and the
 // state asked again (the request back if it stands)
-$("btn-decline").addEventListener("click", () => {
-  const peer = state.chatPeer;
+// One Decline for the chat and the Requests list (owner, 2026-12-07: the
+// list's own, at a row's top right). `say`: where it's told — the banner,
+// or the list's own line (the banner is behind the sheet). `declined`: the
+// server said it WAS
+function declineRequest(peer, { say = transientBanner, declined = () => {} } = {}) {
   // (an Accept on its way: not both — round BG review, 2026-12-07)
-  if (!peer || rideActionInFlight) return;
-  if (!DEMO && !liveNow()) return transientBanner(CANT_REACH());
+  if (!peer || rideActionInFlight || peer.pending !== true) return;
+  if (!DEMO && !liveNow()) return say(CANT_REACH());
   peer.pending = false;
   if (DEMO) {
-    transientBanner(t("Request declined"));
+    say(t("Request declined"));
+    declined();
     scheduleIncomingRequest();
   } else {
     // the request it saw (none known: whichever of theirs stands)
     const req = peer.pendingReq;
+    // on its way: the Requests list shows it as it was, its buttons off —
+    // never "Request ended" before the server says (a weak signal: up to
+    // the push's timeout — round CA review, 2026-12-07)
+    peer.declining = true;
     userChannel
       .push("decline_request", typeof req === "number" ? { rider_id: peer.id, req } : { rider_id: peer.id })
       // (said only when it WAS: gone already — her cancel, a ride started,
       // a newer request of hers — "done: false", nothing said: round BG)
       .receive("ok", (resp) => {
-        if (!(resp && resp.done === false)) transientBanner(t("Request declined"));
+        peer.declining = false;
+        if (resp && resp.done === false) return refreshControls();
+        // (declined: this request no longer waits — a reconnect's state,
+        // read before the server had the Decline, had put it back: Accept
+        // stayed offered on it — round CB review, 2026-12-08)
+        if (peer.pendingReq === req) peer.pending = false;
+        say(t("Request declined"));
+        declined();
+        refreshControls();
       })
       .receive("error", (e) => {
-        transientBanner(e && e.reason === "rate_limited" ? t("⏳ Slow down a sec") : CANT_REACH());
+        // (refused: her request still stands — back, as on a timeout)
+        peer.declining = false;
+        if (peer.pendingReq === req) peer.pending = true;
+        say(e && e.reason === "rate_limited" ? t("⏳ Slow down a sec") : CANT_REACH());
+        refreshControls();
         softReload();
       })
       // (unanswered: the request back on his screen while the state is
       // asked again — it may well stand: round BG4 review)
       .receive("timeout", () => {
+        peer.declining = false;
         if (peer.pendingReq === req) peer.pending = true;
         refreshControls();
         softReload();
       });
   }
   refreshControls();
-});
+}
+$("btn-decline").addEventListener("click", () => declineRequest(state.chatPeer));
 
 $("btn-endride").addEventListener("click", endRide);
 // (another driver's chat: "Cancel request to {name}" — shown only while
@@ -9221,7 +9372,9 @@ $("btn-online").addEventListener("click", () => {
   // the tap is the intent: online now with a good live reading, otherwise
   // on the first good one — a car must be in its block (a second tap
   // cancels the wait; going off never waits)
-  if (DEMO) setOnline(!state.online);
+  // (the demo: the real app's way — no car yet, asked for it, then how
+  // riders can pay; it went online without — owner, 2026-12-08)
+  if (DEMO) state.online ? setOnline(false) : goOnlineWithCar();
   else if (!liveNow() && !loc.pending.online) transientBanner(CANT_REACH());
   else if (state.online || loc.pending.online) locTap("online"); // off, or cancel the wait
   else goOnlineWithCar();
@@ -9231,12 +9384,17 @@ $("btn-online").addEventListener("click", () => {
 // car"). Usually already known (read when you became a driver), so the tap
 // goes straight on; otherwise asked once.
 async function goOnlineWithCar() {
-  if ((state.myCar === undefined || state.myPayments === undefined) && !(await loadMyCar()))
+  // (the demo's: on this page only — none yet until it's set)
+  if (DEMO) {
+    if (state.myCar === undefined) state.myCar = null;
+    if (state.myPayments === undefined) state.myPayments = [];
+  } else if ((state.myCar === undefined || state.myPayments === undefined) && !(await loadMyCar()))
     return transientBanner(t("Couldn't reach Hood Ride — try again"));
   if (!state.myCar) return openCarSheet({ goOnline: true });
   // …and how riders can pay (owner, 2026-12-02: as the car), after it
   if (!(state.myPayments && state.myPayments.length)) return openPaySheet({ goOnline: true });
-  locTap("online");
+  if (DEMO) setOnline(true);
+  else locTap("online");
 }
 
 function setOnline(on) {
@@ -9353,18 +9511,6 @@ function scheduleIncomingRequest() {
     const angle = Math.random() * Math.PI * 2;
     const dist = 500 + Math.random() * 800;
     const pos = offsetPos(state.me, Math.cos(angle) * dist, Math.sin(angle) * dist);
-    // (her request's details, as a real one comes — owner, 2026-12-04: the
-    // typed addresses, areas and a length before you accept; the exact
-    // points with the ride)
-    const dest = offsetPos(pos, 2400, -1800);
-    const trip = {
-      pickup: { lat: pos.lat, lng: pos.lng, chosen: true },
-      dest: { lat: dest.lat, lng: dest.lng },
-      pickup_text: t("Laundromat on 3rd"),
-      dest_text: t("Riverside Mall"),
-      note: t("1 bag of laundry"),
-      amount: 8,
-    };
     const rider = {
       ...REQUEST_RIDER,
       kind: "rider",
@@ -9373,16 +9519,8 @@ function scheduleIncomingRequest() {
       pos,
       photo: HoodAvatar.url(REQUEST_RIDER.name),
       visible: false,
-      demoTrip: trip,
-      reqDetails: {
-        pickup_spot: reqPlace(pos.lat, pos.lng).spot,
-        dest_spot: reqPlace(dest.lat, dest.lng).spot,
-        trip_m: Math.round(metersBetween(pos, dest) / 100) * 100,
-        pickup_text: trip.pickup_text,
-        dest_text: trip.dest_text,
-        note: trip.note,
-        amount: trip.amount,
-      },
+      // (her pickup picked on the map, with its words)
+      ...demoRequest(pos, t("Laundromat on 3rd")),
     };
     demoAsk(rider);
     demoSayLater(rider, t("hey! I'm at the laundromat on 3rd, can you grab me? 🙏"));
@@ -9395,8 +9533,41 @@ function scheduleIncomingRequest() {
 // Accept, the 📋 count, her trip in the list showed with none: rounds
 // V4/W2 review, 2026-12-05 — the simple shape after the split one kept
 // breaking)
+// A pretend request's details, as a real one comes (owner, 2026-12-04: the
+// typed addresses, areas and a length before you accept; the exact points
+// with the ride) — every pretend rider's alike: the one who asks by herself
+// and one you wrote to (theirs came with none — owner, 2026-12-08). Words
+// for the pickup: picked on the map; none: "Current location", where she is
+function demoRequest(pos, pickupText = null) {
+  const dest = offsetPos(pos, 2400, -1800);
+  const trip = {
+    pickup: pickupText ? { lat: pos.lat, lng: pos.lng, chosen: true } : { lat: pos.lat, lng: pos.lng, chosen: false, live: true },
+    dest: { lat: dest.lat, lng: dest.lng },
+    pickup_text: pickupText,
+    dest_text: t("Riverside Mall"),
+    note: t("1 bag of laundry"),
+    amount: 8,
+  };
+  return {
+    demoTrip: trip,
+    reqDetails: {
+      pickup_spot: reqPlace(pos.lat, pos.lng).spot,
+      dest_spot: reqPlace(dest.lat, dest.lng).spot,
+      trip_m: Math.round(metersBetween(pos, dest) / 100) * 100,
+      pickup_text: trip.pickup_text,
+      dest_text: trip.dest_text,
+      note: trip.note,
+      amount: trip.amount,
+    },
+  };
+}
 function demoAsk(rider) {
+  // (from where she really is — the ✋'s exactPos; her marker is her
+  // block's middle: round CB review, 2026-12-08)
+  if (!rider.reqDetails) Object.assign(rider, demoRequest(rider.exactPos || rider.pos || state.me));
   rider.pending = true;
+  // (asked again: not the one declined before — round CA review)
+  rider.declinedHere = null;
   rider.reqAt = Date.now();
   receiveMsg(rider, t("📩 requested a ride"));
   refreshControls();
@@ -9420,6 +9591,45 @@ function demoTripPin() {
   if (p && p.chosen) applyRemotePin({ lat: p.lat, lng: p.lng });
 }
 
+// ===== "More below" (owner, 2026-12-07) =====
+// A soft shadow along a scroll area's bottom edge while there's more to
+// scroll to — phones hide their scrollbars, and iPhones won't show them
+// (Chrome's scrollability hints: a shadow for forms, only while content
+// lies beyond the edge; styles.css .more-below). Kept true as it scrolls,
+// resizes (a sheet opened, a phone turned) and as its content changes. An
+// open conversation has its ↓ instead (CSS); everything that fits: none
+const MORE_BELOW_PX = 2;
+function watchMoreBelow(el) {
+  if (!el) return;
+  const sync = () => el.classList.toggle("more-below", el.scrollHeight - el.scrollTop - el.clientHeight > MORE_BELOW_PX);
+  el.addEventListener("scroll", sync, { passive: true });
+  if (typeof ResizeObserver === "function") new ResizeObserver(sync).observe(el);
+  // (…and a row shown or hidden by its class only: the box's size the same
+  // — round CB review, 2026-12-08. The same class set again is no change:
+  // its own toggle can't loop)
+  new MutationObserver(sync).observe(el, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["class"] });
+  sync();
+}
+for (const id of [
+  // (the whole form too: on a very short screen it scrolls as one — round
+  // CD review, 2026-12-08)
+  "req-sheet",
+  "req-body",
+  "requests-list",
+  "trips-list",
+  "blocked-list",
+  "lang-list",
+  "pile-list",
+  "chat-messages",
+  "settings-sheet",
+  "car-sheet",
+  "pay-sheet",
+  "phone-sheet",
+  "phoneask-sheet",
+])
+  watchMoreBelow($(id));
+watchMoreBelow(document.querySelector("#peer-card .peer-info"));
+
 // ===== Navigate (driver) =====
 // a real link: this fills in where and how, then the browser follows it as
 // the driver's own tap — on a phone the Google Maps app takes it, with no
@@ -9431,10 +9641,11 @@ $("btn-navigate").addEventListener("click", (e) => {
   // (after "I'm here": the destination — a pin, or a typed address the map
   // app searches)
   // (no pin, no live position yet — her phone locked: where she was at
-  // Send, the "Current location" point given on Accept; before the words
-  // she typed, which beside "Current location" mostly say where she is —
-  // a search could find another place of that name. Owner, 2026-12-07,
-  // round AX4)
+  // Send, the "Current location" point given on Accept — sent only when
+  // her pickup box was empty: words typed are the pickup — only her
+  // block's middle comes (live: false, not used here), and her words are
+  // searched (owner, 2026-12-08). Owner,
+  // 2026-12-07, round AX4)
   const sent =
     state.ride && state.ride.status !== "arrived" && !HoodRidePos.navTarget(state.ride.peer)
       ? HoodRidePos.sentPoint(state.ride.trip)
@@ -9722,7 +9933,10 @@ $("btn-mode").addEventListener("click", () => {
 function refreshControls() {
   // (back online: the Requests list's "Can't reach" goes — it stayed until
   // the list was opened again: round S4 review, 2026-12-05)
-  if (liveNow()) $("requests-error").classList.add("hidden");
+  // (only one put up while offline: a refusal while online stays till the
+  // next tap — the next location reading hid it within a second: rounds
+  // CA/CE review, 2026-12-07/08)
+  if (liveNow() && $("requests-error").dataset.offline === "1") $("requests-error").classList.add("hidden");
   // a request's start or end changes what the chat measures to — her pickup
   // while it waits, her own block after: redrawn with the controls, not at
   // the next 30 s tick (round AA2 review, 2026-12-06)
@@ -9753,7 +9967,9 @@ function refreshControls() {
   const requested = state.ride && state.ride.status === "requested";
   const chatOpen = !$("chat").classList.contains("hidden");
 
-  setIconText($("btn-mode"), rider ? CAR + t("Drive") : t("🚶 Ride"));
+  // (✋ — riding, as her "✋ Need a ride": the app's own picture, not a 🚶
+  // each phone draws its own way — owner, 2026-12-08)
+  setIconText($("btn-mode"), rider ? CAR + t("Drive") : t("✋ Ride"));
   $("btn-mode").disabled = !!state.ride;
 
   toggle("btn-hand", rider && !inRide && !requested);

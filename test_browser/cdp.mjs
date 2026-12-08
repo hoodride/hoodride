@@ -344,6 +344,26 @@ function page(cdp, sessionId, name, browserContextId) {
       await send("Page.navigate", { url });
       await p.waitForLoad(before);
       await p.phoneAsked();
+      if (!p.demoAsksCar) await p.demoCar();
+    },
+    // the demo asks for a car and payments at the first Go online, as the
+    // real app does (owner, 2026-12-08) — set already for the journeys
+    // looking at something else, as the real test drivers' are; a journey
+    // testing the asks sets demoAsksCar. Kept on the page: set at every load
+    async demoCar() {
+      await p
+        .eval(`(() => {
+          if (typeof DEMO === "undefined" || !DEMO || typeof state === "undefined" || state.myCar) return true;
+          state.myCar = HoodCar.tidy({ color: "Gray", make: "Honda", model: "Civic" });
+          // (picked as a driver picks it: the offered word, in the page's
+          // language — a tag shows as written: "Cash" read as English left
+          // in a made-up language, the languages journey)
+          state.myPayments = [PAY_WORDS.Cash()];
+          if (typeof renderCarNote === "function") renderCarNote();
+          if (typeof renderPayNote === "function") renderPayNote();
+          return true;
+        })()`)
+        .catch(() => {});
     },
     // a driver's one-time "Add your phone number?" (owner, 2026-12-03) is
     // answered already for every test person — it pops up at the first Go
@@ -579,6 +599,7 @@ function page(cdp, sessionId, name, browserContextId) {
       await send("Page.reload", {});
       await p.waitForLoad(before);
       await p.phoneAsked();
+      if (!p.demoAsksCar) await p.demoCar();
     },
     async waitForLoad(before) {
       const until = Date.now() + 15000;

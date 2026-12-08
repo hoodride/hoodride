@@ -382,7 +382,7 @@ msgctxt "the word typed to delete the account"
 msgid "DELETE"
 msgstr "SUPRIMEIX"
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Decline"
 msgstr "Rebutja"
 
@@ -547,10 +547,6 @@ msgstr "La bugaderia del carrer 3"
 #: priv/static/app.js
 msgid "Leave demo"
 msgstr "Surt de la demo"
-
-#: priv/static/index.html
-msgid "Leave empty to ask for a free ride."
-msgstr "Deixa-ho buit per demanar un viatge gratuït."
 
 #: priv/static/app.js
 msgid "Loading older chats…"
@@ -980,6 +976,10 @@ msgstr "Aquest és un altre compte de Google. Tanca la sessió primer per fer-lo
 #: priv/static/index.html
 msgid "The driver sees the addresses before accepting."
 msgstr "El conductor veu les adreces abans d'acceptar."
+
+#: priv/static/index.html
+msgid "The driver sees the amount before accepting. Leave empty to ask for a free ride."
+msgstr "El conductor veu l'import abans d'acceptar. Deixa-ho buit per demanar un viatge gratuït."
 
 #: priv/static/index.html
 msgid "The driver sees this before accepting. Put addresses in Pickup and Destination."
@@ -1542,6 +1542,10 @@ msgid "✋ Need a ride"
 msgstr "✋ Necessito un viatge"
 
 #: priv/static/app.js
+msgid "✋ Ride"
+msgstr "✋ Viatja"
+
+#: priv/static/app.js
 msgid "✋ Someone nearby needs a ride"
 msgstr "✋ Algú a prop necessita un viatge"
 
@@ -1634,6 +1638,10 @@ msgid "📍 Picked on the map — change"
 msgstr "📍 Triat al mapa — canvia"
 
 #: priv/static/app.js
+msgid "📍 Pin it on the map"
+msgstr "📍 Tria-ho al mapa"
+
+#: priv/static/app.js
 msgid "📍 Pin removed — your driver will come to you"
 msgstr "📍 Marcador eliminat: el teu conductor vindrà on ets"
 
@@ -1668,10 +1676,6 @@ msgstr "📍 La teva ubicació només és aproximada. Si ets a dins, surt a fora
 #: priv/static/app.js
 msgid "📩 requested a ride"
 msgstr "📩 ha demanat un viatge"
-
-#: priv/static/app.js
-msgid "🚶 Ride"
-msgstr "🚶 Viatja"
 
 #: priv/static/app.js
 msgid "🟢 You're online"

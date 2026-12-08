@@ -82,7 +82,7 @@ test("a trip: written at the ride's start, filled in later — its time stays th
   S.update(s, 1, ride(1), { name: "Dee", car: "Blue Honda Civic", payments: ["Cash", "Venmo"] }, 5000);
   S.update(s, 1, ride(1), { phone: "+1 555 010 2000" }, 9000);
   assert.deepEqual(S.read(s, 1), [
-    { ride: "r1", at: 1000, role: "rider", peer: 2, name: "Dee", photo: null, car: "Blue Honda Civic", payments: ["Cash", "Venmo"], phone: "+1 555 010 2000", pickup: null, dest: null },
+    { ride: "r1", at: 1000, role: "rider", peer: 2, name: "Dee", photo: null, car: "Blue Honda Civic", payments: ["Cash", "Venmo"], phone: "+1 555 010 2000", pickup: null, dest: null, price: null },
   ]);
 });
 
@@ -250,4 +250,22 @@ test("a kept point: never wiped by a later write", () => {
   assert.deepEqual(S.read(s, 1)[0].pickup, { text: "", lat: 40.7512, lng: -73.9877, pin: false }, "the trip written again: the point stays");
   S.update(s, 1, ride(1), { pickup: { text: "side door", lat: null, lng: null, pin: false } }, 6000);
   assert.deepEqual(S.read(s, 1)[0].pickup, { text: "side door", lat: 40.7512, lng: -73.9877, pin: false }, "words added: the point stays");
+});
+
+// the ride's price (owner, 2026-12-07): kept by both phones as the request
+// set it — a number, 0 a free ride; an older trip (none kept): no line
+test("the ride's price: kept, never wiped by a later write; none on an older trip", () => {
+  const s = memory();
+  S.update(s, 1, ride(1), { role: "rider", peer: 2, price: 10 }, 1000);
+  assert.equal(S.read(s, 1)[0].price, 10);
+  S.update(s, 1, ride(1), { name: "Dan" }, 2000);
+  assert.equal(S.read(s, 1)[0].price, 10, "written again without it: kept");
+  S.update(s, 1, ride(2), { role: "driver", peer: 3, price: 0 }, 3000);
+  assert.equal(S.read(s, 1).find((x) => x.ride === ride(2)).price, 0, "a free ride: 0");
+  S.update(s, 1, ride(3), { role: "rider", peer: 4 }, 4000);
+  assert.equal(S.read(s, 1).find((x) => x.ride === ride(3)).price, null, "an older trip: none");
+  for (const bad of [-1, "10", NaN, Infinity, 1e9]) {
+    S.update(s, 1, ride(4), { role: "rider", peer: 5, price: bad }, 5000);
+    assert.equal(S.read(s, 1).find((x) => x.ride === ride(4)).price, null, String(bad));
+  }
 });

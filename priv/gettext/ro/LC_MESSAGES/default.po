@@ -382,7 +382,7 @@ msgctxt "the word typed to delete the account"
 msgid "DELETE"
 msgstr "ȘTERGE"
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Decline"
 msgstr "Refuză"
 
@@ -547,10 +547,6 @@ msgstr "Spălătoria de pe strada 3"
 #: priv/static/app.js
 msgid "Leave demo"
 msgstr "Ieși din demo"
-
-#: priv/static/index.html
-msgid "Leave empty to ask for a free ride."
-msgstr "Lasă gol ca să ceri o cursă gratuită."
 
 #: priv/static/app.js
 msgid "Loading older chats…"
@@ -980,6 +976,10 @@ msgstr "Acesta e alt cont Google – deconectează-te întâi ca să-l foloseșt
 #: priv/static/index.html
 msgid "The driver sees the addresses before accepting."
 msgstr "Șoferul vede adresele înainte să accepte."
+
+#: priv/static/index.html
+msgid "The driver sees the amount before accepting. Leave empty to ask for a free ride."
+msgstr "Șoferul vede suma înainte să accepte. Lasă gol ca să ceri o cursă gratuită."
 
 #: priv/static/index.html
 msgid "The driver sees this before accepting. Put addresses in Pickup and Destination."
@@ -1542,6 +1542,10 @@ msgid "✋ Need a ride"
 msgstr "✋ Am nevoie de o cursă"
 
 #: priv/static/app.js
+msgid "✋ Ride"
+msgstr "✋ Călătoresc"
+
+#: priv/static/app.js
 msgid "✋ Someone nearby needs a ride"
 msgstr "✋ Cineva din apropiere are nevoie de o cursă"
 
@@ -1634,6 +1638,10 @@ msgid "📍 Picked on the map — change"
 msgstr "📍 Ales pe hartă — schimbă"
 
 #: priv/static/app.js
+msgid "📍 Pin it on the map"
+msgstr "📍 Alege pe hartă"
+
+#: priv/static/app.js
 msgid "📍 Pin removed — your driver will come to you"
 msgstr "📍 Marcaj eliminat – șoferul vine până la tine"
 
@@ -1668,10 +1676,6 @@ msgstr "📍 Locația ta e doar aproximativă. Dacă ești înăuntru, ieși afa
 #: priv/static/app.js
 msgid "📩 requested a ride"
 msgstr "📩 a cerut o cursă"
-
-#: priv/static/app.js
-msgid "🚶 Ride"
-msgstr "🚶 Călătoresc"
 
 #: priv/static/app.js
 msgid "🟢 You're online"

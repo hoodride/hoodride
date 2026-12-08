@@ -382,7 +382,7 @@ msgctxt "the word typed to delete the account"
 msgid "DELETE"
 msgstr "حذف"
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Decline"
 msgstr "رد کردن"
 
@@ -547,10 +547,6 @@ msgstr "خشکشویی خیابان سوم"
 #: priv/static/app.js
 msgid "Leave demo"
 msgstr "خروج از دمو"
-
-#: priv/static/index.html
-msgid "Leave empty to ask for a free ride."
-msgstr "برای درخواست سفر رایگان خالی بگذارید."
 
 #: priv/static/app.js
 msgid "Loading older chats…"
@@ -980,6 +976,10 @@ msgstr "این یک حساب Google دیگر است — برای استفاده 
 #: priv/static/index.html
 msgid "The driver sees the addresses before accepting."
 msgstr "راننده پیش از پذیرفتن نشانی‌ها را می‌بیند."
+
+#: priv/static/index.html
+msgid "The driver sees the amount before accepting. Leave empty to ask for a free ride."
+msgstr "راننده پیش از پذیرفتن مبلغ را می‌بیند. برای درخواست سفر رایگان خالی بگذارید."
 
 #: priv/static/index.html
 msgid "The driver sees this before accepting. Put addresses in Pickup and Destination."
@@ -1535,6 +1535,10 @@ msgid "✋ Need a ride"
 msgstr "✋ سفر می‌خواهم"
 
 #: priv/static/app.js
+msgid "✋ Ride"
+msgstr "✋ مسافر"
+
+#: priv/static/app.js
 msgid "✋ Someone nearby needs a ride"
 msgstr "✋ کسی در نزدیکی سفر می‌خواهد"
 
@@ -1627,6 +1631,10 @@ msgid "📍 Picked on the map — change"
 msgstr "📍 روی نقشه انتخاب شد — تغییر"
 
 #: priv/static/app.js
+msgid "📍 Pin it on the map"
+msgstr "📍 انتخاب روی نقشه"
+
+#: priv/static/app.js
 msgid "📍 Pin removed — your driver will come to you"
 msgstr "📍 پین حذف شد — راننده‌تان پیش شما می‌آید"
 
@@ -1661,10 +1669,6 @@ msgstr "📍 موقعیت شما فقط تقریبی است. اگر داخل س�
 #: priv/static/app.js
 msgid "📩 requested a ride"
 msgstr "📩 درخواست سفر داد"
-
-#: priv/static/app.js
-msgid "🚶 Ride"
-msgstr "🚶 مسافر"
 
 #: priv/static/app.js
 msgid "🟢 You're online"

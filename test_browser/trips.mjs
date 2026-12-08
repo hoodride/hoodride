@@ -49,6 +49,7 @@ async function trips(p) {
     number: (r.querySelector(".trip-call span") || {}).textContent || null,
     sms: (r.querySelector(".trip-sms") || {}).href || null,
     copy: !!r.querySelector(".trip-copy-phone"),
+    price: (r.querySelector(".trip-price") || {}).textContent || null,
   }))`);
   await p.click("trips-close");
   return rows;
@@ -109,6 +110,8 @@ await journey("trips: your number to your ride partner, kept in their Trips unti
   check(riaTrips.length === 1 && riaTrips[0].name === "BT-Dan" && riaTrips[0].when.startsWith("You rode · "), "Ria: one trip, she rode with Dan", riaTrips);
   check(riaTrips[0].car && riaTrips[0].car.includes("Civic") && riaTrips[0].pay === "Cash", "Dan's car and how he takes payment", riaTrips);
   check(riaTrips[0].number === null && riaTrips[0].sms === null && !riaTrips[0].copy, "no number: Dan didn't add one — nothing to call, text or copy", riaTrips);
+  // (owner, 2026-12-07) the ride's price on both phones — hers was empty: free
+  check(danTrips[0].price === "Free ride" && riaTrips[0].price === "Free ride", "the price on both: a free ride", [danTrips[0].price, riaTrips[0].price]);
   // (owner, 2026-12-07) her pickup was "Current location": both Trips keep
   // where she EXACTLY was when she sent the request — a live reading sent
   // with it, given Dan only with his Accept — not her block's middle

@@ -112,7 +112,9 @@ requested ──→ accepted   (becomes the ride)
   carries a pickup — a spot picked on the map, or "Current location": her
   exact live reading at Send (`live: true`, owner 2026-12-07) with her map
   block and its centre (`area`, the trip's length before Accept measured
-  from it), the driver given only the block until Accept —
+  from it), the driver given only the block until Accept (a pickup
+  address typed with no pin: the words are the pickup — only her block
+  is sent, `live: false`; owner 2026-12-08) —
   an optional typed pickup address, the destination's typed address
   (required — its pin optional), a note (100, counted as X counts) and an
   optional amount (empty or 0: a free ride; no geocoding anywhere). Kept in
@@ -2763,7 +2765,13 @@ and a point when she picked it on the map (a pin). Both phones keep them.
   request that ends otherwise: served to no one, its row removed within
   ~6 minutes (the repair pass). Trips keep a
   not-chosen point only when `live` (an older app sent her block's
-  middle). No point: her words only, and "Open in maps" searches them.
+  middle; a pickup address typed with no pin sends only that too — the
+  words are the pickup: owner, 2026-12-08). No point: her words only, and
+  "Open in maps" searches them.
+- The ride's price (owner, 2026-12-07): `price`, as the request set it —
+  0 a free ride ("Free ride"), shown as the request showed it
+  (`amountText`); an older trip has none and shows no line; a price past
+  the server's cap is dropped.
 - A kept point is never wiped (`update` merges: the ride's places
   written again with words only, or none — a reload's re-read — keep it).
 - Recent places in the request form: her rider trips only, newest first;

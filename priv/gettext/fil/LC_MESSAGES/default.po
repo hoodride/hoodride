@@ -382,7 +382,7 @@ msgctxt "the word typed to delete the account"
 msgid "DELETE"
 msgstr "BURAHIN"
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Decline"
 msgstr "Tanggihan"
 
@@ -547,10 +547,6 @@ msgstr "Laundromat sa 3rd"
 #: priv/static/app.js
 msgid "Leave demo"
 msgstr "Umalis sa demo"
-
-#: priv/static/index.html
-msgid "Leave empty to ask for a free ride."
-msgstr "Iwanang walang laman para humingi ng libreng sakay."
 
 #: priv/static/app.js
 msgid "Loading older chats…"
@@ -980,6 +976,10 @@ msgstr "Ibang Google account iyan — mag-sign out muna para magamit ito"
 #: priv/static/index.html
 msgid "The driver sees the addresses before accepting."
 msgstr "Nakikita ng driver ang mga address bago tumanggap."
+
+#: priv/static/index.html
+msgid "The driver sees the amount before accepting. Leave empty to ask for a free ride."
+msgstr "Nakikita ng driver ang halaga bago tumanggap. Iwanang walang laman para humingi ng libreng sakay."
 
 #: priv/static/index.html
 msgid "The driver sees this before accepting. Put addresses in Pickup and Destination."
@@ -1535,6 +1535,10 @@ msgid "✋ Need a ride"
 msgstr "✋ Kailangan ng sakay"
 
 #: priv/static/app.js
+msgid "✋ Ride"
+msgstr "✋ Sumakay"
+
+#: priv/static/app.js
 msgid "✋ Someone nearby needs a ride"
 msgstr "✋ May malapit na nangangailangan ng sakay"
 
@@ -1627,6 +1631,10 @@ msgid "📍 Picked on the map — change"
 msgstr "📍 Napili sa mapa — palitan"
 
 #: priv/static/app.js
+msgid "📍 Pin it on the map"
+msgstr "📍 Pumili sa mapa"
+
+#: priv/static/app.js
 msgid "📍 Pin removed — your driver will come to you"
 msgstr "📍 Inalis ang pin — pupuntahan ka ng driver mo"
 
@@ -1661,10 +1669,6 @@ msgstr "📍 Tinatantya lang ang lokasyon mo. Kung nasa loob ka, lumabas ka — 
 #: priv/static/app.js
 msgid "📩 requested a ride"
 msgstr "📩 humingi ng sakay"
-
-#: priv/static/app.js
-msgid "🚶 Ride"
-msgstr "🚶 Sumakay"
 
 #: priv/static/app.js
 msgid "🟢 You're online"

@@ -382,7 +382,7 @@ msgctxt "the word typed to delete the account"
 msgid "DELETE"
 msgstr "POISTA"
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Decline"
 msgstr "Hylkää"
 
@@ -547,10 +547,6 @@ msgstr "Pesula 3. kadulla"
 #: priv/static/app.js
 msgid "Leave demo"
 msgstr "Poistu demosta"
-
-#: priv/static/index.html
-msgid "Leave empty to ask for a free ride."
-msgstr "Jätä tyhjäksi, jos pyydät ilmaista kyytiä."
 
 #: priv/static/app.js
 msgid "Loading older chats…"
@@ -980,6 +976,10 @@ msgstr "Tämä on eri Google-tili. Kirjaudu ensin ulos käyttääksesi sitä"
 #: priv/static/index.html
 msgid "The driver sees the addresses before accepting."
 msgstr "Kuljettaja näkee osoitteet ennen hyväksymistä."
+
+#: priv/static/index.html
+msgid "The driver sees the amount before accepting. Leave empty to ask for a free ride."
+msgstr "Kuljettaja näkee summan ennen hyväksymistä. Jätä tyhjäksi, jos pyydät ilmaista kyytiä."
 
 #: priv/static/index.html
 msgid "The driver sees this before accepting. Put addresses in Pickup and Destination."
@@ -1535,6 +1535,10 @@ msgid "✋ Need a ride"
 msgstr "✋ Tarvitsen kyydin"
 
 #: priv/static/app.js
+msgid "✋ Ride"
+msgstr "✋ Matkusta"
+
+#: priv/static/app.js
 msgid "✋ Someone nearby needs a ride"
 msgstr "✋ Joku lähellä tarvitsee kyydin"
 
@@ -1627,6 +1631,10 @@ msgid "📍 Picked on the map — change"
 msgstr "📍 Valittu kartalta — vaihda"
 
 #: priv/static/app.js
+msgid "📍 Pin it on the map"
+msgstr "📍 Valitse kartalta"
+
+#: priv/static/app.js
 msgid "📍 Pin removed — your driver will come to you"
 msgstr "📍 Merkki poistettu: kuljettajasi tulee luoksesi"
 
@@ -1661,10 +1669,6 @@ msgstr "📍 Sijaintisi on vain likimääräinen. Jos olet sisällä, mene ulos 
 #: priv/static/app.js
 msgid "📩 requested a ride"
 msgstr "📩 pyysi kyytiä"
-
-#: priv/static/app.js
-msgid "🚶 Ride"
-msgstr "🚶 Matkusta"
 
 #: priv/static/app.js
 msgid "🟢 You're online"

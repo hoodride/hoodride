@@ -382,7 +382,7 @@ msgctxt "the word typed to delete the account"
 msgid "DELETE"
 msgstr "ΔΙΑΓΡΑΦΗ"
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Decline"
 msgstr "Απόρριψη"
 
@@ -547,10 +547,6 @@ msgstr "Το πλυντήριο στην 3η οδό"
 #: priv/static/app.js
 msgid "Leave demo"
 msgstr "Έξοδος από την επίδειξη"
-
-#: priv/static/index.html
-msgid "Leave empty to ask for a free ride."
-msgstr "Άφησέ το κενό για να ζητήσεις δωρεάν διαδρομή."
 
 #: priv/static/app.js
 msgid "Loading older chats…"
@@ -980,6 +976,10 @@ msgstr "Αυτός είναι διαφορετικός λογαριασμός Go
 #: priv/static/index.html
 msgid "The driver sees the addresses before accepting."
 msgstr "Ο οδηγός βλέπει τις διευθύνσεις πριν αποδεχτεί."
+
+#: priv/static/index.html
+msgid "The driver sees the amount before accepting. Leave empty to ask for a free ride."
+msgstr "Ο οδηγός βλέπει το ποσό πριν αποδεχτεί. Άφησέ το κενό για να ζητήσεις δωρεάν διαδρομή."
 
 #: priv/static/index.html
 msgid "The driver sees this before accepting. Put addresses in Pickup and Destination."
@@ -1535,6 +1535,10 @@ msgid "✋ Need a ride"
 msgstr "✋ Χρειάζομαι διαδρομή"
 
 #: priv/static/app.js
+msgid "✋ Ride"
+msgstr "✋ Μετακίνηση"
+
+#: priv/static/app.js
 msgid "✋ Someone nearby needs a ride"
 msgstr "✋ Κάποιος κοντά σου χρειάζεται διαδρομή"
 
@@ -1627,6 +1631,10 @@ msgid "📍 Picked on the map — change"
 msgstr "📍 Επιλέχθηκε στον χάρτη — αλλαγή"
 
 #: priv/static/app.js
+msgid "📍 Pin it on the map"
+msgstr "📍 Επιλογή στον χάρτη"
+
+#: priv/static/app.js
 msgid "📍 Pin removed — your driver will come to you"
 msgstr "📍 Ο δείκτης αφαιρέθηκε — ο οδηγός σου θα έρθει σε σένα"
 
@@ -1661,10 +1669,6 @@ msgstr "📍 Η τοποθεσία σου είναι μόνο κατά προσ�
 #: priv/static/app.js
 msgid "📩 requested a ride"
 msgstr "📩 ζήτησε διαδρομή"
-
-#: priv/static/app.js
-msgid "🚶 Ride"
-msgstr "🚶 Μετακίνηση"
 
 #: priv/static/app.js
 msgid "🟢 You're online"

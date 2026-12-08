@@ -382,7 +382,7 @@ msgctxt "the word typed to delete the account"
 msgid "DELETE"
 msgstr "EFASE"
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Decline"
 msgstr "Refize"
 
@@ -547,10 +547,6 @@ msgstr "Lavomatik sou 3yèm ri"
 #: priv/static/app.js
 msgid "Leave demo"
 msgstr "Kite demo a"
-
-#: priv/static/index.html
-msgid "Leave empty to ask for a free ride."
-msgstr "Kite l vid pou mande yon woulib gratis."
 
 #: priv/static/app.js
 msgid "Loading older chats…"
@@ -980,6 +976,10 @@ msgstr "Sa a se yon lòt kont Google — dekonekte anvan pou w ka itilize l"
 #: priv/static/index.html
 msgid "The driver sees the addresses before accepting."
 msgstr "Chofè a wè adrès yo anvan li aksepte."
+
+#: priv/static/index.html
+msgid "The driver sees the amount before accepting. Leave empty to ask for a free ride."
+msgstr "Chofè a wè montan an anvan li aksepte. Kite l vid pou mande yon woulib gratis."
 
 #: priv/static/index.html
 msgid "The driver sees this before accepting. Put addresses in Pickup and Destination."
@@ -1528,6 +1528,10 @@ msgid "✋ Need a ride"
 msgstr "✋ Bezwen woulib"
 
 #: priv/static/app.js
+msgid "✋ Ride"
+msgstr "✋ Pran woulib"
+
+#: priv/static/app.js
 msgid "✋ Someone nearby needs a ride"
 msgstr "✋ Gen yon moun toupre ki bezwen woulib"
 
@@ -1620,6 +1624,10 @@ msgid "📍 Picked on the map — change"
 msgstr "📍 Chwazi sou kat la — chanje"
 
 #: priv/static/app.js
+msgid "📍 Pin it on the map"
+msgstr "📍 Chwazi sou kat la"
+
+#: priv/static/app.js
 msgid "📍 Pin removed — your driver will come to you"
 msgstr "📍 Pwen an retire — chofè ou ap vin jwenn ou"
 
@@ -1654,10 +1662,6 @@ msgstr "📍 Pozisyon ou pa egzak. Si w anndan, soti deyò — oswa verifye Prec
 #: priv/static/app.js
 msgid "📩 requested a ride"
 msgstr "📩 mande yon woulib"
-
-#: priv/static/app.js
-msgid "🚶 Ride"
-msgstr "🚶 Pran woulib"
 
 #: priv/static/app.js
 msgid "🟢 You're online"

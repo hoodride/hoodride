@@ -879,13 +879,18 @@ html.on-map, html.on-map body { touch-action: pan-x pan-y; }
 /* on the profile card the ✕ sits IN the row, after Message — pinned to the
    corner it overlapped the button's top-right (a tap there closed the card)
    — with a 44 px tap area (Apple's minimum; Google's is 48 dp), reaching
-   into the card's padding so the text keeps its room */
+   into the card's padding so the text keeps its room. At the row's TOP: the
+   card's top-right corner, where a close is looked for (Material; NN/g on
+   bottom sheets) — beside Message, never over it (owner, 2026-12-08) */
 .peer-card .card-close {
   position: static;
+  align-self: flex-start;
   flex-shrink: 0;
   width: 44px;
   height: 44px;
-  margin: -6px -12px -6px -6px;
+  /* (start/end, not left/right: in RTL it touched Message — round CB) */
+  margin-block: -6px;
+  margin-inline: -6px -12px;
   padding: 0;
 }
 
@@ -1077,12 +1082,37 @@ html.chat-side .bottom-controls {
 /* each line under the last: they ran together — "to Riverside Mall$8.00"
    (round AG2 review, 2026-12-06) */
 .req-row-info { display: flex; flex-direction: column; min-width: 0; }
+/* the name, and Decline small and quiet at the top right — far from Accept
+   at the bottom: a slip never declines (owner, 2026-12-07) */
+.req-row-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.req-row-head strong { min-width: 0; overflow-wrap: anywhere; }
+.req-row-decline { flex: none; min-height: 32px; padding: 4px 10px; font-size: 13px; }
+/* (not there — ended, or an Accept on its way — but its room kept, so the
+   rows below never slide up under a thumb: round CB review, 2026-12-08) */
+.req-row-decline.req-row-gone { visibility: hidden; }
+.btn-quiet { background: transparent; color: var(--muted); border: 1px solid #3a3a3c; }
 .req-row-line { font-size: 13px; }
 .req-row-buttons { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; }
 .req-row-buttons .btn { min-height: 44px; }
 /* a ride request's details (owner, 2026-12-04): the form, scrolling when
    the keyboard leaves little room */
+/* (the fields keep a floor; when even that and the pinned part don't fit
+   — a small phone sideways with a long error — the whole form scrolls, as
+   it used to: the box the error names stays in reach. Round CC review,
+   2026-12-08) */
 .req-sheet { max-height: 88vh; overflow-y: auto; }
+/* the fields scroll between the title and the pinned Send (owner,
+   2026-12-07): Send and Cancel always in reach, an error beside them */
+.req-body { display: flex; flex-direction: column; gap: 12px; flex: 1 1 auto; min-height: min(96px, 30vh); overflow-y: auto; }
+/* (its scrolling clips at the sides too: room for a box's focus ring, the
+   fields still lined up with the title — round CA review, 2026-12-07) */
+.req-body { padding-inline: 3px; margin-inline: -3px; }
+.req-actions { display: flex; flex-direction: column; gap: 12px; flex: none; }
+/* the amount: its currency symbol beside the box (owner, 2026-12-07) */
+.req-money { display: flex; align-items: center; gap: 8px; }
+.req-money .req-input { flex: 1; min-width: 0; }
+.req-cur { color: var(--muted); font-weight: 700; font-size: 18px; }
+.req-cur:empty { display: none; }
 .req-label { margin: 10px 0 4px; font-weight: 600; font-size: 14px; display: flex; justify-content: space-between; gap: 8px; }
 .req-count { font-weight: 400; font-size: 12px; }
 .req-place-row { display: flex; gap: 6px; margin-bottom: 6px; }
@@ -1436,3 +1466,39 @@ body.picking #chat { visibility: hidden !important; }
 }
 .lang-list button[aria-current="true"] { background: rgba(255, 255, 255, 0.08); font-weight: 700; }
 .lang-list button[aria-current="true"]::after { content: "✓"; color: var(--accent); }
+
+/* "More below" (owner, 2026-12-07 — Chrome's scrollability hints: a shadow,
+   not a fade, where text must stay readable; shown only while there's more
+   to scroll to): a soft darkening along a scroll area's bottom edge, held
+   there as it scrolls (sticky). It takes no room — its height and the
+   area's own gap pulled back by a negative margin — and no taps. The class
+   comes and goes with the scroll (app.js watchMoreBelow) */
+.more-below::after {
+  content: "";
+  display: block;
+  flex: none;
+  position: sticky;
+  /* (down to the box's own bottom edge: a sticky box keeps out of its
+     area's padding — set beside --more-gap as each area's bottom padding,
+     the journey checks they agree: round CA review, 2026-12-07) */
+  bottom: calc(-1 * var(--more-pad, 0px));
+  height: 28px;
+  margin-top: calc(-28px - var(--more-gap, 0px));
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.6));
+}
+.car-sheet, .req-body { --more-gap: 12px; }
+.car-sheet { --more-pad: 20px; }
+/* (the lists inside a sheet: unpadded — not the sheet's, inherited) */
+.req-body, #requests-list, .trips-list, .blocked-list, .lang-list, .pile-list, .peer-info { --more-pad: 0px; }
+.chat-messages { --more-gap: 8px; --more-pad: 12px; }
+.blocked-list { --more-gap: 4px; }
+.trips-list, .lang-list, .peer-info { --more-gap: 2px; }
+/* an open conversation has its ↓ (to the newest) instead; the chat LIST
+   gets the shadow */
+.chat:not(.chat-list-view) .chat-messages.more-below::after { display: none; }
+/* the drawer's ::after is its bottom room (16 px + the home bar's): the
+   shadow drawn ON it, its size never changed — taken, the drawer's end
+   jumped as the shadow went on and off, and the last row sat on the edge
+   (round CA review, 2026-12-07) */
+.drawer.more-below::after { height: calc(16px + env(safe-area-inset-bottom)); margin-top: 0; }

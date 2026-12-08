@@ -359,9 +359,15 @@
     <div id="req-backdrop" class="car-backdrop hidden"></div>
     <form id="req-sheet" class="car-sheet req-sheet hidden" role="dialog" aria-modal="true" aria-labelledby="req-title" novalidate>
       <h2 id="req-title" tabindex="-1"></h2>
+      <!-- the fields scroll; the title stays above and Send below, always in
+           reach — with a soft shadow at the fields' bottom edge while there
+           is more to scroll to (owner, 2026-12-07: the standard — pinned
+           actions, a scroll shadow) -->
+      <div id="req-body" class="req-body">
       <p class="req-label" data-t>Pickup</p>
-      <!-- a picked place's ✕: the pickup back to where you are, the
-           destination's pin removed (owner, 2026-12-05) -->
+      <!-- a picked place's ✕: the pin removed — the pickup back to where you
+           are, or to the words typed if any (2026-12-08); the destination's
+           pin removed (owner, 2026-12-05) -->
       <div class="req-place-row"><button id="req-pickup-pin" type="button" class="btn btn-small req-place"></button><button id="req-pickup-clear" type="button" class="btn btn-small req-clear hidden" title="Use current location" aria-label="Use current location" data-t-attr="title aria-label">✕</button></div>
       <input id="req-pickup-text" class="req-input" autocomplete="off" maxlength="200" enterkeyhint="next" />
       <!-- her recent places, from her rides as a rider: a tap sets the words
@@ -379,11 +385,17 @@
       <input id="req-note" class="req-input" autocomplete="off" maxlength="200" enterkeyhint="next" />
       <p class="muted req-hint" data-t>The driver sees this before accepting. Put addresses in Pickup and Destination.</p>
       <p class="req-label" data-t>Amount (optional)</p>
-      <input id="req-amount" class="req-input" inputmode="decimal" autocomplete="off" maxlength="12" enterkeyhint="done" />
-      <p class="muted req-hint" data-t>Leave empty to ask for a free ride.</p>
-      <p id="req-error" class="delete-error hidden" role="alert"></p>
-      <button id="req-send" class="btn btn-primary" type="submit" data-t>Send request</button>
-      <button id="req-cancel" class="btn btn-small" type="button" data-t>Cancel</button>
+      <!-- the money-field standard (owner, 2026-12-07): the currency symbol
+           beside the box, never in it — before or after as the currency
+           writes it; a grey 0 (empty is a free ride) -->
+      <div class="req-money"><span id="req-cur-pre" class="req-cur"></span><input id="req-amount" class="req-input" inputmode="decimal" autocomplete="off" maxlength="12" enterkeyhint="done" /><span id="req-cur-post" class="req-cur"></span></div>
+      <p id="req-amount-hint" class="muted req-hint" data-t>The driver sees the amount before accepting. Leave empty to ask for a free ride.</p>
+      </div>
+      <div class="req-actions">
+        <p id="req-error" class="delete-error hidden" role="alert"></p>
+        <button id="req-send" class="btn btn-primary" type="submit" data-t>Send request</button>
+        <button id="req-cancel" class="btn btn-small" type="button" data-t>Cancel</button>
+      </div>
     </form>
     <!-- picking a place on the map: the form steps aside, this brings it back -->
     <!-- choosing a place (owner, 2026-12-05 — the standard picker): a pin

@@ -28,6 +28,51 @@ await journey("requestdetails: the request's form, what the driver sees before a
   check((await ria.eval(`document.getElementById("req-pickup-text").placeholder`)) === "Address (optional)", "the pickup box: an address");
   check((await text(ria, "req-title")) === "Ask BT-Dan for a ride", "titled", await text(ria, "req-title"));
   check(!(await ria.eval(`!!state.ride`)), "nothing sent yet");
+  // (owner, 2026-12-07 — the money-field standard: the currency symbol
+  // beside the box, never in it; a grey 0 — empty IS a free ride; the
+  // amount's hint like the addresses' and the note's)
+  const money = await ria.eval(`(() => {
+    const box = document.getElementById("req-amount"), pre = document.getElementById("req-cur-pre"), post = document.getElementById("req-cur-post");
+    const pr = pre && pre.getBoundingClientRect(), br = box.getBoundingClientRect();
+    return { pre: pre && pre.textContent, post: post && post.textContent, preLeft: !!pr && pr.right <= br.left + 1 && pr.width > 0, placeholder: box.placeholder, hint: document.getElementById("req-amount-hint") && document.getElementById("req-amount-hint").textContent };
+  })()`);
+  check(money.pre === "$" && money.post === "" && money.preLeft, "the $ beside the box, before it (USD)", money);
+  // (owner, 2026-12-08) a pickup ADDRESS typed, no pin: the words are the
+  // pickup — her exact point isn't sent (Trips' "Open in maps" went to
+  // where her phone was, not the address); only her block, as before
+  // Accept. A pin still wins; the box empty: "Current location", her point
+  const pickups = await ria.eval(`(() => {
+    const pt = document.getElementById("req-pickup-text"), dt = document.getElementById("req-dest-text");
+    const was = [pt.value, dt.value, reqForm.pickup];
+    reqForm.pickup = null;
+    dt.value = "Riverside Mall";
+    pt.value = "88 Oak Ave";
+    const typed = readRequestForm().details.pickup;
+    pt.value = "";
+    const empty = readRequestForm().details.pickup;
+    pt.value = "88 Oak Ave";
+    reqForm.pickup = reqPlace(state.me.lat + 0.01, state.me.lng);
+    const pinned = readRequestForm().details.pickup;
+    [pt.value, dt.value, reqForm.pickup] = was;
+    return { typed, empty, pinned, me: [state.me.lat, state.me.lng] };
+  })()`);
+  const at = (p, ll) => p && p.lat === ll[0] && p.lng === ll[1];
+  check(pickups.typed.live === false && !pickups.typed.chosen && !at(pickups.typed, pickups.me) && pickups.typed.lat === pickups.typed.area.lat, "an address typed: her block only — not her exact point", pickups);
+  check(pickups.empty.live === true && at(pickups.empty, pickups.me), "the box empty: 'Current location' — her point", pickups);
+  check(pickups.pinned.chosen === true && !pickups.pinned.live, "a pin: the pin, words or not", pickups);
+  // (round CB review, 2026-12-08) …and the pickup button says so: typed
+  // words with no pin aren't "Current location" (her point isn't sent) —
+  // it offers the pin; the box emptied: "Current location" again
+  const label = () => ria.eval(`document.getElementById("req-pickup-pin").textContent.trim()`);
+  const wasText = await ria.eval(`document.getElementById("req-pickup-text").value`);
+  await ria.eval(`(() => { const b = document.getElementById("req-pickup-text"); b.value = "88 Oak Ave"; b.dispatchEvent(new Event("input", { bubbles: true })); return true; })()`);
+  const typedLabel = await label();
+  await ria.eval(`(() => { const b = document.getElementById("req-pickup-text"); b.value = ""; b.dispatchEvent(new Event("input", { bubbles: true })); return true; })()`);
+  const emptyLabel = await label();
+  await ria.eval(`(() => { const b = document.getElementById("req-pickup-text"); b.value = ${JSON.stringify(wasText)}; b.dispatchEvent(new Event("input", { bubbles: true })); return true; })()`);
+  check(typedLabel === "Pin it on the map" && emptyLabel === "Current location — change", "the pickup button: an address typed — 'Pin it on the map'; emptied — 'Current location' again", [typedLabel, emptyLabel]);
+  check(money.placeholder === "0", "a grey 0", money);
+  check(money.hint === "The driver sees the amount before accepting. Leave empty to ask for a free ride.", "the amount's hint", money);
   await ria.click("req-send");
   await ria.waitFor(shown("req-error"), "refused");
   check((await text(ria, "req-error")) === "Type where you're going", "a destination is needed");
@@ -94,9 +139,16 @@ await journey("requestdetails: the request's form, what the driver sees before a
   // (back: none hidden — whichever are drawn where the map now is)
   const markersShown = `!document.body.classList.contains("picking") && [...document.querySelectorAll(".marker-bubble")].every((m) => getComputedStyle(m).display !== "none")`;
   check(await ria.eval(`[...document.querySelectorAll(".marker-bubble")].length > 0 && ${markersShown}`), "(cars on the map before picking)");
+  const PIN_ZOOM_JS = await ria.eval(`PIN_ZOOM`);
   step("the destination picked: the form steps aside, a pin in the middle, cars and hands hidden; the map moved under it, Set — the form comes back, the cars too");
   await ria.eval(`(window.__beforePick = map.getCenter(), true)`);
-  await ria.click("req-dest-pin");
+  // (owner, 2026-12-07) the picker opens AT street level — at once, no
+  // zoom animation each time (it jumps back out the same way). Zoomed out
+  // first, so a jump is needed; the tap and the look in one go
+  // (the view before put back after: Back/Set return to it, and a far-out
+  // map loses the cars the rest of the journey needs)
+  const destOpen = await ria.eval(`(() => { const before = { center: map.getCenter(), zoom: map.getZoom() }; map.jumpTo({ zoom: 12 }); document.getElementById("req-dest-pin").click(); const r = { moving: map.isMoving(), zoom: map.getZoom() }; pickView = before; return r; })()`);
+  check(!destOpen.moving && destOpen.zoom >= PIN_ZOOM_JS, "destination: at street level at once — no zoom animation", destOpen);
   await ria.waitFor(`document.getElementById("req-sheet").classList.contains("hidden")`, "the form aside");
   check(await ria.eval(`state.pickArmed === "dest"`), "picking the destination");
   check((await ria.banner()) === "🏁 Move the map to put the pin where you're going", "the hint", await ria.banner());
@@ -161,7 +213,8 @@ await journey("requestdetails: the request's form, what the driver sees before a
   check(await ria.eval(`Math.abs(map.getCenter().lat - window.__beforePick.lat) < 1e-6 && Math.abs(map.getCenter().lng - window.__beforePick.lng) < 1e-6`), "the map back where it was", await ria.eval(`JSON.stringify([map.getCenter(), window.__beforePick])`));
 
   step("picking again, then Back to the request: nothing set, the cars back");
-  await ria.click("req-pickup-pin");
+  const pickupOpen = await ria.eval(`(() => { const before = { center: map.getCenter(), zoom: map.getZoom() }; map.jumpTo({ zoom: 12 }); document.getElementById("req-pickup-pin").click(); const r = { moving: map.isMoving(), zoom: map.getZoom() }; pickView = before; return r; })()`);
+  check(!pickupOpen.moving && pickupOpen.zoom >= PIN_ZOOM_JS, "pickup: at street level at once — no zoom animation", pickupOpen);
   await ria.waitFor(`state.pickArmed === "pickup"`, "picking the pickup");
   check((await text(ria, "pick-set")) === "Set pickup here", "Set pickup here", await text(ria, "pick-set"));
   check(await ria.eval(markersHidden), "cars hidden");
@@ -824,6 +877,14 @@ await ria.eval(`(() => { Object.defineProperty(document, "visibilityState", { co
   await dan.eval(`(closePeerCard(), openTripsSheet(), true)`);
   const row = await dan.eval(`document.querySelector("#trips-list .trip-row").textContent`);
   check(row.includes("12 Elm St, side door") && row.includes("Riverside Mall"), "the Trips row shows both places", row);
+  // (owner, 2026-12-07) …and the ride's price as she set it — just the price,
+  // as the driver saw it before accepting, on BOTH phones
+  for (const [who, p] of [["Dan", dan], ["Ria", ria]]) {
+    const price = await p.eval(`myTrips()[0].price`);
+    check(price === 10, `${who}'s trip: the price kept`, price);
+  }
+  const priceLine = await dan.eval(`(document.querySelector("#trips-list .trip-row .trip-price") || {}).textContent || null`);
+  check(priceLine === "$10.00", "the Trips row: the price, just the price", priceLine);
   check((await dan.eval(`document.querySelectorAll("#trips-list .trip-row .trip-open").length`)) === 2, "each opens in maps");
   // (round AO review, 2026-12-06) no map app chosen yet: the chooser opens
   // OVER Trips — it opened behind it, the tap seemed to do nothing
