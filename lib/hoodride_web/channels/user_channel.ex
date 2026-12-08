@@ -10,7 +10,7 @@ defmodule HoodrideWeb.UserChannel do
 
   # A request's answer goes through THIS channel, in line behind its replies
   # (R2, owner 2026-11-11). Phoenix sends a broadcast straight to the phone,
-  # past the channel: a decline (or expiry, or the ride starting) sent while
+  # past the channel: a decline (or an end, or the ride starting) sent while
   # the channel was still answering the request arrived BEFORE "request
   # sent" — the app then showed "Requested…" for a request already gone.
   # Intercepted, each waits for the reply being made. (One for an OLDER
@@ -92,10 +92,6 @@ defmodule HoodrideWeb.UserChannel do
   # 2026-11-08)
   defp do_join("user:" <> id, params, socket) do
     if id == Integer.to_string(socket.assigns.user_id) do
-      # an app that knows payment methods are needed to go online (protocol
-      # 5) — an older page goes online with the car alone, for one release
-      socket = assign(socket, :knows_payments, knows_payments?(params))
-
       # the live-channel directory IS presence: this entry vanishes with the
       # process (clean close, crash, or dirty socket death alike), so a spare
       # tab closing can never mark a still-connected user as departing
@@ -119,7 +115,19 @@ defmodule HoodrideWeb.UserChannel do
       # presence never lapses during the hand-over), then kick every older
       # session. A reload's stale socket dies now instead of after a ~60s
       # heartbeat timeout; another device's session is told it moved.
-      hand_over(socket)
+      # this page's wire protocol (the app's PROTOCOL, on every join): a
+      # driver still on a page from before details isn't sent requests with
+      # them (Requests.sees_details?/1 — owner, 2026-12-05). Only the page
+      # that STAYS says it: one stepping aside overwrote the newer page's
+      # (round J2 review)
+      # (no version sent: an old page — noted as that, never the last
+      # page's note standing for it: round M3 review, 2026-12-05)
+      if hand_over(socket) == :kept,
+        do:
+          Hoodride.Requests.note_protocol(
+            socket.assigns.user_id,
+            page_protocol(params)
+          )
 
       # the tab's stamp: it carries it on every automatic reconnect
       # (Hoodride.SessionStamp)
@@ -128,6 +136,13 @@ defmodule HoodrideWeb.UserChannel do
       {:error, %{reason: "not_yours"}}
     end
   end
+
+  # the page's protocol from its join: a whole number, or 0 (an old page). A
+  # join's payload needn't be a map — the wire takes any JSON: reading "v"
+  # from [] or "x" crashed the join, after the other session had been told
+  # it moved (round AB3 review, 2026-12-06)
+  defp page_protocol(%{"v" => v}) when is_integer(v), do: v
+  defp page_protocol(_), do: 0
 
   # "Older" by the tab's stamp (Hoodride.SessionStamp: the device chosen
   # last has the highest), not by which join lands last. On a quick refresh
@@ -150,8 +165,10 @@ defmodule HoodrideWeb.UserChannel do
     if Enum.any?(others, fn {_pid, stamp} -> newer?(stamp, mine) end) do
       # told once its join reply is out (handle_info below)
       send(self(), :session_moved)
+      :stepped_aside
     else
       for {pid, _} <- others, do: send(pid, :session_moved)
+      :kept
     end
   end
 
@@ -160,12 +177,17 @@ defmodule HoodrideWeb.UserChannel do
   # Every action first: is this connection's sign-in still there? Signed
   # out (or the account deleted) a moment ago, its "disconnect" may not have
   # landed yet — a ✋ or a message queued meanwhile must not go through (it
-  # left a ghost hand until the sweeper's grace). One memory lookup.
+  # left a ghost hand until the sweeper's grace). One memory lookup. Not in
+  # memory and the database can't answer: "try_again", the connection kept
+  # — never "signed_out" (it said so: sign-in review, 2026-12-05), and not
+  # "busy", which to Accept means "you're on a ride" (round 1, 2026-12-06)
   @impl true
   def handle_in(name, payload, socket) do
-    if HoodrideWeb.Auth.signed_in?(socket.assigns.user_id, socket.assigns[:token_hash]),
-      do: budgeted(name, payload, socket),
-      else: signed_out(socket)
+    case HoodrideWeb.Auth.sign_in_state(socket.assigns.user_id, socket.assigns[:token_hash]) do
+      :in -> budgeted(name, payload, socket)
+      :out -> signed_out(socket)
+      :unavailable -> {:reply, {:error, %{reason: "try_again"}}, socket}
+    end
   end
 
   @doc """
@@ -297,42 +319,14 @@ defmodule HoodrideWeb.UserChannel do
 
   # ----- requests: rider creates, driver answers -----
   defp event("request_ride", %{"to" => driver_id} = payload, socket) when is_integer(driver_id) do
-    me = socket.assigns.user_id
+    # its details (owner, 2026-12-04 — Hoodride.RequestDetails): checked
+    # before anything is spent; an app from before them sends none
+    case request_details(payload["details"]) do
+      {:ok, details} ->
+        request_ride(driver_id, payload, details, socket)
 
-    # reachability FIRST: a stranger's id learns nothing from the cooldown
-    # or the request's own refusals
-    # a new contact TAKEN first (atomic — Hoodride.Throttle); given back on
-    # any refusal after it (the cooldown, waiting on another driver, the
-    # driver gone): a refusal spends nothing
-    with {:ok, cold?} <- reach(socket, driver_id),
-         :ok <-
-           take([
-             {cold?, fn -> Hoodride.Throttle.take_new_conversation(me) end,
-              fn -> Hoodride.Throttle.give_back_new_conversation(me) end, "too_many_new_chats"}
-           ]) do
-      result =
-        with :ok <- request_cooldown(me, driver_id) do
-          case Hoodride.Requests.create(
-                 socket.assigns.user,
-                 driver_id,
-                 shareable_spot(socket, payload),
-                 still_signed_in(socket)
-               ) do
-            :ok -> :ok
-            {:error, reason} -> {:error, %{reason: reason_word(reason)}}
-          end
-        end
-
-      case result do
-        :ok ->
-          {:reply, :ok, socket}
-
-        {:error, reply} ->
-          if cold?, do: Hoodride.Throttle.give_back_new_conversation(me)
-          {:reply, {:error, reply}, socket}
-      end
-    else
-      {:error, reply} -> {:reply, {:error, reply}, socket}
+      :error ->
+        {:reply, {:error, %{reason: "bad_request"}}, socket}
     end
   end
 
@@ -353,13 +347,27 @@ defmodule HoodrideWeb.UserChannel do
       {:error, :accepting} ->
         {:reply, {:error, %{reason: "accepted"}}, socket}
 
-      # (nothing there: "ok", saying nothing was done — a decline or an
-      # expiry took it first; the app says "Request cancelled" only for a
+      # (nothing there: "ok", saying nothing was done — a decline, or the
+      # request ending as its rider was gone, took it first; the app says "Request cancelled" only for a
       # real cancel: review round 20, 2026-11-26)
       {:error, :none} ->
         if is_nil(Hoodride.Rides.ride_id_of_user(uid)),
           do: {:reply, {:ok, %{done: false}}, socket},
           else: {:reply, {:error, %{reason: "accepted"}}, socket}
+    end
+  end
+
+  # `req`: the stamp of the request the driver SAW — only that one is taken;
+  # a newer one from the same rider (asked again while this was on its way)
+  # is left alone, as a Decline does (round D2 review, 2026-12-05). Without
+  # it (an app from before): whatever request of theirs stands
+  defp event("accept_request", %{"rider_id" => rider_id, "req" => req}, socket)
+       when is_integer(rider_id) and is_integer(req) do
+    seen = Hoodride.Requests.ts_of(req)
+
+    case Hoodride.Requests.accept(socket.assigns.user, rider_id, still_signed_in(socket), seen) do
+      {:ok, _ride_id} -> {:reply, :ok, socket}
+      {:error, reason} -> {:reply, {:error, %{reason: reason_word(reason)}}, socket}
     end
   end
 
@@ -373,16 +381,21 @@ defmodule HoodrideWeb.UserChannel do
 
   # `req`: the stamp of the request the driver saw — a newer one from the
   # same rider is left alone (Requests.decline/3; bug list, 2026-11-22)
+  # `done`: whether a request WAS declined — gone already (her cancel, a ride
+  # started, a newer one of hers): false, and the app doesn't say "Request
+  # declined" (round BG review, 2026-12-07)
   defp event("decline_request", %{"rider_id" => rider_id, "req" => req}, socket)
        when is_integer(rider_id) and is_integer(req) do
-    Hoodride.Requests.decline(socket.assigns.user_id, rider_id, Hoodride.Requests.ts_of(req))
-    {:reply, :ok, socket}
+    result =
+      Hoodride.Requests.decline(socket.assigns.user_id, rider_id, Hoodride.Requests.ts_of(req))
+
+    {:reply, {:ok, %{done: result == :ok}}, socket}
   end
 
   defp event("decline_request", %{"rider_id" => rider_id}, socket)
        when is_integer(rider_id) do
-    Hoodride.Requests.decline(socket.assigns.user_id, rider_id)
-    {:reply, :ok, socket}
+    result = Hoodride.Requests.decline(socket.assigns.user_id, rider_id)
+    {:reply, {:ok, %{done: result == :ok}}, socket}
   end
 
   # "End chat" (owner, 2026-11-12): either person ends a chat — gone for
@@ -456,6 +469,72 @@ defmodule HoodrideWeb.UserChannel do
   # malformed payloads get an error reply, never a channel crash
   defp event(_event, _payload, socket) do
     {:reply, {:error, %{reason: "bad_request"}}, socket}
+  end
+
+  defp sees_details(nil, _driver_id), do: :ok
+
+  defp sees_details(_details, driver_id),
+    do:
+      if(Hoodride.Requests.sees_details?(driver_id),
+        do: :ok,
+        else: {:error, %{reason: "unavailable"}}
+      )
+
+  # no details: a page from before them (protocol < 6), open across the
+  # deploy — taken as before, for ONE release (WorldChannel @protocol 6)
+  defp request_details(nil), do: {:ok, nil}
+
+  defp request_details(d) do
+    case Hoodride.RequestDetails.clean(d) do
+      {:ok, details} -> {:ok, details}
+      {:error, _} -> :error
+    end
+  end
+
+  defp request_ride(driver_id, payload, details, socket) do
+    me = socket.assigns.user_id
+
+    # reachability FIRST: a stranger's id learns nothing from the cooldown
+    # or the request's own refusals
+    # a new contact TAKEN first (atomic — Hoodride.Throttle); given back on
+    # any refusal after it (the cooldown, waiting on another driver, the
+    # driver gone): a refusal spends nothing
+    with {:ok, cold?} <- reach(socket, driver_id),
+         :ok <-
+           take([
+             {cold?, fn -> Hoodride.Throttle.take_new_conversation(me) end,
+              fn -> Hoodride.Throttle.give_back_new_conversation(me) end, "too_many_new_chats"}
+           ]) do
+      result =
+        with :ok <- request_cooldown(me, driver_id),
+             # a driver still on a page from before details can't show them —
+             # the rider's form says he does: unavailable till his page
+             # updates (owner, 2026-12-05). AFTER reachability: a stranger's
+             # id learns nothing (round J4 review)
+             :ok <- sees_details(details, driver_id) do
+          case Hoodride.Requests.create(
+                 socket.assigns.user,
+                 driver_id,
+                 shareable_spot(socket, payload),
+                 still_signed_in(socket),
+                 details
+               ) do
+            :ok -> :ok
+            {:error, reason} -> {:error, %{reason: reason_word(reason)}}
+          end
+        end
+
+      case result do
+        :ok ->
+          {:reply, :ok, socket}
+
+        {:error, reply} ->
+          if cold?, do: Hoodride.Throttle.give_back_new_conversation(me)
+          {:reply, {:error, reply}, socket}
+      end
+    else
+      {:error, reply} -> {:reply, {:error, reply}, socket}
+    end
   end
 
   defp got_entry?(%{"peer" => peer_id, "ids" => ids})
@@ -532,19 +611,11 @@ defmodule HoodrideWeb.UserChannel do
   end
 
   # a car AND a way to pay (Accounts.ready_to_drive?/1), kept on the
-  # connection once true. (ONE release, owner 2026-12-02: a page from before
-  # payment methods — no protocol 5 on its join — can't ask for them; it
-  # would show "online" with no car on the map. It goes on with the car
-  # alone, as before, and is asked once it reloads.)
+  # connection once true. (The one-release pass for pages from before
+  # payment methods — owner, 2026-12-02 — ended with protocol 6.)
   defp ready_to_drive(socket, me) do
-    case socket.assigns[:ready] == true or Hoodride.Accounts.ready_to_drive?(me) do
-      :no_payment -> if socket.assigns[:knows_payments] == true, do: :no_payment, else: true
-      other -> other
-    end
+    socket.assigns[:ready] == true or Hoodride.Accounts.ready_to_drive?(me)
   end
-
-  defp knows_payments?(%{"v" => v}) when is_integer(v), do: v >= 5
-  defp knows_payments?(_), do: false
 
   # An older session being replaced: tell the app FIRST (so it turns off
   # auto-reconnect — otherwise two devices would keep kicking each other),
@@ -552,6 +623,10 @@ defmodule HoodrideWeb.UserChannel do
   # process, so the push is delivered before the disconnect.
   @impl true
   def handle_info(:session_moved, socket) do
+    # (its own version note goes — never a newer page's: two pages joining
+    # with equal stamps both counted as kept, the old one's late note stood
+    # over the new one's: round K2 review, 2026-12-05)
+    Hoodride.Requests.forget_protocol(socket.assigns.user_id)
     push(socket, "session_moved", %{})
 
     send(socket.transport_pid, %Phoenix.Socket.Broadcast{
@@ -582,6 +657,9 @@ defmodule HoodrideWeb.UserChannel do
   # let in at the next try as "back within the grace" (journey memorybusy,
   # 2026-12-01)
   def terminate(_reason, %Phoenix.Socket{joined: true} = socket) do
+    # (its protocol note KEPT: a dropped socket is common, the car stays
+    # through the grace — the sweeper clears it once they're gone: rounds
+    # J2/J4, 2026-12-05)
     Geo.user_disconnected(socket.assigns.user_id)
     :ok
   end

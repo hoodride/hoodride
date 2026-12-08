@@ -2,7 +2,7 @@ defmodule Hoodride.SessionTokensByUserTest do
   @moduledoc """
   One person's sign-ins are found through the per-person index
   (`:session_token_by_user`), never by reading everyone's (2026-11-19):
-  "any sign-in left?" (asked when a ride starts) and the 10-per-account cap
+  "any sign-in left?" (asked when a ride starts) and the per-account cap
   (every sign-in and renewal) read through the whole sign-ins table, so
   their cost grew with everyone signed in.
 
@@ -75,7 +75,7 @@ defmodule Hoodride.SessionTokensByUserTest do
   end
 
   # (eighth review, 2026-11-19: the list, then the lookups — a sign-in
-  # replaced in between (the silent Google refresh: new one in, old one
+  # replaced in between (a Google refresh: new one in, old one
   # out) was listed as the old one only, found gone: "signed out" — a
   # driver's Accept refused for a rider who is signed in)
   test "any sign-in left? while that person's sign-in is replaced: yes" do

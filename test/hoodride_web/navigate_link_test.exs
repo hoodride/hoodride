@@ -38,9 +38,14 @@ defmodule HoodrideWeb.NavigateLinkTest do
   # it goes to the RIDER (or the meetup pin) — Hood Ride has no destination.
   # After "I'm here" it read as "to the destination" (owner, 2026-10-29):
   # gone once arrived, like "I'm here" itself
-  test "Navigate shows only on the way to the rider, not after I'm here" do
+  # (owner, 2026-12-04: after "I'm here" it comes back — to the destination
+  # the request gave; with none, it stays hidden as before)
+  test "Navigate: to the rider on the way; after I'm here, to the destination — only when there is one" do
     assert @app =~
-             ~s[toggle("btn-navigate", !rider && inRide && state.ride.status === "connected");]
+             ~s[const toDest = inRide && state.ride.status === "arrived" && !!destTarget(state.ride.trip);]
+
+    assert @app =~
+             ~s[toggle("btn-navigate", !rider && inRide && (state.ride.status === "connected" || toDest));]
   end
 
   test "a link-button doesn't look like a link (no underline, button colors)" do

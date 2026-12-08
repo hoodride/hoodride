@@ -50,10 +50,12 @@ defmodule HoodrideWeb.MapStartTest do
 
   # (the usual view: INTENT_ZOOM — closer in on a screen so big it shows
   # counts there, owner 2026-11-09: usualZoom, near_covers_test.exs)
-  test "the first reading centres on you at the usual view, unless you moved the map" do
+  # (…or are picking a place on it: round C2 review, 2026-12-05 —
+  # pickfirstreading.mjs)
+  test "the first reading centres on you at the usual view, unless you moved the map or are picking a place" do
     # (online or ✋ up: the nearest found too — intent_zoom_test.exs)
     assert @app =~
-             "if (first && !centre && !movedByYou) {\n        if (HoodNearby.lookingFor(state)) findNearest(pos);\n        else {\n          map.easeTo({ center: [pos.lng, pos.lat], zoom: usualZoom(pos) });"
+             "if (first && !centre && !movedByYou && !state.pickArmed) {\n        if (HoodNearby.lookingFor(state)) findNearest(pos);\n        else {\n          map.easeTo({ center: [pos.lng, pos.lat], zoom: usualZoom(pos) });"
 
     # (that first reading before the server said you're looking — the map is
     # made before the connection: the search runs once it has, hydrate)

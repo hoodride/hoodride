@@ -1,0 +1,19 @@
+# /etc/systemd/system/hoodride-copies-prune.timer (setup.sh installs and
+# enables it): hoodride-copies-prune.service once a day, at midnight (the
+# server's clock is UTC — setup.sh), on time: no random delay, and to the
+# second (AccuracySec — systemd's default lets a timer start up to a minute
+# late). Removing copies older than 13 days once a day then keeps every
+# copy within the privacy page's 14 days WHILE THE SERVER IS ON.
+# Persistent: a day missed while the server was off runs at the next boot —
+# a copy due that midnight stays until then, past 14 days by as long as the
+# server was off.
+[Unit]
+Description=Hood Ride: remove old database copies daily
+
+[Timer]
+OnCalendar=daily
+AccuracySec=1s
+Persistent=true
+
+[Install]
+WantedBy=timers.target

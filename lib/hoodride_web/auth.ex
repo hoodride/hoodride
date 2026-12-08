@@ -157,8 +157,24 @@ defmodule HoodrideWeb.Auth do
 
   def token_user(_), do: nil
 
-  @doc "Is the session token (`hash`) still a valid sign-in of `user_id`? (every channel join asks)"
-  def signed_in?(user_id, hash) do
-    match?({:ok, _}, SessionTokens.lookup_hash_as(hash, user_id))
+  @doc """
+  Is the session token (`hash`) still a valid sign-in of `user_id`? `:in`,
+  `:out`, or `:unavailable` — not in memory and the database couldn't
+  answer: "try again", never "signed out" (every channel join and action
+  asks; it said "signed_out" for both — sign-in review, 2026-12-05).
+  """
+  def sign_in_state(user_id, hash) do
+    case SessionTokens.lookup_hash_as(hash, user_id) do
+      {:ok, _} -> :in
+      :unavailable -> :unavailable
+      _ -> :out
+    end
   end
+
+  @doc """
+  Signed in for sure? (`sign_in_state/2` is `:in`). Where "can't tell" must
+  be a no — what UserChannel.still_signed_in hands on: a ride's start, a
+  request, a ✋ or a car placed (nothing starts or shows on a guess).
+  """
+  def signed_in?(user_id, hash), do: sign_in_state(user_id, hash) == :in
 end

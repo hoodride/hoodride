@@ -105,6 +105,8 @@
     </header>
 
     <div id="banner" class="banner hidden"></div>
+    <!-- a copy's word ("Copied ✓"): over every sheet — the banner sits under them -->
+    <div id="toast" class="toast hidden" role="status" dir="auto"></div>
     <div id="banner-was" class="banner hidden" aria-hidden="true"></div>
 
     <button id="btn-locate" class="btn-locate" aria-label="Center on my location" data-t-attr="aria-label">
@@ -125,6 +127,8 @@
       <button id="btn-hand" class="btn btn-pill btn-ask hidden" data-t><img class="emoji-icon" src="hand.svg" alt="" data-emoji="&#x270B;" />Need a ride</button>
       <button id="btn-online" class="btn btn-pill btn-go hidden" data-t>GO ONLINE</button>
       <button id="btn-chat" class="btn btn-pill hidden" data-t><img class="emoji-icon" src="chat.svg" alt="" data-emoji="&#x1F4AC;" />Chat</button>
+      <!-- a driver's waiting ride requests (owner, 2026-12-04): while any wait -->
+      <button id="btn-requests" class="btn btn-pill hidden" aria-haspopup="dialog" data-t><img class="emoji-icon" src="requests.svg" alt="" data-emoji="&#x1F4CB;" />Requests</button>
       <button id="btn-pin" class="btn btn-pill hidden" data-t><img class="emoji-icon" src="pin.svg" alt="" data-emoji="&#x1F4CD;" />Meet here</button>
       <!-- a real link the driver taps: the Maps app takes it, no blank tab (navlink.js) -->
       <a id="btn-navigate" class="btn btn-pill hidden" href="https://www.google.com/maps" rel="noopener" data-t><img class="emoji-icon" src="compass.svg" alt="" data-emoji="&#x1F9ED;" />Navigate</a>
@@ -141,6 +145,11 @@
         <!-- a driver's payment methods, as their riders see them (owner,
              2026-12-02 — "Payment I accept"): bubbles, as typed -->
         <span id="peer-pay" class="pay-tags pay-tags-card hidden"></span>
+        <!-- the ride's trip, as the rider sent it (owner, 2026-12-04): a typed
+             address copies, a pin opens in your map app -->
+        <div id="peer-trip" class="peer-trip hidden"></div>
+        <!-- the ride partner's number, during the ride: Call, Text, Copy (step 4) -->
+        <div id="peer-phone" class="peer-phone hidden"></div>
         <!-- block (owner, 2026-11-15 — HoodBlocks in app.js): asks first -->
         <button id="peer-block" type="button" class="peer-block hidden" data-t>Block</button>
       </div>
@@ -341,6 +350,62 @@
       <button id="phoneask-skip" class="btn btn-small" type="button" data-t>Skip</button>
     </div>
 
+    <!-- a rider's request, with its details (owner, 2026-12-04 —
+         Hoodride.RequestDetails): pickup (optional: where you are), where to
+         (required: the address; a pin optional — never looked up), a note
+         and an amount (empty: a free ride). The driver sees the typed
+         addresses, the areas, the trip's rough length, the note and the
+         amount before accepting; the exact spots only after. -->
+    <div id="req-backdrop" class="car-backdrop hidden"></div>
+    <form id="req-sheet" class="car-sheet req-sheet hidden" role="dialog" aria-modal="true" aria-labelledby="req-title" novalidate>
+      <h2 id="req-title" tabindex="-1"></h2>
+      <p class="req-label" data-t>Pickup</p>
+      <!-- a picked place's ✕: the pickup back to where you are, the
+           destination's pin removed (owner, 2026-12-05) -->
+      <div class="req-place-row"><button id="req-pickup-pin" type="button" class="btn btn-small req-place"></button><button id="req-pickup-clear" type="button" class="btn btn-small req-clear hidden" title="Use current location" aria-label="Use current location" data-t-attr="title aria-label">✕</button></div>
+      <input id="req-pickup-text" class="req-input" autocomplete="off" maxlength="200" enterkeyhint="next" />
+      <!-- her recent places, from her rides as a rider: a tap sets the words
+           and the pin as she set them (step 4, owner 2026-12-06) -->
+      <div id="req-pickup-recent" class="req-recent hidden"></div>
+      <!-- an address typed, the spot still "where you are": meeting elsewhere
+           needs the pin (Navigate goes to points first) -->
+      <p id="req-pickup-hint" class="muted req-hint hidden" data-t>Meeting somewhere else? Pick it on the map so the driver goes there.</p>
+      <p class="req-label" data-t>Destination</p>
+      <div class="req-place-row"><button id="req-dest-pin" type="button" class="btn btn-small req-place"></button><button id="req-dest-clear" type="button" class="btn btn-small req-clear hidden" title="Remove the pin" aria-label="Remove the pin" data-t-attr="title aria-label">✕</button></div>
+      <input id="req-dest-text" class="req-input" autocomplete="off" maxlength="200" enterkeyhint="next" />
+      <div id="req-dest-recent" class="req-recent hidden"></div>
+      <p class="muted req-hint" data-t>The driver sees the addresses before accepting.</p>
+      <p class="req-label"><span data-t>Note (optional)</span> <span id="req-note-count" class="muted req-count"></span></p>
+      <input id="req-note" class="req-input" autocomplete="off" maxlength="200" enterkeyhint="next" />
+      <p class="muted req-hint" data-t>The driver sees this before accepting. Put addresses in Pickup and Destination.</p>
+      <p class="req-label" data-t>Amount (optional)</p>
+      <input id="req-amount" class="req-input" inputmode="decimal" autocomplete="off" maxlength="12" enterkeyhint="done" />
+      <p class="muted req-hint" data-t>Leave empty to ask for a free ride.</p>
+      <p id="req-error" class="delete-error hidden" role="alert"></p>
+      <button id="req-send" class="btn btn-primary" type="submit" data-t>Send request</button>
+      <button id="req-cancel" class="btn btn-small" type="button" data-t>Cancel</button>
+    </form>
+    <!-- picking a place on the map: the form steps aside, this brings it back -->
+    <!-- choosing a place (owner, 2026-12-05 — the standard picker): a pin
+         fixed in the map's middle, the map moved under it, "Set … here" -->
+    <div id="pick-center" class="pick-center hidden" aria-hidden="true"></div>
+    <div id="pick-bar" class="pick-bar hidden">
+      <button id="pick-set" type="button" class="btn btn-primary"></button>
+      <button id="req-pick-back" type="button" class="btn btn-small req-pick-back hidden" data-t>Back to the request</button>
+    </div>
+
+    <!-- a driver's waiting ride requests, oldest first: [Chat] [Accept] on each
+         (owner, 2026-12-04) -->
+    <div id="requests-backdrop" class="car-backdrop hidden"></div>
+    <div id="requests-sheet" class="car-sheet hidden" role="dialog" aria-modal="true" aria-labelledby="requests-title">
+      <h2 id="requests-title" tabindex="-1" data-t>Ride requests</h2>
+      <!-- what an Accept here couldn't do, said in the list: the banner is
+           behind the sheet (round R4 review, 2026-12-05) -->
+      <p id="requests-error" class="delete-error hidden" role="alert"></p>
+      <div id="requests-list" class="trips-list"></div>
+      <button id="requests-close" class="btn btn-small" type="button" data-t>Close</button>
+    </div>
+
     <!-- "Trips": newest first, kept on this phone until you sign out -->
     <div id="trips-backdrop" class="car-backdrop hidden"></div>
     <div id="trips-sheet" class="car-sheet hidden" role="dialog" aria-modal="true" aria-labelledby="trips-title">
@@ -488,6 +553,7 @@
   <script src="readstore.js"></script>
   <script src="chatstore.js"></script>
   <script src="tripstore.js"></script>
+  <script src="requestform.js"></script>
   <script src="car.js"></script>
   <script src="icons.js"></script>
   <script src="avatar.js"></script>

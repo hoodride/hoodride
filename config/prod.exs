@@ -23,6 +23,12 @@ config :hoodride, dev_login: false
 # the session cookie only over HTTPS
 config :hoodride, secure_cookie: true
 
+# …named with the __Host- prefix: a browser keeps it only from HTTPS, Path=/
+# and no Domain — a cookie planted over plain HTTP or by another subdomain
+# can't shadow it (cookie tossing; HoodrideWeb.Endpoint). Needs the Secure
+# above. Changing it signs everyone out once
+config :hoodride, session_cookie: "__Host-hoodride"
+
 # the stamped page and sw.js prepared once at start-up: the running server
 # serves exactly the version it started with (HoodrideWeb.PageController)
 config :hoodride, prepare_pages_at_boot: true

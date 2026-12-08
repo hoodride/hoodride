@@ -59,7 +59,8 @@ defmodule HoodrideWeb.OfflineTest do
 
   test "a change redraws the banner, unless a message is on screen (it restores it after)" do
     [w] = Regex.run(~r/const connWatch = HoodSync\.createConnWatch\(\{.*?\n\}\);/s, @app)
-    assert w =~ "if (!bannerTimer) setBanner(contextBanner());"
+    # (the background redraw: a message up keeps its time — refreshSituation)
+    assert w =~ "refreshSituation();"
   end
 
   test "live means the user channel is joined" do
@@ -126,6 +127,10 @@ defmodule HoodrideWeb.OfflineTest do
              ~s[.receive("timeout", () => (last ? unsay(t("Message didn't send — try again")) : attempt(true)));]
 
     assert send =~ "attempt(false);"
+    # (round 3, 2026-12-06) the server couldn't check the sign-in just now
+    # ("try_again"): a fact, not the guess "connection?" — the connection
+    # is fine (facts, not reasons)
+    assert send =~ ~s[try_again: t("Message didn't send — try again"),]
     [unsay] = Regex.run(~r/const unsay = \(why\) => \{.*?\n    \};/s, send)
     # (the bubble on screen now — redrawn if the chat was left and opened
     # again: test_browser/reloadscreens.mjs)

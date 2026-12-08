@@ -344,8 +344,14 @@ defmodule HoodrideWeb.RideFlowTest do
     assert_reply ref, :ok
 
     ref = push(dchan, "decline_request", %{"rider_id" => rider.id})
-    assert_reply ref, :ok
+    # (round BG review, 2026-12-07: "done" — the app says "Request declined"
+    # only when it was)
+    assert_reply ref, :ok, %{done: true}
     assert_push "request_declined", %{}
+
+    # nothing left to decline (gone already): said so — not "declined"
+    ref = push(dchan, "decline_request", %{"rider_id" => rider.id})
+    assert_reply ref, :ok, %{done: false}
 
     # request is gone, but "no" sticks: the same driver is on a cooldown
     assert Hoodride.Requests.open_request_of(rider.id) == nil
@@ -379,13 +385,15 @@ defmodule HoodrideWeb.RideFlowTest do
     assert is_integer(req)
 
     ref = push(dchan, "decline_request", %{"rider_id" => rider.id, "req" => req - 7})
-    assert_reply ref, :ok
+    # (nothing declined: "done: false" — the app doesn't say "Request
+    # declined" for it: round BG review, 2026-12-07)
+    assert_reply ref, :ok, %{done: false}
     refute_push "request_declined", %{}, 50
     ts = Hoodride.Requests.ts_of(req)
     assert %{ts: ^ts} = Hoodride.Requests.open_request_of(rider.id)
 
     ref = push(dchan, "decline_request", %{"rider_id" => rider.id, "req" => req})
-    assert_reply ref, :ok
+    assert_reply ref, :ok, %{done: true}
     assert_push "request_declined", %{}
     assert Hoodride.Requests.open_request_of(rider.id) == nil
   end

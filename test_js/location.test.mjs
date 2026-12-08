@@ -38,6 +38,11 @@ test("GPS runs only while something needs your position (web.dev: clearWatch oth
   assert.equal(F.gpsNeeded({ ...base, ride: { status: "requested" } }), false, "request pending: nothing is sent");
   assert.equal(F.gpsNeeded({ ...base, ride: { status: "connected" } }), true, "in a ride");
   assert.equal(F.gpsNeeded({ ...base, ride: { status: "arrived" } }), true, "arrived");
+  // the request form open, its pickup "Current location": live GPS — the
+  // exact point sent at Send is a live reading, as GO ONLINE's (owner,
+  // 2026-12-07); a pickup picked on the map: none needed
+  assert.equal(F.gpsNeeded({ ...base, form: true }), true, "request form, Current location");
+  assert.equal(F.gpsNeeded({ ...base, form: false }), false, "request form, a picked pickup");
   // a placed ✋ is sent once: no GPS while it's up
   assert.equal(F.gpsNeeded({ ...base, handRaised: true }), false, "✋ already placed");
 });
@@ -81,7 +86,7 @@ test("approximate: says to step outside if indoors, or CHECK Precise Location �
 
 test("denied: never 'waiting' — the steps to allow it again", () => {
   const m = F.locationMessage({ status: "denied", quality: null, waitedMs: 0, platform: "android", context: "request" });
-  assert.match(m, /blocked/);
+  assert.match(m, /can't get your location/);
   assert.match(m, /Permissions › Location/);
   assert.match(m, /driver can find you/);
   assert.doesNotMatch(m, /Finding/);
@@ -117,6 +122,34 @@ test("unavailable (location off for the whole device): turn on Location Services
   const m = F.locationMessage({ status: "unavailable", quality: null, waitedMs: 0, platform: "ios", context: "drive" });
   assert.match(m, /Location Services/);
   assert.doesNotMatch(m, /blocked/);
+});
+
+// Android Chrome answers "denied" both when Hood Ride is blocked AND when
+// the PHONE's Location is off (its permission check then says "ask" or
+// "blocked" too — Chromium geolocation_permission_context_android.cc):
+// the app can't tell which, so the Android steps name both, the phone's
+// switch first (owner-approved wording, round AV, 2026-12-07)
+test("Android 'denied': turn on the phone's Location first, then allow Hood Ride", () => {
+  const m = F.locationMessage({ status: "denied", platform: "android", context: "drive" });
+  assert.equal(
+    m,
+    "📍 Hood Ride can't get your location — to drive: turn on Location (swipe down › Location). Still not working? Allow Hood Ride: " +
+      "tap the icon at the left of the web address bar (top of the screen) › Permissions › Location › Allow (choose Precise if asked)" +
+      " — and in your phone's Settings › Apps › your browser › Permissions › Location › Allow, with Use precise location on. Hood Ride reloads when you come back."
+  );
+  assert.doesNotMatch(m, /blocked/, "not known to be blocked");
+  // the installed app: its own site steps, the phone's switch the same
+  const app = F.locationMessage({ status: "denied", platform: "android", context: "hand", standalone: true, app: "Chrome" });
+  assert.match(app, /^📍 Hood Ride can't get your location — .*: turn on Location \(swipe down › Location\)\. Still not working\? Allow Hood Ride: open Chrome › ⋮ › Settings › Site settings/);
+  // iPhone and computers: as before (the iPhone steps open the screen with
+  // Location Services' own switch at the top)
+  assert.match(F.locationMessage({ status: "denied", platform: "ios", context: "drive" }), /^📍 Location is blocked for Hood Ride/);
+  assert.match(F.locationMessage({ status: "denied", platform: "other", context: "drive" }), /^📍 Location is blocked for Hood Ride/);
+  // the driver's banner says the same
+  assert.match(
+    F.noFixBanner({ haveFix: false, mode: "driver", online: true, geoStatus: "denied", platform: "android" }),
+    /^Riders can't see you\. 📍 Hood Ride can't get your location — to drive: turn on Location/
+  );
 });
 
 test("online without a trusted reading: riders can't see you — and why, if it's blocked", () => {
@@ -196,12 +229,14 @@ test("Android, blocked: the browser's own site path, and the phone's switch for 
   assert.match(chrome, /Settings › Apps › Chrome › Permissions › Location/);
 
   const samsung = denied(UA.samsung);
-  assert.match(samsung, /menu › Settings › Sites and downloads › Site permissions › Location/);
+  assert.match(samsung, /menu › Settings › Sites and downloads › Site permissions › Location › allow Hood Ride/);
   assert.match(samsung, /Settings › Apps › Samsung Internet › Permissions › Location/);
 
   const firefox = denied(UA.firefoxAndroid);
   // (Firefox for Android: "Site settings" now — its own shipped strings, 2026-11-04)
-  assert.match(firefox, /⋮ › Settings › Site settings › Location/);
+  // (round BA, 2026-12-07: one site's own setting — "Location › Ask to allow"
+  // was every site's default, a blocked one stayed blocked)
+  assert.match(firefox, /⋮ › Settings › Site settings › Exceptions › this site › Location › Allowed/);
   assert.match(firefox, /Settings › Apps › Firefox › Permissions › Location/);
 
   assert.match(denied(UA.edgeAndroid), /Settings › Apps › Edge ›/);

@@ -507,6 +507,13 @@ html.on-map, html.on-map body { touch-action: pan-x pan-y; }
    the list too */
 #block-backdrop { z-index: 42; }
 #block-sheet { z-index: 43; }
+/* …and the map-app chooser over Trips (its "Open in maps", no app chosen
+   yet: the chooser opened behind the list — round AO review, 2026-12-06) */
+#nav-backdrop { z-index: 42; }
+#nav-sheet { z-index: 43; }
+/* a copy's word: over every sheet (Trips, a card) — the banner sits under
+   them, "Copied ✓" unseen (round AQ2 review, 2026-12-07) */
+.toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(24px + env(safe-area-inset-bottom)); z-index: 60; max-width: calc(100vw - 32px); padding: 10px 16px; border-radius: 12px; background: #2c2c2e; color: #fff; font-size: 15px; text-align: center; pointer-events: none; box-shadow: 0 4px 16px rgba(0,0,0,0.4); }
 /* pinned near the TOP, centred across: it grows only downward, so the Make
    box stays put when its suggestions open (centred, the whole form jumped
    up ~95 px at the first letter) — and on a phone it stays clear of the
@@ -826,7 +833,21 @@ html.on-map, html.on-map body { touch-action: pan-x pan-y; }
   gap: 12px;
   width: min(92vw, 380px);
   box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+  /* the room between the top bar and the bottom buttons: a ride's trip
+     made the card taller than that — sideways (a phone in a car mount) its
+     name and distance were above the screen, out of reach (round AF2
+     review, 2026-12-06). Its words scroll inside (.peer-info): the card is
+     a centred row, so a card that scrolled itself kept its top unreachable */
+  --card-room: calc(100vh - var(--topbar-h, 60px) - 86px - env(safe-area-inset-bottom) - 8px);
+  max-height: var(--card-room);
 }
+@supports (height: 100dvh) {
+  .peer-card { --card-room: calc(100dvh - var(--topbar-h, 60px) - 86px - env(safe-area-inset-bottom) - 8px); }
+}
+.peer-card .peer-info { max-height: calc(var(--card-room) - 28px); overflow-y: auto; }
+/* (its lines keep their height while it scrolls: a column's children shrink
+   by default — the name, cut with "…", went to 0 px: round AG2, 2026-12-06) */
+.peer-card .peer-info > * { flex-shrink: 0; }
 .avatar {
   border-radius: 50%;
   object-fit: cover;
@@ -1046,6 +1067,82 @@ html.chat-side .bottom-controls {
 }
 .trip-call .emoji-icon { width: 18px; height: 18px; margin: 0; }
 .trips-empty { padding: 12px 2px; text-align: center; font-size: 13px; }
+/* a waiting ride request (owner, 2026-12-04): who, how long ago, how far,
+   where to, the amount, the note — then [Chat] [Accept] */
+.req-row { display: flex; align-items: flex-start; gap: 10px; padding: 8px 2px; border-top: 1px solid #2c2c2e; }
+.req-row:first-child { border-top: 0; }
+/* ended while the list was open: kept in place, greyed (rows never shift
+   under a thumb) */
+.req-row-ended { opacity: 0.5; }
+/* each line under the last: they ran together — "to Riverside Mall$8.00"
+   (round AG2 review, 2026-12-06) */
+.req-row-info { display: flex; flex-direction: column; min-width: 0; }
+.req-row-line { font-size: 13px; }
+.req-row-buttons { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; }
+.req-row-buttons .btn { min-height: 44px; }
+/* a ride request's details (owner, 2026-12-04): the form, scrolling when
+   the keyboard leaves little room */
+.req-sheet { max-height: 88vh; overflow-y: auto; }
+.req-label { margin: 10px 0 4px; font-weight: 600; font-size: 14px; display: flex; justify-content: space-between; gap: 8px; }
+.req-count { font-weight: 400; font-size: 12px; }
+.req-place-row { display: flex; gap: 6px; margin-bottom: 6px; }
+/* her recent places (step 4): chips under the box, wrapping; a long one cut */
+.req-recent { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 2px; }
+/* a partner's number: Call, Text, Copy in a row, wrapping (step 4) */
+.trip-phone { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+.trip-sms, .trip-copy-phone { min-height: 36px; display: inline-flex; align-items: center; }
+/* (as its neighbours: the browser's own link blue on the dark card was hard
+   to read — round AO2 review) */
+.trip-sms { color: var(--accent); text-decoration: none; }
+.trip-copy-phone { background: none; border: 0; color: var(--accent); font: inherit; padding: 0 6px; min-width: 44px; cursor: pointer; }
+/* a long number, an unbroken address, a long "Open in maps": they wrap in
+   their box (the card's narrow column — its last digits, most of the
+   address, ran out of sight: step 4 layout pass, 2026-12-06) */
+.trip-call > span { min-width: 0; overflow-wrap: anywhere; }
+.trip-copy, .trip-open { overflow-wrap: anywhere; max-width: 100%; min-width: 0; }
+.trip-open { min-height: 36px; }
+.trip-place .trip-copy { min-height: 36px; display: inline-flex; align-items: center; }
+/* (a block, from its start: as a centred flex box a long one lost its
+   first words, no "…" — step 4 layout pass, 2026-12-06; a background of its
+   own: it read as bold text on the sheet) */
+.req-chip { display: block; text-align: start; max-width: 100%; min-height: 36px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; background: #2c2c2e; }
+.req-place { flex: 1; min-width: 0; text-align: start; justify-content: flex-start; }
+.req-clear { flex: none; min-width: 44px; justify-content: center; }
+.req-input {
+  width: 100%; box-sizing: border-box;
+  font: inherit; font-size: 16px; /* 16px: iOS doesn't zoom in */
+  padding: 10px 12px; min-height: 44px;
+  border-radius: 10px; border: 1px solid #3a3a3c; background: #2c2c2e; color: var(--text);
+}
+.req-hint { font-size: 12px; margin: 4px 0 0; }
+/* picking a place: the way back to the form, over the map — under the
+   Settings drawer (20/21), opened over it from the header (round BF2
+   review, 2026-12-07: the bar sat over its Sign out row) */
+/* choosing a place (owner, 2026-12-05): a pin fixed at the map's middle
+   (placed by the app over the map's centre, its point at the bottom), the
+   map moved under it; "Set … here" and "Back" in a bar at the bottom. Cars,
+   hands and piles hidden meanwhile — nothing to tap by mistake */
+.pick-center { position: absolute; z-index: 19; pointer-events: none; transform: translate(-50%, -100%); filter: drop-shadow(0 2px 3px rgba(0,0,0,0.5)); }
+.pick-center img { display: block; width: 40px; height: 40px; }
+.pick-bar { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(24px + env(safe-area-inset-bottom)); z-index: 19; display: flex; flex-direction: column; align-items: center; gap: 8px; width: max-content; max-width: calc(100vw - 32px); }
+.pick-bar .btn { min-height: 44px; }
+body.picking .marker-bubble, body.picking #bottom-controls { display: none !important; }
+/* …and the chat (owner, 2026-12-05): the picker is the whole map — the
+   ground under the pin was behind the chat on short phones. Back with Set
+   or Back */
+body.picking #chat { visibility: hidden !important; }
+/* (visibility, not display: the chat keeps its size, scroll and side-sheet
+   room while hidden — display:none read as 0×0 and moved the map, marked a
+   scrolled-up reader "at the bottom", left new messages undrawn: rounds
+   J3/K3, 2026-12-05) */
+/* the driver's request line: what they need to decide */
+.req-details { margin-top: 6px; font-size: 13px; opacity: .85; white-space: pre-line; }
+/* the ride's trip in the card */
+.peer-trip { display: flex; flex-direction: column; gap: 4px; margin-top: 6px; font-size: 13px; }
+.trip-place { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.trip-copy { font: inherit; color: var(--text); background: none; border: 0; padding: 4px 0; text-align: start; text-decoration: underline dotted; cursor: pointer; }
+.trip-open { color: var(--accent); text-decoration: none; display: inline-flex; align-items: center; gap: 4px; min-height: 32px; }
+.trip-open .emoji-icon { width: 16px; height: 16px; margin: 0; }
 .chat-header .card-close { top: 14px; }
 
 .chat-back { position: static; font-size: 22px; padding: 0 6px; display: inline-flex; align-items: center; gap: 4px; }

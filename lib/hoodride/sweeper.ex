@@ -11,7 +11,9 @@ defmodule Hoodride.Sweeper do
   # sweep_now/0 on purpose (a tick landing mid-test reaped that test's
   # presence-less drivers: random failures on a slow machine)
   @every_ms 60_000
-  @request_ttl div(Hoodride.Limits.request_expiry_ms(), 1000)
+  # (the repair pass's patience with a request's leftovers — no request
+  # has a timer: end_requests_of_gone_riders)
+  @request_repair_after div(Hoodride.Limits.request_repair_after_ms(), 1000)
   @presence_grace div(Hoodride.Limits.presence_grace_ms(), 1000)
   # the longest the pass waits on a map writer (a ride's start waits as long:
   # :ride_geo_timeout)
@@ -106,13 +108,16 @@ defmodule Hoodride.Sweeper do
 
   defp all_steps do
     [
-      {:expire_stale_requests, &expire_stale_requests/0},
+      {:end_requests_of_gone_riders, &end_requests_of_gone_riders/0},
       {:heal_orphan_ride_slots, &heal_orphan_ride_slots/0},
       {:heal_stranded_starting_seats, &heal_stranded_starting_seats/0},
       {:sweep_stale_geo, &sweep_stale_geo/0},
       {:heal_geo_consistency, &heal_geo_consistency/0},
       {:heal_unlawful_requests, &heal_unlawful_requests/0},
-      {:requests_heal_index, fn -> Hoodride.Requests.heal_index(@request_ttl) end},
+      {:requests_heal_index, fn -> Hoodride.Requests.heal_index(@request_repair_after) end},
+      # pages' version notes of people gone past the grace (kept through a
+      # dropped socket — rounds J2/J4; its own step: K2, 2026-12-05)
+      {:forget_gone_protocols, &forget_gone_protocols/0},
       {:sweep_empty_room_chats, &sweep_empty_room_chats/0},
       {:chat_heal_index, &Hoodride.Chat.heal_index/0},
       # message ids kept for retries: 10 minutes
@@ -338,7 +343,8 @@ defmodule Hoodride.Sweeper do
 
         in_ride?(driver_id) or not Hoodride.Geo.driver_on_map?(driver_id) ->
           repaired("unlawful request")
-          Hoodride.Requests.decline(driver_id, rider_id)
+          # (the driver's app told too: decline_for_driver)
+          Hoodride.Requests.decline_for_driver(driver_id, rider_id)
 
         true ->
           :ok
@@ -384,7 +390,7 @@ defmodule Hoodride.Sweeper do
   # A JUMP of the wall clock (crash review 2026-11-14): cars, requests and
   # chats are aged by it, so when it steps — booting with a wrong clock that
   # time sync then corrects — every age jumps at once, and a pass took every
-  # car off the map, expired every request, closed chats. The steady clock
+  # car off the map, ended requests, closed chats. The steady clock
   # never jumps: the wall clock's move since the last pass, less the steady
   # clock's, is the jump. Over @clock_skew_s, that pass skips its
   # time-based steps; live cars and rides refresh their times within
@@ -395,8 +401,53 @@ defmodule Hoodride.Sweeper do
   def clock_jump_s({wall0, mono0}, {wall1, mono1}), do: abs(wall1 - wall0 - (mono1 - mono0))
 
   @doc false
-  def expire_stale_requests do
-    Hoodride.Requests.expire_older_than(@request_ttl)
+  # the same judgement for another wall-clock pass (Hoodride.TokenPrune):
+  # `{wall_s, mono_s}` then and now — the jump, and whether it's over the line
+  def clock_jumped(then, now) do
+    jump = clock_jump_s(then, now)
+    {jump > @clock_skew_s, jump}
+  end
+
+  @doc false
+  # pages' version notes (Requests.note_protocol) of people gone past the
+  # grace: kept through a dropped socket, gone with them (rounds J2/J4/K2,
+  # 2026-12-05)
+  def forget_gone_protocols do
+    now = steady_now()
+
+    Hoodride.Requests.forget_protocols_of(fn uid ->
+      past_grace?(uid, now) and gone_past_grace?(uid)
+    end)
+  end
+
+  @doc false
+  # No timer on a request (owner, 2026-12-04): it ends as a chat does — the
+  # RIDER gone past the grace ends it here (asked again just before it ends:
+  # they may be back); the driver's side is sweep_stale_geo's reap, which
+  # declines everything waiting on them
+  def end_requests_of_gone_riders do
+    now = steady_now()
+
+    Hoodride.Requests.end_for_gone_riders(fn rider_id ->
+      gone = past_grace?(rider_id, now) and gone_past_grace?(rider_id)
+
+      # (why, when it's about to end one: connected or not, and the
+      # presence state and how long since — no user id: an unexplained end
+      # seen once in a journey, 2026-12-05, requestslist's Rex)
+      if gone do
+        {state, since} =
+          case :ets.lookup(:geo_presence, rider_id) do
+            [{_, st, t}] -> {st, now - t}
+            [] -> {:none, nil}
+          end
+
+        Logger.warning(
+          "ending a request, its rider looks gone: connected=#{Hoodride.Geo.connected?(rider_id)} presence=#{state} for=#{inspect(since)}s"
+        )
+      end
+
+      gone
+    end)
   end
 
   # drivers/hands whose owner is past grace vanish from the map — and so do
@@ -482,11 +533,15 @@ defmodule Hoodride.Sweeper do
       # grace, unless they share a ride — the same 5-minute rule that
       # already takes their car or hand off the map. Accepted trade-off: a
       # message sent to someone away 5+ minutes is lost with the chat.
-      # No request guard: a request never outlives grace (a driver gone past
-      # grace is reaped, and its requests declined, earlier in this same
-      # sweep; a rider's request expires 5 minutes after it was sent, before
-      # they can have been gone that long).
-      if (past_grace?(a, now) or past_grace?(b, now)) and not ride_between?(a, b) do
+      # A request between the two holds it (review, 2026-12-04): this step
+      # reads the clock again — a rider crossing the grace between the two
+      # steps lost the chat while their request stood. The request ends
+      # first (a driver gone past grace is reaped and its requests declined,
+      # a rider's ended — end_requests_of_gone_riders, an earlier step of
+      # this same sweep), then the chat here; a pass later only if the rider
+      # crossed the grace between the two steps.
+      if (past_grace?(a, now) or past_grace?(b, now)) and not ride_between?(a, b) and
+           not Hoodride.Requests.open_between?(a, b) do
         Hoodride.Chat.delete_conversation(key)
       end
     end)

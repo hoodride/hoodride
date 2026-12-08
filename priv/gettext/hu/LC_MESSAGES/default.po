@@ -10,12 +10,20 @@ msgid "(request withdrawn)"
 msgstr "(kérés visszavonva)"
 
 #: priv/static/app.js
+msgid "1 bag of laundry"
+msgstr "1 zsák szennyes"
+
+#: priv/static/app.js
 msgid "Accept ride"
 msgstr "Fuvar elfogadása"
 
 #: priv/static/app.js
 msgid "Accepting the ride…"
 msgstr "Fuvar elfogadása…"
+
+#: priv/static/app.js
+msgid "Accepting {name}'s ride…"
+msgstr "{name} fuvarjának elfogadása…"
 
 #: priv/static/app.js
 msgid "Accepting…"
@@ -42,8 +50,32 @@ msgid "Add your phone number?"
 msgstr "Megadod a telefonszámodat?"
 
 #: priv/static/app.js
+msgid "Address (needed)"
+msgstr "Cím (kötelező)"
+
+#: priv/static/app.js
+msgid "Address (optional)"
+msgstr "Cím (nem kötelező)"
+
+#: priv/static/app.js
 msgid "Already added"
 msgstr "Már hozzáadtad"
+
+#: priv/static/index.html
+msgid "Amount (optional)"
+msgstr "Összeg (nem kötelező)"
+
+#: priv/static/app.js
+msgid "Amount: a number, like 10 or 7.50"
+msgstr "Összeg: szám, pl. 10 vagy 7,50"
+
+#: priv/static/app.js
+msgid "Amount: at most {max}"
+msgstr "Összeg: legfeljebb {max}"
+
+#: priv/static/app.js
+msgid "Ask {name} for a ride"
+msgstr "Kérj fuvart tőle: {name}"
 
 #: priv/static/app.js
 msgid "Asked the first time you navigate"
@@ -56,6 +88,10 @@ msgstr "Legalább {min} karakter"
 #: priv/static/index.html
 msgid "Back"
 msgstr "Vissza"
+
+#: priv/static/index.html
+msgid "Back to the request"
+msgstr "Vissza a kéréshez"
 
 #: priv/static/index.html
 msgid "Before you start"
@@ -366,6 +402,10 @@ msgstr "Törlöd a fiókodat?"
 msgid "Demo"
 msgstr "Bemutató"
 
+#: priv/static/app.js, priv/static/index.html
+msgid "Destination"
+msgstr "Úti cél"
+
 #: priv/static/app.js
 msgid "Draft"
 msgstr "Piszkozat"
@@ -405,6 +445,10 @@ msgstr "Előbb fejezd be a mostani fuvarodat"
 #: priv/static/app.js
 msgid "Free"
 msgstr "Ingyenes"
+
+#: priv/static/app.js
+msgid "Free ride"
+msgstr "Ingyenes fuvar"
 
 #: priv/static/app.js
 msgid "GO OFFLINE"
@@ -497,8 +541,16 @@ msgid "Language"
 msgstr "Nyelv"
 
 #: priv/static/app.js
+msgid "Laundromat on 3rd"
+msgstr "Mosoda a 3. utcában"
+
+#: priv/static/app.js
 msgid "Leave demo"
 msgstr "Kilépés a bemutatóból"
+
+#: priv/static/index.html
+msgid "Leave empty to ask for a free ride."
+msgstr "Hagyd üresen, ha ingyenes fuvart kérsz."
 
 #: priv/static/app.js
 msgid "Loading older chats…"
@@ -531,6 +583,10 @@ msgstr "Térképjelölő"
 #: priv/static/index.html
 msgid "Meet here"
 msgstr "Találkozzunk itt"
+
+#: priv/static/index.html
+msgid "Meeting somewhere else? Pick it on the map so the driver goes there."
+msgstr "Máshol találkoztok? Válaszd ki a térképen, hogy a sofőr oda menjen."
 
 #: priv/static/index.html
 msgid "Message"
@@ -601,6 +657,10 @@ msgid "No phone number"
 msgstr "Nincs telefonszám"
 
 #: priv/static/app.js
+msgid "No ride requests waiting"
+msgstr "Nincs várakozó fuvarkérés"
+
+#: priv/static/app.js
 msgid "No trips yet"
 msgstr "Még nincs út"
 
@@ -615,6 +675,10 @@ msgstr "Nincs megadva"
 #: priv/static/app.js
 msgid "Not available"
 msgstr "Nem elérhető"
+
+#: priv/static/index.html
+msgid "Note (optional)"
+msgstr "Megjegyzés (nem kötelező)"
 
 #: priv/static/index.html
 msgid "Open directions in"
@@ -658,6 +722,10 @@ msgstr "{name} felvétele · koppints a 🧭 ikonra a navigációhoz"
 #: priv/static/app.js
 msgid "Picking up {name} · {seen} · tap 🧭 to navigate"
 msgstr "{name} felvétele · {seen} · koppints a 🧭 ikonra a navigációhoz"
+
+#: priv/static/app.js, priv/static/index.html
+msgid "Pickup"
+msgstr "Felvétel"
 
 #: priv/static/index.html
 msgid "Please read and agree to our {terms} and {privacy}."
@@ -704,6 +772,10 @@ msgid "Remove my number"
 msgstr "Számom eltávolítása"
 
 #: priv/static/index.html
+msgid "Remove the pin"
+msgstr "Tű eltávolítása"
+
+#: priv/static/index.html
 msgid "Removing it later stops it being sent on new rides; people you've already ridden with keep it."
 msgstr "Ha később eltávolítod, új utaknál már nem küldjük el; akikkel már utaztál, megtartják."
 
@@ -716,8 +788,8 @@ msgid "Request declined"
 msgstr "Kérés elutasítva"
 
 #: priv/static/app.js
-msgid "Request expired — ask again or try another driver"
-msgstr "A kérés lejárt – kérj újra, vagy próbálj másik sofőrt"
+msgid "Request ended"
+msgstr "A kérés véget ért"
 
 #: priv/static/app.js, priv/static/index.html
 msgid "Request ride"
@@ -735,9 +807,17 @@ msgstr "Fuvarkérés küldése…"
 msgid "Requesting…"
 msgstr "Küldés…"
 
+#: priv/static/index.html
+msgid "Requests"
+msgstr "Kérések"
+
 #: priv/static/app.js
 msgid "Ride ended"
 msgstr "A fuvar véget ért"
+
+#: priv/static/index.html
+msgid "Ride requests"
+msgstr "Fuvarkérések"
 
 #: priv/static/app.js
 msgid "Ride with {name}"
@@ -771,6 +851,10 @@ msgstr "Az utasok, akik valamit az autódban felejtenek, felhívhatnak. Csak azo
 msgid "Rides from your neighborhood"
 msgstr "Fuvarok a környékedről"
 
+#: priv/static/app.js
+msgid "Riverside Mall"
+msgstr "Folyóparti bevásárlóközpont"
+
 #: priv/static/sendfilter.js
 msgid "Safari Websites (or your browser's name, if you don't use Safari)"
 msgstr "Safari-webhelyek (vagy a böngésződ neve, ha nem a Safarit használod)"
@@ -794,6 +878,14 @@ msgstr "Nyelv keresése"
 #: priv/static/index.html
 msgid "Send"
 msgstr "Küldés"
+
+#: priv/static/index.html
+msgid "Send request"
+msgstr "Kérés küldése"
+
+#: priv/static/app.js
+msgid "Set where to pick you up — tap 📍 and pick it on the map"
+msgstr "Add meg, hol vegyenek fel — koppints a 📍-ra, és válaszd ki a térképen"
 
 #: priv/static/index.html
 msgid "Settings"
@@ -854,6 +946,10 @@ msgid "Source code on GitHub"
 msgstr "Forráskód a GitHubon"
 
 #: priv/static/app.js
+msgid "Still finding where you are — try again in a moment, or tap 📍 and pick it on the map"
+msgstr "Még keressük, hol vagy — próbáld újra egy pillanat múlva, vagy koppints a 📍-re, és válaszd ki a térképen"
+
+#: priv/static/app.js
 msgid "Tap again to end"
 msgstr "Koppints újra a befejezéshez"
 
@@ -881,6 +977,14 @@ msgstr "Ez az utas már nem keres fuvart"
 msgid "That's a different Google account — sign out first to use it"
 msgstr "Ez egy másik Google-fiók – a használatához előbb jelentkezz ki"
 
+#: priv/static/index.html
+msgid "The driver sees the addresses before accepting."
+msgstr "A sofőr elfogadás előtt látja a címeket."
+
+#: priv/static/index.html
+msgid "The driver sees this before accepting. Put addresses in Pickup and Destination."
+msgstr "A sofőr ezt elfogadás előtt látja. A címeket a Felvétel és az Úti cél mezőbe írd."
+
 #: priv/static/app.js
 msgid "This browser can't show the map — turn on hardware acceleration in its settings, or try another browser"
 msgstr "Ez a böngésző nem tudja megjeleníteni a térképet – kapcsold be a hardveres gyorsítást a beállításaiban, vagy próbálj ki egy másik böngészőt"
@@ -894,8 +998,8 @@ msgid "This page doesn't exist."
 msgstr "Ez az oldal nem létezik."
 
 #: priv/static/app.js
-msgid "Too late — the request was withdrawn"
-msgstr "Túl késő – a kérést visszavonták"
+msgid "Too long — at most {n}"
+msgstr "Túl hosszú — legfeljebb {n}"
 
 #: priv/static/app.js, priv/static/chatlist.js
 msgid "Too long — shorten your message to send"
@@ -904,6 +1008,10 @@ msgstr "Túl hosszú az üzenet – rövidítsd le az üzenetet, hogy elküldhes
 #: priv/static/app.js
 msgid "Too long — {max} characters at most"
 msgstr "Túl hosszú – legfeljebb {max} karakter"
+
+#: priv/static/app.js
+msgid "Too many marks stacked on one letter"
+msgstr "Túl sok jel egy betűn"
 
 #: priv/static/index.html
 msgid "Trips"
@@ -916,6 +1024,10 @@ msgstr "Újra"
 #: priv/static/index.html
 msgid "Type one, then tap + Add"
 msgstr "Írj be egyet, majd koppints a + Hozzáadás gombra"
+
+#: priv/static/app.js
+msgid "Type where you're going"
+msgstr "Írd be, hová mész"
 
 #: priv/static/index.html
 msgid "Type {word} to confirm"
@@ -936,6 +1048,10 @@ msgstr "Feloldod {name} letiltását?"
 #: priv/static/app.js
 msgid "Update available — tap to reload"
 msgstr "Frissítés érhető el – koppints az újratöltéshez"
+
+#: priv/static/index.html
+msgid "Use current location"
+msgstr "Jelenlegi helyzet használata"
 
 #: priv/static/app.js
 msgid "Use here"
@@ -1049,7 +1165,7 @@ msgstr "A neved és a fotód innen származik: {provider}"
 msgid "Your ride ended"
 msgstr "Az utad véget ért"
 
-#: priv/static/rehydrate.js
+#: priv/static/app.js, priv/static/rehydrate.js
 msgid "Your ride request ended — ask again if you still need a ride"
 msgstr "Az utazási kérésed véget ért. Kérj újra, ha még szükséged van fuvarra"
 
@@ -1146,8 +1262,8 @@ msgid "omw in a sec 🚗"
 msgstr "Mindjárt indulok 🚗"
 
 #: priv/static/sendfilter.js
-msgid "open the menu › Settings › Sites and downloads › Site permissions › Location"
-msgstr "nyisd meg a menüt › Beállítások › Webhelyek és letöltések › Webhelyengedélyek › Hely"
+msgid "open the menu › Settings › Sites and downloads › Site permissions › Location › allow Hood Ride"
+msgstr "nyisd meg a menüt › Beállítások › Webhelyek és letöltések › Webhelyengedélyek › Hely › engedélyezd a Hood Ride-nak"
 
 #: priv/static/sendfilter.js
 msgid "open your browser's Settings › Privacy and security › Site settings › Location › allow Hood Ride"
@@ -1158,8 +1274,8 @@ msgid "open {app} › ⋮ › Settings › Site settings › Location › allow 
 msgstr "nyisd meg: {app} › ⋮ › Beállítások › Webhelybeállítások › Tartózkodási hely › engedélyezd a Hood Ride-nak"
 
 #: priv/static/sendfilter.js
-msgid "open ⋮ › Settings › Site settings › Location › Ask to allow"
-msgstr "nyisd meg: ⋮ › Beállítások › Webhelyengedélyek › Hely › Engedélykérés"
+msgid "open ⋮ › Settings › Site settings › Exceptions › this site › Location › Allowed"
+msgstr "nyisd meg: ⋮ › Beállítások › Oldalbeállítások › Kivételek › ez a webhely › Hely › Engedélyezve"
 
 #: priv/static/index.html
 msgid "or go to hoodride.app on your phone"
@@ -1197,6 +1313,10 @@ msgstr "hogy vezethess"
 msgctxt "why location is needed"
 msgid "to show where you are"
 msgstr "hogy megmutasd, hol vagy"
+
+#: priv/static/app.js
+msgid "to {place}"
+msgstr "ide: {place}"
 
 #: priv/static/sendfilter.js
 msgid "turn on Location (swipe down › Location)"
@@ -1331,6 +1451,10 @@ msgid "{name} isn't in view — zoom in and find their car again"
 msgstr "{name} nincs a látható részen – nagyíts rá, és keresd meg újra az autóját"
 
 #: priv/static/app.js
+msgid "{name} wants a ride"
+msgstr "{name} fuvart kér"
+
+#: priv/static/app.js
 msgid "{name}'s gone offline — try another driver"
 msgstr "{name} offline lett – próbálj másik sofőrt"
 
@@ -1418,6 +1542,30 @@ msgstr "✋ Valakinek a közelben fuvar kell"
 msgid "✋ needs a ride"
 msgstr "✋ fuvart keres"
 
+#: priv/static/distance.js
+msgid "🏁 About {distance} to the destination"
+msgstr "🏁 Kb. {distance} az úti célig"
+
+#: priv/static/app.js
+msgid "🏁 Move the map to put the pin where you're going"
+msgstr "🏁 Mozgasd a térképet, hogy a tű a célon legyen"
+
+#: priv/static/app.js
+msgid "🏁 Pick on the map"
+msgstr "🏁 Választás a térképen"
+
+#: priv/static/app.js
+msgid "🏁 Picked on the map — change"
+msgstr "🏁 Kiválasztva a térképen — módosítás"
+
+#: priv/static/app.js
+msgid "🏁 Set destination here"
+msgstr "🏁 Cél ide"
+
+#: priv/static/distance.js
+msgid "🏁 The destination is close by"
+msgstr "🏁 A cél közel van"
+
 #: priv/static/app.js
 msgid "💬 Chat"
 msgstr "💬 Csevegés"
@@ -1426,13 +1574,29 @@ msgstr "💬 Csevegés"
 msgid "💬 Chat ({count})"
 msgstr "💬 Csevegés ({count})"
 
+#: priv/static/app.js
+msgid "💬 Text"
+msgstr "💬 SMS"
+
+#: priv/static/app.js
+msgid "📋 Requests ({count})"
+msgstr "📋 Kérések ({count})"
+
 #: priv/static/sendfilter.js
 msgid "📍 Allow location when your browser asks — Hood Ride needs it {why}"
 msgstr "📍 Engedélyezd a helyadatokat, amikor a böngésző kéri – a Hood Ride-nak szüksége van rájuk, {why}"
 
+#: priv/static/app.js
+msgid "📍 Current location — change"
+msgstr "📍 Jelenlegi helyzet — módosítás"
+
 #: priv/static/app.js, priv/static/locator.js, priv/static/sendfilter.js
 msgid "📍 Finding your location…"
 msgstr "📍 Helyzeted meghatározása…"
+
+#: priv/static/sendfilter.js
+msgid "📍 Hood Ride can't get your location — {why}: {device}. Still not working? Allow Hood Ride: {steps}"
+msgstr "📍 A Hood Ride nem tudja lekérni a helyzetedet – {why}: {device}. Még mindig nem megy? Engedélyezd a Hood Ride-nak: {steps}"
 
 #: priv/static/sendfilter.js
 msgid "📍 Location is blocked for Hood Ride — allow it {why}: {steps}"
@@ -1455,8 +1619,24 @@ msgid "📍 Move pin"
 msgstr "📍 Jelölő áthelyezése"
 
 #: priv/static/app.js
+msgid "📍 Move the map to put the pin on your pickup"
+msgstr "📍 Mozgasd a térképet, hogy a tű a felvétel helyén legyen"
+
+#: priv/static/app.js
+msgid "📍 Picked on the map — change"
+msgstr "📍 Kiválasztva a térképen — módosítás"
+
+#: priv/static/app.js
 msgid "📍 Pin removed — your driver will come to you"
 msgstr "📍 Jelölő eltávolítva – a sofőröd hozzád jön"
+
+#: priv/static/app.js
+msgid "📍 Pinned place · {when}"
+msgstr "📍 Megjelölt hely · {when}"
+
+#: priv/static/app.js
+msgid "📍 Set pickup here"
+msgstr "📍 Felvétel ide"
 
 #: priv/static/locator.js
 msgid "📍 Share your location"
@@ -1495,8 +1675,28 @@ msgid "🟢 You're online · nobody nearby yet"
 msgstr "🟢 Online vagy · még senki sincs a közelben"
 
 #: priv/static/app.js
+msgid "🧭 Navigate"
+msgstr "🧭 Navigálás"
+
+#: priv/static/app.js
+msgid "🧭 Navigate to destination"
+msgstr "🧭 Navigálás az úti célhoz"
+
+#: priv/static/app.js
+msgid "🧭 Open in maps"
+msgstr "🧭 Megnyitás térképen"
+
+#: priv/static/app.js
+msgid "🧭 Searching the address {name} typed"
+msgstr "🧭 A(z) {name} által beírt cím keresése"
+
+#: priv/static/app.js
 msgid "🧭 Waiting for {name}'s exact location — or ask them to set a 📍 meeting spot"
 msgstr "🧭 Várakozás {name} pontos helyzetére – vagy kérd meg, hogy jelöljön ki egy 📍 találkozási pontot"
+
+#: priv/static/app.js
+msgid "🧭 Where {name} was when they sent the request"
+msgstr "🧭 Ahol {name} a kérés elküldésekor volt"
 
 #: priv/static/ridepos.js
 msgid "🧭 {name} was last seen there over an hour ago"

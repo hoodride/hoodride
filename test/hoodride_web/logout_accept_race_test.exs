@@ -380,6 +380,8 @@ defmodule HoodrideWeb.LogoutAcceptRaceTest do
     assert channel =~
              "Hoodride.Requests.accept(socket.assigns.user, rider_id, still_signed_in(socket))"
 
-    assert channel =~ ~r/shareable_spot\(socket, payload\),\n\s+still_signed_in\(socket\)\n/
+    # (then the request's details: Hoodride.RequestDetails)
+    assert channel =~
+             ~r/shareable_spot\(socket, payload\),\n\s+still_signed_in\(socket\),\n\s+details\n/
   end
 end

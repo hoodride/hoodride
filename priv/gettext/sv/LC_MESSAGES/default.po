@@ -10,12 +10,20 @@ msgid "(request withdrawn)"
 msgstr "(förfrågan återkallad)"
 
 #: priv/static/app.js
+msgid "1 bag of laundry"
+msgstr "1 påse tvätt"
+
+#: priv/static/app.js
 msgid "Accept ride"
 msgstr "Acceptera"
 
 #: priv/static/app.js
 msgid "Accepting the ride…"
 msgstr "Accepterar resan…"
+
+#: priv/static/app.js
+msgid "Accepting {name}'s ride…"
+msgstr "Godkänner {name}s resa…"
 
 #: priv/static/app.js
 msgid "Accepting…"
@@ -42,8 +50,32 @@ msgid "Add your phone number?"
 msgstr "Lägga till ditt telefonnummer?"
 
 #: priv/static/app.js
+msgid "Address (needed)"
+msgstr "Adress (krävs)"
+
+#: priv/static/app.js
+msgid "Address (optional)"
+msgstr "Adress (valfritt)"
+
+#: priv/static/app.js
 msgid "Already added"
 msgstr "Redan tillagt"
+
+#: priv/static/index.html
+msgid "Amount (optional)"
+msgstr "Belopp (valfritt)"
+
+#: priv/static/app.js
+msgid "Amount: a number, like 10 or 7.50"
+msgstr "Belopp: ett tal, t.ex. 10 eller 7,50"
+
+#: priv/static/app.js
+msgid "Amount: at most {max}"
+msgstr "Belopp: högst {max}"
+
+#: priv/static/app.js
+msgid "Ask {name} for a ride"
+msgstr "Be {name} om skjuts"
 
 #: priv/static/app.js
 msgid "Asked the first time you navigate"
@@ -56,6 +88,10 @@ msgstr "Minst {min} tecken"
 #: priv/static/index.html
 msgid "Back"
 msgstr "Tillbaka"
+
+#: priv/static/index.html
+msgid "Back to the request"
+msgstr "Tillbaka till förfrågan"
 
 #: priv/static/index.html
 msgid "Before you start"
@@ -366,6 +402,10 @@ msgstr "Vill du radera ditt konto?"
 msgid "Demo"
 msgstr "Demo"
 
+#: priv/static/app.js, priv/static/index.html
+msgid "Destination"
+msgstr "Destination"
+
 #: priv/static/app.js
 msgid "Draft"
 msgstr "Utkast"
@@ -405,6 +445,10 @@ msgstr "Avsluta din pågående resa först"
 #: priv/static/app.js
 msgid "Free"
 msgstr "Gratis"
+
+#: priv/static/app.js
+msgid "Free ride"
+msgstr "Gratis skjuts"
 
 #: priv/static/app.js
 msgid "GO OFFLINE"
@@ -497,8 +541,16 @@ msgid "Language"
 msgstr "Språk"
 
 #: priv/static/app.js
+msgid "Laundromat on 3rd"
+msgstr "Tvättomaten på 3:e gatan"
+
+#: priv/static/app.js
 msgid "Leave demo"
 msgstr "Lämna demon"
+
+#: priv/static/index.html
+msgid "Leave empty to ask for a free ride."
+msgstr "Lämna tomt för att be om gratis skjuts."
 
 #: priv/static/app.js
 msgid "Loading older chats…"
@@ -531,6 +583,10 @@ msgstr "Kartmarkör"
 #: priv/static/index.html
 msgid "Meet here"
 msgstr "Ses här"
+
+#: priv/static/index.html
+msgid "Meeting somewhere else? Pick it on the map so the driver goes there."
+msgstr "Möts ni någon annanstans? Välj det på kartan så att föraren åker dit."
 
 #: priv/static/index.html
 msgid "Message"
@@ -601,6 +657,10 @@ msgid "No phone number"
 msgstr "Inget telefonnummer"
 
 #: priv/static/app.js
+msgid "No ride requests waiting"
+msgstr "Inga väntande skjutsförfrågningar"
+
+#: priv/static/app.js
 msgid "No trips yet"
 msgstr "Inga resor än"
 
@@ -615,6 +675,10 @@ msgstr "Inte tillagt"
 #: priv/static/app.js
 msgid "Not available"
 msgstr "Inte tillgänglig"
+
+#: priv/static/index.html
+msgid "Note (optional)"
+msgstr "Anteckning (valfritt)"
 
 #: priv/static/index.html
 msgid "Open directions in"
@@ -658,6 +722,10 @@ msgstr "Hämtar {name} · tryck på 🧭 för att navigera"
 #: priv/static/app.js
 msgid "Picking up {name} · {seen} · tap 🧭 to navigate"
 msgstr "Hämtar {name} · {seen} · tryck på 🧭 för att navigera"
+
+#: priv/static/app.js, priv/static/index.html
+msgid "Pickup"
+msgstr "Upphämtning"
 
 #: priv/static/index.html
 msgid "Please read and agree to our {terms} and {privacy}."
@@ -704,6 +772,10 @@ msgid "Remove my number"
 msgstr "Ta bort mitt nummer"
 
 #: priv/static/index.html
+msgid "Remove the pin"
+msgstr "Ta bort nålen"
+
+#: priv/static/index.html
 msgid "Removing it later stops it being sent on new rides; people you've already ridden with keep it."
 msgstr "Tar du bort det senare skickas det inte på nya resor; de du redan har åkt med behåller det."
 
@@ -716,8 +788,8 @@ msgid "Request declined"
 msgstr "Förfrågan avböjdes"
 
 #: priv/static/app.js
-msgid "Request expired — ask again or try another driver"
-msgstr "Förfrågan har gått ut. Fråga igen eller prova en annan förare"
+msgid "Request ended"
+msgstr "Förfrågan avslutad"
 
 #: priv/static/app.js, priv/static/index.html
 msgid "Request ride"
@@ -735,9 +807,17 @@ msgstr "Ber om skjuts…"
 msgid "Requesting…"
 msgstr "Skickar förfrågan…"
 
+#: priv/static/index.html
+msgid "Requests"
+msgstr "Förfrågningar"
+
 #: priv/static/app.js
 msgid "Ride ended"
 msgstr "Resan är avslutad"
+
+#: priv/static/index.html
+msgid "Ride requests"
+msgstr "Skjutsförfrågningar"
 
 #: priv/static/app.js
 msgid "Ride with {name}"
@@ -771,6 +851,10 @@ msgstr "Passagerare som glömmer något i din bil kan ringa dig. Det skickas bar
 msgid "Rides from your neighborhood"
 msgstr "Skjuts med dina grannar"
 
+#: priv/static/app.js
+msgid "Riverside Mall"
+msgstr "Köpcentret vid floden"
+
 #: priv/static/sendfilter.js
 msgid "Safari Websites (or your browser's name, if you don't use Safari)"
 msgstr "Safari-webbplatser (eller namnet på din webbläsare om du inte använder Safari)"
@@ -794,6 +878,14 @@ msgstr "Sök språk"
 #: priv/static/index.html
 msgid "Send"
 msgstr "Skicka"
+
+#: priv/static/index.html
+msgid "Send request"
+msgstr "Skicka förfrågan"
+
+#: priv/static/app.js
+msgid "Set where to pick you up — tap 📍 and pick it on the map"
+msgstr "Ange var du ska hämtas — tryck på 📍 och välj på kartan"
 
 #: priv/static/index.html
 msgid "Settings"
@@ -854,6 +946,10 @@ msgid "Source code on GitHub"
 msgstr "Källkod på GitHub"
 
 #: priv/static/app.js
+msgid "Still finding where you are — try again in a moment, or tap 📍 and pick it on the map"
+msgstr "Letar fortfarande efter var du är — försök igen om en stund, eller tryck på 📍 och välj på kartan"
+
+#: priv/static/app.js
 msgid "Tap again to end"
 msgstr "Tryck igen för att avsluta"
 
@@ -881,6 +977,14 @@ msgstr "Den passageraren letar inte längre"
 msgid "That's a different Google account — sign out first to use it"
 msgstr "Det är ett annat Google-konto. Logga ut först för att använda det"
 
+#: priv/static/index.html
+msgid "The driver sees the addresses before accepting."
+msgstr "Föraren ser adresserna innan hen godkänner."
+
+#: priv/static/index.html
+msgid "The driver sees this before accepting. Put addresses in Pickup and Destination."
+msgstr "Föraren ser det här innan hen godkänner. Skriv adresser under Upphämtning och Destination."
+
 #: priv/static/app.js
 msgid "This browser can't show the map — turn on hardware acceleration in its settings, or try another browser"
 msgstr "Den här webbläsaren kan inte visa kartan. Slå på maskinvaruacceleration i inställningarna eller prova en annan webbläsare"
@@ -894,8 +998,8 @@ msgid "This page doesn't exist."
 msgstr "Den här sidan finns inte."
 
 #: priv/static/app.js
-msgid "Too late — the request was withdrawn"
-msgstr "För sent: förfrågan har återkallats"
+msgid "Too long — at most {n}"
+msgstr "För långt — högst {n}"
 
 #: priv/static/app.js, priv/static/chatlist.js
 msgid "Too long — shorten your message to send"
@@ -904,6 +1008,10 @@ msgstr "Meddelandet är för långt: korta ner meddelandet för att skicka det"
 #: priv/static/app.js
 msgid "Too long — {max} characters at most"
 msgstr "För långt – högst {max} tecken"
+
+#: priv/static/app.js
+msgid "Too many marks stacked on one letter"
+msgstr "För många tecken staplade på en bokstav"
 
 #: priv/static/index.html
 msgid "Trips"
@@ -916,6 +1024,10 @@ msgstr "Försök igen"
 #: priv/static/index.html
 msgid "Type one, then tap + Add"
 msgstr "Skriv ett och tryck sedan på + Lägg till"
+
+#: priv/static/app.js
+msgid "Type where you're going"
+msgstr "Skriv vart du ska"
 
 #: priv/static/index.html
 msgid "Type {word} to confirm"
@@ -936,6 +1048,10 @@ msgstr "Vill du häva blockeringen av {name}?"
 #: priv/static/app.js
 msgid "Update available — tap to reload"
 msgstr "Uppdatering tillgänglig. Tryck för att läsa in igen"
+
+#: priv/static/index.html
+msgid "Use current location"
+msgstr "Använd nuvarande plats"
 
 #: priv/static/app.js
 msgid "Use here"
@@ -1049,7 +1165,7 @@ msgstr "Ditt namn och din bild kommer från {provider}"
 msgid "Your ride ended"
 msgstr "Din resa är slut"
 
-#: priv/static/rehydrate.js
+#: priv/static/app.js, priv/static/rehydrate.js
 msgid "Your ride request ended — ask again if you still need a ride"
 msgstr "Din reseförfrågan är slut. Fråga igen om du fortfarande behöver en resa"
 
@@ -1146,8 +1262,8 @@ msgid "omw in a sec 🚗"
 msgstr "Åker om en sekund 🚗"
 
 #: priv/static/sendfilter.js
-msgid "open the menu › Settings › Sites and downloads › Site permissions › Location"
-msgstr "öppna menyn › Inställningar › Webbplatser och nedladdningar › Webbplatsbehörigheter › Plats"
+msgid "open the menu › Settings › Sites and downloads › Site permissions › Location › allow Hood Ride"
+msgstr "öppna menyn › Inställningar › Webbplatser och nedladdningar › Webbplatsbehörigheter › Plats › tillåt Hood Ride"
 
 #: priv/static/sendfilter.js
 msgid "open your browser's Settings › Privacy and security › Site settings › Location › allow Hood Ride"
@@ -1158,8 +1274,8 @@ msgid "open {app} › ⋮ › Settings › Site settings › Location › allow 
 msgstr "öppna {app} › ⋮ › Inställningar › Webbplatsinställningar › Plats › tillåt Hood Ride"
 
 #: priv/static/sendfilter.js
-msgid "open ⋮ › Settings › Site settings › Location › Ask to allow"
-msgstr "öppna ⋮ › Inställningar › Webbplatsbehörigheter › Plats › Fråga för att tillåta"
+msgid "open ⋮ › Settings › Site settings › Exceptions › this site › Location › Allowed"
+msgstr "öppna ⋮ › Inställningar › Platsinställningar › Undantag › den här webbplatsen › Plats › Tillåten"
 
 #: priv/static/index.html
 msgid "or go to hoodride.app on your phone"
@@ -1197,6 +1313,10 @@ msgstr "för att köra"
 msgctxt "why location is needed"
 msgid "to show where you are"
 msgstr "för att visa var du är"
+
+#: priv/static/app.js
+msgid "to {place}"
+msgstr "till {place}"
 
 #: priv/static/sendfilter.js
 msgid "turn on Location (swipe down › Location)"
@@ -1331,6 +1451,10 @@ msgid "{name} isn't in view — zoom in and find their car again"
 msgstr "{name} syns inte. Zooma in och hitta bilen igen"
 
 #: priv/static/app.js
+msgid "{name} wants a ride"
+msgstr "{name} vill ha skjuts"
+
+#: priv/static/app.js
 msgid "{name}'s gone offline — try another driver"
 msgstr "{name} har gått offline. Prova en annan förare"
 
@@ -1418,6 +1542,30 @@ msgstr "✋ Någon i närheten behöver skjuts"
 msgid "✋ needs a ride"
 msgstr "✋ behöver skjuts"
 
+#: priv/static/distance.js
+msgid "🏁 About {distance} to the destination"
+msgstr "🏁 Ungefär {distance} till destinationen"
+
+#: priv/static/app.js
+msgid "🏁 Move the map to put the pin where you're going"
+msgstr "🏁 Flytta kartan så att nålen står där du ska"
+
+#: priv/static/app.js
+msgid "🏁 Pick on the map"
+msgstr "🏁 Välj på kartan"
+
+#: priv/static/app.js
+msgid "🏁 Picked on the map — change"
+msgstr "🏁 Vald på kartan — ändra"
+
+#: priv/static/app.js
+msgid "🏁 Set destination here"
+msgstr "🏁 Mål här"
+
+#: priv/static/distance.js
+msgid "🏁 The destination is close by"
+msgstr "🏁 Målet ligger nära"
+
 #: priv/static/app.js
 msgid "💬 Chat"
 msgstr "💬 Chatt"
@@ -1426,13 +1574,29 @@ msgstr "💬 Chatt"
 msgid "💬 Chat ({count})"
 msgstr "💬 Chatt ({count})"
 
+#: priv/static/app.js
+msgid "💬 Text"
+msgstr "💬 Sms"
+
+#: priv/static/app.js
+msgid "📋 Requests ({count})"
+msgstr "📋 Förfrågningar ({count})"
+
 #: priv/static/sendfilter.js
 msgid "📍 Allow location when your browser asks — Hood Ride needs it {why}"
 msgstr "📍 Tillåt plats när webbläsaren frågar. Hood Ride behöver den {why}"
 
+#: priv/static/app.js
+msgid "📍 Current location — change"
+msgstr "📍 Nuvarande plats — ändra"
+
 #: priv/static/app.js, priv/static/locator.js, priv/static/sendfilter.js
 msgid "📍 Finding your location…"
 msgstr "📍 Hittar din plats…"
+
+#: priv/static/sendfilter.js
+msgid "📍 Hood Ride can't get your location — {why}: {device}. Still not working? Allow Hood Ride: {steps}"
+msgstr "📍 Hood Ride kan inte hämta din plats — {why}: {device}. Fungerar det fortfarande inte? Tillåt Hood Ride: {steps}"
 
 #: priv/static/sendfilter.js
 msgid "📍 Location is blocked for Hood Ride — allow it {why}: {steps}"
@@ -1455,8 +1619,24 @@ msgid "📍 Move pin"
 msgstr "📍 Flytta nål"
 
 #: priv/static/app.js
+msgid "📍 Move the map to put the pin on your pickup"
+msgstr "📍 Flytta kartan så att nålen står där du hämtas"
+
+#: priv/static/app.js
+msgid "📍 Picked on the map — change"
+msgstr "📍 Vald på kartan — ändra"
+
+#: priv/static/app.js
 msgid "📍 Pin removed — your driver will come to you"
 msgstr "📍 Nålen togs bort: din förare kommer till dig"
+
+#: priv/static/app.js
+msgid "📍 Pinned place · {when}"
+msgstr "📍 Markerad plats · {when}"
+
+#: priv/static/app.js
+msgid "📍 Set pickup here"
+msgstr "📍 Upphämtning här"
 
 #: priv/static/locator.js
 msgid "📍 Share your location"
@@ -1495,8 +1675,28 @@ msgid "🟢 You're online · nobody nearby yet"
 msgstr "🟢 Du är online · ingen i närheten än"
 
 #: priv/static/app.js
+msgid "🧭 Navigate"
+msgstr "🧭 Navigera"
+
+#: priv/static/app.js
+msgid "🧭 Navigate to destination"
+msgstr "🧭 Navigera till destinationen"
+
+#: priv/static/app.js
+msgid "🧭 Open in maps"
+msgstr "🧭 Öppna i kartor"
+
+#: priv/static/app.js
+msgid "🧭 Searching the address {name} typed"
+msgstr "🧭 Söker adressen som {name} skrev"
+
+#: priv/static/app.js
 msgid "🧭 Waiting for {name}'s exact location — or ask them to set a 📍 meeting spot"
 msgstr "🧭 Väntar på exakt plats för {name}, eller be personen att välja en 📍 mötesplats"
+
+#: priv/static/app.js
+msgid "🧭 Where {name} was when they sent the request"
+msgstr "🧭 Där {name} var när förfrågan skickades"
 
 #: priv/static/ridepos.js
 msgid "🧭 {name} was last seen there over an hour ago"

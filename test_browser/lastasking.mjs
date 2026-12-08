@@ -33,6 +33,10 @@ await journey("lastasking: a reload while her request is still on its way keeps 
       return held;
     };
     document.getElementById("btn-ride-action").click();
+    // (Request ride opens its form since 2026-12-04 — filled and sent here,
+    // as the harness's click does: cdp.mjs)
+    document.getElementById("req-dest-text").value = "BT destination";
+    document.getElementById("req-sheet").requestSubmit();
     return true;
   })()`);
 

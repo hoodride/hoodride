@@ -9,6 +9,9 @@ defmodule Hoodride.RequestsEdgeTest do
     Ecto.Adapters.SQL.Sandbox.mode(Hoodride.Repo, {:shared, self()})
 
     Hoodride.TestHelpers.scrub_live_state()
+    # (every test's pause hooks gone with it — two groups set one and left
+    # it on, failing later modules' ride starts: round J1 review, 2026-12-05)
+    on_exit(fn -> Application.delete_env(:hoodride, :requests_hook) end)
 
     :ok
   end
@@ -176,6 +179,9 @@ defmodule Hoodride.RequestsEdgeTest do
 
     # driver 22 has a map row but no presence record → hard offline → reaped
     Hoodride.Geo.driver_update(%{id: 22, name: "D22", photo: nil}, "cell8g", nil)
+    # (the rider still around: one never seen is gone — their own request
+    # ended first, no timer since 2026-12-04)
+    Hoodride.Geo.user_connected(11)
     :ok = Requests.create(rider(11), 22)
 
     Hoodride.Sweeper.sweep_now()
@@ -196,6 +202,7 @@ defmodule Hoodride.RequestsEdgeTest do
     # blipped (grace starts NOW, well inside the 5-minute window)
     Hoodride.Geo.user_connected(22)
     on_map(22)
+    Hoodride.Geo.user_connected(11)
     :ok = Requests.create(rider(11), 22)
     Hoodride.Geo.user_disconnected(22)
 
@@ -832,5 +839,261 @@ defmodule Hoodride.RequestsEdgeTest do
       assert {:ok, :ok} = early || Task.yield(creator, 5_000)
       assert [%{after_id: ^id}] = Requests.pending_for_driver(22)
     end
+
+    # (server-races review, 2026-12-04) the repair pass read "no Accept at
+    # work", then an Accept set its mark and took the request, then the pass
+    # read "no request" — and deleted the details the Accept was about to
+    # read: the ride started with no trip
+    test "an Accept taking the request between the repair pass's reads: its details stay" do
+      old = System.monotonic_time(:second) - 10
+      :ets.insert(:ride_requests, {11, 22, old})
+      :ets.insert(:request_details, {{11, 22, old}, %{note: "2 bags"}})
+
+      Application.put_env(:hoodride, :requests_hook, fn
+        :heal_between ->
+          # the driver's Accept: its mark, then the take
+          :ets.insert(:ride_requests_accepting, {11, {self(), make_ref()}})
+          :ets.delete(:ride_requests, 11)
+
+        _ ->
+          nil
+      end)
+
+      Requests.heal_index(0)
+      assert [{_, %{note: "2 bags"}}] = :ets.lookup(:request_details, {11, 22, old})
+    end
+
+    # (same review) an Accept killed mid-way leaves its mark behind: only a
+    # LIVE one keeps a rider's leftovers — a dead one kept every later
+    # request's details for good
+    test "a dead Accept's mark keeps nothing, and goes" do
+      old = System.monotonic_time(:second) - 10
+      dead = spawn(fn -> :ok end)
+      ref = Process.monitor(dead)
+      assert_receive {:DOWN, ^ref, :process, ^dead, _}
+      :ets.insert(:ride_requests_accepting, {11, {dead, make_ref()}})
+      :ets.insert(:request_details, {{11, 22, old}, %{note: "old"}})
+      :ets.insert(:request_after, {{11, 22, old}, 5})
+
+      Requests.heal_index(0)
+      assert :ets.lookup(:request_details, {11, 22, old}) == []
+      assert :ets.lookup(:request_after, {11, 22, old}) == []
+      assert :ets.lookup(:ride_requests_accepting, 11) == []
+    end
+
+    # (round B2 review, 2026-12-04) a twin create in the same second (or a
+    # withdrawn one, retried with edited details) left ITS details under the
+    # key: first-come kept them, while the request saved was this one — the
+    # driver saw this one's preview, the ride carried the other's trip
+    test "the request saved carries its own details, not a twin's left under its key" do
+      on_map(22)
+
+      Application.put_env(:hoodride, :requests_hook, fn
+        :saving ->
+          now = System.monotonic_time(:second)
+
+          for t <- [now - 1, now],
+              do: :ets.insert(:request_details, {{11, 22, t}, %{note: "STALE"}})
+
+        _ ->
+          nil
+      end)
+
+      mine = %{
+        pickup: %{lat: 40.7154, lng: -74.0086, spot: "892a1072c63ffff"},
+        dest: nil,
+        pickup_text: nil,
+        dest_text: "Riverside Mall",
+        note: "mine",
+        amount: nil
+      }
+
+      assert :ok = Requests.create(rider(11), 22, nil, fn -> true end, mine)
+      [{_, _, ts}] = :ets.lookup(:ride_requests, 11)
+      assert [{_, %{note: "mine"}}] = :ets.lookup(:request_details, {11, 22, ts})
+    end
+
+    # (round B2 review) the rider's block, like the details: an Accept that
+    # has the request out keeps it — put back after a failed start, the
+    # request stood with no block
+    test "an Accept with the request out: the repair pass keeps its block" do
+      old = System.monotonic_time(:second) - 10
+      :ets.insert(:ride_requests_accepting, {11, {self(), make_ref()}})
+
+      :ets.insert(
+        :request_spots,
+        {11, 22, old, "892a1072c67ffff", System.monotonic_time(:millisecond)}
+      )
+
+      Requests.heal_index(0)
+      assert [_] = :ets.lookup(:request_spots, 11)
+    end
+
+    # (round C3 review, 2026-12-05) a refused try looked ("no request under
+    # my key"), a twin then saved under that key with the SAME details, and
+    # the refused try's delete took the twin's row: its ride had no trip
+    test "a refused try never deletes a twin's identical details saved meanwhile" do
+      on_map(22)
+      old = System.monotonic_time(:second) - 100
+      # her earlier request, still open: this try is refused
+      :ets.insert(:ride_requests, {11, 22, old})
+      :ets.insert(:requests_by_driver, {{22, 11}, old})
+      d = details_x()
+
+      Application.put_env(:hoodride, :requests_hook, fn
+        :lost_check ->
+          # the earlier one ends; the twin saves under this key, same details
+          [{key, _}] =
+            :ets.match_object(:request_details, {{11, 22, :_}, :_})
+            |> Enum.reject(fn {{_, _, t}, _} -> t == old end)
+
+          :ets.delete(:ride_requests, 11)
+          :ets.insert(:ride_requests, Tuple.insert_at(key, 0, nil) |> Tuple.delete_at(0))
+          :ets.insert(:request_details, {key, d})
+          Process.put(:twin_key, key)
+
+        _ ->
+          nil
+      end)
+
+      assert {:error, :already_requested} = Requests.create(rider(11), 22, nil, fn -> true end, d)
+      key = Process.get(:twin_key)
+      assert [{^key, ^d}] = :ets.lookup(:request_details, key)
+    end
+
+    # (same review) the server's own undo of a saved request (the driver
+    # gone offline that instant) deleted the details under the KEY — a twin
+    # saved there meanwhile lost its own
+    test "an undone request deletes only its own details, never a twin's saved meanwhile" do
+      on_map(22)
+      mine = details_x()
+      theirs = %{details_x() | note: "THEIRS"}
+
+      Application.put_env(:hoodride, :requests_hook, fn
+        :looked ->
+          # the driver goes offline: this request is undone
+          :ets.delete(:geo_drivers, 22)
+
+        :withdrawn ->
+          # the twin, the same key, saves its own details meanwhile
+          [{{11, 22, ts}, _}] = :ets.match_object(:request_details, {{11, 22, :_}, :_})
+          :ets.insert(:ride_requests, {11, 22, ts})
+          :ets.insert(:request_details, {{11, 22, ts}, theirs})
+          Process.put(:twin_ts, ts)
+
+        _ ->
+          nil
+      end)
+
+      assert {:error, :driver_offline} = Requests.create(rider(11), 22, nil, fn -> true end, mine)
+      ts = Process.get(:twin_ts)
+      assert [{_, %{note: "THEIRS"}}] = :ets.lookup(:request_details, {11, 22, ts})
+    end
+  end
+
+  # (round D2 review, 2026-12-05) the Accept names the request the driver
+  # SAW, as a Decline does: a newer one from the same rider (asked again
+  # with another destination while the Accept was on its way) is left alone
+  # (round G1 review, 2026-12-05) a start that failed can't put the request
+  # back — the rider asked another driver meanwhile: it ends, and the driver
+  # who tapped Accept is told (his app keeps a failed Accept's request)
+  # (round G2 review, 2026-12-05 — this release's old pages) a request
+  # saved WITHOUT details (an old page) where a twin's are left under its
+  # key: never shown as this request's
+  describe "a request without details" do
+    test "never carries a twin's details left under its key" do
+      on_map(22)
+
+      Application.put_env(:hoodride, :requests_hook, fn
+        :saving ->
+          now = System.monotonic_time(:second)
+
+          for t <- [now - 1, now],
+              do: :ets.insert(:request_details, {{11, 22, t}, %{note: "TWIN"}})
+
+        _ ->
+          nil
+      end)
+
+      assert :ok = Requests.create(rider(11), 22)
+      [{_, _, ts}] = :ets.lookup(:ride_requests, 11)
+      assert :ets.lookup(:request_details, {11, 22, ts}) == []
+    end
+  end
+
+  describe "a failed start, the slot taken" do
+    test "the driver told his request ended" do
+      on_map(22)
+      HoodrideWeb.Endpoint.subscribe("user:22")
+      now = System.monotonic_time(:second)
+      :ets.insert(:ride_requests, {11, 22, now})
+      :ets.insert(:requests_by_driver, {{22, 11}, now})
+
+      Application.put_env(:hoodride, :requests_hook, fn
+        :start ->
+          # meanwhile she asked driver 33: her slot is taken
+          :ets.insert(:ride_requests, {11, 33, now + 1})
+          {:error, :boom}
+
+        _ ->
+          nil
+      end)
+
+      assert {:error, _} = Requests.accept(%{id: 22, name: "D22"}, 11, nil, now)
+      req = Requests.req_of(now)
+
+      assert_received %Phoenix.Socket.Broadcast{
+        event: "request_expired_driver",
+        payload: %{from_id: 11, req: ^req}
+      }
+    end
+  end
+
+  describe "accept the request seen" do
+    test "an Accept naming an older request: gone — the newer one stands" do
+      on_map(22)
+      now = System.monotonic_time(:second)
+      :ets.insert(:ride_requests, {11, 22, now})
+      :ets.insert(:requests_by_driver, {{22, 11}, now})
+
+      assert {:error, :gone} = Requests.accept(%{id: 22, name: "D22"}, 11, nil, now - 5)
+      assert %{driver_id: 22} = Requests.open_request_of(11)
+    end
+  end
+
+  defp details_x,
+    do: %{
+      pickup: %{lat: 40.7154, lng: -74.0086, spot: "892a1072c63ffff"},
+      dest: nil,
+      pickup_text: nil,
+      dest_text: "Riverside Mall",
+      note: "same",
+      amount: nil
+    }
+
+  # (2026-12-05: a full run's "Dan has it") A request's stamp is the SECOND
+  # it was made: one cancelled and made again in the same second gets the
+  # SAME stamp, and the driver's app drops it as the withdrawn one. What
+  # rules that out for people is the cooldown after a cancel or decline —
+  # this guard keeps it so. If the cooldown is ever made settable to 0 (the
+  # admin panel), make stamps unique first (ARCHITECTURE.md, "Request
+  # stamps"; owner's call, 2026-12-05)
+  test "the cooldown that keeps a same-second re-request (the same stamp) from happening" do
+    assert Hoodride.Limits.request_cooldown_ms() >= 1_000,
+           "a cooldown under 1 s lets a request be made again in the same second — " <>
+             "with the same stamp, dropped by the driver's app: make stamps unique first"
+
+    # (…and it is what a re-request meets: the same stamp otherwise)
+    on_map(22)
+    HoodrideWeb.Endpoint.subscribe("user:22")
+    :ok = Requests.create(rider(11), 22)
+    assert_receive %Phoenix.Socket.Broadcast{event: "request", payload: %{req: first}}
+    Requests.cancel(11)
+    :ets.delete_all_objects(Hoodride.RateLimit)
+    :ok = Requests.create(rider(11), 22)
+    assert_receive %Phoenix.Socket.Broadcast{event: "request", payload: %{req: second}}
+
+    assert second == first,
+           "(the stamp is per second — the cooldown above is what keeps this apart)"
   end
 end

@@ -6,7 +6,7 @@
 //    it found out — "0 min ago" for a driver gone minutes.
 // 2. The request she knew of gone when she's back — a whole ride with him
 //    meanwhile (request → accept → end, none of it seen), or only a decline
-//    or an expiry: the block from when she asked is cleared. The server
+//    or the request ending: the block from when she asked is cleared. The server
 //    keeps no ride history, so the app can't tell these apart; a blank
 //    distance beats a wrong one, and his car fills it in again (owner,
 //    2026-11-25: no server note).
@@ -178,6 +178,10 @@ await journey("lastaway: a driver's last-known distance when the rider's phone w
       return lost;
     };
     document.getElementById("btn-ride-action").click();
+    // (Request ride opens its form since 2026-12-04 — filled and sent here,
+    // as the harness's click does: cdp.mjs)
+    document.getElementById("req-dest-text").value = "BT destination";
+    document.getElementById("req-sheet").requestSubmit();
     return true;
   })()`);
   await dax.waitFor(`realPeersById.get(${rosaId}) && realPeersById.get(${rosaId}).pending === true`, "the request reached Dax");

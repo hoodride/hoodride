@@ -16,7 +16,8 @@ defmodule Hoodride.Rides do
   `{:error, :signed_out}`, no ride. The sign-out looks for a ride AFTER it
   signs out (after_sign_out/1): whichever is second sees the other (A1).
   """
-  def start_ride(rider_id, driver_id, still_signed_in \\ fn -> true end) do
+  # `trip`: the accepted request's details (Hoodride.RequestDetails), or nil
+  def start_ride(rider_id, driver_id, still_signed_in \\ fn -> true end, trip \\ nil) do
     # The seats FIRST, claimed in the name of this caller (the driver's
     # connection): {user, {:pending, caller, rider, driver}} — atomically, both or
     # neither, so the same driver accepting two riders on two sockets gets
@@ -51,7 +52,9 @@ defmodule Hoodride.Rides do
                rider: rider_id,
                driver: driver_id,
                starter: self(),
-               still_signed_in: still_signed_in
+               still_signed_in: still_signed_in,
+               # (never printed, even in a crash before it starts)
+               trip: Hoodride.Rides.Hidden.wrap(trip)
              }),
            :ok <- begin(pid) do
         {:ok, id}
@@ -295,7 +298,7 @@ defmodule Hoodride.Rides.Ride do
     round(step * (0.8 + :rand.uniform() * 0.4))
   end
 
-  defp start(id, rider, driver, starter, peers, unnamed, still_signed_in) do
+  defp start(id, rider, driver, starter, peers, unnamed, still_signed_in, trip) do
     now = steady_s()
 
     # the seats taken over ONLY if they're still this start's claim — each
@@ -311,7 +314,7 @@ defmodule Hoodride.Rides.Ride do
       ])
 
     if took == 2,
-      do: seated(id, rider, driver, peers, unnamed, still_signed_in, now),
+      do: seated(id, rider, driver, peers, unnamed, still_signed_in, now, trip),
       else: lost_seats(id, rider, driver, starter)
   end
 
@@ -332,17 +335,28 @@ defmodule Hoodride.Rides.Ride do
     :lost
   end
 
-  defp seated(id, rider, driver, peers, unnamed, still_signed_in, now) do
+  defp seated(id, rider, driver, peers, unnamed, still_signed_in, now, trip) do
     # the seats are this ride's now — THEN: is the accepting sign-in still
     # there? Signed out since its check, its sign-out may have looked for a
     # ride before this (A1): nothing announced, no ride (its terminate/2
     # frees the seats)
     if still_signed_in.(),
-      do: started(id, rider, driver, peers, unnamed, now),
+      do: started(id, rider, driver, peers, unnamed, now, trip),
       else: :signed_out
   end
 
-  defp started(id, rider, driver, peers, unnamed, now) do
+  defp started(id, rider, driver, peers, unnamed, now, details) do
+    # the accepted request's details, as sent (owner, 2026-12-04): to both,
+    # now that the driver said yes — a pickup the rider CHOSE is the ride's
+    # 📍 meeting pin; their own spot means their live position, as before
+    trip = details && Hoodride.RequestDetails.exact(details)
+
+    pin =
+      case trip do
+        %{pickup: %{chosen: true, lat: lat, lng: lng}} -> %{lat: lat, lng: lng}
+        _ -> nil
+      end
+
     # your ride starting withdraws any outstanding ask you had elsewhere
     # (found by the invariant fuzzer: mutual requests + accept left a live
     # outgoing request from someone already mid-ride) — withdrawn FIRST so
@@ -378,7 +392,9 @@ defmodule Hoodride.Rides.Ride do
       HoodrideWeb.Endpoint.broadcast("user:#{uid}", "ride_started", %{
         ride_id: id,
         role: role,
-        peer: Map.fetch!(peers, uid)
+        peer: Map.fetch!(peers, uid),
+        trip: trip,
+        pin: pin
       })
     end
 
@@ -396,7 +412,10 @@ defmodule Hoodride.Rides.Ride do
        id: id,
        rider: rider,
        driver: driver,
-       pin: nil,
+       # (both wrapped: never printed — Hoodride.Rides.Hidden)
+       pin: Hoodride.Rides.Hidden.wrap(pin),
+       # where from, where to, the note, the amount (nil: no details)
+       trip: Hoodride.Rides.Hidden.wrap(trip),
        arrived: false,
        last_rider: now,
        last_driver: now,
@@ -429,7 +448,9 @@ defmodule Hoodride.Rides.Ride do
         peers = %{rider => driver_peer, driver => rider_peer}
         check = Map.get(args, :still_signed_in, fn -> true end)
 
-        case start(id, rider, driver, args.starter, peers, unnamed, check) do
+        trip = Hoodride.Rides.Hidden.unwrap(Map.get(args, :trip))
+
+        case start(id, rider, driver, args.starter, peers, unnamed, check, trip) do
           {:ok, state} ->
             Registry.unregister(Hoodride.Rides.Registry, {:starting, args.starter})
             {:reply, :ok, state}
@@ -452,7 +473,13 @@ defmodule Hoodride.Rides.Ride do
     do: {:reply, {:error, :starting}, starting}
 
   def handle_call(:get_state, _from, state) do
-    {:reply, Map.take(state, [:id, :rider, :driver, :pin, :arrived]), state}
+    reply =
+      state
+      |> Map.take([:id, :rider, :driver, :pin, :arrived, :trip])
+      |> Map.update!(:pin, &Hoodride.Rides.Hidden.unwrap/1)
+      |> Map.update!(:trip, &Hoodride.Rides.Hidden.unwrap/1)
+
+    {:reply, reply, state}
   end
 
   # only the driver declares arrival (their phone judges its own position,
@@ -470,7 +497,7 @@ defmodule Hoodride.Rides.Ride do
   def handle_call({:set_pin, user_id, pin}, _from, %{rider: rider} = state)
       when user_id == rider do
     broadcast(state.id, "pin", %{pin: pin})
-    {:reply, :ok, %{state | pin: pin} |> stamp(user_id)}
+    {:reply, :ok, %{state | pin: Hoodride.Rides.Hidden.wrap(pin)} |> stamp(user_id)}
   end
 
   def handle_call({:set_pin, _user_id, _pin}, _from, state),
@@ -533,8 +560,20 @@ defmodule Hoodride.Rides.Ride do
     |> Map.update(:log, [], fn log -> Enum.map(log, fn _ -> :redacted end) end)
   end
 
+  # …nor the trip (typed addresses, note, exact points) or the meeting pin
+  # (a picked pickup's exact point) — present or not is kept (security
+  # review, 2026-12-04: a crash printed them)
   defp redact_state(%{positions: %Positions{map: map}} = state),
-    do: %{state | positions: Map.new(map, fn {uid, _} -> {uid, :redacted} end)}
+    do: %{
+      state
+      | positions: Map.new(map, fn {uid, _} -> {uid, :redacted} end),
+        trip: state.trip && :redacted,
+        pin: state.pin && :redacted
+    }
+
+  # (still starting: its arguments carry the trip)
+  defp redact_state({:starting, %{} = args}),
+    do: {:starting, Map.update(args, :trip, nil, &(&1 && :redacted))}
 
   defp redact_state(other), do: other
 

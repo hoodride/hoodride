@@ -2,10 +2,11 @@ defmodule Hoodride.BootResilienceTest do
   @moduledoc """
   Crash review 2026-11-13: two TIDYING steps at start-up could stop the
   whole app from starting — the profile-photo folder (created, then old
-  photos swept) and the expired sign-ins (deleted before the valid ones
-  are loaded: a full disk refuses the delete). Tidying that fails is
-  logged and skipped; the app starts. (Loading the valid sign-ins is not
-  tidying: that one failing still stops the start, on purpose.)
+  photos swept) and the expired sign-ins (deleted at start-up: a full disk
+  refuses the delete). Tidying that fails is logged and skipped; the app
+  starts. (Nothing is loaded at start-up any more — each person's sign-ins
+  are read when first needed, since 2026-11-17; the daily pass,
+  Hoodride.TokenPrune, deletes expired ones in between.)
   """
   use ExUnit.Case, async: false
   import ExUnit.CaptureLog
@@ -39,6 +40,8 @@ defmodule Hoodride.BootResilienceTest do
     try do
       log = capture_log(fn -> assert Hoodride.SessionTokens.start_up() == :ok end)
       assert log =~ "expired sign-ins"
+      # (deploy/errors.sh reports "sign-in: " lines — round AX3 review)
+      assert log =~ ~r/\[warning\] sign-in: .*expired sign-ins/
     after
       Application.delete_env(:hoodride, :token_prune)
     end

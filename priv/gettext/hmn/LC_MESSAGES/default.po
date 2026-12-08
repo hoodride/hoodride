@@ -10,12 +10,20 @@ msgid "(request withdrawn)"
 msgstr "(rho kev thov tawm lawm)"
 
 #: priv/static/app.js
+msgid "1 bag of laundry"
+msgstr "1 lub hnab khaub ncaws"
+
+#: priv/static/app.js
 msgid "Accept ride"
 msgstr "Txais kev caij tsheb"
 
 #: priv/static/app.js
 msgid "Accepting the ride…"
 msgstr "Tab tom txais kev caij tsheb…"
+
+#: priv/static/app.js
+msgid "Accepting {name}'s ride…"
+msgstr "Tab tom txais {name} txoj kev caij…"
 
 #: priv/static/app.js
 msgid "Accepting…"
@@ -42,8 +50,32 @@ msgid "Add your phone number?"
 msgstr "Ntxiv koj tus xov tooj?"
 
 #: priv/static/app.js
+msgid "Address (needed)"
+msgstr "Chaw nyob (yuav tsum muaj)"
+
+#: priv/static/app.js
+msgid "Address (optional)"
+msgstr "Chaw nyob (xaiv tau)"
+
+#: priv/static/app.js
 msgid "Already added"
 msgstr "Twb ntxiv lawm"
+
+#: priv/static/index.html
+msgid "Amount (optional)"
+msgstr "Tus nqi (tsis yuam)"
+
+#: priv/static/app.js
+msgid "Amount: a number, like 10 or 7.50"
+msgstr "Tus nqi: ib tus lej, xws li 10 los yog 7.50"
+
+#: priv/static/app.js
+msgid "Amount: at most {max}"
+msgstr "Tus nqi: ntau tshaj plaws {max}"
+
+#: priv/static/app.js
+msgid "Ask {name} for a ride"
+msgstr "Thov {name} ib qho kev caij tsheb"
 
 #: priv/static/app.js
 msgid "Asked the first time you navigate"
@@ -56,6 +88,10 @@ msgstr "Tsawg kawg {min} tus ntawv"
 #: priv/static/index.html
 msgid "Back"
 msgstr "Rov qab"
+
+#: priv/static/index.html
+msgid "Back to the request"
+msgstr "Rov qab mus rau qhov kev thov"
 
 #: priv/static/index.html
 msgid "Before you start"
@@ -366,6 +402,10 @@ msgstr "Rho koj tus account tawm?"
 msgid "Demo"
 msgstr "Sim saib"
 
+#: priv/static/app.js, priv/static/index.html
+msgid "Destination"
+msgstr "Qhov chaw mus"
+
 #: priv/static/app.js
 msgid "Draft"
 msgstr "Tsab ntawv sau tseg"
@@ -405,6 +445,10 @@ msgstr "Ua kom tiav koj kev caij tsheb no ua ntej"
 #: priv/static/app.js
 msgid "Free"
 msgstr "Pub dawb"
+
+#: priv/static/app.js
+msgid "Free ride"
+msgstr "Kev caij tsheb pub dawb"
 
 #: priv/static/app.js
 msgid "GO OFFLINE"
@@ -497,8 +541,16 @@ msgid "Language"
 msgstr "Hom lus"
 
 #: priv/static/app.js
+msgid "Laundromat on 3rd"
+msgstr "Chaw ntxhua khaub ncaws ntawm txoj kev 3"
+
+#: priv/static/app.js
 msgid "Leave demo"
 msgstr "Tawm ntawm kev sim saib"
+
+#: priv/static/index.html
+msgid "Leave empty to ask for a free ride."
+msgstr "Tseg khoob yog koj thov kev caij tsheb pub dawb."
 
 #: priv/static/app.js
 msgid "Loading older chats…"
@@ -531,6 +583,10 @@ msgstr "Cim ntawm daim ntawv qhia chaw"
 #: priv/static/index.html
 msgid "Meet here"
 msgstr "Ntsib ntawm no"
+
+#: priv/static/index.html
+msgid "Meeting somewhere else? Pick it on the map so the driver goes there."
+msgstr "Ntsib rau lwm qhov chaw? Xaiv nws ntawm daim ntawv qhia kom tus tsav tsheb mus qhov ntawd."
 
 #: priv/static/index.html
 msgid "Message"
@@ -601,6 +657,10 @@ msgid "No phone number"
 msgstr "Tsis muaj xov tooj"
 
 #: priv/static/app.js
+msgid "No ride requests waiting"
+msgstr "Tsis muaj kev thov caij tsheb tos"
+
+#: priv/static/app.js
 msgid "No trips yet"
 msgstr "Tseem tsis tau muaj kev caij tsheb"
 
@@ -615,6 +675,10 @@ msgstr "Tsis tau ntxiv"
 #: priv/static/app.js
 msgid "Not available"
 msgstr "Tsis muaj"
+
+#: priv/static/index.html
+msgid "Note (optional)"
+msgstr "Lus ceeb toom (tsis yuam)"
 
 #: priv/static/index.html
 msgid "Open directions in"
@@ -658,6 +722,10 @@ msgstr "Tab tom mus tos {name} · nias 🧭 txhawm rau qhia kev"
 #: priv/static/app.js
 msgid "Picking up {name} · {seen} · tap 🧭 to navigate"
 msgstr "Tab tom mus tos {name} · {seen} · nias 🧭 txhawm rau qhia kev"
+
+#: priv/static/app.js, priv/static/index.html
+msgid "Pickup"
+msgstr "Qhov chaw tos"
 
 #: priv/static/index.html
 msgid "Please read and agree to our {terms} and {privacy}."
@@ -704,6 +772,10 @@ msgid "Remove my number"
 msgstr "Tshem kuv tus xov tooj"
 
 #: priv/static/index.html
+msgid "Remove the pin"
+msgstr "Tshem tus pin"
+
+#: priv/static/index.html
 msgid "Removing it later stops it being sent on new rides; people you've already ridden with keep it."
 msgstr "Yog koj tshem nws tom qab, nws yuav tsis raug xa rau kev caij tsheb tshiab; cov neeg koj twb caij nrog lawm tseem khaws nws."
 
@@ -716,8 +788,8 @@ msgid "Request declined"
 msgstr "Kev thov tsis raug txais"
 
 #: priv/static/app.js
-msgid "Request expired — ask again or try another driver"
-msgstr "Kev thov tas sijhawm lawm — rov thov dua lossis sim lwm tus tsav tsheb"
+msgid "Request ended"
+msgstr "Kev thov xaus lawm"
 
 #: priv/static/app.js, priv/static/index.html
 msgid "Request ride"
@@ -735,9 +807,17 @@ msgstr "Tab tom thov koj kev caij tsheb…"
 msgid "Requesting…"
 msgstr "Tab tom thov…"
 
+#: priv/static/index.html
+msgid "Requests"
+msgstr "Kev thov"
+
 #: priv/static/app.js
 msgid "Ride ended"
 msgstr "Kev caij tsheb xaus lawm"
+
+#: priv/static/index.html
+msgid "Ride requests"
+msgstr "Kev thov caij tsheb"
 
 #: priv/static/app.js
 msgid "Ride with {name}"
@@ -771,6 +851,10 @@ msgstr "Cov neeg caij tsheb uas tseg dab tsi hauv koj lub tsheb yuav hu tau rau 
 msgid "Rides from your neighborhood"
 msgstr "Caij tsheb nrog neeg zej zog"
 
+#: priv/static/app.js
+msgid "Riverside Mall"
+msgstr "Khw loj ntawm ntug dej"
+
 #: priv/static/sendfilter.js
 msgid "Safari Websites (or your browser's name, if you don't use Safari)"
 msgstr "Safari Websites (lossis koj lub browser lub npe, yog koj tsis siv Safari)"
@@ -794,6 +878,14 @@ msgstr "Nrhiav hom lus"
 #: priv/static/index.html
 msgid "Send"
 msgstr "Xa"
+
+#: priv/static/index.html
+msgid "Send request"
+msgstr "Xa qhov kev thov"
+
+#: priv/static/app.js
+msgid "Set where to pick you up — tap 📍 and pick it on the map"
+msgstr "Teeb qhov chaw tos koj — kov 📍 thiab xaiv ntawm daim ntawv qhia"
 
 #: priv/static/index.html
 msgid "Settings"
@@ -854,6 +946,10 @@ msgid "Source code on GitHub"
 msgstr "Source code ntawm GitHub"
 
 #: priv/static/app.js
+msgid "Still finding where you are — try again in a moment, or tap 📍 and pick it on the map"
+msgstr "Tseem tab tom nrhiav koj nyob qhov twg — sim dua ib pliag, los yog nias 📍 thiab xaiv ntawm daim ntawv qhia"
+
+#: priv/static/app.js
 msgid "Tap again to end"
 msgstr "Kov dua ib zaug kom xaus"
 
@@ -881,6 +977,14 @@ msgstr "Tus caij tsheb ntawd tsis nrhiav lawm"
 msgid "That's a different Google account — sign out first to use it"
 msgstr "Qhov no yog lwm tus account Google — tawm ua ntej mam li siv tau"
 
+#: priv/static/index.html
+msgid "The driver sees the addresses before accepting."
+msgstr "Tus tsav tsheb pom cov chaw nyob ua ntej txais."
+
+#: priv/static/index.html
+msgid "The driver sees this before accepting. Put addresses in Pickup and Destination."
+msgstr "Tus tsav tsheb pom qhov no ua ntej txais. Muab chaw nyob tso rau hauv Qhov chaw tos thiab Qhov chaw mus."
+
 #: priv/static/app.js
 msgid "This browser can't show the map — turn on hardware acceleration in its settings, or try another browser"
 msgstr "Lub browser no qhia tsis tau daim ntawv qhia chaw — qhib hardware acceleration hauv nws cov settings, lossis sim lwm lub browser"
@@ -894,8 +998,8 @@ msgid "This page doesn't exist."
 msgstr "Tsis muaj nplooj no."
 
 #: priv/static/app.js
-msgid "Too late — the request was withdrawn"
-msgstr "Lig dhau lawm — kev thov raug rho tawm lawm"
+msgid "Too long — at most {n}"
+msgstr "Ntev dhau — tsis pub dhau {n}"
 
 #: priv/static/app.js, priv/static/chatlist.js
 msgid "Too long — shorten your message to send"
@@ -904,6 +1008,10 @@ msgstr "Cov lus ntev dhau — txiav cov lus kom luv mam li xa tau"
 #: priv/static/app.js
 msgid "Too long — {max} characters at most"
 msgstr "Ntev dhau lawm — ntau tshaj {max} tus ntawv"
+
+#: priv/static/app.js
+msgid "Too many marks stacked on one letter"
+msgstr "Muaj cov cim ntau dhau ntawm ib tug tsiaj ntawv"
 
 #: priv/static/index.html
 msgid "Trips"
@@ -916,6 +1024,10 @@ msgstr "Sim dua"
 #: priv/static/index.html
 msgid "Type one, then tap + Add"
 msgstr "Ntaus ib qho, ces nias + Ntxiv"
+
+#: priv/static/app.js
+msgid "Type where you're going"
+msgstr "Sau qhov chaw koj mus"
 
 #: priv/static/index.html
 msgid "Type {word} to confirm"
@@ -936,6 +1048,10 @@ msgstr "Tshem kev thaiv {name}?"
 #: priv/static/app.js
 msgid "Update available — tap to reload"
 msgstr "Muaj qhov tshiab — nias kom rov thauj"
+
+#: priv/static/index.html
+msgid "Use current location"
+msgstr "Siv qhov chaw tam sim no"
 
 #: priv/static/app.js
 msgid "Use here"
@@ -1049,7 +1165,7 @@ msgstr "Koj lub npe thiab duab los ntawm {provider}"
 msgid "Your ride ended"
 msgstr "Koj txoj kev caij tsheb tas lawm"
 
-#: priv/static/rehydrate.js
+#: priv/static/app.js, priv/static/rehydrate.js
 msgid "Your ride request ended — ask again if you still need a ride"
 msgstr "Koj daim ntawv thov caij tsheb tas lawm — thov dua yog tias koj tseem xav tau ib lub tsheb"
 
@@ -1146,8 +1262,8 @@ msgid "omw in a sec 🚗"
 msgstr "kuv yuav tuaj tam sim no 🚗"
 
 #: priv/static/sendfilter.js
-msgid "open the menu › Settings › Sites and downloads › Site permissions › Location"
-msgstr "qhib cov menu › Settings › Sites and downloads › Site permissions › Location"
+msgid "open the menu › Settings › Sites and downloads › Site permissions › Location › allow Hood Ride"
+msgstr "qhib cov menu › Settings › Sites and downloads › Site permissions › Location › cia Hood Ride"
 
 #: priv/static/sendfilter.js
 msgid "open your browser's Settings › Privacy and security › Site settings › Location › allow Hood Ride"
@@ -1158,8 +1274,8 @@ msgid "open {app} › ⋮ › Settings › Site settings › Location › allow 
 msgstr "qhib {app} › ⋮ › Settings › Site settings › Location › cia Hood Ride"
 
 #: priv/static/sendfilter.js
-msgid "open ⋮ › Settings › Site settings › Location › Ask to allow"
-msgstr "qhib ⋮ › Settings › Site settings › Location › Ask to allow"
+msgid "open ⋮ › Settings › Site settings › Exceptions › this site › Location › Allowed"
+msgstr "qhib ⋮ › Settings › Site settings › Exceptions › lub vev xaib no › Location › Allowed"
 
 #: priv/static/index.html
 msgid "or go to hoodride.app on your phone"
@@ -1197,6 +1313,10 @@ msgstr "txhawm rau tsav tsheb"
 msgctxt "why location is needed"
 msgid "to show where you are"
 msgstr "txhawm rau qhia qhov chaw koj nyob"
+
+#: priv/static/app.js
+msgid "to {place}"
+msgstr "mus rau {place}"
 
 #: priv/static/sendfilter.js
 msgid "turn on Location (swipe down › Location)"
@@ -1324,6 +1444,10 @@ msgid "{name} isn't in view — zoom in and find their car again"
 msgstr "Pom tsis tau {name} — zoom los ze thiab nrhiav nws lub tsheb dua"
 
 #: priv/static/app.js
+msgid "{name} wants a ride"
+msgstr "{name} xav caij tsheb"
+
+#: priv/static/app.js
 msgid "{name}'s gone offline — try another driver"
 msgstr "{name} mus offline lawm — sim lwm tus tsav tsheb"
 
@@ -1411,6 +1535,30 @@ msgstr "✋ Muaj ib tug neeg nyob ze xav caij tsheb"
 msgid "✋ needs a ride"
 msgstr "✋ xav caij tsheb"
 
+#: priv/static/distance.js
+msgid "🏁 About {distance} to the destination"
+msgstr "🏁 Kwv yees {distance} mus txog qhov chaw mus"
+
+#: priv/static/app.js
+msgid "🏁 Move the map to put the pin where you're going"
+msgstr "🏁 Txav daim ntawv qhia kom tus pin nyob qhov koj mus"
+
+#: priv/static/app.js
+msgid "🏁 Pick on the map"
+msgstr "🏁 Xaiv ntawm daim ntawv qhia"
+
+#: priv/static/app.js
+msgid "🏁 Picked on the map — change"
+msgstr "🏁 Xaiv ntawm daim ntawv qhia lawm — hloov"
+
+#: priv/static/app.js
+msgid "🏁 Set destination here"
+msgstr "🏁 Qhov mus ntawm no"
+
+#: priv/static/distance.js
+msgid "🏁 The destination is close by"
+msgstr "🏁 Qhov mus nyob ze ze"
+
 #: priv/static/app.js
 msgid "💬 Chat"
 msgstr "💬 Sib tham"
@@ -1419,13 +1567,29 @@ msgstr "💬 Sib tham"
 msgid "💬 Chat ({count})"
 msgstr "💬 Sib tham ({count})"
 
+#: priv/static/app.js
+msgid "💬 Text"
+msgstr "💬 Xa ntawv"
+
+#: priv/static/app.js
+msgid "📋 Requests ({count})"
+msgstr "📋 Kev thov ({count})"
+
 #: priv/static/sendfilter.js
 msgid "📍 Allow location when your browser asks — Hood Ride needs it {why}"
 msgstr "📍 Cia siv qhov chaw nyob thaum koj lub browser nug — Hood Ride xav tau nws {why}"
 
+#: priv/static/app.js
+msgid "📍 Current location — change"
+msgstr "📍 Qhov chaw tam sim no — hloov"
+
 #: priv/static/app.js, priv/static/locator.js, priv/static/sendfilter.js
 msgid "📍 Finding your location…"
 msgstr "📍 Tab tom nrhiav koj qhov chaw nyob…"
+
+#: priv/static/sendfilter.js
+msgid "📍 Hood Ride can't get your location — {why}: {device}. Still not working? Allow Hood Ride: {steps}"
+msgstr "📍 Hood Ride nrhiav tsis tau koj qhov chaw nyob — {why}: {device}. Tseem tsis ua haujlwm? Cia Hood Ride siv: {steps}"
 
 #: priv/static/sendfilter.js
 msgid "📍 Location is blocked for Hood Ride — allow it {why}: {steps}"
@@ -1448,8 +1612,24 @@ msgid "📍 Move pin"
 msgstr "📍 Txav tus pin"
 
 #: priv/static/app.js
+msgid "📍 Move the map to put the pin on your pickup"
+msgstr "📍 Txav daim ntawv qhia kom tus pin nyob qhov tos koj"
+
+#: priv/static/app.js
+msgid "📍 Picked on the map — change"
+msgstr "📍 Xaiv ntawm daim ntawv qhia lawm — hloov"
+
+#: priv/static/app.js
 msgid "📍 Pin removed — your driver will come to you"
 msgstr "📍 Rho tus pin tawm lawm — koj tus tsav tsheb yuav tuaj cuag koj"
+
+#: priv/static/app.js
+msgid "📍 Pinned place · {when}"
+msgstr "📍 Qhov chaw tau cim · {when}"
+
+#: priv/static/app.js
+msgid "📍 Set pickup here"
+msgstr "📍 Qhov tos ntawm no"
 
 #: priv/static/locator.js
 msgid "📍 Share your location"
@@ -1488,8 +1668,28 @@ msgid "🟢 You're online · nobody nearby yet"
 msgstr "🟢 Koj nyob online lawm · tseem tsis tau muaj leej twg nyob ze"
 
 #: priv/static/app.js
+msgid "🧭 Navigate"
+msgstr "🧭 Qhia kev"
+
+#: priv/static/app.js
+msgid "🧭 Navigate to destination"
+msgstr "🧭 Qhia kev mus rau qhov chaw mus"
+
+#: priv/static/app.js
+msgid "🧭 Open in maps"
+msgstr "🧭 Qhib hauv daim ntawv qhia"
+
+#: priv/static/app.js
+msgid "🧭 Searching the address {name} typed"
+msgstr "🧭 Tab tom nrhiav qhov chaw nyob uas {name} sau"
+
+#: priv/static/app.js
 msgid "🧭 Waiting for {name}'s exact location — or ask them to set a 📍 meeting spot"
 msgstr "🧭 Tab tom tos {name} qhov chaw nyob tseeb — lossis thov nws teeb ib qho 📍 chaw ntsib"
+
+#: priv/static/app.js
+msgid "🧭 Where {name} was when they sent the request"
+msgstr "🧭 Qhov chaw {name} nyob thaum xa daim ntawv thov"
 
 #: priv/static/ridepos.js
 msgid "🧭 {name} was last seen there over an hour ago"

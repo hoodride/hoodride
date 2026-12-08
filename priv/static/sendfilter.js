@@ -116,9 +116,12 @@
   // GPS (a live watch) only while something needs your position NOW: on
   // duty, a ✋ waiting to be placed (a placed one is sent once and kept by
   // the server), GO ONLINE waiting for a good reading, or a ride under way.
-  // A pending request sends nothing — GPS starts when the ride does.
-  function gpsNeeded({ mode, online, ride, pending }) {
+  // A pending request sends nothing — GPS starts when the ride does. The
+  // request FORM open with "Current location": its exact point is a live
+  // reading, taken as Send goes (owner, 2026-12-07)
+  function gpsNeeded({ mode, online, ride, pending, form }) {
     if (pending && (pending.online || pending.hand)) return true;
+    if (form) return true;
     if (mode === "driver" && online) return true;
     return !!ride && (ride.status === "connected" || ride.status === "arrived");
   }
@@ -209,9 +212,13 @@
     if (p === "android") {
       const site =
         app === "Samsung Internet"
-          ? t("open the menu › Settings › Sites and downloads › Site permissions › Location")
+          ? t("open the menu › Settings › Sites and downloads › Site permissions › Location › allow Hood Ride")
           : app === "Firefox"
-            ? t("open ⋮ › Settings › Site settings › Location › Ask to allow")
+            ? // (one site's own setting, under Exceptions — "Location › Ask to
+            // allow" was the default for every site: a blocked one stayed
+            // blocked. Firefox's shipped strings: preference_exceptions,
+            // preference_option_phone_feature_allowed — round BA, 2026-12-07)
+              t("open ⋮ › Settings › Site settings › Exceptions › this site › Location › Allowed")
             : standalone
               ? t("open {app} › ⋮ › Settings › Site settings › Location › allow Hood Ride", { app: app || t("your browser") })
               : t("tap the icon at the left of the web address bar (top of the screen) › Permissions › Location › Allow (choose Precise if asked)");
@@ -239,7 +246,18 @@
     // on a phone the fix is in Settings, OUTSIDE the browser — which keeps
     // its "no" for the open page; coming back reloads (locator.js onVisible)
     if (status === "denied") {
-      const steps = t("📍 Location is blocked for Hood Ride — allow it {why}: {steps}", { why, steps: allowSteps(p, app, standalone) });
+      // Android Chrome says "denied" ALSO when the PHONE's Location is off —
+      // its permission check then says "ask" or "blocked" too (Chromium
+      // geolocation_permission_context_android.cc): which one can't be
+      // told, so both, the phone's switch first (round AV, 2026-12-07)
+      const steps =
+        p === "android"
+          ? t("📍 Hood Ride can't get your location — {why}: {device}. Still not working? Allow Hood Ride: {steps}", {
+              why,
+              device: DEVICE_STEPS.android(),
+              steps: allowSteps(p, app, standalone),
+            })
+          : t("📍 Location is blocked for Hood Ride — allow it {why}: {steps}", { why, steps: allowSteps(p, app, standalone) });
       return p === "other" ? steps : t("{steps}. Hood Ride reloads when you come back.", { steps });
     }
     if (status === "unavailable") return t("📍 Location is off on this device — {steps} {why}", { steps: DEVICE_STEPS[p](), why });

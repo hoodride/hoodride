@@ -215,7 +215,10 @@ defmodule HoodrideWeb.RidePositionMemoryTest do
     send_pos(driver, 40.71, -74.01)
 
     {:ok, st} = Rides.get(ride_id)
-    assert Enum.sort(Map.keys(st)) == [:arrived, :driver, :id, :pin, :rider]
+    # (:trip — the accepted request's details as the rider SENT them: their
+    # chosen places, shared with the driver from the Accept on; never a
+    # live position — 2026-12-04, Hoodride.RequestDetails)
+    assert Enum.sort(Map.keys(st)) == [:arrived, :driver, :id, :pin, :rider, :trip]
 
     body =
       Phoenix.ConnTest.build_conn()

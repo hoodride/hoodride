@@ -47,8 +47,27 @@
 
   // the directions address in `app` (Google Maps unless chosen), or null;
   // `ua`: the browser's identity text (Apple's link depends on the iOS)
+  // a typed address (owner, 2026-12-04): never looked up by Hood Ride — the
+  // map app searches it, in each app's documented form
+  const SEARCH = {
+    google: (q) => `https://www.google.com/maps/dir/?api=1&destination=${q}`,
+    apple: (q, ua) => {
+      const v = iosVersion(ua);
+      return v && (v[0] < 18 || (v[0] === 18 && v[1] < 4))
+        ? `https://maps.apple.com/?daddr=${q}&dirflg=d`
+        : `https://maps.apple.com/directions?destination=${q}&mode=driving`;
+    },
+    waze: (q) => `https://waze.com/ul?q=${q}&navigate=yes`,
+  };
+
+  // target: a point {lat, lng}, or a typed address {query}
   function href(target, app = "google", ua = "") {
-    if (!target || !Number.isFinite(target.lat) || !Number.isFinite(target.lng) || !APPS[app]) return null;
+    if (!target || !APPS[app]) return null;
+    if (typeof target.query === "string") {
+      const q = target.query.trim();
+      return q ? SEARCH[app](encodeURIComponent(q), ua) : null;
+    }
+    if (!Number.isFinite(target.lat) || !Number.isFinite(target.lng)) return null;
     return APPS[app].url(target, ua);
   }
 

@@ -113,8 +113,16 @@ defmodule HoodrideWeb.ChatAndPinTest do
 
     test "the demo's moving driver doesn't write over it" do
       assert @app =~
-               ~r/else if \(!state\.pinArmed\) \{\s*(\/\/[^\n]*\n\s*)*setBanner\(contextBanner\(\)\);/
+               ~r/else if \(!state\.pinArmed\) \{\s*(\/\/[^\n]*\n\s*)*refreshSituation\(\);/
     end
+  end
+
+  # (owner, 2026-12-05 — the sweep after rounds Q4/R2) a background redraw
+  # of the situation line leaves a message up its time; her own taps
+  # (setBanner) replace it
+  test "the background redraw waits for a message banner" do
+    assert @app =~
+             ~r/function refreshSituation\(\) \{\s*if \(!bannerTimer\) setBanner\(contextBanner\(\)\);\s*\}/
   end
 
   describe "the meetup pin" do

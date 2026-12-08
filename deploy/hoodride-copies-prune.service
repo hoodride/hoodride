@@ -1,0 +1,16 @@
+# /etc/systemd/system/hoodride-copies-prune.service (setup.sh installs it).
+#
+# The database copies each deploy makes (deploy/db_copy.sh — to put the
+# database back if a new version fails) are removed once older than 13
+# days, by this run once a day: none lives past 14 while the server is on
+# (off at midnight: the run comes at boot — the .timer) — the privacy page says
+# "we keep a copy of its database for up to 14 days" (owner, 2026-12-06;
+# Slack keeps backups 14 days; DeployRollbackTest works the 14 out from
+# these two files). Run daily by hoodride-copies-prune.timer, and by
+# deploy.sh at each deploy.
+[Unit]
+Description=Hood Ride: remove database copies older than 13 days (none past 14)
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/hoodride-db-copy prune-old 13

@@ -1,7 +1,7 @@
 defmodule Hoodride.SessionTokensTest do
   @moduledoc """
   Sign-in tokens (Hoodride.SessionTokens) — Phoenix's own design: a random
-  token per signed-in device, its SHA-256 in `user_tokens`, read from memory;
+  token per sign-in, its SHA-256 in `user_tokens`, read from memory;
   30 days, replaced weekly while in use, a year at most from the real
   sign-in; sign-out deletes every token of the account.
   """
@@ -130,8 +130,8 @@ defmodule Hoodride.SessionTokensTest do
   # whose memory step isn't yet, and a sign-out landing in between. Without
   # the account's lock the sign-out cleared memory first, then the
   # replacement put its new token there: signed out, yet signed in.
-  # signing in again from the same browser (the silent Google refresh, on
-  # every return) replaces its token: never a moment with none — a ride's
+  # signing in again from the same browser (a Google refresh) replaces its
+  # token: never a moment with none — a ride's
   # start asks "any sign-in left?" of its rider (any?/1; A1, third review
   # 2026-11-11: a signed-in rider would have been declined in between)
   test "signing in again: the new sign-in in before the old one out — never none" do
@@ -222,8 +222,9 @@ defmodule Hoodride.SessionTokensTest do
   # A replayed week-old cookie made a NEW token on every request (the old
   # one stays valid, and was never marked replaced): ~86k a day per account
   # at the HTTP budget, kept 30 days, reloaded at start-up — memory full.
-  # Now a token is replaced once; again only when its replacement went
-  # unused a minute (its reply lost); and an account holds at most 10.
+  # Now a token is replaced once (a retry within the rescue window gets the
+  # SAME replacement again, nothing new); and an account holds at most the
+  # cap (Limits.sign_ins_per_account).
 
   defp week_old(u) do
     {:ok, raw} = SessionTokens.create(u.id)
@@ -247,43 +248,46 @@ defmodule Hoodride.SessionTokensTest do
     assert {:ok, _} = SessionTokens.lookup(new)
   end
 
-  test "requests sent together, all with the old token: one replacement, never taken back" do
+  # (sign-in review round 1, 2026-12-06) the replacement is DERIVED from the
+  # old token (a keyed hash), so the old one can be handed the SAME
+  # replacement again while it's unused and young — requests sent together
+  # all agree, and a lost reply is rescued by the phone's very next try
+  # (as Supabase: the parent of the active token gets the active token)
+  test "requests sent together, all with the old token: one replacement — each of them gets it" do
     u = user("st-together")
     old = week_old(u)
 
-    results = 1..8 |> Enum.map(fn _ -> Task.async(fn -> SessionTokens.rotate(old) end) end)
-    oks = for t <- results, {:ok, raw} <- [Task.await(t)], do: raw
+    results =
+      1..8
+      |> Enum.map(fn _ -> Task.async(fn -> SessionTokens.rotate(old) end) end)
+      |> Enum.map(&Task.await/1)
 
-    assert length(oks) == 1
+    oks = for {:ok, raw} <- results, do: raw
+
+    assert length(oks) == 8
+    assert length(Enum.uniq(oks)) == 1
     assert count(u.id) == 2
-    # a moment later (inside the minute), unused yet: still nothing new
-    assert SessionTokens.rotate(old) == :error
     assert {:ok, _} = SessionTokens.lookup(hd(oks))
   end
 
-  test "a lost reply: the replacement unused a minute — taken back, another made (no pile-up)" do
+  # (round 1, 2026-12-06) the rescue waited a minute (so requests sent
+  # together couldn't undo each other): the phone's own retry, seconds after
+  # a lost reply, was refused — and by the next open the window had closed:
+  # signed out ~23 days later, its data erased
+  test "a lost reply: the phone's retry gets the same replacement — seconds later, or minutes" do
     u = user("st-lost")
     old = week_old(u)
     {:ok, lost} = SessionTokens.rotate(old)
-    # the phone never got `lost`: a minute on, it renews again with the old one
-    age(lost, 61_000, 0)
 
-    assert {:ok, again} = SessionTokens.rotate(old)
-    assert SessionTokens.lookup(lost) == :error, "the unused one taken back"
-    assert {:ok, _} = SessionTokens.lookup(again)
-    assert count(u.id) == 2
+    assert {:ok, ^lost} = SessionTokens.rotate(old), "a retry a moment later"
+    age(lost, 3 * 60_000, 0)
+    assert {:ok, ^lost} = SessionTokens.rotate(old), "…and three minutes on"
 
-    # …and replaying it still never grows the pile
-    Enum.reduce(1..20, again, fn _, latest ->
-      age(latest, 61_000, 0)
-      assert {:ok, next} = SessionTokens.rotate(old)
-      next
-    end)
-
-    assert count(u.id) == 2
+    assert {:ok, _} = SessionTokens.lookup(lost)
+    assert count(u.id) == 2, "no pile-up"
   end
 
-  test "a replacement in use is never taken back, however long after" do
+  test "a replacement in use is never handed out again, however long after" do
     u = user("st-inuse")
     old = week_old(u)
     {:ok, new} = SessionTokens.rotate(old)
@@ -303,8 +307,150 @@ defmodule Hoodride.SessionTokensTest do
     assert %{id: _} = HoodrideWeb.Auth.session_user(session)
     refute :ets.member(:session_token_fresh, SessionTokens.hash(new))
 
-    age(new, 61_000, 0)
-    assert SessionTokens.rotate(old) == :error, "used: never taken back"
+    assert SessionTokens.rotate(old) == :error, "used: never handed out again"
+  end
+
+  # (sign-in review, 2026-12-05) the lost-reply rescue had no end: a
+  # replacement unused for days (the app talks over its live connection)
+  # let a copy of the old cookie renew, take the phone's token away and keep
+  # renewing for up to a year. Now only until Limits.lost_reply_window_ms
+  # after the swap (Okta 30 s, Cognito ≤ 60 s, Ory ≤ 5 min) — after that,
+  # never
+  @window Hoodride.Limits.lost_reply_window_ms()
+
+  test "the lost-reply rescue closes: past its window, the old token never renews; the new one is kept" do
+    u = user("st-window")
+    old = week_old(u)
+    {:ok, new} = SessionTokens.rotate(old)
+    age(new, @window + 60_000, 0)
+
+    assert SessionTokens.rotate(old) == :error
+    assert {:ok, _} = SessionTokens.lookup(new), "the phone's token never taken away"
+    assert {:ok, _} = SessionTokens.lookup(old), "the old one still works until it expires"
+    assert count(u.id) == 2
+  end
+
+  test "…and inside the window the rescue still works" do
+    u = user("st-window-in")
+    old = week_old(u)
+    {:ok, lost} = SessionTokens.rotate(old)
+    age(lost, @window - 60_000, 0)
+
+    assert {:ok, ^lost} = SessionTokens.rotate(old)
+    assert {:ok, _} = SessionTokens.lookup(lost)
+  end
+
+  test "the window counts from the swap's stored time: closed after a restart too" do
+    u = user("st-window-restart")
+    old = week_old(u)
+    {:ok, new} = SessionTokens.rotate(old)
+    restart()
+    age(new, @window + 60_000, 0)
+
+    assert SessionTokens.rotate(old) == :error
+    assert {:ok, _} = SessionTokens.lookup(new)
+  end
+
+  # (sign-in review, 2026-12-05) signing in again deleted only the browser's
+  # current token: the one it had replaced pointed at a token now gone,
+  # read as "never replaced" — renewable again, and counted as a device of
+  # its own by the cap
+  test "signing in again after a renewal: the token before the renewal never renews again" do
+    u = user("st-revive")
+    old = week_old(u)
+    {:ok, new} = SessionTokens.rotate(old)
+    use!(new)
+    assert SessionTokens.rotate(old) == :error
+
+    {:ok, _} = SessionTokens.create(u.id, new)
+
+    assert SessionTokens.rotate(old) == :error
+  end
+
+  test "signing in again after a lost reply: its unused replacement goes too" do
+    u = user("st-revive-lost")
+    old = week_old(u)
+    {:ok, lost} = SessionTokens.rotate(old)
+
+    {:ok, _} = SessionTokens.create(u.id, old)
+
+    assert SessionTokens.lookup(lost) == :error, "nobody holds it: not kept as a device"
+    assert count(u.id) == 1
+  end
+
+  test "leftovers of signing in again never push a second device out at the cap" do
+    u = user("st-revive-cap")
+    {:ok, b} = SessionTokens.create(u.id)
+    age(b, 9 * @day, 0)
+
+    # one browser: renew, sign in again — twice
+    a = week_old(u)
+    {:ok, a2} = SessionTokens.rotate(a)
+    use!(a2)
+    {:ok, a3} = SessionTokens.create(u.id, a2)
+    age(a3, 8 * @day, 0)
+    {:ok, a4} = SessionTokens.rotate(a3)
+    use!(a4)
+    {:ok, a5} = SessionTokens.create(u.id, a4)
+    age(a5, 8 * @day, 0)
+    # (the cap, here 4, reached: b, a, a3, a5 — the renewal below goes over)
+    assert count(u.id) == @max
+
+    {:ok, _} = SessionTokens.rotate(a5)
+
+    assert {:ok, _} = SessionTokens.lookup(b), "the other device kept"
+    assert count(u.id) == @max
+  end
+
+  # (round 2, 2026-12-06) a replacement derived from the old token alone
+  # made a fixed chain: the server's key (a leaked env file, a backup) plus
+  # ANY old cookie of a device gave that device's current sign-in, offline —
+  # before, a stolen old cookie died within 30 days whatever else leaked.
+  # Each swap now mixes in a random value kept only in the database
+  # (user_tokens.renewal_salt): the key and a cookie are not enough
+  test "the server's key and an old cookie can't work out the new sign-in" do
+    u = user("st-chain")
+    old = week_old(u)
+    {:ok, new} = SessionTokens.rotate(old)
+
+    secret = Application.fetch_env!(:hoodride, HoodrideWeb.Endpoint)[:secret_key_base]
+    key = Plug.Crypto.KeyGenerator.generate(secret, "hoodride sign-in renewal", length: 32)
+
+    refute :crypto.mac(:hmac, :sha256, key, old) == new
+    # the random value is in the database only, on the old token's row —
+    # with it (and the key and the old token) the server makes the same one
+    [[salt]] =
+      Repo.query!("SELECT renewal_salt FROM user_tokens WHERE token_hash = ?", [
+        SessionTokens.hash(old)
+      ]).rows
+
+    assert is_binary(salt) and byte_size(salt) >= 16
+    assert :crypto.mac(:hmac, :sha256, key, salt <> old) == new
+  end
+
+  # (round 3, 2026-12-06) the rescue's guard: the same replacement only when
+  # the stored random value really makes it — a row replaced before the
+  # value existed (NULL), or one a rolled-back release replaced again (a
+  # value left behind), gets nothing and never a wrong token
+  for {what, value} <- [
+        {"no random value (replaced before it existed)", nil},
+        {"a stale one (a rollback)", :stale}
+      ] do
+    test "a retry with #{what}: nothing — the old token keeps working" do
+      u = user("st-salt-#{unquote(to_string(value))}")
+      old = week_old(u)
+      {:ok, new} = SessionTokens.rotate(old)
+      stored = if unquote(value) == :stale, do: :crypto.strong_rand_bytes(16)
+
+      Repo.query!("UPDATE user_tokens SET renewal_salt = ? WHERE token_hash = ?", [
+        stored,
+        SessionTokens.hash(old)
+      ])
+
+      assert SessionTokens.rotate(old) == :error
+      assert {:ok, _} = SessionTokens.lookup(old)
+      assert {:ok, _} = SessionTokens.lookup(new)
+    end
   end
 
   # a restart: memory empty — each person's sign-ins read when next needed
@@ -330,9 +476,8 @@ defmodule Hoodride.SessionTokensTest do
     {:ok, lost} = SessionTokens.rotate(old)
     restart()
     age(lost, 61_000, 0)
-    assert {:ok, again} = SessionTokens.rotate(old)
-    assert SessionTokens.lookup(lost) == :error
-    assert {:ok, _} = SessionTokens.lookup(again)
+    assert {:ok, ^lost} = SessionTokens.rotate(old), "the same one: nothing kept, derived again"
+    assert {:ok, _} = SessionTokens.lookup(lost)
     assert count(u.id) == 2
   end
 
@@ -357,10 +502,10 @@ defmodule Hoodride.SessionTokensTest do
     {:ok, lost} = SessionTokens.rotate(old)
     assert count(u.id) == @max
     age(lost, 61_000, 0)
-    assert {:ok, again} = SessionTokens.rotate(old)
+    assert {:ok, ^lost} = SessionTokens.rotate(old)
     assert count(u.id) == @max
     assert {:ok, _} = SessionTokens.lookup(old)
-    assert {:ok, _} = SessionTokens.lookup(again)
+    assert {:ok, _} = SessionTokens.lookup(lost)
   end
 
   # (parked 2026-11-14, fixed in the same batch) a sign-in and its renewal

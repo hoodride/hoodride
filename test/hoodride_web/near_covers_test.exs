@@ -38,6 +38,8 @@ defmodule HoodrideWeb.NearCoversTest do
   # on the map screen, but not over the map while anyone looks at it
   @not_counted %{
     "map" => "the map itself",
+    "toast" =>
+      "a copy's word (\"Copied ✓\"), 2 s, mostly over a sheet (Trips, a card) — taps pass through it; nothing on the map is measured around it",
     "banner-was" =>
       "the banner as it was, shown only for the frames while #banner's new text is fitted — #banner (counted) is laid out at its new size meanwhile",
     "class:topbar" =>
@@ -57,6 +59,14 @@ defmodule HoodrideWeb.NearCoversTest do
     "phoneask-backdrop" =>
       "a driver asked for their number, once: a dialog with its own backdrop",
     "phoneask-sheet" => "a driver asked for their number, once: a dialog (mapOutOfSight)",
+    "req-backdrop" => "a ride request's form: a dialog with its own backdrop",
+    "req-sheet" => "a ride request's form: a dialog (mapOutOfSight)",
+    "requests-backdrop" => "a driver's Requests list: a dialog with its own backdrop",
+    "requests-sheet" => "a driver's Requests list: a dialog (mapOutOfSight)",
+    "pick-center" =>
+      "choosing a place for a request: the pin fixed at the map's middle — the map is a picker then, cars and hands hidden",
+    "pick-bar" =>
+      "choosing a place for a request: Set … here and Back, over the map — the map is a picker then, cars and hands hidden",
     "trips-backdrop" => "the Trips list: a dialog with its own backdrop",
     "trips-sheet" => "the Trips list: a dialog (mapOutOfSight)",
     "block-backdrop" => "block / unblock, asked first: a dialog with its own backdrop",
@@ -423,8 +433,10 @@ defmodule HoodrideWeb.NearCoversTest do
           Regex.scan(~r/(?:^|\})[^{}]*#{Regex.escape(name)}(?![\w-])[^{}]*\{([^}]*)\}/, @css,
             capture: :all_but_first
           ) do
-      refute rule =~ ~r/opacity\s*:\s*0(\.0*)?%?\s*(;|$)|visibility\s*:\s*hidden/m,
-             "#{name} (a cover) is hidden by fading (opacity/visibility) somewhere — nearCovers would still count its box"
+      # (visibility: hidden is skipped by nearCovers — the chat while a place
+      # is picked keeps its box: rounds J3/K3, 2026-12-05 — a fade isn't)
+      refute rule =~ ~r/opacity\s*:\s*0(\.0*)?%?\s*(;|$)/m,
+             "#{name} (a cover) is hidden by fading (opacity) somewhere — nearCovers would still count its box"
     end
   end
 
@@ -434,6 +446,7 @@ defmodule HoodrideWeb.NearCoversTest do
     assert n =~ "for (const sel of NEAR_COVERS)"
     assert n =~ "for (const el of document.querySelectorAll(sel)) {"
     assert n =~ ~s[if (el.closest(".hidden")) continue;]
+    assert n =~ ~s[if (getComputedStyle(el).visibility === "hidden") continue;]
     assert n =~ "if (!b.width || !b.height) continue;"
 
     # (a solid ring round a cover — the raised ✋'s — grows its box)
@@ -651,7 +664,7 @@ defmodule HoodrideWeb.NearCoversTest do
 
     # (the block dialogs too, 2026-11-15)
     assert o =~
-             ~s{return ["car-sheet", "pay-sheet", "phone-sheet", "phoneask-sheet", "trips-sheet", "nav-sheet", "lang-sheet", "block-sheet", "blocked-sheet"].some((id) => shown(id, false));}
+             ~s{return ["car-sheet", "pay-sheet", "phone-sheet", "phoneask-sheet", "req-sheet", "requests-sheet", "trips-sheet", "nav-sheet", "lang-sheet", "block-sheet", "blocked-sheet"].some((id) => shown(id, false));}
   end
 
   test "the old strip model (and the watch's old fixed wait) is gone everywhere — the app, the tests, the journeys" do
@@ -661,8 +674,13 @@ defmodule HoodrideWeb.NearCoversTest do
         Path.wildcard("test_browser/*.mjs") ++
         (Path.wildcard("test/**/*.exs") -- [__ENV__.file |> Path.relative_to_cwd()])
 
-    for f <- files, name <- @removed do
-      refute File.read!(f) =~ ~r/\b#{name}\b/, "#{f} still uses #{name} (the old strip model)"
+    # (each file read once — read once per name, the full suite's load took
+    # it past the 60 s limit: 2026-12-07)
+    for f <- files do
+      src = File.read!(f)
+
+      for name <- @removed,
+          do: refute(src =~ ~r/\b#{name}\b/, "#{f} still uses #{name} (the old strip model)")
     end
   end
 
@@ -980,8 +998,10 @@ defmodule HoodrideWeb.NearCoversTest do
   # update took seconds and a reload missed its time (lightreload2,
   # 2026-11-10). Safari's stale balancing is undone without one: balancing
   # off, back on two frames later
+  # (the drawing is drawBanner — setBanner ends a timed message first, then
+  # draws: round P1 review, 2026-12-05)
   test "setBanner never forces a layout; it restores balancing two frames later" do
-    b = body("setBanner")
+    b = body("drawBanner")
     # (its comments name what's forbidden: the code is checked, not them)
     code = Regex.replace(~r{//[^
 ]*}, b, "")
@@ -1015,7 +1035,7 @@ defmodule HoodrideWeb.NearCoversTest do
     # a showing's: in the third frame, once — and only for the showing
     # still current (owner, 2026-11-20: a re-shown banner never measured
     # again; a box once narrowed never measured twice)
-    assert body("setBanner") =~
+    assert body("drawBanner") =~
              ~s[requestAnimationFrame(() => {\n            if (bannerShowing !== showing) return;\n            fitBanner(b, text);\n            bannerFitted(b, text);]
 
     # the resize one (refitBanner: a window resize, or the chat docking as a
@@ -1032,7 +1052,7 @@ defmodule HoodrideWeb.NearCoversTest do
   # until fitted, the banner as it was showing meanwhile (#banner-was). The
   # frames themselves: test_browser/findnearestnobody.mjs
   test "a new text, or a rotation, is drawn only once fitted; the old banner shows meanwhile" do
-    b = body("setBanner")
+    b = body("drawBanner")
     assert b =~ ~s[if (changed) {\n      holdBanner(b);\n      b.classList.add("fitting");]
     # shown again — the same text too — measured afresh (owner, 2026-11-20,
     # an iPhone: the width fitted the time before, laid out anew, wrapped a

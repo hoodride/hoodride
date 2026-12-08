@@ -158,7 +158,10 @@ defmodule HoodrideWeb.LightReloadSourceTest do
     assert r =~ "if (c.loaded === false && id == null) msg.after = newestKnownId(c);"
     # not drawn or read while loading; no banner for the chat on screen
     assert r =~ "const viewingThis = onScreen && c.loaded !== false;"
-    assert r =~ "if (!onScreen && (!inRide || state.ride.peer === peer)) {"
+    # (drawn, not read, in its chat covered — a place picked, the request
+    # form — with its banner: rounds K3/L2/M2, 2026-12-05)
+    assert r =~ "const seen = onScreen && !chatCovered();"
+    assert r =~ "if (!seen && (!inRide || state.ride.peer === peer)) {"
   end
 
   test "unread counts the summary's messages too, each once" do

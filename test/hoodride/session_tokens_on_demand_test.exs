@@ -361,7 +361,14 @@ defmodule Hoodride.SessionTokensOnDemandTest do
       {:ok, raw} = SessionTokens.create(u.id)
       restart()
       fail_at(:read)
-      assert SessionTokens.lookup_as(raw, u.id) == :unavailable
+
+      log =
+        ExUnit.CaptureLog.capture_log(fn ->
+          assert SessionTokens.lookup_as(raw, u.id) == :unavailable
+        end)
+
+      # (deploy/errors.sh reports "sign-in: " lines — round AY review)
+      assert log =~ ~r/\[warning\] sign-in: couldn't read/
       refute SessionTokens.loaded?(u.id)
       assert mine(u.id) == []
       ok()
@@ -451,7 +458,10 @@ defmodule Hoodride.SessionTokensOnDemandTest do
       assert {:ok, _} = SessionTokens.lookup_as(new, u.id)
       assert [{_, ^h, _}] = :ets.lookup(:session_token_links, SessionTokens.hash(old))
       assert :ets.member(:session_token_fresh, h)
-      assert SessionTokens.rotate(old) == :error, "replaced once"
+      # replaced once: asked again while it's unused and young, the SAME one
+      # (derived, round 1 2026-12-06) — nothing new made
+      assert {:ok, ^new} = SessionTokens.rotate(old), "replaced once"
+      assert length(rows(u.id)) == 2
     end
 
     test "an account deleted in the gap: nothing of it left in memory" do

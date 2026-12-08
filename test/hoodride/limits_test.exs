@@ -143,6 +143,15 @@ defmodule Hoodride.LimitsTest do
              "const MIN_DIGITS = #{Limits.phone_digits_min()};"
   end
 
+  test "a request's details: the app's limits are the server's (app.js)" do
+    app = File.read!("priv/static/app.js")
+    assert app =~ "const REQUEST_NOTE_MAX = #{Limits.request_note_max()};"
+    assert app =~ "const REQUEST_PLACE_TEXT_MAX = #{Limits.request_place_text_max()};"
+
+    assert File.read!("priv/static/requestform.js") =~
+             "const AMOUNT_MAX = #{Limits.request_amount_max()};"
+  end
+
   test "the app's error reports: the same caps (errors.js)" do
     js = File.read!("priv/static/errors.js")
     assert js =~ "const MAX_MESSAGE = #{Limits.error_report_chars()};"

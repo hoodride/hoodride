@@ -8,7 +8,8 @@ defmodule HoodrideWeb.UserSocket do
   piled up without limit, kept alive by heartbeats. Now, at connect:
 
     1. the user's CONNECT budget (Hoodride.RateBudget) is checked first: a
-       connect loop isn't free (auth + a database read each), and a refused
+       connect loop isn't free (auth each — a database read when the
+       person's sign-ins aren't in memory), and a refused
        connect kicks no one. Phoenix's client retries with backoff.
     2. every OLDER socket of the account is replaced. One that holds a user
        channel (a real tab) gets the hand-over: its channel pushes

@@ -10,12 +10,20 @@ msgid "(request withdrawn)"
 msgstr "(permintaan ditarik balik)"
 
 #: priv/static/app.js
+msgid "1 bag of laundry"
+msgstr "1 beg pakaian"
+
+#: priv/static/app.js
 msgid "Accept ride"
 msgstr "Terima perjalanan"
 
 #: priv/static/app.js
 msgid "Accepting the ride…"
 msgstr "Menerima perjalanan…"
+
+#: priv/static/app.js
+msgid "Accepting {name}'s ride…"
+msgstr "Menerima tumpangan {name}…"
 
 #: priv/static/app.js
 msgid "Accepting…"
@@ -42,8 +50,32 @@ msgid "Add your phone number?"
 msgstr "Tambah nombor telefon anda?"
 
 #: priv/static/app.js
+msgid "Address (needed)"
+msgstr "Alamat (perlu)"
+
+#: priv/static/app.js
+msgid "Address (optional)"
+msgstr "Alamat (pilihan)"
+
+#: priv/static/app.js
 msgid "Already added"
 msgstr "Sudah ditambah"
+
+#: priv/static/index.html
+msgid "Amount (optional)"
+msgstr "Jumlah (pilihan)"
+
+#: priv/static/app.js
+msgid "Amount: a number, like 10 or 7.50"
+msgstr "Jumlah: nombor, seperti 10 atau 7.50"
+
+#: priv/static/app.js
+msgid "Amount: at most {max}"
+msgstr "Jumlah: paling banyak {max}"
+
+#: priv/static/app.js
+msgid "Ask {name} for a ride"
+msgstr "Minta tumpang daripada {name}"
 
 #: priv/static/app.js
 msgid "Asked the first time you navigate"
@@ -56,6 +88,10 @@ msgstr "Sekurang-kurangnya {min} aksara"
 #: priv/static/index.html
 msgid "Back"
 msgstr "Kembali"
+
+#: priv/static/index.html
+msgid "Back to the request"
+msgstr "Kembali ke permintaan"
 
 #: priv/static/index.html
 msgid "Before you start"
@@ -366,6 +402,10 @@ msgstr "Padamkan akaun anda?"
 msgid "Demo"
 msgstr "Demo"
 
+#: priv/static/app.js, priv/static/index.html
+msgid "Destination"
+msgstr "Destinasi"
+
 #: priv/static/app.js
 msgid "Draft"
 msgstr "Draf"
@@ -405,6 +445,10 @@ msgstr "Selesaikan perjalanan semasa anda dahulu"
 #: priv/static/app.js
 msgid "Free"
 msgstr "Percuma"
+
+#: priv/static/app.js
+msgid "Free ride"
+msgstr "Tumpangan percuma"
 
 #: priv/static/app.js
 msgid "GO OFFLINE"
@@ -497,8 +541,16 @@ msgid "Language"
 msgstr "Bahasa"
 
 #: priv/static/app.js
+msgid "Laundromat on 3rd"
+msgstr "Dobi di Jalan 3"
+
+#: priv/static/app.js
 msgid "Leave demo"
 msgstr "Keluar daripada demo"
+
+#: priv/static/index.html
+msgid "Leave empty to ask for a free ride."
+msgstr "Biarkan kosong untuk meminta tumpangan percuma."
 
 #: priv/static/app.js
 msgid "Loading older chats…"
@@ -531,6 +583,10 @@ msgstr "Penanda peta"
 #: priv/static/index.html
 msgid "Meet here"
 msgstr "Jumpa di sini"
+
+#: priv/static/index.html
+msgid "Meeting somewhere else? Pick it on the map so the driver goes there."
+msgstr "Berjumpa di tempat lain? Pilih pada peta supaya pemandu pergi ke sana."
 
 #: priv/static/index.html
 msgid "Message"
@@ -601,6 +657,10 @@ msgid "No phone number"
 msgstr "Tiada nombor telefon"
 
 #: priv/static/app.js
+msgid "No ride requests waiting"
+msgstr "Tiada permintaan tumpangan menunggu"
+
+#: priv/static/app.js
 msgid "No trips yet"
 msgstr "Belum ada perjalanan"
 
@@ -615,6 +675,10 @@ msgstr "Belum ditambah"
 #: priv/static/app.js
 msgid "Not available"
 msgstr "Tidak tersedia"
+
+#: priv/static/index.html
+msgid "Note (optional)"
+msgstr "Nota (pilihan)"
 
 #: priv/static/index.html
 msgid "Open directions in"
@@ -658,6 +722,10 @@ msgstr "Mengambil {name} · ketik 🧭 untuk navigasi"
 #: priv/static/app.js
 msgid "Picking up {name} · {seen} · tap 🧭 to navigate"
 msgstr "Mengambil {name} · {seen} · ketik 🧭 untuk navigasi"
+
+#: priv/static/app.js, priv/static/index.html
+msgid "Pickup"
+msgstr "Tempat ambil"
 
 #: priv/static/index.html
 msgid "Please read and agree to our {terms} and {privacy}."
@@ -704,6 +772,10 @@ msgid "Remove my number"
 msgstr "Buang nombor saya"
 
 #: priv/static/index.html
+msgid "Remove the pin"
+msgstr "Buang pin"
+
+#: priv/static/index.html
 msgid "Removing it later stops it being sent on new rides; people you've already ridden with keep it."
 msgstr "Jika dibuang kemudian, ia tidak lagi dihantar pada perjalanan baharu; orang yang pernah menumpang bersama anda tetap menyimpannya."
 
@@ -716,8 +788,8 @@ msgid "Request declined"
 msgstr "Permintaan ditolak"
 
 #: priv/static/app.js
-msgid "Request expired — ask again or try another driver"
-msgstr "Permintaan tamat tempoh — minta lagi atau cuba pemandu lain"
+msgid "Request ended"
+msgstr "Permintaan tamat"
 
 #: priv/static/app.js, priv/static/index.html
 msgid "Request ride"
@@ -735,9 +807,17 @@ msgstr "Meminta tumpangan anda…"
 msgid "Requesting…"
 msgstr "Meminta…"
 
+#: priv/static/index.html
+msgid "Requests"
+msgstr "Permintaan"
+
 #: priv/static/app.js
 msgid "Ride ended"
 msgstr "Perjalanan tamat"
+
+#: priv/static/index.html
+msgid "Ride requests"
+msgstr "Permintaan tumpangan"
 
 #: priv/static/app.js
 msgid "Ride with {name}"
@@ -771,6 +851,10 @@ msgstr "Penumpang yang tertinggal barang dalam kereta anda boleh menelefon anda.
 msgid "Rides from your neighborhood"
 msgstr "Tumpangan daripada kejiranan anda"
 
+#: priv/static/app.js
+msgid "Riverside Mall"
+msgstr "Pusat beli-belah tepi sungai"
+
 #: priv/static/sendfilter.js
 msgid "Safari Websites (or your browser's name, if you don't use Safari)"
 msgstr "Laman Web Safari (atau nama pelayar anda, jika anda tidak menggunakan Safari)"
@@ -794,6 +878,14 @@ msgstr "Cari bahasa"
 #: priv/static/index.html
 msgid "Send"
 msgstr "Hantar"
+
+#: priv/static/index.html
+msgid "Send request"
+msgstr "Hantar permintaan"
+
+#: priv/static/app.js
+msgid "Set where to pick you up — tap 📍 and pick it on the map"
+msgstr "Tetapkan tempat anda diambil — ketik 📍 dan pilih pada peta"
 
 #: priv/static/index.html
 msgid "Settings"
@@ -854,6 +946,10 @@ msgid "Source code on GitHub"
 msgstr "Kod sumber di GitHub"
 
 #: priv/static/app.js
+msgid "Still finding where you are — try again in a moment, or tap 📍 and pick it on the map"
+msgstr "Masih mencari lokasi anda — cuba lagi sebentar nanti, atau ketik 📍 dan pilih pada peta"
+
+#: priv/static/app.js
 msgid "Tap again to end"
 msgstr "Ketik sekali lagi untuk tamatkan"
 
@@ -881,6 +977,14 @@ msgstr "Penumpang itu tidak lagi mencari tumpangan"
 msgid "That's a different Google account — sign out first to use it"
 msgstr "Itu akaun Google yang lain — log keluar dahulu untuk menggunakannya"
 
+#: priv/static/index.html
+msgid "The driver sees the addresses before accepting."
+msgstr "Pemandu melihat alamat sebelum menerima."
+
+#: priv/static/index.html
+msgid "The driver sees this before accepting. Put addresses in Pickup and Destination."
+msgstr "Pemandu melihat ini sebelum menerima. Tulis alamat dalam Tempat ambil dan Destinasi."
+
 #: priv/static/app.js
 msgid "This browser can't show the map — turn on hardware acceleration in its settings, or try another browser"
 msgstr "Pelayar ini tidak dapat memaparkan peta — hidupkan pecutan perkakasan dalam tetapannya, atau cuba pelayar lain"
@@ -894,8 +998,8 @@ msgid "This page doesn't exist."
 msgstr "Halaman ini tidak wujud."
 
 #: priv/static/app.js
-msgid "Too late — the request was withdrawn"
-msgstr "Terlambat — permintaan telah ditarik balik"
+msgid "Too long — at most {n}"
+msgstr "Terlalu panjang — paling banyak {n}"
 
 #: priv/static/app.js, priv/static/chatlist.js
 msgid "Too long — shorten your message to send"
@@ -904,6 +1008,10 @@ msgstr "Mesej terlalu panjang — pendekkan mesej anda untuk menghantar"
 #: priv/static/app.js
 msgid "Too long — {max} characters at most"
 msgstr "Terlalu panjang — maksimum {max} aksara"
+
+#: priv/static/app.js
+msgid "Too many marks stacked on one letter"
+msgstr "Terlalu banyak tanda bertindih pada satu huruf"
 
 #: priv/static/index.html
 msgid "Trips"
@@ -916,6 +1024,10 @@ msgstr "Cuba lagi"
 #: priv/static/index.html
 msgid "Type one, then tap + Add"
 msgstr "Taip satu, kemudian ketik + Tambah"
+
+#: priv/static/app.js
+msgid "Type where you're going"
+msgstr "Tulis destinasi anda"
 
 #: priv/static/index.html
 msgid "Type {word} to confirm"
@@ -936,6 +1048,10 @@ msgstr "Nyahsekat {name}?"
 #: priv/static/app.js
 msgid "Update available — tap to reload"
 msgstr "Kemas kini tersedia — ketik untuk memuat semula"
+
+#: priv/static/index.html
+msgid "Use current location"
+msgstr "Guna lokasi semasa"
 
 #: priv/static/app.js
 msgid "Use here"
@@ -1049,7 +1165,7 @@ msgstr "Nama dan foto anda datang daripada {provider}"
 msgid "Your ride ended"
 msgstr "Perjalanan anda telah tamat"
 
-#: priv/static/rehydrate.js
+#: priv/static/app.js, priv/static/rehydrate.js
 msgid "Your ride request ended — ask again if you still need a ride"
 msgstr "Permintaan perjalanan anda telah tamat — minta lagi jika masih perlukan tumpangan"
 
@@ -1146,8 +1262,8 @@ msgid "omw in a sec 🚗"
 msgstr "Sekejap lagi saya gerak 🚗"
 
 #: priv/static/sendfilter.js
-msgid "open the menu › Settings › Sites and downloads › Site permissions › Location"
-msgstr "buka menu › Tetapan › Laman dan muat turun › Kebenaran laman › Lokasi"
+msgid "open the menu › Settings › Sites and downloads › Site permissions › Location › allow Hood Ride"
+msgstr "buka menu › Tetapan › Laman dan muat turun › Kebenaran laman › Lokasi › benarkan Hood Ride"
 
 #: priv/static/sendfilter.js
 msgid "open your browser's Settings › Privacy and security › Site settings › Location › allow Hood Ride"
@@ -1158,8 +1274,8 @@ msgid "open {app} › ⋮ › Settings › Site settings › Location › allow 
 msgstr "buka {app} › ⋮ › Tetapan › Tetapan laman › Lokasi › benarkan Hood Ride"
 
 #: priv/static/sendfilter.js
-msgid "open ⋮ › Settings › Site settings › Location › Ask to allow"
-msgstr "buka ⋮ › Tetapan › Keizinan laman › Lokasi › Tanya untuk membenarkan"
+msgid "open ⋮ › Settings › Site settings › Exceptions › this site › Location › Allowed"
+msgstr "buka ⋮ › Settings › Site settings › Exceptions › laman ini › Location › Allowed"
 
 #: priv/static/index.html
 msgid "or go to hoodride.app on your phone"
@@ -1197,6 +1313,10 @@ msgstr "untuk memandu"
 msgctxt "why location is needed"
 msgid "to show where you are"
 msgstr "untuk menunjukkan lokasi anda"
+
+#: priv/static/app.js
+msgid "to {place}"
+msgstr "ke {place}"
 
 #: priv/static/sendfilter.js
 msgid "turn on Location (swipe down › Location)"
@@ -1324,6 +1444,10 @@ msgid "{name} isn't in view — zoom in and find their car again"
 msgstr "{name} tidak kelihatan — zum masuk dan cari keretanya semula"
 
 #: priv/static/app.js
+msgid "{name} wants a ride"
+msgstr "{name} mahu tumpang"
+
+#: priv/static/app.js
 msgid "{name}'s gone offline — try another driver"
 msgstr "{name} sudah di luar talian — cuba pemandu lain"
 
@@ -1411,6 +1535,30 @@ msgstr "✋ Seseorang berdekatan perlukan tumpangan"
 msgid "✋ needs a ride"
 msgstr "✋ perlukan tumpangan"
 
+#: priv/static/distance.js
+msgid "🏁 About {distance} to the destination"
+msgstr "🏁 Kira-kira {distance} ke destinasi"
+
+#: priv/static/app.js
+msgid "🏁 Move the map to put the pin where you're going"
+msgstr "🏁 Gerakkan peta supaya pin berada di destinasi anda"
+
+#: priv/static/app.js
+msgid "🏁 Pick on the map"
+msgstr "🏁 Pilih pada peta"
+
+#: priv/static/app.js
+msgid "🏁 Picked on the map — change"
+msgstr "🏁 Dipilih pada peta — ubah"
+
+#: priv/static/app.js
+msgid "🏁 Set destination here"
+msgstr "🏁 Destinasi di sini"
+
+#: priv/static/distance.js
+msgid "🏁 The destination is close by"
+msgstr "🏁 Destinasi dekat sahaja"
+
 #: priv/static/app.js
 msgid "💬 Chat"
 msgstr "💬 Sembang"
@@ -1419,13 +1567,29 @@ msgstr "💬 Sembang"
 msgid "💬 Chat ({count})"
 msgstr "💬 Sembang ({count})"
 
+#: priv/static/app.js
+msgid "💬 Text"
+msgstr "💬 SMS"
+
+#: priv/static/app.js
+msgid "📋 Requests ({count})"
+msgstr "📋 Permintaan ({count})"
+
 #: priv/static/sendfilter.js
 msgid "📍 Allow location when your browser asks — Hood Ride needs it {why}"
 msgstr "📍 Benarkan lokasi apabila pelayar anda bertanya — Hood Ride memerlukannya {why}"
 
+#: priv/static/app.js
+msgid "📍 Current location — change"
+msgstr "📍 Lokasi semasa — ubah"
+
 #: priv/static/app.js, priv/static/locator.js, priv/static/sendfilter.js
 msgid "📍 Finding your location…"
 msgstr "📍 Mencari lokasi anda…"
+
+#: priv/static/sendfilter.js
+msgid "📍 Hood Ride can't get your location — {why}: {device}. Still not working? Allow Hood Ride: {steps}"
+msgstr "📍 Hood Ride tidak dapat mendapatkan lokasi anda — {why}: {device}. Masih tidak berfungsi? Benarkan Hood Ride: {steps}"
 
 #: priv/static/sendfilter.js
 msgid "📍 Location is blocked for Hood Ride — allow it {why}: {steps}"
@@ -1448,8 +1612,24 @@ msgid "📍 Move pin"
 msgstr "📍 Alihkan pin"
 
 #: priv/static/app.js
+msgid "📍 Move the map to put the pin on your pickup"
+msgstr "📍 Gerakkan peta supaya pin berada di tempat ambil"
+
+#: priv/static/app.js
+msgid "📍 Picked on the map — change"
+msgstr "📍 Dipilih pada peta — ubah"
+
+#: priv/static/app.js
 msgid "📍 Pin removed — your driver will come to you"
 msgstr "📍 Pin dibuang — pemandu anda akan datang kepada anda"
+
+#: priv/static/app.js
+msgid "📍 Pinned place · {when}"
+msgstr "📍 Tempat yang ditanda · {when}"
+
+#: priv/static/app.js
+msgid "📍 Set pickup here"
+msgstr "📍 Ambil di sini"
 
 #: priv/static/locator.js
 msgid "📍 Share your location"
@@ -1488,8 +1668,28 @@ msgid "🟢 You're online · nobody nearby yet"
 msgstr "🟢 Anda dalam talian · belum ada sesiapa berdekatan"
 
 #: priv/static/app.js
+msgid "🧭 Navigate"
+msgstr "🧭 Navigasi"
+
+#: priv/static/app.js
+msgid "🧭 Navigate to destination"
+msgstr "🧭 Navigasi ke destinasi"
+
+#: priv/static/app.js
+msgid "🧭 Open in maps"
+msgstr "🧭 Buka dalam peta"
+
+#: priv/static/app.js
+msgid "🧭 Searching the address {name} typed"
+msgstr "🧭 Mencari alamat yang ditaip oleh {name}"
+
+#: priv/static/app.js
 msgid "🧭 Waiting for {name}'s exact location — or ask them to set a 📍 meeting spot"
 msgstr "🧭 Menunggu lokasi tepat {name} — atau minta dia tetapkan 📍 tempat bertemu"
+
+#: priv/static/app.js
+msgid "🧭 Where {name} was when they sent the request"
+msgstr "🧭 Tempat {name} berada semasa menghantar permintaan"
 
 #: priv/static/ridepos.js
 msgid "🧭 {name} was last seen there over an hour ago"

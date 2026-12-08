@@ -97,8 +97,12 @@ defmodule HoodrideWeb.SameUserWiringTest do
     assert done =~ ~s[if (!steppedAside() && updateDecision() === "offer") showUpdateAvailable();]
     refute update =~ ".finally(() => location.reload())"
 
-    [settings] = Regex.run(~r/    reload: \(\) => \{.*?\n    \},/s, @app)
-    assert settings =~ ~r/\A    reload: \(\) => \{\n      if \(steppedAside\(\)\) return;/
+    # back from Settings: the reload goes through locationReload, guarded
+    # first (her kept trip crosses it — owner "C", 2026-12-06)
+    assert @app =~ "    reload: () => locationReload(),"
+
+    assert body("locationReload") =~
+             ~r/\A[^\n]*\n(?:\s*\/\/[^\n]*\n)*\s*if \(steppedAside\(\)\) return;/
 
     google = body("tryGoogleRefresh")
     assert google =~ "if (steppedAside()) return;"

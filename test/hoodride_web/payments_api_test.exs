@@ -125,7 +125,7 @@ defmodule HoodrideWeb.PaymentsApiTest do
   end
 
   describe "going online needs them, as it needs a car" do
-    # today's app joins with protocol 5 (it knows about payment methods)
+    # today's app joins with its protocol
     defp join!(u, v \\ HoodrideWeb.WorldChannel.protocol()) do
       {:ok, socket} =
         Phoenix.ChannelTest.connect(HoodrideWeb.UserSocket, %{},
@@ -136,20 +136,17 @@ defmodule HoodrideWeb.PaymentsApiTest do
       chan
     end
 
-    # (owner, 2026-12-02 — one release) a page from before payment methods,
-    # open across the deploy, can't ask for them: it would show "online"
-    # while no car is on the map. Such a page (protocol 4) goes online with
-    # just the car, as before; asked once it reloads. Removed next release
-    test "a page from before (protocol 4): a car is enough, as before — today's app is asked" do
-      assert HoodrideWeb.WorldChannel.protocol() == 5
+    # (owner, 2026-12-02 — one release) a page from before payment methods
+    # went online with just the car; that release is past (removed with
+    # protocol 6, 2026-12-04): any page, old or new, needs a way to pay
+    test "a page from before (protocol 4, or none): a car alone is no longer enough" do
       old = user("pay-old")
       {:ok, _} = Accounts.set_car(old.id, @civic)
       chan = join!(old, 4)
       ref = Phoenix.ChannelTest.push(chan, "driver_update", %{"spot" => "892a1072c67ffff"})
-      assert_reply ref, :ok
-      assert Geo.driver_cell(old.id) != nil
+      assert_reply ref, :error, %{reason: "no_payment"}
+      assert Geo.driver_cell(old.id) == nil
 
-      # with no protocol at all (older still): the same
       older = user("pay-older")
       {:ok, _} = Accounts.set_car(older.id, @civic)
 
@@ -160,13 +157,7 @@ defmodule HoodrideWeb.PaymentsApiTest do
 
       {:ok, _, chan2} = subscribe_and_join(socket, "user:#{older.id}", %{})
       ref = Phoenix.ChannelTest.push(chan2, "driver_update", %{"spot" => "892a1072c67ffff"})
-      assert_reply ref, :ok
-
-      # …but never without a car
-      carless = user("pay-old-nocar")
-      chan3 = join!(carless, 4)
-      ref = Phoenix.ChannelTest.push(chan3, "driver_update", %{"spot" => "892a1072c67ffff"})
-      assert_reply ref, :error, %{reason: "no_car"}
+      assert_reply ref, :error, %{reason: "no_payment"}
     end
 
     test "a car but no payment methods: refused, never on the map; once saved, it counts" do

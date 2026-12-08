@@ -71,11 +71,19 @@ await journey("chatsideways: sideways the chat is a side sheet — room to read;
   const ll = await rita.eval(`(() => { const c = map.unproject([innerWidth * 0.75, innerHeight * 0.4]); return [c.lng, c.lat]; })()`);
   // (review, 2026-11-22) what you were looking at: the place in the middle —
   // turned, the map jumped (padded against its old size, mid-turn)
+  // (2026-12-05: failed twice under a full run's load — its diagnostics
+  // showed the map STILL MOVING (her start: the first reading settling it)
+  // when "what she was looking at" was noted: the place read mid-motion.
+  // Noted once the map stands still; the diagnostics stay)
+  await rita.waitFor(`!map.isMoving()`, "the map still", 15000);
+  await frames(rita, 3);
+  const beforeTurn = await rita.eval(`JSON.stringify({ moving: map.isMoving(), zooming: map.isZooming(), center: map.getCenter(), pad: map.getPadding(), at: Math.round(performance.now()) })`);
   const mid0 = await rita.eval(`(() => { const c = map.unproject([innerWidth / 2, innerHeight / 2]); return [c.lng, c.lat]; })()`);
+  const settledLater = await rita.eval(`new Promise((done) => setTimeout(() => done(JSON.stringify({ center: map.getCenter(), moving: map.isMoving() })), 400))`);
   await turn(rita, SIDE);
   const side = await layout(rita);
   const midSide = await pixelOf(rita, mid0);
-  check(Math.abs(midSide.x - (side.chat.right + SIDE.w) / 2) <= 2 && Math.abs(midSide.y - SIDE.h / 2) <= 2, "turned: what she was looking at in the middle of the map beside the chat — no jump", { midSide, chat: side.chat });
+  check(Math.abs(midSide.x - (side.chat.right + SIDE.w) / 2) <= 2 && Math.abs(midSide.y - SIDE.h / 2) <= 2, "turned: what she was looking at in the middle of the map beside the chat — no jump", { midSide, chat: side.chat, beforeTurn, settledLater });
   check(side.chat.left === 0 && side.chat.w >= 300 && side.chat.w <= 420, "on the left, 300–420 px wide", side.chat);
   check(Math.abs(side.chat.top - side.topbar.bottom) <= 1 && side.chat.bottom === SIDE.h, "from the top bar's bottom to the screen's bottom", { chat: side.chat, topbar: side.topbar });
   check(side.msgs.h >= 150, "the messages have room (≥ 150 px; was ~37)", side.msgs);

@@ -10,12 +10,20 @@ msgid "(request withdrawn)"
 msgstr "（請求已撤回）"
 
 #: priv/static/app.js
+msgid "1 bag of laundry"
+msgstr "一袋要洗的衣服"
+
+#: priv/static/app.js
 msgid "Accept ride"
 msgstr "接受行程"
 
 #: priv/static/app.js
 msgid "Accepting the ride…"
 msgstr "正在接受行程…"
+
+#: priv/static/app.js
+msgid "Accepting {name}'s ride…"
+msgstr "正在接受{name}的乘車…"
 
 #: priv/static/app.js
 msgid "Accepting…"
@@ -42,8 +50,32 @@ msgid "Add your phone number?"
 msgstr "新增你的手機號碼？"
 
 #: priv/static/app.js
+msgid "Address (needed)"
+msgstr "地址（必填）"
+
+#: priv/static/app.js
+msgid "Address (optional)"
+msgstr "地址（選填）"
+
+#: priv/static/app.js
 msgid "Already added"
 msgstr "已新增"
+
+#: priv/static/index.html
+msgid "Amount (optional)"
+msgstr "金額（選填）"
+
+#: priv/static/app.js
+msgid "Amount: a number, like 10 or 7.50"
+msgstr "金額：一個數字，例如 10 或 7.50"
+
+#: priv/static/app.js
+msgid "Amount: at most {max}"
+msgstr "金額：最多 {max}"
+
+#: priv/static/app.js
+msgid "Ask {name} for a ride"
+msgstr "請 {name} 載你一程"
 
 #: priv/static/app.js
 msgid "Asked the first time you navigate"
@@ -56,6 +88,10 @@ msgstr "至少 {min} 個字元"
 #: priv/static/index.html
 msgid "Back"
 msgstr "返回"
+
+#: priv/static/index.html
+msgid "Back to the request"
+msgstr "返回請求"
 
 #: priv/static/index.html
 msgid "Before you start"
@@ -366,6 +402,10 @@ msgstr "要刪除你的帳號嗎？"
 msgid "Demo"
 msgstr "示範"
 
+#: priv/static/app.js, priv/static/index.html
+msgid "Destination"
+msgstr "目的地"
+
 #: priv/static/app.js
 msgid "Draft"
 msgstr "草稿"
@@ -405,6 +445,10 @@ msgstr "請先完成目前的行程"
 #: priv/static/app.js
 msgid "Free"
 msgstr "免費"
+
+#: priv/static/app.js
+msgid "Free ride"
+msgstr "免費搭乘"
 
 #: priv/static/app.js
 msgid "GO OFFLINE"
@@ -497,8 +541,16 @@ msgid "Language"
 msgstr "語言"
 
 #: priv/static/app.js
+msgid "Laundromat on 3rd"
+msgstr "三街的洗衣店"
+
+#: priv/static/app.js
 msgid "Leave demo"
 msgstr "離開示範"
+
+#: priv/static/index.html
+msgid "Leave empty to ask for a free ride."
+msgstr "留空即請求免費搭乘。"
 
 #: priv/static/app.js
 msgid "Loading older chats…"
@@ -531,6 +583,10 @@ msgstr "地圖標記"
 #: priv/static/index.html
 msgid "Meet here"
 msgstr "在這裡碰面"
+
+#: priv/static/index.html
+msgid "Meeting somewhere else? Pick it on the map so the driver goes there."
+msgstr "在別處碰面？在地圖上選，讓司機去那裡。"
 
 #: priv/static/index.html
 msgid "Message"
@@ -601,6 +657,10 @@ msgid "No phone number"
 msgstr "沒有電話號碼"
 
 #: priv/static/app.js
+msgid "No ride requests waiting"
+msgstr "沒有等待中的乘車請求"
+
+#: priv/static/app.js
 msgid "No trips yet"
 msgstr "還沒有行程"
 
@@ -615,6 +675,10 @@ msgstr "未新增"
 #: priv/static/app.js
 msgid "Not available"
 msgstr "無法使用"
+
+#: priv/static/index.html
+msgid "Note (optional)"
+msgstr "備註（選填）"
 
 #: priv/static/index.html
 msgid "Open directions in"
@@ -658,6 +722,10 @@ msgstr "正在接{name} · 輕觸 🧭 開始導航"
 #: priv/static/app.js
 msgid "Picking up {name} · {seen} · tap 🧭 to navigate"
 msgstr "正在接{name} · {seen} · 輕觸 🧭 開始導航"
+
+#: priv/static/app.js, priv/static/index.html
+msgid "Pickup"
+msgstr "上車點"
 
 #: priv/static/index.html
 msgid "Please read and agree to our {terms} and {privacy}."
@@ -704,6 +772,10 @@ msgid "Remove my number"
 msgstr "刪除我的號碼"
 
 #: priv/static/index.html
+msgid "Remove the pin"
+msgstr "移除圖釘"
+
+#: priv/static/index.html
 msgid "Removing it later stops it being sent on new rides; people you've already ridden with keep it."
 msgstr "之後刪除它，新的行程就不會再傳送；已經和你同行過的人仍會保留。"
 
@@ -716,8 +788,8 @@ msgid "Request declined"
 msgstr "請求已被拒絕"
 
 #: priv/static/app.js
-msgid "Request expired — ask again or try another driver"
-msgstr "請求已過期，請重新提出或換一位司機"
+msgid "Request ended"
+msgstr "請求已結束"
 
 #: priv/static/app.js, priv/static/index.html
 msgid "Request ride"
@@ -735,9 +807,17 @@ msgstr "正在請求搭車…"
 msgid "Requesting…"
 msgstr "正在請求…"
 
+#: priv/static/index.html
+msgid "Requests"
+msgstr "請求"
+
 #: priv/static/app.js
 msgid "Ride ended"
 msgstr "行程已結束"
+
+#: priv/static/index.html
+msgid "Ride requests"
+msgstr "乘車請求"
 
 #: priv/static/app.js
 msgid "Ride with {name}"
@@ -771,6 +851,10 @@ msgstr "把東西遺落在你車上的乘客可以打電話給你。號碼只傳
 msgid "Rides from your neighborhood"
 msgstr "鄰居之間的順路車"
 
+#: priv/static/app.js
+msgid "Riverside Mall"
+msgstr "河畔購物中心"
+
 #: priv/static/sendfilter.js
 msgid "Safari Websites (or your browser's name, if you don't use Safari)"
 msgstr "Safari網站（如果你不是使用 Safari，則為你使用的瀏覽器名稱）"
@@ -794,6 +878,14 @@ msgstr "搜尋語言"
 #: priv/static/index.html
 msgid "Send"
 msgstr "傳送"
+
+#: priv/static/index.html
+msgid "Send request"
+msgstr "送出請求"
+
+#: priv/static/app.js
+msgid "Set where to pick you up — tap 📍 and pick it on the map"
+msgstr "設定上車點 — 點 📍 在地圖上選"
 
 #: priv/static/index.html
 msgid "Settings"
@@ -854,6 +946,10 @@ msgid "Source code on GitHub"
 msgstr "GitHub 上的原始碼"
 
 #: priv/static/app.js
+msgid "Still finding where you are — try again in a moment, or tap 📍 and pick it on the map"
+msgstr "仍在確定你的位置 — 請稍後再試，或點 📍 在地圖上選"
+
+#: priv/static/app.js
 msgid "Tap again to end"
 msgstr "再點一次即可結束"
 
@@ -881,6 +977,14 @@ msgstr "那位乘客已經不再找車了"
 msgid "That's a different Google account — sign out first to use it"
 msgstr "這是另一個 Google 帳戶，請先登出再使用"
 
+#: priv/static/index.html
+msgid "The driver sees the addresses before accepting."
+msgstr "司機接單前能看到地址。"
+
+#: priv/static/index.html
+msgid "The driver sees this before accepting. Put addresses in Pickup and Destination."
+msgstr "司機在接單前會看到這些。地址請寫在上車點和目的地裡。"
+
 #: priv/static/app.js
 msgid "This browser can't show the map — turn on hardware acceleration in its settings, or try another browser"
 msgstr "此瀏覽器無法顯示地圖，請在其設定中開啟硬體加速，或改用其他瀏覽器"
@@ -894,8 +998,8 @@ msgid "This page doesn't exist."
 msgstr "這個網頁不存在。"
 
 #: priv/static/app.js
-msgid "Too late — the request was withdrawn"
-msgstr "太晚了，請求已被撤回"
+msgid "Too long — at most {n}"
+msgstr "太長了 — 最多 {n}"
 
 #: priv/static/app.js, priv/static/chatlist.js
 msgid "Too long — shorten your message to send"
@@ -904,6 +1008,10 @@ msgstr "訊息太長，請縮短訊息後再傳送"
 #: priv/static/app.js
 msgid "Too long — {max} characters at most"
 msgstr "太長了——最多 {max} 個字元"
+
+#: priv/static/app.js
+msgid "Too many marks stacked on one letter"
+msgstr "一個字上疊了太多符號"
 
 #: priv/static/index.html
 msgid "Trips"
@@ -916,6 +1024,10 @@ msgstr "再試一次"
 #: priv/static/index.html
 msgid "Type one, then tap + Add"
 msgstr "輸入一個，然後點一下「+ 新增」"
+
+#: priv/static/app.js
+msgid "Type where you're going"
+msgstr "輸入你要去的地方"
 
 #: priv/static/index.html
 msgid "Type {word} to confirm"
@@ -936,6 +1048,10 @@ msgstr "要解除封鎖 {name} 嗎？"
 #: priv/static/app.js
 msgid "Update available — tap to reload"
 msgstr "有可用的更新，輕觸即可重新載入"
+
+#: priv/static/index.html
+msgid "Use current location"
+msgstr "使用目前位置"
 
 #: priv/static/app.js
 msgid "Use here"
@@ -1049,7 +1165,7 @@ msgstr "你的名稱和大頭貼來自 {provider}"
 msgid "Your ride ended"
 msgstr "你的行程已結束"
 
-#: priv/static/rehydrate.js
+#: priv/static/app.js, priv/static/rehydrate.js
 msgid "Your ride request ended — ask again if you still need a ride"
 msgstr "你的乘車請求已結束。如果還需要，請再次請求"
 
@@ -1146,8 +1262,8 @@ msgid "omw in a sec 🚗"
 msgstr "馬上出發 🚗"
 
 #: priv/static/sendfilter.js
-msgid "open the menu › Settings › Sites and downloads › Site permissions › Location"
-msgstr "開啟選單 › 設定 › 網站和下載 › 網站權限 › 位置"
+msgid "open the menu › Settings › Sites and downloads › Site permissions › Location › allow Hood Ride"
+msgstr "開啟選單 › 設定 › 網站和下載 › 網站權限 › 位置 › 允許 Hood Ride"
 
 #: priv/static/sendfilter.js
 msgid "open your browser's Settings › Privacy and security › Site settings › Location › allow Hood Ride"
@@ -1158,8 +1274,8 @@ msgid "open {app} › ⋮ › Settings › Site settings › Location › allow 
 msgstr "開啟 {app} › ⋮ › 設定 › 網站設定 › 位置 › 允許 Hood Ride"
 
 #: priv/static/sendfilter.js
-msgid "open ⋮ › Settings › Site settings › Location › Ask to allow"
-msgstr "開啟 ⋮ › 設定 › 網站權限 › 位置 › 詢問是否允許"
+msgid "open ⋮ › Settings › Site settings › Exceptions › this site › Location › Allowed"
+msgstr "開啟 ⋮ › 設定 › 網站設定 › 例外網站 › 此網站 › 位置 › 允許"
 
 #: priv/static/index.html
 msgid "or go to hoodride.app on your phone"
@@ -1197,6 +1313,10 @@ msgstr "才能開車載人"
 msgctxt "why location is needed"
 msgid "to show where you are"
 msgstr "才能顯示你的位置"
+
+#: priv/static/app.js
+msgid "to {place}"
+msgstr "去{place}"
 
 #: priv/static/sendfilter.js
 msgid "turn on Location (swipe down › Location)"
@@ -1324,6 +1444,10 @@ msgid "{name} isn't in view — zoom in and find their car again"
 msgstr "{name}不在畫面中，請放大地圖，重新找到對方的車"
 
 #: priv/static/app.js
+msgid "{name} wants a ride"
+msgstr "{name}想搭車"
+
+#: priv/static/app.js
 msgid "{name}'s gone offline — try another driver"
 msgstr "{name}已下線，請換一位司機"
 
@@ -1411,6 +1535,30 @@ msgstr "✋ 附近有人需要搭車"
 msgid "✋ needs a ride"
 msgstr "✋ 需要搭車"
 
+#: priv/static/distance.js
+msgid "🏁 About {distance} to the destination"
+msgstr "🏁 離目的地約 {distance}"
+
+#: priv/static/app.js
+msgid "🏁 Move the map to put the pin where you're going"
+msgstr "🏁 移動地圖，讓圖釘對準目的地"
+
+#: priv/static/app.js
+msgid "🏁 Pick on the map"
+msgstr "🏁 在地圖上選"
+
+#: priv/static/app.js
+msgid "🏁 Picked on the map — change"
+msgstr "🏁 已在地圖上選 — 變更"
+
+#: priv/static/app.js
+msgid "🏁 Set destination here"
+msgstr "🏁 目的地設在這裡"
+
+#: priv/static/distance.js
+msgid "🏁 The destination is close by"
+msgstr "🏁 目的地就在附近"
+
 #: priv/static/app.js
 msgid "💬 Chat"
 msgstr "💬 聊天"
@@ -1419,13 +1567,29 @@ msgstr "💬 聊天"
 msgid "💬 Chat ({count})"
 msgstr "💬 聊天（{count}）"
 
+#: priv/static/app.js
+msgid "💬 Text"
+msgstr "💬 簡訊"
+
+#: priv/static/app.js
+msgid "📋 Requests ({count})"
+msgstr "📋 請求（{count}）"
+
 #: priv/static/sendfilter.js
 msgid "📍 Allow location when your browser asks — Hood Ride needs it {why}"
 msgstr "📍 瀏覽器詢問時請允許存取位置：Hood Ride 需要你的位置，{why}"
 
+#: priv/static/app.js
+msgid "📍 Current location — change"
+msgstr "📍 目前位置 — 變更"
+
 #: priv/static/app.js, priv/static/locator.js, priv/static/sendfilter.js
 msgid "📍 Finding your location…"
 msgstr "📍 正在尋找你的位置…"
+
+#: priv/static/sendfilter.js
+msgid "📍 Hood Ride can't get your location — {why}: {device}. Still not working? Allow Hood Ride: {steps}"
+msgstr "📍 Hood Ride 無法取得你的位置。請{device}，{why}。還是不行嗎？請允許 Hood Ride：{steps}"
 
 #: priv/static/sendfilter.js
 msgid "📍 Location is blocked for Hood Ride — allow it {why}: {steps}"
@@ -1448,8 +1612,24 @@ msgid "📍 Move pin"
 msgstr "📍 移動標記"
 
 #: priv/static/app.js
+msgid "📍 Move the map to put the pin on your pickup"
+msgstr "📍 移動地圖，讓圖釘對準上車點"
+
+#: priv/static/app.js
+msgid "📍 Picked on the map — change"
+msgstr "📍 已在地圖上選 — 變更"
+
+#: priv/static/app.js
 msgid "📍 Pin removed — your driver will come to you"
 msgstr "📍 已移除標記，司機會到你所在的位置"
+
+#: priv/static/app.js
+msgid "📍 Pinned place · {when}"
+msgstr "📍 已標記的地點 · {when}"
+
+#: priv/static/app.js
+msgid "📍 Set pickup here"
+msgstr "📍 上車點設在這裡"
 
 #: priv/static/locator.js
 msgid "📍 Share your location"
@@ -1488,8 +1668,28 @@ msgid "🟢 You're online · nobody nearby yet"
 msgstr "🟢 你已上線 · 附近還沒有人"
 
 #: priv/static/app.js
+msgid "🧭 Navigate"
+msgstr "🧭 導航"
+
+#: priv/static/app.js
+msgid "🧭 Navigate to destination"
+msgstr "🧭 導航到目的地"
+
+#: priv/static/app.js
+msgid "🧭 Open in maps"
+msgstr "🧭 在地圖中開啟"
+
+#: priv/static/app.js
+msgid "🧭 Searching the address {name} typed"
+msgstr "🧭 正在搜尋 {name} 輸入的地址"
+
+#: priv/static/app.js
 msgid "🧭 Waiting for {name}'s exact location — or ask them to set a 📍 meeting spot"
 msgstr "🧭 正在等候{name}的確切位置，你也可以請對方設定 📍 碰面地點"
+
+#: priv/static/app.js
+msgid "🧭 Where {name} was when they sent the request"
+msgstr "🧭 {name} 傳送請求時所在的位置"
 
 #: priv/static/ridepos.js
 msgid "🧭 {name} was last seen there over an hour ago"

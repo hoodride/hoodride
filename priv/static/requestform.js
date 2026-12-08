@@ -1,0 +1,46 @@
+// A ride request's amount (owner, 2026-12-04 — Hoodride.RequestDetails):
+// what a rider types → a number, and how a number reads. Shared by the
+// browser (HoodRequestForm) and test_js/requestform.test.mjs.
+(function (root, factory) {
+  if (typeof module === "object" && module.exports) module.exports = factory();
+  else root.HoodRequestForm = factory();
+})(typeof self !== "undefined" ? self : this, function () {
+  // the server's own (Hoodride.Limits request_amount_max — LimitsTest)
+  const AMOUNT_MAX = 9999999;
+
+  // the digits a phone's keyboard may type — Arabic-Indic (٠-٩) and
+  // Persian (۰-۹): an Arabic or Persian keyboard types these by default —
+  // and their decimal mark (٫) as ASCII
+  function asciiDigits(s) {
+    return s
+      .replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x0660))
+      .replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 0x06f0))
+      .replace(/٫/g, ".");
+  }
+
+  // what was typed → a number (whole, or with cents: "7.50" or "7,50"),
+  // null for nothing, false for something that isn't an amount (a
+  // thousands mark is refused: "1,000" could be a thousand or one), or
+  // "too_big" for one over AMOUNT_MAX (said as that: round L4, 2026-12-05)
+  function parseAmount(raw) {
+    const s = asciiDigits(String(raw == null ? "" : raw)).trim().replace(/\s/g, "");
+    if (!s) return null;
+    if (!/^\d+([.,]\d{1,2})?$/.test(s)) return false;
+    const n = Number(s.replace(",", "."));
+    return n <= AMOUNT_MAX ? n : "too_big";
+  }
+
+  // "$10.00" / "10,00 US$" / "¥7.5" — the reader's own way, never rounding
+  // away what was offered (a currency without cents still shows them when
+  // there are some); 0 or none: `free` ("Free ride")
+  function amountText(amount, lang, currency, free) {
+    if (amount == null || amount === 0) return free;
+    try {
+      return new Intl.NumberFormat(lang, { style: "currency", currency, maximumFractionDigits: 2 }).format(amount);
+    } catch (_) {
+      return `${amount} ${currency}`;
+    }
+  }
+
+  return { AMOUNT_MAX, parseAmount, amountText };
+});

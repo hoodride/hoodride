@@ -130,3 +130,13 @@ test("the iOS version read from the identity text", () => {
   assert.deepEqual(N.iosVersion(UA("17_5")), [17, 5]);
   assert.equal(N.iosVersion("Mozilla/5.0 (Linux; Android 14)"), null);
 });
+
+// (owner, 2026-12-04) a destination typed as an address, never looked up by
+// Hood Ride: the map app searches it — each app's documented query form
+test("a typed address: each app's search for it, encoded", () => {
+  const q = { query: "Riverside Mall, 4 Oak & Elm" };
+  assert.equal(N.href(q, "google"), "https://www.google.com/maps/dir/?api=1&destination=Riverside%20Mall%2C%204%20Oak%20%26%20Elm");
+  assert.equal(N.href(q, "waze"), "https://waze.com/ul?q=Riverside%20Mall%2C%204%20Oak%20%26%20Elm&navigate=yes");
+  assert.equal(N.href(q, "apple", ""), "https://maps.apple.com/directions?destination=Riverside%20Mall%2C%204%20Oak%20%26%20Elm&mode=driving");
+  assert.equal(N.href({ query: "   " }, "google"), null, "nothing to search");
+});

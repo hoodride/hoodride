@@ -4,7 +4,12 @@
 #   - the app's own files are served (app.js, errors.js)
 #   - sign-in answers (/api/me: 200 signed in, 401 not — never a 5xx)
 #   - the database can be WRITTEN (/api/health: 200; a read-only or locked one 503)
-#   - nothing went wrong in the last few minutes (deploy/errors.sh)
+#   - the session cookie arrives as built: named __Host-hoodride, Secure,
+#     Path=/, no Domain (else browsers drop it, and everyone looks signed
+#     out) — checked when a plain visitor's request writes it (Turnstile
+#     off); with Turnstile on none does: said so, check once in a browser
+#   - nothing went wrong in the last few minutes (deploy/errors.sh) — and
+#     the daily removal of old database copies is on, its last run fine
 # Prints each check; exits non-zero if one fails.
 set -uo pipefail
 
@@ -41,6 +46,17 @@ esac
 
 health=$(curl -s -o /dev/null -w '%{http_code}' "$SITE/api/health")
 if [ "$health" = "200" ]; then ok "database writable: 200"; else bad "database: $health (/api/health)"; fi
+
+# the session cookie, as the browser will get it (sign-in review round 5,
+# 2026-12-06: renamed __Host-hoodride against cookie tossing; a cookie that
+# breaks the prefix's rules is silently dropped). Starting a Google sign-in
+# writes it — unless Turnstile is on: then a plain visitor is sent back to
+# "/" first and nothing is written. ONE request; deploy/cookie_check.sh
+# judges its headers (DeployCookieCheckTest)
+hdr=$(mktemp)
+curl -s -o /dev/null -D "$hdr" "$SITE/auth/google"
+bash "$(dirname "$0")/cookie_check.sh" "$hdr" || fail=1
+rm -f "$hdr"
 
 echo "what went wrong since $SINCE:"
 report=$("$(dirname "$0")/errors.sh" "$SINCE")

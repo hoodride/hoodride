@@ -24,7 +24,9 @@ defmodule HoodrideWeb.RideActionGuardTest do
   @html File.read!("priv/static/index.html")
 
   defp handler do
-    [h] = Regex.run(~r/\$\("btn-ride-action"\)\.addEventListener\("click".*?\n}\);\n/s, @app)
+    # (the Request/Accept work: rideAction — the button opens the request's
+    # form for a rider first, its Send calls it: 2026-12-04)
+    [h] = Regex.run(~r/function rideAction\(details = null, who = null\) \{.*?\n}\n/s, @app)
     h
   end
 

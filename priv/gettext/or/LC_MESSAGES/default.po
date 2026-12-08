@@ -10,12 +10,20 @@ msgid "(request withdrawn)"
 msgstr "(ଅନୁରୋଧ ପ୍ରତ୍ୟାହାର କରାଯାଇଛି)"
 
 #: priv/static/app.js
+msgid "1 bag of laundry"
+msgstr "1 ବ୍ୟାଗ ଲୁଗା"
+
+#: priv/static/app.js
 msgid "Accept ride"
 msgstr "ରାଇଡ ଗ୍ରହଣ କରନ୍ତୁ"
 
 #: priv/static/app.js
 msgid "Accepting the ride…"
 msgstr "ରାଇଡ ଗ୍ରହଣ କରାଯାଉଛି…"
+
+#: priv/static/app.js
+msgid "Accepting {name}'s ride…"
+msgstr "{name}ଙ୍କ ରାଇଡ୍ ଗ୍ରହଣ କରୁଛୁ…"
 
 #: priv/static/app.js
 msgid "Accepting…"
@@ -42,8 +50,32 @@ msgid "Add your phone number?"
 msgstr "ଆପଣଙ୍କ ଫୋନ ନମ୍ବର ଯୋଗ କରିବେ?"
 
 #: priv/static/app.js
+msgid "Address (needed)"
+msgstr "ଠିକଣା (ଆବଶ୍ୟକ)"
+
+#: priv/static/app.js
+msgid "Address (optional)"
+msgstr "ଠିକଣା (ବୈକଳ୍ପିକ)"
+
+#: priv/static/app.js
 msgid "Already added"
 msgstr "ପୂର୍ବରୁ ଯୋଡାଯାଇଛି"
+
+#: priv/static/index.html
+msgid "Amount (optional)"
+msgstr "ରାଶି (ଇଚ୍ଛାଧୀନ)"
+
+#: priv/static/app.js
+msgid "Amount: a number, like 10 or 7.50"
+msgstr "ରାଶି: ଏକ ସଂଖ୍ୟା, ଯେପରି 10 କିମ୍ବା 7.50"
+
+#: priv/static/app.js
+msgid "Amount: at most {max}"
+msgstr "ରାଶି: ସର୍ବାଧିକ {max}"
+
+#: priv/static/app.js
+msgid "Ask {name} for a ride"
+msgstr "{name}ଙ୍କୁ ରାଇଡ ମାଗନ୍ତୁ"
 
 #: priv/static/app.js
 msgid "Asked the first time you navigate"
@@ -56,6 +88,10 @@ msgstr "ଅତି କମରେ {min}ଟି ଅକ୍ଷର"
 #: priv/static/index.html
 msgid "Back"
 msgstr "ପଛକୁ"
+
+#: priv/static/index.html
+msgid "Back to the request"
+msgstr "ଅନୁରୋଧକୁ ଫେରନ୍ତୁ"
 
 #: priv/static/index.html
 msgid "Before you start"
@@ -366,6 +402,10 @@ msgstr "ଆପଣଙ୍କ ଆକାଉଣ୍ଟ ଡିଲିଟ କରିବେ
 msgid "Demo"
 msgstr "ଡେମୋ"
 
+#: priv/static/app.js, priv/static/index.html
+msgid "Destination"
+msgstr "ଗନ୍ତବ୍ୟ"
+
 #: priv/static/app.js
 msgid "Draft"
 msgstr "ଡ୍ରାଫ୍ଟ"
@@ -405,6 +445,10 @@ msgstr "ପ୍ରଥମେ ଆପଣଙ୍କ ବର୍ତ୍ତମାନର ର
 #: priv/static/app.js
 msgid "Free"
 msgstr "ମାଗଣା"
+
+#: priv/static/app.js
+msgid "Free ride"
+msgstr "ମାଗଣା ରାଇଡ"
 
 #: priv/static/app.js
 msgid "GO OFFLINE"
@@ -497,8 +541,16 @@ msgid "Language"
 msgstr "ଭାଷା"
 
 #: priv/static/app.js
+msgid "Laundromat on 3rd"
+msgstr "3ୟ ରାସ୍ତାର ଲଣ୍ଡ୍ରି"
+
+#: priv/static/app.js
 msgid "Leave demo"
 msgstr "ଡେମୋରୁ ବାହାରନ୍ତୁ"
+
+#: priv/static/index.html
+msgid "Leave empty to ask for a free ride."
+msgstr "ମାଗଣା ରାଇଡ ମାଗିବାକୁ ଖାଲି ଛାଡ଼ନ୍ତୁ।"
 
 #: priv/static/app.js
 msgid "Loading older chats…"
@@ -531,6 +583,10 @@ msgstr "ମ୍ୟାପ ମାର୍କର"
 #: priv/static/index.html
 msgid "Meet here"
 msgstr "ଏଠାରେ ଭେଟିବା"
+
+#: priv/static/index.html
+msgid "Meeting somewhere else? Pick it on the map so the driver goes there."
+msgstr "ଅନ୍ୟ କେଉଁଠି ଭେଟିବେ? ଡ୍ରାଇଭର ସେଠାକୁ ଯିବା ପାଇଁ ମାନଚିତ୍ରରେ ବାଛନ୍ତୁ।"
 
 #: priv/static/index.html
 msgid "Message"
@@ -601,6 +657,10 @@ msgid "No phone number"
 msgstr "ଫୋନ ନମ୍ବର ନାହିଁ"
 
 #: priv/static/app.js
+msgid "No ride requests waiting"
+msgstr "କୌଣସି ରାଇଡ୍ ଅନୁରୋଧ ଅପେକ୍ଷାରେ ନାହିଁ"
+
+#: priv/static/app.js
 msgid "No trips yet"
 msgstr "ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ଯାତ୍ରା ନାହିଁ"
 
@@ -615,6 +675,10 @@ msgstr "ଯୋଗ କରାଯାଇନାହିଁ"
 #: priv/static/app.js
 msgid "Not available"
 msgstr "ଉପଲବ୍ଧ ନାହିଁ"
+
+#: priv/static/index.html
+msgid "Note (optional)"
+msgstr "ଟିପ୍ପଣୀ (ଇଚ୍ଛାଧୀନ)"
 
 #: priv/static/index.html
 msgid "Open directions in"
@@ -658,6 +722,10 @@ msgstr "{name} ଙ୍କୁ ପିକଅପ କରାଯାଉଛି · ନା�
 #: priv/static/app.js
 msgid "Picking up {name} · {seen} · tap 🧭 to navigate"
 msgstr "{name} ଙ୍କୁ ପିକଅପ କରାଯାଉଛି · {seen} · ନାଭିଗେଟ କରିବାକୁ 🧭 ଟାପ କରନ୍ତୁ"
+
+#: priv/static/app.js, priv/static/index.html
+msgid "Pickup"
+msgstr "ପିକଅପ"
 
 #: priv/static/index.html
 msgid "Please read and agree to our {terms} and {privacy}."
@@ -704,6 +772,10 @@ msgid "Remove my number"
 msgstr "ମୋ ନମ୍ବର ହଟାନ୍ତୁ"
 
 #: priv/static/index.html
+msgid "Remove the pin"
+msgstr "ପିନ୍ ହଟାନ୍ତୁ"
+
+#: priv/static/index.html
 msgid "Removing it later stops it being sent on new rides; people you've already ridden with keep it."
 msgstr "ପରେ ହଟାଇଲେ ନୂଆ ଯାତ୍ରାରେ ଏହା ପଠାଯିବ ନାହିଁ; ଯେଉଁମାନଙ୍କ ସହ ଆପଣ ଆଗରୁ ଯାତ୍ରା କରିଛନ୍ତି, ସେମାନେ ଏହାକୁ ରଖିବେ।"
 
@@ -716,8 +788,8 @@ msgid "Request declined"
 msgstr "ଅନୁରୋଧ ମନା କରାଯାଇଛି"
 
 #: priv/static/app.js
-msgid "Request expired — ask again or try another driver"
-msgstr "ଅନୁରୋଧର ସମୟ ସମାପ୍ତ — ପୁଣି ମାଗନ୍ତୁ କିମ୍ବା ଅନ୍ୟ ଡ୍ରାଇଭରଙ୍କୁ ଚେଷ୍ଟା କରନ୍ତୁ"
+msgid "Request ended"
+msgstr "ଅନୁରୋଧ ଶେଷ ହେଲା"
 
 #: priv/static/app.js, priv/static/index.html
 msgid "Request ride"
@@ -735,9 +807,17 @@ msgstr "ଆପଣଙ୍କ ରାଇଡ ମଗାଯାଉଛି…"
 msgid "Requesting…"
 msgstr "ମଗାଯାଉଛି…"
 
+#: priv/static/index.html
+msgid "Requests"
+msgstr "ଅନୁରୋଧ"
+
 #: priv/static/app.js
 msgid "Ride ended"
 msgstr "ରାଇଡ ଶେଷ ହେଲା"
+
+#: priv/static/index.html
+msgid "Ride requests"
+msgstr "ରାଇଡ୍ ଅନୁରୋଧ"
 
 #: priv/static/app.js
 msgid "Ride with {name}"
@@ -771,6 +851,10 @@ msgstr "ଆପଣଙ୍କ କାରରେ କିଛି ଭୁଲିଯାଉଥ
 msgid "Rides from your neighborhood"
 msgstr "ଆପଣଙ୍କ ପଡ଼ୋଶରୁ ରାଇଡ"
 
+#: priv/static/app.js
+msgid "Riverside Mall"
+msgstr "ନଦୀକୂଳ ମଲ"
+
 #: priv/static/sendfilter.js
 msgid "Safari Websites (or your browser's name, if you don't use Safari)"
 msgstr "Safari ୱେବସାଇଟ (କିମ୍ବା ଆପଣ Safari ବ୍ୟବହାର ନ କଲେ, ଆପଣଙ୍କ ବ୍ରାଉଜରର ନାମ)"
@@ -794,6 +878,14 @@ msgstr "ଭାଷା ଖୋଜନ୍ତୁ"
 #: priv/static/index.html
 msgid "Send"
 msgstr "ପଠାନ୍ତୁ"
+
+#: priv/static/index.html
+msgid "Send request"
+msgstr "ଅନୁରୋଧ ପଠାନ୍ତୁ"
+
+#: priv/static/app.js
+msgid "Set where to pick you up — tap 📍 and pick it on the map"
+msgstr "ଆପଣଙ୍କୁ କେଉଁଠୁ ନେବେ ସ୍ଥିର କରନ୍ତୁ — 📍 ଟ୍ୟାପ କରି ମାନଚିତ୍ରରେ ବାଛନ୍ତୁ"
 
 #: priv/static/index.html
 msgid "Settings"
@@ -854,6 +946,10 @@ msgid "Source code on GitHub"
 msgstr "GitHub ରେ ସୋର୍ସ କୋଡ"
 
 #: priv/static/app.js
+msgid "Still finding where you are — try again in a moment, or tap 📍 and pick it on the map"
+msgstr "ଆପଣ କେଉଁଠି ଅଛନ୍ତି ଏବେ ବି ଖୋଜୁଛୁ — ଟିକେ ପରେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ, କିମ୍ବା 📍 ଦବାଇ ମାନଚିତ୍ରରେ ବାଛନ୍ତୁ"
+
+#: priv/static/app.js
 msgid "Tap again to end"
 msgstr "ଶେଷ କରିବାକୁ ପୁଣି ଟ୍ୟାପ୍ କରନ୍ତୁ"
 
@@ -881,6 +977,14 @@ msgstr "ସେହି ଯାତ୍ରୀ ଆଉ ରାଇଡ ଖୋଜୁନା�
 msgid "That's a different Google account — sign out first to use it"
 msgstr "ଏହା ଅନ୍ୟ ଏକ Google ଆକାଉଣ୍ଟ — ଏହାକୁ ବ୍ୟବହାର କରିବାକୁ ପ୍ରଥମେ ସାଇନ ଆଉଟ କରନ୍ତୁ"
 
+#: priv/static/index.html
+msgid "The driver sees the addresses before accepting."
+msgstr "ଗ୍ରହଣ ପୂର୍ବରୁ ଡ୍ରାଇଭର ଠିକଣାଗୁଡ଼ିକ ଦେଖନ୍ତି।"
+
+#: priv/static/index.html
+msgid "The driver sees this before accepting. Put addresses in Pickup and Destination."
+msgstr "ଗ୍ରହଣ ପୂର୍ବରୁ ଡ୍ରାଇଭର ଏହା ଦେଖନ୍ତି। ଠିକଣା ପିକଅପ ଓ ଗନ୍ତବ୍ୟରେ ଲେଖନ୍ତୁ।"
+
 #: priv/static/app.js
 msgid "This browser can't show the map — turn on hardware acceleration in its settings, or try another browser"
 msgstr "ଏହି ବ୍ରାଉଜର ମାନଚିତ୍ର ଦେଖାଇପାରିବ ନାହିଁ — ଏହାର ସେଟିଂସରେ ହାର୍ଡୱେର ଆକ୍ସେଲେରେସନ ଚାଲୁ କରନ୍ତୁ, କିମ୍ବା ଅନ୍ୟ ବ୍ରାଉଜର ଚେଷ୍ଟା କରନ୍ତୁ"
@@ -894,8 +998,8 @@ msgid "This page doesn't exist."
 msgstr "ଏହି ପେଜ ନାହିଁ।"
 
 #: priv/static/app.js
-msgid "Too late — the request was withdrawn"
-msgstr "ବହୁତ ଡେରି ହୋଇଗଲା — ଅନୁରୋଧ ପ୍ରତ୍ୟାହାର କରାଯାଇଛି"
+msgid "Too long — at most {n}"
+msgstr "ବହୁତ ଲମ୍ବା — ସର୍ବାଧିକ {n}"
 
 #: priv/static/app.js, priv/static/chatlist.js
 msgid "Too long — shorten your message to send"
@@ -904,6 +1008,10 @@ msgstr "ମେସେଜ ବହୁତ ଲମ୍ବା — ପଠାଇବାକ�
 #: priv/static/app.js
 msgid "Too long — {max} characters at most"
 msgstr "ବହୁତ ଲମ୍ବା — ସର୍ବାଧିକ {max}ଟି ଅକ୍ଷର"
+
+#: priv/static/app.js
+msgid "Too many marks stacked on one letter"
+msgstr "ଗୋଟିଏ ଅକ୍ଷର ଉପରେ ଅତ୍ୟଧିକ ଚିହ୍ନ"
 
 #: priv/static/index.html
 msgid "Trips"
@@ -916,6 +1024,10 @@ msgstr "ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ"
 #: priv/static/index.html
 msgid "Type one, then tap + Add"
 msgstr "ଗୋଟିଏ ଲେଖନ୍ତୁ, ତାପରେ + ଯୋଡ଼ନ୍ତୁ ଟ୍ୟାପ୍ କରନ୍ତୁ"
+
+#: priv/static/app.js
+msgid "Type where you're going"
+msgstr "ଆପଣ କୁଆଡ଼େ ଯାଉଛନ୍ତି ଲେଖନ୍ତୁ"
 
 #: priv/static/index.html
 msgid "Type {word} to confirm"
@@ -936,6 +1048,10 @@ msgstr "{name}ଙ୍କୁ ଅନବ୍ଲକ କରିବେ?"
 #: priv/static/app.js
 msgid "Update available — tap to reload"
 msgstr "ଅପଡେଟ ଉପଲବ୍ଧ — ରିଲୋଡ କରିବାକୁ ଟାପ କରନ୍ତୁ"
+
+#: priv/static/index.html
+msgid "Use current location"
+msgstr "ବର୍ତ୍ତମାନର ସ୍ଥାନ ବ୍ୟବହାର କରନ୍ତୁ"
 
 #: priv/static/app.js
 msgid "Use here"
@@ -1049,7 +1165,7 @@ msgstr "ଆପଣଙ୍କ ନାମ ଏବଂ ଫଟୋ {provider} ରୁ ଆ�
 msgid "Your ride ended"
 msgstr "ଆପଣଙ୍କ ଯାତ୍ରା ଶେଷ ହେଲା"
 
-#: priv/static/rehydrate.js
+#: priv/static/app.js, priv/static/rehydrate.js
 msgid "Your ride request ended — ask again if you still need a ride"
 msgstr "ଆପଣଙ୍କ ଯାତ୍ରା ଅନୁରୋଧ ଶେଷ ହେଲା — ଏବେ ବି ଯାତ୍ରା ଦରକାର ହେଲେ ପୁଣି ମାଗନ୍ତୁ"
 
@@ -1146,8 +1262,8 @@ msgid "omw in a sec 🚗"
 msgstr "ଏଇ ବାହାରୁଛି 🚗"
 
 #: priv/static/sendfilter.js
-msgid "open the menu › Settings › Sites and downloads › Site permissions › Location"
-msgstr "ମେନୁ ଖୋଲନ୍ତୁ › ସେଟିଂସ › ସାଇଟ ଏବଂ ଡାଉନଲୋଡ › ସାଇଟ ଅନୁମତି › ଲୋକେସନ"
+msgid "open the menu › Settings › Sites and downloads › Site permissions › Location › allow Hood Ride"
+msgstr "ମେନୁ ଖୋଲନ୍ତୁ › ସେଟିଂସ › ସାଇଟ ଏବଂ ଡାଉନଲୋଡ › ସାଇଟ ଅନୁମତି › ଲୋକେସନ › Hood Ride କୁ ଅନୁମତି ଦିଅନ୍ତୁ"
 
 #: priv/static/sendfilter.js
 msgid "open your browser's Settings › Privacy and security › Site settings › Location › allow Hood Ride"
@@ -1158,8 +1274,8 @@ msgid "open {app} › ⋮ › Settings › Site settings › Location › allow 
 msgstr "{app} ଖୋଲନ୍ତୁ › ⋮ › ସେଟିଂସ୍ › ସାଇଟ୍ ସେଟିଂସ୍ › ଲୋକେସନ୍ › Hood Ride କୁ ଅନୁମତି ଦିଅନ୍ତୁ"
 
 #: priv/static/sendfilter.js
-msgid "open ⋮ › Settings › Site settings › Location › Ask to allow"
-msgstr "⋮ ଖୋଲନ୍ତୁ › ସେଟିଂସ › ସାଇଟ ଅନୁମତି › ଲୋକେସନ › ଅନୁମତି ପାଇଁ ପଚାରନ୍ତୁ"
+msgid "open ⋮ › Settings › Site settings › Exceptions › this site › Location › Allowed"
+msgstr "⋮ ଖୋଲନ୍ତୁ › ସେଟିଂସମୂହ › Site settings › Exceptions › ଏହି ସାଇଟ › Location › Allowed"
 
 #: priv/static/index.html
 msgid "or go to hoodride.app on your phone"
@@ -1197,6 +1313,10 @@ msgstr "ଡ୍ରାଇଭ କରିବା ପାଇଁ"
 msgctxt "why location is needed"
 msgid "to show where you are"
 msgstr "ଆପଣ କେଉଁଠି ଅଛନ୍ତି ଦେଖାଇବା ପାଇଁ"
+
+#: priv/static/app.js
+msgid "to {place}"
+msgstr "{place} କୁ"
 
 #: priv/static/sendfilter.js
 msgid "turn on Location (swipe down › Location)"
@@ -1331,6 +1451,10 @@ msgid "{name} isn't in view — zoom in and find their car again"
 msgstr "{name} ଦେଖାଯାଉନାହାଁନ୍ତି — ଜୁମ ଇନ କରି ତାଙ୍କ କାର ପୁଣି ଖୋଜନ୍ତୁ"
 
 #: priv/static/app.js
+msgid "{name} wants a ride"
+msgstr "{name} ରାଇଡ୍ ଚାହାନ୍ତି"
+
+#: priv/static/app.js
 msgid "{name}'s gone offline — try another driver"
 msgstr "{name} ଅଫଲାଇନ ହୋଇଗଲେ — ଅନ୍ୟ ଡ୍ରାଇଭରଙ୍କୁ ଚେଷ୍ଟା କରନ୍ତୁ"
 
@@ -1418,6 +1542,30 @@ msgstr "✋ ପାଖରେ କାହାକୁ ରାଇଡ ଦରକାର"
 msgid "✋ needs a ride"
 msgstr "✋ ରାଇଡ ଦରକାର"
 
+#: priv/static/distance.js
+msgid "🏁 About {distance} to the destination"
+msgstr "🏁 ଗନ୍ତବ୍ୟ ପର୍ଯ୍ୟନ୍ତ ପ୍ରାୟ {distance}"
+
+#: priv/static/app.js
+msgid "🏁 Move the map to put the pin where you're going"
+msgstr "🏁 ପିନ୍ ଆପଣଙ୍କ ଗନ୍ତବ୍ୟରେ ରହିବା ପାଇଁ ମାନଚିତ୍ର ଘୁଞ୍ଚାନ୍ତୁ"
+
+#: priv/static/app.js
+msgid "🏁 Pick on the map"
+msgstr "🏁 ମାନଚିତ୍ରରେ ବାଛନ୍ତୁ"
+
+#: priv/static/app.js
+msgid "🏁 Picked on the map — change"
+msgstr "🏁 ମାନଚିତ୍ରରେ ବଛାଯାଇଛି — ବଦଳାନ୍ତୁ"
+
+#: priv/static/app.js
+msgid "🏁 Set destination here"
+msgstr "🏁 ଗନ୍ତବ୍ୟ ଏଠାରେ"
+
+#: priv/static/distance.js
+msgid "🏁 The destination is close by"
+msgstr "🏁 ଗନ୍ତବ୍ୟ ପାଖରେ"
+
 #: priv/static/app.js
 msgid "💬 Chat"
 msgstr "💬 ଚାଟ"
@@ -1426,13 +1574,29 @@ msgstr "💬 ଚାଟ"
 msgid "💬 Chat ({count})"
 msgstr "💬 ଚାଟ ({count})"
 
+#: priv/static/app.js
+msgid "💬 Text"
+msgstr "💬 SMS"
+
+#: priv/static/app.js
+msgid "📋 Requests ({count})"
+msgstr "📋 ଅନୁରୋଧ ({count})"
+
 #: priv/static/sendfilter.js
 msgid "📍 Allow location when your browser asks — Hood Ride needs it {why}"
 msgstr "📍 ଆପଣଙ୍କ ବ୍ରାଉଜର ପଚାରିଲେ ଲୋକେସନକୁ ଅନୁମତି ଦିଅନ୍ତୁ — {why} Hood Ride କୁ ଏହା ଦରକାର"
 
+#: priv/static/app.js
+msgid "📍 Current location — change"
+msgstr "📍 ବର୍ତ୍ତମାନର ସ୍ଥାନ — ବଦଳାନ୍ତୁ"
+
 #: priv/static/app.js, priv/static/locator.js, priv/static/sendfilter.js
 msgid "📍 Finding your location…"
 msgstr "📍 ଆପଣଙ୍କ ଲୋକେସନ ଖୋଜାଯାଉଛି…"
+
+#: priv/static/sendfilter.js
+msgid "📍 Hood Ride can't get your location — {why}: {device}. Still not working? Allow Hood Ride: {steps}"
+msgstr "📍 Hood Ride ଆପଣଙ୍କ ଲୋକେସନ ପାଇପାରୁନାହିଁ — {why} {device}। ତଥାପି କାମ କରୁନାହିଁ? Hood Ride କୁ ଅନୁମତି ଦିଅନ୍ତୁ: {steps}"
 
 #: priv/static/sendfilter.js
 msgid "📍 Location is blocked for Hood Ride — allow it {why}: {steps}"
@@ -1455,8 +1619,24 @@ msgid "📍 Move pin"
 msgstr "📍 ପିନ ଘୁଞ୍ଚାନ୍ତୁ"
 
 #: priv/static/app.js
+msgid "📍 Move the map to put the pin on your pickup"
+msgstr "📍 ପିନ୍ ପିକଅପ୍ ସ୍ଥାନରେ ରହିବା ପାଇଁ ମାନଚିତ୍ର ଘୁଞ୍ଚାନ୍ତୁ"
+
+#: priv/static/app.js
+msgid "📍 Picked on the map — change"
+msgstr "📍 ମାନଚିତ୍ରରେ ବଛାଯାଇଛି — ବଦଳାନ୍ତୁ"
+
+#: priv/static/app.js
 msgid "📍 Pin removed — your driver will come to you"
 msgstr "📍 ପିନ କାଢ଼ି ଦିଆଗଲା — ଆପଣଙ୍କ ଡ୍ରାଇଭର ଆପଣଙ୍କ ପାଖକୁ ଆସିବେ"
+
+#: priv/static/app.js
+msgid "📍 Pinned place · {when}"
+msgstr "📍 ପିନ୍ କରାଯାଇଥିବା ସ୍ଥାନ · {when}"
+
+#: priv/static/app.js
+msgid "📍 Set pickup here"
+msgstr "📍 ପିକଅପ୍ ଏଠାରେ"
 
 #: priv/static/locator.js
 msgid "📍 Share your location"
@@ -1495,8 +1675,28 @@ msgid "🟢 You're online · nobody nearby yet"
 msgstr "🟢 ଆପଣ ଅନଲାଇନ ଅଛନ୍ତି · ଏପର୍ଯ୍ୟନ୍ତ ପାଖରେ କେହି ନାହାଁନ୍ତି"
 
 #: priv/static/app.js
+msgid "🧭 Navigate"
+msgstr "🧭 ନାଭିଗେଟ କରନ୍ତୁ"
+
+#: priv/static/app.js
+msgid "🧭 Navigate to destination"
+msgstr "🧭 ଗନ୍ତବ୍ୟକୁ ନେଭିଗେଟ କରନ୍ତୁ"
+
+#: priv/static/app.js
+msgid "🧭 Open in maps"
+msgstr "🧭 ମାନଚିତ୍ରରେ ଖୋଲନ୍ତୁ"
+
+#: priv/static/app.js
+msgid "🧭 Searching the address {name} typed"
+msgstr "🧭 {name} ଲେଖିଥିବା ଠିକଣା ଖୋଜୁଛୁ"
+
+#: priv/static/app.js
 msgid "🧭 Waiting for {name}'s exact location — or ask them to set a 📍 meeting spot"
 msgstr "🧭 {name} ଙ୍କ ସଠିକ ଲୋକେସନ ପାଇଁ ଅପେକ୍ଷା କରାଯାଉଛି — କିମ୍ବା ତାଙ୍କୁ ଏକ 📍 ଭେଟିବା ସ୍ଥାନ ସେଟ କରିବାକୁ କୁହନ୍ତୁ"
+
+#: priv/static/app.js
+msgid "🧭 Where {name} was when they sent the request"
+msgstr "🧭 ଅନୁରୋଧ ପଠାଇବା ବେଳେ {name} ଯେଉଁଠି ଥିଲେ"
 
 #: priv/static/ridepos.js
 msgid "🧭 {name} was last seen there over an hour ago"

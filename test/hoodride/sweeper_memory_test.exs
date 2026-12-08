@@ -197,7 +197,7 @@ defmodule Hoodride.SweeperMemoryTest do
   end
 
   describe "filter edges" do
-    test "a request expires one second PAST the TTL, not at it" do
+    test "a request older than the cutoff ends one second PAST it, not at it (expire_older_than)" do
       now = fresh_second()
       :ets.insert(:ride_requests, {1, 10, now - 300})
       :ets.insert(:ride_requests, {2, 10, now - 301})

@@ -49,6 +49,13 @@ test("cleanPhone: digits, a leading +, spaces ( ) - . — at least 4 digits, at 
     assert.equal(S.cleanPhone(bad), null, String(bad));
 });
 
+// (step 4, owner 2026-12-06) 💬 Text: the phone's messages app, the number in
+test("smsHref: the + and the digits only", () => {
+  assert.equal(S.smsHref("+1 (555) 010-2000"), "sms:+15550102000");
+  assert.equal(S.smsHref("555.010.2000"), "sms:5550102000");
+  assert.equal(S.smsHref("javascript:alert(1)"), null);
+});
+
 test("telHref: the + and the digits only", () => {
   assert.equal(S.telHref("+1 (555) 010-2000"), "tel:+15550102000");
   assert.equal(S.telHref("555.010.2000"), "tel:5550102000");
@@ -75,7 +82,7 @@ test("a trip: written at the ride's start, filled in later — its time stays th
   S.update(s, 1, ride(1), { name: "Dee", car: "Blue Honda Civic", payments: ["Cash", "Venmo"] }, 5000);
   S.update(s, 1, ride(1), { phone: "+1 555 010 2000" }, 9000);
   assert.deepEqual(S.read(s, 1), [
-    { ride: "r1", at: 1000, role: "rider", peer: 2, name: "Dee", photo: null, car: "Blue Honda Civic", payments: ["Cash", "Venmo"], phone: "+1 555 010 2000" },
+    { ride: "r1", at: 1000, role: "rider", peer: 2, name: "Dee", photo: null, car: "Blue Honda Civic", payments: ["Cash", "Venmo"], phone: "+1 555 010 2000", pickup: null, dest: null },
   ]);
 });
 
@@ -172,4 +179,75 @@ test("asked for the number: remembered per account, wiped at sign-out", () => {
   const bad = { getItem() { throw new Error("blocked"); }, setItem() { throw new Error("blocked"); }, removeItem() {}, key: () => null, length: 0 };
   assert.equal(S.askedPhone(bad, 1), false);
   S.markAskedPhone(bad, 1);
+});
+
+// ---- the ride's places (step 4, owner 2026-12-06): kept by BOTH phones,
+// everything the rider set — the typed words, the exact pin if she picked
+// one, where she was at Send for "Current location" (not a pin) ----
+
+test("a ride's places, as the rider set them", () => {
+  const exact = {
+    pickup: { lat: 40.75, lng: -73.99, chosen: true },
+    dest: { lat: 40.78, lng: -73.97 },
+    pickup_text: "12 Elm St, side door",
+    dest_text: "Riverside Mall",
+  };
+  assert.deepEqual(S.placesOf(exact), {
+    pickup: { text: "12 Elm St, side door", lat: 40.75, lng: -73.99, pin: true },
+    dest: { text: "Riverside Mall", lat: 40.78, lng: -73.97, pin: true },
+  });
+  // "Current location": where she was when she sent the request — a live
+  // reading sent with it, given the driver only on Accept (owner,
+  // 2026-12-07): its point kept, NOT a pin (never offered as one); a
+  // destination typed only: its words
+  assert.deepEqual(S.placesOf({ pickup: { lat: 40.7, lng: -74, chosen: false, live: true }, dest: null, pickup_text: "side door", dest_text: "Pier 9" }), {
+    pickup: { text: "side door", lat: 40.7, lng: -74, pin: false },
+    dest: { text: "Pier 9", lat: null, lng: null, pin: false },
+  });
+  assert.deepEqual(S.placesOf({ pickup: { lat: 40.7, lng: -74, chosen: false, live: true }, dest: null, pickup_text: null, dest_text: "Pier 9" }).pickup, { text: "", lat: 40.7, lng: -74, pin: false }, "no words: its point all the same");
+  // …but only a LIVE one: an older app sent her block's middle — not where
+  // she was (no point kept; her words, if any)
+  assert.deepEqual(S.placesOf({ pickup: { lat: 40.7, lng: -74, chosen: false, live: false }, dest: null, pickup_text: "side door", dest_text: "Pier 9" }).pickup, { text: "side door", lat: null, lng: null, pin: false }, "her block's middle: not kept");
+  assert.deepEqual(S.placesOf({ pickup: { lat: 40.7, lng: -74, chosen: false }, dest: null, pickup_text: null, dest_text: "Pier 9" }).pickup, null, "no mark, no words: none");
+  // no trip (a request from before details): none
+  assert.deepEqual(S.placesOf(null), { pickup: null, dest: null });
+});
+
+test("kept with the trip; what isn't a place is dropped", () => {
+  const s = memory();
+  const good = { text: "Riverside Mall", lat: 40.78, lng: -73.97, pin: true };
+  S.update(s, 1, ride(1), { role: "driver", peer: 2, pickup: good, dest: { text: "x".repeat(300), lat: 91, lng: 0, pin: true } }, 1000);
+  const [t] = S.read(s, 1);
+  assert.deepEqual(t.pickup, good);
+  assert.deepEqual(t.dest, { text: "x".repeat(200), lat: null, lng: null, pin: false }, "words cut to 200, a point off the globe dropped");
+  S.update(s, 1, ride(2), { role: "rider", peer: 3, pickup: { text: "", lat: null, lng: null, pin: false }, dest: "nope" }, 2000);
+  assert.deepEqual([S.read(s, 1)[0].pickup, S.read(s, 1)[0].dest], [null, null], "nothing in it: none");
+});
+
+test("recent places: her rides as a rider, newest first, no repeats, three", () => {
+  const P = (text, lat, pin = true) => ({ text, lat, lng: -73.9, pin });
+  const trips = [
+    { role: "rider", at: 9, pickup: P("Home", 40.1), dest: P("Gym", 40.2) },
+    { role: "driver", at: 8, pickup: P("Someone's door", 40.9), dest: P("Their work", 40.8) },
+    { role: "rider", at: 7, pickup: P("Home", 40.1), dest: P("Mall", 40.3) },
+    { role: "rider", at: 6, pickup: { text: "", lat: 40.4, lng: -73.9, pin: false }, dest: P("Park", 40.5) },
+    { role: "rider", at: 5, pickup: P("", 40.6), dest: P("Airport", 40.7) },
+  ];
+  const r = S.recentPlaces(trips, 3);
+  assert.deepEqual(r.map((p) => p.text), ["Home", "Gym", "Mall"], "newest first (a trip's pickup, then its destination); a driver's never; Home once");
+  // "Current location" (no words, no pin) is never offered; a pin with no
+  // words is — the day it was set with it
+  const all = S.recentPlaces(trips, 10).map((p) => [p.text, p.pin, p.at]);
+  assert.deepEqual(all, [["Home", true, 9], ["Gym", true, 9], ["Mall", true, 7], ["Park", true, 6], ["", true, 5], ["Airport", true, 5]]);
+});
+
+// a kept point is never wiped by a later write of the ride's places (the
+// trip again, at a reload: words only, or none)
+test("a kept point: never wiped by a later write", () => {
+  const s = memory();
+  S.update(s, 1, ride(1), { role: "driver", peer: 2, pickup: { text: "", lat: 40.7512, lng: -73.9877, pin: false }, dest: { text: "Pier 9", lat: null, lng: null, pin: false } }, 1000);
+  S.update(s, 1, ride(1), { pickup: null, name: "Ria" }, 5000);
+  assert.deepEqual(S.read(s, 1)[0].pickup, { text: "", lat: 40.7512, lng: -73.9877, pin: false }, "the trip written again: the point stays");
+  S.update(s, 1, ride(1), { pickup: { text: "side door", lat: null, lng: null, pin: false } }, 6000);
+  assert.deepEqual(S.read(s, 1)[0].pickup, { text: "side door", lat: 40.7512, lng: -73.9877, pin: false }, "words added: the point stays");
 });

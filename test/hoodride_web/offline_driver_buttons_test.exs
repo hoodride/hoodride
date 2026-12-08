@@ -40,6 +40,6 @@ defmodule HoodrideWeb.OfflineDriverButtonsTest do
 
   test "demo: a pretend rider only asks for a ride while you're online" do
     assert @app =~
-             ~r/if \(peer\.kind === "rider" && !peer\.pending && !state\.ride && state\.mode === "driver" && state\.online\) \{\s*peer\.pending = true;/
+             ~r/if \(peer\.kind === "rider" && !peer\.pending && !state\.ride && state\.mode === "driver" && state\.online\) demoAsk\(peer\);/
   end
 end

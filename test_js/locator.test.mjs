@@ -17,7 +17,7 @@ const flush = () => new Promise((r) => setImmediate(r));
 
 // a phone: GPS you can feed, a permission you can set, a clock you can move,
 // and an app that records what it was told
-function phone({ perm = "prompt", mode = "rider" } = {}) {
+function phone({ perm = "prompt", mode = "rider", platform = "android", appleLocation = false } = {}) {
   const t = { now: 1_000_000, perm };
   const watches = new Map();
   const lookups = [];
@@ -69,11 +69,13 @@ function phone({ perm = "prompt", mode = "rider" } = {}) {
     now: () => t.now,
     h3,
     rules,
-    platform: "android",
+    platform,
+    appleLocation,
     standalone: false,
     app,
   });
-  const reading = (accuracy, at = HERE) => ({ coords: { latitude: at.lat, longitude: at.lng, accuracy } });
+  // (stamp: the reading's own time — the phone's; none: not given)
+  const reading = (accuracy, at = HERE, stamp) => ({ coords: { latitude: at.lat, longitude: at.lng, accuracy }, ...(stamp === undefined ? {} : { timestamp: stamp }) });
   return {
     t,
     st,
@@ -84,7 +86,7 @@ function phone({ perm = "prompt", mode = "rider" } = {}) {
     watches,
     lookups,
     // feed every live watch a reading / an error
-    fix: (accuracy, at) => [...watches.values()].forEach((w) => w.ok(reading(accuracy, at))),
+    fix: (accuracy, at, stamp) => [...watches.values()].forEach((w) => w.ok(reading(accuracy, at, stamp))),
     fail: (code) => [...watches.values()].forEach((w) => w.err({ code })),
     reading,
     did: (kind) => log.filter((e) => e[0] === kind),
@@ -171,7 +173,7 @@ test("blocked while waiting: the wait is cancelled, GPS stops, the steps STAY on
   assert.equal(p.watches.size, 0);
   assert.equal(p.loc.status, "denied");
   const i = p.log.findIndex((e) => e[0] === "message");
-  assert.match(p.log[i][1], /blocked.*to drive/);
+  assert.match(p.log[i][1], /can't get your location.*to drive/);
   assert.equal(p.log.slice(i).filter((e) => e[0] === "redraw").length, 0, "nothing drawn over it");
 });
 
@@ -187,7 +189,234 @@ test("blocked mid-shift: trust revoked, GPS stops, and it doesn't restart by its
   await p.loc.reconcile();
   assert.equal(p.watches.size, 0);
   assert.equal(p.did("message").length, 1, "said once");
-  assert.match(p.loc.noFixBanner({ haveFix: false, mode: "driver", online: true }), /can't see you.*blocked/);
+  assert.match(p.loc.noFixBanner({ haveFix: false, mode: "driver", online: true }), /can't see you.*can't get your location/);
+});
+
+// Android Chrome with the PHONE's Location off: "denied" (1), its permission
+// check "ask" or "blocked" meanwhile (Chromium). She turns Location on from
+// the swipe-down panel — the page never hides, so no reload on return:
+// once the check says "allowed", GPS restarts by itself (round AV4, 2026-12-07)
+const settle = () => new Promise((r) => setImmediate(r));
+async function phoneOffMidShift(permWhileOff) {
+  const p = phone({ mode: "driver", perm: "granted" });
+  p.loc.tapOnline();
+  await settle();
+  p.fix(10);
+  assert.equal(p.st.online, true);
+  p.t.perm = permWhileOff; // the phone's switch goes off
+  p.fail(1);
+  await settle();
+  assert.equal(p.loc.status, "denied");
+  assert.equal(p.watches.size, 0, "GPS stopped");
+  return p;
+}
+
+test("the phone's Location back on: GPS restarts by itself — no tap, no reload", async () => {
+  for (const permWhileOff of ["prompt", "denied"]) {
+    const p = await phoneOffMidShift(permWhileOff);
+    p.loc.tick();
+    await settle();
+    assert.equal(p.watches.size, 0, `still off (${permWhileOff}): nothing`);
+    p.t.perm = "granted"; // switched back on
+    p.loc.tick();
+    await settle();
+    await settle();
+    assert.equal(p.watches.size, 1, `back on after ${permWhileOff}: GPS again`);
+    assert.notEqual(p.loc.status, "denied");
+    p.fix(10);
+    assert.equal(p.loc.liveFix(), true, "riders can see him again");
+    assert.equal(p.did("reload").length, 0, "no reload");
+  }
+});
+
+test("'denied' while the check says allowed (iPhone's Safari Websites: Never): no retry loop", async () => {
+  const p = await phoneOffMidShift("granted");
+  for (let i = 0; i < 3; i++) {
+    p.loc.tick();
+    await settle();
+  }
+  assert.equal(p.watches.size, 0, "not restarted: it would only fail again");
+  assert.equal(p.did("message").length, 1, "said once");
+});
+
+// …and when the CHECK says "denied" before any GPS ask (a reload mid-shift,
+// a ride starting — Chrome: site allowed, phone's Location off, its "turn
+// on location?" declined lately): the same restart once it says "allowed"
+// (round AW1/AW2/AW4 review, 2026-12-07)
+test("'denied' from the check alone (reload mid-shift), then allowed: GPS restarts by itself", async () => {
+  const p = phone({ mode: "driver", perm: "denied" });
+  p.st.online = true;
+  await p.loc.resumeAtLoad();
+  assert.equal(p.loc.status, "denied");
+  assert.equal(p.watches.size, 0);
+  p.loc.tick();
+  await settle();
+  assert.equal(p.watches.size, 0, "still denied: nothing");
+  p.t.perm = "granted";
+  p.loc.tick();
+  await settle();
+  await settle();
+  assert.equal(p.watches.size, 1, "allowed now: GPS again");
+});
+
+// a hidden page gets no readings (Chrome, Safari, Firefox pause the watch):
+// back after the phone was put away, the last one is from before — not
+// "where you are now" until a new one comes (round AX2 review, 2026-12-07:
+// Send sent a spot 500 m back as her exact pickup)
+test("back from a hidden page: the reading before isn't live until a new one comes", async () => {
+  const p = phone({ mode: "rider", perm: "granted" });
+  p.st.reqGps = true; // the request form with "Current location"
+  await p.loc.reconcile();
+  assert.equal(p.watches.size, 1);
+  p.fix(10);
+  assert.equal(p.loc.liveFix(), true);
+  p.t.now += 1000;
+  p.loc.onHidden(); // phone locked, she walks
+  p.t.now += 5 * 60_000;
+  await p.loc.onVisible();
+  assert.equal(p.loc.liveFix(), false, "the old reading isn't where she is now");
+  assert.equal(p.watches.size, 1, "the same watch goes on");
+  p.fix(10);
+  assert.equal(p.loc.liveFix(), true, "a new reading: live again");
+});
+
+// …and the first reading after the return may be the phone's REMEMBERED one
+// from before (iPhone: Core Location "sometimes returns cached events" —
+// Apple): its own time says so — not live; a newer one is (round AY1/AY2/AY4
+// review, 2026-12-07). Phone time against phone time: a wrong clock can't
+// matter. Phones only: a computer that hasn't moved may only hand back the
+// one it has (and it's true)
+test("back from a hidden page: a remembered reading (its own time from before) isn't live", async () => {
+  const p = phone({ mode: "rider", perm: "granted" });
+  p.st.reqGps = true;
+  await p.loc.reconcile();
+  p.fix(10, HERE, 5_000);
+  assert.equal(p.loc.liveFix(), true);
+  p.t.now += 1000;
+  p.loc.onHidden();
+  p.t.now += 5 * 60_000;
+  await p.loc.onVisible();
+  const goods = p.did("good").length;
+  p.fix(10, HERE, 5_000); // the same one, handed back
+  assert.equal(p.loc.liveFix(), false, "remembered: not where she is now");
+  assert.equal(p.did("good").length, goods, "not taken as where she is");
+  p.fix(10, HERE, 4_000); // an even older one
+  assert.equal(p.loc.liveFix(), false);
+  p.fix(10, HERE, 305_000); // a new one
+  assert.equal(p.loc.liveFix(), true, "a new reading: live");
+  // a computer: the one it has, handed back, is still where it is
+  const c = phone({ mode: "rider", perm: "granted", platform: "other" });
+  c.st.reqGps = true;
+  await c.loc.reconcile();
+  c.fix(10, HERE, 5_000);
+  c.loc.onHidden();
+  c.t.now += 60_000;
+  await c.loc.onVisible();
+  c.fix(10, HERE, 5_000);
+  assert.equal(c.loc.liveFix(), true, "a computer: taken (it hasn't moved)");
+  // no time on a reading at all: taken as before
+  const q = phone({ mode: "rider", perm: "granted" });
+  q.st.reqGps = true;
+  await q.loc.reconcile();
+  q.fix(10);
+  q.loc.onHidden();
+  q.t.now += 60_000;
+  await q.loc.onVisible();
+  q.fix(10);
+  assert.equal(q.loc.liveFix(), true, "no time given: a reading after the return counts");
+});
+
+// iPhone/iPad (Core Location): Apple — "the location manager object
+// sometimes returns cached events … check the timestamp", its own sample
+// throwing away events over 15 s old (Location and Maps Programming Guide:
+// https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/LocationAwarenessPG/CoreLocation/CoreLocation.html).
+// WebKit hands the reading's own time through (CLLocation.timestamp). So:
+// a reading over 15 s old by its own time isn't where she is now — a form
+// opened after unlocking, a reloaded page, back from hidden (round AZ2
+// review, 2026-12-07; owner: Apple's rule)
+test("iPhone/iPad: a reading over 15 s old by its own time isn't live — Apple's rule", async () => {
+  for (const platform of ["ios", "other"]) {
+    // (an iPad says it's a Mac: "other", told apart by its touchscreen)
+    const p = phone({ mode: "rider", perm: "granted", platform, appleLocation: true });
+    p.t.now = 10_000_000;
+    p.st.reqGps = true; // the form opened after unlocking: GPS starts now
+    await p.loc.reconcile();
+    p.fix(10, HERE, p.t.now - 10 * 60_000); // remembered from 10 min ago
+    assert.equal(p.loc.liveFix(), false, `${platform}: 10 min old — not live`);
+    assert.equal(p.did("good").length, 0, "not taken as where she is");
+    p.fix(10, HERE, p.t.now - 16_000);
+    assert.equal(p.loc.liveFix(), false, "16 s old — not live");
+    p.fix(10, HERE, p.t.now - 3_000);
+    assert.equal(p.loc.liveFix(), true, "3 s old: live");
+    // back from hidden: the one from before, handed back — old by now
+    p.loc.onHidden();
+    p.t.now += 5 * 60_000;
+    await p.loc.onVisible();
+    p.fix(10, HERE, p.t.now - 5 * 60_000 - 3_000);
+    assert.equal(p.loc.liveFix(), false, "back: the one from before isn't live");
+    p.fix(10, HERE, p.t.now);
+    assert.equal(p.loc.liveFix(), true, "a new one: live");
+  }
+  // no time on the reading: taken as before; a time ahead of the clock: new
+  const q = phone({ mode: "rider", perm: "granted", platform: "ios", appleLocation: true });
+  q.st.reqGps = true;
+  await q.loc.reconcile();
+  q.fix(10);
+  assert.equal(q.loc.liveFix(), true, "no time given: taken");
+  q.t.now += 60_000;
+  q.loc.onHidden();
+  q.t.now += 60_000;
+  await q.loc.onVisible();
+  q.fix(10, HERE, q.t.now + 2_000);
+  assert.equal(q.loc.liveFix(), true, "a time a little ahead: new");
+});
+
+// coming back to the app: the browser resumes the SAME watch (WebKit,
+// Chromium, Firefox all do) — none asked for again: a fresh one made
+// Firefox Android ask again (owner, 2026-12-07, round BB). A tap waiting
+// when he left carries over and completes on its first good reading
+test("back from a hidden page: the same watch goes on; a waiting tap carries over", async () => {
+  const w = phone({ mode: "driver", perm: "granted" });
+  w.loc.tapOnline();
+  await new Promise((r) => setImmediate(r));
+  assert.equal(w.loc.pending.online, true, "waiting");
+  const [kept] = [...w.watches.keys()];
+  w.t.now += 1000;
+  w.loc.onHidden();
+  w.t.now += 60_000;
+  await w.loc.onVisible();
+  assert.deepEqual([...w.watches.keys()], [kept], "the same watch — none asked for again");
+  assert.equal(w.loc.pending.online, true, "still waiting after the return");
+  w.fix(10);
+  assert.equal(w.st.online, true, "online on its first good reading");
+  // nothing running when she left: nothing started on return
+  const q = phone({ mode: "rider", perm: "granted" });
+  q.loc.onHidden();
+  await q.loc.onVisible();
+  assert.equal(q.watches.size, 0, "nothing started");
+});
+
+// Precise Location off / Android "Approximate": every reading rough — a
+// screen waiting on a good one says what to change (round BD4, 2026-12-07)
+test("only rough readings: approximateMessage says Precise Location; a good one: none", async () => {
+  const p = phone({ mode: "rider", perm: "granted" });
+  p.st.reqGps = true;
+  await p.loc.reconcile();
+  assert.equal(p.loc.approximateMessage("request"), null, "no reading yet: nothing");
+  p.fix(5000);
+  assert.equal(p.loc.quality, "approximate");
+  assert.match(p.loc.approximateMessage("request"), /only approximate.*Precise Location.*so your driver can find you/s);
+  p.fix(10);
+  assert.equal(p.loc.approximateMessage("request"), null, "a good reading: nothing to change");
+});
+
+test("nothing needs GPS: no re-check after 'denied'", async () => {
+  const p = await phoneOffMidShift("prompt");
+  p.st.online = false;
+  p.t.perm = "granted";
+  p.loc.tick();
+  await settle();
+  assert.equal(p.watches.size, 0);
 });
 
 test("location off (2) while waiting: says so and keeps waiting; a signal later completes it", () => {
@@ -297,7 +526,7 @@ test("Request ride: checks on the tap (never blocks), warns if approximate or bl
   assert.match(p.did("message")[0][1], /approximate.*driver can find you/);
   p.loc.requestCheck();
   p.lookups[1].err({ code: 1 });
-  assert.match(p.did("message")[1][1], /blocked.*driver can find you/);
+  assert.match(p.did("message")[1][1], /can't get your location.*driver can find you/);
 });
 
 test("◎ with a live watch reuses it; ◎ when blocked says so", () => {
@@ -309,7 +538,7 @@ test("◎ with a live watch reuses it; ◎ when blocked says so", () => {
   const q = phone();
   q.loc.tapLocate();
   q.lookups[0].err({ code: 1 });
-  assert.match(q.did("message")[0][1], /blocked.*show where you are/);
+  assert.match(q.did("message")[0][1], /can't get your location.*show where you are/);
 });
 
 test("location off (2) on a plain ◎ lookup that's already centred: no nagging", () => {
@@ -482,7 +711,7 @@ test("blocked while the Share button is up: the button goes, the steps stay", as
   const shownAt = p.log.findIndex((e) => e[0] === "share");
   const hiddenAt = p.log.findIndex((e, i) => i > shownAt && e[0] === "hideShare");
   assert.ok(hiddenAt > shownAt, "the button hidden once blocked");
-  assert.match(p.did("message").at(-1)[1], /blocked/i, "the blocked steps shown");
+  assert.match(p.did("message").at(-1)[1], /can't get your location/, "the steps shown");
 });
 
 test("blocked from a tap (no button up): still no button", () => {
@@ -507,7 +736,7 @@ test("blocked found by a re-check while the Share button is up: the button goes"
   const shownAt = p.log.findIndex((e) => e[0] === "share");
   const hiddenAt = p.log.findIndex((e, i) => i > shownAt && e[0] === "hideShare");
   assert.ok(hiddenAt > shownAt, "the button hidden once blocked");
-  assert.match(p.did("message").at(-1)[1], /blocked/i, "the blocked steps shown");
+  assert.match(p.did("message").at(-1)[1], /can't get your location/, "the steps shown");
 });
 
 
@@ -714,4 +943,71 @@ test("a permission check that answers in time: its answer, the timer cleared", a
   p.fireTimers();
   await flush();
   assert.equal(p.watches.size, 0, "blocked stays blocked (the timer's 'unknown' never wins late)");
+});
+
+// (round AR1/AR4 review, 2026-12-07) "live" is the live watch's reading
+// only: a one-time lookup (it may hand back a reading up to 60 s old)
+// arriving after the watch started never makes liveFix() true — the
+// request form's exact point, GO ONLINE, a ride's positions
+test("a one-time lookup's reading never counts as live, even with the watch running", async () => {
+  const p = phone({ perm: "granted" });
+  p.st.reqGps = true;
+  await p.loc.reconcile();
+  assert.equal(p.watches.size, 1, "the form's GPS");
+  p.loc.requestCheck();
+  assert.equal(p.lookups.length, 1);
+  p.lookups[0].ok(p.reading(10));
+  assert.equal(p.loc.liveFix(), false, "a lookup's answer: not live");
+  p.fix(10);
+  assert.equal(p.loc.liveFix(), true, "the watch's own: live");
+});
+
+// (round AR2 review, 2026-12-07) Send with "Current location" is a tap:
+// it starts GPS itself, asking if it must (as GO ONLINE) — the quiet
+// reconcile never asks, and offered only the Share pill
+test("the request form's Send starts GPS from its tap, asking if it must", async () => {
+  const p = phone({ perm: "prompt" });
+  p.st.reqGps = true;
+  await p.loc.reconcile();
+  assert.equal(p.watches.size, 0, "not asked without a tap");
+  p.loc.watchFromTap();
+  assert.equal(p.watches.size, 1, "Send: GPS on (the browser asks)");
+});
+
+// (round AU2 review, 2026-12-07) once the live watch has answered, a
+// one-time lookup's reading (it may be a remembered one, up to 60 s old)
+// never replaces the position: the request's exact pickup is the watch's
+test("after the watch's good reading, a one-time lookup's reading doesn't replace the position", async () => {
+  const p = phone({ perm: "granted" });
+  p.st.reqGps = true;
+  await p.loc.reconcile();
+  p.loc.requestCheck();
+  p.fix(10);
+  const goods = () => p.did("good").length;
+  assert.equal(goods(), 1, "the watch's reading: taken");
+  p.lookups[0].ok(p.reading(10, { lat: HERE.lat + 0.01, lng: HERE.lng }));
+  assert.equal(goods(), 1, "the lookup's later answer: not taken as where she is");
+});
+
+// (round AU2 review) the browser's own permission, as last read: the app
+// tells a real block ("denied") from a prompt only dismissed
+test("the permission as last read is exposed", async () => {
+  const p = phone({ perm: "prompt" });
+  p.st.reqGps = true; // (read when something needs GPS: the form)
+  await p.loc.reconcile();
+  assert.equal(p.loc.permission, "prompt");
+});
+
+// (round AU4 review, 2026-12-07) the request form's opening check failing
+// with "no signal yet" (code 2, indoors): no "Location is off on this
+// device" — false there; the form's live GPS keeps searching and its Send
+// waits, saying so itself
+test("the request form's opening check: 'no signal' says nothing — the live GPS keeps searching", async () => {
+  const p = phone({ perm: "granted" });
+  p.st.reqGps = true;
+  await p.loc.reconcile();
+  p.loc.requestCheck();
+  p.lookups[0].err({ code: 2 });
+  assert.equal(p.did("message").length, 0, "no 'Location is off' message");
+  assert.notEqual(p.loc.status, "unavailable");
 });

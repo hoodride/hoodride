@@ -5,12 +5,16 @@ defmodule Hoodride.SessionTokens do
 
     * signing in makes a RANDOM token (32 bytes); the session cookie holds
       it, the `user_tokens` table only its SHA-256 (a copy of the table
-      can't sign anyone in). One row per signed-in device;
-    * a token is valid 30 days; while the app is in use it is REPLACED by a
-      new one once it is a week old (`rotate/1`, as the standard's reissue)
-      — so you're signed out only after 30 days without opening the app,
-      and a stolen copy of an old cookie stops working within 30 days even
-      while you keep using the app. The old token simply expires;
+      can't sign anyone in). A row per sign-in: a device's replaced ones
+      stay until they expire or the cap needs room (they go before any
+      device's current one — over_cap/3), so a device may hold several;
+    * a token is valid 30 days from its making; while the app is in use it
+      is REPLACED by a new one once it is a week old (`rotate/1`, as the
+      standard's reissue) — so you're signed out 23 to 30 days after you
+      last opened the app (from the last replacement). The old token
+      simply expires, and never renews again (after the short lost-reply
+      rescue — rotate/1): a stolen copy of an old cookie stops working
+      within 30 days even while you keep using the app;
     * at most a YEAR after you really signed in (`authenticated_at`, carried
       over to each replacement): then once more "Sign in with Google";
     * signing out deletes EVERY token of the account (Hood Ride's sign-out is
@@ -66,13 +70,17 @@ defmodule Hoodride.SessionTokens do
   @rotate_after_ms Hoodride.Limits.sign_in_renew_after_ms()
   @cap_ms Hoodride.Limits.sign_in_max_age_ms()
   # the key fix (owner, 2026-11-12): at most this many sign-ins per account
-  # — one device keeps ~5 over a month (its current one and the replaced
-  # ones in their 30 days), so two devices never lose one
+  # (Limits.sign_ins_per_account: 4 = two devices, each holding two for a
+  # moment while its renewal is unused; a third may be signed out — owner,
+  # 2026-11-17). Over it, expired ones go first, then replaced ones nobody
+  # needs (over_cap/3)
   @max_per_account Hoodride.Limits.sign_ins_per_account()
-  # a replaced token may renew again only when its replacement went unused
-  # this long: a phone's requests sent together all carry the old one, and
-  # a second renewal among them would take back the one the phone kept
-  @lost_reply_ms Hoodride.Limits.lost_reply_ms()
+  # a replaced token is handed its replacement AGAIN while that is unused and
+  # at most this old — its reply was lost, or requests went out together
+  # (rotate/1). Later, never (sign-in review, 2026-12-05: the rescue had no
+  # end, so a copy of the old cookie could renew days later, take the
+  # phone's sign-in away and keep renewing)
+  @lost_reply_window_ms Hoodride.Limits.lost_reply_window_ms()
 
   def init_table do
     # (one call per table: Hoodride.EtsTablesTest counts them)
@@ -89,15 +97,16 @@ defmodule Hoodride.SessionTokens do
 
   @doc """
   A request came with this token: a replacement is now in use (its reply
-  arrived), never taken back by a renewal of the token it replaced.
+  arrived) — the token it replaced is never handed it again (rotate/1).
   """
   def used(hash) when is_binary(hash) do
     # (only the first use of a replacement does anything: a lookup)
     case :ets.lookup(@fresh, hash) do
       [{^hash, user_id}] ->
-        # under the account's lock: never in the middle of a renewal taking
-        # it back; the database first — if it can't, it stays unused here
-        # too, and the next request tries again
+        # under the account's lock: never in the middle of a renewal
+        # deciding whether to hand it out again (rotate/1); the database
+        # first — if it can't, it stays unused here too, and the next
+        # request tries again
         locked(user_id, fn ->
           if :ets.member(@fresh, hash) do
             from(t in "user_tokens", where: t.token_hash == ^hash)
@@ -118,6 +127,30 @@ defmodule Hoodride.SessionTokens do
 
   @doc "The token's stored form (SHA-256)."
   def hash(raw) when is_binary(raw), do: :crypto.hash(:sha256, raw)
+
+  # the replacement of the token `raw`: HMAC-SHA256 under the server's
+  # renewal key of a random value drawn at the swap and `raw` (32 bytes, as
+  # a random token) — worked out again on a retry without the replacement
+  # being kept anywhere (rotate/1). The random value is kept only in the
+  # database (user_tokens.renewal_salt): the key plus an old cookie can't
+  # work out a later sign-in (derived from `raw` alone, the tokens made a
+  # fixed chain — round 2, 2026-12-06), and a copy of the table has no token.
+  # The key: from secret_key_base with its own salt — no other key the app
+  # uses
+  defp successor(raw, salt), do: :crypto.mac(:hmac, :sha256, renewal_key(), salt <> raw)
+
+  defp renewal_key do
+    case :persistent_term.get({__MODULE__, :renewal_key}, nil) do
+      nil ->
+        secret = Application.fetch_env!(:hoodride, HoodrideWeb.Endpoint)[:secret_key_base]
+        key = Plug.Crypto.KeyGenerator.generate(secret, "hoodride sign-in renewal", length: 32)
+        :persistent_term.put({__MODULE__, :renewal_key}, key)
+        key
+
+      key ->
+        key
+    end
+  end
 
   # ---------- reads (memory; a person not in it read first) ----------
 
@@ -294,7 +327,7 @@ defmodule Hoodride.SessionTokens do
   end
 
   defp unavailable do
-    Logger.warning("sign-ins: couldn't read from the database — 'try again'")
+    Logger.warning("sign-in: couldn't read from the database — 'try again'")
     :unavailable
   end
 
@@ -381,8 +414,12 @@ defmodule Hoodride.SessionTokens do
   @doc """
   Sign in: a new token for `user_id` — `{:ok, raw}` or `{:error, :unavailable}`.
   `previous` (the browser's last token, if any) is deleted when it is the
-  same account's: signing in again (the silent Google refresh does, on every
-  return to the app) never piles up rows.
+  same account's: signing in again (Refresh from Google, or the silent one
+  after "Change on Google") never piles up rows. So is its replacement no
+  request has used yet (most likely a lost reply). The token it
+  replaced, if any, stays as it was — replaced: it never renews again
+  (renewable/2), and the cap drops it before any device's current one
+  (devices/2).
   """
   def create(user_id, previous \\ nil) do
     now = now()
@@ -394,31 +431,49 @@ defmodule Hoodride.SessionTokens do
       raw = :crypto.strong_rand_bytes(32)
       h = hash(raw)
       old = previous_of(user_id, previous)
+      gone = Enum.reject([old, unused_replacement(old)], &is_nil/1)
       # at most @max_per_account: signing in again and again without the
       # old cookie (a script) piled up a token each time (abuse review,
       # 2026-11-12)
-      dropped = over_cap(user_id, 1 - if(old, do: 1, else: 0), [old])
+      dropped = over_cap(user_id, 1 - length(gone), gone)
 
       Repo.transaction(fn ->
-        delete_rows!(Enum.reject([old | dropped], &is_nil/1))
+        delete_rows!(gone ++ dropped)
         insert!(user_id, h, now, now)
         prune_rows(now, user_id)
       end)
 
       # the new one in FIRST, then the old one out: never a moment with
       # none — a ride's start asks "any sign-in left?" of its rider (any?/1,
-      # A1), and a rider signing in again (the silent Google refresh) would
+      # A1), and a rider signing in again (a Google refresh) would
       # read as signed out in between (third review, 2026-11-11)
       :ets.insert(@table, {h, user_id, now, now})
       :ets.insert(@by_user, {{user_id, h}})
       # (a test can look at the moment between the two; nil in production)
       if hook = Application.get_env(:hoodride, :session_tokens_hook), do: hook.(:replace)
-      forget_hashes(Enum.reject([old | dropped], &is_nil/1))
+      forget_hashes(gone ++ dropped)
       {:ok, raw}
     end)
   rescue
     _ in Ecto.ConstraintError -> {:error, :unavailable}
     e -> if Hoodride.Repo.down?(e), do: {:error, :unavailable}, else: reraise(e, __STACKTRACE__)
+  end
+
+  # the random value `old`'s replacement was made with (successor/2)
+  defp renewal_salt(old) do
+    from(t in "user_tokens", where: t.token_hash == ^old, select: t.renewal_salt)
+    |> Repo.one()
+  end
+
+  # the replacement of `h` that no request has used yet (its reply was
+  # lost), or nil
+  defp unused_replacement(nil), do: nil
+
+  defp unused_replacement(h) do
+    case :ets.lookup(@links, h) do
+      [{^h, succ, _}] -> if :ets.member(@fresh, succ), do: succ
+      [] -> nil
+    end
   end
 
   defp previous_of(user_id, previous) do
@@ -438,12 +493,21 @@ defmodule Hoodride.SessionTokens do
 
   A token is replaced ONCE (the key fix, owner 2026-11-12): a replayed old
   cookie made a new token on every request — thousands a day, kept 30 days,
-  reloaded at start-up. Again only when its replacement was never used for
-  @lost_reply_ms — its reply was lost on the way (bad signal), so the
-  phone still has only the old one: the unused replacement is taken back
-  and a new one made (the count stays the same), as Supabase's and Auth0's
-  "the token just before may renew" rule — but never taking back one a
-  device is using.
+  reloaded at start-up.
+
+  The replacement is not stored: it is DERIVED from the old token, a random
+  value drawn at the swap (kept in the database only) and a server key
+  (`successor/2`, HMAC-SHA256). So while it is unused and at most
+  @lost_reply_window_ms old, the old token is handed the SAME replacement
+  again — a phone whose reply was lost gets it on its very next try, and
+  requests sent together all end with the same one (as Supabase: when the
+  parent of the active token is used, the active token is returned; the
+  provider windows: Okta 30 s by default, Cognito ≤ 60 s, Ory ≤ 5 min). The replacement itself is stored nowhere (the table
+  has only hashes and the swap's random value), and it holds across a
+  restart. Once used, or later: `:error`,
+  never again. (It used to wait a minute, then take the unused replacement
+  back and make another: the phone's own retry seconds after a lost reply
+  was refused — sign-in review round 1, 2026-12-06.)
   """
   def rotate(raw) when is_binary(raw) do
     now = now()
@@ -459,21 +523,21 @@ defmodule Hoodride.SessionTokens do
           # re-checked INSIDE the lock: a sign-out may have just run
           with [{^old, ^user_id, ins, auth}] <- :ets.lookup(@table, old),
                true <- valid?(ins, auth, now),
-               {:ok, unused} <- renewable(old, now) do
-            new_raw = :crypto.strong_rand_bytes(32)
+               {:ok, nil} <- renewable(old, now) do
+            salt = :crypto.strong_rand_bytes(16)
+            new_raw = successor(raw, salt)
             h = hash(new_raw)
-            gone = Enum.reject([unused], &is_nil/1)
-            dropped = over_cap(user_id, 1 - length(gone), [old | gone])
+            dropped = over_cap(user_id, 1, [old])
 
             Repo.transaction(fn ->
-              delete_rows!(gone ++ dropped)
+              delete_rows!(dropped)
               insert!(user_id, h, now, auth, 1)
               # (its person's expired rows, as a sign-in does: someone who
               # only ever renews kept every one until a deploy)
               prune_rows(now, user_id)
 
               from(t in "user_tokens", where: t.token_hash == ^old)
-              |> Repo.update_all(set: [replaced_by: h])
+              |> Repo.update_all(set: [replaced_by: h, renewal_salt: salt])
             end)
 
             # (tests: a pause here, between the database and memory — the
@@ -483,10 +547,25 @@ defmodule Hoodride.SessionTokens do
             :ets.insert(@by_user, {{user_id, h}})
             :ets.insert(@fresh, {h, user_id})
             :ets.insert(@links, {old, h, user_id})
-            forget_hashes(gone ++ dropped)
+            forget_hashes(dropped)
             {:ok, new_raw}
           else
-            _ -> :error
+            # its replacement, unused and young: the same one again (a
+            # lost reply, requests sent together) — worked out again from
+            # the swap's random value, read from the database (only here:
+            # rare). (One made before that value existed: none — no)
+            {:again, succ} ->
+              case renewal_salt(old) do
+                salt when is_binary(salt) ->
+                  again = successor(raw, salt)
+                  if hash(again) == succ, do: {:ok, again}, else: :error
+
+                _ ->
+                  :error
+              end
+
+            _ ->
+              :error
           end
         end)
 
@@ -547,18 +626,27 @@ defmodule Hoodride.SessionTokens do
 
   # ---------- the key fix: replace once; at most @max_per_account ----------
 
-  # may `old` be renewed? `{:ok, nil}`: never replaced (or its replacement
-  # is gone — expired, or dropped by the cap); `{:ok, unused}`: replaced,
-  # but the replacement went unused @lost_reply_ms — its reply was lost:
-  # take it back, make another; else `:replaced` — a device has it
+  # may `old` be renewed? `{:ok, nil}`: never replaced; `{:again, succ}`:
+  # replaced, its replacement unused and made at most @lost_reply_window_ms
+  # ago — handed the same one again (rotate/1); else `:replaced` — a device
+  # uses it, the window has closed, or the replacement is gone (that browser
+  # signed in again — create/2: read as "never replaced", it renewed again
+  # for up to a year, sign-in review 2026-12-05)
   defp renewable(old, now) do
-    with [{^old, succ, _}] <- :ets.lookup(@links, old),
-         [{^succ, _, made, _}] <- :ets.lookup(@table, succ) do
-      if :ets.member(@fresh, succ) and now - made >= @lost_reply_ms,
-        do: {:ok, succ},
-        else: :replaced
-    else
-      _ -> {:ok, nil}
+    case :ets.lookup(@links, old) do
+      [{^old, succ, _}] ->
+        case :ets.lookup(@table, succ) do
+          [{^succ, _, made, _}] ->
+            if :ets.member(@fresh, succ) and now - made <= @lost_reply_window_ms,
+              do: {:again, succ},
+              else: :replaced
+
+          [] ->
+            :replaced
+        end
+
+      [] ->
+        {:ok, nil}
     end
   end
 
@@ -570,7 +658,8 @@ defmodule Hoodride.SessionTokens do
   # used to drop the unused replacement first, signing that phone out the
   # next time it opened the app (parked 2026-11-14, fixed). In order:
   # expired ones (not swept yet); replaced ones whose replacement is in use
-  # (their device moved on); then whole devices, the least recently
+  # or gone (their device moved on, or signed in again — moved_on?/2); then
+  # whole devices, the least recently
   # renewed first.
   defp over_cap(user_id, added, keep) do
     now = now()
@@ -597,7 +686,7 @@ defmodule Hoodride.SessionTokens do
   # but gone by its lookup was replaced or removed in between — a sign-in
   # again puts the new one in BOTH tables before the old one leaves, so a
   # list made after sees the new one: list again (eighth review: the
-  # silent Google refresh between the two read as "signed out", refusing a
+  # Google refresh between the two read as "signed out", refusing a
   # driver's Accept). Still short after 3 (an index row the Sweeper hasn't
   # cleared yet: expired, gone from the table): what's there
   defp mine(user_id, tries \\ 3) do
@@ -639,10 +728,14 @@ defmodule Hoodride.SessionTokens do
     end
   end
 
-  # replaced, and its replacement is here and in use: the device has it
+  # replaced, and its replacement in use (the device has it) or gone (that
+  # browser signed in again since — create/2): nobody needs it any more.
+  # (A replacement gone used to read as a device of its own: leftovers of
+  # signing in again pushed a second real device out — sign-in review,
+  # 2026-12-05)
   defp moved_on?(h, made) do
     case :ets.lookup(@links, h) do
-      [{^h, succ, _}] -> Map.has_key?(made, succ) and not :ets.member(@fresh, succ)
+      [{^h, succ, _}] -> not Map.has_key?(made, succ) or not :ets.member(@fresh, succ)
       [] -> false
     end
   end
@@ -717,8 +810,7 @@ defmodule Hoodride.SessionTokens do
   a lock) is logged and skipped: the app starts anyway (it used to stop the
   start: crash review 2026-11-13; Hoodride.BootResilienceTest). Each
   sign-in and renewal still deletes its own person's expired rows; everyone
-  else's wait for the next start (harmless meanwhile: every lookup checks
-  validity, the cap drops expired ones first).
+  else's go at the daily pass (Hoodride.TokenPrune — prune_expired/1).
   """
   def start_up(now \\ now()) do
     try do
@@ -726,11 +818,25 @@ defmodule Hoodride.SessionTokens do
     rescue
       e in [Exqlite.Error, DBConnection.ConnectionError] ->
         Logger.warning(
-          "start-up: couldn't delete expired sign-ins (#{Exception.message(e)}) — skipped"
+          "sign-in: start-up couldn't delete expired sign-ins (#{Exception.message(e)}) — skipped"
         )
     end
 
     :ok
+  end
+
+  @doc """
+  Everyone's expired rows deleted — Hoodride.TokenPrune, once a day: the
+  privacy policy promises an expired sign-in record goes within a day (it
+  stayed until the next deploy for someone who never came back). Memory
+  needs nothing: the Sweeper drops expired sign-ins from it every minute.
+  `{:ok, deleted}`, or `{:error, why}` when the database refused.
+  """
+  def prune_expired(now \\ now()) do
+    {n, _} = prune_rows(now)
+    {:ok, n}
+  rescue
+    e in [Exqlite.Error, DBConnection.ConnectionError] -> {:error, Exception.message(e)}
   end
 
   @doc false
@@ -740,19 +846,22 @@ defmodule Hoodride.SessionTokens do
     :ok
   end
 
-  # the TABLE is trimmed by code that already writes it and at start-up, so
-  # the Sweeper stays memory-only. A sign-in trims only ITS person's (the
-  # user_id index): it trimmed everyone's, by two unindexed columns — a
-  # read of every row on each sign-in (the silent Google refresh: every
-  # return to the app), holding the database's one write lock (full-scan
-  # audit, 2026-11-19). A renewal trims its person's too. Everyone's at
-  # start-up — every deploy; between two, someone who never returns keeps
-  # their expired rows there (never valid: every lookup checks)
-  defp prune_rows(now) do
+  # The TABLE is trimmed outside the Sweeper (which stays memory-only and
+  # never waits on the database): everyone's expired rows at start-up and
+  # once a day (Hoodride.TokenPrune, its own process); each person's own at their sign-in and renewal (the
+  # user_id index — a sign-in used to trim everyone's, reading every row on
+  # each sign-in while holding the database's one write lock: full-scan
+  # audit, 2026-11-19). Everyone's are found through an index on each date
+  # (owner, 2026-12-06 — SQLite's MULTI-INDEX OR; TokenPruneTest asks the
+  # plan of this very query): before, that delete read every row
+  defp prune_rows(now), do: now |> prune_query() |> Repo.delete_all()
+
+  @doc false
+  # everyone's expired rows (prune_rows/1; TokenPruneTest checks its plan)
+  def prune_query(now) do
     from(t in "user_tokens",
       where: t.inserted_at < ^(now - @valid_ms) or t.authenticated_at < ^(now - @cap_ms)
     )
-    |> Repo.delete_all()
   end
 
   defp prune_rows(now, user_id) do
@@ -777,7 +886,12 @@ defmodule Hoodride.SessionTokens do
     ])
   end
 
-  # one change of an account at a time (this node only: one server)
+  # one change of an account at a time (this node only: one server).
+  # NEVER call it (or anything that takes it: ensure/1, used/1, create/2,
+  # rotate/1, revoke_all/1, forget/1) from inside `fun`: :global counts no
+  # nesting — the inner call's release frees the lock, and the rest of the
+  # outer change runs unlocked, with no error (OTP global.erl; sign-in
+  # review, 2026-12-05). Nothing does today
   defp locked(user_id, fun), do: :global.trans({{__MODULE__, user_id}, self()}, fun, [node()])
 
   # the lock now or not at all (:aborted): never waits

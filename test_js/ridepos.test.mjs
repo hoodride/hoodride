@@ -105,3 +105,18 @@ test("Navigate's destination: the pin, else the exact position, else none — ne
   assert.equal(R.navTarget({}), null);
   assert.equal(R.navTarget(null), null);
 });
+
+// (owner, 2026-12-07, round AX4) no pin, no live ride position yet (her
+// phone locked): Navigate goes where she was at Send — the "Current
+// location" point the driver got on Accept. Only one marked live: an older
+// app sent her block's middle; a chosen pickup is the ride's pin already
+test("where she was at Send: a live 'Current location' pickup only", () => {
+  const at = { lat: 5, lng: 6 };
+  assert.deepEqual(R.sentPoint({ pickup: { ...at, chosen: false, live: true } }), at);
+  assert.equal(R.sentPoint({ pickup: { ...at, chosen: false, live: false } }), null, "an older app's block middle: none");
+  assert.equal(R.sentPoint({ pickup: { ...at, chosen: false } }), null, "no word on live: none");
+  assert.equal(R.sentPoint({ pickup: { ...at, chosen: true, live: true } }), null, "a chosen one is the pin");
+  assert.equal(R.sentPoint({ pickup: { chosen: false, live: true } }), null, "no point");
+  assert.equal(R.sentPoint({ pickup: null }), null);
+  assert.equal(R.sentPoint(null), null);
+});

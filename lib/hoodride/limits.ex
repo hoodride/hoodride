@@ -70,9 +70,18 @@ defmodule Hoodride.Limits do
      "People per page of the Blocked people list (older ones as it's scrolled, as the chat list — owner, 2026-11-15)."},
 
     # ---------- ride requests and rides ----------
+    # (never under 1 s: a request's stamp is the second it was made — one
+    # cancelled and made again in the same second gets the same stamp, and
+    # the driver's app drops it. If this becomes settable (the admin panel),
+    # make stamps unique first: ARCHITECTURE.md "Request stamps";
+    # RequestsEdgeTest guards it)
     {:rides, :request_cooldown_ms, @minute,
-     "After a request to a driver ends (declined, cancelled, expired), how long before the same rider may ask that driver again."},
-    {:rides, :request_expiry_ms, 5 * @minute, "A ride request nobody answered ends after this."},
+     "After a request to a driver is declined or cancelled, how long before the same rider may ask that driver again."},
+    # (no timer on a request — owner, 2026-12-04: it ends as a chat does,
+    # either person gone past presence_grace_ms. This is only the repair
+    # pass's patience: a request may still be saving that young)
+    {:rides, :request_repair_after_ms, 5 * @minute,
+     "A request's leftovers — its index row, message place and details — are cleared once this old (a request may still be saving); its block rows on the first sweep after it ends."},
     {:rides, :ride_abandoned_ms, 30 * @minute,
      "A ride with no activity from either person for this long ends as abandoned (owner, 2026-11-10: kept)."},
 
@@ -119,7 +128,7 @@ defmodule Hoodride.Limits do
 
     # ---------- signing in ----------
     {:sign_in, :sign_in_valid_ms, 30 * @day,
-     "A sign-in lasts this long from its last renewal (30 days without opening the app: signed out)."},
+     "A sign-in lasts this long from its last renewal (renewed weekly while in use: signed out 23 to 30 days after you last open the app)."},
     {:sign_in, :sign_in_renew_after_ms, 7 * @day,
      "A sign-in this old is renewed when the app is used."},
     {:sign_in, :sign_in_max_age_ms, 365 * @day,
@@ -128,14 +137,28 @@ defmodule Hoodride.Limits do
     # sign-ins for a moment: its weekly renewal keeps the old one until the
     # new one is used, in case the reply was lost (else a bad signal would
     # sign it out) — Hoodride.SessionTokens treats the two as one device and
-    # never splits them. Two devices is iPhone Safari + the home-screen app,
-    # which iOS keeps signed in apart. A third device (a tablet) may be
+    # never splits them. Two devices is iPhone Safari + the home-screen app:
+    # since iOS 17.2 the home-screen app starts with a COPY of Safari's
+    # cookie (WebKit, Safari 17.2) — the same token until either renews, then
+    # the one that didn't may need to sign in once (sign-in review,
+    # 2026-12-05). A third device (a tablet) may be
     # signed out by a renewal and sign in again. Only one is ever LIVE
     # anyway ("Use here"). Memory: about 128 bytes a sign-in.
     {:sign_in, :sign_ins_per_account, 4,
      "Sign-ins one account may hold: 4 = two devices (each holds 2 for a moment while its weekly renewal is unused); over it, expired ones go first, then replaced ones, then the device renewed longest ago (owner, 2026-11-17: from 10)."},
-    {:sign_in, :lost_reply_ms, @minute,
-     "A renewal whose new sign-in went unused this long may renew again (its reply was lost on bad signal)."},
+    # (sign-in review, 2026-12-05: the rescue had no end — a copy of the old
+    # cookie could renew days later and take the phone's sign-in away.
+    # Providers close theirs within minutes at most: Okta 30 s, AWS Cognito
+    # ≤ 60 s, Ory ≤ 5 min; owner chose 5 min — a phone on bad signal. Round
+    # 1, 2026-12-06: from the renewal itself, no minute's wait first)
+    {:sign_in, :lost_reply_window_ms, 5 * @minute,
+     "For this long after a renewal, the old sign-in is handed the same new one again while it's unused (its reply was lost on bad signal, or requests went out together); later, never (the old one still works until it expires)."},
+    # (owner, 2026-12-06) the privacy policy promises it: "expired records
+    # are deleted within a day" (Hoodride.TokenPrune; TokenPruneTest)
+    {:sign_in, :token_prune_every_ms, @day,
+     "Expired sign-in records are deleted this often (the privacy policy: within a day)."},
+    {:sign_in, :token_prune_retry_ms, @hour,
+     "…and tried again this soon when the database couldn't."},
     {:sign_in, :socket_pass_ms, @day, "A live-connection pass is accepted for this long."},
     {:sign_in, :session_stamp_keep_ms, @day,
      "Which device was chosen last is kept this long after an account's last connection."},
@@ -187,6 +210,13 @@ defmodule Hoodride.Limits do
      "Longest payment method, counted as X counts (CJK and emoji 2): fits \"Transferência bancária\" (22)."},
     {:payments, :payment_tag_bytes, 96,
      "Bytes in one payment method — the backstop (24 × 4): no one 'character' built from hundreds of hidden pieces."},
+    # ---------- a request's details (owner, 2026-12-04: Hoodride.RequestDetails) ----------
+    {:rides, :request_note_max, 100,
+     "A request's note, counted as X counts (CJK and emoji 2) — Lyft's own is 60; addresses have their own fields."},
+    {:rides, :request_place_text_max, 100,
+     "A typed pickup or destination address, counted as X counts."},
+    {:rides, :request_amount_max, 9_999_999,
+     "The largest amount a request may offer: not a price cap (owner: no max) — only a number the screen can show."},
     # ---------- your phone number, passed to your ride partner (Trips) ----------
     {:rides, :phone_chars, 32,
      "Longest phone number passed on at ride start (owner, 2026-12-03): no digit maximum (a number may be written with its 00 / 011 exit code), at least 4 digits (Niue's landlines) — the app's own check (tripstore.js) the same."},

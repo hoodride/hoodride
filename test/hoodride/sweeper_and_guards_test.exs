@@ -21,11 +21,12 @@ defmodule Hoodride.SweeperAndGuardsTest do
 
   defp ancient, do: System.monotonic_time(:second) - 10_000
 
-  test "sweeper expires stale requests and notifies both sides", %{rider: r, driver: d} do
+  # (no timer since 2026-12-04: a request ends with its rider gone past
+  # the grace — here, never seen at all: no presence row — RequestNoExpiryTest)
+  test "sweeper ends the requests of riders gone, and notifies both sides", %{rider: r, driver: d} do
     HoodrideWeb.Endpoint.subscribe("user:#{r.id}")
     HoodrideWeb.Endpoint.subscribe("user:#{d.id}")
 
-    # a request from the distant past
     :ets.insert(:ride_requests, {r.id, d.id, ancient()})
 
     Sweeper.sweep_now()
@@ -120,8 +121,8 @@ defmodule Hoodride.SweeperAndGuardsTest do
 
   test "chat cleanup: a request never outlives grace, so it can't protect a chat (rider gone)",
        %{rider: r, driver: d} do
-    # the rider sent the request before leaving, and requests expire five
-    # minutes after they're sent — before the rider can be gone that long
+    # the rider sent the request before leaving: gone past the grace, it
+    # ends in the same sweep, before the chats are looked at
     {:ok, _} = Chat.send_message(%{id: r.id, name: "SR", photo: nil}, d.id, "omw?")
     :ets.insert(:ride_requests, {r.id, d.id, ancient()})
     Geo.user_connected(d.id)
@@ -186,11 +187,11 @@ defmodule Hoodride.SweeperAndGuardsTest do
     end
   end
 
-  test "same-tick cascade: an aged-out request stops protecting its chat within ONE sweep",
+  test "same-tick cascade: a gone rider's request stops protecting its chat within ONE sweep",
        %{rider: r, driver: d} do
-    # the scenario explained in conversation: both request and grace clocks
-    # mature together — chore ordering (requests expire before chats are
-    # checked) must let the chat die in the same sweep, not one tick later
+    # the rider gone past the grace: the step that ends a gone rider's
+    # request runs before the chats are checked (no timer on a request since
+    # 2026-12-04) — the chat dies in the same sweep, not one tick later
     {:ok, _} = Chat.send_message(%{id: r.id, name: "SR", photo: nil}, d.id, "yo")
     :ets.insert(:ride_requests, {r.id, d.id, ancient()})
     :ets.insert(:geo_presence, {r.id, :grace, ancient()})
@@ -237,7 +238,10 @@ defmodule Hoodride.SweeperAndGuardsTest do
     stale = System.monotonic_time(:second) - 4 * 60
     [{_, cell, spot, _ts}] = :ets.lookup(:geo_drivers, 71)
     :ets.insert(:geo_drivers, {71, cell, spot, stale})
-    # a rider was waiting on the frozen one
+    # a rider was waiting on the frozen one — still around (no timer on a
+    # request since 2026-12-04: a rider never seen would have theirs ended
+    # as gone, before the frozen car's reap declines it)
+    Hoodride.Geo.user_connected(72)
     :ok = Requests.create(%{id: 72, name: "W72", photo: nil}, 71)
 
     Hoodride.Sweeper.sweep_now()
@@ -559,8 +563,8 @@ defmodule Hoodride.SweeperAndGuardsTest do
     names = Enum.map(Sweeper.steps(), &elem(&1, 0))
 
     assert names ==
-             ~w(expire_stale_requests heal_orphan_ride_slots heal_stranded_starting_seats sweep_stale_geo
-             heal_geo_consistency heal_unlawful_requests requests_heal_index sweep_empty_room_chats
+             ~w(end_requests_of_gone_riders heal_orphan_ride_slots heal_stranded_starting_seats sweep_stale_geo
+             heal_geo_consistency heal_unlawful_requests requests_heal_index forget_gone_protocols sweep_empty_room_chats
              chat_heal_index chat_sent_ids rate_budget sign_in_failures sign_in_states session_tokens blocks
              session_stamps presence rebuild_members recompute_aggregates)a
 
@@ -704,8 +708,10 @@ defmodule Hoodride.SweeperAndGuardsTest do
       :ets.insert(:geo_agg, {"c7-wrong", 7, 0})
       # a chat index row with no conversation behind it
       :ets.insert(:chat_by_user, {{630, {630, 631}}})
-      # an open request missing from the by-driver index
+      # an open request missing from the by-driver index (its rider around:
+      # one never seen is gone — their request ended, nothing to repair)
       :ets.insert(:ride_requests, {632, 633, now})
+      Geo.user_connected(632)
       Registry.register(Hoodride.UserChannels, 633, self())
       Geo.user_connected(633)
       Geo.driver_update(%{id: 633, name: "Q", photo: nil}, "cell8q1", nil, [])
@@ -976,6 +982,8 @@ defmodule Hoodride.SweeperAndGuardsTest do
       {62, "cell8v", "cell8v", System.monotonic_time(:second)}
     )
 
+    # (the waiter still around — else their request ends as gone first)
+    Hoodride.Geo.user_connected(63)
     :ok = Requests.create(%{id: 63, name: "W63", photo: nil}, 62)
 
     Hoodride.Sweeper.sweep_now()

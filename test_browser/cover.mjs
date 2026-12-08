@@ -395,7 +395,14 @@ export async function demo(browser, name, { w, h, scale = 1, lang = null, notch 
     await p.eval(`(document.cookie = "hoodride_lang=${lang}; path=/", true)`);
   }
   await p.goto(`${BASE}/?demo=1`);
-  await p.waitFor(`typeof DEMO !== "undefined" && DEMO && !!map && map.loaded() && drivers.length >= 2 && !!state.me`, `${name}: the demo`, 20000);
+  // (map.loaded(): every tile in, from the outside tile server — on a
+  // failure, what the map was still waiting on prints: 2026-12-05)
+  try {
+    await p.waitFor(`typeof DEMO !== "undefined" && DEMO && !!map && map.loaded() && drivers.length >= 2 && !!state.me`, `${name}: the demo`, 20000);
+  } catch (e) {
+    console.log(`${name} map then:`, await p.eval(`JSON.stringify({ demo: typeof DEMO !== "undefined" && DEMO, map: typeof map !== "undefined" && !!map, style: !!map && map.isStyleLoaded(), tiles: !!map && map.areTilesLoaded(), loaded: !!map && map.loaded(), drivers: typeof drivers !== "undefined" ? drivers.length : null, me: typeof state !== "undefined" && !!state.me })`).catch((x) => String(x)));
+    throw e;
+  }
   // (the demo always stands in New York, whatever the phone says: placed
   // there by hand — the map, the markers and the maths are the real ones)
   if (at !== HOME) {

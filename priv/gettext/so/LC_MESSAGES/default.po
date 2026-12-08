@@ -10,12 +10,20 @@ msgid "(request withdrawn)"
 msgstr "(codsiga waa la laabtay)"
 
 #: priv/static/app.js
+msgid "1 bag of laundry"
+msgstr "1 bac oo dhar ah"
+
+#: priv/static/app.js
 msgid "Accept ride"
 msgstr "Aqbal safarka"
 
 #: priv/static/app.js
 msgid "Accepting the ride…"
 msgstr "Safarka waa la aqbalayaa…"
+
+#: priv/static/app.js
+msgid "Accepting {name}'s ride…"
+msgstr "Waxaa la aqbalayaa safarka {name}…"
 
 #: priv/static/app.js
 msgid "Accepting…"
@@ -42,8 +50,32 @@ msgid "Add your phone number?"
 msgstr "Ma ku daraysaa lambarka taleefankaaga?"
 
 #: priv/static/app.js
+msgid "Address (needed)"
+msgstr "Cinwaan (loo baahan yahay)"
+
+#: priv/static/app.js
+msgid "Address (optional)"
+msgstr "Cinwaan (ikhtiyaari)"
+
+#: priv/static/app.js
 msgid "Already added"
 msgstr "Horey ayaa loo daray"
+
+#: priv/static/index.html
+msgid "Amount (optional)"
+msgstr "Lacagta (ikhtiyaari)"
+
+#: priv/static/app.js
+msgid "Amount: a number, like 10 or 7.50"
+msgstr "Lacagta: lambar, sida 10 ama 7.50"
+
+#: priv/static/app.js
+msgid "Amount: at most {max}"
+msgstr "Lacagta: ugu badnaan {max}"
+
+#: priv/static/app.js
+msgid "Ask {name} for a ride"
+msgstr "Weydii {name} gaadiid"
 
 #: priv/static/app.js
 msgid "Asked the first time you navigate"
@@ -56,6 +88,10 @@ msgstr "Ugu yaraan {min} xaraf"
 #: priv/static/index.html
 msgid "Back"
 msgstr "Dib"
+
+#: priv/static/index.html
+msgid "Back to the request"
+msgstr "Ku noqo codsiga"
 
 #: priv/static/index.html
 msgid "Before you start"
@@ -366,6 +402,10 @@ msgstr "Ma tirtiraysaa akoonkaaga?"
 msgid "Demo"
 msgstr "Tijaabo"
 
+#: priv/static/app.js, priv/static/index.html
+msgid "Destination"
+msgstr "Meesha loo socdo"
+
 #: priv/static/app.js
 msgid "Draft"
 msgstr "Qabyo"
@@ -405,6 +445,10 @@ msgstr "Marka hore dhammee safarka aad hadda ku jirto"
 #: priv/static/app.js
 msgid "Free"
 msgstr "Bilaash"
+
+#: priv/static/app.js
+msgid "Free ride"
+msgstr "Gaadiid bilaash ah"
 
 #: priv/static/app.js
 msgid "GO OFFLINE"
@@ -497,8 +541,16 @@ msgid "Language"
 msgstr "Luuqad"
 
 #: priv/static/app.js
+msgid "Laundromat on 3rd"
+msgstr "Dhar-dhaqa waddada 3aad"
+
+#: priv/static/app.js
 msgid "Leave demo"
 msgstr "Ka bax tijaabada"
+
+#: priv/static/index.html
+msgid "Leave empty to ask for a free ride."
+msgstr "Ka tag madhan si aad u codsato gaadiid bilaash ah."
 
 #: priv/static/app.js
 msgid "Loading older chats…"
@@ -531,6 +583,10 @@ msgstr "Calaamadda khariidadda"
 #: priv/static/index.html
 msgid "Meet here"
 msgstr "Halkan ku kulan"
+
+#: priv/static/index.html
+msgid "Meeting somewhere else? Pick it on the map so the driver goes there."
+msgstr "Meel kale ma ku kulmaysaan? Ka dooro khariidadda si darawalku halkaas u aado."
 
 #: priv/static/index.html
 msgid "Message"
@@ -601,6 +657,10 @@ msgid "No phone number"
 msgstr "Lambar taleefan ma jiro"
 
 #: priv/static/app.js
+msgid "No ride requests waiting"
+msgstr "Ma jiraan codsiyo safar oo sugaya"
+
+#: priv/static/app.js
 msgid "No trips yet"
 msgstr "Weli safar ma jiro"
 
@@ -615,6 +675,10 @@ msgstr "Lama darin"
 #: priv/static/app.js
 msgid "Not available"
 msgstr "Lama heli karo"
+
+#: priv/static/index.html
+msgid "Note (optional)"
+msgstr "Qoraal (ikhtiyaari)"
 
 #: priv/static/index.html
 msgid "Open directions in"
@@ -658,6 +722,10 @@ msgstr "Waxaad soo qaadaysaa {name} · taabo 🧭 si aad u jihayso"
 #: priv/static/app.js
 msgid "Picking up {name} · {seen} · tap 🧭 to navigate"
 msgstr "Waxaad soo qaadaysaa {name} · {seen} · taabo 🧭 si aad u jihayso"
+
+#: priv/static/app.js, priv/static/index.html
+msgid "Pickup"
+msgstr "Meesha laga qaado"
 
 #: priv/static/index.html
 msgid "Please read and agree to our {terms} and {privacy}."
@@ -704,6 +772,10 @@ msgid "Remove my number"
 msgstr "Ka saar lambarkayga"
 
 #: priv/static/index.html
+msgid "Remove the pin"
+msgstr "Ka saar biinka"
+
+#: priv/static/index.html
 msgid "Removing it later stops it being sent on new rides; people you've already ridden with keep it."
 msgstr "Haddii aad goor dambe ka saarto, safarrada cusub looma diri doono; dadka aad hore ula safartay way haysanayaan."
 
@@ -716,8 +788,8 @@ msgid "Request declined"
 msgstr "Codsiga waa la diiday"
 
 #: priv/static/app.js
-msgid "Request expired — ask again or try another driver"
-msgstr "Codsigu wuu dhacay — mar kale codso ama isku day darawal kale"
+msgid "Request ended"
+msgstr "Codsigu wuu dhammaaday"
 
 #: priv/static/app.js, priv/static/index.html
 msgid "Request ride"
@@ -735,9 +807,17 @@ msgstr "Safarkaaga waa la codsanayaa…"
 msgid "Requesting…"
 msgstr "Codsanaya…"
 
+#: priv/static/index.html
+msgid "Requests"
+msgstr "Codsiyo"
+
 #: priv/static/app.js
 msgid "Ride ended"
 msgstr "Safarku wuu dhammaaday"
+
+#: priv/static/index.html
+msgid "Ride requests"
+msgstr "Codsiyada safarka"
 
 #: priv/static/app.js
 msgid "Ride with {name}"
@@ -771,6 +851,10 @@ msgstr "Rakaabka wax ku illoobay gaarigaaga ayaa ku soo wici kara. Waxaa loo dir
 msgid "Rides from your neighborhood"
 msgstr "Safarro xaafaddaada ah"
 
+#: priv/static/app.js
+msgid "Riverside Mall"
+msgstr "Suuqa weyn ee wabiga agtiisa"
+
 #: priv/static/sendfilter.js
 msgid "Safari Websites (or your browser's name, if you don't use Safari)"
 msgstr "Safari Websites (ama magaca browser-kaaga, haddii aadan isticmaalin Safari)"
@@ -794,6 +878,14 @@ msgstr "Raadi luuqad"
 #: priv/static/index.html
 msgid "Send"
 msgstr "Dir"
+
+#: priv/static/index.html
+msgid "Send request"
+msgstr "Dir codsiga"
+
+#: priv/static/app.js
+msgid "Set where to pick you up — tap 📍 and pick it on the map"
+msgstr "Deji meesha lagaa qaadayo — taabo 📍 oo ka dooro khariidadda"
 
 #: priv/static/index.html
 msgid "Settings"
@@ -854,6 +946,10 @@ msgid "Source code on GitHub"
 msgstr "Koodhka asalka ah ee GitHub"
 
 #: priv/static/app.js
+msgid "Still finding where you are — try again in a moment, or tap 📍 and pick it on the map"
+msgstr "Weli waxaan raadinaynaa meesha aad joogto — mar kale isku day wax yar kadib, ama taabo 📍 oo ka dooro khariidadda"
+
+#: priv/static/app.js
 msgid "Tap again to end"
 msgstr "Mar kale taabo si aad u dhammayso"
 
@@ -881,6 +977,14 @@ msgstr "Rakaabkaas hadda safar ma raadinayo"
 msgid "That's a different Google account — sign out first to use it"
 msgstr "Kani waa akoon Google oo kale — marka hore ka bax si aad u isticmaasho"
 
+#: priv/static/index.html
+msgid "The driver sees the addresses before accepting."
+msgstr "Darawalku wuxuu arkaa cinwaannada ka hor inta uusan aqbalin."
+
+#: priv/static/index.html
+msgid "The driver sees this before accepting. Put addresses in Pickup and Destination."
+msgstr "Darawalku wuxuu arkaa tan ka hor inta uusan aqbalin. Cinwaannada ku qor Meesha laga qaado iyo Meesha loo socdo."
+
 #: priv/static/app.js
 msgid "This browser can't show the map — turn on hardware acceleration in its settings, or try another browser"
 msgstr "Browser-kan ma muujin karo khariidadda — dejimihiisa ka shid hardware acceleration, ama isku day browser kale"
@@ -894,8 +998,8 @@ msgid "This page doesn't exist."
 msgstr "Boggan ma jiro."
 
 #: priv/static/app.js
-msgid "Too late — the request was withdrawn"
-msgstr "Waa goor dambe — codsiga waa la laabtay"
+msgid "Too long — at most {n}"
+msgstr "Aad u dheer — ugu badnaan {n}"
 
 #: priv/static/app.js, priv/static/chatlist.js
 msgid "Too long — shorten your message to send"
@@ -904,6 +1008,10 @@ msgstr "Fariintu aad bay u dheer tahay — gaabi fariintaada si aad u dirto"
 #: priv/static/app.js
 msgid "Too long — {max} characters at most"
 msgstr "Aad bay u dheer tahay — ugu badnaan {max} xaraf"
+
+#: priv/static/app.js
+msgid "Too many marks stacked on one letter"
+msgstr "Calaamado aad u badan oo hal xaraf saaran"
 
 #: priv/static/index.html
 msgid "Trips"
@@ -916,6 +1024,10 @@ msgstr "Isku day mar kale"
 #: priv/static/index.html
 msgid "Type one, then tap + Add"
 msgstr "Qor mid, kadib taabo + Ku dar"
+
+#: priv/static/app.js
+msgid "Type where you're going"
+msgstr "Qor meesha aad u socoto"
 
 #: priv/static/index.html
 msgid "Type {word} to confirm"
@@ -936,6 +1048,10 @@ msgstr "Ma ka qaadaysaa xannibaadda {name}?"
 #: priv/static/app.js
 msgid "Update available — tap to reload"
 msgstr "Cusboonaysiin ayaa diyaar ah — taabo si dib loogu furo"
+
+#: priv/static/index.html
+msgid "Use current location"
+msgstr "Isticmaal goobta hadda"
 
 #: priv/static/app.js
 msgid "Use here"
@@ -1049,7 +1165,7 @@ msgstr "Magacaaga iyo sawirkaaga waxay ka yimaadaan {provider}"
 msgid "Your ride ended"
 msgstr "Safarkaagu wuu dhammaaday"
 
-#: priv/static/rehydrate.js
+#: priv/static/app.js, priv/static/rehydrate.js
 msgid "Your ride request ended — ask again if you still need a ride"
 msgstr "Codsigaaga safarku wuu dhammaaday — mar kale codso haddii aad weli u baahan tahay safar"
 
@@ -1146,8 +1262,8 @@ msgid "omw in a sec 🚗"
 msgstr "hadda ayaan soo baxayaa 🚗"
 
 #: priv/static/sendfilter.js
-msgid "open the menu › Settings › Sites and downloads › Site permissions › Location"
-msgstr "fur liiska › Settings › Sites and downloads › Site permissions › Location"
+msgid "open the menu › Settings › Sites and downloads › Site permissions › Location › allow Hood Ride"
+msgstr "fur liiska › Settings › Sites and downloads › Site permissions › Location › oggolow Hood Ride"
 
 #: priv/static/sendfilter.js
 msgid "open your browser's Settings › Privacy and security › Site settings › Location › allow Hood Ride"
@@ -1158,8 +1274,8 @@ msgid "open {app} › ⋮ › Settings › Site settings › Location › allow 
 msgstr "fur {app} › ⋮ › Settings › Site settings › Location › oggolow Hood Ride"
 
 #: priv/static/sendfilter.js
-msgid "open ⋮ › Settings › Site settings › Location › Ask to allow"
-msgstr "fur ⋮ › Settings › Site settings › Location › Ask to allow"
+msgid "open ⋮ › Settings › Site settings › Exceptions › this site › Location › Allowed"
+msgstr "fur ⋮ › Settings › Site settings › Exceptions › boggan › Location › Allowed"
 
 #: priv/static/index.html
 msgid "or go to hoodride.app on your phone"
@@ -1197,6 +1313,10 @@ msgstr "si aad u waddo"
 msgctxt "why location is needed"
 msgid "to show where you are"
 msgstr "si loo muujiyo meesha aad joogto"
+
+#: priv/static/app.js
+msgid "to {place}"
+msgstr "ilaa {place}"
 
 #: priv/static/sendfilter.js
 msgid "turn on Location (swipe down › Location)"
@@ -1331,6 +1451,10 @@ msgid "{name} isn't in view — zoom in and find their car again"
 msgstr "{name} lama arko — soo dhowee oo mar kale raadi baabuurkiisa"
 
 #: priv/static/app.js
+msgid "{name} wants a ride"
+msgstr "{name} wuxuu rabaa safar"
+
+#: priv/static/app.js
 msgid "{name}'s gone offline — try another driver"
 msgstr "{name} khadka wuu ka baxay — isku day darawal kale"
 
@@ -1418,6 +1542,30 @@ msgstr "✋ Qof kuu dhow ayaa safar u baahan"
 msgid "✋ needs a ride"
 msgstr "✋ safar u baahan"
 
+#: priv/static/distance.js
+msgid "🏁 About {distance} to the destination"
+msgstr "🏁 Qiyaastii {distance} ilaa meesha loo socdo"
+
+#: priv/static/app.js
+msgid "🏁 Move the map to put the pin where you're going"
+msgstr "🏁 Dhaqaaji khariidadda si biinku u joogo meesha aad u socoto"
+
+#: priv/static/app.js
+msgid "🏁 Pick on the map"
+msgstr "🏁 Ka dooro khariidadda"
+
+#: priv/static/app.js
+msgid "🏁 Picked on the map — change"
+msgstr "🏁 Laga doortay khariidadda — beddel"
+
+#: priv/static/app.js
+msgid "🏁 Set destination here"
+msgstr "🏁 Meesha loo socdo halkan"
+
+#: priv/static/distance.js
+msgid "🏁 The destination is close by"
+msgstr "🏁 Meesha loo socdo waa u dhow yahay"
+
 #: priv/static/app.js
 msgid "💬 Chat"
 msgstr "💬 Sheekeysi"
@@ -1426,13 +1574,29 @@ msgstr "💬 Sheekeysi"
 msgid "💬 Chat ({count})"
 msgstr "💬 Sheekeysi ({count})"
 
+#: priv/static/app.js
+msgid "💬 Text"
+msgstr "💬 SMS"
+
+#: priv/static/app.js
+msgid "📋 Requests ({count})"
+msgstr "📋 Codsiyo ({count})"
+
 #: priv/static/sendfilter.js
 msgid "📍 Allow location when your browser asks — Hood Ride needs it {why}"
 msgstr "📍 Oggolow goobta marka browser-kaagu ku weydiiyo — Hood Ride wuu u baahan yahay {why}"
 
+#: priv/static/app.js
+msgid "📍 Current location — change"
+msgstr "📍 Goobta hadda — beddel"
+
 #: priv/static/app.js, priv/static/locator.js, priv/static/sendfilter.js
 msgid "📍 Finding your location…"
 msgstr "📍 Raadinaya goobtaada…"
+
+#: priv/static/sendfilter.js
+msgid "📍 Hood Ride can't get your location — {why}: {device}. Still not working? Allow Hood Ride: {steps}"
+msgstr "📍 Hood Ride ma heli karo goobtaada — {why}: {device}. Weli ma shaqaynayo? Oggolow Hood Ride: {steps}"
 
 #: priv/static/sendfilter.js
 msgid "📍 Location is blocked for Hood Ride — allow it {why}: {steps}"
@@ -1455,8 +1619,24 @@ msgid "📍 Move pin"
 msgstr "📍 Dhaqaaji calaamadda"
 
 #: priv/static/app.js
+msgid "📍 Move the map to put the pin on your pickup"
+msgstr "📍 Dhaqaaji khariidadda si biinku u joogo meesha lagaa qaadayo"
+
+#: priv/static/app.js
+msgid "📍 Picked on the map — change"
+msgstr "📍 Laga doortay khariidadda — beddel"
+
+#: priv/static/app.js
 msgid "📍 Pin removed — your driver will come to you"
 msgstr "📍 Calaamadda waa la saaray — darawalkaagu adiga ayuu kuu imanayaa"
+
+#: priv/static/app.js
+msgid "📍 Pinned place · {when}"
+msgstr "📍 Goob la calaamadeeyay · {when}"
+
+#: priv/static/app.js
+msgid "📍 Set pickup here"
+msgstr "📍 Halkan lagaa qaado"
 
 #: priv/static/locator.js
 msgid "📍 Share your location"
@@ -1495,8 +1675,28 @@ msgid "🟢 You're online · nobody nearby yet"
 msgstr "🟢 Khadka ayaad ku jirtaa · weli qof kuu dhow ma jiro"
 
 #: priv/static/app.js
+msgid "🧭 Navigate"
+msgstr "🧭 Jihee"
+
+#: priv/static/app.js
+msgid "🧭 Navigate to destination"
+msgstr "🧭 U hagid meesha loo socdo"
+
+#: priv/static/app.js
+msgid "🧭 Open in maps"
+msgstr "🧭 Ka fur khariidadaha"
+
+#: priv/static/app.js
+msgid "🧭 Searching the address {name} typed"
+msgstr "🧭 Waxaa la raadinayaa cinwaanka uu {name} qoray"
+
+#: priv/static/app.js
 msgid "🧭 Waiting for {name}'s exact location — or ask them to set a 📍 meeting spot"
 msgstr "🧭 Sugaya goobta saxda ah ee {name} — ama ka codso inuu dejiyo meel kulan 📍"
+
+#: priv/static/app.js
+msgid "🧭 Where {name} was when they sent the request"
+msgstr "🧭 Meeshii {name} joogay markii uu codsiga diray"
 
 #: priv/static/ridepos.js
 msgid "🧭 {name} was last seen there over an hour ago"

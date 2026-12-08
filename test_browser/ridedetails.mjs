@@ -61,7 +61,9 @@ await journey("ride details: decline, too late, Navigate, the pin, I'm here", as
   // else her Accept can arrive first and rightly win (gate, 2026-11-02)
   await eve.waitFor(`window.__cancelHeld === true`, "the cancel reached the server (Eve's notice held back)");
   await eve.click("btn-ride-action");
-  await bannerIs(eve, "Too late — the request was withdrawn");
+  // (round M4 review, 2026-12-05: "gone" is also a rider gone past the
+  // grace, or one who asked another driver — the neutral fact, never a why)
+  await bannerIs(eve, "Request ended");
   check(await eve.eval(`!state.ride`), "Eve isn't in a ride");
 
   step("Rita asks Finn; he accepts: both in the ride");
@@ -78,6 +80,10 @@ await journey("ride details: decline, too late, Navigate, the pin, I'm here", as
   step("Finn taps Navigate before Rita's exact location is in: told so, nothing opens — never her block centre");
   // (owner, 2026-11-02: it went to the centre of her block)
   await finn.waitFor(`!document.getElementById("btn-navigate").classList.contains("hidden")`, "Navigate shown");
+  // (as an older app's request — no point from her Send: her "Current
+  // location" Send point is checked after, round AY, 2026-12-07)
+  const sentPickup = await finn.eval(`(() => { const p = state.ride.trip.pickup; window.__sentPickup = p; state.ride.trip.pickup = { ...p, live: false }; return p; })()`);
+  check(sentPickup && sentPickup.live === true && sentPickup.chosen === false, "her request: 'Current location', where she was at Send", sentPickup);
   // the case the bug hit: her BLOCK CENTRE known (as from her ✋ on his
   // map), her exact spot not yet — here she asked without a ✋, so it's set
   const centre = await finn.eval(`(() => { const [lat, lng] = h3.cellToLatLng(h3.latLngToCell(40.7154, -74.0086, H3_DISPLAY_RES)); state.ride.peer.pos = { lat, lng }; return state.ride.peer.pos; })()`);
@@ -115,6 +121,16 @@ await journey("ride details: decline, too late, Navigate, the pin, I'm here", as
   const again = await finn.eval(`(() => { const a = document.getElementById("btn-navigate"); let followed = true; const see = (e) => { followed = !e.defaultPrevented; e.preventDefault(); }; a.addEventListener("click", see); a.click(); a.removeEventListener("click", see); return followed; })()`);
   check(!again, "Navigate opens nothing again");
   await bannerIs(finn, "🧭 Waiting for BT-Rita's exact location — or ask them to set a 📍 meeting spot");
+
+  step("her request as sent (Current location): Navigate goes where she was at Send — said so, the map-app box too");
+  // (owner, 2026-12-07, round AX4: her phone locked, no live position yet)
+  await finn.eval(`(state.ride.trip.pickup = window.__sentPickup, true)`);
+  await finn.eval(`(() => { const a = document.getElementById("btn-navigate"); const stop = (e) => e.preventDefault(); a.addEventListener("click", stop); a.click(); a.removeEventListener("click", stop); return true; })()`);
+  await finn.waitFor(`!document.getElementById("nav-sheet").classList.contains("hidden")`, "the map-app box, for where she was");
+  const viaSent = await finn.eval(`document.getElementById("nav-google").href`);
+  check(viaSent === `https://www.google.com/maps/dir/?api=1&destination=${sentPickup.lat}%2C${sentPickup.lng}`, "Navigate: where she was at Send — not her block centre", { viaSent, sentPickup, centre });
+  await bannerIs(finn, "🧭 Where BT-Rita was when they sent the request");
+  await finn.click("nav-cancel");
 
   // her GPS comes good: her exact position goes out
   await rita.eval(`(HoodRidePos.mayAnnounce = window.__mayAnnounce, true)`);
@@ -222,6 +238,13 @@ await journey("ride details: decline, too late, Navigate, the pin, I'm here", as
   await finn.eval(`(state.ride.peer.posRx = { ...state.ride.peer.posRx, ageAtArrival: 200000, arrivedAt: performance.now() }, true)`);
   check((await navigate(finn)) === `https://www.google.com/maps/dir/?api=1&destination=${exactNow.lat}%2C${exactNow.lng}`, "Navigate: her last spot");
   await bannerIs(finn, "🧭 BT-Rita was last seen there 3 min ago");
+  // (round AY2 review, 2026-12-07) no map app chosen yet (the chooser): said
+  // there too — it went to an old spot with no word
+  await finn.eval(`(clearTimeout(bannerTimer), bannerTimer = null, setBanner(contextBanner()), localStorage.removeItem("hoodride_navapp"), true)`);
+  await navigate(finn);
+  await finn.waitFor(sheetOpen, "asked which map app");
+  await bannerIs(finn, "🧭 BT-Rita was last seen there 3 min ago");
+  await finn.eval(`(closeNavSheet(), localStorage.setItem("hoodride_navapp", "google"), true)`);
 
   step("Finn taps I'm here: both see it");
   await finn.click("btn-arrived");

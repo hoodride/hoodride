@@ -1,16 +1,22 @@
 defmodule HoodrideWeb.Endpoint do
   use Phoenix.Endpoint, otp_app: :hoodride
 
-  # The session will be stored in the cookie and signed,
-  # this means its contents can be read but not tampered with.
-  # Set :encryption_salt if you would also like to encrypt it.
+  # The session is stored in the cookie, signed AND encrypted (below): it
+  # can't be read or tampered with.
   # Lax: sent on Google's GET redirect back (a top-level navigation), so the
   # sign-in's state and PKCE verifier survive the round trip (MDN).
   # max_age: the browser keeps it 30 days (the SERVER enforces the same
   # limit — HoodrideWeb.Auth); secure: HTTPS only, in prod.
+  # key: `__Host-hoodride` in prod (config/prod.exs): a browser keeps a
+  # __Host- cookie only if it came over HTTPS with Path=/ and no Domain, so
+  # one planted by plain HTTP on a café's Wi-Fi, or by another subdomain,
+  # can't shadow ours ("cookie tossing" — OWASP ASVS v4.0.3 3.4.4; sign-in
+  # review round 5, 2026-12-06). The plain name on http://localhost (dev,
+  # tests): they run on plain HTTP without Secure, which a __Host- cookie
+  # requires. (Renaming it signed everyone out once.)
   @session_options [
     store: :cookie,
-    key: "_hoodride_key",
+    key: Application.compile_env(:hoodride, :session_cookie, "_hoodride_key"),
     signing_salt: "e4AIm8XI",
     # encrypted too, not only signed (review 2026-11-14): the PKCE verifier
     # in it can't be read off a copy. (Changing it signed everyone out once.)

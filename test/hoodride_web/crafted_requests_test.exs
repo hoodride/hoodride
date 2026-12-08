@@ -16,8 +16,8 @@ defmodule HoodrideWeb.CraftedRequestsTest do
     * the database failing during a refresh or dev login
 
   Someone signed in whose refresh fails goes BACK TO THE APP — never a bare
-  page outside it (the silent refresh runs on its own when the app comes
-  back to the front). "Couldn't refresh" only when it really was a refresh;
+  page outside it (the silent refresh runs on its own when one is due —
+  after "Change on Google" — and the app comes back to the front). "Couldn't refresh" only when it really was a refresh;
   anyone else signed in goes back plainly.
   """
   use HoodrideWeb.ConnCase, async: false

@@ -64,7 +64,14 @@ config :phoenix, :filter_parameters, [
   "lng",
   "token",
   "text",
-  "phone"
+  "phone",
+  # a ride request's note (its addresses are *_text, its places lat/lng)
+  "note",
+  # map blocks: the rider's own, a request's pickup and destination (round
+  # N3 review, 2026-12-05)
+  "spot",
+  # the amount a request offers (round Q3 review, 2026-12-05)
+  "amount"
 ]
 
 # The rate budgets (requests, photos, chats, live-connection handshakes,

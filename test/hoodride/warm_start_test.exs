@@ -81,14 +81,20 @@ defmodule Hoodride.WarmStartTest do
   defp write_list(path, ids, saved_at \\ System.system_time(:millisecond)),
     do: File.write!(path, :erlang.term_to_binary({:hoodride_warm_start, 1, saved_at, ids}))
 
-  defp reads(table, fun) do
+  # (`ids`: only queries about these people count — a channel left over
+  # from an earlier test, still closing, read ITS person's blocks inside
+  # this window: 13 reads counted for 2 in a full run, 2026-12-04)
+  defp reads(table, fun, ids \\ nil) do
     me = self()
     id = {__MODULE__, make_ref()}
 
     :telemetry.attach(
       id,
       [:hoodride, :repo, :query],
-      fn _, _, meta, _ -> if meta.query =~ table, do: send(me, {:q, table}) end,
+      fn _, _, meta, _ ->
+        mine? = ids == nil or Enum.any?(List.wrap(meta[:params]), &(&1 in ids))
+        if meta.query =~ table and mine?, do: send(me, {:q, table})
+      end,
       nil
     )
 
@@ -610,7 +616,7 @@ defmodule Hoodride.WarmStartTest do
     # (each person's own list read once — a check needs both: two people,
     # two reads, however many ask at once)
     test "blocks: one read each" do
-      [a, b] = [user("ws-sfb-a"), user("ws-sfb-b")]
+      [a, b, c, d] = [user("ws-sfb-a"), user("ws-sfb-b"), user("ws-sfb-c"), user("ws-sfb-d")]
       :ok = Blocks.block(a.id, b.id)
       restart()
       # (b around — just left, in the grace: kept in memory once read; someone
@@ -618,11 +624,19 @@ defmodule Hoodride.WarmStartTest do
       :ets.insert(:geo_presence, {b.id, :grace, System.monotonic_time(:second)})
 
       {res, n} =
-        reads("blocks", fn ->
-          1..20
-          |> Enum.map(fn _ -> Task.async(fn -> Blocks.blocked?(a.id, b.id) end) end)
-          |> Task.await_many()
-        end)
+        reads(
+          "blocks",
+          fn ->
+            # (someone else's list read in the same window — as a channel
+            # left over from an earlier test did: not counted)
+            Blocks.blocked?(c.id, d.id)
+
+            1..20
+            |> Enum.map(fn _ -> Task.async(fn -> Blocks.blocked?(a.id, b.id) end) end)
+            |> Task.await_many()
+          end,
+          [a.id, b.id]
+        )
 
       assert Enum.all?(res)
       assert n == 2

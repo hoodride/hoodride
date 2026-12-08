@@ -333,8 +333,9 @@ defmodule HoodrideWeb.AuthController do
 
   # A sign-in that didn't work. Someone still signed in goes back to the app
   # — "Couldn't refresh" when it was a refresh — never to a bare page
-  # outside it: the silent refresh runs on its own when the app comes back
-  # to the front, and a second tab refreshing at the same moment replaces
+  # outside it: the silent refresh runs on its own when one is due (after
+  # "Change on Google") and the app comes back to the front, and a second
+  # tab refreshing at the same moment replaces
   # the first one's state (server review, 2026-11-08). Anyone else: the page.
   # sobelow_skip ["XSS.SendResp"]
   defp failed(conn, refreshing, status, text) do
@@ -753,6 +754,8 @@ defmodule HoodrideWeb.AuthController do
         role: if(st.rider == user_id, do: "rider", else: "driver"),
         pin: st.pin,
         arrived: st.arrived,
+        # the accepted request's details, as sent (Hoodride.RequestDetails)
+        trip: Map.get(st, :trip),
         # a rider's partner is the driver: with their car
         peer: if(st.rider == user_id, do: driver_person(peer), else: person(peer))
       }
@@ -960,6 +963,9 @@ defmodule HoodrideWeb.AuthController do
         ts: Hoodride.Requests.wall_ts(r.ts),
         req: Hoodride.Requests.req_of(r.ts),
         spot: r.spot,
+        # the typed addresses, areas, a rough length, the note, the amount —
+        # never an exact point (nil: none sent)
+        details: r.details,
         after_id: r.after_id,
         answered: Hoodride.Chat.sent_after?(driver_id, r.rider_id, r.after_id)
       }

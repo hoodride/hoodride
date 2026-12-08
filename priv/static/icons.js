@@ -17,11 +17,16 @@
     "\u{1F4AC}": "chat.svg",
     // your rider in a ride, at their real spot — not the ✋ of someone nearby
     "\u{1F64B}": "person.svg",
+    // a ride request's destination and note (owner, 2026-12-04)
+    "\u{1F3C1}": "flag.svg",
+    "\u{1F4DD}": "memo.svg",
+    // a driver's waiting ride requests (owner, 2026-12-04)
+    "\u{1F4CB}": "requests.svg",
   };
 
   // an icon, its colour form (U+FE0F) if any, and the space after it (the
   // picture's own margin keeps the gap)
-  const ICON = /(\u{1F697}|✋|\u{1F4CD}|\u{1F9ED}|\u{1F4AC}|\u{1F64B})️? ?/gu;
+  const ICON = /(\u{1F697}|✋|\u{1F4CD}|\u{1F9ED}|\u{1F4AC}|\u{1F64B}|\u{1F3C1}|\u{1F4DD}|\u{1F4CB})️? ?/gu;
 
   // "tap 🧭 to navigate" → ["tap ", {emoji: "🧭", src: "compass.svg"}, "to navigate"]
   function parts(text) {

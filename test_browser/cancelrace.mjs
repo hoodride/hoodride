@@ -63,4 +63,58 @@ await journey("cancelrace: Cancel just after the Accept — never 'Request cance
   await rita.waitFor(`state.ride && state.ride.status === "connected"`, "Rita in the ride, from the server", 15000);
   check((await rita.eval(`window.__held.length`)) >= 1, "(the live news never got through)");
   await rita.eval(`(userChannel.trigger = window.__trigger, true)`);
+
+  // (round S2 review, 2026-12-05) the other race: Dan DECLINES as she
+  // cancels — her cancel finds nothing ("done: false"). Her request is gone:
+  // "⏳ Waiting for the driver…" must not stay up (nothing redrew it, and the
+  // decline's own news then found no request and said nothing)
+  step("Dan declines as Rita cancels: her cancel finds nothing — no 'Waiting for the driver' left up");
+  await rita.click("btn-endride");
+  await rita.waitFor(`!state.ride`, "Rita: the ride over");
+  await dan.waitFor(`!state.ride`, "Dan: the ride over");
+  await goOnline(dan, { color: "Gray", make: "Honda", model: "Civic" });
+  await sees(rita, danId);
+  await openChatWith(rita, danId);
+  await rita.waitFor(`document.getElementById("btn-ride-action").textContent === "Request ride"`, "Request ride button");
+  await rita.click("btn-ride-action");
+  await rita.waitFor(`state.ride && state.ride.status === "requested"`, "requested again");
+  await rita.eval(`closeChat(), true`);
+  await rita.eval(`(() => {
+    window.__held2 = [];
+    const t = window.__trigger;
+    userChannel.trigger = (ev, ...a) => (ev === "request_declined" ? void window.__held2.push([ev, ...a]) : t(ev, ...a));
+    window.__cancelReply = undefined;
+    return true;
+  })()`);
+  await dan.waitFor(`realPeersById.get(${ritaId}).pending`, "Dan has it");
+  await dan.eval(`openChat(realPeersById.get(${ritaId})), true`);
+  await dan.waitFor(`!document.getElementById("btn-decline").classList.contains("hidden")`, "Dan: Decline");
+  await dan.click("btn-decline");
+  await rita.waitFor(`window.__held2.length === 1`, "the decline reached Rita's phone (held back)");
+  // her Cancel's answer held too: the decline's news lands FIRST, its words
+  // shown — then the answer ("nothing was there") must not wipe them
+  // (round T2 review, 2026-12-05: the line redrawn over "can't take this one")
+  await rita.eval(`(() => {
+    const push = window.__origPushCR || userChannel.push.bind(userChannel);
+    window.__origPushCR = push;
+    userChannel.push = (ev, ...a) => {
+      const p = push(ev, ...a);
+      if (ev !== "cancel_request") return p;
+      const real = p.receive.bind(p);
+      p.receive = (status, cb) => (status === "ok" ? real("ok", (r) => ((window.__cancelReply = "ok"), (window.__okHeld = () => cb(r)))) : real(status, cb));
+      return p;
+    };
+    return true;
+  })()`);
+  await rita.click("btn-endride");
+  await rita.waitFor(`window.__cancelReply !== undefined && !!window.__okHeld`, "the server's answer (held)");
+  await rita.eval(`(window.__held2.forEach(([ev, ...a]) => window.__trigger(ev, ...a)), true)`);
+  await rita.waitFor(`!state.ride`, "her request gone (the decline's news)");
+  await rita.eval(`(window.__okHeld(), true)`);
+  await sleep(300);
+  const after = await rita.banner();
+  check(!after.includes("Waiting for"), "no 'Waiting for the driver' left up", after);
+  check(after.includes("can't take this one"), "the decline's words kept — not wiped by the answer", after);
+  await rita.eval(`(userChannel.push = window.__origPushCR, true)`);
+  await rita.eval(`(userChannel.trigger = window.__trigger, true)`);
 });

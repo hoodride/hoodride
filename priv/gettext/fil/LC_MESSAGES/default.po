@@ -10,12 +10,20 @@ msgid "(request withdrawn)"
 msgstr "(binawi ang request)"
 
 #: priv/static/app.js
+msgid "1 bag of laundry"
+msgstr "1 bag ng labada"
+
+#: priv/static/app.js
 msgid "Accept ride"
 msgstr "Tanggapin ang sakay"
 
 #: priv/static/app.js
 msgid "Accepting the ride…"
 msgstr "Tinatanggap ang sakay…"
+
+#: priv/static/app.js
+msgid "Accepting {name}'s ride…"
+msgstr "Tinatanggap ang sakay ni {name}…"
 
 #: priv/static/app.js
 msgid "Accepting…"
@@ -42,8 +50,32 @@ msgid "Add your phone number?"
 msgstr "Idagdag ang numero ng phone mo?"
 
 #: priv/static/app.js
+msgid "Address (needed)"
+msgstr "Address (kailangan)"
+
+#: priv/static/app.js
+msgid "Address (optional)"
+msgstr "Address (opsyonal)"
+
+#: priv/static/app.js
 msgid "Already added"
 msgstr "Naidagdag na"
+
+#: priv/static/index.html
+msgid "Amount (optional)"
+msgstr "Halaga (opsyonal)"
+
+#: priv/static/app.js
+msgid "Amount: a number, like 10 or 7.50"
+msgstr "Halaga: isang numero, gaya ng 10 o 7.50"
+
+#: priv/static/app.js
+msgid "Amount: at most {max}"
+msgstr "Halaga: hanggang {max} lang"
+
+#: priv/static/app.js
+msgid "Ask {name} for a ride"
+msgstr "Humingi ng sakay kay {name}"
 
 #: priv/static/app.js
 msgid "Asked the first time you navigate"
@@ -56,6 +88,10 @@ msgstr "Kahit {min} na character"
 #: priv/static/index.html
 msgid "Back"
 msgstr "Bumalik"
+
+#: priv/static/index.html
+msgid "Back to the request"
+msgstr "Bumalik sa request"
 
 #: priv/static/index.html
 msgid "Before you start"
@@ -366,6 +402,10 @@ msgstr "Burahin ang account mo?"
 msgid "Demo"
 msgstr "Demo"
 
+#: priv/static/app.js, priv/static/index.html
+msgid "Destination"
+msgstr "Destinasyon"
+
 #: priv/static/app.js
 msgid "Draft"
 msgstr "Draft"
@@ -405,6 +445,10 @@ msgstr "Tapusin muna ang kasalukuyang sakay mo"
 #: priv/static/app.js
 msgid "Free"
 msgstr "Libre"
+
+#: priv/static/app.js
+msgid "Free ride"
+msgstr "Libreng sakay"
 
 #: priv/static/app.js
 msgid "GO OFFLINE"
@@ -497,8 +541,16 @@ msgid "Language"
 msgstr "Wika"
 
 #: priv/static/app.js
+msgid "Laundromat on 3rd"
+msgstr "Laundromat sa 3rd"
+
+#: priv/static/app.js
 msgid "Leave demo"
 msgstr "Umalis sa demo"
+
+#: priv/static/index.html
+msgid "Leave empty to ask for a free ride."
+msgstr "Iwanang walang laman para humingi ng libreng sakay."
 
 #: priv/static/app.js
 msgid "Loading older chats…"
@@ -531,6 +583,10 @@ msgstr "Marker sa mapa"
 #: priv/static/index.html
 msgid "Meet here"
 msgstr "Dito tayo magkita"
+
+#: priv/static/index.html
+msgid "Meeting somewhere else? Pick it on the map so the driver goes there."
+msgstr "Sa ibang lugar kayo magkikita? Piliin ito sa mapa para doon pumunta ang driver."
 
 #: priv/static/index.html
 msgid "Message"
@@ -601,6 +657,10 @@ msgid "No phone number"
 msgstr "Walang numero ng phone"
 
 #: priv/static/app.js
+msgid "No ride requests waiting"
+msgstr "Walang naghihintay na hiling na sakay"
+
+#: priv/static/app.js
 msgid "No trips yet"
 msgstr "Wala pang biyahe"
 
@@ -615,6 +675,10 @@ msgstr "Hindi pa naidagdag"
 #: priv/static/app.js
 msgid "Not available"
 msgstr "Hindi available"
+
+#: priv/static/index.html
+msgid "Note (optional)"
+msgstr "Note (opsyonal)"
 
 #: priv/static/index.html
 msgid "Open directions in"
@@ -658,6 +722,10 @@ msgstr "Susunduin si {name} · i-tap ang 🧭 para mag-navigate"
 #: priv/static/app.js
 msgid "Picking up {name} · {seen} · tap 🧭 to navigate"
 msgstr "Susunduin si {name} · {seen} · i-tap ang 🧭 para mag-navigate"
+
+#: priv/static/app.js, priv/static/index.html
+msgid "Pickup"
+msgstr "Sunduan"
 
 #: priv/static/index.html
 msgid "Please read and agree to our {terms} and {privacy}."
@@ -704,6 +772,10 @@ msgid "Remove my number"
 msgstr "Alisin ang numero ko"
 
 #: priv/static/index.html
+msgid "Remove the pin"
+msgstr "Alisin ang pin"
+
+#: priv/static/index.html
 msgid "Removing it later stops it being sent on new rides; people you've already ridden with keep it."
 msgstr "Kapag inalis mo ito mamaya, hindi na ito ipapadala sa mga bagong biyahe; itatago pa rin ito ng mga nakasabay mo na."
 
@@ -716,8 +788,8 @@ msgid "Request declined"
 msgstr "Tinanggihan ang request"
 
 #: priv/static/app.js
-msgid "Request expired — ask again or try another driver"
-msgstr "Nag-expire ang request — humingi ulit o sumubok ng ibang driver"
+msgid "Request ended"
+msgstr "Natapos ang hiling"
 
 #: priv/static/app.js, priv/static/index.html
 msgid "Request ride"
@@ -735,9 +807,17 @@ msgstr "Hinihingi ang sakay mo…"
 msgid "Requesting…"
 msgstr "Humihingi…"
 
+#: priv/static/index.html
+msgid "Requests"
+msgstr "Mga hiling"
+
 #: priv/static/app.js
 msgid "Ride ended"
 msgstr "Tapos na ang sakay"
+
+#: priv/static/index.html
+msgid "Ride requests"
+msgstr "Mga hiling na sakay"
 
 #: priv/static/app.js
 msgid "Ride with {name}"
@@ -771,6 +851,10 @@ msgstr "Matatawagan ka ng mga pasaherong may naiwan sa kotse mo. Ipinapadala lan
 msgid "Rides from your neighborhood"
 msgstr "Mga sakay mula sa kapitbahayan mo"
 
+#: priv/static/app.js
+msgid "Riverside Mall"
+msgstr "Riverside Mall"
+
 #: priv/static/sendfilter.js
 msgid "Safari Websites (or your browser's name, if you don't use Safari)"
 msgstr "Safari Websites (o ang pangalan ng browser mo, kung hindi ka gumagamit ng Safari)"
@@ -794,6 +878,14 @@ msgstr "Maghanap ng wika"
 #: priv/static/index.html
 msgid "Send"
 msgstr "Ipadala"
+
+#: priv/static/index.html
+msgid "Send request"
+msgstr "Ipadala ang request"
+
+#: priv/static/app.js
+msgid "Set where to pick you up — tap 📍 and pick it on the map"
+msgstr "Itakda kung saan ka susunduin — i-tap ang 📍 at pumili sa mapa"
 
 #: priv/static/index.html
 msgid "Settings"
@@ -854,6 +946,10 @@ msgid "Source code on GitHub"
 msgstr "Source code sa GitHub"
 
 #: priv/static/app.js
+msgid "Still finding where you are — try again in a moment, or tap 📍 and pick it on the map"
+msgstr "Hinahanap pa kung nasaan ka — subukang muli mamaya, o i-tap ang 📍 at piliin ito sa mapa"
+
+#: priv/static/app.js
 msgid "Tap again to end"
 msgstr "I-tap ulit para tapusin"
 
@@ -881,6 +977,14 @@ msgstr "Hindi na naghahanap ng sakay ang pasaherong iyon"
 msgid "That's a different Google account — sign out first to use it"
 msgstr "Ibang Google account iyan — mag-sign out muna para magamit ito"
 
+#: priv/static/index.html
+msgid "The driver sees the addresses before accepting."
+msgstr "Nakikita ng driver ang mga address bago tumanggap."
+
+#: priv/static/index.html
+msgid "The driver sees this before accepting. Put addresses in Pickup and Destination."
+msgstr "Nakikita ito ng driver bago tumanggap. Ilagay ang mga address sa Sunduan at Destinasyon."
+
 #: priv/static/app.js
 msgid "This browser can't show the map — turn on hardware acceleration in its settings, or try another browser"
 msgstr "Hindi maipakita ng browser na ito ang mapa — i-on ang hardware acceleration sa settings nito, o sumubok ng ibang browser"
@@ -894,8 +998,8 @@ msgid "This page doesn't exist."
 msgstr "Walang ganitong page."
 
 #: priv/static/app.js
-msgid "Too late — the request was withdrawn"
-msgstr "Huli na — binawi na ang request"
+msgid "Too long — at most {n}"
+msgstr "Masyadong mahaba — hanggang {n}"
 
 #: priv/static/app.js, priv/static/chatlist.js
 msgid "Too long — shorten your message to send"
@@ -904,6 +1008,10 @@ msgstr "Masyadong mahaba ang mensahe — paikliin ang mensahe mo para maipadala"
 #: priv/static/app.js
 msgid "Too long — {max} characters at most"
 msgstr "Masyadong mahaba — hanggang {max} na character lang"
+
+#: priv/static/app.js
+msgid "Too many marks stacked on one letter"
+msgstr "Masyadong maraming marka sa isang titik"
 
 #: priv/static/index.html
 msgid "Trips"
@@ -916,6 +1024,10 @@ msgstr "Subukan ulit"
 #: priv/static/index.html
 msgid "Type one, then tap + Add"
 msgstr "Mag-type ng isa, saka i-tap ang + Idagdag"
+
+#: priv/static/app.js
+msgid "Type where you're going"
+msgstr "I-type kung saan ka pupunta"
 
 #: priv/static/index.html
 msgid "Type {word} to confirm"
@@ -936,6 +1048,10 @@ msgstr "I-unblock si {name}?"
 #: priv/static/app.js
 msgid "Update available — tap to reload"
 msgstr "May update — i-tap para i-reload"
+
+#: priv/static/index.html
+msgid "Use current location"
+msgstr "Gamitin ang kasalukuyang lokasyon"
 
 #: priv/static/app.js
 msgid "Use here"
@@ -1049,7 +1165,7 @@ msgstr "Galing sa {provider} ang pangalan at larawan mo"
 msgid "Your ride ended"
 msgstr "Natapos na ang biyahe mo"
 
-#: priv/static/rehydrate.js
+#: priv/static/app.js, priv/static/rehydrate.js
 msgid "Your ride request ended — ask again if you still need a ride"
 msgstr "Natapos na ang hiling mong sakay — humiling ulit kung kailangan mo pa ng sakay"
 
@@ -1146,8 +1262,8 @@ msgid "omw in a sec 🚗"
 msgstr "Saglit lang, aalis na ako 🚗"
 
 #: priv/static/sendfilter.js
-msgid "open the menu › Settings › Sites and downloads › Site permissions › Location"
-msgstr "buksan ang menu › Settings › Sites and downloads › Site permissions › Location"
+msgid "open the menu › Settings › Sites and downloads › Site permissions › Location › allow Hood Ride"
+msgstr "buksan ang menu › Settings › Sites and downloads › Site permissions › Location › payagan ang Hood Ride"
 
 #: priv/static/sendfilter.js
 msgid "open your browser's Settings › Privacy and security › Site settings › Location › allow Hood Ride"
@@ -1158,8 +1274,8 @@ msgid "open {app} › ⋮ › Settings › Site settings › Location › allow 
 msgstr "buksan ang {app} › ⋮ › Mga Setting › Mga setting ng site › Lokasyon › payagan ang Hood Ride"
 
 #: priv/static/sendfilter.js
-msgid "open ⋮ › Settings › Site settings › Location › Ask to allow"
-msgstr "buksan ang ⋮ › Settings › Site permissions › Location › Ask to allow"
+msgid "open ⋮ › Settings › Site settings › Exceptions › this site › Location › Allowed"
+msgstr "buksan ang ⋮ › Mga Setting › Mga site setting › Mga exception › ang site na ito › Lokasyon › Pinapayagan"
 
 #: priv/static/index.html
 msgid "or go to hoodride.app on your phone"
@@ -1197,6 +1313,10 @@ msgstr "para magmaneho"
 msgctxt "why location is needed"
 msgid "to show where you are"
 msgstr "para ipakita kung nasaan ka"
+
+#: priv/static/app.js
+msgid "to {place}"
+msgstr "papuntang {place}"
 
 #: priv/static/sendfilter.js
 msgid "turn on Location (swipe down › Location)"
@@ -1331,6 +1451,10 @@ msgid "{name} isn't in view — zoom in and find their car again"
 msgstr "Hindi makita si {name} — mag-zoom in at hanapin ulit ang kotse niya"
 
 #: priv/static/app.js
+msgid "{name} wants a ride"
+msgstr "Gusto ni {name} ng sakay"
+
+#: priv/static/app.js
 msgid "{name}'s gone offline — try another driver"
 msgstr "Nag-offline na si {name} — sumubok ng ibang driver"
 
@@ -1418,6 +1542,30 @@ msgstr "✋ May malapit na nangangailangan ng sakay"
 msgid "✋ needs a ride"
 msgstr "✋ kailangan ng sakay"
 
+#: priv/static/distance.js
+msgid "🏁 About {distance} to the destination"
+msgstr "🏁 Mga {distance} papunta sa destinasyon"
+
+#: priv/static/app.js
+msgid "🏁 Move the map to put the pin where you're going"
+msgstr "🏁 Galawin ang mapa para mailagay ang pin kung saan ka pupunta"
+
+#: priv/static/app.js
+msgid "🏁 Pick on the map"
+msgstr "🏁 Pumili sa mapa"
+
+#: priv/static/app.js
+msgid "🏁 Picked on the map — change"
+msgstr "🏁 Napili sa mapa — palitan"
+
+#: priv/static/app.js
+msgid "🏁 Set destination here"
+msgstr "🏁 Dito ang destinasyon"
+
+#: priv/static/distance.js
+msgid "🏁 The destination is close by"
+msgstr "🏁 Malapit lang ang destinasyon"
+
 #: priv/static/app.js
 msgid "💬 Chat"
 msgstr "💬 Chat"
@@ -1426,13 +1574,29 @@ msgstr "💬 Chat"
 msgid "💬 Chat ({count})"
 msgstr "💬 Chat ({count})"
 
+#: priv/static/app.js
+msgid "💬 Text"
+msgstr "💬 Mag-text"
+
+#: priv/static/app.js
+msgid "📋 Requests ({count})"
+msgstr "📋 Mga hiling ({count})"
+
 #: priv/static/sendfilter.js
 msgid "📍 Allow location when your browser asks — Hood Ride needs it {why}"
 msgstr "📍 Payagan ang lokasyon kapag nagtanong ang browser mo — kailangan ito ng Hood Ride {why}"
 
+#: priv/static/app.js
+msgid "📍 Current location — change"
+msgstr "📍 Kasalukuyang lokasyon — palitan"
+
 #: priv/static/app.js, priv/static/locator.js, priv/static/sendfilter.js
 msgid "📍 Finding your location…"
 msgstr "📍 Hinahanap ang lokasyon mo…"
+
+#: priv/static/sendfilter.js
+msgid "📍 Hood Ride can't get your location — {why}: {device}. Still not working? Allow Hood Ride: {steps}"
+msgstr "📍 Hindi makuha ng Hood Ride ang lokasyon mo — {why}: {device}. Hindi pa rin gumagana? Payagan ang Hood Ride: {steps}"
 
 #: priv/static/sendfilter.js
 msgid "📍 Location is blocked for Hood Ride — allow it {why}: {steps}"
@@ -1455,8 +1619,24 @@ msgid "📍 Move pin"
 msgstr "📍 Ilipat ang pin"
 
 #: priv/static/app.js
+msgid "📍 Move the map to put the pin on your pickup"
+msgstr "📍 Galawin ang mapa para mailagay ang pin sa sunduan"
+
+#: priv/static/app.js
+msgid "📍 Picked on the map — change"
+msgstr "📍 Napili sa mapa — palitan"
+
+#: priv/static/app.js
 msgid "📍 Pin removed — your driver will come to you"
 msgstr "📍 Inalis ang pin — pupuntahan ka ng driver mo"
+
+#: priv/static/app.js
+msgid "📍 Pinned place · {when}"
+msgstr "📍 Naka-pin na lugar · {when}"
+
+#: priv/static/app.js
+msgid "📍 Set pickup here"
+msgstr "📍 Dito ang sunduan"
 
 #: priv/static/locator.js
 msgid "📍 Share your location"
@@ -1495,8 +1675,28 @@ msgid "🟢 You're online · nobody nearby yet"
 msgstr "🟢 Online ka na · wala pang malapit"
 
 #: priv/static/app.js
+msgid "🧭 Navigate"
+msgstr "🧭 Mag-navigate"
+
+#: priv/static/app.js
+msgid "🧭 Navigate to destination"
+msgstr "🧭 Mag-navigate sa destinasyon"
+
+#: priv/static/app.js
+msgid "🧭 Open in maps"
+msgstr "🧭 Buksan sa mapa"
+
+#: priv/static/app.js
+msgid "🧭 Searching the address {name} typed"
+msgstr "🧭 Hinahanap ang address na tinype ni {name}"
+
+#: priv/static/app.js
 msgid "🧭 Waiting for {name}'s exact location — or ask them to set a 📍 meeting spot"
 msgstr "🧭 Hinihintay ang eksaktong lokasyon ni {name} — o hilingin sa kanya na magtakda ng 📍 tagpuan"
+
+#: priv/static/app.js
+msgid "🧭 Where {name} was when they sent the request"
+msgstr "🧭 Kung nasaan si {name} nang ipadala ang request"
 
 #: priv/static/ridepos.js
 msgid "🧭 {name} was last seen there over an hour ago"

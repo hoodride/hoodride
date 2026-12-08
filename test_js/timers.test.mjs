@@ -27,6 +27,7 @@ const VENDOR = /^(i18n-|maplibre|phoenix\.min|h3-js|bowser)|\.min\./;
 const TIMERS = [
   ["app.js", "setTimer: (f, ms) => setTimeout(f, ms),", "clearTimer", "plumbing", "the timers of the module it's handed to"],
   ["app.js", "bannerTimer = setTimeout(() => {", "bannerTimer = null;", "local", "a banner's time on screen"],
+  ["app.js", "requestsTimer = setInterval(() => requestsSheetOpen() && renderRequests(), 30000);", "}", "local", "the Requests list's \"5m\" ages, while it's open"],
   ["app.js", "setTimeout(r, 5000)", "} else {", "local", "sign-in's message stays a moment"],
   ["app.js", "setTimeout(r, 2000)", "}", "local", "sign-in's message stays a moment"],
   ["app.js", "setTimeout(() => {", "img.isConnected && img.src === fallback", "jittered", "HoodAvatarRetry.retryDelay"],
@@ -36,6 +37,8 @@ const TIMERS = [
   ["app.js", "reloadRetry = setTimeout(softReload, HoodSync.reconnectBackoff", "return;", "jittered", "reconnectBackoff"],
   ["app.js", 'if (reason === "busy") return void setTimeout(again', "again();", "jittered", "retry_ms"],
   ["app.js", "arrivedTimer = setTimeout(() => {", 'state.ride.status === "arrived"', "local", "the arrived banner"],
+  ["app.js", "toastTimer = setTimeout(() => $(\"toast\").classList.add(\"hidden\"), 2000);", "}", "local", "a copy's word, 2 s on screen"],
+  ["app.js", "reqFixWait = setTimeout(() => {", "reqFixWait = null;", "local", "the request form's \"Still finding where you are\" after 15 s waiting for a live reading"],
   // (a loop: its sends — pushDriverUpdate, pushRidePos — go out only when
   // HoodSendFilter says so: a new spot, or a jittered heartbeat)
   ["app.js", "setInterval(tick, 1500);", "refreshControls();", "jittered", "pushDriverUpdate", "tick"],
@@ -62,6 +65,7 @@ const TIMERS = [
   ["app.js", "handPingTimer = setTimeout(() => {", "", "demo", "a pretend driver pings"],
   ["app.js", "demandTimer = setTimeout(() => {", "", "demo", "pretend riders"],
   ["app.js", "requestTimer = setTimeout(() => {", "", "demo", "a pretend request"],
+  ["app.js", "setTimeout(() => {", "if (chats.has(rider) && rider.pending && !(state.ride && state.ride.peer === rider)) receiveMsg(rider, text);", "demo", "a pretend rider's message after her request's banner, while it still waits (rounds U4/W2/X2)"],
   ["app.js", "setInterval(() => forgetUnusedPeers(), PEER_QUIET_MS / 2);", "", "local", "forgets people no longer in use"],
   ["app.js", "return void setTimeout(() => settle(i + 1)", "", "jittered", "HoodSync.jittered"],
   ["loadcheck.js", "wait: (ms) => new Promise((r) => setTimeout(r, ms)),", "", "plumbing", "the page's reloads (at most 2, counted)"],

@@ -152,6 +152,156 @@ defmodule Hoodride.DeployRollbackTest do
       assert {_, code} = sh(ctx, ["prune", "0"])
       assert code != 0
     end
+
+    # (owner, 2026-12-06 — the privacy page: "we keep a copy of its database
+    # for up to 14 days"; Slack's backups: 14 days) by AGE too, not only by
+    # count: with no deploy for months, the newest copies stayed for months —
+    # accounts deleted meanwhile in them. Run daily by a timer (setup.sh) and
+    # at each deploy. The release name is when the copy was made (UTC)
+    test "prune-old removes every copy older than N days — finished or not", ctx do
+      File.write!(db(ctx), "x")
+
+      for t <- ["20261101-120000", "20261120-120000", "20261122-120001"],
+          do: assert({_, 0} = sh(ctx, ["snapshot", t]))
+
+      # a half-made copy (no "complete" list) of an old failed deploy
+      File.mkdir_p!(Path.join(ctx.copies, "20261102-000000"))
+
+      now = [{"HOODRIDE_NOW", "20261206-120000"}]
+      assert {_, 0} = sh(ctx, ["prune-old", "14"], now)
+      # 14 days before 2026-12-06 12:00 is 2026-11-22 12:00: older ones go
+      assert Enum.sort(File.ls!(ctx.copies)) == ["20261122-120001"]
+
+      assert {_, code} = sh(ctx, ["prune-old", "0"], now)
+      assert code != 0
+      assert {_, code} = sh(ctx, ["prune-old", "x"], now)
+      assert code != 0
+    end
+
+    test "prune-old with no copies yet: nothing to do", ctx do
+      assert {_, 0} = sh(ctx, ["prune-old", "14"])
+    end
+
+    # (round 11 — two reviewers) the folder EXISTS but holds no copy (every
+    # one aged out, or only something else): "found nothing" failed the
+    # script — the daily timer shown failed every day until the next deploy
+    test "every copy aged out — or none but other names: still fine, both prunes", ctx do
+      File.mkdir_p!(ctx.copies)
+      now = [{"HOODRIDE_NOW", "20261206-120000"}]
+      assert {_, 0} = sh(ctx, ["prune-old", "13"], now)
+      assert {_, 0} = sh(ctx, ["prune", "3"])
+
+      File.mkdir_p!(Path.join(ctx.copies, "notatag"))
+      assert {_, 0} = sh(ctx, ["prune-old", "13"], now)
+      assert {_, 0} = sh(ctx, ["prune", "3"])
+      assert File.ls!(ctx.copies) == ["notatag"]
+    end
+
+    # (round 12) the line is exactly D days, to the second: the copies above
+    # sat 1 s inside it and 2 DAYS outside — "older than D + 1 days" or
+    # "compare dates only" passed (a reviewer's mutants), copies living to 15
+    test "prune-old: the line is exactly D days, to the second", ctx do
+      for t <- ["20261123-115959", "20261123-120000", "20261123-120001"],
+          do: File.mkdir_p!(Path.join(ctx.copies, t))
+
+      # (a zone far from UTC: the line must not move with the machine's —
+      # round 13. A POSIX zone, not a name: Git Bash has no zone files and
+      # quietly took "America/Chicago" for UTC, testing nothing — round 14;
+      # so it's checked to have taken effect. The locale: a non-byte one,
+      # for good measure — fixed-shape names sort alike either way)
+      zone = {"TZ", "CST6CDT"}
+
+      assert {"0600
+", 0} =
+               System.cmd("bash", ["-c", "date -d '2026-12-06 12:00:00 UTC' +%H%M"], env: [zone])
+
+      env = [{"HOODRIDE_NOW", "20261206-120000"}, zone, {"LC_ALL", "en_US.UTF-8"}]
+
+      assert {out, 0} = sh(ctx, ["prune-old", "13"], env)
+      # 13 days + 1 s old goes (and says so); exactly 13 days, or less, stays
+      assert Enum.sort(File.ls!(ctx.copies)) == ["20261123-120000", "20261123-120001"]
+      assert out =~ "removed database copy 20261123-115959"
+    end
+
+    # (round 12) a day count `date` can't hold made a negative year, and the
+    # compare then removed a NEW copy (a reviewer, 99999999): at most 4 digits
+    test "prune-old refuses a day count too big for a date", ctx do
+      File.mkdir_p!(Path.join(ctx.copies, "20271231-000000"))
+      # (the smallest count that makes one: 6 digits — round 13)
+      assert {_, code} = sh(ctx, ["prune-old", "999999"], [{"HOODRIDE_NOW", "20261206-120000"}])
+      assert code != 0
+      assert File.ls!(ctx.copies) == ["20271231-000000"]
+    end
+
+    # (round 11) the page says "up to 14 days": a copy removed once older than
+    # N days, by a run once a day, lives at most N + 1 days — so N is 13, the
+    # run on time: no random delay on top, and to the second (round 12:
+    # systemd's default lets a timer start up to a minute late, at a spot that
+    # moves with each boot). Each deploy prunes alike. (Server off at
+    # midnight: the missed run comes at boot — later by that long; docs)
+    test "no copy outlives the privacy page's 14 days: older than 13, daily, on time" do
+      service = File.read!("deploy/hoodride-copies-prune.service")
+      timer = File.read!("deploy/hoodride-copies-prune.timer")
+
+      [_, n] =
+        Regex.run(~r/^ExecStart=\/usr\/local\/sbin\/hoodride-db-copy prune-old (\d+)$/m, service)
+
+      assert timer =~ ~r/^OnCalendar=daily$/m
+      assert timer =~ ~r/^AccuracySec=1s$/m
+      refute timer =~ "RandomizedDelaySec"
+      assert String.to_integer(n) + 1 <= 14
+      assert File.read!("priv/static/privacy.html") =~ "for up to 14 days"
+
+      assert File.read!("deploy/deploy.sh") =~
+               ~r/^sudo \/usr\/local\/sbin\/hoodride-db-copy prune-old #{n}$/m
+    end
+
+    # (lines anchored — round 12: a commented-out line passed)
+    test "the daily timer: installed and started by setup.sh, missed days run at boot" do
+      timer = File.read!("deploy/hoodride-copies-prune.timer")
+      setup = File.read!("deploy/setup.sh")
+
+      assert timer =~ ~r/^Persistent=true$/m
+      assert setup =~ ~r/^install -m 0644 "\$HERE\/hoodride-copies-prune\.service" /m
+      assert setup =~ ~r/^install -m 0644 "\$HERE\/hoodride-copies-prune\.timer" /m
+      assert setup =~ ~r/^systemctl enable --now hoodride-copies-prune\.timer/m
+    end
+
+    # (round 11) a server set up before the timer existed: deploy.sh says so
+    # and stops, else the copies went only at deploys and the page's 14 days
+    # broke between them. Its own check lines RUN, systemctl a stand-in that
+    # answers only the exact question (round 12: a check asking about the
+    # .service — "static", exit 0 — let a deploy run with the timer off).
+    # FIRST of the checks (round 12: setup.sh installs the helpers too — one
+    # run, not two bounces), so before anything is fetched or built
+    test "deploy.sh stops until the daily timer is on, saying how — first" do
+      deploy = File.read!("deploy/deploy.sh")
+      [check] = Regex.run(~r/^if ! systemctl is-enabled.*?^fi$/ms, deploy)
+
+      {at, _} = :binary.match(deploy, check)
+      {helpers, _} = :binary.match(deploy, "for pair in db_copy.sh")
+      {fetch, _} = :binary.match(deploy, "mix deps.get")
+      assert at < helpers and at < fetch
+
+      run = fn enabled ->
+        fake = """
+        systemctl() {
+          [ "$*" = "is-enabled --quiet hoodride-copies-prune.timer" ] || return 0
+          return #{if enabled, do: 0, else: 1}
+        }
+        """
+
+        System.cmd("bash", ["-c", fake <> check <> "\necho went-on\n"], stderr_to_stdout: true)
+      end
+
+      assert {out, 1} = run.(false)
+      assert out =~ "isn't on"
+      assert out =~ "deploy/setup.sh"
+      refute out =~ "went-on"
+
+      assert {out, 0} = run.(true)
+      assert out =~ "went-on"
+    end
   end
 
   # switch.sh RUN for real (its own bash, the real db_copy.sh): only the
@@ -397,7 +547,11 @@ defmodule Hoodride.DeployRollbackTest do
       [_, after_switch] = String.split(after_build, ~s(switch.sh" "$NEW"), parts: 2)
       assert after_switch =~ "cloudflare_check.sh"
       assert after_switch =~ "sudo /usr/local/sbin/hoodride-db-copy prune 3"
-      refute d =~ "systemctl", "deploy.sh itself never stops or starts the app (switch.sh does)"
+      # (its one systemctl only asks whether the copies timer is on — round 11)
+      refute d =~ ~r/systemctl (start|stop|restart|reload|kill)|hoodride\.service/,
+             "deploy.sh itself never stops or starts the app (switch.sh does)"
+
+      assert [_] = Regex.scan(~r/systemctl/, d)
       assert d =~ "set -euo pipefail"
     end
   end

@@ -30,6 +30,10 @@
 
   // how long the browser gets to say whether location is allowed
   const PERMISSION_WAIT_MS = 2000;
+  // iPhone/iPad: a reading older than this by its own time is a remembered
+  // one (Apple's own sample throws away events over 15 s old:
+  // https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/LocationAwarenessPG/CoreLocation/CoreLocation.html)
+  const APPLE_FRESH_MS = 15_000;
 
   function create({
     geolocation,
@@ -38,6 +42,9 @@
     h3,
     rules,
     platform,
+    // iPhone/iPad: Core Location's remembered readings (onFix) — an iPad
+    // says it's a Mac, so app.js tells (device.js's touchscreen test)
+    appleLocation = platform === "ios",
     browser = null,
     standalone,
     app,
@@ -60,6 +67,13 @@
       // "blocked" said for what needs location now (a shift, a ride): once
       // each, not once ever — an earlier ◎ doesn't tell a rider about a ride
       toldBlocked: false,
+      // the browser's check right after a "denied" (recheckDenied)
+      deniedPerm: null,
+      rechecking: false,
+      // the newest reading's own time; readings up to this are remembered
+      // ones once the page hid, on a phone (onFix)
+      lastStamp: null,
+      staleUpTo: null,
     };
     // taps waiting for a good reading: they complete by themselves
     const pending = { online: false, hand: false };
@@ -123,11 +137,31 @@
       // a reading means location is allowed: the Share button has done its job
       app.hideShare();
       app.onReading(pos, { first, centre });
+      // a REMEMBERED reading handed back — not where you are now; it still
+      // moves the dot. iPhone/iPad: Apple — Core Location "sometimes
+      // returns cached events … check the timestamp", its sample throwing
+      // away events over 15 s old; WebKit passes CLLocation's own time, the
+      // phone's clock, as Date.now is (round AZ2 review, 2026-12-07: a
+      // form opened after unlocking sent home as her pickup). Android: one
+      // no newer than the last before the page hid (round AY). No time
+      // given: taken as before
+      const stamp = typeof fix.timestamp === "number" ? fix.timestamp : null;
+      const remembered =
+        stamp !== null &&
+        (appleLocation ? now() - stamp > APPLE_FRESH_MS : s.staleUpTo !== null && stamp <= s.staleUpTo);
+      if (stamp !== null && (s.lastStamp === null || stamp > s.lastStamp)) s.lastStamp = stamp;
+      const live = complete && !remembered;
       if (quality === "good") {
         s.trusted = true;
-        s.goodAt = now();
-        app.onGood(pos);
-        if (complete) completePending();
+        // (live: the watch's own readings only — a one-time lookup may hand
+        // back one up to 60 s old, and arriving after the watch started it
+        // passed as live: round AR1/AR4 review, 2026-12-07)
+        if (live) s.goodAt = now();
+        // (…nor, once the watch has answered, replace where you are: a
+        // lookup's may be remembered — the request's exact pickup is the
+        // watch's: round AU2 review, 2026-12-07)
+        if (live || (!remembered && !liveFix())) app.onGood(pos);
+        if (live) completePending();
       }
       app.redrawBanner();
       app.refresh();
@@ -148,6 +182,13 @@
         pending.online = pending.hand = false;
         if (needed()) s.toldBlocked = true;
         app.message(message({ status: "denied", context: ctx }));
+        // what the browser's check says now: if it later turns "allowed",
+        // the phone's Location was switched back on (recheckDenied)
+        s.deniedPerm = null;
+        permission().then((p) => {
+          s.permission = p;
+          if (s.status === "denied") s.deniedPerm = p;
+        });
       } else if (err.code === 2) {
         // location off for the whole device, or no signal at all
         s.status = "unavailable";
@@ -189,6 +230,11 @@
             app.message(message({ status: "searching", quality: "approximate", context: ctx }));
         },
         (e) => {
+          // (the request form's check, "no signal yet" (code 2): nothing said
+          // — its live GPS keeps searching and its Send waits, saying so; a
+          // "Location is off on this device" banner was false indoors:
+          // round AU4 review, 2026-12-07)
+          if (ctx === "request" && e.code === 2) return;
           if (!quiet) onError(e, ctx);
           // the ◎ tap's OWN request failed (refused, timed out, location off): the
           // tap is over — a reading coming later (✋ up, going online, a
@@ -203,7 +249,7 @@
 
     function needed() {
       const a = app.state();
-      return rules.gpsNeeded({ mode: a.mode, online: a.online, ride: a.ride, pending });
+      return rules.gpsNeeded({ mode: a.mode, online: a.online, ride: a.ride, pending, form: !!a.reqGps });
     }
 
     // keep the live watch running exactly while something needs it. NOT a
@@ -238,6 +284,8 @@
       if (perm === "granted" || perm === "unknown") startWatch();
       else if (perm === "denied") {
         s.status = "denied";
+        // (the check's own "denied" counts too: recheckDenied — round AW)
+        s.deniedPerm = "denied";
         tellBlocked();
       } else {
         if (resume) startWatch();
@@ -256,6 +304,28 @@
       if (s.toldBlocked) return;
       s.toldBlocked = true;
       app.message(message({ status: "denied", context: context() }));
+    }
+
+    // after "denied" while something needs GPS: Android Chrome says it also
+    // when the PHONE's Location is off — its check "ask"/"blocked" until
+    // the switch is back on (from the swipe-down panel: the page never
+    // hides, so onVisible doesn't run). Once the check turns "allowed",
+    // GPS starts again by itself. Not when it said "allowed" all along
+    // (iPhone's Safari Websites: Never) — that would only fail again.
+    // (round AV4 review, 2026-12-07)
+    async function recheckDenied() {
+      if (s.status !== "denied" || s.rechecking || !needed()) return;
+      if (s.deniedPerm !== "prompt" && s.deniedPerm !== "denied") return;
+      s.rechecking = true;
+      const p = await permission();
+      s.rechecking = false;
+      s.permission = p;
+      if (p !== "granted" || s.status !== "denied") return;
+      s.deniedPerm = null;
+      s.status = s.watchId !== null ? "watching" : "idle";
+      s.toldBlocked = false;
+      await reconcile();
+      app.refresh();
     }
 
     function completePending() {
@@ -322,6 +392,12 @@
       },
       // at "Request ride": checks location on the tap, never holds it up
       requestCheck: () => locateOnce("request"),
+      // a tap that needs a live reading now (the request form's Send): GPS
+      // on, the browser asking if it must — as GO ONLINE (round AR2, 2026-12-07)
+      watchFromTap() {
+        if (s.status === "denied" || s.status === "unavailable") s.status = s.watchId !== null ? "watching" : "idle";
+        startWatch();
+      },
       // a fresh ask INSIDE the tap: a watch started at page load may sit
       // unanswered where a browser holds its question for a tap
       shareTapped() {
@@ -342,12 +418,28 @@
       // leaving the app while location is blocked: likely off to Settings
       onHidden() {
         s.reloadOnReturn = s.status === "denied";
+        // (the watch itself stays: the browsers pause it while hidden and
+        // resume it on return — WebKit's GeolocationController ("Toggle GPS
+        // based on page visibility"), Chromium's visibility observer, Firefox
+        // keeps it. A fresh one asked for on return made Firefox Android ask
+        // again (its allow without "Remember decision" is cleared): not done —
+        // owner, 2026-12-07, round BB)
+        // a hidden page gets no readings (browsers pause the watch): the
+        // last one stops being "where you are now" — a new one after the
+        // return is live again (round AX2 review, 2026-12-07: Send sent a
+        // spot 500 m back as her exact pickup)
+        if (s.watchId !== null) {
+          s.watchStartedAt = now() + 1;
+          // (Android: a computer that hasn't moved may only hand back the
+          // one it has, and it's true; iPhone/iPad: Apple's 15 s, onFix)
+          if (platform === "android" && !appleLocation) s.staleUpTo = s.lastStamp;
+        }
       },
       // coming back to the app: if location was blocked/off and is
       // allowed now, it just works — a quiet retry, never a prompt.
       // Back from a trip away after "blocked": the browser keeps its "no"
       // for the open page even once Settings allow it (owner's iPhone,
-      // 2026-10-29) — reload once, unless a message is half-typed.
+      // 2026-10-29) — reload once, unless something typed would go with it.
       async onVisible() {
         if (s.reloadOnReturn) {
           s.reloadOnReturn = false;
@@ -360,6 +452,7 @@
       },
       // every app tick: keep a waiting tap's banner current (5 s / 15 s)
       tick() {
+        recheckDenied();
         if (!pending.online && !pending.hand) return;
         notePermission();
         app.redrawBanner();
@@ -383,6 +476,22 @@
       },
       get status() {
         return s.status;
+      },
+      // the latest reading's quality: "good" | "approximate" | … | null
+      get quality() {
+        return s.quality;
+      },
+      // only rough readings (Precise Location off / Android "Approximate"):
+      // what to change, for a screen that waits on a good one — else null
+      // (round BD4/BC2 review, 2026-12-07: the request form said "try
+      // again", which could never work)
+      approximateMessage(context) {
+        return s.quality === "approximate" ? message({ status: "searching", quality: "approximate", waitedMs: 0, context }) : null;
+      },
+      // the browser's own answer, as last read: "denied" is a real block; a
+      // code 1 with "prompt" is a question only dismissed (round AU2)
+      get permission() {
+        return s.permission;
       },
     };
   }

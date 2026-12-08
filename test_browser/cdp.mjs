@@ -653,7 +653,21 @@ function page(cdp, sessionId, name, browserContextId) {
     id: () => p.eval("state.realUser.id"),
     // (an icon picture reads as its emoji — app.mjs SHOWN)
     banner: () => p.eval(`(() => { const b = document.getElementById("banner"); return b.classList.contains("hidden") ? "" : [...b.childNodes].map((n) => n.nodeType === 3 ? n.textContent : n.dataset && n.dataset.emoji ? n.dataset.emoji + " " : "").join(""); })()`),
-    click: (id) => p.eval(`document.getElementById(${JSON.stringify(id)}).click(), true`),
+    // (Request ride opens the request's form — owner, 2026-12-04: for every
+    // journey but those testing the form (p.formByHand), it's filled with a
+    // destination and sent at once, as the old one-tap request was)
+    click: async (id) => {
+      await p.eval(`document.getElementById(${JSON.stringify(id)}).click(), true`);
+      if (id === "btn-ride-action" && !p.formByHand)
+        await p.eval(`(() => {
+          const form = document.getElementById("req-sheet");
+          if (!form || form.classList.contains("hidden")) return true;
+          document.getElementById("req-dest-text").value = "BT destination";
+          form.requestSubmit();
+          return true;
+        })()`);
+      return true;
+    },
     // a real mouse click at a point on the page (e.g. on the map)
     // a real mouse drag from one point to another (as a finger drags the map)
     // a finger put down (no move yet) — and lifted, later, by release()
@@ -678,7 +692,12 @@ function page(cdp, sessionId, name, browserContextId) {
     // suit Escape and Enter only: a letter needs its code — "KeyA" — and
     // keyCode passed)
     async key(key, code = key, keyCode = { Escape: 27, Enter: 13 }[key] || 0) {
-      for (const type of ["keyDown", "keyUp"]) await send("Input.dispatchKeyEvent", { type, key, code, windowsVirtualKeyCode: keyCode });
+      // (Enter as a real keyboard sends it: with its "\r" — what makes a form
+      // submit implicitly, as a phone's Go/Return does; without it, nothing
+      // did: requestdetails, 2026-12-05)
+      const text = key === "Enter" ? "\r" : undefined;
+      await send("Input.dispatchKeyEvent", { type: "keyDown", key, code, windowsVirtualKeyCode: keyCode, ...(text ? { text, unmodifiedText: text } : {}) });
+      await send("Input.dispatchKeyEvent", { type: "keyUp", key, code, windowsVirtualKeyCode: keyCode });
     },
     // the cookies the browser itself keeps for this page (its own store:
     // name, value, expires in seconds since 1970, session, secure…)

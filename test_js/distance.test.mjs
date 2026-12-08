@@ -154,3 +154,33 @@ test("a browser without Intl.Locale: miles (never a crash)", () => {
   }
   assert.equal(D.unitOf(["de-DE"]), "km", "back: the real rule");
 });
+
+// (review round 4, 2026-12-04) a pickup the rider PICKED on the map is a
+// place, not where they were: no age ("· 20 min ago" read as "they were
+// there 20 min ago"), and it's what the driver measures to — before an
+// older or newer sighting of them on the map
+test("a picked place: no age, and it's the target", () => {
+  const place = { lat: 5, lng: 0, ageAtRx: 0, rxAt: 0, place: true };
+  const lastSeen = { lat: 6, lng: 0, at: 1_000_000 };
+  assert.deepEqual(D.target({ shared: place, now: 1_200_000 }), { lat: 5, lng: 0, ageMs: null });
+  assert.deepEqual(D.target({ shared: place, lastSeen, now: 1_200_000 }), { lat: 5, lng: 0, ageMs: null });
+  // (round Z2 review, owner 2026-12-06) before her ✋ on his map too: the
+  // driver's number is to where he'd pick her up — one number, whether
+  // her ✋ is in his view or not (it jumped between the two)
+  assert.deepEqual(D.target({ mapPos: { lat: 2, lng: 0 }, shared: place, now: 0 }), { lat: 5, lng: 0, ageMs: null });
+  // no picked place (her own block, or "where you are"): her ✋ on the map
+  // still comes first
+  const own = { lat: 7, lng: 0, ageAtRx: 0, rxAt: 0 };
+  assert.deepEqual(D.target({ mapPos: { lat: 2, lng: 0 }, shared: own, now: 0 }), { lat: 2, lng: 0, ageMs: null });
+  // in a ride, the partner's exact position over all
+  assert.deepEqual(D.target({ ridePos: { lat: 1, lng: 0 }, mapPos: { lat: 2, lng: 0 }, shared: place, now: 0 }), { lat: 1, lng: 0, ageMs: null });
+});
+
+// (round N4 review, 2026-12-05) a request's trip length: a short one read
+// "🏁 About nearby to the destination" — its own line instead
+test("to the destination: about a distance, or close by — never 'about nearby'", () => {
+  assert.equal(D.toDestination(0, "mi"), "🏁 The destination is close by");
+  assert.equal(D.toDestination(100, "km"), "🏁 The destination is close by");
+  assert.equal(D.toDestination(5000, "mi"), "🏁 About 4.0 mi to the destination");
+  assert.equal(D.toDestination(5000, "km"), "🏁 About 6.5 km to the destination");
+});

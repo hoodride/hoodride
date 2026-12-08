@@ -10,12 +10,20 @@ msgid "(request withdrawn)"
 msgstr "(demande retirée)"
 
 #: priv/static/app.js
+msgid "1 bag of laundry"
+msgstr "1 sac de linge"
+
+#: priv/static/app.js
 msgid "Accept ride"
 msgstr "Accepter le trajet"
 
 #: priv/static/app.js
 msgid "Accepting the ride…"
 msgstr "Acceptation du trajet…"
+
+#: priv/static/app.js
+msgid "Accepting {name}'s ride…"
+msgstr "Acceptation de la course de {name}…"
 
 #: priv/static/app.js
 msgid "Accepting…"
@@ -42,8 +50,32 @@ msgid "Add your phone number?"
 msgstr "Ajouter votre numéro de téléphone ?"
 
 #: priv/static/app.js
+msgid "Address (needed)"
+msgstr "Adresse (nécessaire)"
+
+#: priv/static/app.js
+msgid "Address (optional)"
+msgstr "Adresse (facultative)"
+
+#: priv/static/app.js
 msgid "Already added"
 msgstr "Déjà ajouté"
+
+#: priv/static/index.html
+msgid "Amount (optional)"
+msgstr "Montant (facultatif)"
+
+#: priv/static/app.js
+msgid "Amount: a number, like 10 or 7.50"
+msgstr "Montant : un nombre, comme 10 ou 7,50"
+
+#: priv/static/app.js
+msgid "Amount: at most {max}"
+msgstr "Montant : {max} au maximum"
+
+#: priv/static/app.js
+msgid "Ask {name} for a ride"
+msgstr "Demander un trajet à {name}"
 
 #: priv/static/app.js
 msgid "Asked the first time you navigate"
@@ -56,6 +88,10 @@ msgstr "Au moins {min} caractères"
 #: priv/static/index.html
 msgid "Back"
 msgstr "Retour"
+
+#: priv/static/index.html
+msgid "Back to the request"
+msgstr "Retour à la demande"
 
 #: priv/static/index.html
 msgid "Before you start"
@@ -366,6 +402,10 @@ msgstr "Supprimer votre compte ?"
 msgid "Demo"
 msgstr "Démo"
 
+#: priv/static/app.js, priv/static/index.html
+msgid "Destination"
+msgstr "Destination"
+
 #: priv/static/app.js
 msgid "Draft"
 msgstr "Brouillon"
@@ -405,6 +445,10 @@ msgstr "Terminez d'abord votre trajet en cours"
 #: priv/static/app.js
 msgid "Free"
 msgstr "Gratuit"
+
+#: priv/static/app.js
+msgid "Free ride"
+msgstr "Trajet gratuit"
 
 #: priv/static/app.js
 msgid "GO OFFLINE"
@@ -497,8 +541,16 @@ msgid "Language"
 msgstr "Langue"
 
 #: priv/static/app.js
+msgid "Laundromat on 3rd"
+msgstr "La laverie de la 3e rue"
+
+#: priv/static/app.js
 msgid "Leave demo"
 msgstr "Quitter la démo"
+
+#: priv/static/index.html
+msgid "Leave empty to ask for a free ride."
+msgstr "Laissez vide pour demander un trajet gratuit."
 
 #: priv/static/app.js
 msgid "Loading older chats…"
@@ -531,6 +583,10 @@ msgstr "Repère sur la carte"
 #: priv/static/index.html
 msgid "Meet here"
 msgstr "Se retrouver ici"
+
+#: priv/static/index.html
+msgid "Meeting somewhere else? Pick it on the map so the driver goes there."
+msgstr "Vous vous retrouvez ailleurs ? Choisissez l'endroit sur la carte pour que le conducteur y aille."
 
 #: priv/static/index.html
 msgid "Message"
@@ -601,6 +657,10 @@ msgid "No phone number"
 msgstr "Pas de numéro de téléphone"
 
 #: priv/static/app.js
+msgid "No ride requests waiting"
+msgstr "Aucune demande de course en attente"
+
+#: priv/static/app.js
 msgid "No trips yet"
 msgstr "Aucun trajet pour l'instant"
 
@@ -615,6 +675,10 @@ msgstr "Non ajouté"
 #: priv/static/app.js
 msgid "Not available"
 msgstr "Non disponible"
+
+#: priv/static/index.html
+msgid "Note (optional)"
+msgstr "Note (facultatif)"
 
 #: priv/static/index.html
 msgid "Open directions in"
@@ -658,6 +722,10 @@ msgstr "Prise en charge de {name} · touchez 🧭 pour naviguer"
 #: priv/static/app.js
 msgid "Picking up {name} · {seen} · tap 🧭 to navigate"
 msgstr "Prise en charge de {name} · {seen} · touchez 🧭 pour naviguer"
+
+#: priv/static/app.js, priv/static/index.html
+msgid "Pickup"
+msgstr "Prise en charge"
 
 #: priv/static/index.html
 msgid "Please read and agree to our {terms} and {privacy}."
@@ -704,6 +772,10 @@ msgid "Remove my number"
 msgstr "Supprimer mon numéro"
 
 #: priv/static/index.html
+msgid "Remove the pin"
+msgstr "Retirer l'épingle"
+
+#: priv/static/index.html
 msgid "Removing it later stops it being sent on new rides; people you've already ridden with keep it."
 msgstr "Le retirer plus tard empêche son envoi lors des nouveaux trajets ; les personnes avec qui vous avez déjà voyagé le gardent."
 
@@ -716,8 +788,8 @@ msgid "Request declined"
 msgstr "Demande refusée"
 
 #: priv/static/app.js
-msgid "Request expired — ask again or try another driver"
-msgstr "Demande expirée. Redemandez ou essayez un autre conducteur"
+msgid "Request ended"
+msgstr "Demande terminée"
 
 #: priv/static/app.js, priv/static/index.html
 msgid "Request ride"
@@ -735,9 +807,17 @@ msgstr "Demande de votre trajet…"
 msgid "Requesting…"
 msgstr "Envoi de la demande…"
 
+#: priv/static/index.html
+msgid "Requests"
+msgstr "Demandes"
+
 #: priv/static/app.js
 msgid "Ride ended"
 msgstr "Trajet terminé"
+
+#: priv/static/index.html
+msgid "Ride requests"
+msgstr "Demandes de course"
 
 #: priv/static/app.js
 msgid "Ride with {name}"
@@ -771,6 +851,10 @@ msgstr "Les passagers qui oublient quelque chose dans votre voiture pourront vou
 msgid "Rides from your neighborhood"
 msgstr "Des trajets entre voisins"
 
+#: priv/static/app.js
+msgid "Riverside Mall"
+msgstr "Centre commercial du fleuve"
+
 #: priv/static/sendfilter.js
 msgid "Safari Websites (or your browser's name, if you don't use Safari)"
 msgstr "Sites Safari (ou le nom de votre navigateur si vous n'utilisez pas Safari)"
@@ -794,6 +878,14 @@ msgstr "Rechercher une langue"
 #: priv/static/index.html
 msgid "Send"
 msgstr "Envoyer"
+
+#: priv/static/index.html
+msgid "Send request"
+msgstr "Envoyer la demande"
+
+#: priv/static/app.js
+msgid "Set where to pick you up — tap 📍 and pick it on the map"
+msgstr "Indiquez où venir vous chercher — touchez 📍 et choisissez sur la carte"
 
 #: priv/static/index.html
 msgid "Settings"
@@ -854,6 +946,10 @@ msgid "Source code on GitHub"
 msgstr "Code source sur GitHub"
 
 #: priv/static/app.js
+msgid "Still finding where you are — try again in a moment, or tap 📍 and pick it on the map"
+msgstr "Votre position est encore en cours de recherche — réessayez dans un instant, ou touchez 📍 et choisissez-la sur la carte"
+
+#: priv/static/app.js
 msgid "Tap again to end"
 msgstr "Touchez à nouveau pour terminer"
 
@@ -881,6 +977,14 @@ msgstr "Ce passager ne cherche plus de trajet"
 msgid "That's a different Google account — sign out first to use it"
 msgstr "C'est un autre compte Google. Déconnectez-vous d'abord pour l'utiliser"
 
+#: priv/static/index.html
+msgid "The driver sees the addresses before accepting."
+msgstr "Le conducteur voit les adresses avant d'accepter."
+
+#: priv/static/index.html
+msgid "The driver sees this before accepting. Put addresses in Pickup and Destination."
+msgstr "Le conducteur voit ceci avant d'accepter. Mettez les adresses dans Prise en charge et Destination."
+
 #: priv/static/app.js
 msgid "This browser can't show the map — turn on hardware acceleration in its settings, or try another browser"
 msgstr "Ce navigateur ne peut pas afficher la carte. Activez l'accélération matérielle dans ses paramètres ou essayez un autre navigateur"
@@ -894,8 +998,8 @@ msgid "This page doesn't exist."
 msgstr "Cette page n'existe pas."
 
 #: priv/static/app.js
-msgid "Too late — the request was withdrawn"
-msgstr "Trop tard : la demande a été retirée"
+msgid "Too long — at most {n}"
+msgstr "Trop long — au plus {n}"
 
 #: priv/static/app.js, priv/static/chatlist.js
 msgid "Too long — shorten your message to send"
@@ -904,6 +1008,10 @@ msgstr "Message trop long : raccourcissez votre message pour l'envoyer"
 #: priv/static/app.js
 msgid "Too long — {max} characters at most"
 msgstr "Trop long : {max} caractères au maximum"
+
+#: priv/static/app.js
+msgid "Too many marks stacked on one letter"
+msgstr "Trop de signes empilés sur une lettre"
 
 #: priv/static/index.html
 msgid "Trips"
@@ -916,6 +1024,10 @@ msgstr "Réessayer"
 #: priv/static/index.html
 msgid "Type one, then tap + Add"
 msgstr "Écrivez-en un, puis touchez + Ajouter"
+
+#: priv/static/app.js
+msgid "Type where you're going"
+msgstr "Écrivez où vous allez"
 
 #: priv/static/index.html
 msgid "Type {word} to confirm"
@@ -936,6 +1048,10 @@ msgstr "Débloquer {name} ?"
 #: priv/static/app.js
 msgid "Update available — tap to reload"
 msgstr "Mise à jour disponible. Touchez pour recharger"
+
+#: priv/static/index.html
+msgid "Use current location"
+msgstr "Utiliser la position actuelle"
 
 #: priv/static/app.js
 msgid "Use here"
@@ -1049,7 +1165,7 @@ msgstr "Votre nom et votre photo proviennent de {provider}"
 msgid "Your ride ended"
 msgstr "Ton trajet est terminé"
 
-#: priv/static/rehydrate.js
+#: priv/static/app.js, priv/static/rehydrate.js
 msgid "Your ride request ended — ask again if you still need a ride"
 msgstr "Ta demande de trajet est terminée. Redemande si tu as encore besoin d'un trajet"
 
@@ -1146,8 +1262,8 @@ msgid "omw in a sec 🚗"
 msgstr "Je pars dans une minute 🚗"
 
 #: priv/static/sendfilter.js
-msgid "open the menu › Settings › Sites and downloads › Site permissions › Location"
-msgstr "ouvrez le menu › Paramètres › Sites et téléchargements › Autorisations des sites › Position"
+msgid "open the menu › Settings › Sites and downloads › Site permissions › Location › allow Hood Ride"
+msgstr "ouvrez le menu › Paramètres › Sites et téléchargements › Autorisations des sites › Position › autorisez Hood Ride"
 
 #: priv/static/sendfilter.js
 msgid "open your browser's Settings › Privacy and security › Site settings › Location › allow Hood Ride"
@@ -1158,8 +1274,8 @@ msgid "open {app} › ⋮ › Settings › Site settings › Location › allow 
 msgstr "ouvrez {app} › ⋮ › Paramètres › Paramètres des sites › Position › autorisez Hood Ride"
 
 #: priv/static/sendfilter.js
-msgid "open ⋮ › Settings › Site settings › Location › Ask to allow"
-msgstr "ouvrez ⋮ › Paramètres › Paramètres des sites › Localisation › Demander pour autoriser"
+msgid "open ⋮ › Settings › Site settings › Exceptions › this site › Location › Allowed"
+msgstr "ouvrez ⋮ › Paramètres › Paramètres des sites › Exceptions › ce site › Localisation › Autorisé"
 
 #: priv/static/index.html
 msgid "or go to hoodride.app on your phone"
@@ -1197,6 +1313,10 @@ msgstr "pour conduire"
 msgctxt "why location is needed"
 msgid "to show where you are"
 msgstr "pour indiquer où vous êtes"
+
+#: priv/static/app.js
+msgid "to {place}"
+msgstr "vers {place}"
 
 #: priv/static/sendfilter.js
 msgid "turn on Location (swipe down › Location)"
@@ -1338,6 +1458,10 @@ msgid "{name} isn't in view — zoom in and find their car again"
 msgstr "{name} n'est plus visible. Zoomez et retrouvez sa voiture"
 
 #: priv/static/app.js
+msgid "{name} wants a ride"
+msgstr "{name} veut une course"
+
+#: priv/static/app.js
 msgid "{name}'s gone offline — try another driver"
 msgstr "{name} n'est plus en ligne. Essayez un autre conducteur"
 
@@ -1425,6 +1549,30 @@ msgstr "✋ Quelqu'un à proximité a besoin d'un trajet"
 msgid "✋ needs a ride"
 msgstr "✋ a besoin d'un trajet"
 
+#: priv/static/distance.js
+msgid "🏁 About {distance} to the destination"
+msgstr "🏁 Environ {distance} jusqu'à la destination"
+
+#: priv/static/app.js
+msgid "🏁 Move the map to put the pin where you're going"
+msgstr "🏁 Déplacez la carte pour placer l'épingle sur votre destination"
+
+#: priv/static/app.js
+msgid "🏁 Pick on the map"
+msgstr "🏁 Choisir sur la carte"
+
+#: priv/static/app.js
+msgid "🏁 Picked on the map — change"
+msgstr "🏁 Choisi sur la carte — modifier"
+
+#: priv/static/app.js
+msgid "🏁 Set destination here"
+msgstr "🏁 Destination ici"
+
+#: priv/static/distance.js
+msgid "🏁 The destination is close by"
+msgstr "🏁 La destination est tout près"
+
 #: priv/static/app.js
 msgid "💬 Chat"
 msgstr "💬 Discussion"
@@ -1433,13 +1581,29 @@ msgstr "💬 Discussion"
 msgid "💬 Chat ({count})"
 msgstr "💬 Discussion ({count})"
 
+#: priv/static/app.js
+msgid "💬 Text"
+msgstr "💬 SMS"
+
+#: priv/static/app.js
+msgid "📋 Requests ({count})"
+msgstr "📋 Demandes ({count})"
+
 #: priv/static/sendfilter.js
 msgid "📍 Allow location when your browser asks — Hood Ride needs it {why}"
 msgstr "📍 Autorisez l'accès à votre position quand votre navigateur le demande. Hood Ride en a besoin {why}"
 
+#: priv/static/app.js
+msgid "📍 Current location — change"
+msgstr "📍 Position actuelle — modifier"
+
 #: priv/static/app.js, priv/static/locator.js, priv/static/sendfilter.js
 msgid "📍 Finding your location…"
 msgstr "📍 Recherche de votre position…"
+
+#: priv/static/sendfilter.js
+msgid "📍 Hood Ride can't get your location — {why}: {device}. Still not working? Allow Hood Ride: {steps}"
+msgstr "📍 Hood Ride n'arrive pas à obtenir votre position — {why}, {device}. Ça ne fonctionne toujours pas ? Autorisez Hood Ride : {steps}"
 
 #: priv/static/sendfilter.js
 msgid "📍 Location is blocked for Hood Ride — allow it {why}: {steps}"
@@ -1462,8 +1626,24 @@ msgid "📍 Move pin"
 msgstr "📍 Déplacer le repère"
 
 #: priv/static/app.js
+msgid "📍 Move the map to put the pin on your pickup"
+msgstr "📍 Déplacez la carte pour placer l'épingle sur votre point de prise en charge"
+
+#: priv/static/app.js
+msgid "📍 Picked on the map — change"
+msgstr "📍 Choisi sur la carte — modifier"
+
+#: priv/static/app.js
 msgid "📍 Pin removed — your driver will come to you"
 msgstr "📍 Repère retiré : votre conducteur viendra jusqu'à vous"
+
+#: priv/static/app.js
+msgid "📍 Pinned place · {when}"
+msgstr "📍 Lieu épinglé · {when}"
+
+#: priv/static/app.js
+msgid "📍 Set pickup here"
+msgstr "📍 Prise en charge ici"
 
 #: priv/static/locator.js
 msgid "📍 Share your location"
@@ -1502,8 +1682,28 @@ msgid "🟢 You're online · nobody nearby yet"
 msgstr "🟢 Vous êtes en ligne · personne à proximité pour l’instant"
 
 #: priv/static/app.js
+msgid "🧭 Navigate"
+msgstr "🧭 Naviguer"
+
+#: priv/static/app.js
+msgid "🧭 Navigate to destination"
+msgstr "🧭 Naviguer vers la destination"
+
+#: priv/static/app.js
+msgid "🧭 Open in maps"
+msgstr "🧭 Ouvrir dans les cartes"
+
+#: priv/static/app.js
+msgid "🧭 Searching the address {name} typed"
+msgstr "🧭 Recherche de l'adresse saisie par {name}"
+
+#: priv/static/app.js
 msgid "🧭 Waiting for {name}'s exact location — or ask them to set a 📍 meeting spot"
 msgstr "🧭 En attente de la position exacte de {name}, ou demandez-lui de placer un 📍 point de rendez-vous"
+
+#: priv/static/app.js
+msgid "🧭 Where {name} was when they sent the request"
+msgstr "🧭 Là où était {name} au moment d'envoyer la demande"
 
 #: priv/static/ridepos.js
 msgid "🧭 {name} was last seen there over an hour ago"

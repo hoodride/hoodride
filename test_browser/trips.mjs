@@ -47,6 +47,8 @@ async function trips(p) {
     pay: (r.querySelector(".trip-pay") || {}).textContent || null,
     call: (r.querySelector(".trip-call") || {}).href || null,
     number: (r.querySelector(".trip-call span") || {}).textContent || null,
+    sms: (r.querySelector(".trip-sms") || {}).href || null,
+    copy: !!r.querySelector(".trip-copy-phone"),
   }))`);
   await p.click("trips-close");
   return rows;
@@ -89,11 +91,32 @@ await journey("trips: your number to your ride partner, kept in their Trips unti
   const danTrips = await trips(dan);
   check(danTrips.length === 1 && danTrips[0].name === "BT-Ria" && danTrips[0].when.startsWith("You drove · "), "Dan: one trip, he drove Ria", danTrips);
   check(danTrips[0].number === RIA_NUMBER && danTrips[0].call === "tel:+15550100177", "Ria's number, a tap to call", danTrips);
+  // (round AQ2 review, 2026-12-07) Copy in Trips: its "Copied ✓" seen —
+  // it showed BEHIND the Trips sheet (the banner sits under sheets): no
+  // word whether it copied, or that it couldn't. (What's on top there: the
+  // word let take taps for the look — elementFromPoint skips what doesn't)
+  await openSettings(dan);
+  await dan.click("btn-trips");
+  await dan.waitFor(shown("trips-sheet"), "Dan: Trips open");
+  await dan.eval(`(document.querySelector("#trips-list .trip-copy-phone").click(), true)`);
+  const said = await dan.waitFor(`(() => { const els = [...document.querySelectorAll("body *")].filter((e) => e.children.length === 0 && /^(Copied ✓|Couldn't copy)$/.test(e.textContent.trim()) && e.getClientRects().length); return els.some((e) => { const r = e.getBoundingClientRect(); const pe = e.style.pointerEvents; e.style.pointerEvents = "auto"; const top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); e.style.pointerEvents = pe; return top && (top === e || e.contains(top) || top.contains(e)); }); })()`, "Dan: 'Copied ✓' seen over Trips", 5000).then(() => true, () => false);
+  check(said, "Copy in Trips: its word seen, over the sheet");
+  await dan.click("trips-close");
+  // (step 4, owner 2026-12-06) …and to text, and to copy
+  check(danTrips[0].sms === "sms:+15550100177" && danTrips[0].copy, "💬 Text and Copy beside Call", danTrips);
   check(danTrips[0].car === null && danTrips[0].pay === null, "no car or payments (Ria didn't drive)", danTrips);
   const riaTrips = await trips(ria);
   check(riaTrips.length === 1 && riaTrips[0].name === "BT-Dan" && riaTrips[0].when.startsWith("You rode · "), "Ria: one trip, she rode with Dan", riaTrips);
   check(riaTrips[0].car && riaTrips[0].car.includes("Civic") && riaTrips[0].pay === "Cash", "Dan's car and how he takes payment", riaTrips);
-  check(riaTrips[0].number === null, "no number: Dan didn't add one", riaTrips);
+  check(riaTrips[0].number === null && riaTrips[0].sms === null && !riaTrips[0].copy, "no number: Dan didn't add one — nothing to call, text or copy", riaTrips);
+  // (owner, 2026-12-07) her pickup was "Current location": both Trips keep
+  // where she EXACTLY was when she sent the request — a live reading sent
+  // with it, given Dan only with his Accept — not her block's middle
+  for (const [who, p, id] of [["Dan", dan, danId], ["Ria", ria, riaId]]) {
+    await p.waitFor(`(() => { const t0 = HoodTripStore.read(localStorage, ${id})[0]; return !!t0 && !!t0.pickup && t0.pickup.lat !== null; })()`, `${who}: the pickup's point in the trip`, 15000);
+    const pu = await p.eval(`HoodTripStore.read(localStorage, ${id})[0].pickup`);
+    check(Math.abs(pu.lat - HOME.latitude) < 1e-6 && Math.abs(pu.lng - HOME.longitude) < 1e-6 && pu.pin === false, `${who}'s Trips: her pickup where she exactly was`, pu);
+  }
 
   // (review round 3, 2026-12-03: the database stalled at the ride's start —
   // the server's stand-in "Neighbor", no car: the trip took it as his name,
@@ -107,10 +130,27 @@ await journey("trips: your number to your ride partner, kept in their Trips unti
   await addNumber(dan, DAN_NUMBER);
   await dan.eval(`closeSettings(), true`);
   await ria.waitFor(`HoodTripStore.read(localStorage, ${riaId}).some((t) => t.phone === ${JSON.stringify(DAN_NUMBER)})`, "Dan's number in Ria's trip", 10000);
-  // (and never on his card: Ria opens it)
+  // (step 4, owner 2026-12-06) on his card DURING the ride — to her, his ride
+  // partner — Call, Text, Copy; never on his card otherwise (below)
   await ria.eval(`(openPeerCard(state.ride.peer), true)`);
   await ria.waitFor(`!document.getElementById("peer-card").classList.contains("hidden")`, "Dan's card open");
-  check(!(await ria.eval(`/010.?0188/.test(document.getElementById("peer-card").textContent)`)), "his number never on his card");
+  const onCard = await ria.eval(`(() => { const b = document.getElementById("peer-phone"); return { shown: !b.classList.contains("hidden"), call: (b.querySelector(".trip-call") || {}).href || null, sms: (b.querySelector(".trip-sms") || {}).href || null, copy: !!b.querySelector(".trip-copy-phone") }; })()`);
+  check(onCard.shown && onCard.call === "tel:5550100188" && onCard.sms === "sms:5550100188" && onCard.copy, "in the ride: his number on his card — Call, Text, Copy", onCard);
+  // (step 4 layout pass, 2026-12-06) a narrow phone: the number wraps in the
+  // card — its last digits were cut off
+  // (360 px: the narrowest common phone — at 320 the card's column is ~60 px,
+  // narrower than "Copy" itself)
+  await ria.phone(360, 740);
+  // (a number typed with no spaces: nothing to break it at)
+  const danPhone = await ria.eval(`partnerPhone()`);
+  await ria.eval(`(noteTrip({ phone: "+4407700900123456789" }), openPeerCard(state.ride.peer), true)`);
+  const narrow = await ria.eval(`(() => { const i = document.querySelector("#peer-card .peer-info"); return { scroll: i.scrollWidth, client: i.clientWidth }; })()`);
+  check(narrow.scroll <= narrow.client + 1, "a narrow phone: the number all in the card", narrow);
+  await ria.eval(`(noteTrip({ phone: ${JSON.stringify(danPhone)} }), true)`);
+  await ria.phone(390, 844);
+  // (round AO2 review, 2026-12-06) "💬 Text" reads as its neighbours do —
+  // it was the browser's dark-blue link colour on the dark card
+  check(await ria.eval(`getComputedStyle(document.querySelector("#peer-phone .trip-sms")).color === getComputedStyle(document.querySelector("#peer-phone .trip-copy-phone")).color`), "Text in the same colour as Copy", await ria.eval(`[getComputedStyle(document.querySelector("#peer-phone .trip-sms")).color, getComputedStyle(document.querySelector("#peer-phone .trip-copy-phone")).color]`));
   await ria.eval(`(closePeerCard(), true)`);
 
   step("Dan's phone lost his trip (as if it missed the number): his reload rejoins the ride, Ria's app sends hers again");
@@ -128,10 +168,22 @@ await journey("trips: your number to your ride partner, kept in their Trips unti
   check(after.length === 1 && after[0].at === before, "one trip, the same time", after);
 
   step("the ride ends: the trips stay");
-  await ria.click("btn-endride");
-  await ria.waitFor(`!state.ride`, "Ria's ride over");
+  // (round AO4 review, 2026-12-06 — reported: his number stayed on her open
+  // card; not so: the ride's end closes his card. Kept as a guard)
+  await ria.eval(`(openPeerCard(state.ride.peer), true)`);
+  await ria.waitFor(`!document.getElementById("peer-phone").classList.contains("hidden")`, "his number on his open card");
+  // (Dan ends it: her card open, the news comes to her)
+  await dan.eval(`(endRide(), true)`);
+  await ria.waitFor(`!state.ride`, "Ria's ride over (card open)");
+  check(await ria.eval(`document.getElementById("peer-card").classList.contains("hidden") || document.getElementById("peer-phone").classList.contains("hidden")`), "the ride over: his number gone from the open card", await ria.eval(`JSON.stringify({ card: !document.getElementById("peer-card").classList.contains("hidden"), phone: !document.getElementById("peer-phone").classList.contains("hidden"), reloading })`));
+  await ria.eval(`(closePeerCard(), true)`);
   await dan.waitFor(`!state.ride`, "Dan's ride over");
   check((await trips(dan)).length === 1 && (await trips(ria)).length === 1, "both still have their trip");
+  // the ride over: his number on his card no more — in her Trips only
+  await ria.eval(`(openPeerCard(realPeersById.get(${danId})), true)`);
+  await ria.waitFor(`!document.getElementById("peer-card").classList.contains("hidden")`, "Dan's card open, after the ride");
+  check(!(await ria.eval(`/010.?0188/.test(document.getElementById("peer-card").textContent)`)) && (await ria.eval(`document.getElementById("peer-phone").classList.contains("hidden")`)), "the ride over: never on his card");
+  await ria.eval(`(closePeerCard(), true)`);
 
   step("Ria signs out: her trips and her number are gone from this phone");
   await signOut(ria);

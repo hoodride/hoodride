@@ -42,8 +42,15 @@ config :phoenix,
 
 config :hoodride, dev_login: true
 
+# the tests' own session cookie name (prod: __Host-hoodride; dev the plain
+# default): SessionCookieTest sees the endpoint really reads the config —
+# a fixed name there passed every test (round 9 review, 2026-12-06)
+config :hoodride, session_cookie: "_hoodride_test"
+
 # no Sweeper tick: tests sweep on purpose (Hoodride.Sweeper.sweep_now/0)
 config :hoodride, :sweep_every_ms, :manual
+# …nor a daily sign-in prune: TokenPruneTest sends :prune on purpose
+config :hoodride, :token_prune_every_ms, :manual
 # no memory check tick either: tests check on purpose (Hoodride.Admission
 # check_now/force) — no tick between a test's reading and its check
 config :hoodride, :admission_checks, false

@@ -6,8 +6,9 @@
 #                                   # only, automatic security updates,
 #                                   # clock sync, swap
 #
-# Safe to run again: nothing that exists is replaced (the settings file
-# keeps its secrets). Then: fill in /etc/hoodride/env, set up the tunnel
+# Safe to run again: the settings file keeps its secrets and the tunnel's
+# config stays; Hood Ride's own system files (units, sudo/log/update
+# settings) are reinstalled as in the project (hand edits to them are lost). Then: fill in /etc/hoodride/env, set up the tunnel
 # (SELF_HOSTING.md, step 6), and run deploy/deploy.sh.
 set -euo pipefail
 [ "$(id -u)" = 0 ] || { echo "run with sudo"; exit 1; }
@@ -84,6 +85,10 @@ install -m 0644 "$HERE/hoodride.service" /etc/systemd/system/hoodride.service
 install -m 0644 "$HERE/cloudflared.service" /etc/systemd/system/cloudflared.service
 install -d -o root -g cloudflared -m 0750 /etc/cloudflared
 [ -e /etc/cloudflared/config.yml ] || install -o root -g cloudflared -m 0640 "$HERE/cloudflared-config.yml" /etc/cloudflared/config.yml
+# the deploys' database copies removed once older than 13 days, daily — none
+# past the privacy page's 14 (db_copy.sh prune-old)
+install -m 0644 "$HERE/hoodride-copies-prune.service" /etc/systemd/system/hoodride-copies-prune.service
+install -m 0644 "$HERE/hoodride-copies-prune.timer" /etc/systemd/system/hoodride-copies-prune.timer
 systemctl daemon-reload
 systemctl enable hoodride >/dev/null 2>&1
 echo "   hoodride enabled (starts at boot once a release is deployed)"
@@ -94,6 +99,13 @@ echo "   cloudflared: enable after the tunnel is set up — systemctl enable --n
 # cloudflared: just those, no password, through root-owned helpers — and
 # nothing else (sudo_rules.sh)
 bash "$HERE/sudo_rules.sh"
+
+# the daily removal of old copies switched on AFTER the helper it runs is
+# installed (round 14: right whatever systemd does at a timer's first start);
+# a failure said, not a silent stop
+systemctl enable --now hoodride-copies-prune.timer >/dev/null 2>&1 ||
+  { echo "couldn't switch on hoodride-copies-prune.timer (systemctl status hoodride-copies-prune.timer)"; exit 1; }
+echo "   old database copies removed daily (hoodride-copies-prune.timer)"
 
 if [ "${1:-}" = "--harden" ]; then
   echo "== firewall: SSH in, nothing else (the tunnel needs no open port)"

@@ -642,4 +642,63 @@ defmodule Hoodride.RideServerTest do
     assert Rides.set_pin("r-nope", 1, %{lat: 0.0, lng: 0.0}) == {:error, :gone}
     assert Rides.end_ride("r-nope", 1) == {:error, :gone}
   end
+
+  # (security review, 2026-12-04) a crash report prints the process's state
+  # through format_status: the trip's typed addresses, note and exact points
+  # must never be in it — positions already print as "redacted"
+  test "the ride's trip is never in its status (what a crash report prints)", %{
+    rider: r,
+    driver: d
+  } do
+    trip = %{
+      pickup: %{lat: 40.71231, lng: -74.00612, chosen: true},
+      dest: %{lat: 40.74561, lng: -73.98765},
+      pickup_text: "SECRET-PICKUP 12 Elm",
+      dest_text: "SECRET-DEST Riverside",
+      note: "SECRET-NOTE 2 bags",
+      amount: 10
+    }
+
+    {:ok, id} = Rides.start_ride(r.id, d.id, fn -> true end, trip)
+    [{pid, _}] = Registry.lookup(Hoodride.Rides.Registry, id)
+    status = inspect(:sys.get_status(pid), limit: :infinity, printable_limit: :infinity)
+
+    for secret <- ["SECRET-PICKUP", "SECRET-DEST", "SECRET-NOTE", "40.71231", "73.98765"],
+        do: refute(status =~ secret, secret)
+  end
+
+  # (round N3 review, 2026-12-05) format_status isn't every way out: a crash
+  # with no matching clause prints the callback's ARGUMENTS — the whole
+  # state — and :sys.get_state returns it as is. The trip and the pin are
+  # wrapped, as positions are: never printed, however the state is read
+  test "the trip and the pin never print, however the state is read", %{rider: r, driver: d} do
+    trip = %{
+      pickup: %{lat: 40.71231, lng: -74.00612, chosen: true},
+      dest: %{lat: 40.74561, lng: -73.98765},
+      pickup_text: "SECRET-PICKUP 12 Elm",
+      dest_text: "SECRET-DEST Riverside",
+      note: "SECRET-NOTE 2 bags",
+      amount: 10
+    }
+
+    {:ok, id} = Rides.start_ride(r.id, d.id, fn -> true end, trip)
+    :ok = Rides.set_pin(id, r.id, %{lat: 40.70777, lng: -74.01333})
+    [{pid, _}] = Registry.lookup(Hoodride.Rides.Registry, id)
+    raw = inspect(:sys.get_state(pid), limit: :infinity, printable_limit: :infinity)
+
+    for secret <- [
+          "SECRET-PICKUP",
+          "SECRET-DEST",
+          "SECRET-NOTE",
+          "40.71231",
+          "73.98765",
+          "40.70777"
+        ],
+        do: refute(raw =~ secret, secret)
+
+    # (and both still answered as they are, to the two in the ride)
+    {:ok, st} = Rides.get(id)
+    assert st.trip.pickup_text == "SECRET-PICKUP 12 Elm"
+    assert st.pin == %{lat: 40.70777, lng: -74.01333}
+  end
 end

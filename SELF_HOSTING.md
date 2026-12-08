@@ -52,7 +52,11 @@ in `deploy/`, tested under systemd on Ubuntu 24.04.
      promises this); the app writes only warnings and errors, never a line
      per visit.
 
-   It's safe to run again: nothing that exists gets replaced.
+   It's safe to run again: your settings (`/etc/hoodride/env`) and the
+   tunnel's settings are kept; Hood Ride's own system files (its services
+   and timers, the sudo, log and update settings) are put back as they are
+   in the project (a change you made to them by hand is lost). It needs the
+   internet: it updates the package lists first.
 5. **Settings:** `sudo nano /etc/hoodride/env`
    - `PHX_HOST`: your domain, like `rides.example.com`
    - `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`: from
@@ -99,7 +103,7 @@ in `deploy/`, tested under systemd on Ubuntu 24.04.
 
 | | |
 |---|---|
-| Update | `cd ~/hoodride && git pull && deploy/deploy.sh` (keeps the last 3 versions) |
+| Update | `cd ~/hoodride && git pull && deploy/deploy.sh` (keeps the last 3 versions). If it stops and says to run `setup.sh` or `sudo_rules.sh` first, run that, then `deploy/deploy.sh` again |
 | Logs | `journalctl -u hoodride` (`-f` to follow, `-p warning` for warnings and errors) |
 | Status / restart | `systemctl status hoodride`, `sudo systemctl restart hoodride` |
 | Tunnel | `journalctl -u cloudflared`, `systemctl status cloudflared` |
@@ -108,7 +112,12 @@ in `deploy/`, tested under systemd on Ubuntu 24.04.
 with profile photos beside it in `avatars/`. Back up with SQLite's own backup
 command, never a plain file copy while the app runs:
 `sudo sqlite3 /var/lib/hoodride/hoodride.db ".backup '/path/to/backup.db'"`
-(`sudo apt install sqlite3` first). Photos come back by themselves the next
+(`sudo apt install sqlite3` first). Delete such a backup within 14 days:
+the privacy page tells people a copy of the database (it names the ones
+each update makes) is kept up to 14 days, deleted accounts included; a
+backup kept longer would hold them longer (each deploy's own copy is removed
+by itself — `hoodride-copies-prune.timer`).
+Photos come back by themselves the next
 time each person signs in. Everything else (who's on the map, rides,
 messages) lives in memory and is never written down, by design.
 
@@ -164,6 +173,11 @@ inviting anyone, change:
 **Your contact email:** both legal pages give one. A free way to have an
 address at your own domain: Cloudflare **Email Routing** (Email → Email
 Routing) forwards it to an inbox you already have.
+
+**Your currency:** amounts on ride requests show in US dollars. For
+another, add its three-letter code to `config/config.exs`, e.g.
+`config :hoodride, currency: "EUR"`. (A choice in an admin page is
+planned.)
 
 ## Moving to another Cloudflare account
 

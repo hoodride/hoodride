@@ -48,6 +48,12 @@
     return s ? "tel:" + (s.startsWith("+") ? "+" : "") + s.replace(/\D/g, "") : null;
   }
 
+  // an sms: link's number (💬 Text — step 4, owner 2026-12-06): the same
+  function smsHref(phone) {
+    const tel = telHref(phone);
+    return tel ? "sms:" + tel.slice(4) : null;
+  }
+
   function readPhone(storage, userId) {
     if (!storage || userId == null) return null;
     try {
@@ -108,7 +114,61 @@
       car: str(x.car, 300),
       payments: Array.isArray(x.payments) ? x.payments.filter((p) => typeof p === "string" && p.length <= 100).slice(0, 5) : [],
       phone: cleanPhone(x.phone),
+      pickup: tidyPlace(x.pickup),
+      dest: tidyPlace(x.dest),
     };
+  }
+
+  // A ride's place (step 4, owner 2026-12-06): kept by BOTH phones — what
+  // the rider set: the words typed, the point (exact if she picked it on
+  // the map — pin; for "Current location", where she was when she sent
+  // the request — not a pin: owner, 2026-12-07).
+  // Nothing in it (no words, no point): none
+  function tidyPlace(p) {
+    if (!p || typeof p !== "object") return null;
+    const text = typeof p.text === "string" ? p.text.slice(0, 200) : "";
+    const ok = Number.isFinite(p.lat) && Number.isFinite(p.lng) && Math.abs(p.lat) <= 90 && Math.abs(p.lng) <= 180;
+    const lat = ok ? p.lat : null;
+    const lng = ok ? p.lng : null;
+    if (!text.trim() && lat === null) return null;
+    return { text, lat, lng, pin: ok && p.pin === true };
+  }
+
+  // a ride's places from its exact trip (the server's, at Accept) — or none
+  function placesOf(trip) {
+    if (!trip) return { pickup: null, dest: null };
+    const pickup = trip.pickup || null;
+    const dest = trip.dest || null;
+    return {
+      // ("Current location" — not chosen: where she was at Send, a live
+      // reading sent with the request and given the driver on Accept —
+      // owner, 2026-12-07; not a pin: never offered again as one. Only one
+      // marked `live`: an older app sent her block's middle)
+      pickup: tidyPlace({ text: trip.pickup_text || "", ...(pickup && (pickup.chosen || pickup.live === true) ? { lat: pickup.lat, lng: pickup.lng } : {}), pin: !!(pickup && pickup.chosen) }),
+      dest: tidyPlace({ text: trip.dest_text || "", lat: dest && dest.lat, lng: dest && dest.lng, pin: !!dest }),
+    };
+  }
+
+  // the request form's recent places: from her rides AS A RIDER only (the
+  // owner, 2026-12-06 — a driver's trips hold others' places), newest first
+  // (a trip's pickup, then its destination), each once (its words and
+  // point), what she can set again: words, or a pin ("Current location"
+  // with no words: never — its point is no pin). → [{text, lat, lng, pin, at}]
+  function recentPlaces(trips, n = 3) {
+    const out = [];
+    const seen = new Set();
+    for (const trip of trips || []) {
+      if (!trip || trip.role !== "rider") continue;
+      for (const p of [trip.pickup, trip.dest]) {
+        if (!p || (!p.text.trim() && !p.pin)) continue;
+        const key = p.text.trim().toLowerCase() + "|" + (p.pin ? `${p.lat.toFixed(5)},${p.lng.toFixed(5)}` : "");
+        if (seen.has(key)) continue;
+        seen.add(key);
+        out.push({ text: p.text, lat: p.pin ? p.lat : null, lng: p.pin ? p.lng : null, pin: p.pin, at: trip.at });
+        if (out.length >= n) return out;
+      }
+    }
+    return out;
   }
 
   // newest first
@@ -157,7 +217,17 @@
     const trips = read(storage, userId);
     const i = trips.findIndex((trip) => trip.ride === ride);
     const base = i >= 0 ? trips[i] : { ride, at: now };
-    const next = tidyTrip({ ...base, ...fields, ride, at: base.at });
+    // a place's point, once kept, stays: the ride's places written again
+    // (none, or words only — a reload's re-read) never wipe it
+    const merged = { ...fields };
+    for (const k of ["pickup", "dest"]) {
+      const old = base[k];
+      if (!(k in merged) || !old || old.lat === null) continue;
+      const neu = tidyPlace(merged[k]);
+      if (!neu) merged[k] = old;
+      else if (neu.lat === null) merged[k] = { ...neu, lat: old.lat, lng: old.lng, pin: old.pin };
+    }
+    const next = tidyTrip({ ...base, ...merged, ride, at: base.at });
     if (!next) return false;
     if (i >= 0) trips[i] = next;
     else trips.unshift(next);
@@ -196,5 +266,5 @@
     drop(storage, null);
   }
 
-  return { MAX, cleanPhone, telHref, readPhone, savePhone, askedPhone, markAskedPhone, read, update, forgetAccount, forgetAll };
+  return { MAX, cleanPhone, telHref, readPhone, savePhone, askedPhone, markAskedPhone, read, update, forgetAccount, forgetAll, placesOf, recentPlaces, smsHref };
 });

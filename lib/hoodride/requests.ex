@@ -38,6 +38,17 @@ defmodule Hoodride.Requests do
   # served ONLY while that same request (rider, driver, ts) is open, so every
   # way a request ends hides it at once; the repair pass removes the row.
   @spots :request_spots
+  # THE REQUEST'S DETAILS (owner, 2026-12-04 — Hoodride.RequestDetails):
+  # {{rider_id, driver_id, ts}, details}: keyed by its request, first
+  # writer wins (as its place among the messages) — a refused second
+  # request (one already waiting) never touches the waiting one's
+  # (review, 2026-12-04) — served only while that same request is open (the driver
+  # gets RequestDetails.preview/1; the ride, on Accept, exact/1); the
+  # repair pass removes the row
+  @details :request_details
+  # each signed-in page's wire protocol ({user_id, v, channel pid}): a driver
+  # still on a page from before details can't show them — owner, 2026-12-05
+  @protocols :client_protocols
   # where each request sits among the pair's messages: the newest message id
   # when it was made (Chat.newest_id) — {{rider_id, driver_id, ts}, after_id},
   # keyed by the request itself (a rider's second, refused create never
@@ -53,6 +64,8 @@ defmodule Hoodride.Requests do
     Hoodride.ETS.new(@cancel_wanted, [:named_table, :public, :bag])
     Hoodride.ETS.new(@by_driver, [:named_table, :public, :ordered_set])
     Hoodride.ETS.new(@spots, [:named_table, :public, :set])
+    Hoodride.ETS.new(@details, [:named_table, :public, :set])
+    Hoodride.ETS.new(@protocols, [:named_table, :public, :set])
     Hoodride.ETS.new(@after_ids, [:named_table, :public, :set])
     init_req_offset()
     :ok
@@ -73,19 +86,19 @@ defmodule Hoodride.Requests do
 
   # `spot`: the rider's block, or nil — the caller decides whether it may be
   # shared (HoodrideWeb.UserChannel)
-  def create(rider, driver_id, spot \\ nil, still_signed_in \\ fn -> true end) do
+  def create(rider, driver_id, spot \\ nil, still_signed_in \\ fn -> true end, details \\ nil) do
     cond do
       rider.id == driver_id -> {:error, :self}
       Hoodride.Rides.ride_id_of_user(rider.id) != nil -> {:error, :in_ride}
       Hoodride.Rides.ride_id_of_user(driver_id) != nil -> {:error, :driver_busy}
       # unavailable means unaskable too: no new requests toward an off-map
-      # driver (they'd just sit out the TTL against someone who can't come)
+      # driver (they'd just wait on someone who can't come)
       not Hoodride.Geo.driver_on_map?(driver_id) -> {:error, :driver_offline}
-      true -> do_create(rider, driver_id, spot, still_signed_in)
+      true -> do_create(rider, driver_id, spot, still_signed_in, details)
     end
   end
 
-  defp do_create(rider, driver_id, spot, still_signed_in) do
+  defp do_create(rider, driver_id, spot, still_signed_in, details) do
     # a request's age is a length of time: the steady clock (wall_ts/1 for
     # anything shown — ClockJumpTest, 2026-11-18)
     now = steady_s()
@@ -97,16 +110,42 @@ defmodule Hoodride.Requests do
     # same second — never overwrites the place the winner announced, and a
     # refused create never deletes one: a place is only ever served while a
     # request with its exact key is open, and the repair pass takes strays
-    # after a minute (reviews, 2026-11-24/25)
+    # past request_repair_after_ms (5 min; reviews, 2026-11-24/25)
     place = {rider.id, driver_id, now}
     :ets.insert_new(@after_ids, {place, Hoodride.Chat.newest_id(rider.id, driver_id)})
+    # …and its details, before it exists too: a reload or an Accept the
+    # moment it does finds them (review, 2026-12-04 — written in announce,
+    # a request read in between had none: a ride with no destination)
+    if details, do: :ets.insert_new(@details, {place, details})
     # (tests: a pause between the place's write and the save)
     hook(:placed)
     # index first: the request is findable the instant it exists
     :ets.insert(@by_driver, {{driver_id, rider.id}, now})
 
+    saved = :ets.insert_new(@requests, place)
+    # the request saved carries ITS details: a twin's (another tab, the same
+    # second) or a withdrawn try's, left under the same key, lost to the
+    # insert_new above — the driver saw this one's, the ride carried the
+    # other (round B2 review, 2026-12-04)
+    if saved && details, do: :ets.insert(@details, {place, details})
+    # (…and one saved WITHOUT details — an old page, this release — never
+    # carries a twin's left under its key: round G2 review, 2026-12-05)
+    if saved && details == nil, do: :ets.delete(@details, place)
+
     cond do
-      not :ets.insert_new(@requests, place) ->
+      not saved ->
+        # (a refused try's own details go at once — not left for the repair
+        # pass, piling up while a rider is refused again and again: B4)
+        if details && :ets.match_object(@requests, place) == [] do
+          # (tests: a pause between the look and the delete)
+          hook(:lost_check)
+          :ets.delete_object(@details, {place, details})
+          # …and a twin saved under this key meanwhile, with these same
+          # details: theirs put back (round C3 review, 2026-12-05)
+          if :ets.match_object(@requests, place) != [],
+            do: :ets.insert_new(@details, {place, details})
+        end
+
         lost_create(rider, driver_id, now)
 
       # FIRST: the two are already in a STARTED ride
@@ -117,7 +156,7 @@ defmodule Hoodride.Requests do
       # second tab), taken back quietly, never left standing through the
       # ride (second review)
       riding_together?(rider.id, driver_id) ->
-        taken_back_quietly(rider.id, driver_id, now)
+        taken_back_quietly(rider.id, driver_id, now, details)
 
       # the driver went offline between the check and this save: withdraw
       # it at once, before telling them (Geo.offline_core declines again
@@ -128,13 +167,13 @@ defmodule Hoodride.Requests do
         :ok
 
       not Hoodride.Geo.driver_on_map?(driver_id) ->
-        withdraw(rider.id, driver_id, now, :driver_offline)
+        withdraw(rider.id, driver_id, now, :driver_offline, details)
 
       # saved — THEN: still signed in? Signed out since the channel's
       # check, the sign-out may have looked for a request before this (A1,
       # Rides.after_sign_out): withdrawn, never shown
       not still_signed_in.() ->
-        withdraw(rider.id, driver_id, now, :signed_out)
+        withdraw(rider.id, driver_id, now, :signed_out, details)
 
       # the rider's OWN ride started since create/4's check (another
       # driver's Accept): that ride's start cancels the rider's other
@@ -142,24 +181,24 @@ defmodule Hoodride.Requests do
       # nothing. Saved first, then this look: whichever comes second sees
       # the other (bug list; 2026-11-22 — it showed until the 60 s repair)
       in_started_ride?(rider.id) ->
-        withdraw(rider.id, driver_id, now, :in_ride)
+        withdraw(rider.id, driver_id, now, :in_ride, details)
 
       # the DRIVER's ride started since create/4's check (another rider):
       # its start declines what it finds waiting, maybe before this save —
       # the same look, the driver's side (second review, 2026-11-22)
       in_started_ride?(driver_id) ->
-        withdraw(rider.id, driver_id, now, :driver_busy)
+        withdraw(rider.id, driver_id, now, :driver_busy, details)
 
       # a block between them saved since the channel's check — the block's
       # own look (BlockEffects) may have come before this save and found
       # nothing: withdrawn, never shown — whichever is second sees the
       # other (review, 2026-11-24). Refused as any unreachable person is
       Hoodride.Blocks.blocked?(driver_id, rider.id) ->
-        withdraw(rider.id, driver_id, now, :unavailable)
+        withdraw(rider.id, driver_id, now, :unavailable, details)
 
       true ->
         hook(:saved)
-        announce(rider, driver_id, now, spot)
+        announce(rider, driver_id, now, spot, details)
     end
   end
 
@@ -168,20 +207,24 @@ defmodule Hoodride.Requests do
   # first look (its start also takes the car off the map), means
   # it went through — quietly, :ok — never "offline", "busy" or "finish
   # your ride first" for the ride that's opening (fourth review, 2026-11-22)
-  defp withdraw(rider_id, driver_id, ts, reason) do
+  defp withdraw(rider_id, driver_id, ts, reason, details) do
     if riding_together?(rider_id, driver_id) do
-      taken_back_quietly(rider_id, driver_id, ts)
+      taken_back_quietly(rider_id, driver_id, ts, details)
     else
-      withdraw_unsent(rider_id, driver_id, ts)
+      withdraw_unsent(rider_id, driver_id, ts, details)
       {:error, reason}
     end
   end
 
   # this request, saved as a ride between the same two started: gone, no
   # word (the ride is the news) — :ok, it went through
-  defp taken_back_quietly(rider_id, driver_id, ts) do
-    if :ets.select_delete(@requests, [{{rider_id, driver_id, ts}, [], [true]}]) == 1,
-      do: consumed(rider_id, driver_id, ts)
+  defp taken_back_quietly(rider_id, driver_id, ts, details) do
+    if :ets.select_delete(@requests, [{{rider_id, driver_id, ts}, [], [true]}]) == 1 do
+      consumed(rider_id, driver_id, ts)
+      # (never sent: ITS details go with it — never a twin's saved under
+      # the same key meanwhile: B4/C3 reviews)
+      if details, do: :ets.delete_object(@details, {{rider_id, driver_id, ts}, details})
+    end
 
     :ok
   end
@@ -219,9 +262,14 @@ defmodule Hoodride.Requests do
   # told: for that moment it was in their waiting list (/api/state reads
   # it), so an app loading its state then shows it (bug list; 2026-11-22).
   # (The app ignores the word for a request it never showed.)
-  defp withdraw_unsent(rider_id, driver_id, ts) do
+  defp withdraw_unsent(rider_id, driver_id, ts, details) do
     if :ets.select_delete(@requests, [{{rider_id, driver_id, ts}, [], [true]}]) == 1 do
       consumed(rider_id, driver_id, ts)
+      # (tests: a pause between the request's undo and its details')
+      hook(:withdrawn)
+      # (never sent: ITS details go with it — never a twin's saved under the
+      # same key meanwhile: B4/C3 reviews, 2026-12-04/05)
+      if details, do: :ets.delete_object(@details, {{rider_id, driver_id, ts}, details})
 
       HoodrideWeb.Endpoint.broadcast("user:#{driver_id}", "request_cancelled", %{
         from_id: rider_id
@@ -231,7 +279,7 @@ defmodule Hoodride.Requests do
     :ok
   end
 
-  defp announce(rider, driver_id, now, spot) do
+  defp announce(rider, driver_id, now, spot, details) do
     if spot,
       do:
         :ets.insert(@spots, {rider.id, driver_id, now, spot, System.monotonic_time(:millisecond)})
@@ -241,6 +289,10 @@ defmodule Hoodride.Requests do
     HoodrideWeb.Endpoint.broadcast("user:#{driver_id}", "request", %{
       from: %{id: rider.id, name: rider.name, photo: rider.photo},
       spot: spot,
+      # where from, where to, the note, the amount — before an Accept the
+      # typed addresses and areas, never an exact point (nil: an app from
+      # before details)
+      details: details && Hoodride.RequestDetails.preview(details),
       # which request this is: a Decline names it (decline/3)
       req: req_of(now),
       # where it sits among their messages (the driver's note after it)
@@ -466,6 +518,14 @@ defmodule Hoodride.Requests do
         not Hoodride.Blocks.blocked?(driver_id, rider_id)
     end
 
+  defp take_seen(rider_id, driver_id, nil), do: take_if_ours(rider_id, driver_id)
+
+  defp take_seen(rider_id, driver_id, ts) do
+    if :ets.select_delete(@requests, [{{rider_id, driver_id, ts}, [], [true]}]) == 1,
+      do: {:ok, ts},
+      else: :none
+  end
+
   defp take_if_ours(rider_id, driver_id) do
     case :ets.lookup(@requests, rider_id) do
       [{^rider_id, ^driver_id, ts} = row] ->
@@ -484,11 +544,11 @@ defmodule Hoodride.Requests do
   @doc """
   The driver's Decline of the request they SAW — `ts`, its stamp (the
   "request" broadcast's and the waiting list's `req`). A newer request
-  from the same rider is left alone: the first expired, the rider asked
-  again, and the Decline was on its way, or queued on a bad connection (bug
-  list; 2026-11-22 — it wiped the newer one and started the cooldown).
-  (Stamps are whole seconds: a new request in the same second as the old
-  one's end is the one gap — the expiry is 5 minutes in.)
+  from the same rider is left alone: the first ended (cancelled, or its
+  rider gone), the rider asked again, and the Decline was on its way, or
+  queued on a bad connection (bug list; 2026-11-22 — it wiped the newer one
+  and started the cooldown). (Stamps are whole seconds: a new request in
+  the same second as the old one's end is the one gap.)
   """
   def decline(driver_id, rider_id, ts) when is_integer(ts) do
     if :ets.select_delete(@requests, [{{rider_id, driver_id, ts}, [], [true]}]) == 1 do
@@ -506,6 +566,32 @@ defmodule Hoodride.Requests do
     case take_if_ours(rider_id, driver_id) do
       {:ok, ts} ->
         declined(driver_id, rider_id, ts)
+
+      :not_yours ->
+        {:error, :not_yours}
+
+      :none ->
+        {:error, :none}
+    end
+  end
+
+  @doc """
+  The server declines a request the driver never saw answered (the repair
+  pass: the driver off the map or in a ride) — the rider told as by a
+  Decline, and the driver's app too: with no timer, its Requests list showed
+  the request waiting until a reload (full review, 2026-12-04).
+  """
+  def decline_for_driver(driver_id, rider_id) do
+    case take_if_ours(rider_id, driver_id) do
+      {:ok, ts} ->
+        declined(driver_id, rider_id, ts)
+
+        HoodrideWeb.Endpoint.broadcast("user:#{driver_id}", "request_expired_driver", %{
+          from_id: rider_id,
+          req: req_of(ts)
+        })
+
+        :ok
 
       :not_yours ->
         {:error, :not_yours}
@@ -538,14 +624,14 @@ defmodule Hoodride.Requests do
   # open until 2026-11-20). Now the Accept leaves a mark while it works; a
   # Cancel finding nothing but the mark waits for it, then answers by what
   # it did (cancel/1)
-  def accept(driver, rider_id, still_signed_in \\ nil) do
+  def accept(driver, rider_id, still_signed_in \\ nil, ts \\ nil) do
     work = {self(), make_ref()}
     :ets.insert(@accepting, {rider_id, work})
     # (tests: a pause with the Accept marked at work, nothing taken yet)
     hook(:accepting)
 
     try do
-      accept_marked(driver, rider_id, still_signed_in, work)
+      accept_marked(driver, rider_id, still_signed_in, work, ts)
     after
       :ets.delete_object(@accepting, {rider_id, work})
       # (a Cancel left with THIS Accept: done with — another's untouched)
@@ -553,11 +639,15 @@ defmodule Hoodride.Requests do
     end
   end
 
-  defp accept_marked(driver, rider_id, still_signed_in, work) do
+  defp accept_marked(driver, rider_id, still_signed_in, work, seen_ts) do
     driver_id = driver.id
     look = ride_look(still_signed_in, rider_id, driver_id)
 
-    case take_if_ours(rider_id, driver_id) do
+    # (`seen_ts`: the request the driver SAW — only that one is taken; a
+    # newer one from the same rider, asked again while this Accept was on
+    # its way, is left alone, as a Decline does: round D2 review,
+    # 2026-12-05. nil: an app from before the stamp)
+    case take_seen(rider_id, driver_id, seen_ts) do
       {:ok, ts} ->
         # (tests: a pause between the take and the seats)
         hook(:taken)
@@ -577,7 +667,12 @@ defmodule Hoodride.Requests do
 
           true ->
             # (tests: a ride start's answer given instead)
-            started = hook(:start) || Hoodride.Rides.start_ride(rider_id, driver.id, look)
+            # (its details go with the ride: everything as sent — read
+            # before the start, whose own clean-up ends this request)
+            trip = details_of(rider_id, driver_id, ts)
+
+            started =
+              hook(:start) || Hoodride.Rides.start_ride(rider_id, driver.id, look, trip)
 
             case started do
               {:ok, ride_id} ->
@@ -597,6 +692,9 @@ defmodule Hoodride.Requests do
                 # busy driver — never put back for someone no longer there
                 consumed(rider_id, driver_id, ts)
                 decline_consumed(rider_id, driver.id)
+                # …and the driver: with no timer, his list showed it waiting
+                # (round E review, 2026-12-05)
+                ended_for_driver(rider_id, driver_id, ts)
                 {:error, reason}
 
               error ->
@@ -617,6 +715,10 @@ defmodule Hoodride.Requests do
                     do: consumed(rider_id, driver_id, ts)
                 else
                   consumed(rider_id, driver_id, ts)
+                  # (not back — the rider asked someone else meanwhile: the
+                  # driver who tapped Accept told it ended; his app keeps a
+                  # failed Accept's request — round G1 review, 2026-12-05)
+                  ended_for_driver(rider_id, driver_id, ts)
                 end
 
                 # put back — THEN: the rider's Cancel, given up waiting for
@@ -648,6 +750,7 @@ defmodule Hoodride.Requests do
                     {:ok, back} ->
                       consumed(rider_id, driver_id, back)
                       decline_consumed(rider_id, driver_id)
+                      ended_for_driver(rider_id, driver_id, back)
 
                     _ ->
                       :ok
@@ -662,9 +765,18 @@ defmodule Hoodride.Requests do
         {:error, :not_yours}
 
       :none ->
-        # cancelled or expired first — the race, resolved
+        # ended first (withdrawn, its rider gone, asked again elsewhere) —
+        # the race, resolved
         {:error, :gone}
     end
+  end
+
+  # the driver's app told a request ended — by its stamp (only that one)
+  defp ended_for_driver(rider_id, driver_id, ts) do
+    HoodrideWeb.Endpoint.broadcast("user:#{driver_id}", "request_expired_driver", %{
+      from_id: rider_id,
+      req: req_of(ts)
+    })
   end
 
   # the request is already consumed (taken) — tell the rider so they re-shop
@@ -707,6 +819,14 @@ defmodule Hoodride.Requests do
             by_id: driver_id
           })
 
+          # …and the driver: their own app may still be up (a frozen car
+          # reaped, a repair) — with no timer, it showed the request waiting
+          # until a reload (full review, 2026-12-04)
+          HoodrideWeb.Endpoint.broadcast("user:#{driver_id}", "request_expired_driver", %{
+            from_id: rider_id,
+            req: req_of(ts)
+          })
+
         # raced: the rider withdrew and re-asked someone else — not ours,
         # and never touched (no take-and-put-back)
         :not_yours ->
@@ -718,6 +838,47 @@ defmodule Hoodride.Requests do
     end
 
     :ok
+  end
+
+  @doc """
+  The protocol a user's page said on joining (UserChannel) — `v` an integer;
+  a page that said none is noted 0 (an old page). One page per account: the
+  page that stays notes it; one told it moved forgets only its own row
+  (`pid`), never a newer page's; the sweeper clears people gone past grace.
+  """
+  def note_protocol(user_id, v, pid \\ self()) when is_integer(v),
+    do: :ets.insert(@protocols, {user_id, v, pid})
+
+  def forget_protocol(user_id, pid \\ self()),
+    do: :ets.match_delete(@protocols, {user_id, :_, pid})
+
+  def protocol_of(user_id), do: :ets.lookup_element(@protocols, user_id, 2, nil)
+
+  @doc "The version notes of everyone `gone?` (the sweeper: gone past the grace)."
+  def forget_protocols_of(gone?) do
+    import Hoodride.ETS, only: [each_match: 3]
+
+    # (read a page at a time, as the other repairs: never the whole table
+    # copied — round K2 review, 2026-12-05)
+    each_match(@protocols, [{:"$1", [], [:"$1"]}], fn {user_id, _, _} = row ->
+      if gone?.(user_id), do: :ets.delete_object(@protocols, row)
+    end)
+
+    :ok
+  end
+
+  @doc """
+  May a request WITH details go to this driver? Not to a page from before
+  them (protocol < 6, open across the deploy): it can't show them while the
+  rider's form says "the driver sees this" (owner, 2026-12-05 — round G4
+  review). A page that said nothing is noted 0 and refused (an old page);
+  an account with no note at all isn't (no false refusals).
+  """
+  def sees_details?(driver_id) do
+    case protocol_of(driver_id) do
+      v when is_integer(v) and v < 6 -> false
+      _ -> true
+    end
   end
 
   def open_request_of(rider_id) do
@@ -734,8 +895,24 @@ defmodule Hoodride.Requests do
         rider_id: rider_id,
         ts: ts,
         spot: spot_of(rider_id, driver_id, ts),
+        details: preview_of(rider_id, driver_id, ts),
         after_id: after_of(rider_id, driver_id, ts)
       }
+    end
+  end
+
+  # THIS request's details (same rider, driver and time) — or nil
+  defp details_of(rider_id, driver_id, ts) do
+    case :ets.lookup(@details, {rider_id, driver_id, ts}) do
+      [{_, details}] -> details
+      _ -> nil
+    end
+  end
+
+  defp preview_of(rider_id, driver_id, ts) do
+    case details_of(rider_id, driver_id, ts) do
+      nil -> nil
+      d -> Hoodride.RequestDetails.preview(d)
     end
   end
 
@@ -783,8 +960,7 @@ defmodule Hoodride.Requests do
 
   Otherwise it re-adds missing rows and drops rows matching no open
   request once they're older than `ttl` — younger ones may belong to a
-  create still in flight (index written, main row not yet), and no live
-  request outlives the TTL anyway. Reads in pages (Hoodride.ETS): nothing
+  create still in flight (index written, main row not yet). Reads in pages (Hoodride.ETS): nothing
   copies a whole table.
   """
   def heal_index(ttl) do
@@ -809,24 +985,60 @@ defmodule Hoodride.Requests do
     end
 
     # a block whose request is no longer open goes
+    # (an Accept with the request out keeps it too — put back after a failed
+    # start, the request stood with no block: round B2 review, 2026-12-04)
     each_match(@spots, [{:"$1", [], [:"$1"]}], fn {rider_id, driver_id, ts, _, _} = row ->
-      unless match?([{_, ^driver_id, ^ts}], :ets.lookup(@requests, rider_id)),
-        do: :ets.delete_object(@spots, row)
+      unless held?(rider_id, driver_id, ts), do: :ets.delete_object(@spots, row)
+    end)
+
+    # …and its details (written just BEFORE their request: a young one may
+    # still be saving — left, as its place among the messages is)
+    details_cutoff = steady_s() - ttl
+
+    # (a dead Accept's mark first: killed mid-way, its `after` never ran —
+    # it kept a rider's leftovers for good: server-races review, 2026-12-04)
+    each_match(@accepting, [{:"$1", [], [:"$1"]}], fn {_, {pid, _}} = row ->
+      unless Process.alive?(pid), do: :ets.delete_object(@accepting, row)
+    end)
+
+    each_match(@details, [{:"$1", [], [:"$1"]}], fn {{rider_id, driver_id, ts}, _} = row ->
+      unless ts > details_cutoff or held?(rider_id, driver_id, ts),
+        do: :ets.delete_object(@details, row)
     end)
 
     # …and its place among the messages
     # (one young enough that its request may still stand is left: a create
     # still saving — written just BEFORE its request — or an Accept that took
-    # the request out and will put it back; requests never outlive `ttl`:
-    # reviews, 2026-11-24/25)
+    # the request out and will put it back: reviews, 2026-11-24/25)
     recent = steady_s() - ttl
 
+    # (nor one whose rider has an Accept at work — the request taken out
+    # while the ride starts, put back if that fails: requests have no timer
+    # now, so an old one can be out for an Accept — review, 2026-12-04)
     each_match(@after_ids, [{:"$1", [], [:"$1"]}], fn {{rider_id, driver_id, ts}, _} = row ->
-      unless ts > recent or match?([{_, ^driver_id, ^ts}], :ets.lookup(@requests, rider_id)),
+      unless ts > recent or held?(rider_id, driver_id, ts),
         do: :ets.delete_object(@after_ids, row)
     end)
 
     :ok
+  end
+
+  # a request's leftovers are still needed: its request stands, or a LIVE
+  # Accept has it out. Read as announce/5 does — the request, then the
+  # mark, then the request again: an Accept sets its mark BEFORE it takes
+  # the request (so a take after the first read is seen as "at work"), and
+  # a failed one puts the request back BEFORE it drops its mark (the third
+  # read). Read mark-first, an Accept taking it in between was missed: the
+  # details went and the ride started with no trip (server-races review,
+  # 2026-12-04)
+  defp held?(rider_id, driver_id, ts) do
+    open? = fn -> match?([{_, ^driver_id, ^ts}], :ets.lookup(@requests, rider_id)) end
+
+    open?.() or
+      (
+        hook(:heal_between)
+        accepting?(rider_id) or open?.()
+      )
   end
 
   defp drop_stale_index(ttl) do
@@ -846,23 +1058,45 @@ defmodule Hoodride.Requests do
     Enum.each(stale, &:ets.delete_object(@by_driver, &1))
   end
 
+  @doc """
+  No timer (owner, 2026-12-04): a request ends as a chat does. The sweeper
+  ends those whose RIDER is gone past the presence grace (`gone?`, asked
+  again just before each one ends: they may be back); a driver gone past it
+  is reaped from the map, and that declines theirs. Both are told, as an
+  expiry used to tell them.
+  """
+  def end_for_gone_riders(gone?) do
+    Hoodride.ETS.each_match(@requests, [{:"$1", [], [:"$1"]}], fn {rider_id, _, _} = row ->
+      if gone?.(rider_id), do: end_row(row)
+    end)
+  end
+
+  @doc "Ends every request older than `seconds` (tests: a quick way to end them all)."
   def expire_older_than(seconds) do
     cutoff = steady_s() - seconds
 
-    # the age test runs inside ETS: only expired requests are copied out
-    Hoodride.ETS.each_match(@requests, [{{:_, :_, :"$1"}, [{:<, :"$1", cutoff}], [:"$_"]}], fn
-      {rider_id, driver_id, ts} = row ->
-        # exact-row delete: only THIS old request dies, never a fresh
-        # re-request the same rider made since the page was read
-        if :ets.select_delete(@requests, [{row, [], [true]}]) == 1 do
-          consumed(rider_id, driver_id, ts)
-          HoodrideWeb.Endpoint.broadcast("user:#{rider_id}", "request_expired", %{})
+    # the age test runs inside ETS: only requests that old are copied out
+    Hoodride.ETS.each_match(
+      @requests,
+      [{{:_, :_, :"$1"}, [{:<, :"$1", cutoff}], [:"$_"]}],
+      &end_row/1
+    )
+  end
 
-          HoodrideWeb.Endpoint.broadcast("user:#{driver_id}", "request_expired_driver", %{
-            from_id: rider_id
-          })
-        end
-    end)
+  # exact-row delete: only THIS request ends, never a fresh re-request the
+  # same rider made since the page was read
+  defp end_row({rider_id, driver_id, ts} = row) do
+    if :ets.select_delete(@requests, [{row, [], [true]}]) == 1 do
+      consumed(rider_id, driver_id, ts)
+      HoodrideWeb.Endpoint.broadcast("user:#{rider_id}", "request_expired", %{})
+
+      # (which request: a rider back at once and asking again — a late
+      # word must not end the new one: server-races review, 2026-12-04)
+      HoodrideWeb.Endpoint.broadcast("user:#{driver_id}", "request_expired_driver", %{
+        from_id: rider_id,
+        req: req_of(ts)
+      })
+    end
   end
 
   defp steady_s, do: System.monotonic_time(:second)

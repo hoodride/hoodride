@@ -92,9 +92,10 @@ defmodule HoodrideWeb.PrivacyTest do
     # only in memory (rate budgets, swept once full again; none in the logs);
     # sign-out records hold an account number and a time, for 30 days
     # (Hoodride.SignOuts, the session's 30 days). 6 since 2026-11-08: sign-in
-    # records (Hoodride.SessionTokens: one per signed-in device, 30 days after
-    # last use, a year at most). 5 again since 2026-11-12: no sign-out records
-    # are kept any more (nothing read them; the delete loop piled them up)
+    # records (Hoodride.SessionTokens; worded since 2026-12-06 "a few per
+    # signed-in device", "up to 30 days", deleted within a day of expiring).
+    # 5 again since 2026-11-12: no sign-out records are kept any more
+    # (nothing read them; the delete loop piled them up)
     test "how long we keep it: plain kinds, each with a limit (owner's pick, 2026-10-28)", %{
       conn: conn
     } do
@@ -108,9 +109,12 @@ defmodule HoodrideWeb.PrivacyTest do
                ["Your account" <> _, "Until you delete your account"],
                ["Live info" <> _, live],
                ["IP addresses (to stop abuse)", "A few minutes, never saved"],
+               # (2026-12-06: a device may hold a few — replaced ones until
+               # they expire; "up to" 30 days — renewed weekly, so 23–30;
+               # expired ones deleted within a day: Hoodride.TokenPrune)
                [
-                 "Sign-in records (one per signed-in device, to keep you signed in)",
-                 "Until you sign out, or 30 days after you last use the app (at most a year)"
+                 "Sign-in records (a few per signed-in device, to keep you signed in)",
+                 "Until you sign out, or up to 30 days after you last use the app (at most a year); expired records are deleted within a day"
                ],
                # (2026-11-15: blocks — a limit too, never "as long as necessary")
                [
@@ -149,10 +153,26 @@ defmodule HoodrideWeb.PrivacyTest do
     # 2026-11-30: store and forward — your chats' recent messages on your
     # device; 2026-12-02: drivers' payment methods, shown to riders, kept
     # with the account; Hood Ride doesn't handle payments; 2026-12-03: your
-    # phone number to your ride partner, your trips on your device)
+    # phone number to your ride partner, your trips on your device;
+    # 2026-12-06: sign-in records — "up to 30 days" (renewed weekly: 23–30
+    # in fact), "a few per signed-in device", expired ones deleted within a
+    # day — Hoodride.TokenPrune)
+    # (owner, 2026-12-06) the database copies each update makes (to put
+    # things back if it fails — deploy/db_copy.sh) are the server's only
+    # backups: named, with their limit, as the ICO asks of backups; the
+    # number is the timer's (deploy/hoodride-copies-prune.service)
+    test "names the update copies of the database and their 14 days", %{conn: conn} do
+      html = conn |> get("/privacy") |> html_response(200)
+
+      assert html =~
+               "When we update Hood Ride, we keep a copy of its database for up to 14 days"
+
+      assert File.read!("deploy/hoodride-copies-prune.service") =~ "prune-old 13"
+    end
+
     test "the effective date is the date of the last change", %{conn: conn} do
       html = conn |> get("/privacy") |> html_response(200)
-      assert html =~ "Effective December 3, 2026"
+      assert html =~ "Effective December 6, 2026"
     end
 
     # your phone number and Trips (owner, 2026-12-03): optional, on your

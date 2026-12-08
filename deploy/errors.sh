@@ -6,6 +6,11 @@
 #   sweep step … failed     a clean-up step crashed (the rest still ran)
 #   memory: …               new people turned away while memory was short, and
 #                           let in again (Hoodride.Admission), with the readings
+#   copies cleanup: …       the daily removal of old database copies is not on,
+#                           or its last run failed (a state NOW, not "since")
+#   sign-in: …              sign-ins that couldn't be read or deleted (the
+#                           privacy page: expired ones gone within a day)
+#   turnstile: …            Cloudflare's check down: sign-ins let through
 # Run from this machine:
 #   deploy/errors.sh                  the last 24 hours
 #   deploy/errors.sh "2 hours ago"    any journalctl --since
@@ -27,15 +32,25 @@ since_q=$(printf '%q' "$SINCE")
 # member: journalctl would show NOTHING and this would say "nothing went
 # wrong" — so that's a failure too
 # (HOODRIDE_LOG_FILE: a log file read instead — the tests, never the server)
+#
+# Asked in the same login, after the log: the daily removal of old database
+# copies (hoodride-copies-prune — the privacy page's 14 days) logs to its own
+# unit, so a failing run or a timer switched off went unseen (owner,
+# 2026-12-06). Reading a unit's state needs no sudo. (ErrorsShTest runs it)
+# On = enabled AND running (one stopped by hand stays "enabled", with no runs,
+# till a reboot); "failed" stays until a daily run goes well or a reboot (a
+# deploy's own prune doesn't clear it). systemd's own complaints hidden: the line says it
+CLEANUP_CHECK='{ systemctl is-enabled --quiet hoodride-copies-prune.timer && systemctl is-active --quiet hoodride-copies-prune.timer; } 2>/dev/null || echo "copies cleanup: the daily removal of old database copies is not on (on the server: sudo bash ~/hoodride/deploy/setup.sh)"
+systemctl is-failed --quiet hoodride-copies-prune.service 2>/dev/null && echo "copies cleanup: its last run failed — shown until a daily run goes well or the server restarts (systemctl status hoodride-copies-prune)"'
 if [ -n "${HOODRIDE_LOG_FILE:-}" ]; then
   log=$(cat "$HOODRIDE_LOG_FILE") || exit 2
-elif ! log=$(ssh ${key[@]+"${key[@]}"} "$HOST" "id -nG | grep -qw systemd-journal && journalctl -u hoodride --since $since_q -o cat --no-pager"); then
+elif ! log=$(ssh ${key[@]+"${key[@]}"} "$HOST" "id -nG | grep -qw systemd-journal && journalctl -u hoodride --since $since_q -o cat --no-pager && { $CLEANUP_CHECK; true; }"); then
   echo "FAIL: couldn't read the server's log (ssh refused, or not in systemd-journal: deploy/sudo_rules.sh) — nothing checked"
   exit 2
 fi
 
 lines=$(printf '%s\n' "$log" |
-  grep -E 'client error:|repair: |sweep step .* failed|sign-in: |memory: (refusing|accepting) ' |
+  grep -E 'client error:|repair: |sweep step .* failed|sign-in: |turnstile: |memory: (refusing|accepting) |^copies cleanup: ' |
   sed -E 's/^.*\[(warning|error)\] //; s/ build=[0-9a-f]+//')
 
 # a load report's facts ([how: …; after 3s] — loadcheck.js) differ phone to

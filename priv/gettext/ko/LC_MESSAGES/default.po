@@ -10,12 +10,20 @@ msgid "(request withdrawn)"
 msgstr "(요청 취소됨)"
 
 #: priv/static/app.js
+msgid "1 bag of laundry"
+msgstr "빨래 1봉지"
+
+#: priv/static/app.js
 msgid "Accept ride"
 msgstr "탑승 수락"
 
 #: priv/static/app.js
 msgid "Accepting the ride…"
 msgstr "탑승 수락 중…"
+
+#: priv/static/app.js
+msgid "Accepting {name}'s ride…"
+msgstr "{name}님의 탑승을 수락하는 중…"
 
 #: priv/static/app.js
 msgid "Accepting…"
@@ -42,8 +50,32 @@ msgid "Add your phone number?"
 msgstr "전화번호를 추가할까요?"
 
 #: priv/static/app.js
+msgid "Address (needed)"
+msgstr "주소(필수)"
+
+#: priv/static/app.js
+msgid "Address (optional)"
+msgstr "주소(선택)"
+
+#: priv/static/app.js
 msgid "Already added"
 msgstr "이미 추가했어요"
+
+#: priv/static/index.html
+msgid "Amount (optional)"
+msgstr "금액(선택)"
+
+#: priv/static/app.js
+msgid "Amount: a number, like 10 or 7.50"
+msgstr "금액: 10이나 7.50 같은 숫자"
+
+#: priv/static/app.js
+msgid "Amount: at most {max}"
+msgstr "금액: 최대 {max}"
+
+#: priv/static/app.js
+msgid "Ask {name} for a ride"
+msgstr "{name}님께 태워 달라고 요청"
 
 #: priv/static/app.js
 msgid "Asked the first time you navigate"
@@ -56,6 +88,10 @@ msgstr "{min}자 이상"
 #: priv/static/index.html
 msgid "Back"
 msgstr "뒤로"
+
+#: priv/static/index.html
+msgid "Back to the request"
+msgstr "요청으로 돌아가기"
 
 #: priv/static/index.html
 msgid "Before you start"
@@ -366,6 +402,10 @@ msgstr "계정을 삭제할까요?"
 msgid "Demo"
 msgstr "데모"
 
+#: priv/static/app.js, priv/static/index.html
+msgid "Destination"
+msgstr "목적지"
+
 #: priv/static/app.js
 msgid "Draft"
 msgstr "임시 저장"
@@ -405,6 +445,10 @@ msgstr "먼저 현재 운행을 마치세요"
 #: priv/static/app.js
 msgid "Free"
 msgstr "무료"
+
+#: priv/static/app.js
+msgid "Free ride"
+msgstr "무료 탑승"
 
 #: priv/static/app.js
 msgid "GO OFFLINE"
@@ -497,8 +541,16 @@ msgid "Language"
 msgstr "언어"
 
 #: priv/static/app.js
+msgid "Laundromat on 3rd"
+msgstr "3번가 빨래방"
+
+#: priv/static/app.js
 msgid "Leave demo"
 msgstr "데모 나가기"
+
+#: priv/static/index.html
+msgid "Leave empty to ask for a free ride."
+msgstr "무료 탑승을 요청하려면 비워 두세요."
 
 #: priv/static/app.js
 msgid "Loading older chats…"
@@ -531,6 +583,10 @@ msgstr "지도 마커"
 #: priv/static/index.html
 msgid "Meet here"
 msgstr "여기서 만나요"
+
+#: priv/static/index.html
+msgid "Meeting somewhere else? Pick it on the map so the driver goes there."
+msgstr "다른 곳에서 만나나요? 운전자가 그곳으로 가도록 지도에서 고르세요."
 
 #: priv/static/index.html
 msgid "Message"
@@ -601,6 +657,10 @@ msgid "No phone number"
 msgstr "전화번호 없음"
 
 #: priv/static/app.js
+msgid "No ride requests waiting"
+msgstr "기다리는 탑승 요청이 없어요"
+
+#: priv/static/app.js
 msgid "No trips yet"
 msgstr "아직 이용 기록이 없어요"
 
@@ -615,6 +675,10 @@ msgstr "추가 안 됨"
 #: priv/static/app.js
 msgid "Not available"
 msgstr "이용 불가"
+
+#: priv/static/index.html
+msgid "Note (optional)"
+msgstr "메모(선택)"
 
 #: priv/static/index.html
 msgid "Open directions in"
@@ -658,6 +722,10 @@ msgstr "{name} 님 픽업 중 · 🧭를 탭해 길 안내"
 #: priv/static/app.js
 msgid "Picking up {name} · {seen} · tap 🧭 to navigate"
 msgstr "{name} 님 픽업 중 · {seen} · 🧭를 탭해 길 안내"
+
+#: priv/static/app.js, priv/static/index.html
+msgid "Pickup"
+msgstr "탑승 위치"
 
 #: priv/static/index.html
 msgid "Please read and agree to our {terms} and {privacy}."
@@ -704,6 +772,10 @@ msgid "Remove my number"
 msgstr "내 번호 삭제"
 
 #: priv/static/index.html
+msgid "Remove the pin"
+msgstr "핀 지우기"
+
+#: priv/static/index.html
 msgid "Removing it later stops it being sent on new rides; people you've already ridden with keep it."
 msgstr "나중에 삭제하면 새 탑승부터는 전송되지 않아요. 이미 함께 탄 사람들은 계속 가지고 있어요."
 
@@ -716,8 +788,8 @@ msgid "Request declined"
 msgstr "요청이 거절됐어요"
 
 #: priv/static/app.js
-msgid "Request expired — ask again or try another driver"
-msgstr "요청이 만료됐어요. 다시 요청하거나 다른 운전자를 찾아보세요"
+msgid "Request ended"
+msgstr "요청 종료됨"
 
 #: priv/static/app.js, priv/static/index.html
 msgid "Request ride"
@@ -735,9 +807,17 @@ msgstr "탑승 요청 중…"
 msgid "Requesting…"
 msgstr "요청 중…"
 
+#: priv/static/index.html
+msgid "Requests"
+msgstr "요청"
+
 #: priv/static/app.js
 msgid "Ride ended"
 msgstr "운행 종료됨"
+
+#: priv/static/index.html
+msgid "Ride requests"
+msgstr "탑승 요청"
 
 #: priv/static/app.js
 msgid "Ride with {name}"
@@ -771,6 +851,10 @@ msgstr "차에 물건을 두고 내린 탑승자가 전화할 수 있어요. 함
 msgid "Rides from your neighborhood"
 msgstr "우리 동네 이웃과 함께 타요"
 
+#: priv/static/app.js
+msgid "Riverside Mall"
+msgstr "리버사이드 몰"
+
 #: priv/static/sendfilter.js
 msgid "Safari Websites (or your browser's name, if you don't use Safari)"
 msgstr "Safari 웹 사이트(Safari를 사용하지 않는다면 사용 중인 브라우저 이름)"
@@ -794,6 +878,14 @@ msgstr "언어 검색"
 #: priv/static/index.html
 msgid "Send"
 msgstr "보내기"
+
+#: priv/static/index.html
+msgid "Send request"
+msgstr "요청 보내기"
+
+#: priv/static/app.js
+msgid "Set where to pick you up — tap 📍 and pick it on the map"
+msgstr "탑승 위치를 정하세요 — 📍을 눌러 지도에서 선택"
 
 #: priv/static/index.html
 msgid "Settings"
@@ -854,6 +946,10 @@ msgid "Source code on GitHub"
 msgstr "GitHub의 소스 코드"
 
 #: priv/static/app.js
+msgid "Still finding where you are — try again in a moment, or tap 📍 and pick it on the map"
+msgstr "아직 위치를 찾는 중이에요 — 잠시 후 다시 시도하거나 📍를 눌러 지도에서 고르세요"
+
+#: priv/static/app.js
 msgid "Tap again to end"
 msgstr "한 번 더 탭하면 종료돼요"
 
@@ -881,6 +977,14 @@ msgstr "그 탑승자는 이제 차를 찾고 있지 않아요"
 msgid "That's a different Google account — sign out first to use it"
 msgstr "다른 Google 계정이에요. 사용하려면 먼저 로그아웃하세요"
 
+#: priv/static/index.html
+msgid "The driver sees the addresses before accepting."
+msgstr "운전자는 수락 전에 주소를 봅니다."
+
+#: priv/static/index.html
+msgid "The driver sees this before accepting. Put addresses in Pickup and Destination."
+msgstr "운전자는 수락 전에 이것을 봅니다. 주소는 탑승 위치와 목적지에 적어 주세요."
+
 #: priv/static/app.js
 msgid "This browser can't show the map — turn on hardware acceleration in its settings, or try another browser"
 msgstr "이 브라우저에서는 지도를 표시할 수 없어요. 설정에서 하드웨어 가속을 켜거나 다른 브라우저를 사용해 주세요"
@@ -894,8 +998,8 @@ msgid "This page doesn't exist."
 msgstr "이 페이지는 존재하지 않아요."
 
 #: priv/static/app.js
-msgid "Too late — the request was withdrawn"
-msgstr "너무 늦었어요. 요청이 취소됐어요"
+msgid "Too long — at most {n}"
+msgstr "너무 깁니다 — 최대 {n}"
 
 #: priv/static/app.js, priv/static/chatlist.js
 msgid "Too long — shorten your message to send"
@@ -904,6 +1008,10 @@ msgstr "메시지가 너무 길어요. 메시지를 줄여서 보내세요"
 #: priv/static/app.js
 msgid "Too long — {max} characters at most"
 msgstr "너무 길어요 — 최대 {max}자"
+
+#: priv/static/app.js
+msgid "Too many marks stacked on one letter"
+msgstr "한 글자에 쌓인 기호가 너무 많아요"
 
 #: priv/static/index.html
 msgid "Trips"
@@ -916,6 +1024,10 @@ msgstr "다시 시도"
 #: priv/static/index.html
 msgid "Type one, then tap + Add"
 msgstr "하나 입력한 뒤 + 추가를 탭하세요"
+
+#: priv/static/app.js
+msgid "Type where you're going"
+msgstr "가는 곳을 입력하세요"
 
 #: priv/static/index.html
 msgid "Type {word} to confirm"
@@ -936,6 +1048,10 @@ msgstr "{name} 님의 차단을 해제할까요?"
 #: priv/static/app.js
 msgid "Update available — tap to reload"
 msgstr "업데이트가 있어요. 탭하여 새로고침하세요"
+
+#: priv/static/index.html
+msgid "Use current location"
+msgstr "현재 위치 사용"
 
 #: priv/static/app.js
 msgid "Use here"
@@ -1049,7 +1165,7 @@ msgstr "이름과 사진은 {provider}에서 가져와요"
 msgid "Your ride ended"
 msgstr "탑승이 끝났어요"
 
-#: priv/static/rehydrate.js
+#: priv/static/app.js, priv/static/rehydrate.js
 msgid "Your ride request ended — ask again if you still need a ride"
 msgstr "탑승 요청이 끝났어요. 아직 필요하면 다시 요청하세요"
 
@@ -1146,8 +1262,8 @@ msgid "omw in a sec 🚗"
 msgstr "곧 출발해요 🚗"
 
 #: priv/static/sendfilter.js
-msgid "open the menu › Settings › Sites and downloads › Site permissions › Location"
-msgstr "메뉴 열기 › 설정 › 사이트 및 다운로드 › 사이트 권한 › 위치"
+msgid "open the menu › Settings › Sites and downloads › Site permissions › Location › allow Hood Ride"
+msgstr "메뉴 열기 › 설정 › 사이트 및 다운로드 › 사이트 권한 › 위치 › Hood Ride 허용"
 
 #: priv/static/sendfilter.js
 msgid "open your browser's Settings › Privacy and security › Site settings › Location › allow Hood Ride"
@@ -1158,8 +1274,8 @@ msgid "open {app} › ⋮ › Settings › Site settings › Location › allow 
 msgstr "{app} 열기 › ⋮ › 설정 › 사이트 설정 › 위치 › Hood Ride 허용"
 
 #: priv/static/sendfilter.js
-msgid "open ⋮ › Settings › Site settings › Location › Ask to allow"
-msgstr "⋮ 열기 › 설정 › 사이트 권한 › 위치 › 허용 여부 확인"
+msgid "open ⋮ › Settings › Site settings › Exceptions › this site › Location › Allowed"
+msgstr "⋮ 열기 › 설정 › 사이트 설정 › 예외 목록 › 이 사이트 › 위치 › 허용됨"
 
 #: priv/static/index.html
 msgid "or go to hoodride.app on your phone"
@@ -1197,6 +1313,10 @@ msgstr "운전하려면"
 msgctxt "why location is needed"
 msgid "to show where you are"
 msgstr "내 위치를 표시하려면"
+
+#: priv/static/app.js
+msgid "to {place}"
+msgstr "{place}까지"
 
 #: priv/static/sendfilter.js
 msgid "turn on Location (swipe down › Location)"
@@ -1324,6 +1444,10 @@ msgid "{name} isn't in view — zoom in and find their car again"
 msgstr "{name} 님이 화면에 보이지 않아요. 확대해서 차량을 다시 찾아보세요"
 
 #: priv/static/app.js
+msgid "{name} wants a ride"
+msgstr "{name}님이 탑승을 원해요"
+
+#: priv/static/app.js
 msgid "{name}'s gone offline — try another driver"
 msgstr "{name} 님이 오프라인이 됐어요. 다른 운전자를 찾아보세요"
 
@@ -1411,6 +1535,30 @@ msgstr "✋ 근처에 차가 필요한 사람이 있어요"
 msgid "✋ needs a ride"
 msgstr "✋ 차가 필요해요"
 
+#: priv/static/distance.js
+msgid "🏁 About {distance} to the destination"
+msgstr "🏁 목적지까지 약 {distance}"
+
+#: priv/static/app.js
+msgid "🏁 Move the map to put the pin where you're going"
+msgstr "🏁 지도를 움직여 핀을 목적지에 맞추세요"
+
+#: priv/static/app.js
+msgid "🏁 Pick on the map"
+msgstr "🏁 지도에서 선택"
+
+#: priv/static/app.js
+msgid "🏁 Picked on the map — change"
+msgstr "🏁 지도에서 선택됨 — 변경"
+
+#: priv/static/app.js
+msgid "🏁 Set destination here"
+msgstr "🏁 목적지를 여기로"
+
+#: priv/static/distance.js
+msgid "🏁 The destination is close by"
+msgstr "🏁 목적지가 가까워요"
+
 #: priv/static/app.js
 msgid "💬 Chat"
 msgstr "💬 채팅"
@@ -1419,13 +1567,29 @@ msgstr "💬 채팅"
 msgid "💬 Chat ({count})"
 msgstr "💬 채팅({count})"
 
+#: priv/static/app.js
+msgid "💬 Text"
+msgstr "💬 문자"
+
+#: priv/static/app.js
+msgid "📋 Requests ({count})"
+msgstr "📋 요청 ({count})"
+
 #: priv/static/sendfilter.js
 msgid "📍 Allow location when your browser asks — Hood Ride needs it {why}"
 msgstr "📍 브라우저에서 물어보면 위치를 허용하세요. Hood Ride는 {why} 위치가 필요해요"
 
+#: priv/static/app.js
+msgid "📍 Current location — change"
+msgstr "📍 현재 위치 — 변경"
+
 #: priv/static/app.js, priv/static/locator.js, priv/static/sendfilter.js
 msgid "📍 Finding your location…"
 msgstr "📍 내 위치를 찾는 중…"
+
+#: priv/static/sendfilter.js
+msgid "📍 Hood Ride can't get your location — {why}: {device}. Still not working? Allow Hood Ride: {steps}"
+msgstr "📍 Hood Ride가 위치를 가져올 수 없어요. {why} {device}. 그래도 안 되면 Hood Ride를 허용하세요: {steps}"
 
 #: priv/static/sendfilter.js
 msgid "📍 Location is blocked for Hood Ride — allow it {why}: {steps}"
@@ -1448,8 +1612,24 @@ msgid "📍 Move pin"
 msgstr "📍 핀 이동"
 
 #: priv/static/app.js
+msgid "📍 Move the map to put the pin on your pickup"
+msgstr "📍 지도를 움직여 핀을 탑승 위치에 맞추세요"
+
+#: priv/static/app.js
+msgid "📍 Picked on the map — change"
+msgstr "📍 지도에서 선택됨 — 변경"
+
+#: priv/static/app.js
 msgid "📍 Pin removed — your driver will come to you"
 msgstr "📍 핀을 삭제했어요. 운전자가 내 위치로 올 거예요"
+
+#: priv/static/app.js
+msgid "📍 Pinned place · {when}"
+msgstr "📍 핀으로 표시한 곳 · {when}"
+
+#: priv/static/app.js
+msgid "📍 Set pickup here"
+msgstr "📍 탑승 위치를 여기로"
 
 #: priv/static/locator.js
 msgid "📍 Share your location"
@@ -1488,8 +1668,28 @@ msgid "🟢 You're online · nobody nearby yet"
 msgstr "🟢 온라인 상태예요 · 아직 근처에 아무도 없어요"
 
 #: priv/static/app.js
+msgid "🧭 Navigate"
+msgstr "🧭 길 안내"
+
+#: priv/static/app.js
+msgid "🧭 Navigate to destination"
+msgstr "🧭 목적지로 길 안내"
+
+#: priv/static/app.js
+msgid "🧭 Open in maps"
+msgstr "🧭 지도에서 열기"
+
+#: priv/static/app.js
+msgid "🧭 Searching the address {name} typed"
+msgstr "🧭 {name}님이 입력한 주소를 검색 중"
+
+#: priv/static/app.js
 msgid "🧭 Waiting for {name}'s exact location — or ask them to set a 📍 meeting spot"
 msgstr "🧭 {name} 님의 정확한 위치를 기다리는 중이에요. 또는 📍 만날 장소를 설정해 달라고 요청하세요"
+
+#: priv/static/app.js
+msgid "🧭 Where {name} was when they sent the request"
+msgstr "🧭 {name}님이 요청을 보낼 때 있던 곳"
 
 #: priv/static/ridepos.js
 msgid "🧭 {name} was last seen there over an hour ago"

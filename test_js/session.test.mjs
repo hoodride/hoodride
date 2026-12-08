@@ -10,7 +10,7 @@ import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 
 const require = createRequire(import.meta.url);
-const { connectParams, noteQuietReload, takeQuietReload } = require("../priv/static/session.js");
+const { connectParams, noteQuietReload, takeQuietReload, noteTrip, takeTrip, noteDrafts, takeDrafts } = require("../priv/static/session.js");
 
 // a stand-in for window.sessionStorage
 function storage() {
@@ -86,4 +86,81 @@ test("sign-in goes to Google anywhere but this machine", () => {
   for (const h of ["localhost", "127.0.0.1", "[::1]"]) assert.equal(loginRoute(h), "dev", h);
   for (const h of ["hoodride.app", "192.168.1.20", "abc.trycloudflare.com", "localhost.evil.com"])
     assert.equal(loginRoute(h), "google", h);
+});
+
+// (owner, 2026-12-06, "C") back from Settings after "blocked", the page
+// reloads to take the new "allow" — her kept trip (memory only) went with
+// it. Handed across that one reload in this tab, read and deleted the
+// moment the page starts: never kept, never read twice
+const TRIP = {
+  pickup: { lat: 40.75, lng: -73.99, spot: "892a100d2c3ffff" },
+  dest: null,
+  values: { "req-pickup-text": "side door", "req-dest-text": "Riverside Mall", "req-note": "2 bags", "req-amount": "10" },
+};
+
+// (round AL review, 2026-12-06) each hand-over carries the account it
+// came from: restored only into that account (a second tab signed in as
+// someone else, the reload landed there with the first's trip and text);
+// none without an account (signed out, the demo)
+test("her kept trip crosses the app's own reload once, with its account — then gone", () => {
+  const st = storage();
+  noteTrip(st, TRIP, 77);
+  assert.deepEqual(takeTrip(st), { owner: 77, trip: TRIP });
+  assert.equal(st.size(), 0, "deleted the moment it's read");
+  assert.equal(takeTrip(st), null, "a later load: nothing");
+  noteTrip(st, TRIP, null);
+  assert.equal(st.size(), 0, "no account: nothing noted");
+});
+
+test("no trip, or one that isn't one: nothing handed over", () => {
+  const st = storage();
+  noteTrip(st, null, 77);
+  assert.equal(st.size(), 0);
+  const ok = { owner: 77, trip: TRIP };
+  for (const bad of ["{", "[]", JSON.stringify({ owner: 77, trip: { values: {} } }), JSON.stringify({ owner: 77, trip: { ...TRIP, values: { "req-note": 5 } } }), JSON.stringify({ owner: 77, trip: { ...TRIP, pickup: { lat: "x" } } }), JSON.stringify({ owner: 77, trip: { ...TRIP, values: { ...TRIP.values, extra: "x" } } }), JSON.stringify({ ...ok, owner: "77" }), JSON.stringify({ ...ok, owner: 0 }), JSON.stringify({ trip: TRIP }), JSON.stringify(TRIP)]) {
+    st.setItem("hoodride_trip_across_reload", bad);
+    assert.equal(takeTrip(st), null, bad);
+    assert.equal(st.size(), 0, "a bad one deleted too");
+  }
+});
+
+test("storage blocked: no trip, no throw", () => {
+  const blocked = { getItem() { throw new Error("no"); }, setItem() { throw new Error("no"); }, removeItem() { throw new Error("no"); } };
+  noteTrip(blocked, TRIP, 77);
+  assert.equal(takeTrip(blocked), null);
+  assert.equal(takeTrip(undefined), null);
+});
+
+// (round AJ2 review, 2026-12-06) unsent chat text across the app's own
+// reloads (new Terms: she can't send it before agreeing): by the person —
+// their name with it (a first message: the chat only on her phone, the
+// person unknown after the reload until named — round AL), whether the
+// server had the chat — read once, then gone
+const D = { 12345: { text: "be there in 5", name: "Dan", server: true }, 678: { text: "are you free?", name: "Eve", server: false } };
+test("unsent chat text crosses the app's own reload once, with its account — then gone", () => {
+  const st = storage();
+  noteDrafts(st, D, 77);
+  assert.deepEqual(takeDrafts(st), { owner: 77, drafts: D });
+  assert.equal(st.size(), 0, "deleted the moment it's read");
+  assert.deepEqual(takeDrafts(st), { owner: null, drafts: {} }, "a later load: nothing");
+  noteDrafts(st, D, null);
+  assert.equal(st.size(), 0, "no account: nothing noted");
+});
+
+test("no text, or what isn't a draft: nothing handed over", () => {
+  const st = storage();
+  noteDrafts(st, {}, 77);
+  assert.equal(st.size(), 0, "nothing typed: nothing noted");
+  const none = { owner: null, drafts: {} };
+  for (const bad of ["{", "[]", "5", JSON.stringify({ owner: 77, drafts: [] }), JSON.stringify({ owner: "x", drafts: D }), JSON.stringify({ drafts: D })]) {
+    st.setItem("hoodride_drafts_across_reload", bad);
+    assert.deepEqual(takeDrafts(st), none, bad);
+    assert.equal(st.size(), 0, "a bad one deleted too");
+  }
+  // the good kept, the bad left out
+  st.setItem("hoodride_drafts_across_reload", JSON.stringify({ owner: 77, drafts: { 1: { text: "keep", name: "Kim", server: false }, nope: { text: "x", name: "y", server: false }, 2: { text: 7 }, 3: { text: "a".repeat(10001), name: "z", server: true }, 4: { text: "no name", server: true }, 5: { text: "x", name: "n".repeat(201), server: true } } }));
+  assert.deepEqual(takeDrafts(st), { owner: 77, drafts: { 1: { text: "keep", name: "Kim", server: false } } });
+  const blocked = { getItem() { throw new Error("no"); }, setItem() { throw new Error("no"); }, removeItem() { throw new Error("no"); } };
+  noteDrafts(blocked, D, 77);
+  assert.deepEqual(takeDrafts(blocked), none);
 });

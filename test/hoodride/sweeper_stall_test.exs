@@ -155,6 +155,9 @@ defmodule Hoodride.SweeperStallTest do
     :ok = Geo.driver_update(me, @cell, @spot, [])
     {:ok, _} = Registry.register(Hoodride.UserChannels, d.id, nil)
     Geo.user_connected(d.id)
+    # (the waiting rider still around: one never seen is gone, their
+    # request ended — no timer since 2026-12-04)
+    Geo.user_connected(9_701)
     :ok = Hoodride.Requests.create(%{id: 9_701, name: "W", photo: nil}, d.id)
     HoodrideWeb.Endpoint.subscribe("user:9701")
     # silent 3+ minutes by the pass's look

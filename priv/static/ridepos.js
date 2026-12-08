@@ -53,6 +53,17 @@
     return peer.posExact === true && peer.pos ? peer.pos : null;
   }
 
+  // where she was at Send: a "Current location" pickup, marked live — the
+  // point the driver gets on Accept (owner, 2026-12-07, round AX4: Navigate
+  // said "waiting" with it on his phone). Never an older app's block middle
+  // (live: false); a chosen pickup is the ride's pin already
+  function sentPoint(trip) {
+    const p = trip && trip.pickup;
+    return p && p.chosen !== true && p.live === true && typeof p.lat === "number" && typeof p.lng === "number"
+      ? { lat: p.lat, lng: p.lng }
+      : null;
+  }
+
   function lastSeen(peerAgeMs) {
     if (typeof peerAgeMs !== "number" || fresh(peerAgeMs)) return null;
     if (peerAgeMs >= 3_600_000) return t("last seen over an hour ago");
@@ -89,5 +100,5 @@
     return null;
   }
 
-  return { FRESH_MS, fresh, received, ageMs, arrivalTarget, navTarget, lastSeen, lastSeenThere, mayAnnounce, afterJoin, ARRIVED_SHOW_MS, arrivedPhase };
+  return { FRESH_MS, fresh, received, ageMs, arrivalTarget, navTarget, sentPoint, lastSeen, lastSeenThere, mayAnnounce, afterJoin, ARRIVED_SHOW_MS, arrivedPhase };
 });

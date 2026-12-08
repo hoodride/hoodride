@@ -5,7 +5,7 @@ defmodule HoodrideWeb.SignInTokensTest do
 
     * using the app keeps you signed in: opening it (/api/state) or
       reconnecting (/api/socket_token) replaces a week-old token — signed
-      out only after 30 days without opening the app, a year at most;
+      out 23 to 30 days after you last open the app, a year at most;
     * THE BUG this closes: a connection pass made during a sign-out used to
       stay valid for a day. A pass now names its sign-in; the sign-out
       deletes it — refused at connect AND at join (Phoenix subscribes a
@@ -15,8 +15,8 @@ defmodule HoodrideWeb.SignInTokensTest do
       meanwhile left a ghost hand);
     * a Google refresh finishing after a sign-out everywhere doesn't sign
       that device back in;
-    * signing in again from the same browser (the silent refresh does, on
-      every return) never piles up tokens.
+    * signing in again from the same browser (a Google refresh does) never
+      piles up tokens.
   """
   use HoodrideWeb.ConnCase, async: false
 
@@ -80,17 +80,21 @@ defmodule HoodrideWeb.SignInTokensTest do
       assert Enum.all?(replies, &(json_response(&1, 200)["user"]["id"] == u.id))
       assert tokens(u) == [[2]]
 
-      # the reply that got the new cookie: it works, and using it means a
-      # replay never takes it back
+      # the replies that got the new cookie (inside the rescue window each
+      # carries the SAME one): it works, and once used a replay never gets
+      # anything again
       [new] =
-        for r <- replies,
-            t = get_session(r, :user_token),
-            t != get_session(conn, :user_token),
-            do: t
+        for(
+          r <- replies,
+          t = get_session(r, :user_token),
+          t != get_session(conn, :user_token),
+          do: t
+        )
+        |> Enum.uniq()
 
       in_use = init_test_session(build_conn(), %{get_session(conn) | "user_token" => new})
       assert me(in_use)["id"] == u.id
-      # more than a minute on (past the lost-reply wait): used, so kept
+      # used: later replays renew nothing, and it stays the sign-in
       TestHelpers.age_sign_in(%{"user_token" => new}, 61_000, 0)
       for _ <- 1..5, do: get(conn, "/api/state")
       assert me(in_use)["id"] == u.id
@@ -317,6 +321,63 @@ defmodule HoodrideWeb.SignInTokensTest do
       conn = post(%{recycle(conn) | host: "localhost"}, "/api/dev_login", %{"name" => "TkDev"})
       id = me(recycle(conn))["id"]
       assert tokens(%{id: id}) == [[1]]
+    end
+  end
+
+  # (sign-in review, 2026-12-05) the check had two answers: a person not in
+  # memory (the Sweeper dropped them) with the database unable to answer
+  # was told "signed_out" — false, and against the rule: "try again", never
+  # "signed out" (Hoodride.SessionTokens). Now "busy" at a join (come back
+  # later) and "try_again" to an action (round 1: "busy" means "on a ride"
+  # to Accept)
+  describe "the database can't answer: busy or try again, never 'signed out'" do
+    setup do
+      on_exit(fn -> Application.delete_env(:hoodride, :session_tokens_hook) end)
+      :ok
+    end
+
+    defp database_down do
+      :ok = Hoodride.SessionTokens.reset_memory()
+
+      Application.put_env(:hoodride, :session_tokens_hook, fn
+        :read -> raise DBConnection.ConnectionError, "down"
+        _ -> :ok
+      end)
+    end
+
+    test "a join: busy (come back later), never 'signed_out'" do
+      u = user("tk-down-join")
+
+      {:ok, socket} =
+        Phoenix.ChannelTest.connect(HoodrideWeb.UserSocket, %{},
+          connect_info: %{session: TestHelpers.session_for(u.id)}
+        )
+
+      database_down()
+
+      for topic <- ["user:#{u.id}", "world", "ride:r1"] do
+        assert {:error, %{reason: "busy"} = reply} = subscribe_and_join(socket, topic, %{}), topic
+        assert is_integer(reply.retry_min_ms) and is_integer(reply.retry_max_ms)
+      end
+    end
+
+    test "an action: try again, never 'signed_out' nor 'busy' — and the connection kept" do
+      u = user("tk-down-act")
+
+      {:ok, socket} =
+        Phoenix.ChannelTest.connect(HoodrideWeb.UserSocket, %{},
+          connect_info: %{session: TestHelpers.session_for(u.id)}
+        )
+
+      {:ok, _, chan} = subscribe_and_join(socket, "user:#{u.id}", %{})
+      database_down()
+
+      # (its own word: "busy" means "on a ride" to Accept — round 1,
+      # 2026-12-06: "Finish your current ride first", the request hidden)
+      ref = Phoenix.ChannelTest.push(chan, "hand_up", %{"spot" => @cell})
+      assert_reply ref, :error, %{reason: "try_again"}
+      refute_received %Phoenix.Socket.Broadcast{event: "disconnect"}
+      assert Geo.hand_of(u.id) == nil
     end
   end
 end

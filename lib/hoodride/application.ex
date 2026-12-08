@@ -102,6 +102,9 @@ defmodule Hoodride.Application do
       # shared per-user rate counters (Hoodride.Throttle); cleans itself
       {Hoodride.RateLimit, clean_period: :timer.minutes(1)},
       Hoodride.Sweeper,
+      # expired sign-in records deleted once a day (the privacy policy's
+      # promise) — its own process: the Sweeper never waits on the database
+      Hoodride.TokenPrune,
       # new people turned away while memory is short (checked every second)
       Hoodride.Admission,
       # Start to serve requests, typically the last entry

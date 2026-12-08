@@ -8,7 +8,9 @@ defmodule HoodrideWeb.SessionGate do
        socket that connected while a sign-out (or an account deletion) ran
        can miss that message — it is refused here at its first join, with
        `signed_out`, and closed. (Before, a connection pass made during a
-       sign-out stayed valid for a day: server review, 2026-11-08.)
+       sign-out stayed valid for a day: server review, 2026-11-08.) Not
+       known (not in memory, the database not answering): `busy`, as in 3
+       — never `signed_out` (sign-in review, 2026-12-05).
     2. a socket that lost the session (Hoodride.SessionStamp: an automatic
        reconnect while a newer choice exists) is refused with
        `session_moved` and closed. Its app shows "Use here".
@@ -24,9 +26,18 @@ defmodule HoodrideWeb.SessionGate do
 
   @spec check(Phoenix.Socket.t()) :: :ok | {:error, map}
   def check(%Phoenix.Socket{assigns: assigns} = socket) do
+    sign_in = HoodrideWeb.Auth.sign_in_state(assigns.user_id, assigns[:token_hash])
+
     cond do
-      not HoodrideWeb.Auth.signed_in?(assigns.user_id, assigns[:token_hash]) ->
+      sign_in == :out ->
         refuse(socket, "signed_out")
+
+      # the sign-in couldn't be checked (the database didn't answer): as
+      # "busy" below — the app comes back later; never "signed_out" (it
+      # said so: sign-in review, 2026-12-05)
+      sign_in == :unavailable ->
+        {min, max} = Hoodride.Admission.retry_window()
+        refuse(socket, "busy", %{retry_min_ms: min, retry_max_ms: max})
 
       assigns[:moved] == true ->
         refuse(socket, "session_moved")

@@ -10,12 +10,20 @@ msgid "(request withdrawn)"
 msgstr "(cerere retrasă)"
 
 #: priv/static/app.js
+msgid "1 bag of laundry"
+msgstr "1 sac de rufe"
+
+#: priv/static/app.js
 msgid "Accept ride"
 msgstr "Acceptă cursa"
 
 #: priv/static/app.js
 msgid "Accepting the ride…"
 msgstr "Se acceptă cursa…"
+
+#: priv/static/app.js
+msgid "Accepting {name}'s ride…"
+msgstr "Se acceptă cursa lui {name}…"
 
 #: priv/static/app.js
 msgid "Accepting…"
@@ -42,8 +50,32 @@ msgid "Add your phone number?"
 msgstr "Adaugi numărul tău de telefon?"
 
 #: priv/static/app.js
+msgid "Address (needed)"
+msgstr "Adresă (necesară)"
+
+#: priv/static/app.js
+msgid "Address (optional)"
+msgstr "Adresă (opțională)"
+
+#: priv/static/app.js
 msgid "Already added"
 msgstr "Deja adăugat"
+
+#: priv/static/index.html
+msgid "Amount (optional)"
+msgstr "Sumă (opțional)"
+
+#: priv/static/app.js
+msgid "Amount: a number, like 10 or 7.50"
+msgstr "Sumă: un număr, ca 10 sau 7,50"
+
+#: priv/static/app.js
+msgid "Amount: at most {max}"
+msgstr "Sumă: cel mult {max}"
+
+#: priv/static/app.js
+msgid "Ask {name} for a ride"
+msgstr "Cere-i lui {name} o cursă"
 
 #: priv/static/app.js
 msgid "Asked the first time you navigate"
@@ -56,6 +88,10 @@ msgstr "Cel puțin {min} caractere"
 #: priv/static/index.html
 msgid "Back"
 msgstr "Înapoi"
+
+#: priv/static/index.html
+msgid "Back to the request"
+msgstr "Înapoi la cerere"
 
 #: priv/static/index.html
 msgid "Before you start"
@@ -366,6 +402,10 @@ msgstr "Ștergi contul?"
 msgid "Demo"
 msgstr "Demo"
 
+#: priv/static/app.js, priv/static/index.html
+msgid "Destination"
+msgstr "Destinație"
+
 #: priv/static/app.js
 msgid "Draft"
 msgstr "Ciornă"
@@ -405,6 +445,10 @@ msgstr "Mai întâi termină cursa actuală"
 #: priv/static/app.js
 msgid "Free"
 msgstr "Gratuit"
+
+#: priv/static/app.js
+msgid "Free ride"
+msgstr "Cursă gratuită"
 
 #: priv/static/app.js
 msgid "GO OFFLINE"
@@ -497,8 +541,16 @@ msgid "Language"
 msgstr "Limbă"
 
 #: priv/static/app.js
+msgid "Laundromat on 3rd"
+msgstr "Spălătoria de pe strada 3"
+
+#: priv/static/app.js
 msgid "Leave demo"
 msgstr "Ieși din demo"
+
+#: priv/static/index.html
+msgid "Leave empty to ask for a free ride."
+msgstr "Lasă gol ca să ceri o cursă gratuită."
 
 #: priv/static/app.js
 msgid "Loading older chats…"
@@ -531,6 +583,10 @@ msgstr "Marcaj pe hartă"
 #: priv/static/index.html
 msgid "Meet here"
 msgstr "Ne întâlnim aici"
+
+#: priv/static/index.html
+msgid "Meeting somewhere else? Pick it on the map so the driver goes there."
+msgstr "Vă întâlniți în altă parte? Alege locul pe hartă ca șoferul să meargă acolo."
 
 #: priv/static/index.html
 msgid "Message"
@@ -601,6 +657,10 @@ msgid "No phone number"
 msgstr "Fără număr de telefon"
 
 #: priv/static/app.js
+msgid "No ride requests waiting"
+msgstr "Nicio cerere de cursă în așteptare"
+
+#: priv/static/app.js
 msgid "No trips yet"
 msgstr "Nicio cursă încă"
 
@@ -615,6 +675,10 @@ msgstr "Neadăugat"
 #: priv/static/app.js
 msgid "Not available"
 msgstr "Indisponibil"
+
+#: priv/static/index.html
+msgid "Note (optional)"
+msgstr "Notă (opțional)"
 
 #: priv/static/index.html
 msgid "Open directions in"
@@ -658,6 +722,10 @@ msgstr "Preiei: {name} · atinge 🧭 pentru navigare"
 #: priv/static/app.js
 msgid "Picking up {name} · {seen} · tap 🧭 to navigate"
 msgstr "Preiei: {name} · {seen} · atinge 🧭 pentru navigare"
+
+#: priv/static/app.js, priv/static/index.html
+msgid "Pickup"
+msgstr "Preluare"
 
 #: priv/static/index.html
 msgid "Please read and agree to our {terms} and {privacy}."
@@ -704,6 +772,10 @@ msgid "Remove my number"
 msgstr "Șterge numărul meu"
 
 #: priv/static/index.html
+msgid "Remove the pin"
+msgstr "Scoate acul"
+
+#: priv/static/index.html
 msgid "Removing it later stops it being sent on new rides; people you've already ridden with keep it."
 msgstr "Dacă îl ștergi mai târziu, nu mai e trimis la cursele noi; cei cu care ai mers deja îl păstrează."
 
@@ -716,8 +788,8 @@ msgid "Request declined"
 msgstr "Cerere refuzată"
 
 #: priv/static/app.js
-msgid "Request expired — ask again or try another driver"
-msgstr "Cererea a expirat – cere din nou sau încearcă alt șofer"
+msgid "Request ended"
+msgstr "Cererea s-a încheiat"
 
 #: priv/static/app.js, priv/static/index.html
 msgid "Request ride"
@@ -735,9 +807,17 @@ msgstr "Se trimite cererea de cursă…"
 msgid "Requesting…"
 msgstr "Se trimite…"
 
+#: priv/static/index.html
+msgid "Requests"
+msgstr "Cereri"
+
 #: priv/static/app.js
 msgid "Ride ended"
 msgstr "Cursă încheiată"
+
+#: priv/static/index.html
+msgid "Ride requests"
+msgstr "Cereri de cursă"
 
 #: priv/static/app.js
 msgid "Ride with {name}"
@@ -771,6 +851,10 @@ msgstr "Pasagerii care uită ceva în mașina ta te vor putea suna. E trimis doa
 msgid "Rides from your neighborhood"
 msgstr "Curse cu vecinii tăi"
 
+#: priv/static/app.js
+msgid "Riverside Mall"
+msgstr "Mall-ul de lângă râu"
+
 #: priv/static/sendfilter.js
 msgid "Safari Websites (or your browser's name, if you don't use Safari)"
 msgstr "Site-uri Safari (sau numele browserului tău, dacă nu folosești Safari)"
@@ -794,6 +878,14 @@ msgstr "Caută limbi"
 #: priv/static/index.html
 msgid "Send"
 msgstr "Trimite"
+
+#: priv/static/index.html
+msgid "Send request"
+msgstr "Trimite cererea"
+
+#: priv/static/app.js
+msgid "Set where to pick you up — tap 📍 and pick it on the map"
+msgstr "Stabilește de unde să fii luat — atinge 📍 și alege pe hartă"
 
 #: priv/static/index.html
 msgid "Settings"
@@ -854,6 +946,10 @@ msgid "Source code on GitHub"
 msgstr "Codul sursă pe GitHub"
 
 #: priv/static/app.js
+msgid "Still finding where you are — try again in a moment, or tap 📍 and pick it on the map"
+msgstr "Încă îți căutăm locul — încearcă din nou peste un moment sau atinge 📍 și alege pe hartă"
+
+#: priv/static/app.js
 msgid "Tap again to end"
 msgstr "Atinge din nou ca să închei"
 
@@ -881,6 +977,14 @@ msgstr "Pasagerul acela nu mai caută o cursă"
 msgid "That's a different Google account — sign out first to use it"
 msgstr "Acesta e alt cont Google – deconectează-te întâi ca să-l folosești"
 
+#: priv/static/index.html
+msgid "The driver sees the addresses before accepting."
+msgstr "Șoferul vede adresele înainte să accepte."
+
+#: priv/static/index.html
+msgid "The driver sees this before accepting. Put addresses in Pickup and Destination."
+msgstr "Șoferul vede asta înainte să accepte. Pune adresele la Preluare și Destinație."
+
 #: priv/static/app.js
 msgid "This browser can't show the map — turn on hardware acceleration in its settings, or try another browser"
 msgstr "Acest browser nu poate afișa harta – activează accelerarea hardware din setările lui sau încearcă alt browser"
@@ -894,8 +998,8 @@ msgid "This page doesn't exist."
 msgstr "Pagina aceasta nu există."
 
 #: priv/static/app.js
-msgid "Too late — the request was withdrawn"
-msgstr "Prea târziu – cererea a fost retrasă"
+msgid "Too long — at most {n}"
+msgstr "Prea lung — cel mult {n}"
 
 #: priv/static/app.js, priv/static/chatlist.js
 msgid "Too long — shorten your message to send"
@@ -904,6 +1008,10 @@ msgstr "Mesaj prea lung – scurtează mesajul ca să-l poți trimite"
 #: priv/static/app.js
 msgid "Too long — {max} characters at most"
 msgstr "Prea lung – cel mult {max} caractere"
+
+#: priv/static/app.js
+msgid "Too many marks stacked on one letter"
+msgstr "Prea multe semne pe o singură literă"
 
 #: priv/static/index.html
 msgid "Trips"
@@ -916,6 +1024,10 @@ msgstr "Încearcă din nou"
 #: priv/static/index.html
 msgid "Type one, then tap + Add"
 msgstr "Scrie una, apoi atinge + Adaugă"
+
+#: priv/static/app.js
+msgid "Type where you're going"
+msgstr "Scrie unde mergi"
 
 #: priv/static/index.html
 msgid "Type {word} to confirm"
@@ -936,6 +1048,10 @@ msgstr "Deblochezi pe {name}?"
 #: priv/static/app.js
 msgid "Update available — tap to reload"
 msgstr "Actualizare disponibilă – atinge pentru reîncărcare"
+
+#: priv/static/index.html
+msgid "Use current location"
+msgstr "Folosește locația actuală"
 
 #: priv/static/app.js
 msgid "Use here"
@@ -1049,7 +1165,7 @@ msgstr "Numele și fotografia vin din contul {provider}"
 msgid "Your ride ended"
 msgstr "Cursa ta s-a încheiat"
 
-#: priv/static/rehydrate.js
+#: priv/static/app.js, priv/static/rehydrate.js
 msgid "Your ride request ended — ask again if you still need a ride"
 msgstr "Cererea ta de cursă s-a încheiat. Cere din nou dacă mai ai nevoie de o cursă"
 
@@ -1146,8 +1262,8 @@ msgid "omw in a sec 🚗"
 msgstr "Plec într-o clipă 🚗"
 
 #: priv/static/sendfilter.js
-msgid "open the menu › Settings › Sites and downloads › Site permissions › Location"
-msgstr "deschide meniul › Setări › Site-uri și descărcări › Permisiuni site › Locație"
+msgid "open the menu › Settings › Sites and downloads › Site permissions › Location › allow Hood Ride"
+msgstr "deschide meniul › Setări › Site-uri și descărcări › Permisiuni site › Locație › permite Hood Ride"
 
 #: priv/static/sendfilter.js
 msgid "open your browser's Settings › Privacy and security › Site settings › Location › allow Hood Ride"
@@ -1158,8 +1274,8 @@ msgid "open {app} › ⋮ › Settings › Site settings › Location › allow 
 msgstr "deschide {app} › ⋮ › Setări › Setări pentru site-uri › Locație › permite Hood Ride"
 
 #: priv/static/sendfilter.js
-msgid "open ⋮ › Settings › Site settings › Location › Ask to allow"
-msgstr "deschide ⋮ › Setări › Permisiuni pentru site-uri › Locație › Întreabă pentru a permite"
+msgid "open ⋮ › Settings › Site settings › Exceptions › this site › Location › Allowed"
+msgstr "deschide ⋮ › Setări › Setările site-ului › Excepții › acest site › Locație › Permis"
 
 #: priv/static/index.html
 msgid "or go to hoodride.app on your phone"
@@ -1197,6 +1313,10 @@ msgstr "ca să poți conduce"
 msgctxt "why location is needed"
 msgid "to show where you are"
 msgstr "ca să se vadă unde ești"
+
+#: priv/static/app.js
+msgid "to {place}"
+msgstr "spre {place}"
 
 #: priv/static/sendfilter.js
 msgid "turn on Location (swipe down › Location)"
@@ -1338,6 +1458,10 @@ msgid "{name} isn't in view — zoom in and find their car again"
 msgstr "{name} nu se vede pe hartă – mărește harta și găsește din nou mașina"
 
 #: priv/static/app.js
+msgid "{name} wants a ride"
+msgstr "{name} vrea o cursă"
+
+#: priv/static/app.js
 msgid "{name}'s gone offline — try another driver"
 msgstr "{name} a ieșit offline – încearcă alt șofer"
 
@@ -1425,6 +1549,30 @@ msgstr "✋ Cineva din apropiere are nevoie de o cursă"
 msgid "✋ needs a ride"
 msgstr "✋ are nevoie de o cursă"
 
+#: priv/static/distance.js
+msgid "🏁 About {distance} to the destination"
+msgstr "🏁 Cam {distance} până la destinație"
+
+#: priv/static/app.js
+msgid "🏁 Move the map to put the pin where you're going"
+msgstr "🏁 Mută harta ca acul să fie la destinație"
+
+#: priv/static/app.js
+msgid "🏁 Pick on the map"
+msgstr "🏁 Alege pe hartă"
+
+#: priv/static/app.js
+msgid "🏁 Picked on the map — change"
+msgstr "🏁 Ales pe hartă — schimbă"
+
+#: priv/static/app.js
+msgid "🏁 Set destination here"
+msgstr "🏁 Destinația aici"
+
+#: priv/static/distance.js
+msgid "🏁 The destination is close by"
+msgstr "🏁 Destinația e aproape"
+
 #: priv/static/app.js
 msgid "💬 Chat"
 msgstr "💬 Chat"
@@ -1433,13 +1581,29 @@ msgstr "💬 Chat"
 msgid "💬 Chat ({count})"
 msgstr "💬 Chat ({count})"
 
+#: priv/static/app.js
+msgid "💬 Text"
+msgstr "💬 SMS"
+
+#: priv/static/app.js
+msgid "📋 Requests ({count})"
+msgstr "📋 Cereri ({count})"
+
 #: priv/static/sendfilter.js
 msgid "📍 Allow location when your browser asks — Hood Ride needs it {why}"
 msgstr "📍 Permite accesul la locație când te întreabă browserul – Hood Ride are nevoie de ea {why}"
 
+#: priv/static/app.js
+msgid "📍 Current location — change"
+msgstr "📍 Locația actuală — schimbă"
+
 #: priv/static/app.js, priv/static/locator.js, priv/static/sendfilter.js
 msgid "📍 Finding your location…"
 msgstr "📍 Îți căutăm locația…"
+
+#: priv/static/sendfilter.js
+msgid "📍 Hood Ride can't get your location — {why}: {device}. Still not working? Allow Hood Ride: {steps}"
+msgstr "📍 Hood Ride nu îți poate obține locația – {why}: {device}. Tot nu merge? Permite Hood Ride: {steps}"
 
 #: priv/static/sendfilter.js
 msgid "📍 Location is blocked for Hood Ride — allow it {why}: {steps}"
@@ -1462,8 +1626,24 @@ msgid "📍 Move pin"
 msgstr "📍 Mută marcajul"
 
 #: priv/static/app.js
+msgid "📍 Move the map to put the pin on your pickup"
+msgstr "📍 Mută harta ca acul să fie la locul de preluare"
+
+#: priv/static/app.js
+msgid "📍 Picked on the map — change"
+msgstr "📍 Ales pe hartă — schimbă"
+
+#: priv/static/app.js
 msgid "📍 Pin removed — your driver will come to you"
 msgstr "📍 Marcaj eliminat – șoferul vine până la tine"
+
+#: priv/static/app.js
+msgid "📍 Pinned place · {when}"
+msgstr "📍 Loc marcat · {when}"
+
+#: priv/static/app.js
+msgid "📍 Set pickup here"
+msgstr "📍 Preluarea aici"
 
 #: priv/static/locator.js
 msgid "📍 Share your location"
@@ -1502,8 +1682,28 @@ msgid "🟢 You're online · nobody nearby yet"
 msgstr "🟢 Ești online · încă nu e nimeni prin apropiere"
 
 #: priv/static/app.js
+msgid "🧭 Navigate"
+msgstr "🧭 Navighează"
+
+#: priv/static/app.js
+msgid "🧭 Navigate to destination"
+msgstr "🧭 Navighează la destinație"
+
+#: priv/static/app.js
+msgid "🧭 Open in maps"
+msgstr "🧭 Deschide în hărți"
+
+#: priv/static/app.js
+msgid "🧭 Searching the address {name} typed"
+msgstr "🧭 Se caută adresa scrisă de {name}"
+
+#: priv/static/app.js
 msgid "🧭 Waiting for {name}'s exact location — or ask them to set a 📍 meeting spot"
 msgstr "🧭 Așteptăm ca {name} să trimită locația exactă – sau cere să stabilească un 📍 loc de întâlnire"
+
+#: priv/static/app.js
+msgid "🧭 Where {name} was when they sent the request"
+msgstr "🧭 Unde era {name} când a trimis cererea"
 
 #: priv/static/ridepos.js
 msgid "🧭 {name} was last seen there over an hour ago"

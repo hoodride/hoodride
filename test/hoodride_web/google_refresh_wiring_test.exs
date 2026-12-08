@@ -122,15 +122,35 @@ defmodule HoodrideWeb.GoogleRefreshWiringTest do
     assert body("updateDecision") =~ "busy: HoodUpdate.isBusy(busyView()),"
     assert body("checkForUpdate") =~ "const action = updateDecision();"
     assert length(String.split(@app, "HoodUpdate.isBusy(")) - 1 == 2
-    assert body("busyView") =~ "form: carSheetOpen(),"
+    # (the request form, or a place being picked, too — round U3 review,
+    # 2026-12-05: a quiet reload wiped her trip; requestformupdate.mjs)
+    # (…and her trip kept for the next driver, the form closed — round AA4
+    # review, 2026-12-06; requestformupdate.mjs)
+    assert body("busyView") =~
+             "form: carSheetOpen() || paySheetOpen() || phoneSheetOpen() || reqFormOpen() || !!state.pickArmed || draftKept(),"
+
     # (and an account deletion in flight, or its "signed out" message up: a
     # reload under it skipped the clean-up or lost the message —
     # twenty-second review, 2026-11-19)
     assert body("busyView") =~ "deleting: deleteInFlight || deleteSignedOut,"
     # the third: the reload on return while location is blocked (locator.js
-    # onVisible) waits while app.typing() — the car form open counts
-    assert @app =~
-             ~s[(($("chat-input") && $("chat-input").value) || "").trim() !== "" || carSheetOpen() || deleteInFlight || deleteSignedOut,]
+    # onVisible) waits while app.typing() — the car form open counts. NOT
+    # the request form or a place being picked: what she typed crosses that
+    # reload, and its "Current location" needs the GPS it brings back
+    # (round AS4, owner 2026-12-07; requestformupdate.mjs)
+    [typing] = Regex.run(~r/typing: \(\) =>.*?deleteSignedOut,/s, @app)
+
+    for part <- [
+          "carSheetOpen()",
+          # (the payment and phone forms too — round AJ2, 2026-12-06)
+          "paySheetOpen()",
+          "phoneSheetOpen()",
+          "deleteInFlight",
+          "deleteSignedOut"
+        ],
+        do: assert(typing =~ part, part)
+
+    for part <- ["reqFormOpen()", "state.pickArmed"], do: refute(typing =~ part, part)
   end
 
   test "'back' is the page shown again, focus, a restored page, or opening the app" do
@@ -160,7 +180,8 @@ defmodule HoodrideWeb.GoogleRefreshWiringTest do
   # (Chrome check): a message on screen now keeps it
   test "the reconnect after start-up doesn't wipe a message on screen" do
     b = body("softReload")
-    assert b =~ "if (!bannerTimer) setBanner(contextBanner());"
+    # (the background redraw: a message up keeps its time — refreshSituation)
+    assert b =~ "refreshSituation();"
     refute b =~ ~r/\n  setBanner\(contextBanner\(\)\);/
   end
 

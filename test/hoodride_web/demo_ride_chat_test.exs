@@ -21,7 +21,13 @@ defmodule HoodrideWeb.DemoRideChatTest do
   end
 
   test "demo, as a driver: when you accept, the chat closes" do
-    [driver] = Regex.run(~r/state\.ride = \{ peer, status: "connected" \};.*?\n  \}\n/s, @app)
+    # (with the pretend rider's trip since 2026-12-04)
+    [driver] =
+      Regex.run(
+        ~r/state\.ride = \{ peer, status: "connected", trip: peer\.demoTrip \|\| null \};.*?\n  \}\n/s,
+        @app
+      )
+
     assert driver =~ "closeChat();"
   end
 end

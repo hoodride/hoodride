@@ -126,6 +126,35 @@ defmodule Hoodride.TranslationsTest do
     end
   end
 
+  # (round AG3 review, 2026-12-06) "chce svézt" / "chce odviezť" without
+  # se/sa is GIVING a ride — the driver's banner said the rider offered
+  # one. "o odvoz" is these files' own word ("Ask {name} for a ride")
+  test "Czech and Slovak: wanting a ride is asking for one, not giving it" do
+    for lang <- ["cs", "sk"] do
+      tr = pairs(lang) |> Map.new() |> Map.fetch!("{name} wants a ride")
+      assert tr =~ "odvoz", "#{lang}: #{inspect(tr)}"
+    end
+  end
+
+  # (round AH3 review, 2026-12-06) Kannada "where you should be TAKEN" —
+  # the destination: a rider pinned it as her pickup. Said with the
+  # Pickup label's own word, here and in Amharic ("place you're taken")
+  test "Kannada and Amharic: setting the pickup names the Pickup, not where she's taken" do
+    for lang <- ["kn", "am"] do
+      tr = pairs(lang) |> Map.new()
+      label = Map.fetch!(tr, "Pickup")
+      ask = Map.fetch!(tr, "Set where to pick you up — tap 📍 and pick it on the map")
+      assert String.starts_with?(ask, label), "#{lang}: #{inspect(ask)} (label #{inspect(label)})"
+    end
+  end
+
+  # (round AW2 review, 2026-12-07) Turkish "sürücü olmak için" — "to BECOME
+  # a driver": said to someone driving already, why location is needed
+  test "Turkish: location 'to drive' is driving, not becoming a driver" do
+    tr = pairs("tr") |> Map.new() |> Map.fetch!("to drive")
+    refute tr =~ "olmak", inspect(tr)
+  end
+
   test "the checks see what they guard (each on a made-up bad line)" do
     holes = &(Regex.scan(~r/\{\w+\}/, &1) |> List.flatten() |> Enum.sort())
     refute holes.("Viaje con {nombre}") == holes.("Ride with {name}")

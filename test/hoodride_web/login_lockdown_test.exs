@@ -947,6 +947,12 @@ defmodule HoodrideWeb.LoginLockdownTest do
     test "prod: secure session cookie, dev_login off, redirect URI from the configured URL" do
       prod = Config.Reader.read!("config/prod.exs", env: :prod)
       assert prod[:hoodride][:secure_cookie] == true
+      # (round 5, 2026-12-06 — cookie tossing) the session cookie's name has
+      # the __Host- prefix: a browser keeps such a cookie only if it came
+      # over HTTPS, with Path=/ and no Domain — so a planted one (plain HTTP
+      # on a café's Wi-Fi, or another subdomain) can't shadow it. It needs
+      # Secure (above): without it every browser would drop the cookie
+      assert "__Host-" <> _ = prod[:hoodride][:session_cookie]
       assert prod[:hoodride][:dev_login] == false
       assert prod[:hoodride][:oauth_redirect_from_request] == false
     end

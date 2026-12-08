@@ -111,6 +111,13 @@
   // left), or null. Of two snapshots, the newer
   function target({ ridePos, mapPos, shared, lastSeen, now }) {
     if (ridePos) return { lat: ridePos.lat, lng: ridePos.lng, ageMs: null };
+    // a place: their request's pickup block, while it waits — picked on the
+    // map or "Current location" alike (round AA4, 2026-12-06): no age, and
+    // it's where the driver goes (review, 2026-12-04). BEFORE her ✋ on his map: the driver's number is how far
+    // he'd drive to pick her up, one number whether her ✋ is in his view or
+    // not — it jumped between her ✋ and the pickup (round Z2 review; owner,
+    // 2026-12-06). Her ✋ still shows where she is on the map
+    if (shared && shared.place) return { lat: shared.lat, lng: shared.lng, ageMs: null };
     if (mapPos) return { lat: mapPos.lat, lng: mapPos.lng, ageMs: null };
     const s = shared ? { lat: shared.lat, lng: shared.lng, ageMs: shared.ageAtRx + (now - shared.rxAt) } : null;
     const l = lastSeen ? { lat: lastSeen.lat, lng: lastSeen.lng, ageMs: now - lastSeen.at } : null;
@@ -125,5 +132,13 @@
     return away(metersBetween(here, target), unit) + (age ? ` · ${age}` : "");
   }
 
-  return { ROAD_FACTOR, unitOf, distance, away, ago, target, label };
+  // a ride request's trip, for the driver: "🏁 About 0.8 mi to the
+  // destination" — a short one its own line ("about nearby" read wrong:
+  // round N4 review, 2026-12-05)
+  function toDestination(m, unit) {
+    if (m * ROAD_FACTOR < NEARBY_M) return t("🏁 The destination is close by");
+    return t("🏁 About {distance} to the destination", { distance: distance(m, unit) });
+  }
+
+  return { ROAD_FACTOR, unitOf, distance, away, ago, target, label, toDestination };
 });

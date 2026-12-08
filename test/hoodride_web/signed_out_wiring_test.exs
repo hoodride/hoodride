@@ -84,8 +84,17 @@ defmodule HoodrideWeb.SignedOutWiringTest do
     assert f =~ "if (!why) return false;"
     # (the payment form too — 2026-12-02: its tags were lost)
     assert f =~
-             ~s[if (why === "terms" && (carSheetOpen() || paySheetOpen())) reloadAfterCarForm = true;
-  else location.reload();]
+             ~s[if (why === "terms" && (carSheetOpen() || paySheetOpen() || phoneSheetOpen())) reloadAfterCarForm = true;]
+
+    assert f =~ ~s[else if (why === "terms") reloadKeepingTrip();]
+    assert f =~ ~s[else location.reload();]
+
+    # (her trip crosses a Terms reload — never a signed-out one — and the
+    # car/payment form's held one: one helper, rounds AI4/AJ2, 2026-12-06;
+    # test_browser/requestformupdate.mjs)
+    # (car, payment and phone forms — the phone form too: round AJ2)
+    assert length(String.split(@app, "if (reloadAfterCarForm) reloadKeepingTrip();")) - 1 == 3
+    refute @app =~ "if (reloadAfterCarForm) location.reload();"
 
     [o] =
       Regex.run(
@@ -105,7 +114,7 @@ defmodule HoodrideWeb.SignedOutWiringTest do
         @app
       )
 
-    assert c =~ "if (reloadAfterCarForm) location.reload();"
+    assert c =~ "if (reloadAfterCarForm) reloadKeepingTrip();"
     # every refusal goes through it: no reload straight off ownRefusal
     refute @app =~ "(await ownRefusal(res))) return location.reload()"
     refute @app =~ "if (await ownRefusal(res)) return location.reload()"

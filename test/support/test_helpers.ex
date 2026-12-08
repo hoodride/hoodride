@@ -27,6 +27,11 @@ defmodule Hoodride.TestHelpers do
     :request_spots,
     # a request's place among the messages
     :request_after,
+    # …and its details (2026-12-04: missing here, one test's details leaked
+    # into the next — found by the round B2 tests)
+    :request_details,
+    # each page's protocol (owner, 2026-12-05)
+    :client_protocols,
     :geo_drivers,
     :geo_hands,
     :geo_presence,

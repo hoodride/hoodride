@@ -95,8 +95,48 @@ driver:  offline → GO ONLINE → see demand (cells) → chat → ACCEPT/DECLIN
 requested ──→ accepted   (becomes the ride)
           ──→ declined   (by driver)
           ──→ cancelled  (by rider)
-          ──→ expired    (sweeper, ~5 min unanswered)
+          ──→ ended      (sweeper: the rider gone past the presence grace)
 ```
+
+- **No timer (owner, 2026-12-04).** A request ends the way a chat does:
+  answered, cancelled, a block, a sign-out, or either person gone past the
+  5-minute presence grace — the driver's side by the grace-reap below, the
+  rider's by `Sweeper.end_requests_of_gone_riders` (asked again just before
+  each one ends: they may be back). Until then a request unanswered for 5
+  minutes expired, however long both people were still there. The rider is
+  told the fact ("Your ride request ended"), never "expired".
+  (`request_repair_after_ms` is only the repair pass's patience with a
+  request's leftovers.)
+
+- **Details (owner, 2026-12-04; `Hoodride.RequestDetails`).** A request
+  carries a pickup — a spot picked on the map, or "Current location": her
+  exact live reading at Send (`live: true`, owner 2026-12-07) with her map
+  block and its centre (`area`, the trip's length before Accept measured
+  from it), the driver given only the block until Accept —
+  an optional typed pickup address, the destination's typed address
+  (required — its pin optional), a note (100, counted as X counts) and an
+  optional amount (empty or 0: a free ride; no geocoding anywhere). Kept in
+  memory only (`:request_details`, keyed by the exact request
+  `{rider, driver, ts}`, written first-come before the request row — a
+  refused second request never touches the waiting one's). Before Accept
+  the driver gets the preview: the typed addresses, the pickup's block
+  (~170 m) and the destination's (when its pin was set), the trip's
+  straight-line length rounded to 100 m, note and amount — never an exact
+  point. On Accept the exact details go to the
+  ride (`Rides` state `:trip`); a chosen pickup becomes the 📍 meeting
+  pin. Navigate to pickup: the pin → the rider's live position → where she
+  was at Send ("Current location", `live`; said so — her phone locked, no
+  live position yet: owner, 2026-12-07) → the typed pickup address as a map
+  search; after "I'm here": the destination (pin,
+  else its address as a search). Protocol 6; a page from before sends no
+  details and is taken as before, for one release. Each page's protocol is
+  noted on its user-channel join by the page that stays (`Requests.note_protocol`,
+  `:client_protocols`; no version sent: noted as an old page). Kept through a
+  dropped socket; gone when that page is told it moved (its own note only)
+  or once the person is gone past the grace (the sweeper's
+  `forget_gone_protocols`). A request WITH details to a driver whose
+  page is older than 6 is refused as "unavailable" — it couldn't show them,
+  and the rider's form says the driver sees them (owner, 2026-12-05).
 
 - State lives **on the request object**, never on a person. Driver has no "request_pending"
   state — requests pile up independently in the inbox; one resolving touches nothing else.
@@ -117,8 +157,8 @@ requested ──→ accepted   (becomes the ride)
   start already routes through). The `:busy` accept paths decline-with-notice
   instead of reinserting, so no request can race back in. `driver_busy` blocks
   new requests; this rule clears pre-existing ones. Riders are notified via the
-  normal `request_declined` and re-shop immediately — no one waits out the 5-min
-  TTL on a driver who can't come.
+  normal `request_declined` and re-shop immediately — no one waits on a
+  driver who can't come.
 - Arrival is driver-declared (auto when their GPS nears the pin/rider, or the
   "I'm here" button), announced to both phones, survives rehydration.
 - **Ending a ride (any path: End ride, abandonment) leaves the driver OFFLINE.**
@@ -389,8 +429,30 @@ only what its **server-derived role** (`Hoodride.Roles`) allows:
     with Reset permissions), and WRAPS (it was one line, cut with "…"
     exactly where the steps were). The browser keeps its "no" for the open
     page even after Settings allow it, so coming back after a "blocked"
-    reloads once, quietly (`locator.js` onHidden/onVisible; never while a
-    message is half-typed). No link can open Settings: iOS refuses
+    reloads once, quietly (`locator.js` onHidden/onVisible). Never while
+    something typed would go with it (a form open, a place being picked —
+    unsent chat text no longer holds it: it crosses the reload, round AM4).
+    Her KEPT trip (the request form closed) doesn't hold it: it crosses the
+    reload in this tab (`HoodSession.noteTrip`/`takeTrip`, sessionStorage),
+    read and deleted the moment the page starts (owner "C", 2026-12-06 —
+    held for her trip, location stayed blocked; then a pill offering the
+    reload kept breaking: gone on the next screen update, over the form's
+    Send — rounds AB/AC/AD). The reload that asks for new Terms
+    (`refusedReload("terms")`) hands it across the same way (round AI4),
+    with her unsent chat text (by person — she can't send it before
+    agreeing), and so does her tap on "Update available"; all through ONE
+    helper, `reloadKeepingTrip` (round AJ2 listed every reload). A
+    signed-out reload never does — not into another sign-in. Each hand-over
+    carries her account and is put back only into it (a second tab signed
+    in as someone else: round AL); a chat draft carries the person's name
+    (a first message's chat is only on her phone: unknown after the
+    reload), waits until her chats are known — counted as in progress
+    meanwhile — and goes back as a chat the server may have (its page, or
+    its opening, brings its history; one the server hasn't becomes a new
+    chat — round AM2; with every chat already here, a missing one is made
+    as her phone's own). The demo never takes them. The car,
+    payment and phone forms all count as "a form open" for the quiet
+    reloads (busyView, typing). No link can open Settings: iOS refuses
     prefs:/App-Prefs: from the web, Chrome refuses non-BROWSABLE intents.
   - **Navigate is a real link (2026-10-29, owner's iPhone).** It was
     `window.open(…, "_blank")`: iOS made a new tab, handed it to the Google
@@ -457,7 +519,8 @@ only what its **server-derived role** (`Hoodride.Roles`) allows:
     the placeholder (Manhattan) with no blue dot; location is asked for only
     on a tap (◎, GO ONLINE, ✋, Request ride, "📍 Share your location").
     A live watch runs only while `gpsNeeded` (online driver, a GO ONLINE/✋
-    waiting, or a ride under way) and is cleared otherwise. A reading is
+    waiting, a ride under way, or the request form open with "Current
+    location") and is cleared otherwise. A reading is
     GOOD only if its accuracy ≤ one res-9 edge (~201 m); only good readings
     place a car, a ✋ or a ride position — coarser ones (warming up, or the
     phone's approximate mode, ≥1 km) move only the blue dot. GO ONLINE/✋
@@ -622,18 +685,39 @@ Design notes:
   - **Sign-in tokens — Phoenix's own design (phx.gen.auth), since 2026-11-08**
     (`Hoodride.SessionTokens`; OWASP: timeouts and logout "must be enforced
     server-side"): signing in makes a random 32-byte token; the session
-    cookie holds it, the `user_tokens` table its SHA-256 (one row per
-    signed-in device). Valid 30 days; while the app is in use (/api/state,
+    cookie holds it, the `user_tokens` table its SHA-256 (a row per sign-in;
+    a device's replaced ones stay until they expire or the per-account cap
+    needs room). Valid 30 days; while the app is in use (/api/state,
     /api/socket_token) a week-old token is REPLACED (the standard's reissue),
-    so you're signed out only after 30 days without opening the app — and a
+    so you're signed out 23 to 30 days after you last open the app (30 from
+    the last replacement). The old token is replaced ONCE and never renews
+    again. The replacement is DERIVED (HMAC-SHA256 under a key from
+    secret_key_base, of a random value drawn at the swap and kept only in
+    the database — `renewal_salt` — and the old token): for 5 minutes after
+    the swap, while it's unused, the
+    old token is handed the SAME replacement again — a lost reply rescued by
+    the phone's next try, requests sent together all agreeing, the
+    replacement itself stored nowhere (the table: hashes and that random
+    value), across restarts too (`lost_reply_window_ms`; as Supabase: the
+    parent of the active token gets the active token; windows: Okta 30 s by
+    default, Cognito ≤ 60 s, Ory ≤ 5 min). Until the sign-in review of 2026-12-05/06 the rescue had
+    no end (an old cookie could take the phone's sign-in away days later)
+    and waited a minute first (the phone's own quick retry was refused). A
     stolen copy of an old cookie dies within 30 days even while you keep
-    using it. A year at most from the real sign-in (`authenticated_at`,
-    carried over). Read from MEMORY (`:session_tokens`, loaded before the
-    web server): no database read per request. Every change takes the
+    using the app. A year at most from the real sign-in
+    (`authenticated_at`, carried over). Read from MEMORY (`:session_tokens`):
+    each person's sign-ins read in ONE query when first needed, dropped by
+    the Sweeper once they're not around (since 2026-11-17; the people around
+    at a polite stop preloaded at start — `Hoodride.WarmStart`), so no
+    database read per request for anyone in use; the database unable to
+    answer is "try again" (503; on the live connection `busy` at a join,
+    `try_again` to an action), never
+    "signed out". Every change takes the
     account's lock (`:global.trans`), database first, then memory — a
     replacement can't slip in between a sign-out's two steps (race test).
-    Signing in again from the same browser replaces its token (the silent
-    Google refresh does, on every return). Everyone signed in once more at
+    Signing in again from the same browser replaces its token (a Google
+    refresh does), and its unused replacement goes too; the token it had
+    replaced never renews again. Everyone signed in once more at
     the switch (owner: 3 accounts; it removed a whole changeover layer the
     reviews kept finding races in).
   - **The sign-out bug it closed**: a connection pass made DURING a sign-out
@@ -769,8 +853,9 @@ Design notes:
     stack traces).
   - **A per-address budget on every WebSocket handshake** (owner's choice,
     2026-10-25, "option 3"). **Changed 2026-11-14:** the token is checked
-    FIRST (a signature and a memory lookup — no database now, revoked ones
-    included) and only FAILED attempts count against the address: counting
+    FIRST (a signature and a memory lookup — a database read only for
+    someone whose sign-ins aren't in memory, since loading on demand,
+    2026-11-17) and only FAILED attempts count against the address: counting
     every attempt let one person on a café's Wi-Fi drain the address and
     lock every signed-in person there out (LoginLockdownTest). As built in
     2026-10-25: counted BEFORE the token is checked, every
@@ -927,9 +1012,9 @@ Everything live is in ETS / process state. **Every piece of state has a death ru
 |---------------------------|---------------------|-----------|
 | GPS positions             | ETS (geo tables)    | disconnect (instant) |
 | Driver availability       | ETS + Presence      | explicit GO OFFLINE (instant) or grace expiry (~5 min after socket loss) |
-| Requests                  | memory              | resolution (accepted/declined/cancelled) or expiry (~5 min) — deleted, not archived |
+| Requests (and their details) | memory           | resolution (accepted/declined/cancelled/ended — no timer since 2026-12-04) — deleted, not archived; the details go on with the ride (a resolved request's details row lingers until the repair pass, ~6 min, sent to no one) |
 | Active rides              | GenServer per ride  | End ride, or abandoned sweep (both silent ~30 min) |
-| Conversations             | ETS                 | EITHER party offline past grace (5 min, checked each minute), unless the two share a ride — the same rule that takes a car or hand off the map (owner's call 2026-10-23; until then it took BOTH gone, no open request, no ride). Both sides are told (`chat_closed`); a message sent to someone away 5+ min is lost with the chat (accepted) |
+| Conversations             | ETS                 | EITHER party offline past grace (5 min, checked each minute), unless the two share a ride or a request is open between them — the same rule that takes a car or hand off the map (owner's call 2026-10-23; until then it took BOTH gone, no open request, no ride). Both sides are told (`chat_closed`); a message sent to someone away 5+ min is lost with the chat (accepted) |
 | Aggregate counts          | ETS (derived)       | recomputed each tick from fine table |
 | A message, on the server  | ETS                 | its recipient's phone says it has it ("got") — or the chat ends. Store and forward (4b, 2026-11-30): see "Chat: store and forward" |
 | A chat's history, on the phone | the browser's storage (HoodChatStore, per account and chat) | the chat ends (told, or found gone at a reload), sign-out, account deletion; beyond its newest 20 |
@@ -1265,7 +1350,7 @@ lives outside the writer's walls → heal_unlawful_requests), crashes, future bu
 Proven by the concurrency storm test: 24 parallel processes × 40 racing ops →
 geo invariants (5–8) hold at quiesce BEFORE any sweep; one sweep → all 8 hold
 (invariants shared with the sequential fuzzer via TestHelpers — one world-law).
-(request expiry, abandoned rides, empty-room chat cleanup, count reconciliation), sleeps.
+(requests of riders gone past grace, abandoned rides, empty-room chat cleanup, count reconciliation), sleeps.
 ~40 lines. Supervised → restarts on crash, resumes next tick.
 
 - **Naive first (decided):** full scan each tick. At hood scale: sub-ms. Honest math:
@@ -1580,7 +1665,7 @@ geo invariants (5–8) hold at quiesce BEFORE any sweep; one sweep → all 8 hol
   - **`:requests_by_driver`** `{{driver_id, rider_id}, ts}`, ts = the
     request's own. A create writes the index row before `insert_new`; a
     losing create undoes its row, or restores the standing request's ts.
-    Every consuming path (cancel, decline, accept, expire, decline-all)
+    Every consuming path (cancel, decline, accept, a gone rider's end, decline-all)
     deletes exactly `{{d, r}, ts}` after its `take`, so a newer request
     between the same pair keeps its row. The main table's atomic `take`
     stays the only arbiter.
@@ -1589,10 +1674,21 @@ geo invariants (5–8) hold at quiesce BEFORE any sweep; one sweep → all 8 hol
   - **Sweeper heals:**
     - `Chat.heal_index` and `Requests.heal_index` re-add missing rows and drop
       stale ones (row by row via `foldl`, no table copy).
-    - Stale request rows are dropped only past the request TTL: a younger one
-      may be a create in flight.
+    - Stale request rows are dropped only past `request_repair_after_ms` (no
+      timer on a request now): a younger one may be a create in flight.
     - The one possible gap (a same-pair re-request inside one second, which
       the 60 s cooldown nearly rules out) is closed by the next sweep.
+    - **Request stamps (owner's call, 2026-12-05).** A request's stamp
+      (`req`, what the driver's app and Accept go by) is the SECOND it was
+      made. A request cancelled and made again in the same second gets the
+      SAME stamp, and the driver's app drops it as the withdrawn one
+      (`withdrawnReq`). Only the cooldown after a cancel or decline
+      (`request_cooldown_ms`, 60 s) keeps people from that — a journey that
+      switched it off hit it. If the cooldown ever becomes settable to under
+      1 s (the admin panel), first make stamps unique: a serial number per
+      request beside its time (stored with the row, sent as `req`, Accept
+      by it), or millisecond stamps throughout. RequestsEdgeTest fails if the
+      cooldown drops under 1 s.
   - **Invariants:** #11 (every request indexed, scope :all) and #12 (every
     conversation indexed from both sides, always).
   - **Tests:**
@@ -1646,8 +1742,8 @@ geo invariants (5–8) hold at quiesce BEFORE any sweep; one sweep → all 8 hol
     efficiency guide's advice and Cachex's janitor pattern, plus paging.
   - **Cell index drift** is three row-by-row passes, collecting only
     suspects, instead of building sets of both map tables and the index.
-  - **Expiry deletes the exact row it read** (`select_delete` on the row), so
-    a fresh re-request that landed since is never expired.
+  - **Ending a request deletes the exact row it read** (`select_delete` on
+    the row), so a fresh re-request that landed since is never ended.
   - **Orphan-seat reclaim deletes the exact `{user, ride}`,** never a newer
     seat.
   - **Proof test, born failing:** a 10k-driver healthy world, where one sweep
@@ -2153,8 +2249,22 @@ live and in /api/state with an age counted on the SERVER's clock (phones'
 clocks can be off); both disappear with their conversation or request (and
 the repair passes sweep strays). The app (priv/static/distance.js,
 HoodDistance) measures to the best position it may have: the ride
-partner's exact one → the block they show on your map → the block they
-last shared, with its age ("0.6 mi away · 20 min ago") → nothing. A car
+partner's exact one → her request's pickup block, while it waits —
+picked on the map or "Current location" alike (no age: a place, the
+block as she sent it) → the block they show on your map → the block they
+last shared, with its age ("0.6 mi away · 20 min ago") → nothing. The
+pickup comes before her ✋ on the driver's map (round Z2 review; owner,
+2026-12-06; "Current location" too, round AA4: a pickup in her own block
+followed her later messages, a reload back): his number is how far
+he'd drive to pick her up, the place 📍 and 🧭 take him after Accept, and
+one number whether her ✋ is in his view or not (it had jumped between
+her ✋ at home and the café she picked) — in the request banner, the 📋
+list and the chat header alike, redrawn as the request starts or ends.
+The card opened by tapping her ✋ ("✋ needs a ride · …") measures to
+her ✋: it's about where she is (owner, 2026-12-06, round AA2). Her ✋ still shows where she is.
+Her own block is kept beside the pickup for after it (the newer of the
+request's and one already held — a reload put back the older: round AB2);
+once the request ends, her own block again, with its age. A car
 that LEAVES your map (offline, out of view, hidden by your request or
 ride) keeps its last block and the moment it left, in this app only
 (`noteCarsGone`, 2026-11-24 — the rider's chat went blank): measured like
@@ -2163,7 +2273,7 @@ only (public anyway); a ✋ isn't kept. No expiry — the age says it;
 gone with the peer, with a reload (the map's memory), and with a ride
 with them (they've driven since) — a ride seen live, or, after the phone
 was away, the request it knew of found gone at the reload (a missed ride,
-or just a decline or an expiry: the server keeps no ride history to tell
+or just a decline or a request that ended: the server keeps no ride history to tell
 them apart — owner, 2026-11-25 — so a blank distance, which his car on
 the map fills in again; an ask whose answer never came counts as known).
 Stamped when the car is removed, not at
@@ -2392,7 +2502,22 @@ requests use the connection's copy. The rest:
   peer object (banner, open chat title, open card). 4 tests, 7/7 mutants;
   the app handler itself is glue, not run in a browser (it would need a
   real ride started during a database failure).
-Backups (when added) must expire and be named in the privacy policy.
+Backups (when added) must expire and be named in the privacy policy. The
+one kind there is so far — each deploy's database copy (deploy/db_copy.sh,
+for putting the database back if a new version fails) — does both since
+2026-12-06 (owner): kept up to 14 days — removed once older than 13
+(`prune-old 13`) by a run at midnight UTC daily (`hoodride-copies-prune.timer`,
+on time: no random delay and `AccuracySec=1s` — systemd's default lets a
+timer start up to a minute late; 13 + the day between runs; round 11 found
+14 + a day + an hour) and at each deploy. That holds while the server is
+on: off at midnight, the missed run comes at boot (`Persistent`), and a
+copy due then outlives 14 days by as long as the server was off (Slack, for
+comparison, removes deleted data from backups within 14 days) — and named on the
+privacy page, deleted accounts included (DeployRollbackTest works the 14
+out from the unit files; PrivacyTest). Before, the newest 3 stayed whatever
+their age. A server set up before then needs `setup.sh` run again for the
+daily removal: deploy.sh stops and says so until the timer is on. An empty
+copies folder is fine (a "found nothing" once failed the daily run).
 
 ## Data model (reference — the durable subset is just `users`)
 
@@ -2407,7 +2532,8 @@ rides          born from an accepted request; carry pin, started_at
 ```
 
 Separate lifespans → separate structures: users(years) / conversations(while occupied) /
-rides(hours) / requests(minutes) / positions(seconds).
+rides(hours) / requests(while both are around — no timer since 2026-12-04) /
+positions(seconds).
 
 ## Push notifications (Web Push — backend era)
 
@@ -2579,14 +2705,10 @@ off. Hood Ride never handles money; it's a note riders read before asking.
   server refuses a driver update with `no_payment` (after `no_car`). Saved
   payments can't become empty (an empty list is refused), so a yes stays
   yes, as the car's.
-* **One release only — pages from before (owner, 2026-12-02):** a page open
-  across the deploy runs the old app, which can't ask for payment methods;
-  refused, it would show "online" with no car on the map. So today's app
-  joins with protocol **5** (`{"v": 5}`) and only such a page is asked; an
-  older one (4, or none) goes online with the car alone, as before, until
-  it reloads (the protocol bump offers "Update available"). Riders just see
-  no payment bubbles on it meanwhile. **To remove next release**
-  (`UserChannel.ready_to_drive/2`'s `:knows_payments`).
+* **One release only — pages from before (owner, 2026-12-02):** a page
+  open across the deploy (protocol 4, or none) went online with the car
+  alone for one release. Removed with protocol 6 (2026-12-04): every page
+  needs a way to pay.
 * **Told honestly:** a "no_payment" refusal (the app thought it had some)
   takes the app offline and opens the form — never "online" with no car.
 * **Stored** as a JSON list on the user row (`users.payments`, an add-only
@@ -2602,6 +2724,12 @@ off. Hood Ride never handles money; it's a note riders read before asking.
   payments or ask for payment details: you and your riders settle up
   yourselves"; the account row adds "your car and the ways you take payment
   if you drive" (the car was missing there too).
+* **Privacy page, sign-in records (effective 2026-12-06, 51 languages):**
+  "up to 30 days after you last use the app" (renewed weekly, so 23–30 in
+  fact), "a few per signed-in device" (replaced ones stay until they
+  expire), "expired records are deleted within a day" (`Hoodride.TokenPrune`;
+  TokenPruneTest ties the promise to `Limits.token_prune_every_ms`). Owner
+  chose to ship it; still on the lawyer list to confirm before launch.
 * **Icon:** 🪙 coin (Fluent Emoji, MIT, as the others) — owner: not a
   dollar sign, a driver's country is unknown.
 * Design guidance followed (2026-12-02 research): chips 2+ characters,
@@ -2614,6 +2742,34 @@ off. Hood Ride never handles money; it's a note riders read before asking.
   car, + Cash, a link refused, comma, duplicate, Backspace, ✕, saved and
   online, the rider's card shows them, 5/5 hides the box, none refused —
   proven by breaking the go-online ask and the card).
+
+## Trips: on each phone (owner 2026-12-03 – 12-07, BUILT)
+
+Trips live only on the phone (`priv/static/tripstore.js`, localStorage per
+account), written when a ride starts, gone at sign-out. Each keeps who you
+rode with, their car and payments if they drove, their number if they added
+one, and the ride's places as the rider set them (`placesOf`): the words,
+and a point when she picked it on the map (a pin). Both phones keep them.
+
+- "Current location" pickup: where she was when she tapped "Send request"
+  (owner, 2026-12-07). The form runs live GPS while it's open with
+  "Current location" (`gpsNeeded({form})`, as GO ONLINE: a good reading
+  from the live watch, never a remembered one); Send waits for one
+  ("📍 Finding your location…", 15 s, then "Still finding…"). Her exact
+  point goes with the request, marked `live: true`; the server keeps it
+  with the request in memory and gives the driver only her block (and a
+  trip length measured from its centre) until he accepts
+  (`RequestDetails.preview/1`), the point with the ride (`exact/1`). A
+  request that ends otherwise: served to no one, its row removed within
+  ~6 minutes (the repair pass). Trips keep a
+  not-chosen point only when `live` (an older app sent her block's
+  middle). No point: her words only, and "Open in maps" searches them.
+- A kept point is never wiped (`update` merges: the ride's places
+  written again with words only, or none — a reload's re-read — keep it).
+- Recent places in the request form: her rider trips only, newest first;
+  a pin-only place is offered as a pickup only (a destination needs words).
+- Nothing exact reaches the driver before Accept. The privacy page says
+  so.
 
 ## Chat list
 
@@ -3250,8 +3406,8 @@ here say the rest.
   10-minute retry id — by the wall clock a forward jump made a retry
   "never seen", the message delivered twice — the day an offline
   account's "device you chose" is kept, presence (gone 5 minutes?), a
-  car's last position (frozen?), a request's age (its 5 minutes; sent to
-  the app as a wall-clock time, `Requests.wall_ts`) and a ride's silence
+  car's last position (frozen?), a request's age (sent to the app as a
+  wall-clock time, `Requests.wall_ts`) and a ride's silence
   (abandoned?). A step BACK of the wall clock kept departed cars and
   requests for as long as the step; a skipped pass only helped a forward
   jump. Only times from outside the running server still skip a jump's
@@ -3302,6 +3458,20 @@ here say the rest.
   (1 s doubling to 32 s, jitter) (SignInHardeningTest, SignInFailuresTest).
 - **The session cookie is encrypted** too (`encryption_salt`): changing it
   signed everyone out once.
+- **…and named `__Host-hoodride` in production** (sign-in review round 5,
+  2026-12-06 — cookie tossing): a browser keeps a `__Host-` cookie only if
+  it came over HTTPS with `Secure`, `Path=/` and no `Domain`, so a cookie
+  planted by plain HTTP (a café's Wi-Fi, a first visit) or by another
+  subdomain can't shadow the real one (OWASP ASVS v4.0.3 3.4.4). Dev keeps
+  `_hoodride_key` and the tests use `_hoodride_test` (their own, so
+  SessionCookieTest proves the endpoint reads the config) — plain names:
+  both run on `http://localhost` without `Secure`, which a `__Host-` cookie
+  requires. The rename signed
+  everyone out once. `deploy/check.sh` (its `cookie_check.sh`) checks the
+  live header from one request: ok when it's right; a skip only for the
+  Turnstile answer (a redirect to "/" before anything is written — then
+  check it once in a browser after signing in); otherwise a failure naming
+  the status.
 - **The sign-in cap: 4, two devices** (owner, 2026-11-17, from 10): a
   device holds 2 sign-ins for a moment after its weekly renewal, so 4
   covers iPhone Safari + the home-screen app (iOS keeps them signed in
@@ -3320,9 +3490,17 @@ here say the rest.
   account's (`lookup_as`, `lookup_hash_as`). The database unable to answer
   for someone not in memory: "try again" (503, `retry-after: 2`; the app
   retries) — NEVER "signed out" (the sign-in screen); a refused connection
-  isn't counted against the address. Start-up loads no one; it deletes
-  everyone's expired rows (each sign-in and renewal deletes its own
-  person's — 2026-11-19).
+  isn't counted against the address. Start-up loads only the people
+  around at the last polite stop (`Hoodride.WarmStart`; no one after a
+  crash or on a first start), and deletes everyone's expired rows (each sign-in and renewal deletes its own
+  person's — 2026-11-19), and so does `Hoodride.TokenPrune` once a day
+  (owner, 2026-12-06 — the privacy page promises "expired records are
+  deleted within a day"; before, someone who never came back kept a
+  useless row until the next deploy). Its own process, never the Sweeper
+  (which stays memory-only and must never wait on the database); a refusal
+  is tried again an hour later; a jumped clock skips a pass. The delete
+  finds expired rows through an index on each date (SQLite's MULTI-INDEX
+  OR), never a scan of every row (TokenPruneTest).
   (SessionTokensOnDemandTest, SignInsOnDemandTest, PresenceTest,
   ReconnectBurstTest.)
 - **The drop race** (found by the capacity run, 2026-11-17: 1 join in
@@ -3338,7 +3516,7 @@ here say the rest.
   theirs) read as "still loaded", and the read made while they were gone
   answered "signed out" / "not blocked". 4 more breaks caught.
 - **One person's sign-ins by the per-person index** (2026-11-19): "any
-  sign-in left?" (a ride's start) and the 10-per-account cap (every
+  sign-in left?" (a ride's start) and the per-account cap (every
   sign-in and renewal) read only that person's rows — they read everyone's
   (SessionTokensByUserTest: with 50,000 others in memory, ~200,000 units
   of work → under 2,000).
@@ -3374,8 +3552,9 @@ here say the rest.
   either (the reply arrived and the app was closed, or the reply was lost).
   The cap dropped that renewal first, signing the phone out the next time
   it opened the app. Now, in order: expired sign-ins, replaced ones whose
-  replacement is in use, then whole devices, the least recently renewed
-  first (SessionTokensTest).
+  replacement is in use or gone (that browser signed in again since —
+  sign-in review, 2026-12-05), then whole devices, the least recently
+  renewed first (SessionTokensTest).
 - **A connect that never opens kicks no one** (2026-11-14): the hand-over to
   your other device, and your new stamp, wait for the JOIN — see "One
   socket per account" above.
@@ -3428,6 +3607,25 @@ here say the rest.
 - A quiet update reload decides again once the worker update is done — it
   reloaded under someone who'd come back (journey `updatereturn`).
 - Location: the "is it allowed?" check gets 2 s (journey `permhang`).
+- Android "denied" can be the phone's Location switch, not a block (Chrome
+  then reports "ask"/"blocked" too — Chromium
+  geolocation_permission_context_android.cc): the Android steps name both,
+  the phone's switch first. Switched back on from the swipe-down panel
+  (the page never hides): once the check turns "allowed" while something
+  needs GPS, it restarts by itself (locator.js recheckDenied, each tick) —
+  not when it said "allowed" all along (journey `phoneoff`).
+- A reading is "live" (the request's exact pickup, ride positions, GO
+  ONLINE) only from the running watch, and not the one from before the page
+  hid. iPhone/iPad: Core Location "sometimes returns cached events" (Apple's
+  guide: check the timestamp; its sample drops events over 15 s old —
+  https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/LocationAwarenessPG/CoreLocation/CoreLocation.html) — one
+  over 15 s old by its own time isn't live (an iPad says it's a Mac: told by
+  its touchscreen; journey `applestale`). Android: one no newer than the
+  last before the page hid (journey `phoneoff`). It still moves the dot.
+- Back from a hidden page, the same watch goes on: the browsers pause it
+  while hidden and resume it themselves (WebKit's GeolocationController,
+  Chromium's visibility observer; Firefox keeps it). A fresh one asked for
+  on return made Firefox Android ask again — not done (owner, 2026-12-07).
 - Signed out elsewhere: the saved block and the refresh flag go too
   (journey `signedout`). Your car works in the demo, kept on the page.
 - Every file the page loads is on the server's served list

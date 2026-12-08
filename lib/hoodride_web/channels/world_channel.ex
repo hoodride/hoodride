@@ -97,10 +97,15 @@ defmodule HoodrideWeb.WorldChannel do
   #    (That shim is gone, 2026-12-01.)
   # 5: "Payment I accept" (owner, 2026-12-02): going online needs a way to
   #    pay; an app that knows says so on its user channel's join ({"v": 5}).
-  #    An older page, open across the deploy, can't ask for them: it goes
-  #    online with just the car, as before, for ONE release (UserChannel
-  #    driver_update) — then that goes too.
-  @protocol 5
+  #    An older page, open across the deploy, went online with just the
+  #    car for ONE release (UserChannel driver_update) — gone with 6.
+  # 6: ride requests carry their details (owner, 2026-12-04): the
+  #    destination's address required, shown to the driver before Accept,
+  #    the trip with the ride. An older page, open across the deploy, sends
+  #    none — taken without, for ONE release (UserChannel request_ride) —
+  #    and an older driver's page can't show them: both are offered the
+  #    update by this number.
+  @protocol 6
   def protocol, do: @protocol
 
   # a socket that lost the session is refused first (HoodrideWeb.SessionGate);

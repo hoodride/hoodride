@@ -467,11 +467,20 @@ defmodule HoodrideWeb.PageController do
     String.replace(
       StaticVersions.stamp(html),
       "</head>",
+      # the money amounts are in (owner, 2026-12-04): one per install, an
+      # ISO 4217 code — config :hoodride, :currency (USD by default)
       ~s(  <meta name="hoodride-build" content="#{Build.current()}">\n) <>
         ~s(  <meta name="hoodride-providers" content="#{providers}">\n) <>
+        ~s(  <meta name="hoodride-currency" content="#{currency()}">\n) <>
         turnstile <> any_device <> "</head>",
       global: false
     )
+  end
+
+  # (3 capital letters, or USD: nothing odd ever reaches the page)
+  defp currency do
+    c = Application.get_env(:hoodride, :currency, "USD")
+    if is_binary(c) and Regex.match?(~r/\A[A-Z]{3}\z/, c), do: c, else: "USD"
   end
 
   # The link preview (owner, 2026-11-02): what Facebook, iMessage, WhatsApp,

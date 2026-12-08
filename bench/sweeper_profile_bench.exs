@@ -49,7 +49,7 @@ holder =
 receive do: (:registered -> :ok)
 
 phases = [
-  {"expire_stale_requests", &Sweeper.expire_stale_requests/0},
+  {"end_requests_of_gone_riders", &Sweeper.end_requests_of_gone_riders/0},
   {"heal_orphan_ride_slots", &Sweeper.heal_orphan_ride_slots/0},
   {"sweep_stale_geo", &Sweeper.sweep_stale_geo/0},
   {"heal_geo_consistency (incl. cell index drift)", &Sweeper.heal_geo_consistency/0},

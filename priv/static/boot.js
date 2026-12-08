@@ -5,7 +5,7 @@
 // a deploy restart (Cloudflare's 502), a database hiccup (500), the rate
 // limit (429), no signal — though the session was fine. The rule auth
 // clients follow: only a real "signed out" answer means signed out (here:
-// 200 with user null, or 401/403); on anything else keep the session and
+// 200 with user null, or our own 401/403 refusal); on anything else keep the session and
 // try again, with a growing, randomised wait (the app's reconnect backoff),
 // the server's own Retry-After when it gives one, and at once when the
 // phone comes back online or the app is shown again.
@@ -17,10 +17,18 @@
   // park the app for an hour
   const MAX_RETRY_AFTER_MS = 60000;
 
+  // Hood Ride's OWN refusal ("not signed in" / "Terms first") — a 401/403
+  // from anything in between (a Cloudflare challenge page, a café Wi-Fi's
+  // login page) is not one: taken as "signed out", it erased the phone's
+  // chats and trips though the session was fine (sign-in review,
+  // 2026-12-05). The same rule as ownRefusal in app.js
+  const OWN_REFUSALS = ["unauthenticated", "terms"];
+
   // r: {status, body, retryAfter} or null (no answer)
   function classify(r) {
     if (!r) return "retry";
-    if (r.status === 401 || r.status === 403) return "out";
+    if (r.status === 401 || r.status === 403)
+      return r.body && typeof r.body === "object" && OWN_REFUSALS.includes(r.body.error) ? "out" : "retry";
     if (r.status === 200 && r.body && typeof r.body === "object" && "user" in r.body)
       return r.body.user ? "in" : "out";
     return "retry";

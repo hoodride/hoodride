@@ -1,7 +1,8 @@
 // Using the app keeps you signed in (owner, 2026-11-08: "as long as we use
 // the app within 30 days"). A sign-in is valid 30 days; opening the app
 // replaces a week-old one, so someone who opens it every few weeks is never
-// asked to sign in again — signed out only after 30 days without opening it.
+// asked to sign in again — signed out 23 to 30 days after they last open it
+// (30 days from the last replacement).
 import { journey, step, check, server } from "./cdp.mjs";
 
 const signInShown = `document.getElementById("screen-login").classList.contains("active")`;

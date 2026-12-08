@@ -7,6 +7,14 @@
 #                             its database changes undone, the old version
 #                             finds the database exactly as it left it)
 #   db_copy.sh prune N        keep the newest N copies
+#   db_copy.sh prune-old D    remove every copy older than D days (finished
+#                             or not) — D=13, daily by a timer and at each
+#                             deploy: the privacy page says "we keep a copy
+#                             of its database for up to 14 days" (13 + the
+#                             day between runs; owner, 2026-12-06 — they're
+#                             the server's only backups; with no deploy for
+#                             months, the newest kept accounts deleted
+#                             meanwhile for months)
 #
 # Why (reproduced 2026-11-11): database changes run when a version starts;
 # a new version that changed the database and then failed was switched back
@@ -16,6 +24,8 @@
 # finished (its "complete" list): a half-made copy is never put back. The
 # -shm file is the database's scratch index, rebuilt on open: never copied.
 set -euo pipefail
+# names compared byte by byte, whatever the server's language (round 13)
+export LC_ALL=C
 
 DIR="${HOODRIDE_DB_DIR:-/var/lib/hoodride}"
 COPIES="${HOODRIDE_DB_COPIES:-/var/lib/hoodride-copies}"
@@ -44,8 +54,8 @@ snapshot() {
   rm -rf "$to"
   mkdir -p "$to"
   chmod 700 "$COPIES" "$to"
-  # failing half-way: its half removed (copies of failed deploys are never
-  # pruned — they'd pile up on the disk)
+  # failing half-way: its half removed (else it'd sit there until prune or
+  # prune-old reached it)
   # (its path written into the cleanup now: a failed step exits after this
   # function is gone, its variables with it)
   trap "rm -rf $(printf '%q' "$to")" EXIT
@@ -96,12 +106,41 @@ restore() {
   echo "database put back as it was before $1" 2>/dev/null || true
 }
 
+# the copies there are, oldest first, one name a line — none: nothing, and
+# no failure (grep finding nothing failed the whole script under pipefail:
+# the daily timer shown failed every day once every copy had aged out —
+# round 11 review)
+copies() {
+  [ -d "$COPIES" ] || return 0
+  ls -1 "$COPIES" | { grep -E '^[0-9]{8}-[0-9]{6}$' || true; } | sort
+}
+
 prune() {
   local keep="${1:-}"
   [[ "$keep" =~ ^[1-9][0-9]*$ ]] || fail "keep how many? '$keep'"
-  [ -d "$COPIES" ] || return 0
-  ls -1 "$COPIES" | grep -E '^[0-9]{8}-[0-9]{6}$' | sort | head -n -"$keep" | while read -r old; do
+  copies | head -n -"$keep" | while read -r old; do
     rm -rf "${COPIES:?}/$old"
+  done
+}
+
+# a copy's name is when its deploy started (YYYYMMDD-HHMMSS, the release's —
+# UTC; the copy itself is made minutes later, so it's never older than that):
+# older than DAYS days goes, and says so. (HOODRIDE_NOW, the same form: the
+# tests' clock)
+prune_old() {
+  local days="${1:-}"
+  # (at most 4 digits: a count `date` can't hold made a negative year, and
+  # the compare then removed NEW copies — round 12)
+  [[ "$days" =~ ^[1-9][0-9]{0,3}$ ]] || fail "older than how many days? '$days'"
+  local now="${HOODRIDE_NOW:-$(date -u +%Y%m%d-%H%M%S)}"
+  tag_ok "$now"
+  local cutoff
+  cutoff="$(date -u -d "${now:0:4}-${now:4:2}-${now:6:2} ${now:9:2}:${now:11:2}:${now:13:2} UTC $days days ago" +%Y%m%d-%H%M%S)"
+  copies | while read -r copy; do
+    if [[ "$copy" < "$cutoff" ]]; then
+      rm -rf "${COPIES:?}/$copy"
+      echo "removed database copy $copy (older than $days days)"
+    fi
   done
 }
 
@@ -109,5 +148,6 @@ case "${1:-}" in
   snapshot) snapshot "${2:-}" ;;
   restore) restore "${2:-}" ;;
   prune) prune "${2:-}" ;;
-  *) fail "usage: db_copy.sh snapshot|restore TAG · prune N" ;;
+  prune-old) prune_old "${2:-}" ;;
+  *) fail "usage: db_copy.sh snapshot|restore TAG · prune N · prune-old DAYS" ;;
 esac

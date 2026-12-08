@@ -27,7 +27,9 @@ defmodule HoodrideWeb.ArrivedBannerTest do
     b = body("markArrived")
     assert b =~ "state.ride.arrivedAt = performance.now();"
     assert b =~ "HoodRidePos.ARRIVED_SHOW_MS"
-    assert b =~ ~s[if (state.ride && state.ride.status === "arrived") setBanner(contextBanner());]
+    # (a background redraw: a message up keeps its time — refreshSituation,
+    # owner's sweep 2026-12-05)
+    assert b =~ ~s[if (state.ride && state.ride.status === "arrived") refreshSituation();]
   end
 
   test "the banner: arrived for a minute, then the ride with the other person's name" do

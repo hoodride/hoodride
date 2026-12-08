@@ -18,10 +18,26 @@ test("200 with a user: signed in", () => {
   assert.equal(classify(ok({ user: { id: 1 } })), "in");
 });
 
-test("a real 'nobody signed in' answer, or 401/403: signed out", () => {
+test("a real 'nobody signed in' answer, or our OWN 401/403 refusal: signed out", () => {
   assert.equal(classify(ok({ user: null })), "out");
-  assert.equal(classify({ status: 401, body: null }), "out");
-  assert.equal(classify({ status: 403, body: { error: "x" } }), "out");
+  assert.equal(classify({ status: 401, body: { error: "unauthenticated" } }), "out");
+  assert.equal(classify({ status: 403, body: { error: "terms" } }), "out");
+});
+
+// (sign-in review, 2026-12-05) a 401/403 that isn't Hood Ride's own answer
+// comes from something in between — a Cloudflare challenge page, a café
+// Wi-Fi's login page. Taken as "signed out", it showed the sign-in screen
+// and erased the phone's chats and trips, though the session was fine.
+// The same rule as the rest of the app (ownRefusal in app.js)
+test("a 401/403 that isn't our own refusal (a proxy, a Wi-Fi login page): try again, never signed out", () => {
+  for (const r of [
+    { status: 403, body: null }, // an HTML challenge page: not JSON
+    { status: 401, body: null },
+    { status: 403, body: { error: "x" } },
+    { status: 403, body: "<html>" },
+    { status: 401, body: {} },
+  ])
+    assert.equal(classify(r), "retry", JSON.stringify(r));
 });
 
 test("every failure is 'try again' — NEVER signed out", () => {

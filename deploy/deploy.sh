@@ -13,6 +13,16 @@ APP=/opt/hoodride
 . "$HOME/beam/env.sh"   # Erlang + Elixir (deploy/install_beam.sh)
 cd "$(dirname "$0")/.."
 
+# the daily removal of old database copies must be on (the privacy page:
+# copies kept up to 14 days) — a server set up before it existed hasn't got
+# it: setup.sh installs it, and the helpers below too — so this is asked
+# FIRST: one setup.sh run, not two stops (round 12). Before anything is built
+if ! systemctl is-enabled --quiet hoodride-copies-prune.timer 2>/dev/null; then
+  echo "deploy: the daily removal of old database copies isn't on — run first:"
+  echo "  sudo bash $PWD/deploy/setup.sh"
+  exit 1
+fi
+
 # the root-owned helpers (sudo_rules.sh) must be THIS version's — an old
 # database copy step with a new deploy could copy the wrong files. Stopped
 # before anything is built: reinstalling them asks for your password.
@@ -46,8 +56,11 @@ mix hoodride.minify --in-place "$STATIC" --keep "$HOME/.cache/hoodride"
 # the automatic 10:00 UTC restart (apt-auto-reboot.conf), visible here
 echo "server: up since $(uptime -s)$([ -f /var/run/reboot-required ] && echo ' · a security fix needs a restart: at 10:00 UTC')"
 
-# the newest 3 database copies kept — one per release kept below
+# the newest 3 database copies kept — one per release kept below, while
+# under 13 days old — and none older than 13 days (none past 14: the privacy page; also daily by a
+# timer — hoodride-copies-prune.service)
 sudo /usr/local/sbin/hoodride-db-copy prune 3
+sudo /usr/local/sbin/hoodride-db-copy prune-old 13
 
 # keep the newest 3 (never the live one)
 live="$(readlink -f "$APP/current")"

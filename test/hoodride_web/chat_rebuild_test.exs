@@ -109,7 +109,8 @@ defmodule HoodrideWeb.ChatRebuildTest do
 
   # Request ride says the same, by name, as Send (owner, 2026-10-30)
   test "Request ride's refusals name the driver" do
-    [req] = Regex.run(~r/\$\("btn-ride-action"\)\.addEventListener\("click".*?\n\}\);/s, @app)
+    # (the Request/Accept work: rideAction — 2026-12-04, the request's form)
+    [req] = Regex.run(~r/function rideAction\(details = null, who = null\) \{.*?\n\}\n/s, @app)
     assert req =~ ~s[driver_busy: t("{name} is on a ride right now", { name: peer.name }),]
 
     assert req =~
@@ -246,7 +247,7 @@ defmodule HoodrideWeb.ChatRebuildTest do
       assert @app =~ "if (c && c.msgs.includes(sentMsg)) keepHistory(peer, c);"
     end
 
-    test "got: batched, many chats in one push, the server's caps; slow-down and no answer retried spread out, nothing else" do
+    test "got: batched, many chats in one push, the server's caps; slow-down, try-again and no answer retried spread out, nothing else" do
       g = body("sendGot")
       assert g =~ "if (batch.length === GOT_CHATS) break;"
       assert g =~ "const ids = [...set].slice(0, GOT_MAX);"
@@ -254,8 +255,24 @@ defmodule HoodrideWeb.ChatRebuildTest do
       assert @app =~ "const GOT_CHATS = #{Hoodride.Limits.chat_page()};"
       assert g =~ ~s[.push("got", { chats: batch })]
       assert g =~ "HoodSync.spreadBackoff(gotTries, GOT_RETRY_MS, GOT_RETRY_MAX_MS)"
-      assert g =~ ~s[.receive("error", (e) => e && e.reason === "rate_limited" && again())]
+      # ("try_again": the sign-in couldn't be checked — dropped, the
+      # messages stayed waiting on the server: round 1, 2026-12-06)
+      assert g =~
+               ~s[.receive("error", (e) => e && (e.reason === "rate_limited" || e.reason === "try_again") && again())]
+
+      # (round 5, 2026-12-06) its backoff really waits: the "next batch" timer
+      # (250 ms, more than 30 chats waiting) is cleared first — else the
+      # retry rode it, ~4 a second, never backing off
+      [again] = Regex.run(~r/const again = \(\) => \{.*?\n  \};/s, g)
+
+      assert again =~
+               "clearTimeout(gotTimer);\n    gotTimer = null;\n    scheduleGot(HoodSync.spreadBackoff("
+
       assert g =~ ~s[.receive("timeout", again);]
+      # (round 6, 2026-12-06) back on the line, the receipts go at once: the
+      # user channel's join "ok" (every rejoin) runs gotRejoined — what it
+      # does is test_js/got.test.mjs's
+      assert @app =~ ~s[.receive("ok", (reply) => {\n      onJoinedIn();\n      gotRejoined();]
       assert body("confirmGot") =~ ".filter((m) => !m.mine && m.id != null)"
     end
 

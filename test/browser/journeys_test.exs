@@ -15,7 +15,11 @@ defmodule HoodrideWeb.BrowserJourneysTest do
   require Phoenix.ChannelTest
 
   @moduletag :browser
-  @moduletag timeout: 180_000
+  # (above the run's own 170 s deadline, which counts from the journey's
+  # start, with room for what comes before it: a journey still going is
+  # stopped THERE, its steps printed — at 180 s ExUnit's came first once,
+  # chatreload 2026-12-05, and the steps were lost)
+  @moduletag timeout: 240_000
   @port 4100
   # where HoodrideWeb.Build keeps the server's build once computed
   @build_key {HoodrideWeb.Build, :build}
@@ -202,24 +206,54 @@ defmodule HoodrideWeb.BrowserJourneysTest do
         env: [{~c"BASE", ~c"http://localhost:#{@port}"}]
       ])
 
-    collect(port, [])
+    # a TOTAL deadline, under the test's own 240 s: a journey still going
+    # then is stopped HERE, its output so far printed — the wait used to
+    # restart with every line, so a slow journey that kept printing ran
+    # into ExUnit's timeout and its steps were lost (bannerwrap, 2026-12-05:
+    # 288 s in a full run, 41 s alone — and no clue where)
+    collect(port, [], System.monotonic_time(:millisecond) + 170_000)
   end
 
-  defp collect(port, lines) do
+  defp collect(port, lines, deadline) do
+    left = max(deadline - System.monotonic_time(:millisecond), 0)
+
     receive do
       {^port, {:data, {:eol, "@@server " <> what}}} ->
         Port.command(port, server(what) <> "\n")
-        collect(port, lines)
+        collect(port, lines, deadline)
 
       {^port, {:data, {_, line}}} ->
-        collect(port, [line | lines])
+        collect(port, [line | lines], deadline)
 
       {^port, {:exit_status, code}} ->
         {lines |> Enum.reverse() |> Enum.join("\n"), code}
     after
-      170_000 ->
+      left ->
+        # the script and its browser KILLED first: on Windows closing the
+        # port to a hung script blocked until ExUnit's own timeout, and the
+        # steps were lost again (a deliberate-break run, 2026-12-05)
+        kill_tree(port)
         Port.close(port)
-        {lines |> Enum.reverse() |> Enum.join("\n"), :timeout}
+        out = lines |> Enum.reverse() |> Enum.join("\n")
+        {out <> "\n(stopped: still running after 170 s — the last step above is where)", :timeout}
+    end
+  end
+
+  # the journey's node process and everything it started (its browser)
+  defp kill_tree(port) do
+    case Port.info(port, :os_pid) do
+      {:os_pid, pid} ->
+        if match?({:win32, _}, :os.type()),
+          do: System.cmd("taskkill", ["/PID", "#{pid}", "/T", "/F"], stderr_to_stdout: true),
+          # (elsewhere: its children — the browser — first, then itself)
+          else:
+            (
+              System.cmd("pkill", ["-9", "-P", "#{pid}"], stderr_to_stdout: true)
+              System.cmd("kill", ["-9", "#{pid}"], stderr_to_stdout: true)
+            )
+
+      _ ->
+        :ok
     end
   end
 
@@ -383,6 +417,12 @@ defmodule HoodrideWeb.BrowserJourneysTest do
     "ok"
   end
 
+  # …a named one: a journey that takes several updates in turn (formsupdate)
+  defp server("build " <> name) do
+    :persistent_term.put(@build_key, "journey-" <> name)
+    "ok"
+  end
+
   # this person has no car saved (one account per tab: a refused save left
   # it alone)
   # the server takes someone's car AND ✋ off the map — as it does with a car
@@ -476,6 +516,12 @@ defmodule HoodrideWeb.BrowserJourneysTest do
     "ok"
   end
 
+  # …and newer still: asked again, after agreeing to those
+  defp server("terms_newer") do
+    Application.put_env(:hoodride, :terms_version, "2099-06-01")
+    "ok"
+  end
+
   # as if this person had already started the hour's 20 new chats: spent
   # until the real limit (Hoodride.Throttle) refuses — whatever the journey
   # used already — so the next cold contact is refused
@@ -498,6 +544,12 @@ defmodule HoodrideWeb.BrowserJourneysTest do
   # starts afresh, as at the start of each test (scrub_live_state)
   defp server("cooldown_over") do
     :ets.delete_all_objects(Hoodride.RateLimit)
+    # (answered in the NEXT second: with the cooldown off, a request asked
+    # again in the same second as the one just ended gets its stamp, and the
+    # driver's app drops it as withdrawn — people can't, the cooldown stops
+    # them: ARCHITECTURE.md "Request stamps"; a full run's "Dan has it",
+    # 2026-12-05)
+    Process.sleep(1_100)
     "ok"
   end
 
@@ -611,9 +663,11 @@ defmodule HoodrideWeb.BrowserJourneysTest do
     "ok"
   end
 
+  # (a third number: seconds ahead — every crowd chat newer than a chat
+  # just written: formsupdate, 2026-12-06)
   defp server("chat_crowd " <> args) do
-    [n, id] = args |> String.split() |> Enum.map(&String.to_integer/1)
-    now = System.system_time(:second)
+    [n, id | ahead] = args |> String.split() |> Enum.map(&String.to_integer/1)
+    now = System.system_time(:second) + (List.first(ahead) || 0)
 
     for i <- 1..n do
       name = "BT-C#{i}"
@@ -847,6 +901,49 @@ defmodule HoodrideWeb.BrowserJourneysTest do
       [ms, ms, user]
     )
 
+    "ok"
+  end
+
+  # a rider's open request as if sent an hour ago (no timer since
+  # 2026-12-04: its age alone must end nothing — requestnoexpiry)
+  defp server("age_request " <> id) do
+    rider = String.to_integer(id)
+
+    for {^rider, driver, _ts} <- :ets.lookup(:ride_requests, rider) do
+      :ets.insert(:ride_requests, {rider, driver, System.monotonic_time(:second) - 3600})
+    end
+
+    "ok"
+  end
+
+  # a rider's open request's block, as if shared an hour ago (the request
+  # itself untouched — requestdetails: a reload shows its real age)
+  defp server("age_spot " <> id) do
+    rider = String.to_integer(id)
+
+    for {^rider, driver, ts, spot, at} <- :ets.lookup(:request_spots, rider) do
+      :ets.insert(:request_spots, {rider, driver, ts, spot, at - 3_600_000})
+    end
+
+    "ok"
+  end
+
+  # someone not connected, as if gone an hour (past the presence grace)
+  defp server("gone_long " <> id) do
+    user = String.to_integer(id)
+
+    if Hoodride.Geo.connected?(user),
+      do: "still connected",
+      else:
+        (
+          :ets.insert(:geo_presence, {user, :grace, System.monotonic_time(:second) - 3600})
+          "ok"
+        )
+  end
+
+  # one sweeper pass now (it runs every minute on its own)
+  defp server("sweep") do
+    Hoodride.Sweeper.sweep_now()
     "ok"
   end
 
