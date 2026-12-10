@@ -763,6 +763,39 @@ function page(cdp, sessionId, name, browserContextId) {
     async type(text) {
       await send("Input.insertText", { text });
     },
+    // a FINGER's tap, as a phone makes it: touch down, held `holdMs`, lifted
+    // — the click comes at the lift, its target found then (Chrome). tapAt
+    // (a mouse, no time held) can't show what happens to a tap that starts
+    // on one thing and lifts on another, or a double tap's real timing
+    // (round TA review, 2026-12-09). Works with or without touch on
+    async fingerTap(x, y, holdMs = 80) {
+      await this.fingerTaps([{ x, y }], { holdMs, gapMs: 0 });
+    },
+    // finger taps in a row (a double tap: two at the same spot), each press
+    // held `holdMs`, the next down `gapMs` after a lift — their times GIVEN
+    // to Chrome (timestamps): a busy test browser took a touch 1-2 s late,
+    // an 80 ms press became a long press and no double tap at all (round
+    // TB). The page sees the times given, whatever the delay. Each tap's
+    // press and lift sent together (no long press), its click let through
+    // before the next tap (as a finger's: right after its lift)
+    // (`pauseMs`: the real wait between taps — `gapMs` unless given; 0 for
+    // a quick double tap, its gap already in the times given: round TJ)
+    async fingerTaps(points, { holdMs = 80, gapMs = 170, pauseMs = gapMs } = {}) {
+      let t = Date.now() / 1000;
+      for (const { x, y } of points) {
+        // (its click handled before going on — the next tap, or a check
+        // reading the page: Chrome answers a touch before the page has run
+        // its click (round TC). None coming (a tap on nothing): 1.5 s)
+        await this.eval(`(window.__fingerClick = new Promise((r) => { const done = () => { clearTimeout(w); removeEventListener("click", done, true); r(true); }; const w = setTimeout(done, 1500); addEventListener("click", done, true); }), true)`);
+        await Promise.all([
+          send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x, y }], timestamp: t }),
+          send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [], timestamp: t + holdMs / 1000 }),
+        ]);
+        await this.eval(`window.__fingerClick`);
+        t += (holdMs + gapMs) / 1000;
+        if (pauseMs) await new Promise((r) => setTimeout(r, pauseMs));
+      }
+    },
     async tapAt(x, y) {
       for (const type of ["mousePressed", "mouseReleased"])
         await send("Input.dispatchMouseEvent", { type, x, y, button: "left", clickCount: 1 });

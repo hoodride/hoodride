@@ -1182,6 +1182,73 @@ function returnFocus(el, e) {
   el.focus(byKeyboard(e) ? { preventScroll: true } : { focusVisible: false, preventScroll: true });
 }
 
+// A sheet closed: shut at once ("hidden" — every check sees it closed),
+// and it and its backdrop fade out 0.2 s (.closing, styles.css), the
+// backdrop taking taps meanwhile — a double tap's second on Close lands
+// there, not on what's under it; then nothing waits. Google's way
+// (material-web's dialog: up, its scrim taking taps, while it animates
+// away; nothing on opening, no other guard — owner, 2026-12-09: "follow
+// the standard"). It replaced a 0.6 s "ignore every tap" after a close,
+// which ate a quick tap on the next row. `after`: run once faded, if still
+// shut
+const SHEET_FADE_MS = 200;
+// …and a sheet hidden FOR something else (a pin to place, the editor and
+// the list taking each other's place): at once — a fade still running
+// from a close just before (reopened meanwhile) ended too: round TC
+function hideNow(...els) {
+  for (const el of els) {
+    clearTimeout(el.__fade);
+    // (a fade cut short: what it was to do once faded, done now — the
+    // Requests list's rows cleared: round TH)
+    const after = el.classList.contains("closing") ? el.__after : null;
+    el.__after = null;
+    el.classList.remove("closing");
+    el.classList.add("hidden");
+    if (after) after();
+  }
+}
+function hideSheet(sheet, backdrop, after = null) {
+  for (const el of [sheet, backdrop]) {
+    // (shut already — or fading: left as it is)
+    if (el.classList.contains("hidden")) continue;
+    clearTimeout(el.__fade);
+    el.classList.add("closing", "hidden");
+    el.__after = el === sheet ? after : null;
+    el.__fade = setTimeout(() => {
+      el.classList.remove("closing");
+      const done = el.__after;
+      el.__after = null;
+      if (done && el.classList.contains("hidden")) done();
+    }, SHEET_FADE_MS);
+  }
+}
+
+// Another sheet coming UP while one fades (Save → the next one): the fade
+// ends at once — not two backdrops' darkness, nor drawn over the new one.
+// Only one that comes up: one already up under it (Trips under the
+// map-app chooser) ends nothing — that one fades as any (a CSS rule
+// matching "any sheet up" made it vanish, a double tap's second reaching
+// Trips: round TG)
+// (seen by its backdrop: every such sheet has one, shown as it opens)
+{
+  const coming = new MutationObserver((changes) => {
+    const up = changes.some((c) => (c.oldValue || "").split(" ").includes("hidden") && !c.target.classList.contains("hidden"));
+    if (up) for (const el of document.querySelectorAll(".hidden.closing")) hideNow(el);
+  });
+  for (const b of document.querySelectorAll(".car-backdrop")) coming.observe(b, { attributes: true, attributeFilter: ["class"], attributeOldValue: true });
+}
+// (a tap on a fading backdrop: taken there — not its own "close" again)
+document.addEventListener(
+  "click",
+  (e) => {
+    if (e.target instanceof Element && e.target.closest(".hidden.closing")) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+  },
+  { capture: true }
+);
+
 function closeSettings(e) {
   if (!settingsOpen()) return;
   const drawer = $("settings-sheet");
@@ -1258,8 +1325,7 @@ function openCarSheet({ goOnline = false } = {}) {
 }
 
 function closeCarSheet(e) {
-  $("car-sheet").classList.add("hidden");
-  $("car-backdrop").classList.add("hidden");
+  hideSheet($("car-sheet"), $("car-backdrop"));
   returnFocus(carSheetOpener, e);
   // new Terms came while it was open: asked now (refusedReload)
   if (reloadAfterCarForm && !termsReloadHeld()) reloadKeepingTrip();
@@ -1358,8 +1424,7 @@ function openPaySheet({ goOnline = false } = {}) {
 }
 
 function closePaySheet(e) {
-  $("pay-sheet").classList.add("hidden");
-  $("pay-backdrop").classList.add("hidden");
+  hideSheet($("pay-sheet"), $("pay-backdrop"));
   returnFocus(paySheetOpener, e);
   if (reloadAfterCarForm && !termsReloadHeld()) reloadKeepingTrip();
 }
@@ -1685,8 +1750,7 @@ function openPhoneSheet(opener = $("btn-phone")) {
   $("phone-title").focus();
 }
 function closePhoneSheet(e) {
-  $("phone-sheet").classList.add("hidden");
-  $("phone-backdrop").classList.add("hidden");
+  hideSheet($("phone-sheet"), $("phone-backdrop"));
   returnFocus(phoneSheetOpener || $("btn-phone"), e);
   if (reloadAfterCarForm && !termsReloadHeld()) reloadKeepingTrip();
 }
@@ -1744,17 +1808,20 @@ function maybeAskDriverPhone() {
 // offline): the question goes, unanswered — asked at the next Go online
 function dropPhoneAsk() {
   if (!phoneAskOpen()) return;
-  $("phoneask-sheet").classList.add("hidden");
-  $("phoneask-backdrop").classList.add("hidden");
+  hideNow($("phoneask-sheet"), $("phoneask-backdrop"));
 }
 function answerPhoneAsk(e, add) {
   phoneAskedHere = true;
   if (DEMO) demoPhoneAsked = true;
   else if (state.realUser) HoodTripStore.markAskedPhone(storageOrNull(), state.realUser.id);
-  $("phoneask-sheet").classList.add("hidden");
-  $("phoneask-backdrop").classList.add("hidden");
-  if (add) openPhoneSheet($("btn-online"));
-  else returnFocus($("btn-online"), e);
+  // (Add: the phone sheet takes its place at once — no fade between)
+  if (add) {
+    hideNow($("phoneask-sheet"), $("phoneask-backdrop"));
+    openPhoneSheet($("btn-online"));
+  } else {
+    hideSheet($("phoneask-sheet"), $("phoneask-backdrop"));
+    returnFocus($("btn-online"), e);
+  }
 }
 $("phoneask-add").addEventListener("click", (e) => answerPhoneAsk(e, true));
 $("phoneask-skip").addEventListener("click", (e) => answerPhoneAsk(e, false));
@@ -1949,8 +2016,7 @@ function endRequestForm() {
   // (ended by something else — the chat closed, a mode switch: what she
   // typed kept all the same; a ride's start clears them after)
   saveDraft();
-  $("req-sheet").classList.add("hidden");
-  $("req-backdrop").classList.add("hidden");
+  hideNow($("req-sheet"), $("req-backdrop"));
   const picking = formPicking;
   if (formPicking) state.pickArmed = null;
   syncPickUi();
@@ -2122,7 +2188,6 @@ function showRequestForm() {
   hideSharePrompt();
   $("req-backdrop").classList.remove("hidden");
   $("req-sheet").classList.remove("hidden");
-  reqShownAt = Date.now();
   syncPickUi();
   $("req-title").focus();
 }
@@ -2130,8 +2195,7 @@ function closeRequestForm(e) {
   // (what she typed kept — her trip, whoever she asks next: Send, Cancel, a
   // tap outside, Escape — owner, 2026-12-05)
   saveDraft();
-  $("req-sheet").classList.add("hidden");
-  $("req-backdrop").classList.add("hidden");
+  hideSheet($("req-sheet"), $("req-backdrop"));
   if (state.pickArmed) {
     state.pickArmed = null;
     setBanner(contextBanner());
@@ -2258,8 +2322,6 @@ function syncReqGps() {
 // destination left the map there, the driver out of view, and Send was
 // refused "isn't in view" (found by the picker's journey, 2026-12-05)
 let pickView = null;
-// when the form last came up (its backdrop ignores a double tap's second)
-let reqShownAt = 0;
 function armPick(which) {
   // (picking is a change she makes: a waiting Send ends — round AS)
   stopReqFixWait();
@@ -2268,8 +2330,7 @@ function armPick(which) {
   // picks on — later list #17, 2026-12-08)
   closePeerCard();
   state.pickArmed = which;
-  $("req-sheet").classList.add("hidden");
-  $("req-backdrop").classList.add("hidden");
+  hideNow($("req-sheet"), $("req-backdrop"));
   // (no reading yet: where the map already is — state.me is then only the
   // app's placeholder, New York: a rider in Berlin landed on Manhattan at
   // street level, round E3 review, 2026-12-05)
@@ -2521,27 +2582,7 @@ for (const id of ["req-pickup-text", "req-dest-text", "req-note", "req-amount"])
     renderRequestForm();
   });
 $("req-cancel").addEventListener("click", closeRequestForm);
-// (a double tap on Set or Back: its second tap lands on the backdrop, just
-// back under the finger — not taken as "close", all typed lost: round C2
-// review, 2026-12-05)
-$("req-backdrop").addEventListener("click", (e) => {
-  if (Date.now() - reqShownAt < 600) return;
-  closeRequestForm(e);
-});
-// …and on the form itself: just back from picking, under the finger — a
-// double tap's second landed on Send (a request never confirmed) or Cancel
-// (all typed lost): round D3 review, 2026-12-05. A real tap only (a
-// script's click isn't a finger)
-$("req-sheet").addEventListener(
-  "click",
-  (e) => {
-    if (e.isTrusted && Date.now() - reqShownAt < 600) {
-      e.preventDefault();
-      e.stopPropagation();
-    }
-  },
-  { capture: true }
-);
+$("req-backdrop").addEventListener("click", closeRequestForm);
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && (reqFormOpen() || (state.pickArmed && state.pickArmed !== "place"))) closeRequestForm(e);
 });
@@ -2677,23 +2718,10 @@ function openTripsSheet() {
   $("trips-list").scrollTop = 0;
   $("trips-title").focus();
 }
-// (a double tap on Close: its second tap landed on the drawer's row under
-// it — the sheet opened again: round SE review)
-let sheetClosedAt = 0;
-$("settings-sheet").addEventListener(
-  "click",
-  (e) => {
-    if (e.isTrusted && Date.now() - sheetClosedAt < 600) {
-      e.preventDefault();
-      e.stopPropagation();
-    }
-  },
-  { capture: true }
-);
 function closeTripsSheet(e) {
-  sheetClosedAt = Date.now();
-  $("trips-sheet").classList.add("hidden");
-  $("trips-backdrop").classList.add("hidden");
+  // (a double tap on Close: its second tap on the fading backdrop, not the
+  // drawer's row under it — round SE review; hideSheet)
+  hideSheet($("trips-sheet"), $("trips-backdrop"));
   returnFocus($("btn-trips"), e);
 }
 $("trips-close").addEventListener("click", closeTripsSheet);
@@ -2839,12 +2867,7 @@ function renderPlaces() {
         : t("Can't save on this phone");
   renderPlacesNote();
 }
-// (a double tap on Save, Cancel or Remove: its second tap lands on the list
-// come back under it — an empty "Add a place" opened, or the list closed:
-// round SC review, as the editor's guard)
-let placesShownAt = 0;
 function openPlacesSheet() {
-  placesShownAt = Date.now();
   renderPlaces();
   $("places-backdrop").classList.remove("hidden");
   $("places-sheet").classList.remove("hidden");
@@ -2857,10 +2880,10 @@ function openPlacesSheet() {
 // pin — round SG review)
 let placeFromDrawer = false;
 function closePlacesSheet(e) {
-  sheetClosedAt = Date.now();
-  $("places-sheet").classList.add("hidden");
-  $("places-backdrop").classList.add("hidden");
   if (placeFromDrawer) {
+    // (the drawer comes back in its place: at once, not fading over it —
+    // round TE)
+    hideNow($("places-sheet"), $("places-backdrop"));
     placeFromDrawer = false;
     openSettings();
     // (at the Saved places row, as without a pin — not the drawer's top:
@@ -2869,26 +2892,14 @@ function closePlacesSheet(e) {
     $("btn-places").focus({ preventScroll: true });
     return;
   }
+  hideSheet($("places-sheet"), $("places-backdrop"));
   returnFocus($("btn-places"), e);
 }
 // (the drawer can't open while a pin is placed: the top bar is off then —
 // 2026-12-09)
 $("btn-places").addEventListener("click", openPlacesSheet);
 $("places-close").addEventListener("click", closePlacesSheet);
-$("places-backdrop").addEventListener("click", (e) => {
-  if (Date.now() - placesShownAt < 600) return;
-  closePlacesSheet(e);
-});
-$("places-sheet").addEventListener(
-  "click",
-  (e) => {
-    if (e.isTrusted && Date.now() - placesShownAt < 600) {
-      e.preventDefault();
-      e.stopPropagation();
-    }
-  },
-  { capture: true }
-);
+$("places-backdrop").addEventListener("click", closePlacesSheet);
 $("places-add").addEventListener("click", () => openPlaceEditor({ kind: "own", name: "", text: "", lat: null, lng: null, pin: false }));
 
 // the editor: one place — its name (your own's), its address, a pin if you
@@ -2921,23 +2932,17 @@ function openPlaceEditor(p) {
   $("place-text").value = p.text || "";
   $("place-error").classList.add("hidden");
   renderPlaceEditor();
-  $("places-sheet").classList.add("hidden");
-  $("places-backdrop").classList.add("hidden");
+  hideNow($("places-sheet"), $("places-backdrop"));
   showPlaceEditor();
 }
-// (a double tap on Set or Back: its second tap lands just after it's back —
-// the backdrop threw the edit away: round SA review, as the request form's)
-let placeShownAt = 0;
 function showPlaceEditor() {
-  placeShownAt = Date.now();
   $("place-backdrop").classList.remove("hidden");
   $("place-sheet").classList.remove("hidden");
   $("place-title").focus();
 }
 function closePlaceEditor() {
   placeDraft = null;
-  $("place-sheet").classList.add("hidden");
-  $("place-backdrop").classList.add("hidden");
+  hideNow($("place-sheet"), $("place-backdrop"));
   // (new Terms waited for it: now — round SB review, as the car form's)
   if (reloadAfterCarForm && !termsReloadHeld()) return reloadKeepingTrip();
   if (placeAfterRide) {
@@ -2986,20 +2991,7 @@ $("place-sheet").addEventListener("submit", (e) => {
   );
 });
 $("place-cancel").addEventListener("click", closePlaceEditor);
-$("place-backdrop").addEventListener("click", () => {
-  if (Date.now() - placeShownAt < 600) return;
-  closePlaceEditor();
-});
-$("place-sheet").addEventListener(
-  "click",
-  (e) => {
-    if (e.isTrusted && Date.now() - placeShownAt < 600) {
-      e.preventDefault();
-      e.stopPropagation();
-    }
-  },
-  { capture: true }
-);
+$("place-backdrop").addEventListener("click", () => closePlaceEditor());
 // (Enter in the name: on to the address — not Save: round SA review)
 $("place-name").addEventListener("keydown", (e) => {
   // (not the Enter confirming a Japanese/Chinese word — composing(): round SB)
@@ -3045,8 +3037,7 @@ $("place-pin").addEventListener("click", () => {
     closeSettings();
   }
   state.pickArmed = "place";
-  $("place-sheet").classList.add("hidden");
-  $("place-backdrop").classList.add("hidden");
+  hideNow($("place-sheet"), $("place-backdrop"));
   const at = (placeDraft.pin && placeDraft) || (DEMO ? state.me : loc.best) || map.getCenter();
   map.jumpTo({ center: [at.lng, at.lat], zoom: Math.max(map.getZoom(), PIN_ZOOM) });
   syncPickUi();
@@ -3096,11 +3087,9 @@ function endPlacesForDriver() {
   if (state.pickArmed === "place") placePickBack();
   if (placeSheetOpen()) {
     placeDraft = null;
-    $("place-sheet").classList.add("hidden");
-    $("place-backdrop").classList.add("hidden");
+    hideNow($("place-sheet"), $("place-backdrop"));
   }
-  $("places-sheet").classList.add("hidden");
-  $("places-backdrop").classList.add("hidden");
+  hideNow($("places-sheet"), $("places-backdrop"));
 }
 document.addEventListener("keydown", (e) => {
   if (e.key !== "Escape") return;
@@ -3240,7 +3229,7 @@ function requestRow(peer) {
   chat.type = "button";
   chat.className = "btn btn-small req-row-chat";
   chat.addEventListener("click", () => {
-    closeRequestsSheet();
+    closeRequestsSheet(null, { now: true });
     openChat(peer);
   });
   const accept = document.createElement("button");
@@ -3344,6 +3333,9 @@ function renderRequests() {
 let requestsTimer = null;
 function openRequestsSheet() {
   $("requests-error").classList.add("hidden");
+  // (opened again while still fading out: its rows not cleared yet — built
+  // fresh all the same: round TA review)
+  $("requests-list").replaceChildren();
   renderRequests();
   $("requests-list").scrollTop = 0;
   $("requests-backdrop").classList.remove("hidden");
@@ -3352,15 +3344,18 @@ function openRequestsSheet() {
   clearInterval(requestsTimer);
   requestsTimer = setInterval(() => requestsSheetOpen() && renderRequests(), 30000);
 }
-function closeRequestsSheet(e) {
+function closeRequestsSheet(e, { now = false } = {}) {
   clearInterval(requestsTimer);
   requestsTimer = null;
   if (!requestsSheetOpen()) return;
-  $("requests-sheet").classList.add("hidden");
-  $("requests-backdrop").classList.add("hidden");
   // (no rows kept while it's shut: they'd hold people who may be gone by
-  // the next opening — built fresh then; review, 2026-12-04)
-  $("requests-list").replaceChildren();
+  // the next opening — built fresh then; review, 2026-12-04 — once it's
+  // faded out, not while it fades. `now`: the chat takes its place — no
+  // fade over it: round TC)
+  if (now) {
+    hideNow($("requests-sheet"), $("requests-backdrop"));
+    $("requests-list").replaceChildren();
+  } else hideSheet($("requests-sheet"), $("requests-backdrop"), () => $("requests-list").replaceChildren());
   returnFocus($("btn-requests"), e);
 }
 $("requests-close").addEventListener("click", closeRequestsSheet);
@@ -3459,12 +3454,9 @@ $("btn-account").addEventListener("click", () => {
   openSettings();
 });
 $("settings-close").addEventListener("click", closeSettings);
-// (a double tap on a sheet's Close: its second tap, sideways, on this — the
-// drawer closed too: round SF review)
-$("settings-backdrop").addEventListener("click", (e) => {
-  if (e.isTrusted && Date.now() - sheetClosedAt < 600) return;
-  closeSettings(e);
-});
+// (a double tap on a sheet's Close: its second tap, sideways, on the
+// sheet's fading backdrop — not this: round SF review; hideSheet)
+$("settings-backdrop").addEventListener("click", closeSettings);
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && settingsOpen()) closeSettings(e);
 });
@@ -9627,6 +9619,10 @@ function nearCovers() {
 // here" cover — nobody can be seen on it then
 function mapOutOfSight() {
   // (one that's gone from the page is simply not open — never an error)
+  // (a sheet still fading out (.closing, 0.2 s) counts as gone: counted as
+  // covering, a payment form's fade kept a first-time driver from ever
+  // being asked for a number — round TF; find the nearest at most 0.2 s
+  // early under a fading sheet, accepted)
   const shown = (id, open) => {
     const el = document.getElementById(id);
     return !!el && (open ? el.classList.contains("open") : !el.classList.contains("hidden"));
@@ -10422,8 +10418,7 @@ function openNavSheet(target = null) {
 }
 
 function closeNavSheet(e) {
-  $("nav-sheet").classList.add("hidden");
-  $("nav-backdrop").classList.add("hidden");
+  hideSheet($("nav-sheet"), $("nav-backdrop"));
   returnFocus(navSheetOpener, e);
 }
 
@@ -10512,8 +10507,7 @@ function openLangSheet(from) {
 }
 
 function closeLangSheet() {
-  $("lang-backdrop").classList.add("hidden");
-  $("lang-sheet").classList.add("hidden");
+  hideSheet($("lang-sheet"), $("lang-backdrop"));
   if (langOpener) langOpener.focus({ focusVisible: false });
   langOpener = null;
 }
@@ -10980,8 +10974,7 @@ function openBlockSheet(peer, mode, opener, row = null) {
 function closeBlockSheet(e) {
   const opener = blockAsk && blockAsk.opener;
   blockAsk = null;
-  $("block-sheet").classList.add("hidden");
-  $("block-backdrop").classList.add("hidden");
+  hideSheet($("block-sheet"), $("block-backdrop"));
   returnFocus(opener, e);
 }
 
@@ -11181,8 +11174,7 @@ function openBlockedSheet() {
 }
 function closeBlockedSheet(e) {
   if (blockedSeen) blockedSeen.disconnect();
-  $("blocked-sheet").classList.add("hidden");
-  $("blocked-backdrop").classList.add("hidden");
+  hideSheet($("blocked-sheet"), $("blocked-backdrop"));
   returnFocus($("btn-blocked"), e);
 }
 function showBlockedEmpty() {

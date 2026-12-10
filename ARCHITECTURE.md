@@ -2812,8 +2812,35 @@ localStorage `hoodride_places_<user>`), removed with the trips at sign-out
   Settings drawer closes first (the picker sits under it), Back says "Back",
   a request form's own picking is ended properly first (its words kept for
   the next "Request ride"), a ride's start ends the place's picking (back to
-  the editor); a double tap after it is ignored for 0.6 s. An update reload,
+  the editor). An update reload,
   a Google refresh or new Terms wait for the editor (busyView, refusedReload).
+
+- Sheets close Google's way (material-web's dialog; owner, 2026-12-09:
+  "follow the standard"): a sheet the user closes (Close, Cancel, its
+  backdrop, Escape, Save) or the app closes when done (the Requests list
+  at a ride's start or an Accept, a block finished) is shut at once but
+  fades out 0.2 s (hideSheet, `.closing`), its backdrop taking taps only
+  meanwhile — a quick double tap's second tap on Close lands there, not on
+  what's under it; then nothing waits. Nothing on opening, no other tap
+  guard: a slower double tap, or one whose first tap brings something up
+  under the finger (Set → the request form, a car → its card), isn't
+  caught — as Google's. It replaced 0.6 s "ignore every tap" guards (after
+  a Close, and after the request form, the Saved places list or the editor
+  came up), which ate real quick taps. A fading sheet counts as gone
+  (mapOutOfSight — counted as covering, the payment form's fade kept a
+  first-time driver from being asked for a number). Another sheet
+  coming up meanwhile ends the fade at once (its backdrop shown: a
+  MutationObserver after hideSheet) — one already up under it (Trips under
+  the map-app chooser, Blocked people under Block) ends nothing, so those
+  fade as any; reduced motion: none. A sheet hidden
+  FOR something else goes at once (hideNow): picking a pin, the editor and
+  the list taking each other's place (the place editor always), the list
+  closed back to the drawer after a pin, the phone question's Add or going
+  offline, the Requests list's Chat, the request form ended (the chat
+  closed, another person's chat opened, Ride/Drive switched, a ride's
+  start, the server), Saved places ended in Drive (switched, or a
+  reconnect finding Drive). A fade cut short still does what it was to
+  do once faded (the Requests list's rows cleared).
 
 - Placing any pin (a saved place's, or a request's pickup or destination) is
   one step: "Set" or "Back", nothing else. The top bar's account picture and

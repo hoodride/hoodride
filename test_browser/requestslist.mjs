@@ -61,6 +61,16 @@ await journey("requestslist: the 📋 Requests button and list, the request's ow
   await dan.waitFor(shownEl("requests-sheet"), "the list");
   const list = await rows(dan);
   check(JSON.stringify(list.map((r) => r.name)) === JSON.stringify(["BT-ListRia", "BT-ListRosa"]), "oldest first", list);
+  // (round TH review) closed, and another sheet up within its fade (the app
+  // opening one): its rows gone all the same — no one's name or photo
+  // kept in a shut list
+  // (read at once — before the fade's own end, 0.2 s, could clear them:
+  // only the fade cut short does — round TI)
+  const keptRows = await dan.eval(`new Promise((done) => { closeRequestsSheet(); openPhoneSheet(); queueMicrotask(() => { const r = { fading: document.getElementById("requests-sheet").classList.contains("closing"), rows: document.querySelectorAll("#requests-list .req-row").length }; closePhoneSheet(); done(r); }); })`);
+  check(!keptRows.fading && keptRows.rows === 0, "closed, another sheet up meanwhile: its fade ended, its rows gone at once", keptRows);
+  await new Promise((r) => setTimeout(r, 400));
+  await dan.click("btn-requests");
+  await dan.waitFor(shownEl("requests-sheet"), "the list again");
   check(list[0].text.includes("to BT destination") && list[0].text.includes("Free ride") && list[0].text.includes(" away"), "where to, the amount, how far", list[0].text);
   // (round AG2 review, 2026-12-06) each on its own line: they ran together
   // — "to Riverside Mall$8.00📝 1 bag" — the amount glued to the place

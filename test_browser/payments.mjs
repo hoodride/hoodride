@@ -29,6 +29,8 @@ await journey("payments: a driver's payment methods — tags, needed to go onlin
   await dan.open();
   if ((await dan.eval("state.mode")) !== "driver") await dan.click("btn-mode");
   await dan.waitFor(`state.mode === "driver"`, "driver mode");
+  // (not asked for a number yet — the harness marks everyone asked)
+  await dan.askPhoneAgain();
   await dan.click("btn-online");
   await dan.waitFor(`paySheetOpen()`, "the payment form (the car's already there)");
   check(await dan.eval(`!carSheetOpen() && !state.online`), "not the car form, not online");
@@ -71,6 +73,12 @@ await journey("payments: a driver's payment methods — tags, needed to go onlin
   await dan.waitFor(`state.online`, "online", 15000);
   const kept = await dan.eval(`fetch("/api/car").then((r) => r.json()).then((b) => b.payments)`);
   check(JSON.stringify(kept) === JSON.stringify(["Cash", "Venmo"]), "on the server", kept);
+  // (round TF review) his first time online: asked for a number riders can
+  // call — the payment form's fade (0.2 s) once counted as covering the
+  // map, and the question waits for the map: never asked
+  await dan.waitFor(`phoneAskOpen()`, "asked for a number riders can call", 5000);
+  await dan.click("phoneask-skip");
+  await dan.waitFor(`!phoneAskOpen()`, "the question skipped");
 
   step("Rita taps his car: the card shows how she can pay");
   await sees(rita, danId);

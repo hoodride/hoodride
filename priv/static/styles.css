@@ -244,7 +244,18 @@ html.desktop #screen-login .fineprint {
 .terms-error { color: var(--danger); text-align: center; font-size: 14px; }
 
 .muted { color: var(--muted); font-size: 14px; }
-.hidden { display: none !important; }
+.hidden:not(.closing) { display: none !important; }
+/* a sheet closed (hideSheet, app.js): already shut ("hidden"), but shown
+   0.2 s more, fading — as the drawer's backdrop; its backdrop takes taps
+   meanwhile (a double tap's second on Close), the sheet none. Google's
+   way: material-web's dialog (owner, 2026-12-09). Another sheet coming
+   up meanwhile ends it at once (app.js, after hideSheet). Reduced
+   motion: at once */
+.hidden.closing { opacity: 0; transition: opacity 0.2s ease; pointer-events: none; }
+.car-backdrop.hidden.closing { pointer-events: auto; }
+@media (prefers-reduced-motion: reduce) {
+  .hidden.closing { display: none !important; }
+}
 
 /* ===== Map screen ===== */
 .screen-map { padding: 0; }

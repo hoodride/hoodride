@@ -16,17 +16,26 @@ const onTop = (id) => `(() => { const e = document.getElementById(${JSON.stringi
 const HIDE = `(() => { Object.defineProperty(document, "visibilityState", { configurable: true, get: () => "hidden" }); Object.defineProperty(document, "hidden", { configurable: true, get: () => true }); document.dispatchEvent(new Event("visibilitychange")); return true; })()`;
 const SHOW = `(() => { Object.defineProperty(document, "visibilityState", { configurable: true, get: () => "visible" }); Object.defineProperty(document, "hidden", { configurable: true, get: () => false }); document.dispatchEvent(new Event("visibilitychange")); return true; })()`;
 const FINISH = `(document.getAnimations().forEach((a) => { try { a.finish(); } catch (_) {} }), true)`;
-// a real double tap (two taps 120 ms apart) on a button's middle
-// (past the sheet's own just-shown guard first: 0.6 s)
+// a quick double tap on a button's middle, finger taps: each press held 40
+// ms, the second down 50 ms after the first lift — its click 90 ms after
+// the first's, within a closed sheet's fade (0.2 s): its backdrop takes it.
+// A slower one isn't caught — Google's way, accepted (owner, 2026-12-09)
+// Returns what the two clicks landed on: the second must be the closed
+// sheet's fading backdrop (round TG: proof it was caught there)
 async function doubleTap(p, id) {
+  // (the sheet settled first)
   await new Promise((r) => setTimeout(r, 700));
   await p.eval(FINISH);
   const at = await p.eval(`(() => { const r = document.getElementById(${JSON.stringify(id)}).getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; })()`);
-  await p.tapAt(at.x, at.y);
-  await new Promise((r) => setTimeout(r, 120));
-  await p.eval(FINISH);
-  await p.tapAt(at.x, at.y);
-  await new Promise((r) => setTimeout(r, 300));
+  // (each click's real time too: a slow run past the 0.2 s fade shows as
+  // that — not as the app's fault: round TJ)
+  await p.eval(`(() => { if (!window.__clickedOnSet) { window.__clickedOnSet = true; addEventListener("click", (e) => { if (e.isTrusted) { window.__clickedOn.push(e.target.id || e.target.className); window.__clickedAt.push(performance.now()); } }, true); } window.__clickedOn = []; window.__clickedAt = []; return true; })()`);
+  await p.fingerTaps([at, at], { holdMs: 40, gapMs: 50, pauseMs: 0 });
+  await new Promise((r) => setTimeout(r, 400));
+  const on = await p.eval(`window.__clickedOn`);
+  const at2 = await p.eval(`window.__clickedAt`);
+  if (at2.length === 2) on.realGapMs = Math.round(at2[1] - at2[0]);
+  return on;
 }
 const chipsOf = (p, which) => p.eval(`[...document.querySelectorAll("#req-${which}-recent .req-chip")].map((b) => b.textContent)`);
 
@@ -99,10 +108,6 @@ await journey("savedplaces: Home, Work and your own in Settings — the first ch
   await rita.click("pick-set");
   await rita.waitFor(`${shown("place-sheet")} && state.pickArmed === null`, "back to the place's form");
   check(!(await rita.eval(shown("place-error"))), "pinned: 'Type an address or pin it' gone");
-  // (round SA review) a double tap on Set: its second tap on the editor's
-  // backdrop threw the edit away
-  await rita.eval(`(document.getElementById("place-backdrop").click(), true)`);
-  check(await rita.eval(shown("place-sheet")), "a second tap right after: the editor stays");
   // (round SA review) an update reload never wipes a place being typed
   check(await rita.eval(`busyView().form === true`), "the editor open: busy — no reload under it");
   check((await rita.eval(`document.getElementById("place-pin").textContent.trim()`)) === "Picked on the map — change", "pinned", await rita.eval(`document.getElementById("place-pin").textContent`));
@@ -220,12 +225,8 @@ await journey("savedplaces: Home, Work and your own in Settings — the first ch
   await rita.eval(`(document.querySelectorAll("#places-list .place-edit")[2].click(), true)`);
   await fill(rita, { name: "Mom" });
   check(await rita.eval(`${shown("place-remove")}`), "an existing place: Remove offered");
-  // (round SC review) a double tap on Save: its second tap landed on the
-  // list come back under it — an empty "Add a place" opened
-  await doubleTap(rita, "place-save");
+  await rita.click("place-save");
   await rita.waitFor(shown("places-sheet"), "the list");
-  const dbl = await rita.eval(`({ editor: ${shown("place-sheet")}, draft: !!placeDraft, list: ${shown("places-sheet")} })`);
-  check(!dbl.editor && !dbl.draft && dbl.list, "a double tap on Save: saved, the list — nothing else opened", dbl);
   const three = await rowsOf(rita);
   check(three.map((r) => [r.name, r.where, r.button]).join("|") === "Home,12 Elm St,Edit|Work,Pier 9,Edit|Mom,4 Oak Ave,Edit", "Home, Work, Mom — each with Edit", three);
   await rita.click("places-close");
@@ -593,21 +594,86 @@ await journey("savedplaces: Home, Work and your own in Settings — the first ch
   await rita.waitFor(shown("places-sheet"), "the list again");
   check((await rita.eval(`document.getElementById("places-list").scrollTop`)) === 0, "opened again: at its top", await rita.eval(`document.getElementById("places-list").scrollTop`));
   await rita.phone(320, 568);
-  await doubleTap(rita, "places-close");
+  const smallClicks = await doubleTap(rita, "places-close");
   const after = await rita.eval(`({ list: ${shown("places-sheet")}, lang: ${shown("lang-sheet")} })`);
-  check(!after.list && !after.lang, "a double tap on Close: closed — nothing under it opened", after);
+  check(!after.list && !after.lang && smallClicks.length === 2 && smallClicks[1] === "places-backdrop", "a double tap on Close: closed — the second on its fading backdrop, nothing under it opened", { ...after, smallClicks, realGapMs: smallClicks.realGapMs });
   // (round SF review) sideways, the drawer's backdrop under Close: the
   // second tap closed the drawer too
   await rita.phone(760, 360);
   await new Promise((r) => setTimeout(r, 700));
   await rita.click("btn-places");
   await rita.waitFor(shown("places-sheet"), "the list (sideways)");
-  await doubleTap(rita, "places-close");
+  const sideClicks = await doubleTap(rita, "places-close");
   const side = await rita.eval(`({ list: ${shown("places-sheet")}, drawer: document.getElementById("settings-sheet").classList.contains("open") })`);
-  check(!side.list && side.drawer, "sideways, a double tap on Close: the list closed, the drawer stays", side);
+  check(!side.list && side.drawer && sideClicks.length === 2 && sideClicks[1] === "places-backdrop", "sideways, a double tap on Close: the list closed, the second on its fading backdrop, the drawer stays", { ...side, sideClicks, realGapMs: sideClicks.realGapMs });
   await rita.phone(390, 844);
+  // (owner, 2026-12-09) Close, then a quick tap on ANOTHER row of the
+  // drawer: it opens. A 0.6 s "ignore every tap" after Trips' or Saved
+  // places' Close ate it — the row lit up, nothing opened. Now Google's
+  // way: the closed sheet's backdrop takes taps only while it fades (0.2
+  // s). Finger taps; the clicks' real times measured in the page: a slow
+  // run can't make the old 0.6 s pass unseen
+  const centerOf = (id) => rita.eval(`(() => { const e = document.getElementById(${JSON.stringify(id)}); e.scrollIntoView({ block: "nearest" }); const r = e.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; })()`);
+  const tapId = async (id) => {
+    const at = await centerOf(id);
+    await rita.fingerTap(at.x, at.y, 80);
+    return at;
+  };
+  await rita.eval(`(() => { if (!window.__tapLog) { window.__tapLog = []; addEventListener("click", (e) => window.__tapLog.push({ t: "click", now: performance.now() }), { capture: true }); } return true; })()`);
+  const clickToClick = () => rita.eval(`(() => { const c = window.__tapLog; return c.length < 2 ? null : Math.round(c[c.length - 1].now - c[c.length - 2].now); })()`);
+  const quick = [];
+  for (const [opener, sheet, close, next, nextSheet, nextClose] of [
+    ["btn-places", "places-sheet", "places-close", "btn-trips", "trips-sheet", "trips-close"],
+    ["btn-trips", "trips-sheet", "trips-close", "btn-phone", "phone-sheet", "phone-cancel"],
+  ]) {
+    await new Promise((r) => setTimeout(r, 700));
+    await tapId(opener);
+    await rita.waitFor(shown(sheet), sheet);
+    await new Promise((r) => setTimeout(r, 700));
+    const closeAt = await centerOf(close);
+    const nextAt = await centerOf(next);
+    await rita.fingerTaps([closeAt, nextAt], { gapMs: 300 });
+    const real = await clickToClick();
+    await new Promise((r) => setTimeout(r, 300));
+    const opened = await rita.eval(shown(nextSheet));
+    quick.push({ after: close, next, opened, real });
+    if (opened) {
+      await new Promise((r) => setTimeout(r, 700));
+      await rita.click(nextClose);
+    }
+  }
+  check(quick.every((q) => q.opened && q.real !== null && q.real < 600), "Close, then another row right after (its click under 0.6 s after Close's): it opens", quick);
+  // (round SE review) Trips: a quick double tap on its Close — closed,
+  // nothing under it opened (its second tap on the fading backdrop), the
+  // drawer stays
+  await new Promise((r) => setTimeout(r, 700));
+  await tapId("btn-trips");
+  await rita.waitFor(shown("trips-sheet"), "Trips (a double tap)");
+  // (under Close, once it's gone: a drawer row — else this proves nothing)
+  const underTripsClose = await rita.eval(`(() => { const r = document.getElementById("trips-close").getBoundingClientRect(); const x = r.left + r.width / 2, y = r.top + r.height / 2; const s = document.getElementById("trips-sheet"), b = document.getElementById("trips-backdrop"); s.style.visibility = b.style.visibility = "hidden"; const e = document.elementFromPoint(x, y); s.style.visibility = b.style.visibility = ""; const row = e && e.closest(".drawer-row, #settings-backdrop"); return row ? "row:" + (row.id || row.className) : "none:" + (e && (e.id || e.className)); })()`);
+  check(String(underTripsClose).startsWith("row:"), "under Trips' Close: a drawer row (or the drawer's backdrop)", underTripsClose);
+  const tripsClicks = await doubleTap(rita, "trips-close");
+  const tripsDbl = await rita.eval(`({ open: [...document.querySelectorAll('[role="dialog"]')].filter((d) => d.id !== "settings-sheet" && !d.classList.contains("hidden")).map((d) => d.id), drawer: document.getElementById("settings-sheet").classList.contains("open") })`);
+  check(tripsDbl.open.length === 0 && tripsDbl.drawer && tripsClicks.length === 2 && tripsClicks[1] === "trips-backdrop", "Trips: a quick double tap on Close — closed, the second on its fading backdrop, the drawer stays", { ...tripsDbl, tripsClicks, realGapMs: tripsClicks.realGapMs });
+  // …and just opened: a quick finger tap INSIDE it is taken (the old
+  // just-shown guard ate any tap for 0.6 s; Google's guards nothing)
+  await new Promise((r) => setTimeout(r, 700));
+  await tapId("btn-places");
+  await rita.waitFor(shown("places-sheet"), "the list (quick taps)");
+  // (10 kept: Add is off — a place's own Edit instead)
+  const editAt = await rita.eval(`(() => { const b = [...document.querySelectorAll("#places-list .place-edit")].find((x) => !x.disabled); const r = b.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; })()`);
+  await rita.fingerTap(editAt.x, editAt.y, 80);
+  const editMs = await clickToClick();
+  const addOpened = await rita.eval(shown("place-sheet"));
+  check(addOpened && editMs !== null && editMs < 600, "just opened, a tap inside right after: Edit opens the editor", { addOpened, editMs });
+  // …and in the editor, just opened, its Cancel as quick
+  await tapId("place-cancel");
+  const cancelMs = await clickToClick();
+  const cancelTaken = await rita.eval(`({ editor: ${shown("place-sheet")}, list: ${shown("places-sheet")} })`);
+  check(!cancelTaken.editor && cancelTaken.list && cancelMs !== null && cancelMs < 600, "…its Cancel, as quick: back to the list", { ...cancelTaken, cancelMs });
+  await new Promise((r) => setTimeout(r, 700));
+  await rita.click("places-close");
   await rita.eval(`(closeSettings(), true)`);
-
   // (round SC review) location blocked: away and back reloads once (to
   // pick up a change in Settings) — not with a place being typed
   step("location blocked, a place half typed: away and back — nothing lost");

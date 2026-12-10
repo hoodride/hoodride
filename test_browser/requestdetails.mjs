@@ -24,8 +24,18 @@ await journey("requestdetails: the request's form, what the driver sees before a
   await sees(ria, danId);
   await openChatWith(ria, danId);
   await ria.waitFor(`document.getElementById("btn-ride-action").textContent === "Request ride"`, "Request ride");
+  // (round TB) just come up, a quick real tap in it is taken — the form's
+  // old "just shown" guard ate any for 0.6 s: the time measured in the
+  // page, when the click was handled (as the old guard did — not the tap's
+  // given time)
+  await ria.eval(`(() => { window.__shownAt = null; window.__amountTaps = 0; const f = document.getElementById("req-sheet"); new MutationObserver((_, o) => { if (!f.classList.contains("hidden")) { window.__shownAt = performance.now(); o.disconnect(); } }).observe(f, { attributes: true }); document.getElementById("req-amount").addEventListener("click", (e) => { if (e.isTrusted) { window.__amountTaps++; window.__amountAt = performance.now(); } }); return true; })()`);
   await ria.click("btn-ride-action");
   await ria.waitFor(shown("req-sheet"), "the form");
+  const amountAt = await ria.eval(`(() => { const r = document.getElementById("req-amount").getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; })()`);
+  await ria.fingerTap(amountAt[0], amountAt[1], 60);
+  const quickTap = await ria.eval(`({ taps: window.__amountTaps, ms: Math.round(window.__amountAt - window.__shownAt) })`);
+  check(quickTap.taps === 1 && quickTap.ms < 600, "just come up, a quick tap in it is taken (the amount)", quickTap);
+  await ria.eval(`(document.activeElement && document.activeElement.blur(), true)`);
   check((await ria.eval(`document.getElementById("req-pickup-text").placeholder`)) === "Address (optional)", "the pickup box: an address");
   check((await text(ria, "req-title")) === "Ask BT-Dan for a ride", "titled", await text(ria, "req-title"));
   check(!(await ria.eval(`!!state.ride`)), "nothing sent yet");
@@ -214,21 +224,13 @@ await journey("requestdetails: the request's form, what the driver sees before a
   check(await ria.eval(`state.pickArmed === "dest"`) && (await ria.eval(`JSON.stringify(reqForm.dest)`)) === destBefore, "a tap sets nothing — still picking");
   await ria.eval(`(map.jumpTo({ center: [${HOME.longitude + 0.02}, ${HOME.latitude + 0.03}] }), true)`);
   await ria.click("pick-set");
-  // (round C2 review, 2026-12-05) a double tap on Set: its second tap lands
-  // on the form's backdrop, just back — it closed the form, all typed lost
-  await ria.eval(`(document.getElementById("req-backdrop").click(), true)`);
-  check(await ria.eval(shown("req-sheet")), "a double tap: the form stays");
-  // (round D3 review, 2026-12-05) …or on Send, Cancel — the form is back
-  // under the finger: a real tap there, at once, does nothing
-  const sendAt = await ria.eval(`(() => { const r = document.getElementById("req-send").getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; })()`);
+  await ria.waitFor(`${shown("req-sheet")} && !state.pickArmed`, "the form back");
+  // a tap on Send sends (refused here: the amount)
   await ria.eval(`(window.__submits = 0, document.getElementById("req-sheet").addEventListener("submit", () => window.__submits++, { capture: true }), true)`);
-  await ria.tapAt(sendAt[0], sendAt[1]);
-  check((await ria.eval(`window.__submits`)) === 0 && (await ria.eval(`${shown("req-sheet")} && !state.ride`)), "a double tap on Send: nothing sent, the form stays", await ria.eval(`window.__submits`));
-  // (and the guard is only that moment: a tap a bit later is a tap)
-  await ria.eval(`new Promise((done) => setTimeout(() => done(true), 700))`);
+  const sendAt = await ria.eval(`(() => { const r = document.getElementById("req-send").getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; })()`);
   await ria.eval(`(document.getElementById("req-amount").value = "x", true)`);
-  await ria.tapAt(sendAt[0], sendAt[1]);
-  check((await ria.eval(`window.__submits`)) === 1, "later, the same tap sends (refused here: the amount)", await ria.eval(`window.__submits`));
+  await ria.fingerTap(sendAt[0], sendAt[1], 80);
+  check((await ria.eval(`window.__submits`)) === 1, "a tap on Send sends (refused here: the amount)", await ria.eval(`window.__submits`));
   await ria.eval(`(document.getElementById("req-amount").value = "", true)`);
   await ria.waitFor(shown("req-sheet"), "the form back");
   const set = await ria.eval(`reqForm.dest && [reqForm.dest.lat, reqForm.dest.lng]`);
@@ -597,8 +599,6 @@ await ria.eval(`(() => { Object.defineProperty(document, "visibilityState", { co
   step("the keyboard's Go in a field: on to the next — nothing sent; only Send sends");
   await ria.waitFor(shown("req-sheet"), "the form");
   await ria.eval(`(window.__submits = 0, document.getElementById("req-sheet").addEventListener("submit", () => window.__submits++, { capture: true }), document.getElementById("req-dest-text").focus(), true)`);
-  // (typing takes a moment: past the form's 600 ms double-tap guard)
-  await ria.eval(`new Promise((done) => setTimeout(() => done(true), 700))`);
   await ria.key("Enter");
   check((await ria.eval(`window.__submits`)) === 0 && (await ria.eval(`document.activeElement && document.activeElement.id`)) === "req-note", "Go in Destination: on to the note, nothing sent", await ria.eval(`[window.__submits, document.activeElement && document.activeElement.id]`));
   // (rounds I1/I3, 2026-12-05) Safari sends the Enter that CONFIRMS a
@@ -1021,7 +1021,22 @@ await ria.eval(`(() => { Object.defineProperty(document, "visibilityState", { co
   await dan.eval(`(localStorage.removeItem("hoodride_navapp"), document.querySelector("#trips-list .trip-row .trip-open").click(), true)`);
   await dan.waitFor(shown("nav-sheet"), "the map-app chooser");
   check(await dan.eval(`(() => { const r = document.getElementById("nav-sheet").getBoundingClientRect(); const el = document.elementFromPoint(r.left + r.width / 2, r.top + 20); return !!el && !!el.closest("#nav-sheet"); })()`), "the chooser on top of Trips");
-  await dan.eval(`(closeNavSheet(), ${JSON.stringify(navApp)} !== null && localStorage.setItem("hoodride_navapp", ${JSON.stringify(navApp)}), true)`);
+  // (round TG review) a quick double tap on its Cancel: the chooser fades
+  // like any sheet, its backdrop taking the second tap — over Trips it
+  // vanished at once, the second tap closed Trips under it
+  await new Promise((r) => setTimeout(r, 700));
+  const navCancelAt = await dan.eval(`(() => { const r = document.getElementById("nav-cancel").getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; })()`);
+  const underNav = await dan.eval(`(() => { const s = document.getElementById("nav-sheet"), b = document.getElementById("nav-backdrop"); s.style.visibility = b.style.visibility = "hidden"; const e = document.elementFromPoint(${navCancelAt.x}, ${navCancelAt.y}); s.style.visibility = b.style.visibility = ""; return e && e.closest("#trips-sheet, #trips-backdrop") ? e.closest("#trips-sheet, #trips-backdrop").id : e && (e.id || e.className); })()`);
+  check(underNav === "trips-sheet" || underNav === "trips-backdrop", "under the chooser's Cancel: Trips", underNav);
+  // (what each click landed on: the second on the chooser's fading
+  // backdrop — else it reached Trips)
+  // (each click's real time too: a slow run past the fade shows as that)
+  await dan.eval(`(window.__clickedOn = [], window.__clickedAt = [], addEventListener("click", (e) => { if (e.isTrusted) { window.__clickedOn.push(e.target.id || e.target.className); window.__clickedAt.push(performance.now()); } }, true), true)`);
+  await dan.fingerTaps([navCancelAt, navCancelAt], { holdMs: 40, gapMs: 50, pauseMs: 0 });
+  await new Promise((r) => setTimeout(r, 400));
+  const navDbl = await dan.eval(`({ nav: !document.getElementById("nav-sheet").classList.contains("hidden"), trips: !document.getElementById("trips-sheet").classList.contains("hidden"), clicks: window.__clickedOn, realGapMs: window.__clickedAt.length === 2 ? Math.round(window.__clickedAt[1] - window.__clickedAt[0]) : null })`);
+  check(!navDbl.nav && navDbl.trips && navDbl.clicks.length === 2 && navDbl.clicks[1] === "nav-backdrop", "a quick double tap on the chooser's Cancel: closed, the second tap on its fading backdrop — Trips under it stays", navDbl);
+  await dan.eval(`(${JSON.stringify(navApp)} !== null && localStorage.setItem("hoodride_navapp", ${JSON.stringify(navApp)}), true)`);
   await dan.eval(`(closeTripsSheet(), openPeerCard(state.ride.peer), true)`);
   // the place she picked: the ride's 📍 meeting pin
   await dan.waitFor(`!!state.pinPos && Math.abs(state.pinPos.lat - state.ride.trip.pickup.lat) < 1e-9 && state.ride.peer.pin === state.pinPos`, "her pickup: the 📍 pin");
