@@ -1784,11 +1784,11 @@ msgid "🟢 You're online · nobody nearby yet"
 msgstr ""
 
 #: priv/static/app.js
-msgid "🧭 Navigate"
+msgid "🧭 Navigate to destination"
 msgstr ""
 
 #: priv/static/app.js
-msgid "🧭 Navigate to destination"
+msgid "🧭 Navigate to pickup"
 msgstr ""
 
 #: priv/static/app.js

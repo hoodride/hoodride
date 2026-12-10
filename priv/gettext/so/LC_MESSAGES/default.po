@@ -1787,12 +1787,12 @@ msgid "🟢 You're online · nobody nearby yet"
 msgstr "🟢 Khadka ayaad ku jirtaa · weli qof kuu dhow ma jiro"
 
 #: priv/static/app.js
-msgid "🧭 Navigate"
-msgstr "🧭 Jihee"
-
-#: priv/static/app.js
 msgid "🧭 Navigate to destination"
 msgstr "🧭 U hagid meesha loo socdo"
+
+#: priv/static/app.js
+msgid "🧭 Navigate to pickup"
+msgstr "🧭 U hagid meesha laga qaado"
 
 #: priv/static/app.js
 msgid "🧭 Open in maps"

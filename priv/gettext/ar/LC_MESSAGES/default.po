@@ -1815,12 +1815,12 @@ msgid "🟢 You're online · nobody nearby yet"
 msgstr "🟢 أنت متصل الآن · لا أحد قريب بعد"
 
 #: priv/static/app.js
-msgid "🧭 Navigate"
-msgstr "🧭 التنقّل"
-
-#: priv/static/app.js
 msgid "🧭 Navigate to destination"
 msgstr "🧭 انتقل إلى الوجهة"
+
+#: priv/static/app.js
+msgid "🧭 Navigate to pickup"
+msgstr "🧭 انتقل إلى مكان الركوب"
 
 #: priv/static/app.js
 msgid "🧭 Open in maps"

@@ -10710,7 +10710,8 @@ function refreshControls() {
   toggle("btn-navigate", !rider && inRide && (state.ride.status === "connected" || toDest));
   if ($("btn-navigate").dataset.to !== (toDest ? "dest" : "pickup")) {
     $("btn-navigate").dataset.to = toDest ? "dest" : "pickup";
-    setIconText($("btn-navigate"), toDest ? t("🧭 Navigate to destination") : t("🧭 Navigate"));
+    // (each leg said — one button, two places: owner, 2026-12-10)
+    setIconText($("btn-navigate"), toDest ? t("🧭 Navigate to destination") : t("🧭 Navigate to pickup"));
   }
   toggle("btn-arrived", !rider && inRide && state.ride.status === "connected");
 

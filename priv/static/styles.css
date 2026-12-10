@@ -44,6 +44,11 @@ body {
   background: var(--bg);
   color: var(--text);
   -webkit-font-smoothing: antialiased;
+  /* a drag down never reloads the page — the drawer out, one did (owner,
+     2026-12-10). Google's way (Chrome for Developers, "Take control of
+     your scroll"): pull-to-refresh off, the overscroll glow kept; not
+     `none` (no bounce either), not on html (swipe back/forward blocked) */
+  overscroll-behavior-y: contain;
 }
 
 .screen {

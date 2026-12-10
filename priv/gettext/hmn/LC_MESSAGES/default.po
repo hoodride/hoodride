@@ -1780,12 +1780,12 @@ msgid "🟢 You're online · nobody nearby yet"
 msgstr "🟢 Koj nyob online lawm · tseem tsis tau muaj leej twg nyob ze"
 
 #: priv/static/app.js
-msgid "🧭 Navigate"
-msgstr "🧭 Qhia kev"
-
-#: priv/static/app.js
 msgid "🧭 Navigate to destination"
 msgstr "🧭 Qhia kev mus rau qhov chaw mus"
+
+#: priv/static/app.js
+msgid "🧭 Navigate to pickup"
+msgstr "🧭 Qhia kev mus rau qhov chaw tos"
 
 #: priv/static/app.js
 msgid "🧭 Open in maps"

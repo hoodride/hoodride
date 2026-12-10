@@ -1780,12 +1780,12 @@ msgid "🟢 You're online · nobody nearby yet"
 msgstr "🟢 Ou an liy · poko gen pèsonn toupre"
 
 #: priv/static/app.js
-msgid "🧭 Navigate"
-msgstr "🧭 Navige"
-
-#: priv/static/app.js
 msgid "🧭 Navigate to destination"
 msgstr "🧭 Navige rive nan destinasyon an"
+
+#: priv/static/app.js
+msgid "🧭 Navigate to pickup"
+msgstr "🧭 Navige rive kote pou vin pran w"
 
 #: priv/static/app.js
 msgid "🧭 Open in maps"

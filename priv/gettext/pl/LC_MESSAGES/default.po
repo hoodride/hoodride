@@ -1794,12 +1794,12 @@ msgid "🟢 You're online · nobody nearby yet"
 msgstr "🟢 Jesteś online · na razie nikogo w pobliżu"
 
 #: priv/static/app.js
-msgid "🧭 Navigate"
-msgstr "🧭 Nawiguj"
-
-#: priv/static/app.js
 msgid "🧭 Navigate to destination"
 msgstr "🧭 Nawiguj do celu"
+
+#: priv/static/app.js
+msgid "🧭 Navigate to pickup"
+msgstr "🧭 Nawiguj do miejsca odbioru"
 
 #: priv/static/app.js
 msgid "🧭 Open in maps"

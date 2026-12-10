@@ -1780,12 +1780,12 @@ msgid "🟢 You're online · nobody nearby yet"
 msgstr "🟢 Anda dalam talian · belum ada sesiapa berdekatan"
 
 #: priv/static/app.js
-msgid "🧭 Navigate"
-msgstr "🧭 Navigasi"
-
-#: priv/static/app.js
 msgid "🧭 Navigate to destination"
 msgstr "🧭 Navigasi ke destinasi"
+
+#: priv/static/app.js
+msgid "🧭 Navigate to pickup"
+msgstr "🧭 Navigasi ke tempat ambil"
 
 #: priv/static/app.js
 msgid "🧭 Open in maps"

@@ -1071,7 +1071,9 @@ await ria.eval(`(() => { Object.defineProperty(document, "visibilityState", { co
   await ria.eval(`(placePin({ lat: ${HOME.latitude + 0.005}, lng: ${HOME.longitude + 360} }), true)`);
   await dan.waitFor(`!!state.pinPos && Math.abs(state.pinPos.lat - ${HOME.latitude + 0.005}) < 1e-9 && Math.abs(state.pinPos.lng - ${HOME.longitude}) < 1e-9`, "Dan: the pin, in range");
   await dan.eval(`(closePeerCard(), true)`);
-  check((await dan.eval(`document.getElementById("btn-navigate").textContent`)).includes("Navigate"), "Navigate, to her");
+  // (owner, 2026-12-10) one button, two places — each said: "to pickup",
+  // then "to destination" after I'm here
+  check((await dan.eval(`document.getElementById("btn-navigate").textContent.trim()`)) === "Navigate to pickup", "Navigate to pickup, to her", await dan.eval(`document.getElementById("btn-navigate").textContent`));
   // (owner, 2026-12-04) no pin and her exact position not here yet: Navigate
   // opens the map app with the pickup address she typed, as a search
   const navHref = await dan.eval(`(() => {

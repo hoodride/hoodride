@@ -1787,12 +1787,12 @@ msgid "🟢 You're online · nobody nearby yet"
 msgstr "🟢 మీరు ఆన్‌లైన్‌లో ఉన్నారు · ఇంకా దగ్గర్లో ఎవరూ లేరు"
 
 #: priv/static/app.js
-msgid "🧭 Navigate"
-msgstr "🧭 నావిగేట్ చేయండి"
-
-#: priv/static/app.js
 msgid "🧭 Navigate to destination"
 msgstr "🧭 గమ్యానికి నావిగేట్ చేయండి"
+
+#: priv/static/app.js
+msgid "🧭 Navigate to pickup"
+msgstr "🧭 పికప్‌కి నావిగేట్ చేయండి"
 
 #: priv/static/app.js
 msgid "🧭 Open in maps"
