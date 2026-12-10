@@ -1678,17 +1678,17 @@ msgstr "💬 SMS"
 msgid "📋 Requests ({count})"
 msgstr "📋 రిక్వెస్ట్‌లు ({count})"
 
-#: priv/static/sendfilter.js
-msgid "📍 Allow location when your browser asks — Hood Ride needs it {why}"
-msgstr "📍 మీ బ్రౌజర్ అడిగినప్పుడు లొకేషన్‌ను అనుమతించండి. {why} Hood Rideకు ఇది అవసరం"
-
 #: priv/static/app.js
 msgid "📍 Current location — change"
 msgstr "📍 ప్రస్తుత లొకేషన్ — మార్చండి"
 
-#: priv/static/app.js, priv/static/locator.js, priv/static/sendfilter.js
+#: priv/static/app.js, priv/static/locator.js
 msgid "📍 Finding your location…"
 msgstr "📍 మీ లొకేషన్‌ను కనుగొంటోంది…"
+
+#: priv/static/app.js, priv/static/sendfilter.js
+msgid "📍 Finding your location… If your browser asks, allow it"
+msgstr "📍 మీ లొకేషన్‌ను కనుగొంటోంది… మీ బ్రౌజర్ అడిగితే, అనుమతించండి"
 
 #: priv/static/app.js
 msgid "📍 Hood Ride can't get your location — allow it or turn it on, or tap 📍 and pick your pickup on the map"

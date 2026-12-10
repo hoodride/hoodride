@@ -10,7 +10,7 @@ import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 
 const require = createRequire(import.meta.url);
-const { connectParams, noteQuietReload, takeQuietReload, noteTrip, takeTrip, noteDrafts, takeDrafts } = require("../priv/static/session.js");
+const { connectParams, noteQuietReload, takeQuietReload, noteTrip, takeTrip, noteDrafts, takeDrafts, noteOpenChat, takeOpenChat } = require("../priv/static/session.js");
 
 // a stand-in for window.sessionStorage
 function storage() {
@@ -163,4 +163,35 @@ test("no text, or what isn't a draft: nothing handed over", () => {
   const blocked = { getItem() { throw new Error("no"); }, setItem() { throw new Error("no"); }, removeItem() { throw new Error("no"); } };
   noteDrafts(blocked, D, 77);
   assert.deepEqual(takeDrafts(blocked), none);
+});
+
+// (later list #15, 2026-12-10) the chat on screen crosses the same reloads:
+// the person's id or "list" — read once, then gone
+test("the chat on screen crosses the app's own reload once, with its account — then gone", () => {
+  const st = storage();
+  noteOpenChat(st, 12345, 77);
+  assert.deepEqual(takeOpenChat(st), { owner: 77, open: 12345 });
+  assert.equal(st.size(), 0, "deleted the moment it's read");
+  assert.deepEqual(takeOpenChat(st), { owner: null, open: null }, "a later load: nothing");
+  noteOpenChat(st, "list", 77);
+  assert.deepEqual(takeOpenChat(st), { owner: 77, open: "list" });
+  noteOpenChat(st, 12345, null);
+  assert.equal(st.size(), 0, "no account: nothing noted");
+});
+
+test("no chat, or what isn't one: nothing handed over", () => {
+  const st = storage();
+  for (const bad of [null, undefined, 0, -3, 1.5, "12", "lists", {}]) {
+    noteOpenChat(st, bad, 77);
+    assert.equal(st.size(), 0, `not noted: ${JSON.stringify(bad)}`);
+  }
+  const none = { owner: null, open: null };
+  for (const bad of ["{", "[]", "5", JSON.stringify({ owner: 77, open: "x" }), JSON.stringify({ owner: "x", open: 5 }), JSON.stringify({ open: 5 })]) {
+    st.setItem("hoodride_chat_open_across_reload", bad);
+    assert.deepEqual(takeOpenChat(st), none, bad);
+    assert.equal(st.size(), 0, "a bad one deleted too");
+  }
+  const blocked = { getItem() { throw new Error("no"); }, setItem() { throw new Error("no"); }, removeItem() { throw new Error("no"); } };
+  noteOpenChat(blocked, 5, 77);
+  assert.deepEqual(takeOpenChat(blocked), none);
 });

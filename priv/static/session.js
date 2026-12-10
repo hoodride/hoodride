@@ -143,11 +143,41 @@
     }
   }
 
+  // …and the chat on screen across the same reloads: the person's id, or
+  // "list" — the same view after (back from Settings it closed: Chrome's
+  // Page Lifecycle guide, save the state when hidden and restore the view;
+  // later list #15, 2026-12-10). Read and deleted the moment the page starts
+  const OPEN_CHAT = "hoodride_chat_open_across_reload";
+  const isOpen = (o) => o === "list" || isOwner(o);
+  function noteOpenChat(storage, open, owner) {
+    if (!isOpen(open) || !isOwner(owner)) return;
+    try {
+      storage.setItem(OPEN_CHAT, JSON.stringify({ owner, open }));
+    } catch (_) {}
+  }
+  // → {owner, open} (owner null: none)
+  function takeOpenChat(storage) {
+    const none = { owner: null, open: null };
+    let raw = null;
+    try {
+      raw = storage.getItem(OPEN_CHAT);
+      storage.removeItem(OPEN_CHAT);
+    } catch (_) {
+      return none;
+    }
+    try {
+      const held = JSON.parse(raw);
+      return held && isOwner(held.owner) && isOpen(held.open) ? { owner: held.owner, open: held.open } : none;
+    } catch (_) {
+      return none;
+    }
+  }
+
   // where "Sign in with Google" goes: Google, except on this machine, where
   // the dev login works (the server allows it only for a local request)
   function loginRoute(hostname) {
     return ["localhost", "127.0.0.1", "[::1]"].includes(hostname) ? "dev" : "google";
   }
 
-  return { connectParams, noteQuietReload, takeQuietReload, noteTrip, takeTrip, noteDrafts, takeDrafts, loginRoute };
+  return { connectParams, noteQuietReload, takeQuietReload, noteTrip, takeTrip, noteDrafts, takeDrafts, noteOpenChat, takeOpenChat, loginRoute };
 });

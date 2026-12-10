@@ -482,7 +482,14 @@ only what its **server-derived role** (`Hoodride.Roles`) allows:
     meanwhile — and goes back as a chat the server may have (its page, or
     its opening, brings its history; one the server hasn't becomes a new
     chat — round AM2; with every chat already here, a missing one is made
-    as her phone's own). The demo never takes them. The car,
+    as her phone's own). The chat on screen (or the chat list) crosses
+    too and opens again after (`HoodSession.noteOpenChat`/`takeOpenChat`
+    — Chrome's Page Lifecycle guide: save the view state in
+    sessionStorage when hidden, restore it after; later list #15,
+    2026-12-10; journey formsupdate). The first load asks for that chat
+    in full (`open_peer`, as a reconnect does), so one past the first
+    page of chats comes back with its person; one that ended meanwhile
+    isn't in the answer and stays ended. The demo never takes them. The car,
     payment and phone forms all count as "a form open" for the quiet
     reloads (busyView, typing). No link can open Settings: iOS refuses
     prefs:/App-Prefs: from the web, Chrome refuses non-BROWSABLE intents.
@@ -557,8 +564,10 @@ only what its **server-derived role** (`Hoodride.Roles`) allows:
     place a car, a ✋ or a ride position — coarser ones (warming up, or the
     phone's approximate mode, ≥1 km) move only the blue dot. GO ONLINE/✋
     wait for the first good reading ("Finding your location… ✕", tap to
-    cancel); "Finding…" after 5 s, Precise Location steps after 15 s or an
-    approximate reading. Blocked (error 1) cancels a waiting tap and, mid-
+    cancel); at 5 s with no good reading "📍 Finding your location… If your
+    browser asks, allow it", Precise Location steps 15 s on with readings
+    come but none good, or at once for an approximate one (never with no reading at
+    all — see below). Blocked (error 1) cancels a waiting tap and, mid-
     shift, stops sending (the server reaps the car in 3 min; the banner says
     why); off/no signal (2) and timeout (3) keep the last block. A ride
     that starts (a server message, no tap) or a shift resumed after a
@@ -569,9 +578,19 @@ only what its **server-derived role** (`Hoodride.Roles`) allows:
     The logic lives in `priv/static/locator.js` (GPS, permission check and
     clock passed in; tested with fakes in `test_js/locator.test.mjs`); the
     wording rules in `sendfilter.js`. "Blocked" is said once per thing that
-    needs location (a shift, a ride), not once ever. An unanswered prompt
-    (Firefox "Not now" gives no callback) says "allow location when your
-    browser asks", not "approximate"; an installed app gets settings steps
+    needs location (a shift, a ride), not once ever. No good reading at 5 s
+    — banner and request form alike — says "📍 Finding your location… If
+    your browser asks, allow it": web.dev's nudge ("5 seconds is a good
+    value"), one line true whatever the reason. A question left
+    unanswered sends nothing (Firefox "Not now": Mozilla bugs 650247,
+    675533; the spec's `timeout` counts only after permission), so our
+    timer is the only signal — and the browser's permission check is
+    never used to tell the reasons apart: iPhone's says "prompt" even
+    once allowed (WebKit bugs 275479, 258726). Owner, 2026-12-10, after a
+    per-browser version was reviewed: the simplest true line. With no
+    reading at all the Precise Location hint never shows (it was false
+    after "Not now"); the request form's 15 s "Still finding… or tap 📍"
+    stays. An installed app gets settings steps
     (it has no web address bar).
   - **Piles.** Markers in one block sit on exactly the same point (zoom
     never separates identical points), so the app draws one marker per

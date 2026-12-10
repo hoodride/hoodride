@@ -1678,17 +1678,17 @@ msgstr "💬 Mag-text"
 msgid "📋 Requests ({count})"
 msgstr "📋 Mga hiling ({count})"
 
-#: priv/static/sendfilter.js
-msgid "📍 Allow location when your browser asks — Hood Ride needs it {why}"
-msgstr "📍 Payagan ang lokasyon kapag nagtanong ang browser mo — kailangan ito ng Hood Ride {why}"
-
 #: priv/static/app.js
 msgid "📍 Current location — change"
 msgstr "📍 Kasalukuyang lokasyon — palitan"
 
-#: priv/static/app.js, priv/static/locator.js, priv/static/sendfilter.js
+#: priv/static/app.js, priv/static/locator.js
 msgid "📍 Finding your location…"
 msgstr "📍 Hinahanap ang lokasyon mo…"
+
+#: priv/static/app.js, priv/static/sendfilter.js
+msgid "📍 Finding your location… If your browser asks, allow it"
+msgstr "📍 Hinahanap ang lokasyon mo… Kung magtanong ang browser mo, payagan ito"
 
 #: priv/static/app.js
 msgid "📍 Hood Ride can't get your location — allow it or turn it on, or tap 📍 and pick your pickup on the map"

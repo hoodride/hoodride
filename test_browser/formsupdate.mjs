@@ -11,6 +11,7 @@ const HIDE = `(() => { Object.defineProperty(document, "visibilityState", { conf
 const SHOW = `(() => { Object.defineProperty(document, "visibilityState", { configurable: true, get: () => "visible" }); Object.defineProperty(document, "hidden", { configurable: true, get: () => false }); document.dispatchEvent(new Event("visibilitychange")); return true; })()`;
 const AWAY = { latitude: HOME.latitude + 0.006, longitude: HOME.longitude };
 const FAR = { latitude: HOME.latitude - 0.006, longitude: HOME.longitude };
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const origin = (p) => p.eval(`String(performance.timeOrigin)`);
 
 // a new version the app has heard of, hidden: busy → "Update available"
@@ -157,6 +158,55 @@ await journey("formsupdate: the payment and phone forms, unsent chat text and a 
   const seen = await ria.eval(`JSON.stringify({ msgs: chats.get(realPeersById.get(${eveId})).msgs.map((m) => m.text), box: document.getElementById("chat-input").value })`);
   await states.release();
   check(held >= 0 && JSON.parse(seen).msgs.includes("first one") && JSON.parse(seen).box === "second one", "her history with Eve there, the second one in the box", seen);
+  await ria.eval(`(closeChat(), true)`);
+
+  // (later list #15, 2026-12-10) the reload back from Settings closed the
+  // chat on screen (its text kept): Chrome's Page Lifecycle guide — save
+  // the state when hidden, restore the VIEW after. The same chat open again
+  step("Dan's chat open, a message half-typed, location blocked, Settings and back: reloaded — his chat open again, the text in the box");
+  await openChatWith(ria, danId);
+  await ria.eval(`(document.getElementById("chat-input").value = "almost there", document.getElementById("chat-input").dispatchEvent(new Event("input")), true)`);
+  await ria.locationPermission("denied");
+  await ria.eval(`(loc.requestCheck(), true)`);
+  await ria.waitFor(`loc.status === "denied"`, "location blocked");
+  const atOpen = await origin(ria);
+  await ria.eval(HIDE);
+  await ria.locationPermission("granted");
+  await ria.eval(SHOW);
+  await ria.waitFor(`String(performance.timeOrigin) !== "${atOpen}" && typeof liveNow === "function" && liveNow() && hydrated && realPeersById.has(${danId})`, "reloaded back from Settings", 15000);
+  const view = () => ria.eval(`({ open: !document.getElementById("chat").classList.contains("hidden"), view: state.chatView, peer: state.chatPeer && state.chatPeer.id, box: document.getElementById("chat-input").value })`);
+  check(same(await view(), { open: true, view: "msgs", peer: danId, box: "almost there" }), "his chat open again, the text in the box", await view());
+
+  step("…and the chat list on screen: open again after the reload");
+  await ria.eval(`(document.getElementById("chat-input").value = "", chats.get(realPeersById.get(${danId})).draft = "", closeChat(), openChatList(), true)`);
+  check(await ria.eval(`state.chatView === "list" && !document.getElementById("chat").classList.contains("hidden")`), "(the list open)");
+  await ria.locationPermission("denied");
+  await ria.eval(`(loc.requestCheck(), true)`);
+  await ria.waitFor(`loc.status === "denied"`, "location blocked");
+  const atList = await origin(ria);
+  await ria.eval(HIDE);
+  await ria.locationPermission("granted");
+  await ria.eval(SHOW);
+  await ria.waitFor(`String(performance.timeOrigin) !== "${atList}" && typeof liveNow === "function" && liveNow() && hydrated`, "reloaded back from Settings", 15000);
+  check(same(await ria.eval(`({ open: !document.getElementById("chat").classList.contains("hidden"), view: state.chatView })`), { open: true, view: "list" }), "the list open again", await ria.eval(`({ open: !document.getElementById("chat").classList.contains("hidden"), view: state.chatView })`));
+  await ria.eval(`(closeChat(), true)`);
+
+  // (review of #15, 2026-12-10) a chat past the first page of chats, its
+  // person known no other way after the reload (Eve off duty: no car on
+  // the map): it stayed closed. The first load asks for it in full
+  // (open_peer, as a reconnect does)
+  step("Eve's chat, past the first page of chats, open: the app's own reload — open again, named");
+  await eve.click("btn-online");
+  await eve.waitFor(`!state.online`, "Eve off duty");
+  await server(`chat_age ${riaId} ${eveId} 7200`);
+  await ria.eval(`(openChat(realPeersById.get(${eveId})), document.getElementById("chat-input").value = "", chats.get(realPeersById.get(${eveId})).draft = "", true)`);
+  check(await ria.eval(`state.chatPeer && state.chatPeer.id === ${eveId} && !allDrafts()`), "(her chat open, nothing typed anywhere: no draft brings her back)", await ria.eval(`allDrafts()`));
+  const atPage = await origin(ria);
+  await ria.eval(`(locationReload(), true)`);
+  await ria.waitFor(`String(performance.timeOrigin) !== "${atPage}" && typeof liveNow === "function" && liveNow() && hydrated`, "reloaded", 15000);
+  check(await ria.eval(`chatsMore !== null`), "(more chats to come: hers past the first page)");
+  const evePage = () => ria.eval(`({ open: !document.getElementById("chat").classList.contains("hidden"), view: state.chatView, peer: state.chatPeer && state.chatPeer.id, name: state.chatPeer && state.chatPeer.name })`);
+  check(same(await evePage(), { open: true, view: "msgs", peer: eveId, name: "BT-FormsEve" }), "her chat open again, named", await evePage());
   await ria.eval(`(closeChat(), true)`);
 
   step("her trip kept, a new version: 'Update available' — her tap reloads, her trip still there");

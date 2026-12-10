@@ -54,14 +54,16 @@ test("the platform decides which steps to show", () => {
   assert.equal(F.platformOf("Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/126"), "other");
 });
 
-test("searching: quiet at first, 'Finding…' after 5 s, Precise Location steps after 15 s", () => {
+test("searching: quiet at first, 'Finding…' after 5 s, Precise Location steps after 15 s of poor readings", () => {
   const msg = (waitedMs, quality = null, platform = "ios") =>
     F.locationMessage({ status: "searching", quality, waitedMs, platform, context: "drive" });
   assert.equal(msg(2000), null);
   assert.match(msg(6000), /Finding your location/);
   assert.match(msg(6000, "poor"), /Finding your location/);
-  assert.match(msg(16000), /Precise Location/);
-  assert.match(msg(16000), /Safari Websites/);
+  assert.match(msg(16000, "poor"), /Precise Location/);
+  assert.match(msg(16000, "poor"), /Safari Websites/);
+  // (no reading at all: not "approximate" — later list #18, 2026-12-10)
+  assert.doesNotMatch(msg(16000), /Precise Location/);
 });
 
 test("an approximate reading asks for Precise Location at once — with the right steps", () => {
@@ -107,17 +109,20 @@ test("denied: never 'waiting' — the steps to allow it again", () => {
   assert.match(F.locationMessage({ status: "denied", quality: null, waitedMs: 0, platform: "ios", context: "locate" }), /While Using/);
 });
 
-test("a prompt left unanswered (Firefox 'Not now', or just ignored) is NOT called 'approximate'", () => {
-  // no callback ever comes for an unanswered prompt, so after 15 s the
-  // question is still open: say so, don't send them to Precise Location
-  const m = F.locationMessage({ status: "searching", quality: null, waitedMs: 16000, platform: "android", context: "hand", permission: "prompt" });
-  assert.match(m, /Allow/);
-  assert.match(m, /ask for a ride/);
-  assert.doesNotMatch(m, /approximate|Precise/);
-  // once it's answered (granted) and still nothing good: it IS the setting
-  assert.match(F.locationMessage({ status: "searching", quality: null, waitedMs: 16000, platform: "android", context: "hand", permission: "granted" }), /Precise/);
-  // before 15 s it's just "Finding…" either way
-  assert.match(F.locationMessage({ status: "searching", quality: null, waitedMs: 6000, platform: "android", context: "hand", permission: "prompt" }), /Finding/);
+// (later list #18, 2026-12-10) nothing yet at 5 s: one line, whatever the
+// reason (a question left unanswered — Firefox's "Not now" sends nothing —
+// or a slow GPS) and whatever the browser's check says (iPhone's says
+// "prompt" even once allowed): web.dev's nudge, "5 seconds is a good value"
+test("no reading yet: nothing before 5 s; at 5 s, and on, '…If your browser asks, allow it' — never 'approximate'", () => {
+  const at = (waitedMs, platform = "android") => F.locationMessage({ status: "searching", quality: null, waitedMs, platform, context: "hand" });
+  assert.equal(at(4000), null);
+  for (const ms of [5000, 16000, 60000]) for (const platform of ["android", "ios", "other"]) {
+    assert.equal(at(ms, platform), "📍 Finding your location… If your browser asks, allow it", `${ms} ${platform}`);
+  }
+  // readings coming, none good for 15 s: the setting or the walls
+  assert.doesNotMatch(F.locationMessage({ status: "searching", quality: "poor", waitedMs: 14000, platform: "android", context: "hand" }), /Precise/);
+  assert.match(F.locationMessage({ status: "searching", quality: "poor", waitedMs: 16000, platform: "android", context: "hand" }), /Precise/);
+  assert.match(F.locationMessage({ status: "searching", quality: "approximate", waitedMs: 0, platform: "android", context: "hand" }), /only approximate/);
 });
 
 test("the steps name the WEB address bar — and an installed app (no address bar) gets its own path", () => {

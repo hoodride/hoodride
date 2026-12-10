@@ -249,10 +249,9 @@
   // what to tell someone about their location, or null for nothing.
   // status: "searching" | "denied" | "unavailable"
   // quality: of the latest reading (null = none yet); waitedMs: since asked
-  // permission: the browser's answer so far ("prompt" = still unanswered)
   // standalone: running as an installed app (no web address bar)
   // app: the browser, when it says which (browserOf) — null: unknown
-  function locationMessage({ status, quality, waitedMs, platform, app = null, context, permission, standalone }) {
+  function locationMessage({ status, quality, waitedMs, platform, app = null, context, standalone }) {
     const why = (PURPOSE[context] || PURPOSE.locate)();
     const p = DEVICE_STEPS[platform] ? platform : "other";
     // on a phone the fix is in Settings, OUTSIDE the browser — which keeps
@@ -273,16 +272,21 @@
       return p === "other" ? steps : t("{steps}. Hood Ride reloads when you come back.", { steps });
     }
     if (status === "unavailable") return t("📍 Location is off on this device — {steps} {why}", { steps: DEVICE_STEPS[p](), why });
-    // an unanswered prompt sends no callback at all (Firefox "Not now", or
-    // just ignored): the question is still open — it isn't the setting
-    if (quality !== "approximate" && permission === "prompt" && waitedMs >= PRECISE_HINT_AFTER_MS)
-      return t("📍 Allow location when your browser asks — Hood Ride needs it {why}", { why });
-    if (quality === "approximate" || waitedMs >= PRECISE_HINT_AFTER_MS)
+    // (readings come, none good for 15 s: it's the setting or the walls —
+    // NOT with no reading at all: that may be a question still open
+    // (Firefox's "Not now" sends nothing), and "only approximate" was false
+    // there — the nudge below stays; later list #18, 2026-12-10)
+    if (quality === "approximate" || (quality === "poor" && waitedMs >= PRECISE_HINT_AFTER_MS))
       return t("📍 Your location is only approximate. If you're indoors, step outside — or check that Precise Location is on {why}: {steps}", {
         why,
         steps: preciseSteps(p, app, standalone),
       });
-    if (waitedMs >= FINDING_AFTER_MS) return t("📍 Finding your location…");
+    // no good reading yet at 5 s — web.dev's nudge ("5 seconds is a good value"):
+    // one line true whatever the reason (a question left unanswered —
+    // Firefox's "Not now" sends nothing — or a slow GPS). Never judged by
+    // the browser's permission check: iPhone's says "prompt" even once
+    // allowed (WebKit bugs 275479, 258726) — later list #18, 2026-12-10
+    if (waitedMs >= FINDING_AFTER_MS) return t("📍 Finding your location… If your browser asks, allow it");
     return null;
   }
 

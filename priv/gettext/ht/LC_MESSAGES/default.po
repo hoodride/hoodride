@@ -1671,17 +1671,17 @@ msgstr "💬 Tèks"
 msgid "📋 Requests ({count})"
 msgstr "📋 Demann ({count})"
 
-#: priv/static/sendfilter.js
-msgid "📍 Allow location when your browser asks — Hood Ride needs it {why}"
-msgstr "📍 Pèmèt pozisyon lè navigatè ou mande — Hood Ride bezwen l {why}"
-
 #: priv/static/app.js
 msgid "📍 Current location — change"
 msgstr "📍 Pozisyon kounye a — chanje"
 
-#: priv/static/app.js, priv/static/locator.js, priv/static/sendfilter.js
+#: priv/static/app.js, priv/static/locator.js
 msgid "📍 Finding your location…"
 msgstr "📍 N ap chèche pozisyon ou…"
+
+#: priv/static/app.js, priv/static/sendfilter.js
+msgid "📍 Finding your location… If your browser asks, allow it"
+msgstr "📍 N ap chèche pozisyon ou… Si navigatè ou mande, pèmèt li"
 
 #: priv/static/app.js
 msgid "📍 Hood Ride can't get your location — allow it or turn it on, or tap 📍 and pick your pickup on the map"

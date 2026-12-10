@@ -1706,17 +1706,17 @@ msgstr "💬 SMS"
 msgid "📋 Requests ({count})"
 msgstr "📋 الطلبات ({count})"
 
-#: priv/static/sendfilter.js
-msgid "📍 Allow location when your browser asks — Hood Ride needs it {why}"
-msgstr "📍 اسمح بالوصول إلى الموقع الجغرافي عندما يطلب متصفحك ذلك، فـ Hood Ride يحتاج إليه {why}"
-
 #: priv/static/app.js
 msgid "📍 Current location — change"
 msgstr "📍 الموقع الحالي — تغيير"
 
-#: priv/static/app.js, priv/static/locator.js, priv/static/sendfilter.js
+#: priv/static/app.js, priv/static/locator.js
 msgid "📍 Finding your location…"
 msgstr "📍 جارٍ تحديد موقعك…"
+
+#: priv/static/app.js, priv/static/sendfilter.js
+msgid "📍 Finding your location… If your browser asks, allow it"
+msgstr "📍 جارٍ تحديد موقعك… إذا طلب متصفحك ذلك، فاسمح به"
 
 #: priv/static/app.js
 msgid "📍 Hood Ride can't get your location — allow it or turn it on, or tap 📍 and pick your pickup on the map"

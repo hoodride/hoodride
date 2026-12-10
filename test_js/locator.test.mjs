@@ -441,17 +441,27 @@ test("a timeout (3) is just 'not yet': no message, the watch keeps going", () =>
   assert.equal(p.loc.pending.online, true);
 });
 
-test("the waiting banner: Finding… at 5 s; at 15 s Precise steps — or 'allow it' if never answered", async () => {
+// (later list #18, 2026-12-10) at 5 s one line, whatever the browser's
+// check says (iPhone's says "prompt" even once allowed): web.dev's nudge
+test("the waiting banner: Finding… at once; at 5 s '…If your browser asks, allow it'; at 15 s Precise steps", async () => {
+  for (const perm of ["prompt", "granted"]) {
+    const p = phone({ mode: "driver", perm });
+    p.loc.tapOnline();
+    assert.equal(p.loc.banner(), "📍 Finding your location…");
+    p.t.now += 5500;
+    p.loc.tick();
+    await flush();
+    assert.equal(p.loc.banner(), "📍 Finding your location… If your browser asks, allow it", perm);
+  }
+  // (no reading at all, 15 s on: still the nudge — "only approximate"
+  // was false there; poor readings for 15 s: the Precise steps)
   const p = phone({ mode: "driver", perm: "prompt" });
   p.loc.tapOnline();
-  assert.equal(p.loc.banner(), "📍 Finding your location…");
   p.t.now += 16000;
   p.loc.tick();
   await flush();
-  assert.match(p.loc.banner(), /Allow location when your browser asks/);
-  p.t.perm = "granted";
-  p.loc.tick();
-  await flush();
+  assert.equal(p.loc.banner(), "📍 Finding your location… If your browser asks, allow it");
+  p.fix(500);
   assert.match(p.loc.banner(), /Precise Location/);
   p.fix(4000);
   assert.match(p.loc.banner(), /only approximate/);
@@ -824,11 +834,13 @@ test("the waiting banner: none when nothing waits; GO ONLINE in driving words, �
   const p = phone({ perm: "granted" });
   assert.equal(p.loc.banner(), null);
   p.loc.tapOnline();
+  p.fix(500);
   p.t.now += 16_000;
   assert.match(p.loc.banner(), /to drive/);
   p.loc.cancelPending();
   assert.equal(p.loc.banner(), null);
   p.loc.tapHand();
+  p.fix(500);
   p.t.now += 16_000;
   assert.match(p.loc.banner(), /to ask for a ride/);
 });
@@ -1050,4 +1062,21 @@ test("the request form's opening check: 'no signal' says nothing — the live GP
   p.lookups[0].err({ code: 2 });
   assert.equal(p.did("message").length, 0, "no 'Location is off' message");
   assert.notEqual(p.loc.status, "unavailable");
+});
+
+// (review round 3, 2026-12-10) a poor reading from an EARLIER watch: GPS
+// stopped, started again by a tap, no reading since (a question left
+// unanswered) — 15 s on it said "only approximate", false: what a new
+// watch knows starts empty
+test("a new watch: an earlier watch's poor reading doesn't count — 15 s on, still the nudge", async () => {
+  const p = phone({ mode: "driver", perm: "granted" });
+  p.loc.tapOnline();
+  p.fix(500);
+  p.loc.cancelPending();
+  p.loc.stop();
+  p.loc.tapOnline();
+  p.t.now += 16000;
+  p.loc.tick();
+  await flush();
+  assert.equal(p.loc.banner(), "📍 Finding your location… If your browser asks, allow it");
 });

@@ -1671,17 +1671,17 @@ msgstr "💬 SMS"
 msgid "📋 Requests ({count})"
 msgstr "📋 คำขอ ({count})"
 
-#: priv/static/sendfilter.js
-msgid "📍 Allow location when your browser asks — Hood Ride needs it {why}"
-msgstr "📍 อนุญาตตำแหน่งเมื่อเบราว์เซอร์ถาม Hood Ride ต้องใช้ตำแหน่ง{why}"
-
 #: priv/static/app.js
 msgid "📍 Current location — change"
 msgstr "📍 ตำแหน่งปัจจุบัน — เปลี่ยน"
 
-#: priv/static/app.js, priv/static/locator.js, priv/static/sendfilter.js
+#: priv/static/app.js, priv/static/locator.js
 msgid "📍 Finding your location…"
 msgstr "📍 กำลังหาตำแหน่งของคุณ…"
+
+#: priv/static/app.js, priv/static/sendfilter.js
+msgid "📍 Finding your location… If your browser asks, allow it"
+msgstr "📍 กำลังหาตำแหน่งของคุณ… หากเบราว์เซอร์ถาม โปรดอนุญาต"
 
 #: priv/static/app.js
 msgid "📍 Hood Ride can't get your location — allow it or turn it on, or tap 📍 and pick your pickup on the map"

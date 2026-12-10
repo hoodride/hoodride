@@ -1685,17 +1685,17 @@ msgstr "💬 SMS"
 msgid "📋 Requests ({count})"
 msgstr "📋 Žádosti ({count})"
 
-#: priv/static/sendfilter.js
-msgid "📍 Allow location when your browser asks — Hood Ride needs it {why}"
-msgstr "📍 Až se prohlížeč zeptá, povol přístup k poloze – Hood Ride ji potřebuje, {why}"
-
 #: priv/static/app.js
 msgid "📍 Current location — change"
 msgstr "📍 Aktuální poloha — změnit"
 
-#: priv/static/app.js, priv/static/locator.js, priv/static/sendfilter.js
+#: priv/static/app.js, priv/static/locator.js
 msgid "📍 Finding your location…"
 msgstr "📍 Zjišťování tvé polohy…"
+
+#: priv/static/app.js, priv/static/sendfilter.js
+msgid "📍 Finding your location… If your browser asks, allow it"
+msgstr "📍 Zjišťování tvé polohy… Pokud se prohlížeč zeptá, povol to"
 
 #: priv/static/app.js
 msgid "📍 Hood Ride can't get your location — allow it or turn it on, or tap 📍 and pick your pickup on the map"

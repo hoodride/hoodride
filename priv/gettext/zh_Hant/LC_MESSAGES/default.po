@@ -1671,17 +1671,17 @@ msgstr "💬 簡訊"
 msgid "📋 Requests ({count})"
 msgstr "📋 請求（{count}）"
 
-#: priv/static/sendfilter.js
-msgid "📍 Allow location when your browser asks — Hood Ride needs it {why}"
-msgstr "📍 瀏覽器詢問時請允許存取位置：Hood Ride 需要你的位置，{why}"
-
 #: priv/static/app.js
 msgid "📍 Current location — change"
 msgstr "📍 目前位置 — 變更"
 
-#: priv/static/app.js, priv/static/locator.js, priv/static/sendfilter.js
+#: priv/static/app.js, priv/static/locator.js
 msgid "📍 Finding your location…"
 msgstr "📍 正在尋找你的位置…"
+
+#: priv/static/app.js, priv/static/sendfilter.js
+msgid "📍 Finding your location… If your browser asks, allow it"
+msgstr "📍 正在尋找你的位置…如果瀏覽器詢問，請允許"
 
 #: priv/static/app.js
 msgid "📍 Hood Ride can't get your location — allow it or turn it on, or tap 📍 and pick your pickup on the map"

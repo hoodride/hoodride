@@ -111,7 +111,7 @@
     }
 
     function message(fields) {
-      return rules.locationMessage({ platform, app: browser, standalone, permission: s.permission, ...fields });
+      return rules.locationMessage({ platform, app: browser, standalone, ...fields });
     }
 
     // a good reading from the CURRENT watch: what ride positions and
@@ -206,6 +206,10 @@
       s.status = "watching";
       s.watchStartedAt = now();
       s.askedAt = now();
+      // (what this watch knows starts empty: an earlier watch's poor reading
+      // made "only approximate" 15 s on with nothing since — a question
+      // left unanswered; review round 3, 2026-12-10)
+      s.quality = null;
       notePermission();
       s.watchId = geolocation.watchPosition(onFix, (e) => onError(e), WATCH_OPTIONS);
     }

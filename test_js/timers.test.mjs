@@ -40,6 +40,7 @@ const TIMERS = [
   ["app.js", 'if (reason === "busy") return void setTimeout(again', "again();", "jittered", "retry_ms"],
   ["app.js", "arrivedTimer = setTimeout(() => {", 'state.ride.status === "arrived"', "local", "the arrived banner"],
   ["app.js", "toastTimer = setTimeout(() => $(\"toast\").classList.add(\"hidden\"), 2000);", "}", "local", "a copy's word, 2 s on screen"],
+  ["app.js", "reqNudgeWait = setTimeout(() => {", "reqNudgeWait = null;", "local", "the request form's \"Finding your location… If your browser asks, allow it\" after 5 s with no reading"],
   ["app.js", "reqFixWait = setTimeout(() => {", "reqFixWait = null;", "local", "the request form's \"Still finding where you are\" after 15 s waiting for a live reading"],
   // (a loop: its sends — pushDriverUpdate, pushRidePos — go out only when
   // HoodSendFilter says so: a new spot, or a jittered heartbeat)

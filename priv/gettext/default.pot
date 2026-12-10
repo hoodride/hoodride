@@ -1675,16 +1675,16 @@ msgstr ""
 msgid "📋 Requests ({count})"
 msgstr ""
 
-#: priv/static/sendfilter.js
-msgid "📍 Allow location when your browser asks — Hood Ride needs it {why}"
-msgstr ""
-
 #: priv/static/app.js
 msgid "📍 Current location — change"
 msgstr ""
 
-#: priv/static/app.js, priv/static/locator.js, priv/static/sendfilter.js
+#: priv/static/app.js, priv/static/locator.js
 msgid "📍 Finding your location…"
+msgstr ""
+
+#: priv/static/app.js, priv/static/sendfilter.js
+msgid "📍 Finding your location… If your browser asks, allow it"
 msgstr ""
 
 #: priv/static/app.js

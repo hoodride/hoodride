@@ -316,9 +316,23 @@ await journey("requestdetails: the request's form, what the driver sees before a
   check((await text(ria, "req-error")) === "📍 Finding your location…", "still waiting before the time is up", await text(ria, "req-error"));
   await new Promise((r) => setTimeout(r, 1500));
   check((await text(ria, "req-error")) === "Still finding where you are — try again in a moment, or tap 📍 and pick it on the map", "none in 15 s: said so", await text(ria, "req-error"));
-  await ria.eval(`(REQ_FIX_WAIT_MS = 15000, true)`);
-  await ria.eval(`(loc.liveFix = window.realLiveFix, true)`);
+
+  // (later list #18, 2026-12-10) nothing yet at 5 s: web.dev's nudge ("5
+  // seconds is a good value"), one line true whatever the reason — a
+  // question left unanswered (Firefox's "Not now" sends nothing) or a slow
+  // GPS — as the banner says it; gone when a reading comes
+  step("no reading at 5 s: '…If your browser asks, allow it'; a reading: gone");
+  check((await ria.eval(`REQ_NUDGE_MS`)) === 5000, "the nudge waits 5 s", await ria.eval(`REQ_NUDGE_MS`));
+  await ria.eval(`(REQ_NUDGE_MS = 2000, REQ_FIX_WAIT_MS = 15000, document.getElementById("req-error").classList.add("hidden"), true)`);
+  await ria.click("req-send");
+  check((await text(ria, "req-error")) === "📍 Finding your location…", "(at first: finding)", await text(ria, "req-error"));
+  await ria.waitFor(`document.getElementById("req-error").textContent === "📍 Finding your location… If your browser asks, allow it"`, "said so in the form", 6000);
+  // (review round 2) Send tapped again meanwhile: the line stays
+  await ria.click("req-send");
+  check((await text(ria, "req-error")) === "📍 Finding your location… If your browser asks, allow it", "Send again: still said", await text(ria, "req-error"));
+  await ria.eval(`(REQ_NUDGE_MS = 5000, loc.liveFix = window.realLiveFix, true)`);
   await ria.locate(HOME);
+  await ria.waitFor(`document.getElementById("req-error").textContent === "Amount: a number, like 10 or 7.50"`, "a reading: Send went again (stopped at the amount)", 15000);
 
   // Precise Location off (iPhone) / "Approximate" (Android): every reading
   // rough — "try again" could never work; what to change, said in the form

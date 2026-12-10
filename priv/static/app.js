@@ -1896,6 +1896,9 @@ function reloadKeepingTrip() {
     if (c.draft && c.draft.trim() && Number.isSafeInteger(p.id) && p.id > 0)
       drafts[p.id] = { text: c.draft, name: String(p.name || "").slice(0, 200), server: !!c.server };
   HoodSession.noteDrafts(tabStorage(), drafts, owner);
+  // …and the chat on screen, open again after (later list #15, 2026-12-10)
+  if (!$("chat").classList.contains("hidden"))
+    HoodSession.noteOpenChat(tabStorage(), state.chatView === "list" ? "list" : state.chatPeer && state.chatPeer.id, owner);
   location.reload();
 }
 // what crossed such a reload, waiting to be put back once she's signed in
@@ -1903,11 +1906,14 @@ function reloadKeepingTrip() {
 // counted as in progress meanwhile (allDrafts: a due Google refresh took it)
 const draftsAcross = HoodSession.takeDrafts(tabStorage());
 draftsWaiting = draftsAcross.drafts;
+// …and the chat that was on screen (reopenChatAcross)
+let openChatAcross = HoodSession.takeOpenChat(tabStorage());
 // the hand-overs belong to her account: another's — a second tab signed in
 // as someone else, the reload landed there — are dropped (round AL review)
 function keepHandoversFor(userId) {
   if (tripAcrossReload && tripAcrossReload.owner !== userId && reqDraft === tripAcrossReload.trip) reqDraft = null;
   if (draftsAcross.owner !== userId) draftsWaiting = {};
+  if (openChatAcross.owner !== userId) openChatAcross = { owner: null, open: null };
 }
 // …each into its chat: the person named again if unknown (a first
 // message's)
@@ -1924,6 +1930,21 @@ function putBackDrafts() {
     olderChat(p, false).draft = x.text;
   }
   draftsWaiting = {};
+}
+// the chat (or the list) on screen before the app's own reload, open
+// again — only one here: the first load asked for it in full (open_peer),
+// so it's here past the first page too; one that ended meanwhile isn't
+// (unless her unsent text in it brought it back — putBackDrafts, as
+// before). A reload that lands signed out, a failed Terms answer, or a
+// second reload before this one's start is done may lose it; a new chat
+// with nothing sent nor typed isn't the server's — it stays closed, as
+// before (review rounds 2-4, 2026-12-10)
+function reopenChatAcross() {
+  const open = openChatAcross.open;
+  openChatAcross = { owner: null, open: null };
+  if (open === "list") return chats.size ? openChatList() : undefined;
+  const p = open != null ? realPeersById.get(open) : null;
+  if (p && chats.has(p)) openChat(p);
 }
 
 // a place on the map: the point, and its block (the server has no
@@ -2239,14 +2260,30 @@ let REQ_FIX_WAIT_MS = 15000;
 let reqFixWait = null;
 // the Precise Location message the form's wait put up (clearLocationError)
 let reqApproxText = null;
+// no good reading yet at 5 s: "…If your browser asks, allow it" — web.dev's nudge
+// ("5 seconds is a good value"), the banner's line; the 15 s above is for
+// "Still finding" (later list #18, 2026-12-10). (let: the requestdetails
+// journey checks it, then shortens it)
+let REQ_NUDGE_MS = 5000;
+let reqNudgeWait = null;
 function waitForReqFix() {
-  reqError(t("📍 Finding your location…"));
+  // (Send again while it waits: the 5 s line, if up, stays — review of #18)
+  if (!(reqFixWait && $("req-error").textContent === t("📍 Finding your location… If your browser asks, allow it")))
+    reqError(t("📍 Finding your location…"));
   // (Send is a tap: GPS on now, the browser asking if it must — the quiet
   // start never asks, and only offered a pill: round AR2, 2026-12-07)
   if (!DEMO) loc.watchFromTap();
   if (reqFixWait) return;
+  clearTimeout(reqNudgeWait);
+  reqNudgeWait = setTimeout(() => {
+    reqNudgeWait = null;
+    if (reqFixWait && reqFormOpen() && reqForm && !reqForm.pickup && $("req-error").textContent === t("📍 Finding your location…"))
+      reqError(t("📍 Finding your location… If your browser asks, allow it"));
+  }, REQ_NUDGE_MS);
   reqFixWait = setTimeout(() => {
     reqFixWait = null;
+    clearTimeout(reqNudgeWait);
+    reqNudgeWait = null;
     if (!(reqFormOpen() && reqForm && !reqForm.pickup)) return;
     // (only rough readings — Precise Location off: "try again" could never
     // work; what to change instead — round BD4/BC2 review, 2026-12-07)
@@ -2257,9 +2294,14 @@ function waitForReqFix() {
 function stopReqFixWait() {
   clearTimeout(reqFixWait);
   reqFixWait = null;
+  clearTimeout(reqNudgeWait);
+  reqNudgeWait = null;
   // (its message goes with it: left up, it said "Finding…" with nothing
-  // waiting — round AS, 2026-12-07)
-  if ($("req-error").textContent === t("📍 Finding your location…")) $("req-error").classList.add("hidden");
+  // waiting — round AS, 2026-12-07; the 5 s nudge too, as web.dev's: an
+  // answer later takes it away)
+  const said = $("req-error").textContent;
+  if (said === t("📍 Finding your location…") || said === t("📍 Finding your location… If your browser asks, allow it"))
+    $("req-error").classList.add("hidden");
 }
 // a live reading came: the waiting Send goes now (its form as it is then)
 function reqFixCame() {
@@ -3600,6 +3642,7 @@ async function startSignedIn(data) {
   hydrate(data);
   // her unsent chat text from before the app's own reload (reloadKeepingTrip)
   putBackDrafts();
+  reopenChatAcross();
 }
 
 // → false when this browser can't draw the map (initMap): nothing more then
@@ -10831,7 +10874,11 @@ window.addEventListener("pageshow", (e) => {
 // gets "retrying…" and the app's reconnect backoff (HoodBoot).
 const booting = HoodBoot.create({
   fetchState: async () => {
-    const res = await apiFetch("/api/state?chats=list");
+    // (the chat open before the app's own reload: asked for in full, as a
+    // reconnect asks for the chat on screen — one past the first page is
+    // here then, with its person; one that ended isn't: reopenChatAcross)
+    const open = Number.isSafeInteger(openChatAcross.open) ? openChatAcross.open : null;
+    const res = await apiFetch("/api/state?chats=list" + (open ? `&open_peer=${encodeURIComponent(open)}` : ""));
     let body = null;
     try {
       body = await res.json();

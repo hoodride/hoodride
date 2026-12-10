@@ -1678,17 +1678,17 @@ msgstr "💬 SMS"
 msgid "📋 Requests ({count})"
 msgstr "📋 Αιτήματα ({count})"
 
-#: priv/static/sendfilter.js
-msgid "📍 Allow location when your browser asks — Hood Ride needs it {why}"
-msgstr "📍 Επίτρεψε την τοποθεσία όταν σε ρωτήσει το πρόγραμμα περιήγησης — το Hood Ride τη χρειάζεται {why}"
-
 #: priv/static/app.js
 msgid "📍 Current location — change"
 msgstr "📍 Τρέχουσα τοποθεσία — αλλαγή"
 
-#: priv/static/app.js, priv/static/locator.js, priv/static/sendfilter.js
+#: priv/static/app.js, priv/static/locator.js
 msgid "📍 Finding your location…"
 msgstr "📍 Εύρεση της τοποθεσίας σου…"
+
+#: priv/static/app.js, priv/static/sendfilter.js
+msgid "📍 Finding your location… If your browser asks, allow it"
+msgstr "📍 Εύρεση της τοποθεσίας σου… Αν σε ρωτήσει το πρόγραμμα περιήγησης, επίτρεψέ το"
 
 #: priv/static/app.js
 msgid "📍 Hood Ride can't get your location — allow it or turn it on, or tap 📍 and pick your pickup on the map"
