@@ -132,6 +132,54 @@ await journey("chatstore: the history on the phone — kept, confirmed, merged o
   check(same(await texts(bea, annId), [...["hi Ann", "on my way", "lost reply", "still there?", ...Array.from({ length: 18 }, (_, i) => `u${i + 1}`)], "here", "blue car"].slice(-20)), "a reload: the same, nothing twice", await texts(bea, annId));
   check((await bea.eval(`${chatOf(annId)}.unread`)) === 2, "still 2 unread (read only as seen)");
 
+  // (owner, 2026-12-10) the receiver's word, end to end: a "got" that never
+  // reaches the server frees nothing — what was pushed alone still waits,
+  // comes again with the next reload, shown and kept once. And every "got"
+  // names only messages already kept on the phone (kept FIRST, then
+  // confirmed — a "got" for one not kept would lose it at the next reload)
+  step("Bea's 'got' lost on its way: Ann's 2 still wait on the server; each reload brings them again, once; every 'got' names only what her phone kept");
+  await allConfirmed(beaId, annId);
+  await bea.eval(`(() => {
+    const push = userChannel.push.bind(userChannel);
+    window.__gotKept = [];
+    window.__gotUnkept = [];
+    window.__loseGot = true;
+    userChannel.push = (ev, payload, ...rest) => {
+      if (ev !== "got") return push(ev, payload, ...rest);
+      for (const { peer, ids } of payload.chats) {
+        const k = new Set(HoodChatStore.read(window.localStorage, state.realUser.id, peer).msgs.map((m) => m.id));
+        ids.forEach((id) => (k.has(id) ? window.__gotKept : window.__gotUnkept).push(id));
+      }
+      // (lost: the server hears a "got" naming nothing)
+      return push(ev, window.__loseGot ? { chats: [] } : payload, ...rest);
+    };
+    return true;
+  })()`);
+  await typeText(ann, "lost got 1");
+  await send(ann);
+  await typeText(ann, "lost got 2");
+  await send(ann);
+  await bea.waitFor(`["lost got 1", "lost got 2"].every((t) => ${chatOf(annId)}.msgs.some((m) => m.text === t))`, "Bea has both", 15000);
+  await bea.waitFor(`window.__gotKept.length + window.__gotUnkept.length >= 2`, "her 'got' went (and was lost)");
+  await new Promise((r) => setTimeout(r, 500));
+  check((await waiting(beaId, annId)) === 2, "both still wait on the server: pushed to her phone frees nothing", await waiting(beaId, annId));
+  const withLost = [...["hi Ann", "on my way", "lost reply", "still there?", ...Array.from({ length: 18 }, (_, i) => `u${i + 1}`)], "here", "blue car", "lost got 1", "lost got 2"].slice(-20);
+  const gotsBefore = await bea.eval(`window.__gotKept.length + window.__gotUnkept.length`);
+  await reload(bea);
+  await bea.waitFor(`window.__gotKept.length + window.__gotUnkept.length >= ${gotsBefore + 2}`, "the reload brought them again (and her 'got', lost again)");
+  check(same(await texts(bea, annId), withLost), "shown once each", await texts(bea, annId));
+  check(same(await kept(bea, annId), withLost), "kept once each", await kept(bea, annId));
+  check((await waiting(beaId, annId)) === 2, "still waiting on the server", await waiting(beaId, annId));
+  await bea.eval(`(window.__loseGot = false, true)`);
+  await reload(bea);
+  for (let i = 0; i < 50 && (await waiting(beaId, annId)) > 0; i++) await new Promise((r) => setTimeout(r, 100));
+  check((await waiting(beaId, annId)) === 0, "her 'got' arrives: gone from the server");
+  check(same(await texts(bea, annId), withLost), "still once each", await texts(bea, annId));
+  check(same(await kept(bea, annId), withLost), "kept once each", await kept(bea, annId));
+  const got = await bea.eval(`({ kept: window.__gotKept.length, unkept: window.__gotUnkept })`);
+  check(got.kept >= 6 && got.unkept.length === 0, "every 'got' named only messages already kept on her phone", got);
+  await bea.eval(`(delete userChannel.push, true)`);
+
   step("Bea away; Ann's earlier messages fill what may wait for her: the next is refused, said, and the text stays");
   await allConfirmed(beaId, annId);
   await dropAndWait(bea);
