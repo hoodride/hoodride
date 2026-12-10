@@ -28,7 +28,7 @@ defmodule Hoodride.DeployRollbackTest do
       {"HOODRIDE_DB_COPIES", slash(ctx.copies)} | more_env
     ]
 
-    System.cmd("bash", [@script | args], env: env, stderr_to_stdout: true)
+    Hoodride.TestHelpers.bash_capture([@script | args], env: env)
   end
 
   defp slash(path), do: String.replace(path, "\\", "/")

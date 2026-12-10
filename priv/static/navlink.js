@@ -42,7 +42,15 @@
   // [major, minor], or null when it isn't an iPhone's
   function iosVersion(ua) {
     const m = /OS (\d+)_(\d+)/.exec(ua || "");
-    return m && /iPhone|iPad|iPod/.test(ua) ? [Number(m[1]), Number(m[2])] : null;
+    if (m && /iPhone|iPad|iPod/.test(ua)) return [Number(m[1]), Number(m[2])];
+    // (an iPad's Safari says it's a Mac — since iPadOS 13 — its OS not in
+    // the text; Safari's own version follows it: round SG review. Chrome,
+    // Firefox… on a Mac: no Safari version — null, as before)
+    // (Chrome, Firefox, Edge on an iPad: their text carries no iPadOS
+    // version — the current link (owner (a), 2026-12-09: most iPads are on
+    // 18.4+, and the old ?daddr= link misbehaves on recent ones))
+    const s = /Macintosh.*Version\/(\d+)\.(\d+).*Safari\//.exec(ua || "");
+    return s && !/Chrome|CriOS|FxiOS|Firefox|Edg/.test(ua) ? [Number(s[1]), Number(s[2])] : null;
   }
 
   // the directions address in `app` (Google Maps unless chosen), or null;

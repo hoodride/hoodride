@@ -31,9 +31,8 @@ defmodule Hoodride.ErrorsShTest do
     File.write!(path, log <> "\n")
 
     {out, code} =
-      System.cmd("bash", ["deploy/errors.sh"],
-        env: [{"HOODRIDE_LOG_FILE", path}, {"HOODRIDE_HOST", "nobody@invalid.invalid"}],
-        stderr_to_stdout: true
+      Hoodride.TestHelpers.bash_capture(["deploy/errors.sh"],
+        env: [{"HOODRIDE_LOG_FILE", path}, {"HOODRIDE_HOST", "nobody@invalid.invalid"}]
       )
 
     assert code == 1, out
@@ -78,9 +77,8 @@ defmodule Hoodride.ErrorsShTest do
     )
 
     {out, code} =
-      System.cmd("bash", ["deploy/errors.sh"],
-        env: [{"HOODRIDE_LOG_FILE", path}, {"HOODRIDE_HOST", "nobody@invalid.invalid"}],
-        stderr_to_stdout: true
+      Hoodride.TestHelpers.bash_capture(["deploy/errors.sh"],
+        env: [{"HOODRIDE_LOG_FILE", path}, {"HOODRIDE_HOST", "nobody@invalid.invalid"}]
       )
 
     assert code == 1, out
@@ -99,9 +97,8 @@ defmodule Hoodride.ErrorsShTest do
 ")
 
     {out, code} =
-      System.cmd("bash", ["deploy/errors.sh"],
-        env: [{"HOODRIDE_LOG_FILE", path}, {"HOODRIDE_HOST", "nobody@invalid.invalid"}],
-        stderr_to_stdout: true
+      Hoodride.TestHelpers.bash_capture(["deploy/errors.sh"],
+        env: [{"HOODRIDE_LOG_FILE", path}, {"HOODRIDE_HOST", "nobody@invalid.invalid"}]
       )
 
     assert code == 1, out
@@ -137,7 +134,9 @@ defmodule Hoodride.ErrorsShTest do
       }
       """
 
-      System.cmd("bash", ["-c", fake <> "{ " <> check <> "; true; } 2>/dev/null"])
+      Hoodride.TestHelpers.bash_capture(["-c", fake <> "{ " <> check <> "; true; } 2>/dev/null"],
+        stderr: false
+      )
     end
 
     test "on and well: says nothing; off or failed: says which", %{check: check} do

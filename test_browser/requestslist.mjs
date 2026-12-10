@@ -188,6 +188,10 @@ await journey("requestslist: the 📋 Requests button and list, the request's ow
   step("Chat on Ria's row: the list closes, her chat opens");
   await dan.eval(`(document.querySelector("#requests-list .req-row .req-row-chat").click(), true)`);
   await dan.waitFor(`!${shownEl("requests-sheet")} && state.chatPeer === realPeersById.get(${riaId}) && ${shownEl("chat")}`, "her chat");
+  // (her messages loaded and read before it closes: a summary chat loads
+  // on opening — closed first, they came after and stayed unread, as they
+  // should: a test race, 2026-12-08)
+  await dan.waitFor(`(() => { const c = chats.get(realPeersById.get(${riaId})); return c.loaded !== false && c.unread === 0; })()`, "her chat loaded and read");
   await dan.eval(`(closeChat(), true)`);
 
   step("Accept on Rosa's row: the ride with Rosa — the button gone; Ria's request ends (one ride at a time)");
@@ -315,9 +319,12 @@ await journey("requestslist: the 📋 Requests button and list, the request's ow
   await rosa.waitFor(`state.ride && state.ride.status === "connected"`, "Rosa: accepted");
   await ria.waitFor(`!state.ride`, "Ria: her request ended");
 
-  // (review round 1, 2026-12-04) going offline ends every waiting request
-  // (the server's rule) — one whose chat he'd ended too: no 📋 left behind
-  step("a request whose chat Dov ended: still in the list; Dov goes offline — it's gone, and stays gone back online");
+  // (owner, 2026-12-08 — later list #10) a request ends with its chat: Rex
+  // was left "Waiting for the driver…" with no chat to Dov, and Dov still
+  // had his request. Dov ends it: declined — Rex told so, Dov's 📋 gone.
+  // (Going offline still ends every waiting request: its own step below —
+  // round 1, 2026-12-04)
+  step("Dov ends the chat with Rex's request waiting: the request ends with it — Rex told, nothing left in Dov's list");
   const rex = await browser.person("BT-ListRex");
   const dov = await browser.person("BT-ListDov", { latitude: HOME.latitude - 0.006, longitude: HOME.longitude });
   await goOnline(dov);
@@ -344,14 +351,9 @@ await journey("requestslist: the 📋 Requests button and list, the request's ow
   await dov.click("chat-end");
   await dov.click("chat-end");
   await dov.waitFor(`!chats.has(realPeersById.get(${rexId}))`, "the chat ended");
-  await dov.waitFor(shownEl("btn-requests"), "still waiting: the button");
-  await dov.click("btn-online");
-  await dov.waitFor(`!state.online`, "offline");
-  check(!(await dov.eval(shownEl("btn-requests"))), "offline: no button");
-  await rex.waitFor(`!state.ride`, "Rex: his request ended");
-  await dov.click("btn-online");
-  await dov.waitFor(`state.online`, "online again");
-  check(!(await dov.eval(shownEl("btn-requests"))), "back online: no button — nothing waits");
+  await rex.waitFor(`!state.ride`, "Rex: his request ended with the chat", 10000);
+  await dov.waitFor(`realPeersById.get(${rexId}).pending !== true`, "Dov: no longer waiting");
+  check(!(await dov.eval(shownEl("btn-requests"))), "Dov: no 📋 — nothing waits");
 
   // (owner, 2026-12-07) Decline in the list: requests no longer run out, and
   // declining meant opening each chat. Small and quiet at the row's top
@@ -400,6 +402,9 @@ await journey("requestslist: the 📋 Requests button and list, the request's ow
   await dov.eval(`(window.__cbs.timeout(), true)`);
   const back = await rowState();
   check(!back.ended && back.accept === "Accept ride" && !back.declineOff, "unanswered: the request back, Decline again", back);
+  // (later list #5, 2026-12-08) …and said: it came back with nothing said
+  check(await dov.eval(`${shownEl("requests-error")} && document.getElementById("requests-error").textContent === CANT_REACH()`), "unanswered: 'Can't reach Hood Ride — try again'", await dov.eval(`document.getElementById("requests-error").textContent`));
+  await dov.eval(`(document.getElementById("requests-error").classList.add("hidden"), true)`);
   await dov.eval(`(window.__restore(), true)`);
 
   await stubDecline("setTimeout(() => window.__cbs.error({ reason: \"rate_limited\" }), 0);");
@@ -465,6 +470,55 @@ await journey("requestslist: the 📋 Requests button and list, the request's ow
   check(Math.abs(tallAfter - tallBefore) < 0.5, "the greyed row keeps its height: nothing below slides", [tallBefore, tallAfter]);
   check(!(await dov.eval(`realPeersById.get(${rayId}).pending`)), "no longer waiting");
   await dov.eval(`(closeRequestsSheet(), true)`);
+
+  // (later list #1, 2026-12-08) she withdraws while his Decline is on its
+  // way: her "withdrawn" was ignored (the row no longer "waiting"), and the
+  // Decline's timeout put her request back — Accept offered on a request
+  // gone, and her chat never got "(request withdrawn)"
+  step("she withdraws while his Decline is on its way, and it times out: gone — not back, '(request withdrawn)' in her chat");
+  const wes = await browser.person("BT-ListWes");
+  const wesId = await wes.id();
+  await sees(wes, dovId);
+  await openChatWith(wes, dovId);
+  await wes.waitFor(`document.getElementById("btn-ride-action").textContent === "Request ride"`, "Request ride");
+  await wes.click("btn-ride-action");
+  await wes.waitFor(`state.ride && state.ride.status === "requested"`, "Wes: requested");
+  await dov.waitFor(`realPeersById.has(${wesId}) && realPeersById.get(${wesId}).pending === true`, "Dov: her request");
+  await dov.click("btn-requests");
+  await dov.waitFor(shownEl("requests-sheet"), "Dov: the list");
+  await stubDecline("");
+  await dov.eval(`(document.querySelector("#requests-list .req-row .req-row-decline").click(), true)`);
+  await wes.click("btn-endride");
+  await wes.waitFor(`!state.ride`, "Wes: withdrawn");
+  await new Promise((r) => setTimeout(r, 1500));
+  await dov.eval(`(window.__cbs.timeout(), window.__restore(), true)`);
+  const gone = await dov.eval(`(() => {
+    const peer = realPeersById.get(${wesId});
+    const c = chats.get(peer);
+    return { pending: peer.pending, withdrawnLine: !!c && c.msgs.some((m) => m.text === "(request withdrawn)") };
+  })()`);
+  check(gone.pending !== true && gone.withdrawnLine, "her request stays gone, and her chat says '(request withdrawn)'", gone);
+  await dov.eval(`(closeRequestsSheet(), true)`);
+
+  // (review round 1, 2026-12-04; put back round DD, 2026-12-08) going
+  // offline ends every waiting request (the server's rule): no 📋 left
+  // behind — and none back when he's online again
+  step("Dov goes offline with Oli's request waiting: it ends — gone, and stays gone back online");
+  const oli = await browser.person("BT-ListOli");
+  const oliId = await oli.id();
+  await sees(oli, dovId);
+  await openChatWith(oli, dovId);
+  await oli.waitFor(`document.getElementById("btn-ride-action").textContent === "Request ride"`, "Oli: Request ride");
+  await oli.click("btn-ride-action");
+  await oli.waitFor(`state.ride && state.ride.status === "requested"`, "Oli: requested");
+  await dov.waitFor(`realPeersById.has(${oliId}) && realPeersById.get(${oliId}).pending === true && ${shownEl("btn-requests")}`, "Dov: Oli's request, the button");
+  await dov.click("btn-online");
+  await dov.waitFor(`!state.online`, "Dov offline");
+  check(!(await dov.eval(shownEl("btn-requests"))), "offline: no button");
+  await oli.waitFor(`!state.ride`, "Oli: his request ended", 10000);
+  await dov.click("btn-online");
+  await dov.waitFor(`state.online`, "Dov online again");
+  check(!(await dov.eval(shownEl("btn-requests"))), "back online: no button — nothing waits");
 
   step("the demo, as a driver: the pretend request in the list");
   const vic = await browser.visitor("BT-ListDemo");
@@ -532,5 +586,19 @@ await journey("requestslist: the 📋 Requests button and list, the request's ow
     return { p, exact: r.exactPos };
   })()`);
   check(spot.p.lat === spot.exact.lat && spot.p.lng === spot.exact.lng, "her pretend request: from her exact spot", spot);
-  check([ria, rosa, dan, rex, dov, vic].every((p) => p.errors.length === 0), "no page errors", [ria.errors, rosa.errors, dan.errors, rex.errors, dov.errors, vic.errors]);
+  // (round DA review, 2026-12-08) the demo as the real app: End chat with a
+  // pretend request waiting ends the request too — it stayed in 📋, Accept
+  // on someone whose chat he'd just ended
+  await vic.eval(`(() => {
+    const r = { name: "Nia", kind: "rider", pending: false, pos: offsetPos(state.me, 100, 50), photo: HoodAvatar.url("Nia"), visible: false };
+    window.__nia = r;
+    demoAsk(r);
+    openChat(r);
+    return true;
+  })()`);
+  await vic.click("chat-end");
+  await vic.click("chat-end");
+  await vic.waitFor(`!chats.has(window.__nia)`, "Nia's chat ended");
+  check(!(await vic.eval(`window.__nia.pending === true || waitingRequests().includes(window.__nia)`)), "the demo: her request ended with the chat");
+  check([ria, rosa, dan, rex, dov, vic, wes, oli].every((p) => p.errors.length === 0), "no page errors", [ria.errors, rosa.errors, dan.errors, rex.errors, dov.errors, vic.errors]);
 });

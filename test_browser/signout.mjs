@@ -29,7 +29,7 @@ await journey("signout: off the map at once; refused in a ride or a waiting requ
   await rita.click("btn-logout");
   await rita.waitFor(`document.getElementById("signout-yes").offsetParent !== null`, "the confirm step");
   check((await rita.eval(`document.getElementById("signout-title").textContent`)) === "Sign out on all your devices?", "the question");
-  check((await rita.eval(`document.getElementById("signout-desc").textContent`)) === "You'll be taken off the map, and your chats and trips on this phone will be removed.", "the facts");
+  check((await rita.eval(`document.getElementById("signout-desc").textContent`)) === "You'll be taken off the map, and your chats, trips, saved places and phone number on this phone will be removed.", "the facts");
   check(await rita.eval(`document.activeElement === document.getElementById("signout-cancel")`), "Cancel: the safe choice, focused");
   check(await rita.eval(`document.getElementById("delete-yes").offsetParent === null`), "not the delete step");
   // (a mark on this page: a sign-out reloads it, and the mark goes)

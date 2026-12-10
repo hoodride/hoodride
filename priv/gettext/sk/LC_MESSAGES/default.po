@@ -29,9 +29,13 @@ msgstr "Prijíma sa jazda: {name}…"
 msgid "Accepting…"
 msgstr "Prijímanie…"
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Add"
 msgstr "Pridať"
+
+#: priv/static/app.js, priv/static/index.html
+msgid "Add a place"
+msgstr "Pridať miesto"
 
 #: priv/static/app.js
 msgid "Add at least one"
@@ -49,6 +53,10 @@ msgstr "Pridaj svoje auto"
 msgid "Add your phone number?"
 msgstr "Pridať tvoje telefónne číslo?"
 
+#: priv/static/index.html
+msgid "Address"
+msgstr "Adresa"
+
 #: priv/static/app.js
 msgid "Address (needed)"
 msgstr "Adresa (povinná)"
@@ -56,6 +64,10 @@ msgstr "Adresa (povinná)"
 #: priv/static/app.js
 msgid "Address (optional)"
 msgstr "Adresa (nepovinná)"
+
+#: priv/static/app.js
+msgid "Address: too long — at most {n}"
+msgstr "Adresa: príliš dlhá — najviac {n}"
 
 #: priv/static/app.js
 msgid "Already added"
@@ -75,7 +87,7 @@ msgstr "Suma: najviac {max}"
 
 #: priv/static/app.js
 msgid "Ask {name} for a ride"
-msgstr "Požiadaj {name} o odvoz"
+msgstr "Požiadaj {name} o jazdu"
 
 #: priv/static/app.js
 msgid "Asked the first time you navigate"
@@ -85,11 +97,11 @@ msgstr "Opýtame sa pri prvej navigácii"
 msgid "At least {min} characters"
 msgstr "Aspoň {min} znaky"
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Back"
 msgstr "Späť"
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Back to the request"
 msgstr "Späť k žiadosti"
 
@@ -165,6 +177,22 @@ msgstr "Nedá sa spojiť s Hood Ride – skúšame to znova…"
 msgid "Can't reach Hood Ride — try again"
 msgstr "Nedá sa spojiť s Hood Ride – skús to znova"
 
+#: priv/static/app.js
+msgid "Can't remove it on this phone"
+msgstr "Z tohto telefónu sa to nedá odstrániť"
+
+#: priv/static/app.js
+msgid "Can't save changes on this phone"
+msgstr "Zmeny sa v tomto telefóne nedajú uložiť"
+
+#: priv/static/app.js
+msgid "Can't save more on this phone"
+msgstr "V tomto telefóne sa už nedá nič ďalšie uložiť"
+
+#: priv/static/app.js
+msgid "Can't save on this phone"
+msgstr "V tomto telefóne sa nedá ukladať"
+
 #: priv/static/index.html
 msgid "Cancel"
 msgstr "Zrušiť"
@@ -179,11 +207,11 @@ msgstr "Zrušiť žiadosť: {name}"
 
 #: priv/static/app.js
 msgid "Cancel your ride request first"
-msgstr "Najprv zruš svoju žiadosť o odvoz"
+msgstr "Najprv zruš svoju žiadosť o jazdu"
 
 #: priv/static/app.js
 msgid "Cancel your ride request first."
-msgstr "Najprv zruš svoju žiadosť o odvoz."
+msgstr "Najprv zruš svoju žiadosť o jazdu."
 
 #: priv/static/app.js
 msgid "Cash"
@@ -407,6 +435,10 @@ msgid "Destination"
 msgstr "Cieľ"
 
 #: priv/static/app.js
+msgid "Destination: too long — at most {n}"
+msgstr "Cieľ: príliš dlhý — najviac {n}"
+
+#: priv/static/app.js
 msgid "Draft"
 msgstr "Koncept"
 
@@ -421,6 +453,10 @@ msgstr "Vodič"
 #: priv/static/app.js
 msgid "Driver can't take this one — try another"
 msgstr "Vodič túto jazdu nemôže vziať – skús iného"
+
+#: priv/static/app.js
+msgid "Edit"
+msgstr "Upraviť"
 
 #: priv/static/app.js, priv/static/index.html
 msgid "End chat"
@@ -448,7 +484,7 @@ msgstr "Zadarmo"
 
 #: priv/static/app.js
 msgid "Free ride"
-msgstr "Odvoz zadarmo"
+msgstr "Jazda zadarmo"
 
 #: priv/static/app.js
 msgid "GO OFFLINE"
@@ -457,6 +493,10 @@ msgstr "PREJSŤ OFFLINE"
 #: priv/static/app.js, priv/static/index.html
 msgid "GO ONLINE"
 msgstr "PREJSŤ ONLINE"
+
+#: priv/static/app.js
+msgid "Give it a name"
+msgstr "Pomenuj ho"
 
 #: priv/static/app.js
 msgid "Give this driver a minute before asking again"
@@ -501,6 +541,10 @@ msgid "Green"
 msgstr "zelený"
 
 #: priv/static/app.js
+msgid "Home"
+msgstr "Domov"
+
+#: priv/static/app.js
 msgid "Hood Ride is busy — trying again…"
 msgstr "Hood Ride je preťažený – skúšame to znova…"
 
@@ -529,10 +573,14 @@ msgid "I'm here"
 msgstr "Som tu"
 
 #: priv/static/app.js
+msgid "In the demo: on this page only"
+msgstr "V ukážke: len na tejto stránke"
+
+#: priv/static/app.js
 msgid "Just the name — share links, handles and numbers in chat"
 msgstr "Len názov – odkazy, prezývky a čísla zdieľajte v chate"
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Kept on this phone until you sign out"
 msgstr "Uložené v tomto telefóne, kým sa neodhlásiš"
 
@@ -617,6 +665,10 @@ msgid "My phone number"
 msgstr "Moje telefónne číslo"
 
 #: priv/static/index.html
+msgid "Name"
+msgstr "Názov"
+
+#: priv/static/index.html
 msgid "Navigate"
 msgstr "Navigovať"
 
@@ -626,7 +678,7 @@ msgstr "Navigačná aplikácia"
 
 #: priv/static/index.html
 msgid "Need a ride"
-msgstr "Potrebujem odvoz"
+msgstr "Hľadám jazdu"
 
 #: priv/static/app.js
 msgid "Neighbor"
@@ -634,9 +686,9 @@ msgstr "Sused"
 
 #: priv/static/index.html
 msgid "Neighbors giving neighbors rides. See cars and people who need a ride nearby, message each other, and ride together."
-msgstr "Susedia vozia susedov. Pozri si autá a ľudí v okolí, ktorí potrebujú odvoz, napíšte si a jazdite spolu."
+msgstr "Susedia vozia susedov. Pozri si autá a ľudí v okolí, ktorí hľadajú jazdu, napíšte si a jazdite spolu."
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Never shown on your card. Kept on this phone until you sign out."
 msgstr "Nikdy sa nezobrazuje na tvojej karte. Uložené v tomto telefóne, kým sa neodhlásiš."
 
@@ -651,6 +703,10 @@ msgstr "Nenašli sa žiadne jazyky"
 #: priv/static/app.js
 msgid "No phone number"
 msgstr "Bez telefónneho čísla"
+
+#: priv/static/app.js
+msgid "No places yet"
+msgstr "Zatiaľ žiadne miesta"
 
 #: priv/static/app.js
 msgid "No ride requests waiting"
@@ -675,6 +731,10 @@ msgstr "Nedostupné"
 #: priv/static/index.html
 msgid "Note (optional)"
 msgstr "Poznámka (nepovinné)"
+
+#: priv/static/app.js
+msgid "Note: too long — at most {n}"
+msgstr "Poznámka: príliš dlhá — najviac {n}"
 
 #: priv/static/index.html
 msgid "Open directions in"
@@ -723,6 +783,10 @@ msgstr "Vyzdvihuješ: {name} · {seen} · ťuknutím na 🧭 spustíš navigáci
 msgid "Pickup"
 msgstr "Vyzdvihnutie"
 
+#: priv/static/app.js
+msgid "Pickup: too long — at most {n}"
+msgstr "Vyzdvihnutie: príliš dlhé — najviac {n}"
+
 #: priv/static/index.html
 msgid "Please read and agree to our {terms} and {privacy}."
 msgstr "Prečítaj si dokumenty {terms} a {privacy} a vyjadri s nimi súhlas."
@@ -764,6 +828,10 @@ msgid "Refresh from Google"
 msgstr "Načítať znova z účtu Google"
 
 #: priv/static/index.html
+msgid "Remove"
+msgstr "Odstrániť"
+
+#: priv/static/index.html
 msgid "Remove my number"
 msgstr "Odstrániť moje číslo"
 
@@ -789,7 +857,7 @@ msgstr "Žiadosť skončila"
 
 #: priv/static/app.js, priv/static/index.html
 msgid "Request ride"
-msgstr "Požiadať o odvoz"
+msgstr "Požiadať o jazdu"
 
 #: priv/static/app.js
 msgid "Requested…"
@@ -797,7 +865,7 @@ msgstr "Požiadané…"
 
 #: priv/static/app.js
 msgid "Requesting your ride…"
-msgstr "Odosielanie žiadosti o odvoz…"
+msgstr "Odosielanie žiadosti o jazdu…"
 
 #: priv/static/app.js
 msgid "Requesting…"
@@ -845,7 +913,7 @@ msgstr "Cestujúci, ktorí v tvojom aute niečo zabudnú, ti budú môcť zavola
 
 #: priv/static/index.html
 msgid "Rides from your neighborhood"
-msgstr "Zvezieš sa so susedmi"
+msgstr "Jazdy so susedmi"
 
 #: priv/static/app.js
 msgid "Riverside Mall"
@@ -862,6 +930,14 @@ msgstr "Uložiť"
 #: priv/static/app.js
 msgid "Save & go online"
 msgstr "Uložiť a prejsť online"
+
+#: priv/static/app.js, priv/static/index.html
+msgid "Saved on this phone until you sign out"
+msgstr "Uložené v tomto telefóne, kým sa neodhlásiš"
+
+#: priv/static/index.html
+msgid "Saved places"
+msgstr "Uložené miesta"
 
 #: priv/static/index.html
 msgid "Scan this with your phone's camera to open it."
@@ -967,7 +1043,7 @@ msgstr "Tento vodič už nie je nablízku"
 
 #: priv/static/app.js
 msgid "That rider isn't looking anymore"
-msgstr "Tento spolujazdec už odvoz nehľadá"
+msgstr "Tento spolujazdec už jazdu nehľadá"
 
 #: priv/static/googlerefresh.js
 msgid "That's a different Google account — sign out first to use it"
@@ -979,7 +1055,7 @@ msgstr "Vodič vidí adresy pred prijatím."
 
 #: priv/static/index.html
 msgid "The driver sees the amount before accepting. Leave empty to ask for a free ride."
-msgstr "Vodič vidí sumu pred prijatím. Nechaj prázdne, ak žiadaš odvoz zadarmo."
+msgstr "Vodič vidí sumu pred prijatím. Nechaj prázdne, ak žiadaš jazdu zadarmo."
 
 #: priv/static/index.html
 msgid "The driver sees this before accepting. Put addresses in Pickup and Destination."
@@ -996,10 +1072,6 @@ msgstr "Túto akciu nie je možné vrátiť späť. Tvoj účet sa odstráni, zm
 #: priv/static/notfound.html
 msgid "This page doesn't exist."
 msgstr "Táto stránka neexistuje."
-
-#: priv/static/app.js
-msgid "Too long — at most {n}"
-msgstr "Príliš dlhé — najviac {n}"
 
 #: priv/static/app.js, priv/static/chatlist.js
 msgid "Too long — shorten your message to send"
@@ -1021,13 +1093,17 @@ msgstr "Jazdy"
 msgid "Try again"
 msgstr "Skúsiť znova"
 
+#: priv/static/app.js
+msgid "Type an address or pin it on the map"
+msgstr "Napíš adresu alebo daj špendlík na mapu"
+
 #: priv/static/index.html
 msgid "Type one, then tap + Add"
 msgstr "Napíšte jeden a ťuknite na + Pridať"
 
 #: priv/static/app.js
 msgid "Type where you're going"
-msgstr "Napíš, kam ideš"
+msgstr "Napíš cieľ"
 
 #: priv/static/index.html
 msgid "Type {word} to confirm"
@@ -1045,13 +1121,13 @@ msgstr "Odblokovať"
 msgid "Unblock {name}?"
 msgstr "Odblokovať používateľa {name}?"
 
+#: priv/static/app.js, priv/static/index.html
+msgid "Up to 10 places — remove one to add another"
+msgstr "Najviac 10 miest — na pridanie ďalšieho jedno odstráň"
+
 #: priv/static/app.js
 msgid "Update available — tap to reload"
 msgstr "K dispozícii je aktualizácia – ťuknutím načítaš znova"
-
-#: priv/static/index.html
-msgid "Use current location"
-msgstr "Použiť aktuálnu polohu"
 
 #: priv/static/app.js
 msgid "Use here"
@@ -1066,6 +1142,14 @@ msgstr "Biele"
 msgctxt "car color, describing a car"
 msgid "White"
 msgstr "biely"
+
+#: priv/static/index.html
+msgid "Without an address, this place can only be a pickup."
+msgstr "Bez adresy môže byť toto miesto len miestom vyzdvihnutia."
+
+#: priv/static/app.js
+msgid "Work"
+msgstr "Práca"
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -1114,8 +1198,8 @@ msgid "You'll be able to see and message each other again."
 msgstr "Znova sa uvidíte a budete si môcť písať."
 
 #: priv/static/index.html
-msgid "You'll be taken off the map, and your chats and trips on this phone will be removed."
-msgstr "Zmizneš z mapy a tvoje chaty a jazdy v tomto telefóne sa vymažú."
+msgid "You'll be taken off the map, and your chats, trips, saved places and phone number on this phone will be removed."
+msgstr "Zmizneš z mapy a tvoje chaty, jazdy, uložené miesta a telefónne číslo v tomto telefóne sa vymažú."
 
 #: priv/static/rehydrate.js
 msgid "You're no longer online — tap GO ONLINE to drive again"
@@ -1167,7 +1251,7 @@ msgstr "Tvoja jazda skončila"
 
 #: priv/static/app.js, priv/static/rehydrate.js
 msgid "Your ride request ended — ask again if you still need a ride"
-msgstr "Tvoja žiadosť o jazdu skončila. Ak jazdu stále potrebuješ, požiadaj znova"
+msgstr "Tvoja žiadosť o jazdu skončila. Ak stále hľadáš jazdu, požiadaj znova"
 
 #: priv/static/app.js
 msgid "Your rider"
@@ -1175,7 +1259,7 @@ msgstr "Tvoj spolujazdec"
 
 #: priv/static/rehydrate.js
 msgid "Your ✋ ended — tap ✋ again if you still need a ride"
-msgstr "Tvoja ✋ už nie je aktívna – ak stále potrebuješ odvoz, ťukni znova na ✋"
+msgstr "Tvoja ✋ už nie je aktívna – ak stále hľadáš jazdu, ťukni znova na ✋"
 
 #: priv/static/app.js
 msgid "Zoom in to see who's around"
@@ -1249,7 +1333,11 @@ msgstr "značka"
 msgid "model"
 msgstr "model"
 
-#: priv/static/distance.js
+#: priv/static/app.js
+msgid "near the pickup"
+msgstr "pri mieste vyzdvihnutia"
+
+#: priv/static/app.js, priv/static/distance.js
 msgid "nearby"
 msgstr "nablízku"
 
@@ -1302,7 +1390,7 @@ msgstr "ťukni na ikonu vľavo od panela s adresou (hore na obrazovke) › Povol
 #: priv/static/sendfilter.js
 msgctxt "why location is needed"
 msgid "to ask for a ride"
-msgstr "aby sa dalo požiadať o odvoz"
+msgstr "aby sa dalo požiadať o jazdu"
 
 #: priv/static/sendfilter.js
 msgctxt "why location is needed"
@@ -1394,9 +1482,9 @@ msgstr[2] "{count} osôb tu"
 #: priv/static/app.js
 msgid "{count} person needs a ride here"
 msgid_plural "{count} people need a ride here"
-msgstr[0] "{count} osoba tu potrebuje odvoz"
-msgstr[1] "{count} osoby tu potrebujú odvoz"
-msgstr[2] "{count} osôb tu potrebuje odvoz"
+msgstr[0] "{count} osoba tu potrebuje jazdu"
+msgstr[1] "{count} osoby tu potrebujú jazdu"
+msgstr[2] "{count} osôb tu potrebuje jazdu"
 
 #: priv/static/chatlist.js
 msgid "{count} too many"
@@ -1415,6 +1503,10 @@ msgstr[2] "Navyše: {count} – skráť správu, aby sa dala odoslať"
 #: priv/static/distance.js
 msgid "{distance} away"
 msgstr "{distance} odtiaľto"
+
+#: priv/static/app.js
+msgid "{distance} from the pickup"
+msgstr "{distance} od miesta vyzdvihnutia"
 
 #: priv/static/car.js
 msgctxt "car description, no color"
@@ -1459,7 +1551,7 @@ msgstr "{name} nie je vidieť – priblíž mapu a nájdi to auto znova"
 
 #: priv/static/app.js
 msgid "{name} wants a ride"
-msgstr "{name} chce odvoz"
+msgstr "{name} hľadá jazdu"
 
 #: priv/static/app.js
 msgid "{name}'s gone offline — try another driver"
@@ -1527,19 +1619,19 @@ msgstr "⏳ Posielaš príliš rýchlo – chvíľku počkaj"
 
 #: priv/static/app.js
 msgid "✋ Looking for a ride…"
-msgstr "✋ Hľadá sa odvoz…"
+msgstr "✋ Hľadá sa jazda…"
 
 #: priv/static/app.js
 msgid "✋ Nearby drivers can see you need a ride"
-msgstr "✋ Vodiči v okolí vidia, že potrebuješ odvoz"
+msgstr "✋ Vodiči v okolí vidia, že hľadáš jazdu"
 
 #: priv/static/app.js
 msgid "✋ Nearby drivers can see you need a ride · nobody nearby yet"
-msgstr "✋ Vodiči v okolí vidia, že potrebuješ odvoz · zatiaľ nikto nablízku"
+msgstr "✋ Vodiči v okolí vidia, že hľadáš jazdu · zatiaľ nikto nablízku"
 
 #: priv/static/app.js
 msgid "✋ Need a ride"
-msgstr "✋ Potrebujem odvoz"
+msgstr "✋ Hľadám jazdu"
 
 #: priv/static/app.js
 msgid "✋ Ride"
@@ -1547,11 +1639,11 @@ msgstr "✋ Zviezť sa"
 
 #: priv/static/app.js
 msgid "✋ Someone nearby needs a ride"
-msgstr "✋ Niekto nablízku potrebuje odvoz"
+msgstr "✋ Niekto nablízku hľadá jazdu"
 
 #: priv/static/app.js
 msgid "✋ needs a ride"
-msgstr "✋ potrebuje odvoz"
+msgstr "✋ hľadá jazdu"
 
 #: priv/static/distance.js
 msgid "🏁 About {distance} to the destination"
@@ -1605,6 +1697,10 @@ msgstr "📍 Aktuálna poloha — zmeniť"
 msgid "📍 Finding your location…"
 msgstr "📍 Zisťuje sa tvoja poloha…"
 
+#: priv/static/app.js
+msgid "📍 Hood Ride can't get your location — allow it or turn it on, or tap 📍 and pick your pickup on the map"
+msgstr "📍 Hood Ride nevie získať tvoju polohu — povoľ ju alebo ju zapni, alebo ťukni na 📍 a vyber miesto vyzdvihnutia na mape"
+
 #: priv/static/sendfilter.js
 msgid "📍 Hood Ride can't get your location — {why}: {device}. Still not working? Allow Hood Ride: {steps}"
 msgstr "📍 Hood Ride nevie získať tvoju polohu – {why}, {device}. Stále to nejde? Povoľ Hood Ride: {steps}"
@@ -1630,8 +1726,16 @@ msgid "📍 Move pin"
 msgstr "📍 Presunúť špendlík"
 
 #: priv/static/app.js
+msgid "📍 Move the map to put the pin on this place"
+msgstr "📍 Posuň mapu, aby špendlík bol na tomto mieste"
+
+#: priv/static/app.js
 msgid "📍 Move the map to put the pin on your pickup"
 msgstr "📍 Posuň mapu, aby špendlík bol na mieste vyzdvihnutia"
+
+#: priv/static/app.js
+msgid "📍 Picked on the map"
+msgstr "📍 Vybrané na mape"
 
 #: priv/static/app.js
 msgid "📍 Picked on the map — change"
@@ -1639,7 +1743,7 @@ msgstr "📍 Vybrané na mape — zmeniť"
 
 #: priv/static/app.js
 msgid "📍 Pin it on the map"
-msgstr "📍 Vybrať na mape"
+msgstr "📍 Dať špendlík na mapu"
 
 #: priv/static/app.js
 msgid "📍 Pin removed — your driver will come to you"
@@ -1647,11 +1751,15 @@ msgstr "📍 Špendlík odstránený – vodič príde priamo za tebou"
 
 #: priv/static/app.js
 msgid "📍 Pinned place · {when}"
-msgstr "📍 Označené miesto · {when}"
+msgstr "📍 Miesto so špendlíkom · {when}"
 
 #: priv/static/app.js
 msgid "📍 Set pickup here"
 msgstr "📍 Vyzdvihnutie sem"
+
+#: priv/static/app.js
+msgid "📍 Set the pin here"
+msgstr "📍 Špendlík sem"
 
 #: priv/static/locator.js
 msgid "📍 Share your location"
@@ -1675,7 +1783,7 @@ msgstr "📍 Tvoja poloha je len približná. Ak si vnútri, choď von – alebo
 
 #: priv/static/app.js
 msgid "📩 requested a ride"
-msgstr "📩 žiada o odvoz"
+msgstr "📩 žiada o jazdu"
 
 #: priv/static/app.js
 msgid "🟢 You're online"

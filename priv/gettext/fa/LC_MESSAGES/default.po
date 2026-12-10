@@ -29,9 +29,13 @@ msgstr "در حال پذیرفتن سفر {name}…"
 msgid "Accepting…"
 msgstr "در حال پذیرفتن…"
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Add"
 msgstr "افزودن"
+
+#: priv/static/app.js, priv/static/index.html
+msgid "Add a place"
+msgstr "افزودن مکان"
 
 #: priv/static/app.js
 msgid "Add at least one"
@@ -49,6 +53,10 @@ msgstr "ماشینتان را اضافه کنید"
 msgid "Add your phone number?"
 msgstr "شماره تلفنتان را اضافه می‌کنید؟"
 
+#: priv/static/index.html
+msgid "Address"
+msgstr "نشانی"
+
 #: priv/static/app.js
 msgid "Address (needed)"
 msgstr "نشانی (لازم)"
@@ -56,6 +64,10 @@ msgstr "نشانی (لازم)"
 #: priv/static/app.js
 msgid "Address (optional)"
 msgstr "نشانی (اختیاری)"
+
+#: priv/static/app.js
+msgid "Address: too long — at most {n}"
+msgstr "نشانی: خیلی طولانی — حداکثر {n}"
 
 #: priv/static/app.js
 msgid "Already added"
@@ -85,11 +97,11 @@ msgstr "اولین بار که مسیریابی کنید پرسیده می‌ش�
 msgid "At least {min} characters"
 msgstr "دست‌کم {min} نویسه"
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Back"
 msgstr "بازگشت"
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Back to the request"
 msgstr "بازگشت به درخواست"
 
@@ -164,6 +176,22 @@ msgstr "اتصال به Hood Ride ممکن نیست — تلاش دوباره…
 #: priv/static/app.js
 msgid "Can't reach Hood Ride — try again"
 msgstr "اتصال به Hood Ride ممکن نیست — دوباره امتحان کنید"
+
+#: priv/static/app.js
+msgid "Can't remove it on this phone"
+msgstr "حذف آن از این گوشی ممکن نیست"
+
+#: priv/static/app.js
+msgid "Can't save changes on this phone"
+msgstr "ذخیرهٔ تغییرات روی این گوشی ممکن نیست"
+
+#: priv/static/app.js
+msgid "Can't save more on this phone"
+msgstr "ذخیرهٔ بیشتر روی این گوشی ممکن نیست"
+
+#: priv/static/app.js
+msgid "Can't save on this phone"
+msgstr "ذخیره روی این گوشی ممکن نیست"
 
 #: priv/static/index.html
 msgid "Cancel"
@@ -407,6 +435,10 @@ msgid "Destination"
 msgstr "مقصد"
 
 #: priv/static/app.js
+msgid "Destination: too long — at most {n}"
+msgstr "مقصد: خیلی طولانی — حداکثر {n}"
+
+#: priv/static/app.js
 msgid "Draft"
 msgstr "پیش‌نویس"
 
@@ -421,6 +453,10 @@ msgstr "راننده"
 #: priv/static/app.js
 msgid "Driver can't take this one — try another"
 msgstr "راننده نمی‌تواند این سفر را قبول کند — راننده دیگری را امتحان کنید"
+
+#: priv/static/app.js
+msgid "Edit"
+msgstr "ویرایش"
 
 #: priv/static/app.js, priv/static/index.html
 msgid "End chat"
@@ -457,6 +493,10 @@ msgstr "آفلاین شدن"
 #: priv/static/app.js, priv/static/index.html
 msgid "GO ONLINE"
 msgstr "آنلاین شدن"
+
+#: priv/static/app.js
+msgid "Give it a name"
+msgstr "برایش نامی بگذارید"
 
 #: priv/static/app.js
 msgid "Give this driver a minute before asking again"
@@ -501,6 +541,10 @@ msgid "Green"
 msgstr "سبز"
 
 #: priv/static/app.js
+msgid "Home"
+msgstr "خانه"
+
+#: priv/static/app.js
 msgid "Hood Ride is busy — trying again…"
 msgstr "Hood Ride شلوغ است — تلاش دوباره…"
 
@@ -529,10 +573,14 @@ msgid "I'm here"
 msgstr "رسیدم"
 
 #: priv/static/app.js
+msgid "In the demo: on this page only"
+msgstr "در نسخهٔ نمایشی: فقط در همین صفحه"
+
+#: priv/static/app.js
 msgid "Just the name — share links, handles and numbers in chat"
 msgstr "فقط نام — لینک، نام کاربری و شماره را در گفتگو بفرستید"
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Kept on this phone until you sign out"
 msgstr "تا وقتی خارج شوید روی این گوشی نگه داشته می‌شوند"
 
@@ -617,6 +665,10 @@ msgid "My phone number"
 msgstr "شماره تلفن من"
 
 #: priv/static/index.html
+msgid "Name"
+msgstr "نام"
+
+#: priv/static/index.html
 msgid "Navigate"
 msgstr "مسیریابی"
 
@@ -636,7 +688,7 @@ msgstr "همسایه"
 msgid "Neighbors giving neighbors rides. See cars and people who need a ride nearby, message each other, and ride together."
 msgstr "همسایه‌ها همسایه‌ها را می‌رسانند. ماشین‌ها و افرادی را که نزدیک شما سفر می‌خواهند ببینید، به هم پیام دهید و با هم سفر کنید."
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Never shown on your card. Kept on this phone until you sign out."
 msgstr "هرگز روی کارت شما نشان داده نمی‌شود. تا وقتی خارج شوید روی این گوشی نگه داشته می‌شود."
 
@@ -651,6 +703,10 @@ msgstr "زبانی پیدا نشد"
 #: priv/static/app.js
 msgid "No phone number"
 msgstr "بدون شماره تلفن"
+
+#: priv/static/app.js
+msgid "No places yet"
+msgstr "هنوز مکانی نیست"
 
 #: priv/static/app.js
 msgid "No ride requests waiting"
@@ -675,6 +731,10 @@ msgstr "در دسترس نیست"
 #: priv/static/index.html
 msgid "Note (optional)"
 msgstr "یادداشت (اختیاری)"
+
+#: priv/static/app.js
+msgid "Note: too long — at most {n}"
+msgstr "یادداشت: خیلی طولانی — حداکثر {n}"
 
 #: priv/static/index.html
 msgid "Open directions in"
@@ -723,6 +783,10 @@ msgstr "سوار کردن {name} · {seen} · برای مسیریابی 🧭 ر�
 msgid "Pickup"
 msgstr "محل سوار شدن"
 
+#: priv/static/app.js
+msgid "Pickup: too long — at most {n}"
+msgstr "محل سوار شدن: خیلی طولانی — حداکثر {n}"
+
 #: priv/static/index.html
 msgid "Please read and agree to our {terms} and {privacy}."
 msgstr "لطفاً {terms} و {privacy} ما را بخوانید و بپذیرید."
@@ -764,12 +828,16 @@ msgid "Refresh from Google"
 msgstr "به‌روزرسانی از Google"
 
 #: priv/static/index.html
+msgid "Remove"
+msgstr "حذف"
+
+#: priv/static/index.html
 msgid "Remove my number"
 msgstr "حذف شماره‌ام"
 
 #: priv/static/index.html
 msgid "Remove the pin"
-msgstr "حذف سنجاق"
+msgstr "حذف پین"
 
 #: priv/static/index.html
 msgid "Removing it later stops it being sent on new rides; people you've already ridden with keep it."
@@ -862,6 +930,14 @@ msgstr "ذخیره"
 #: priv/static/app.js
 msgid "Save & go online"
 msgstr "ذخیره و آنلاین شدن"
+
+#: priv/static/app.js, priv/static/index.html
+msgid "Saved on this phone until you sign out"
+msgstr "تا وقتی خارج شوید روی این گوشی نگه داشته می‌شوند"
+
+#: priv/static/index.html
+msgid "Saved places"
+msgstr "مکان‌های ذخیره‌شده"
 
 #: priv/static/index.html
 msgid "Scan this with your phone's camera to open it."
@@ -997,10 +1073,6 @@ msgstr "این کار برگشت‌پذیر نیست. حساب شما حذف م�
 msgid "This page doesn't exist."
 msgstr "این صفحه وجود ندارد."
 
-#: priv/static/app.js
-msgid "Too long — at most {n}"
-msgstr "خیلی طولانی — حداکثر {n}"
-
 #: priv/static/app.js, priv/static/chatlist.js
 msgid "Too long — shorten your message to send"
 msgstr "پیام خیلی طولانی است — برای ارسال، پیامتان را کوتاه کنید"
@@ -1021,13 +1093,17 @@ msgstr "سفرها"
 msgid "Try again"
 msgstr "دوباره امتحان کنید"
 
+#: priv/static/app.js
+msgid "Type an address or pin it on the map"
+msgstr "نشانی را بنویسید یا روی نقشه پین بگذارید"
+
 #: priv/static/index.html
 msgid "Type one, then tap + Add"
 msgstr "یکی را بنویسید، سپس روی + افزودن بزنید"
 
 #: priv/static/app.js
 msgid "Type where you're going"
-msgstr "بنویسید کجا می‌روید"
+msgstr "مقصد را بنویسید"
 
 #: priv/static/index.html
 msgid "Type {word} to confirm"
@@ -1045,13 +1121,13 @@ msgstr "رفع مسدودی"
 msgid "Unblock {name}?"
 msgstr "مسدودی {name} برداشته شود؟"
 
+#: priv/static/app.js, priv/static/index.html
+msgid "Up to 10 places — remove one to add another"
+msgstr "حداکثر 10 مکان — برای افزودن مکانی دیگر یکی را حذف کنید"
+
 #: priv/static/app.js
 msgid "Update available — tap to reload"
 msgstr "نسخهٔ جدید آمده — برای بارگذاری دوباره بزنید"
-
-#: priv/static/index.html
-msgid "Use current location"
-msgstr "استفاده از مکان فعلی"
 
 #: priv/static/app.js
 msgid "Use here"
@@ -1066,6 +1142,14 @@ msgstr "سفید"
 msgctxt "car color, describing a car"
 msgid "White"
 msgstr "سفید"
+
+#: priv/static/index.html
+msgid "Without an address, this place can only be a pickup."
+msgstr "بدون نشانی، این مکان فقط می‌تواند محل سوار شدن باشد."
+
+#: priv/static/app.js
+msgid "Work"
+msgstr "محل کار"
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -1114,8 +1198,8 @@ msgid "You'll be able to see and message each other again."
 msgstr "دوباره می‌توانید یکدیگر را ببینید و به هم پیام بدهید."
 
 #: priv/static/index.html
-msgid "You'll be taken off the map, and your chats and trips on this phone will be removed."
-msgstr "از نقشه برداشته می‌شوید و گفتگوها و سفرهایتان در این گوشی پاک می‌شود."
+msgid "You'll be taken off the map, and your chats, trips, saved places and phone number on this phone will be removed."
+msgstr "از نقشه برداشته می‌شوید و گفتگوها، سفرها، مکان‌های ذخیره‌شده و شماره تلفنتان در این گوشی پاک می‌شود."
 
 #: priv/static/rehydrate.js
 msgid "You're no longer online — tap GO ONLINE to drive again"
@@ -1249,7 +1333,11 @@ msgstr "برند"
 msgid "model"
 msgstr "مدل"
 
-#: priv/static/distance.js
+#: priv/static/app.js
+msgid "near the pickup"
+msgstr "نزدیک محل سوار شدن"
+
+#: priv/static/app.js, priv/static/distance.js
 msgid "nearby"
 msgstr "نزدیک"
 
@@ -1409,6 +1497,10 @@ msgstr[1] "{count} بیش از حد — برای ارسال، پیامتان ر�
 msgid "{distance} away"
 msgstr "در فاصلهٔ {distance}"
 
+#: priv/static/app.js
+msgid "{distance} from the pickup"
+msgstr "در فاصلهٔ {distance} از محل سوار شدن"
+
 #: priv/static/car.js
 msgctxt "car description, no color"
 msgid "{make} {model}"
@@ -1552,7 +1644,7 @@ msgstr "🏁 حدود {distance} تا مقصد"
 
 #: priv/static/app.js
 msgid "🏁 Move the map to put the pin where you're going"
-msgstr "🏁 نقشه را جابه‌جا کنید تا سنجاق روی مقصد باشد"
+msgstr "🏁 نقشه را جابه‌جا کنید تا پین روی مقصد باشد"
 
 #: priv/static/app.js
 msgid "🏁 Pick on the map"
@@ -1592,11 +1684,15 @@ msgstr "📍 وقتی مرورگر پرسید، اجازهٔ موقعیت را �
 
 #: priv/static/app.js
 msgid "📍 Current location — change"
-msgstr "📍 مکان فعلی — تغییر"
+msgstr "📍 موقعیت فعلی — تغییر"
 
 #: priv/static/app.js, priv/static/locator.js, priv/static/sendfilter.js
 msgid "📍 Finding your location…"
 msgstr "📍 در حال یافتن موقعیت شما…"
+
+#: priv/static/app.js
+msgid "📍 Hood Ride can't get your location — allow it or turn it on, or tap 📍 and pick your pickup on the map"
+msgstr "📍 Hood Ride نمی‌تواند موقعیت شما را بگیرد — اجازه دهید یا روشنش کنید، یا 📍 را بزنید و محل سوار شدن را روی نقشه انتخاب کنید"
 
 #: priv/static/sendfilter.js
 msgid "📍 Hood Ride can't get your location — {why}: {device}. Still not working? Allow Hood Ride: {steps}"
@@ -1623,8 +1719,16 @@ msgid "📍 Move pin"
 msgstr "📍 جابه‌جایی پین"
 
 #: priv/static/app.js
+msgid "📍 Move the map to put the pin on this place"
+msgstr "📍 نقشه را جابه‌جا کنید تا پین روی این مکان باشد"
+
+#: priv/static/app.js
 msgid "📍 Move the map to put the pin on your pickup"
-msgstr "📍 نقشه را جابه‌جا کنید تا سنجاق روی محل سوار شدن باشد"
+msgstr "📍 نقشه را جابه‌جا کنید تا پین روی محل سوار شدن باشد"
+
+#: priv/static/app.js
+msgid "📍 Picked on the map"
+msgstr "📍 روی نقشه انتخاب شد"
 
 #: priv/static/app.js
 msgid "📍 Picked on the map — change"
@@ -1632,7 +1736,7 @@ msgstr "📍 روی نقشه انتخاب شد — تغییر"
 
 #: priv/static/app.js
 msgid "📍 Pin it on the map"
-msgstr "📍 انتخاب روی نقشه"
+msgstr "📍 گذاشتن پین روی نقشه"
 
 #: priv/static/app.js
 msgid "📍 Pin removed — your driver will come to you"
@@ -1640,11 +1744,15 @@ msgstr "📍 پین حذف شد — راننده‌تان پیش شما می‌�
 
 #: priv/static/app.js
 msgid "📍 Pinned place · {when}"
-msgstr "📍 مکان علامت‌گذاری‌شده · {when}"
+msgstr "📍 مکان پین‌شده · {when}"
 
 #: priv/static/app.js
 msgid "📍 Set pickup here"
 msgstr "📍 محل سوار شدن اینجا"
+
+#: priv/static/app.js
+msgid "📍 Set the pin here"
+msgstr "📍 پین اینجا"
 
 #: priv/static/locator.js
 msgid "📍 Share your location"

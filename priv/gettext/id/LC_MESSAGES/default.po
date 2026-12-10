@@ -15,11 +15,11 @@ msgstr "1 tas cucian"
 
 #: priv/static/app.js
 msgid "Accept ride"
-msgstr "Terima perjalanan"
+msgstr "Terima tumpangan"
 
 #: priv/static/app.js
 msgid "Accepting the ride…"
-msgstr "Menerima perjalanan…"
+msgstr "Menerima tumpangan…"
 
 #: priv/static/app.js
 msgid "Accepting {name}'s ride…"
@@ -29,9 +29,13 @@ msgstr "Menerima tumpangan {name}…"
 msgid "Accepting…"
 msgstr "Menerima…"
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Add"
 msgstr "Tambah"
+
+#: priv/static/app.js, priv/static/index.html
+msgid "Add a place"
+msgstr "Tambah tempat"
 
 #: priv/static/app.js
 msgid "Add at least one"
@@ -49,6 +53,10 @@ msgstr "Tambahkan mobil Anda"
 msgid "Add your phone number?"
 msgstr "Tambahkan nomor telepon Anda?"
 
+#: priv/static/index.html
+msgid "Address"
+msgstr "Alamat"
+
 #: priv/static/app.js
 msgid "Address (needed)"
 msgstr "Alamat (wajib)"
@@ -56,6 +64,10 @@ msgstr "Alamat (wajib)"
 #: priv/static/app.js
 msgid "Address (optional)"
 msgstr "Alamat (opsional)"
+
+#: priv/static/app.js
+msgid "Address: too long — at most {n}"
+msgstr "Alamat: terlalu panjang — paling banyak {n}"
 
 #: priv/static/app.js
 msgid "Already added"
@@ -85,11 +97,11 @@ msgstr "Ditanyakan saat pertama kali Anda menavigasi"
 msgid "At least {min} characters"
 msgstr "Minimal {min} karakter"
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Back"
 msgstr "Kembali"
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Back to the request"
 msgstr "Kembali ke permintaan"
 
@@ -164,6 +176,22 @@ msgstr "Tidak dapat terhubung ke Hood Ride — mencoba lagi…"
 #: priv/static/app.js
 msgid "Can't reach Hood Ride — try again"
 msgstr "Tidak dapat terhubung ke Hood Ride — coba lagi"
+
+#: priv/static/app.js
+msgid "Can't remove it on this phone"
+msgstr "Tidak bisa menghapusnya dari ponsel ini"
+
+#: priv/static/app.js
+msgid "Can't save changes on this phone"
+msgstr "Tidak bisa menyimpan perubahan di ponsel ini"
+
+#: priv/static/app.js
+msgid "Can't save more on this phone"
+msgstr "Tidak bisa menyimpan lagi di ponsel ini"
+
+#: priv/static/app.js
+msgid "Can't save on this phone"
+msgstr "Tidak bisa menyimpan di ponsel ini"
 
 #: priv/static/index.html
 msgid "Cancel"
@@ -407,6 +435,10 @@ msgid "Destination"
 msgstr "Tujuan"
 
 #: priv/static/app.js
+msgid "Destination: too long — at most {n}"
+msgstr "Tujuan: terlalu panjang — paling banyak {n}"
+
+#: priv/static/app.js
 msgid "Draft"
 msgstr "Draf"
 
@@ -422,25 +454,29 @@ msgstr "Pengemudi"
 msgid "Driver can't take this one — try another"
 msgstr "Pengemudi tidak bisa mengambil perjalanan ini — coba yang lain"
 
+#: priv/static/app.js
+msgid "Edit"
+msgstr "Ubah"
+
 #: priv/static/app.js, priv/static/index.html
 msgid "End chat"
 msgstr "Akhiri chat"
 
 #: priv/static/app.js, priv/static/index.html
 msgid "End ride"
-msgstr "Akhiri perjalanan"
+msgstr "Akhiri tumpangan"
 
 #: priv/static/app.js
 msgid "End your ride first"
-msgstr "Akhiri perjalanan Anda dulu"
+msgstr "Akhiri tumpangan Anda dulu"
 
 #: priv/static/app.js
 msgid "End your ride first."
-msgstr "Akhiri perjalanan Anda dulu."
+msgstr "Akhiri tumpangan Anda dulu."
 
 #: priv/static/app.js
 msgid "Finish your current ride first"
-msgstr "Selesaikan perjalanan Anda saat ini dulu"
+msgstr "Selesaikan tumpangan Anda saat ini dulu"
 
 #: priv/static/app.js
 msgid "Free"
@@ -457,6 +493,10 @@ msgstr "NONAKTIFKAN"
 #: priv/static/app.js, priv/static/index.html
 msgid "GO ONLINE"
 msgstr "AKTIFKAN"
+
+#: priv/static/app.js
+msgid "Give it a name"
+msgstr "Beri nama"
 
 #: priv/static/app.js
 msgid "Give this driver a minute before asking again"
@@ -501,6 +541,10 @@ msgid "Green"
 msgstr "hijau"
 
 #: priv/static/app.js
+msgid "Home"
+msgstr "Rumah"
+
+#: priv/static/app.js
 msgid "Hood Ride is busy — trying again…"
 msgstr "Hood Ride sedang sibuk — mencoba lagi…"
 
@@ -529,10 +573,14 @@ msgid "I'm here"
 msgstr "Saya sudah sampai"
 
 #: priv/static/app.js
+msgid "In the demo: on this page only"
+msgstr "Di demo: hanya di halaman ini"
+
+#: priv/static/app.js
 msgid "Just the name — share links, handles and numbers in chat"
 msgstr "Namanya saja — bagikan tautan, nama pengguna, dan nomor di chat"
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Kept on this phone until you sign out"
 msgstr "Disimpan di ponsel ini sampai Anda keluar"
 
@@ -617,6 +665,10 @@ msgid "My phone number"
 msgstr "Nomor telepon saya"
 
 #: priv/static/index.html
+msgid "Name"
+msgstr "Nama"
+
+#: priv/static/index.html
 msgid "Navigate"
 msgstr "Navigasi"
 
@@ -636,7 +688,7 @@ msgstr "Tetangga"
 msgid "Neighbors giving neighbors rides. See cars and people who need a ride nearby, message each other, and ride together."
 msgstr "Tetangga memberi tumpangan untuk tetangga. Lihat mobil dan orang di sekitar yang butuh tumpangan, saling kirim pesan, dan berangkat bersama."
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Never shown on your card. Kept on this phone until you sign out."
 msgstr "Tidak pernah ditampilkan di kartu Anda. Disimpan di ponsel ini sampai Anda keluar."
 
@@ -651,6 +703,10 @@ msgstr "Bahasa tidak ditemukan"
 #: priv/static/app.js
 msgid "No phone number"
 msgstr "Tidak ada nomor telepon"
+
+#: priv/static/app.js
+msgid "No places yet"
+msgstr "Belum ada tempat"
 
 #: priv/static/app.js
 msgid "No ride requests waiting"
@@ -676,13 +732,17 @@ msgstr "Tidak tersedia"
 msgid "Note (optional)"
 msgstr "Catatan (opsional)"
 
+#: priv/static/app.js
+msgid "Note: too long — at most {n}"
+msgstr "Catatan: terlalu panjang — paling banyak {n}"
+
 #: priv/static/index.html
 msgid "Open directions in"
 msgstr "Buka petunjuk arah di"
 
 #: priv/static/index.html
 msgid "Optional. When a ride starts, it's sent to the person you ride with, so they can call you if something's left behind. They keep it in their trips."
-msgstr "Opsional. Saat perjalanan dimulai, nomor ini dikirim ke orang yang naik bersama Anda, agar mereka bisa menelepon jika ada barang tertinggal. Mereka menyimpannya di perjalanan mereka."
+msgstr "Opsional. Saat tumpangan dimulai, nomor ini dikirim ke orang yang naik bersama Anda, agar mereka bisa menelepon jika ada barang tertinggal. Mereka menyimpannya di perjalanan mereka."
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -722,6 +782,10 @@ msgstr "Menjemput {name} · {seen} · ketuk 🧭 untuk navigasi"
 #: priv/static/app.js, priv/static/index.html
 msgid "Pickup"
 msgstr "Penjemputan"
+
+#: priv/static/app.js
+msgid "Pickup: too long — at most {n}"
+msgstr "Penjemputan: terlalu panjang — paling banyak {n}"
 
 #: priv/static/index.html
 msgid "Please read and agree to our {terms} and {privacy}."
@@ -764,6 +828,10 @@ msgid "Refresh from Google"
 msgstr "Perbarui dari Google"
 
 #: priv/static/index.html
+msgid "Remove"
+msgstr "Hapus"
+
+#: priv/static/index.html
 msgid "Remove my number"
 msgstr "Hapus nomor saya"
 
@@ -773,7 +841,7 @@ msgstr "Hapus pin"
 
 #: priv/static/index.html
 msgid "Removing it later stops it being sent on new rides; people you've already ridden with keep it."
-msgstr "Jika dihapus nanti, nomor ini tidak lagi dikirim pada perjalanan baru; orang yang pernah naik bersama Anda tetap menyimpannya."
+msgstr "Jika dihapus nanti, nomor ini tidak lagi dikirim pada tumpangan baru; orang yang pernah naik bersama Anda tetap menyimpannya."
 
 #: priv/static/app.js
 msgid "Request cancelled"
@@ -809,7 +877,7 @@ msgstr "Permintaan"
 
 #: priv/static/app.js
 msgid "Ride ended"
-msgstr "Perjalanan selesai"
+msgstr "Tumpangan selesai"
 
 #: priv/static/index.html
 msgid "Ride requests"
@@ -817,7 +885,7 @@ msgstr "Permintaan tumpangan"
 
 #: priv/static/app.js
 msgid "Ride with {name}"
-msgstr "Perjalanan dengan {name}"
+msgstr "Tumpangan dengan {name}"
 
 #: priv/static/sendfilter.js
 msgid "Riders can't see you. {why}"
@@ -862,6 +930,14 @@ msgstr "Simpan"
 #: priv/static/app.js
 msgid "Save & go online"
 msgstr "Simpan & aktifkan"
+
+#: priv/static/app.js, priv/static/index.html
+msgid "Saved on this phone until you sign out"
+msgstr "Disimpan di ponsel ini sampai Anda keluar"
+
+#: priv/static/index.html
+msgid "Saved places"
+msgstr "Tempat tersimpan"
 
 #: priv/static/index.html
 msgid "Scan this with your phone's camera to open it."
@@ -997,10 +1073,6 @@ msgstr "Tindakan ini tidak dapat dibatalkan. Akun Anda dihapus, Anda dihilangkan
 msgid "This page doesn't exist."
 msgstr "Halaman ini tidak ada."
 
-#: priv/static/app.js
-msgid "Too long — at most {n}"
-msgstr "Terlalu panjang — paling banyak {n}"
-
 #: priv/static/app.js, priv/static/chatlist.js
 msgid "Too long — shorten your message to send"
 msgstr "Pesan terlalu panjang — persingkat pesan Anda untuk mengirim"
@@ -1020,6 +1092,10 @@ msgstr "Perjalanan"
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/app.js
 msgid "Try again"
 msgstr "Coba lagi"
+
+#: priv/static/app.js
+msgid "Type an address or pin it on the map"
+msgstr "Ketik alamat atau sematkan di peta"
 
 #: priv/static/index.html
 msgid "Type one, then tap + Add"
@@ -1045,13 +1121,13 @@ msgstr "Buka blokir"
 msgid "Unblock {name}?"
 msgstr "Buka blokir {name}?"
 
+#: priv/static/app.js, priv/static/index.html
+msgid "Up to 10 places — remove one to add another"
+msgstr "Paling banyak 10 tempat — hapus satu untuk menambah yang lain"
+
 #: priv/static/app.js
 msgid "Update available — tap to reload"
 msgstr "Pembaruan tersedia — ketuk untuk memuat ulang"
-
-#: priv/static/index.html
-msgid "Use current location"
-msgstr "Pakai lokasi saat ini"
 
 #: priv/static/app.js
 msgid "Use here"
@@ -1066,6 +1142,14 @@ msgstr "Putih"
 msgctxt "car color, describing a car"
 msgid "White"
 msgstr "putih"
+
+#: priv/static/index.html
+msgid "Without an address, this place can only be a pickup."
+msgstr "Tanpa alamat, tempat ini hanya bisa jadi titik penjemputan."
+
+#: priv/static/app.js
+msgid "Work"
+msgstr "Kantor"
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -1087,11 +1171,11 @@ msgstr "Anda sudah meminta tumpangan kepada {name}"
 
 #: priv/static/index.html
 msgid "You can refresh after your ride"
-msgstr "Anda bisa memperbarui setelah perjalanan"
+msgstr "Anda bisa memperbarui setelah tumpangan selesai"
 
 #: priv/static/googlerefresh.js
 msgid "You can refresh your name and photo after your ride"
-msgstr "Anda bisa memperbarui nama dan foto setelah perjalanan"
+msgstr "Anda bisa memperbarui nama dan foto setelah tumpangan selesai"
 
 #: priv/static/app.js
 msgid "You drove · {when}"
@@ -1114,8 +1198,8 @@ msgid "You'll be able to see and message each other again."
 msgstr "Kalian akan bisa saling melihat dan mengirim pesan lagi."
 
 #: priv/static/index.html
-msgid "You'll be taken off the map, and your chats and trips on this phone will be removed."
-msgstr "Anda akan dihapus dari peta, dan chat serta perjalanan Anda di ponsel ini akan dihapus."
+msgid "You'll be taken off the map, and your chats, trips, saved places and phone number on this phone will be removed."
+msgstr "Anda akan dihilangkan dari peta, dan chat, perjalanan, tempat tersimpan, serta nomor telepon Anda di ponsel ini akan dihapus."
 
 #: priv/static/rehydrate.js
 msgid "You're no longer online — tap GO ONLINE to drive again"
@@ -1163,7 +1247,7 @@ msgstr "Nama dan foto Anda berasal dari {provider}"
 
 #: priv/static/rehydrate.js
 msgid "Your ride ended"
-msgstr "Perjalananmu sudah selesai"
+msgstr "Tumpanganmu sudah selesai"
 
 #: priv/static/app.js, priv/static/rehydrate.js
 msgid "Your ride request ended — ask again if you still need a ride"
@@ -1249,7 +1333,11 @@ msgstr "merek"
 msgid "model"
 msgstr "model"
 
-#: priv/static/distance.js
+#: priv/static/app.js
+msgid "near the pickup"
+msgstr "dekat titik jemput"
+
+#: priv/static/app.js, priv/static/distance.js
 msgid "nearby"
 msgstr "di sekitar"
 
@@ -1402,6 +1490,10 @@ msgstr[0] "Kelebihan {count} — persingkat pesan Anda untuk mengirim"
 msgid "{distance} away"
 msgstr "{distance} dari sini"
 
+#: priv/static/app.js
+msgid "{distance} from the pickup"
+msgstr "{distance} dari titik jemput"
+
 #: priv/static/car.js
 msgctxt "car description, no color"
 msgid "{make} {model}"
@@ -1425,7 +1517,7 @@ msgstr "{name} belum menerima pesan Anda sebelumnya — coba lagi nanti"
 
 #: priv/static/app.js
 msgid "{name} is on a ride right now"
-msgstr "{name} sedang dalam perjalanan lain"
+msgstr "{name} sedang dalam tumpangan lain"
 
 #: priv/static/app.js
 msgid "{name} is on the way"
@@ -1591,6 +1683,10 @@ msgstr "📍 Lokasi saat ini — ubah"
 msgid "📍 Finding your location…"
 msgstr "📍 Mencari lokasi Anda…"
 
+#: priv/static/app.js
+msgid "📍 Hood Ride can't get your location — allow it or turn it on, or tap 📍 and pick your pickup on the map"
+msgstr "📍 Hood Ride tidak bisa mendapatkan lokasi Anda — izinkan atau nyalakan, atau ketuk 📍 dan pilih titik jemput Anda di peta"
+
 #: priv/static/sendfilter.js
 msgid "📍 Hood Ride can't get your location — {why}: {device}. Still not working? Allow Hood Ride: {steps}"
 msgstr "📍 Hood Ride tidak bisa mendapatkan lokasi Anda — {why}: {device}. Masih tidak berhasil? Izinkan Hood Ride: {steps}"
@@ -1616,8 +1712,16 @@ msgid "📍 Move pin"
 msgstr "📍 Pindahkan pin"
 
 #: priv/static/app.js
+msgid "📍 Move the map to put the pin on this place"
+msgstr "📍 Geser peta agar pin ada di tempat ini"
+
+#: priv/static/app.js
 msgid "📍 Move the map to put the pin on your pickup"
 msgstr "📍 Geser peta agar pin ada di titik jemput"
+
+#: priv/static/app.js
+msgid "📍 Picked on the map"
+msgstr "📍 Dipilih di peta"
 
 #: priv/static/app.js
 msgid "📍 Picked on the map — change"
@@ -1638,6 +1742,10 @@ msgstr "📍 Tempat yang ditandai · {when}"
 #: priv/static/app.js
 msgid "📍 Set pickup here"
 msgstr "📍 Jemput di sini"
+
+#: priv/static/app.js
+msgid "📍 Set the pin here"
+msgstr "📍 Pin di sini"
 
 #: priv/static/locator.js
 msgid "📍 Share your location"

@@ -29,9 +29,13 @@ msgstr "Đang nhận chuyến của {name}…"
 msgid "Accepting…"
 msgstr "Đang nhận…"
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Add"
 msgstr "Thêm"
+
+#: priv/static/app.js, priv/static/index.html
+msgid "Add a place"
+msgstr "Thêm địa điểm"
 
 #: priv/static/app.js
 msgid "Add at least one"
@@ -49,6 +53,10 @@ msgstr "Thêm xe của bạn"
 msgid "Add your phone number?"
 msgstr "Thêm số điện thoại của bạn?"
 
+#: priv/static/index.html
+msgid "Address"
+msgstr "Địa chỉ"
+
 #: priv/static/app.js
 msgid "Address (needed)"
 msgstr "Địa chỉ (bắt buộc)"
@@ -56,6 +64,10 @@ msgstr "Địa chỉ (bắt buộc)"
 #: priv/static/app.js
 msgid "Address (optional)"
 msgstr "Địa chỉ (không bắt buộc)"
+
+#: priv/static/app.js
+msgid "Address: too long — at most {n}"
+msgstr "Địa chỉ: quá dài — tối đa {n}"
 
 #: priv/static/app.js
 msgid "Already added"
@@ -75,7 +87,7 @@ msgstr "Số tiền: tối đa {max}"
 
 #: priv/static/app.js
 msgid "Ask {name} for a ride"
-msgstr "Nhờ {name} chở"
+msgstr "Nhờ {name} cho đi xe"
 
 #: priv/static/app.js
 msgid "Asked the first time you navigate"
@@ -85,11 +97,11 @@ msgstr "Sẽ được hỏi vào lần đầu bạn chỉ đường"
 msgid "At least {min} characters"
 msgstr "Ít nhất {min} ký tự"
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Back"
 msgstr "Quay lại"
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Back to the request"
 msgstr "Quay lại yêu cầu"
 
@@ -164,6 +176,22 @@ msgstr "Không kết nối được với Hood Ride — đang thử lại…"
 #: priv/static/app.js
 msgid "Can't reach Hood Ride — try again"
 msgstr "Không kết nối được với Hood Ride — hãy thử lại"
+
+#: priv/static/app.js
+msgid "Can't remove it on this phone"
+msgstr "Không thể xóa khỏi điện thoại này"
+
+#: priv/static/app.js
+msgid "Can't save changes on this phone"
+msgstr "Không thể lưu thay đổi trên điện thoại này"
+
+#: priv/static/app.js
+msgid "Can't save more on this phone"
+msgstr "Không thể lưu thêm trên điện thoại này"
+
+#: priv/static/app.js
+msgid "Can't save on this phone"
+msgstr "Không thể lưu trên điện thoại này"
 
 #: priv/static/index.html
 msgid "Cancel"
@@ -407,6 +435,10 @@ msgid "Destination"
 msgstr "Điểm đến"
 
 #: priv/static/app.js
+msgid "Destination: too long — at most {n}"
+msgstr "Điểm đến: quá dài — tối đa {n}"
+
+#: priv/static/app.js
 msgid "Draft"
 msgstr "Bản nháp"
 
@@ -421,6 +453,10 @@ msgstr "Tài xế"
 #: priv/static/app.js
 msgid "Driver can't take this one — try another"
 msgstr "Tài xế không nhận được chuyến này — hãy thử người khác"
+
+#: priv/static/app.js
+msgid "Edit"
+msgstr "Sửa"
 
 #: priv/static/app.js, priv/static/index.html
 msgid "End chat"
@@ -448,7 +484,7 @@ msgstr "Miễn phí"
 
 #: priv/static/app.js
 msgid "Free ride"
-msgstr "Đi miễn phí"
+msgstr "Chuyến đi miễn phí"
 
 #: priv/static/app.js
 msgid "GO OFFLINE"
@@ -457,6 +493,10 @@ msgstr "TẮT NHẬN CHUYẾN"
 #: priv/static/app.js, priv/static/index.html
 msgid "GO ONLINE"
 msgstr "BẬT NHẬN CHUYẾN"
+
+#: priv/static/app.js
+msgid "Give it a name"
+msgstr "Đặt tên cho nó"
 
 #: priv/static/app.js
 msgid "Give this driver a minute before asking again"
@@ -501,6 +541,10 @@ msgid "Green"
 msgstr "xanh lá"
 
 #: priv/static/app.js
+msgid "Home"
+msgstr "Nhà"
+
+#: priv/static/app.js
 msgid "Hood Ride is busy — trying again…"
 msgstr "Hood Ride đang quá tải — đang thử lại…"
 
@@ -529,10 +573,14 @@ msgid "I'm here"
 msgstr "Tôi đến rồi"
 
 #: priv/static/app.js
+msgid "In the demo: on this page only"
+msgstr "Trong bản demo: chỉ trên trang này"
+
+#: priv/static/app.js
 msgid "Just the name — share links, handles and numbers in chat"
 msgstr "Chỉ ghi tên — gửi liên kết, tên người dùng và số điện thoại trong trò chuyện"
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Kept on this phone until you sign out"
 msgstr "Lưu trên điện thoại này đến khi bạn đăng xuất"
 
@@ -617,6 +665,10 @@ msgid "My phone number"
 msgstr "Số điện thoại của tôi"
 
 #: priv/static/index.html
+msgid "Name"
+msgstr "Tên"
+
+#: priv/static/index.html
 msgid "Navigate"
 msgstr "Chỉ đường"
 
@@ -636,7 +688,7 @@ msgstr "Hàng xóm"
 msgid "Neighbors giving neighbors rides. See cars and people who need a ride nearby, message each other, and ride together."
 msgstr "Hàng xóm chở hàng xóm. Xem xe và những người cần đi xe ở gần, nhắn tin cho nhau và cùng đi."
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Never shown on your card. Kept on this phone until you sign out."
 msgstr "Không bao giờ hiện trên thẻ của bạn. Lưu trên điện thoại này đến khi bạn đăng xuất."
 
@@ -651,6 +703,10 @@ msgstr "Không tìm thấy ngôn ngữ nào"
 #: priv/static/app.js
 msgid "No phone number"
 msgstr "Không có số điện thoại"
+
+#: priv/static/app.js
+msgid "No places yet"
+msgstr "Chưa có địa điểm nào"
 
 #: priv/static/app.js
 msgid "No ride requests waiting"
@@ -675,6 +731,10 @@ msgstr "Không khả dụng"
 #: priv/static/index.html
 msgid "Note (optional)"
 msgstr "Ghi chú (không bắt buộc)"
+
+#: priv/static/app.js
+msgid "Note: too long — at most {n}"
+msgstr "Ghi chú: quá dài — tối đa {n}"
 
 #: priv/static/index.html
 msgid "Open directions in"
@@ -723,6 +783,10 @@ msgstr "Đang đón {name} · {seen} · nhấn 🧭 để chỉ đường"
 msgid "Pickup"
 msgstr "Điểm đón"
 
+#: priv/static/app.js
+msgid "Pickup: too long — at most {n}"
+msgstr "Điểm đón: quá dài — tối đa {n}"
+
 #: priv/static/index.html
 msgid "Please read and agree to our {terms} and {privacy}."
 msgstr "Vui lòng đọc và đồng ý với {terms} và {privacy} của chúng tôi."
@@ -762,6 +826,10 @@ msgstr "đỏ"
 #: priv/static/index.html
 msgid "Refresh from Google"
 msgstr "Làm mới từ Google"
+
+#: priv/static/index.html
+msgid "Remove"
+msgstr "Xóa"
 
 #: priv/static/index.html
 msgid "Remove my number"
@@ -817,7 +885,7 @@ msgstr "Yêu cầu chuyến đi"
 
 #: priv/static/app.js
 msgid "Ride with {name}"
-msgstr "Đi cùng {name}"
+msgstr "Chuyến đi với {name}"
 
 #: priv/static/sendfilter.js
 msgid "Riders can't see you. {why}"
@@ -845,7 +913,7 @@ msgstr "Hành khách bỏ quên đồ trên xe bạn có thể gọi cho bạn. 
 
 #: priv/static/index.html
 msgid "Rides from your neighborhood"
-msgstr "Đi chung xe với hàng xóm"
+msgstr "Chuyến đi trong khu phố của bạn"
 
 #: priv/static/app.js
 msgid "Riverside Mall"
@@ -862,6 +930,14 @@ msgstr "Lưu"
 #: priv/static/app.js
 msgid "Save & go online"
 msgstr "Lưu và bật nhận chuyến"
+
+#: priv/static/app.js, priv/static/index.html
+msgid "Saved on this phone until you sign out"
+msgstr "Lưu trên điện thoại này đến khi bạn đăng xuất"
+
+#: priv/static/index.html
+msgid "Saved places"
+msgstr "Địa điểm đã lưu"
 
 #: priv/static/index.html
 msgid "Scan this with your phone's camera to open it."
@@ -979,7 +1055,7 @@ msgstr "Tài xế thấy các địa chỉ trước khi nhận."
 
 #: priv/static/index.html
 msgid "The driver sees the amount before accepting. Leave empty to ask for a free ride."
-msgstr "Tài xế thấy số tiền trước khi nhận. Để trống nếu xin đi miễn phí."
+msgstr "Tài xế thấy số tiền trước khi nhận. Để trống nếu muốn đi xe miễn phí."
 
 #: priv/static/index.html
 msgid "The driver sees this before accepting. Put addresses in Pickup and Destination."
@@ -996,10 +1072,6 @@ msgstr "Thao tác này không thể hoàn tác. Tài khoản của bạn sẽ b�
 #: priv/static/notfound.html
 msgid "This page doesn't exist."
 msgstr "Trang này không tồn tại."
-
-#: priv/static/app.js
-msgid "Too long — at most {n}"
-msgstr "Quá dài — tối đa {n}"
 
 #: priv/static/app.js, priv/static/chatlist.js
 msgid "Too long — shorten your message to send"
@@ -1020,6 +1092,10 @@ msgstr "Chuyến đi"
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/app.js
 msgid "Try again"
 msgstr "Thử lại"
+
+#: priv/static/app.js
+msgid "Type an address or pin it on the map"
+msgstr "Nhập địa chỉ hoặc ghim trên bản đồ"
 
 #: priv/static/index.html
 msgid "Type one, then tap + Add"
@@ -1045,13 +1121,13 @@ msgstr "Bỏ chặn"
 msgid "Unblock {name}?"
 msgstr "Bỏ chặn {name}?"
 
+#: priv/static/app.js, priv/static/index.html
+msgid "Up to 10 places — remove one to add another"
+msgstr "Tối đa 10 địa điểm — xóa một để thêm cái khác"
+
 #: priv/static/app.js
 msgid "Update available — tap to reload"
 msgstr "Đã có bản cập nhật — nhấn để tải lại"
-
-#: priv/static/index.html
-msgid "Use current location"
-msgstr "Dùng vị trí hiện tại"
 
 #: priv/static/app.js
 msgid "Use here"
@@ -1066,6 +1142,14 @@ msgstr "Trắng"
 msgctxt "car color, describing a car"
 msgid "White"
 msgstr "trắng"
+
+#: priv/static/index.html
+msgid "Without an address, this place can only be a pickup."
+msgstr "Không có địa chỉ, nơi này chỉ có thể là điểm đón."
+
+#: priv/static/app.js
+msgid "Work"
+msgstr "Nơi làm việc"
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -1114,8 +1198,8 @@ msgid "You'll be able to see and message each other again."
 msgstr "Hai bạn sẽ lại nhìn thấy và nhắn tin cho nhau."
 
 #: priv/static/index.html
-msgid "You'll be taken off the map, and your chats and trips on this phone will be removed."
-msgstr "Bạn sẽ bị gỡ khỏi bản đồ, và các cuộc trò chuyện và chuyến đi của bạn trên điện thoại này sẽ bị xóa."
+msgid "You'll be taken off the map, and your chats, trips, saved places and phone number on this phone will be removed."
+msgstr "Bạn sẽ bị gỡ khỏi bản đồ, và các cuộc trò chuyện, chuyến đi, địa điểm đã lưu và số điện thoại của bạn trên điện thoại này sẽ bị xóa."
 
 #: priv/static/rehydrate.js
 msgid "You're no longer online — tap GO ONLINE to drive again"
@@ -1249,7 +1333,11 @@ msgstr "hãng xe"
 msgid "model"
 msgstr "mẫu xe"
 
-#: priv/static/distance.js
+#: priv/static/app.js
+msgid "near the pickup"
+msgstr "gần điểm đón"
+
+#: priv/static/app.js, priv/static/distance.js
 msgid "nearby"
 msgstr "gần đây"
 
@@ -1402,6 +1490,10 @@ msgstr[0] "Thừa {count} — hãy rút ngắn tin nhắn để gửi"
 msgid "{distance} away"
 msgstr "cách {distance}"
 
+#: priv/static/app.js
+msgid "{distance} from the pickup"
+msgstr "cách điểm đón {distance}"
+
 #: priv/static/car.js
 msgctxt "car description, no color"
 msgid "{make} {model}"
@@ -1445,7 +1537,7 @@ msgstr "{name} không nằm trong khung nhìn — hãy phóng to và tìm lại 
 
 #: priv/static/app.js
 msgid "{name} wants a ride"
-msgstr "{name} muốn đi nhờ"
+msgstr "{name} cần đi xe"
 
 #: priv/static/app.js
 msgid "{name}'s gone offline — try another driver"
@@ -1513,7 +1605,7 @@ msgstr "⏳ Bạn gửi quá nhanh — chậm lại chút nhé"
 
 #: priv/static/app.js
 msgid "✋ Looking for a ride…"
-msgstr "✋ Đang tìm xe…"
+msgstr "✋ Đang tìm chuyến xe…"
 
 #: priv/static/app.js
 msgid "✋ Nearby drivers can see you need a ride"
@@ -1591,6 +1683,10 @@ msgstr "📍 Vị trí hiện tại — đổi"
 msgid "📍 Finding your location…"
 msgstr "📍 Đang tìm vị trí của bạn…"
 
+#: priv/static/app.js
+msgid "📍 Hood Ride can't get your location — allow it or turn it on, or tap 📍 and pick your pickup on the map"
+msgstr "📍 Hood Ride không lấy được vị trí của bạn — hãy cho phép hoặc bật vị trí, hoặc chạm 📍 và chọn điểm đón trên bản đồ"
+
 #: priv/static/sendfilter.js
 msgid "📍 Hood Ride can't get your location — {why}: {device}. Still not working? Allow Hood Ride: {steps}"
 msgstr "📍 Hood Ride không lấy được vị trí của bạn — {why}: {device}. Vẫn không được? Hãy cho phép Hood Ride: {steps}"
@@ -1616,8 +1712,16 @@ msgid "📍 Move pin"
 msgstr "📍 Di chuyển ghim"
 
 #: priv/static/app.js
+msgid "📍 Move the map to put the pin on this place"
+msgstr "📍 Di chuyển bản đồ để ghim nằm ở địa điểm này"
+
+#: priv/static/app.js
 msgid "📍 Move the map to put the pin on your pickup"
 msgstr "📍 Di chuyển bản đồ để ghim nằm ở điểm đón"
+
+#: priv/static/app.js
+msgid "📍 Picked on the map"
+msgstr "📍 Đã chọn trên bản đồ"
 
 #: priv/static/app.js
 msgid "📍 Picked on the map — change"
@@ -1625,7 +1729,7 @@ msgstr "📍 Đã chọn trên bản đồ — đổi"
 
 #: priv/static/app.js
 msgid "📍 Pin it on the map"
-msgstr "📍 Chọn trên bản đồ"
+msgstr "📍 Ghim trên bản đồ"
 
 #: priv/static/app.js
 msgid "📍 Pin removed — your driver will come to you"
@@ -1638,6 +1742,10 @@ msgstr "📍 Nơi đã ghim · {when}"
 #: priv/static/app.js
 msgid "📍 Set pickup here"
 msgstr "📍 Điểm đón ở đây"
+
+#: priv/static/app.js
+msgid "📍 Set the pin here"
+msgstr "📍 Ghim ở đây"
 
 #: priv/static/locator.js
 msgid "📍 Share your location"

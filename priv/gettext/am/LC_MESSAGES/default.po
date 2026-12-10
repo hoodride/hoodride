@@ -29,9 +29,13 @@ msgstr "የ{name}ን ጉዞ በመቀበል ላይ…"
 msgid "Accepting…"
 msgstr "በመቀበል ላይ…"
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Add"
 msgstr "ያክሉ"
+
+#: priv/static/app.js, priv/static/index.html
+msgid "Add a place"
+msgstr "ቦታ ያክሉ"
 
 #: priv/static/app.js
 msgid "Add at least one"
@@ -49,6 +53,10 @@ msgstr "መኪናዎን ያክሉ"
 msgid "Add your phone number?"
 msgstr "ስልክ ቁጥርዎን ያክላሉ?"
 
+#: priv/static/index.html
+msgid "Address"
+msgstr "አድራሻ"
+
 #: priv/static/app.js
 msgid "Address (needed)"
 msgstr "አድራሻ (ያስፈልጋል)"
@@ -56,6 +64,10 @@ msgstr "አድራሻ (ያስፈልጋል)"
 #: priv/static/app.js
 msgid "Address (optional)"
 msgstr "አድራሻ (አማራጭ)"
+
+#: priv/static/app.js
+msgid "Address: too long — at most {n}"
+msgstr "አድራሻ: በጣም ረጅም ነው — ቢበዛ {n}"
 
 #: priv/static/app.js
 msgid "Already added"
@@ -85,11 +97,11 @@ msgstr "ለመጀመሪያ ጊዜ አቅጣጫ ሲከፍቱ ይጠየቃል"
 msgid "At least {min} characters"
 msgstr "ቢያንስ {min} ቁምፊዎች"
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Back"
 msgstr "ወደኋላ"
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Back to the request"
 msgstr "ወደ ጥያቄው ይመለሱ"
 
@@ -164,6 +176,22 @@ msgstr "ከHood Ride ጋር መገናኘት አልተቻለም — እንደገ�
 #: priv/static/app.js
 msgid "Can't reach Hood Ride — try again"
 msgstr "ከHood Ride ጋር መገናኘት አልተቻለም — እንደገና ይሞክሩ"
+
+#: priv/static/app.js
+msgid "Can't remove it on this phone"
+msgstr "በዚህ ስልክ ላይ ማስወገድ አይቻልም"
+
+#: priv/static/app.js
+msgid "Can't save changes on this phone"
+msgstr "በዚህ ስልክ ላይ ለውጦችን ማስቀመጥ አይቻልም"
+
+#: priv/static/app.js
+msgid "Can't save more on this phone"
+msgstr "በዚህ ስልክ ላይ ተጨማሪ ማስቀመጥ አይቻልም"
+
+#: priv/static/app.js
+msgid "Can't save on this phone"
+msgstr "በዚህ ስልክ ላይ ማስቀመጥ አይቻልም"
 
 #: priv/static/index.html
 msgid "Cancel"
@@ -311,7 +339,7 @@ msgstr "አካውንትዎን መሰረዝ አልተቻለም። ዘግተው �
 
 #: priv/static/app.js
 msgid "Couldn't end the chat — try again"
-msgstr "ቻቱን መጨረስ አልተቻለም — እንደገና ይሞክሩ"
+msgstr "ውይይቱን መጨረስ አልተቻለም — እንደገና ይሞክሩ"
 
 #: lib/hoodride_web/controllers/page_controller.ex
 msgid "Couldn't load Hood Ride — check your connection"
@@ -407,6 +435,10 @@ msgid "Destination"
 msgstr "መድረሻ"
 
 #: priv/static/app.js
+msgid "Destination: too long — at most {n}"
+msgstr "መድረሻ: በጣም ረጅም ነው — ቢበዛ {n}"
+
+#: priv/static/app.js
 msgid "Draft"
 msgstr "ረቂቅ"
 
@@ -422,9 +454,13 @@ msgstr "ሹፌር"
 msgid "Driver can't take this one — try another"
 msgstr "ሹፌሩ ይህን መውሰድ አይችሉም — ሌላ ይሞክሩ"
 
+#: priv/static/app.js
+msgid "Edit"
+msgstr "አርትዕ"
+
 #: priv/static/app.js, priv/static/index.html
 msgid "End chat"
-msgstr "ቻቱን ጨርስ"
+msgstr "ውይይቱን ጨርስ"
 
 #: priv/static/app.js, priv/static/index.html
 msgid "End ride"
@@ -457,6 +493,10 @@ msgstr "ከመስመር ይውጡ"
 #: priv/static/app.js, priv/static/index.html
 msgid "GO ONLINE"
 msgstr "መስመር ላይ ይሁኑ"
+
+#: priv/static/app.js
+msgid "Give it a name"
+msgstr "ስም ይስጡት"
 
 #: priv/static/app.js
 msgid "Give this driver a minute before asking again"
@@ -501,6 +541,10 @@ msgid "Green"
 msgstr "አረንጓዴ"
 
 #: priv/static/app.js
+msgid "Home"
+msgstr "ቤት"
+
+#: priv/static/app.js
 msgid "Hood Ride is busy — trying again…"
 msgstr "Hood Ride ሥራ በዝቶበታል — እንደገና በመሞከር ላይ…"
 
@@ -529,10 +573,14 @@ msgid "I'm here"
 msgstr "ደርሻለሁ"
 
 #: priv/static/app.js
+msgid "In the demo: on this page only"
+msgstr "በማሳያው፦ በዚህ ገጽ ላይ ብቻ"
+
+#: priv/static/app.js
 msgid "Just the name — share links, handles and numbers in chat"
 msgstr "ስሙን ብቻ — አገናኞችን፣ መለያዎችን እና ቁጥሮችን በውይይት ያጋሩ"
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Kept on this phone until you sign out"
 msgstr "እስኪወጡ ድረስ በዚህ ስልክ ላይ ይቀመጣል"
 
@@ -617,6 +665,10 @@ msgid "My phone number"
 msgstr "የእኔ ስልክ ቁጥር"
 
 #: priv/static/index.html
+msgid "Name"
+msgstr "ስም"
+
+#: priv/static/index.html
 msgid "Navigate"
 msgstr "አቅጣጫ"
 
@@ -636,7 +688,7 @@ msgstr "ጎረቤት"
 msgid "Neighbors giving neighbors rides. See cars and people who need a ride nearby, message each other, and ride together."
 msgstr "ጎረቤቶች ለጎረቤቶች ጉዞ ይሰጣሉ። በአቅራቢያዎ ያሉ መኪኖችን እና ጉዞ የሚፈልጉ ሰዎችን ይመልከቱ፣ መልእክት ይለዋወጡ፣ አብረው ይጓዙ።"
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Never shown on your card. Kept on this phone until you sign out."
 msgstr "በካርድዎ ላይ በጭራሽ አይታይም። እስኪወጡ ድረስ በዚህ ስልክ ላይ ይቀመጣል።"
 
@@ -651,6 +703,10 @@ msgstr "ምንም ቋንቋ አልተገኘም"
 #: priv/static/app.js
 msgid "No phone number"
 msgstr "ስልክ ቁጥር የለም"
+
+#: priv/static/app.js
+msgid "No places yet"
+msgstr "እስካሁን ቦታ የለም"
 
 #: priv/static/app.js
 msgid "No ride requests waiting"
@@ -675,6 +731,10 @@ msgstr "አይገኝም"
 #: priv/static/index.html
 msgid "Note (optional)"
 msgstr "ማስታወሻ (አማራጭ)"
+
+#: priv/static/app.js
+msgid "Note: too long — at most {n}"
+msgstr "ማስታወሻ: በጣም ረጅም ነው — ቢበዛ {n}"
 
 #: priv/static/index.html
 msgid "Open directions in"
@@ -723,6 +783,10 @@ msgstr "{name}ን ለመውሰድ በመሄድ ላይ · {seen} · ለአቅጣ�
 msgid "Pickup"
 msgstr "የመሳፈሪያ ቦታ"
 
+#: priv/static/app.js
+msgid "Pickup: too long — at most {n}"
+msgstr "የመሳፈሪያ ቦታ: በጣም ረጅም ነው — ቢበዛ {n}"
+
 #: priv/static/index.html
 msgid "Please read and agree to our {terms} and {privacy}."
 msgstr "እባክዎ {terms} እና {privacy} አንብበው ይስማሙ።"
@@ -762,6 +826,10 @@ msgstr "ቀይ"
 #: priv/static/index.html
 msgid "Refresh from Google"
 msgstr "ከGoogle ያድሱ"
+
+#: priv/static/index.html
+msgid "Remove"
+msgstr "አስወግድ"
 
 #: priv/static/index.html
 msgid "Remove my number"
@@ -862,6 +930,14 @@ msgstr "ያስቀምጡ"
 #: priv/static/app.js
 msgid "Save & go online"
 msgstr "ያስቀምጡና መስመር ላይ ይሁኑ"
+
+#: priv/static/app.js, priv/static/index.html
+msgid "Saved on this phone until you sign out"
+msgstr "እስኪወጡ ድረስ በዚህ ስልክ ላይ ይቀመጣል"
+
+#: priv/static/index.html
+msgid "Saved places"
+msgstr "የተቀመጡ ቦታዎች"
 
 #: priv/static/index.html
 msgid "Scan this with your phone's camera to open it."
@@ -997,10 +1073,6 @@ msgstr "ይህ ሊቀለበስ አይችልም። አካውንትዎ ይሰረ�
 msgid "This page doesn't exist."
 msgstr "ይህ ገጽ የለም።"
 
-#: priv/static/app.js
-msgid "Too long — at most {n}"
-msgstr "በጣም ረጅም ነው — ቢበዛ {n}"
-
 #: priv/static/app.js, priv/static/chatlist.js
 msgid "Too long — shorten your message to send"
 msgstr "መልእክቱ በጣም ረጅም ነው — ለመላክ መልእክትዎን ያሳጥሩ"
@@ -1021,13 +1093,17 @@ msgstr "ጉዞዎች"
 msgid "Try again"
 msgstr "እንደገና ይሞክሩ"
 
+#: priv/static/app.js
+msgid "Type an address or pin it on the map"
+msgstr "አድራሻ ይተይቡ ወይም በካርታው ላይ ምልክት ያድርጉ"
+
 #: priv/static/index.html
 msgid "Type one, then tap + Add"
 msgstr "አንዱን ይጻፉ፣ ከዚያ + ያክሉ የሚለውን ይንኩ"
 
 #: priv/static/app.js
 msgid "Type where you're going"
-msgstr "የሚሄዱበትን ይጻፉ"
+msgstr "መድረሻዎን ይጻፉ"
 
 #: priv/static/index.html
 msgid "Type {word} to confirm"
@@ -1045,13 +1121,13 @@ msgstr "እገዳ አንሳ"
 msgid "Unblock {name}?"
 msgstr "የ{name}ን እገዳ ይነሳ?"
 
+#: priv/static/app.js, priv/static/index.html
+msgid "Up to 10 places — remove one to add another"
+msgstr "እስከ 10 ቦታዎች — ሌላ ለማከል አንዱን ያስወግዱ"
+
 #: priv/static/app.js
 msgid "Update available — tap to reload"
 msgstr "አዲስ ዝማኔ አለ — ዳግም ለመጫን ይንኩ"
-
-#: priv/static/index.html
-msgid "Use current location"
-msgstr "የአሁኑን አካባቢ ተጠቀም"
 
 #: priv/static/app.js
 msgid "Use here"
@@ -1066,6 +1142,14 @@ msgstr "ነጭ"
 msgctxt "car color, describing a car"
 msgid "White"
 msgstr "ነጭ"
+
+#: priv/static/index.html
+msgid "Without an address, this place can only be a pickup."
+msgstr "አድራሻ ከሌለው ይህ ቦታ የመሳፈሪያ ቦታ ብቻ ሊሆን ይችላል።"
+
+#: priv/static/app.js
+msgid "Work"
+msgstr "ሥራ"
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -1114,8 +1198,8 @@ msgid "You'll be able to see and message each other again."
 msgstr "እንደገና እርስ በርሳችሁ መተያየትና መልዕክት መላላክ ትችላላችሁ።"
 
 #: priv/static/index.html
-msgid "You'll be taken off the map, and your chats and trips on this phone will be removed."
-msgstr "ከካርታው ይወገዳሉ፣ እና በዚህ ስልክ ላይ ያሉ ውይይቶችዎ እና ጉዞዎችዎ ይሰረዛሉ።"
+msgid "You'll be taken off the map, and your chats, trips, saved places and phone number on this phone will be removed."
+msgstr "ከካርታው ይወገዳሉ፣ እና በዚህ ስልክ ላይ ያሉ ውይይቶችዎ፣ ጉዞዎችዎ፣ የተቀመጡ ቦታዎችዎ እና ስልክ ቁጥርዎ ይሰረዛሉ።"
 
 #: priv/static/rehydrate.js
 msgid "You're no longer online — tap GO ONLINE to drive again"
@@ -1147,7 +1231,7 @@ msgstr "ብዙ አዳዲስ ውይይቶችን ጀምረዋል — ቆየት ብ
 
 #: priv/static/app.js
 msgid "You've started too many chats — end one of them first"
-msgstr "በጣም ብዙ ቻቶች ጀምረዋል — መጀመሪያ ከእነሱ አንዱን ይጨርሱ"
+msgstr "በጣም ብዙ ውይይቶች ጀምረዋል — መጀመሪያ ከእነሱ አንዱን ይጨርሱ"
 
 #: lib/hoodride_web/controllers/page_controller.ex
 msgid "Your browser is too old for Hood Ride — update it to continue"
@@ -1249,7 +1333,11 @@ msgstr "አምራች"
 msgid "model"
 msgstr "ሞዴል"
 
-#: priv/static/distance.js
+#: priv/static/app.js
+msgid "near the pickup"
+msgstr "ከመሳፈሪያ ቦታው አቅራቢያ"
+
+#: priv/static/app.js, priv/static/distance.js
 msgid "nearby"
 msgstr "በአቅራቢያ"
 
@@ -1409,6 +1497,10 @@ msgstr[1] "{count} በልጧል — ለመላክ መልእክትዎን ያሳጥ
 msgid "{distance} away"
 msgstr "{distance} ርቀት ላይ"
 
+#: priv/static/app.js
+msgid "{distance} from the pickup"
+msgstr "ከመሳፈሪያ ቦታው {distance}"
+
 #: priv/static/car.js
 msgctxt "car description, no color"
 msgid "{make} {model}"
@@ -1420,7 +1512,7 @@ msgstr "ቢበዛ {max}"
 
 #: priv/static/browse.js
 msgid "{name} ended the chat"
-msgstr "{name} ቻቱን ጨርሰዋል"
+msgstr "{name} ውይይቱን ጨርሰዋል"
 
 #: priv/static/app.js
 msgid "{name} has arrived"
@@ -1452,7 +1544,7 @@ msgstr "{name} በእይታ ውስጥ የሉም — ያጉሉና መኪናቸው
 
 #: priv/static/app.js
 msgid "{name} wants a ride"
-msgstr "{name} መጓዝ ይፈልጋል"
+msgstr "{name} ጉዞ ይፈልጋል"
 
 #: priv/static/app.js
 msgid "{name}'s gone offline — try another driver"
@@ -1598,6 +1690,10 @@ msgstr "📍 የአሁኑ አካባቢ — ቀይር"
 msgid "📍 Finding your location…"
 msgstr "📍 አካባቢዎን በመፈለግ ላይ…"
 
+#: priv/static/app.js
+msgid "📍 Hood Ride can't get your location — allow it or turn it on, or tap 📍 and pick your pickup on the map"
+msgstr "📍 Hood Ride አካባቢዎን ማግኘት አልቻለም — ይፍቀዱት ወይም ያብሩት፣ ወይም 📍 ይንኩ እና የመሳፈሪያ ቦታዎን በካርታው ላይ ይምረጡ"
+
 #: priv/static/sendfilter.js
 msgid "📍 Hood Ride can't get your location — {why}: {device}. Still not working? Allow Hood Ride: {steps}"
 msgstr "📍 Hood Ride አካባቢዎን ማግኘት አልቻለም — {why}፦ {device}። አሁንም አይሰራም? Hood Rideን ይፍቀዱ፦ {steps}"
@@ -1623,8 +1719,16 @@ msgid "📍 Move pin"
 msgstr "📍 ምልክቱን ያንቀሳቅሱ"
 
 #: priv/static/app.js
+msgid "📍 Move the map to put the pin on this place"
+msgstr "📍 ምልክቱ በዚህ ቦታ ላይ እንዲሆን ካርታውን ያንቀሳቅሱ"
+
+#: priv/static/app.js
 msgid "📍 Move the map to put the pin on your pickup"
-msgstr "📍 ምልክቱ መነሻዎ ላይ እንዲሆን ካርታውን ያንቀሳቅሱ"
+msgstr "📍 ምልክቱ የመሳፈሪያ ቦታዎ ላይ እንዲሆን ካርታውን ያንቀሳቅሱ"
+
+#: priv/static/app.js
+msgid "📍 Picked on the map"
+msgstr "📍 በካርታው ላይ ተመርጧል"
 
 #: priv/static/app.js
 msgid "📍 Picked on the map — change"
@@ -1632,7 +1736,7 @@ msgstr "📍 በካርታው ላይ ተመርጧል — ቀይር"
 
 #: priv/static/app.js
 msgid "📍 Pin it on the map"
-msgstr "📍 በካርታው ላይ ይምረጡ"
+msgstr "📍 በካርታው ላይ ምልክት ያድርጉ"
 
 #: priv/static/app.js
 msgid "📍 Pin removed — your driver will come to you"
@@ -1640,11 +1744,15 @@ msgstr "📍 ምልክቱ ተወግዷል — ሹፌርዎ ወደ እርስዎ �
 
 #: priv/static/app.js
 msgid "📍 Pinned place · {when}"
-msgstr "📍 የተሰካ ቦታ · {when}"
+msgstr "📍 ምልክት የተደረገበት ቦታ · {when}"
 
 #: priv/static/app.js
 msgid "📍 Set pickup here"
-msgstr "📍 መነሻውን እዚህ ያድርጉ"
+msgstr "📍 የመሳፈሪያ ቦታውን እዚህ ያድርጉ"
+
+#: priv/static/app.js
+msgid "📍 Set the pin here"
+msgstr "📍 ምልክቱን እዚህ ያድርጉ"
 
 #: priv/static/locator.js
 msgid "📍 Share your location"

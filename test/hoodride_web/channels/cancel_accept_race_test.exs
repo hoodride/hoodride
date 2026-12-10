@@ -118,6 +118,158 @@ defmodule HoodrideWeb.CancelAcceptRaceTest do
       assert is_binary(Hoodride.Rides.ride_id_of_user(rider.id))
     end
 
+    # (round SL review, 2026-12-09) End chat checked "ride partners?" once,
+    # BEFORE an Accept at work had started the ride: the chat of the two
+    # new ride partners was deleted as the ride began. Now it waits for the
+    # Accept, as Cancel does, then sees the ride
+    test "End chat landing inside the Accept: the ride starts, the chat stays",
+         %{rider: rider, driver: driver} do
+      {rchan, dchan} = requested(rider, driver)
+      # (a chat the server has: a message went)
+      ref = push(rchan, "send_msg", %{"to" => driver.id, "text" => "at the corner"})
+      assert_reply ref, :ok
+      assert Hoodride.Chat.exists?(rider.id, driver.id)
+      pause_accept()
+      accept = push(dchan, "accept_request", %{"rider_id" => rider.id})
+      assert_receive {:paused, acceptor}, 2_000
+      ending = push(rchan, "end_chat", %{"peer" => driver.id})
+      refute_reply ending, _, _, 200
+      send(acceptor, :go)
+      assert_reply accept, :ok
+      assert_reply ending, :error, %{reason: "in_ride"}, 2_000
+      assert is_binary(Hoodride.Rides.ride_id_of_user(rider.id))
+      assert Hoodride.Chat.exists?(rider.id, driver.id), "the ride partners' chat was deleted"
+    end
+
+    # (round SM review) an Accept BEGINNING just after End chat's look — it
+    # took the request End chat then found gone: "ended" said, then the ride
+    # started. Whatever the order, never both: End chat says ended only if
+    # no ride starts
+    test "an Accept beginning right after End chat's look: never 'ended' and then a ride",
+         %{rider: rider, driver: driver} do
+      # (End chat's own wait well under this test's: its answer always read)
+      Application.put_env(:hoodride, :accept_wait_ms, 300)
+      on_exit(fn -> Application.delete_env(:hoodride, :accept_wait_ms) end)
+      {rchan, dchan} = requested(rider, driver)
+      ref = push(rchan, "send_msg", %{"to" => driver.id, "text" => "at the corner"})
+      assert_reply ref, :ok
+      me = self()
+
+      Application.put_env(:hoodride, :requests_hook, fn
+        :settled ->
+          if Process.get(:paused_once) != true do
+            Process.put(:paused_once, true)
+            send(me, {:settled, self()})
+            receive do: (:go -> :ok)
+          end
+
+          nil
+
+        :taken ->
+          send(me, {:paused, self()})
+          receive do: (:go -> :ok)
+          nil
+
+        _ ->
+          nil
+      end)
+
+      ending = push(rchan, "end_chat", %{"peer" => driver.id})
+      assert_receive {:settled, ender}, 2_000
+      accept = push(dchan, "accept_request", %{"rider_id" => rider.id})
+      # (the Accept takes the request and pauses — if it can still find it)
+      acceptor =
+        receive do
+          {:paused, pid} -> pid
+        after
+          500 -> nil
+        end
+
+      send(ender, :go)
+      reply = receive do: (%Phoenix.Socket.Reply{ref: ^ending} = r -> r), after: (3_000 -> :none)
+      assert reply != :none, "End chat never answered"
+      if acceptor, do: send(acceptor, :go)
+      assert_reply accept, _, _, 2_000
+      ride = Hoodride.Rides.ride_id_of_user(rider.id)
+
+      refute match?(%{status: :ok}, reply) and is_binary(ride),
+             "End chat said ended, then the ride started: #{inspect(reply)}"
+    end
+
+    # (round SN review) the Accept had TAKEN the request when End chat came
+    # (nothing to end then), and the ride couldn't start: the request put
+    # back — the chat ended, the request still waiting with no chat. Ended
+    # chat: no request between them left
+    test "End chat during an Accept whose ride can't start: no request left behind",
+         %{rider: rider, driver: driver} do
+      {rchan, dchan} = requested(rider, driver)
+      ref = push(rchan, "send_msg", %{"to" => driver.id, "text" => "at the corner"})
+      assert_reply ref, :ok
+      pause_accept({:error, :failed})
+      accept = push(dchan, "accept_request", %{"rider_id" => rider.id})
+      assert_receive {:paused, acceptor}, 2_000
+      ending = push(rchan, "end_chat", %{"peer" => driver.id})
+      refute_reply ending, _, _, 200
+      send(acceptor, :go)
+      assert_reply accept, :error, _
+      assert_reply ending, :ok, _, 2_000
+      refute Hoodride.Chat.exists?(rider.id, driver.id)
+
+      assert :ets.lookup(:ride_requests, rider.id) == [],
+             "the chat ended, her request still waiting"
+    end
+
+    # (round SN review) End chat with someone else waits for nothing: an
+    # Accept between HER and ANOTHER driver isn't theirs
+    test "End chat with D while driver C's Accept of her request is at work: no wait",
+         %{rider: rider, driver: driver} do
+      {:ok, dee} =
+        Hoodride.Accounts.upsert_oauth_user(%{
+          provider: "dev",
+          provider_id: "car-dee",
+          name: "CarDee"
+        })
+
+      {rchan, dchan} = requested(rider, driver)
+      # (a chat with Dee the server has — written directly: she never saw
+      # Dee on the map, so the app's send would be a cold contact)
+      {:ok, _} =
+        Hoodride.Chat.send_message(
+          %{id: rider.id, name: rider.name, photo: nil},
+          dee.id,
+          "hi Dee"
+        )
+
+      assert Hoodride.Chat.exists?(rider.id, dee.id)
+      pause_accept()
+      accept = push(dchan, "accept_request", %{"rider_id" => rider.id})
+      assert_receive {:paused, acceptor}, 2_000
+      ending = push(rchan, "end_chat", %{"peer" => dee.id})
+      assert_reply ending, :ok, _, 500
+      send(acceptor, :go)
+      assert_reply accept, :ok
+    end
+
+    # …and an Accept still at work when End chat's wait runs out: not
+    # ended ("busy" — the app says "Couldn't end the chat"); the ride then
+    # starts with its chat
+    test "End chat while an Accept outlasts the wait: 'busy', the chat stays",
+         %{rider: rider, driver: driver} do
+      Application.put_env(:hoodride, :accept_wait_ms, 100)
+      on_exit(fn -> Application.delete_env(:hoodride, :accept_wait_ms) end)
+      {rchan, dchan} = requested(rider, driver)
+      ref = push(rchan, "send_msg", %{"to" => driver.id, "text" => "at the corner"})
+      assert_reply ref, :ok
+      pause_accept()
+      accept = push(dchan, "accept_request", %{"rider_id" => rider.id})
+      assert_receive {:paused, acceptor}, 2_000
+      ending = push(rchan, "end_chat", %{"peer" => driver.id})
+      assert_reply ending, :error, %{reason: "busy"}, 2_000
+      send(acceptor, :go)
+      assert_reply accept, :ok
+      assert Hoodride.Chat.exists?(rider.id, driver.id)
+    end
+
     test "the ride then can't start (put back): the Cancel cancels it — never lost",
          %{rider: rider, driver: driver} do
       {rchan, dchan} = requested(rider, driver)

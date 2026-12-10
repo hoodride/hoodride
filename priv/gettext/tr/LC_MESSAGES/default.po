@@ -29,9 +29,13 @@ msgstr "{name} adlı kişinin yolculuğu kabul ediliyor…"
 msgid "Accepting…"
 msgstr "Kabul ediliyor…"
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Add"
 msgstr "Ekle"
+
+#: priv/static/app.js, priv/static/index.html
+msgid "Add a place"
+msgstr "Yer ekle"
 
 #: priv/static/app.js
 msgid "Add at least one"
@@ -49,6 +53,10 @@ msgstr "Aracını ekle"
 msgid "Add your phone number?"
 msgstr "Telefon numaranı eklemek ister misin?"
 
+#: priv/static/index.html
+msgid "Address"
+msgstr "Adres"
+
 #: priv/static/app.js
 msgid "Address (needed)"
 msgstr "Adres (gerekli)"
@@ -56,6 +64,10 @@ msgstr "Adres (gerekli)"
 #: priv/static/app.js
 msgid "Address (optional)"
 msgstr "Adres (isteğe bağlı)"
+
+#: priv/static/app.js
+msgid "Address: too long — at most {n}"
+msgstr "Adres: çok uzun — en fazla {n}"
 
 #: priv/static/app.js
 msgid "Already added"
@@ -85,11 +97,11 @@ msgstr "İlk kez yol tarifi aldığında sorulur"
 msgid "At least {min} characters"
 msgstr "En az {min} karakter"
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Back"
 msgstr "Geri"
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Back to the request"
 msgstr "İsteğe dön"
 
@@ -164,6 +176,22 @@ msgstr "Hood Ride'a bağlanılamıyor. Yeniden deneniyor…"
 #: priv/static/app.js
 msgid "Can't reach Hood Ride — try again"
 msgstr "Hood Ride'a bağlanılamıyor. Tekrar dene"
+
+#: priv/static/app.js
+msgid "Can't remove it on this phone"
+msgstr "Bu telefondan kaldırılamıyor"
+
+#: priv/static/app.js
+msgid "Can't save changes on this phone"
+msgstr "Değişiklikler bu telefona kaydedilemiyor"
+
+#: priv/static/app.js
+msgid "Can't save more on this phone"
+msgstr "Bu telefona daha fazla kaydedilemiyor"
+
+#: priv/static/app.js
+msgid "Can't save on this phone"
+msgstr "Bu telefona kaydedilemiyor"
 
 #: priv/static/index.html
 msgid "Cancel"
@@ -407,6 +435,10 @@ msgid "Destination"
 msgstr "Varış yeri"
 
 #: priv/static/app.js
+msgid "Destination: too long — at most {n}"
+msgstr "Varış yeri: çok uzun — en fazla {n}"
+
+#: priv/static/app.js
 msgid "Draft"
 msgstr "Taslak"
 
@@ -421,6 +453,10 @@ msgstr "Sürücü"
 #: priv/static/app.js
 msgid "Driver can't take this one — try another"
 msgstr "Sürücü bu yolculuğu alamıyor. Başka birini dene"
+
+#: priv/static/app.js
+msgid "Edit"
+msgstr "Düzenle"
 
 #: priv/static/app.js, priv/static/index.html
 msgid "End chat"
@@ -457,6 +493,10 @@ msgstr "ÇEVRİMDIŞI OL"
 #: priv/static/app.js, priv/static/index.html
 msgid "GO ONLINE"
 msgstr "ÇEVRİMİÇİ OL"
+
+#: priv/static/app.js
+msgid "Give it a name"
+msgstr "Bir ad ver"
 
 #: priv/static/app.js
 msgid "Give this driver a minute before asking again"
@@ -501,6 +541,10 @@ msgid "Green"
 msgstr "yeşil"
 
 #: priv/static/app.js
+msgid "Home"
+msgstr "Ev"
+
+#: priv/static/app.js
 msgid "Hood Ride is busy — trying again…"
 msgstr "Hood Ride şu an yoğun. Yeniden deneniyor…"
 
@@ -529,10 +573,14 @@ msgid "I'm here"
 msgstr "Geldim"
 
 #: priv/static/app.js
+msgid "In the demo: on this page only"
+msgstr "Demoda: yalnızca bu sayfada"
+
+#: priv/static/app.js
 msgid "Just the name — share links, handles and numbers in chat"
 msgstr "Yalnızca adı — bağlantıları, kullanıcı adlarını ve numaraları sohbette paylaşın"
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Kept on this phone until you sign out"
 msgstr "Çıkış yapana kadar bu telefonda saklanır"
 
@@ -617,6 +665,10 @@ msgid "My phone number"
 msgstr "Telefon numaram"
 
 #: priv/static/index.html
+msgid "Name"
+msgstr "Ad"
+
+#: priv/static/index.html
 msgid "Navigate"
 msgstr "Yol tarifi"
 
@@ -626,7 +678,7 @@ msgstr "Navigasyon uygulaması"
 
 #: priv/static/index.html
 msgid "Need a ride"
-msgstr "Araç lazım"
+msgstr "Yolculuk lazım"
 
 #: priv/static/app.js
 msgid "Neighbor"
@@ -634,9 +686,9 @@ msgstr "Komşu"
 
 #: priv/static/index.html
 msgid "Neighbors giving neighbors rides. See cars and people who need a ride nearby, message each other, and ride together."
-msgstr "Komşular komşuları götürüyor. Yakındaki araçları ve araç arayan kişileri gör, mesajlaşın ve birlikte yola çıkın."
+msgstr "Komşular komşulara yolculuk sağlıyor. Yakındaki araçları ve yolculuk arayan kişileri gör, mesajlaşın ve birlikte yola çıkın."
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Never shown on your card. Kept on this phone until you sign out."
 msgstr "Kartında asla görünmez. Çıkış yapana kadar bu telefonda saklanır."
 
@@ -651,6 +703,10 @@ msgstr "Dil bulunamadı"
 #: priv/static/app.js
 msgid "No phone number"
 msgstr "Telefon numarası yok"
+
+#: priv/static/app.js
+msgid "No places yet"
+msgstr "Henüz yer yok"
 
 #: priv/static/app.js
 msgid "No ride requests waiting"
@@ -675,6 +731,10 @@ msgstr "Kullanılamıyor"
 #: priv/static/index.html
 msgid "Note (optional)"
 msgstr "Not (isteğe bağlı)"
+
+#: priv/static/app.js
+msgid "Note: too long — at most {n}"
+msgstr "Not: çok uzun — en fazla {n}"
 
 #: priv/static/index.html
 msgid "Open directions in"
@@ -723,6 +783,10 @@ msgstr "Yolcu alınıyor: {name} · {seen} · yol tarifi için 🧭 simgesine do
 msgid "Pickup"
 msgstr "Alınma yeri"
 
+#: priv/static/app.js
+msgid "Pickup: too long — at most {n}"
+msgstr "Alınma yeri: çok uzun — en fazla {n}"
+
 #: priv/static/index.html
 msgid "Please read and agree to our {terms} and {privacy}."
 msgstr "Lütfen {terms} ve {privacy} metinlerimizi okuyup kabul et."
@@ -764,12 +828,16 @@ msgid "Refresh from Google"
 msgstr "Google'dan yenile"
 
 #: priv/static/index.html
+msgid "Remove"
+msgstr "Kaldır"
+
+#: priv/static/index.html
 msgid "Remove my number"
 msgstr "Numaramı kaldır"
 
 #: priv/static/index.html
 msgid "Remove the pin"
-msgstr "İğneyi kaldır"
+msgstr "İşareti kaldır"
 
 #: priv/static/index.html
 msgid "Removing it later stops it being sent on new rides; people you've already ridden with keep it."
@@ -862,6 +930,14 @@ msgstr "Kaydet"
 #: priv/static/app.js
 msgid "Save & go online"
 msgstr "Kaydet ve çevrimiçi ol"
+
+#: priv/static/app.js, priv/static/index.html
+msgid "Saved on this phone until you sign out"
+msgstr "Çıkış yapana kadar bu telefonda saklanır"
+
+#: priv/static/index.html
+msgid "Saved places"
+msgstr "Kayıtlı yerler"
 
 #: priv/static/index.html
 msgid "Scan this with your phone's camera to open it."
@@ -997,10 +1073,6 @@ msgstr "Bu işlem geri alınamaz. Hesabın silinir, haritadan kaldırılırsın,
 msgid "This page doesn't exist."
 msgstr "Bu sayfa mevcut değil."
 
-#: priv/static/app.js
-msgid "Too long — at most {n}"
-msgstr "Çok uzun — en fazla {n}"
-
 #: priv/static/app.js, priv/static/chatlist.js
 msgid "Too long — shorten your message to send"
 msgstr "Mesaj çok uzun: göndermek için mesajını kısalt"
@@ -1020,6 +1092,10 @@ msgstr "Yolculuklar"
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/app.js
 msgid "Try again"
 msgstr "Tekrar dene"
+
+#: priv/static/app.js
+msgid "Type an address or pin it on the map"
+msgstr "Bir adres yaz ya da haritada işaretle"
 
 #: priv/static/index.html
 msgid "Type one, then tap + Add"
@@ -1045,13 +1121,13 @@ msgstr "Engeli kaldır"
 msgid "Unblock {name}?"
 msgstr "{name} kişisinin engeli kaldırılsın mı?"
 
+#: priv/static/app.js, priv/static/index.html
+msgid "Up to 10 places — remove one to add another"
+msgstr "En fazla 10 yer — başka bir yer eklemek için birini kaldır"
+
 #: priv/static/app.js
 msgid "Update available — tap to reload"
 msgstr "Güncelleme var. Yeniden yüklemek için dokun"
-
-#: priv/static/index.html
-msgid "Use current location"
-msgstr "Mevcut konumu kullan"
 
 #: priv/static/app.js
 msgid "Use here"
@@ -1066,6 +1142,14 @@ msgstr "Beyaz"
 msgctxt "car color, describing a car"
 msgid "White"
 msgstr "beyaz"
+
+#: priv/static/index.html
+msgid "Without an address, this place can only be a pickup."
+msgstr "Adres olmadan bu yer yalnızca alınma yeri olabilir."
+
+#: priv/static/app.js
+msgid "Work"
+msgstr "İş"
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -1114,12 +1198,12 @@ msgid "You'll be able to see and message each other again."
 msgstr "Birbirinizi yeniden görebilir ve mesajlaşabilirsiniz."
 
 #: priv/static/index.html
-msgid "You'll be taken off the map, and your chats and trips on this phone will be removed."
-msgstr "Haritadan kaldırılacaksın ve bu telefondaki sohbetlerin ve yolculukların silinecek."
+msgid "You'll be taken off the map, and your chats, trips, saved places and phone number on this phone will be removed."
+msgstr "Haritadan kaldırılacaksın ve bu telefondaki sohbetlerin, yolculukların, kayıtlı yerlerin ve telefon numaran silinecek."
 
 #: priv/static/rehydrate.js
 msgid "You're no longer online — tap GO ONLINE to drive again"
-msgstr "Artık çevrimiçi değilsin. Yeniden sürücü olmak için ÇEVRİMİÇİ OL'a dokun"
+msgstr "Artık çevrimiçi değilsin. Yeniden sürüşe başlamak için ÇEVRİMİÇİ OL'a dokun"
 
 #: priv/static/app.js
 msgid "You've arrived · picking up {name}"
@@ -1175,7 +1259,7 @@ msgstr "Yolcun"
 
 #: priv/static/rehydrate.js
 msgid "Your ✋ ended — tap ✋ again if you still need a ride"
-msgstr "✋ işaretin sona erdi. Hâlâ araç lazımsa ✋ simgesine tekrar dokun"
+msgstr "✋ işaretin sona erdi. Hâlâ yolculuk lazımsa ✋ simgesine tekrar dokun"
 
 #: priv/static/app.js
 msgid "Zoom in to see who's around"
@@ -1249,7 +1333,11 @@ msgstr "marka"
 msgid "model"
 msgstr "model"
 
-#: priv/static/distance.js
+#: priv/static/app.js
+msgid "near the pickup"
+msgstr "alınma yerinin yakınında"
+
+#: priv/static/app.js, priv/static/distance.js
 msgid "nearby"
 msgstr "yakınlarda"
 
@@ -1316,7 +1404,7 @@ msgstr "nerede olduğunu göstermek için"
 
 #: priv/static/app.js
 msgid "to {place}"
-msgstr "{place} yönüne"
+msgstr "Varış: {place}"
 
 #: priv/static/sendfilter.js
 msgid "turn on Location (swipe down › Location)"
@@ -1390,8 +1478,8 @@ msgstr[1] "Burada {count} kişi"
 #: priv/static/app.js
 msgid "{count} person needs a ride here"
 msgid_plural "{count} people need a ride here"
-msgstr[0] "Burada {count} kişi araç arıyor"
-msgstr[1] "Burada {count} kişi araç arıyor"
+msgstr[0] "Burada {count} kişi yolculuk arıyor"
+msgstr[1] "Burada {count} kişi yolculuk arıyor"
 
 #: priv/static/chatlist.js
 msgid "{count} too many"
@@ -1408,6 +1496,10 @@ msgstr[1] "{count} fazla — göndermek için mesajını kısalt"
 #: priv/static/distance.js
 msgid "{distance} away"
 msgstr "{distance} uzakta"
+
+#: priv/static/app.js
+msgid "{distance} from the pickup"
+msgstr "alınma yerine {distance}"
 
 #: priv/static/car.js
 msgctxt "car description, no color"
@@ -1520,19 +1612,19 @@ msgstr "⏳ Çok hızlı gönderiyorsun. Biraz yavaşla"
 
 #: priv/static/app.js
 msgid "✋ Looking for a ride…"
-msgstr "✋ Araç aranıyor…"
+msgstr "✋ Yolculuk aranıyor…"
 
 #: priv/static/app.js
 msgid "✋ Nearby drivers can see you need a ride"
-msgstr "✋ Yakındaki sürücüler araç aradığını görebiliyor"
+msgstr "✋ Yakındaki sürücüler yolculuk aradığını görebiliyor"
 
 #: priv/static/app.js
 msgid "✋ Nearby drivers can see you need a ride · nobody nearby yet"
-msgstr "✋ Yakındaki sürücüler araç aradığını görebiliyor · henüz yakında kimse yok"
+msgstr "✋ Yakındaki sürücüler yolculuk aradığını görebiliyor · henüz yakında kimse yok"
 
 #: priv/static/app.js
 msgid "✋ Need a ride"
-msgstr "✋ Araç lazım"
+msgstr "✋ Yolculuk lazım"
 
 #: priv/static/app.js
 msgid "✋ Ride"
@@ -1540,11 +1632,11 @@ msgstr "✋ Yolcu ol"
 
 #: priv/static/app.js
 msgid "✋ Someone nearby needs a ride"
-msgstr "✋ Yakınlarda biri araç arıyor"
+msgstr "✋ Yakınlarda biri yolculuk arıyor"
 
 #: priv/static/app.js
 msgid "✋ needs a ride"
-msgstr "✋ araç arıyor"
+msgstr "✋ yolculuk arıyor"
 
 #: priv/static/distance.js
 msgid "🏁 About {distance} to the destination"
@@ -1552,7 +1644,7 @@ msgstr "🏁 Varış yerine yaklaşık {distance}"
 
 #: priv/static/app.js
 msgid "🏁 Move the map to put the pin where you're going"
-msgstr "🏁 İğne gideceğin yerde olsun diye haritayı kaydır"
+msgstr "🏁 İşaret gideceğin yerde olsun diye haritayı kaydır"
 
 #: priv/static/app.js
 msgid "🏁 Pick on the map"
@@ -1564,7 +1656,7 @@ msgstr "🏁 Haritada seçildi — değiştir"
 
 #: priv/static/app.js
 msgid "🏁 Set destination here"
-msgstr "🏁 Varış noktası burası"
+msgstr "🏁 Varış yeri burası"
 
 #: priv/static/distance.js
 msgid "🏁 The destination is close by"
@@ -1598,6 +1690,10 @@ msgstr "📍 Mevcut konum — değiştir"
 msgid "📍 Finding your location…"
 msgstr "📍 Konumun bulunuyor…"
 
+#: priv/static/app.js
+msgid "📍 Hood Ride can't get your location — allow it or turn it on, or tap 📍 and pick your pickup on the map"
+msgstr "📍 Hood Ride konumunu alamıyor — izin ver ya da konumu aç ya da 📍'ya dokunup alınma yerini haritada seç"
+
 #: priv/static/sendfilter.js
 msgid "📍 Hood Ride can't get your location — {why}: {device}. Still not working? Allow Hood Ride: {steps}"
 msgstr "📍 Hood Ride konumunu alamıyor — {why} {device}. Hâlâ çalışmıyor mu? Hood Ride'a izin ver: {steps}"
@@ -1623,8 +1719,16 @@ msgid "📍 Move pin"
 msgstr "📍 İşareti taşı"
 
 #: priv/static/app.js
+msgid "📍 Move the map to put the pin on this place"
+msgstr "📍 İşaret bu yerde olsun diye haritayı kaydır"
+
+#: priv/static/app.js
 msgid "📍 Move the map to put the pin on your pickup"
-msgstr "📍 İğne alınacağın yerde olsun diye haritayı kaydır"
+msgstr "📍 İşaret alınma yerinde olsun diye haritayı kaydır"
+
+#: priv/static/app.js
+msgid "📍 Picked on the map"
+msgstr "📍 Haritada seçildi"
 
 #: priv/static/app.js
 msgid "📍 Picked on the map — change"
@@ -1632,7 +1736,7 @@ msgstr "📍 Haritada seçildi — değiştir"
 
 #: priv/static/app.js
 msgid "📍 Pin it on the map"
-msgstr "📍 Haritada seç"
+msgstr "📍 Haritada işaretle"
 
 #: priv/static/app.js
 msgid "📍 Pin removed — your driver will come to you"
@@ -1644,7 +1748,11 @@ msgstr "📍 İşaretli yer · {when}"
 
 #: priv/static/app.js
 msgid "📍 Set pickup here"
-msgstr "📍 Alış noktası burası"
+msgstr "📍 Alınma yeri burası"
+
+#: priv/static/app.js
+msgid "📍 Set the pin here"
+msgstr "📍 İşaret burada"
 
 #: priv/static/locator.js
 msgid "📍 Share your location"

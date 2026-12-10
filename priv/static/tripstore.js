@@ -18,6 +18,23 @@
   else root.HoodTripStore = factory();
 })(typeof self !== "undefined" ? self : this, function () {
   const TRIPS = "hoodride_trips_";
+  // saved places (owner, 2026-12-08): Home, Work and your own, up to 10
+  const PLACES = "hoodride_places_";
+  const PLACES_MAX = 10;
+  const PLACE_NAME_MAX = 40;
+  // at most n UTF-16 units, never through a character — an emoji cut in
+  // half showed as a broken symbol (round SE review): whole graphemes where
+  // the browser can tell them, whole code points otherwise
+  function cut(str, n) {
+    if (str.length <= n) return str;
+    let out = "";
+    const parts = typeof Intl !== "undefined" && Intl.Segmenter ? Array.from(new Intl.Segmenter().segment(str), (x) => x.segment) : Array.from(str);
+    for (const part of parts) {
+      if (out.length + part.length > n) break;
+      out += part;
+    }
+    return out;
+  }
   const PHONE = "hoodride_myphone_";
   // a driver asked for their number once (Add or Skip), per account
   const ASKED = "hoodride_phoneasked_";
@@ -133,7 +150,7 @@
   // Nothing in it (no words, no point): none
   function tidyPlace(p) {
     if (!p || typeof p !== "object") return null;
-    const text = typeof p.text === "string" ? p.text.slice(0, 200) : "";
+    const text = typeof p.text === "string" ? cut(p.text, 200) : "";
     const ok = Number.isFinite(p.lat) && Number.isFinite(p.lng) && Math.abs(p.lat) <= 90 && Math.abs(p.lng) <= 180;
     const lat = ok ? p.lat : null;
     const lng = ok ? p.lng : null;
@@ -258,11 +275,76 @@
   function drop(storage, userId) {
     if (!storage) return;
     try {
-      [TRIPS, PHONE, ASKED].flatMap((prefix) => keysWith(storage, prefix, userId)).forEach((k) => storage.removeItem(k));
+      [TRIPS, PHONE, ASKED, PLACES].flatMap((prefix) => keysWith(storage, prefix, userId)).forEach((k) => storage.removeItem(k));
     } catch (_) {}
   }
 
-  // sign-out, account deletion: this account's trips and number
+  // ---------- saved places (owner, 2026-12-08) ----------
+  // Home, Work and your own — up to 10 in all — on this phone only, per
+  // account, gone at sign-out with the trips (drop). A place: its kind
+  // ("home" | "work" | "own"), its name (your own's only), the address as
+  // typed, a pin if picked (tidyPlace). Home and Work first, then your own
+  // in the order saved. The driver is never sent the name: a place used in
+  // a request goes as its words and pin only (app.js)
+  const KINDS = ["home", "work", "own"];
+
+  function tidySaved(x) {
+    if (!x || typeof x !== "object" || !KINDS.includes(x.kind) || typeof x.id !== "string" || !x.id) return null;
+    const place = tidyPlace(x);
+    if (!place) return null;
+    const name = x.kind === "own" && typeof x.name === "string" ? cut(x.name.trim(), PLACE_NAME_MAX) : "";
+    if (x.kind === "own" && !name) return null;
+    return { id: x.id.slice(0, 40), kind: x.kind, name, ...place, at: Number.isFinite(x.at) ? x.at : 0 };
+  }
+
+  function readPlaces(storage, userId) {
+    if (!storage || userId == null) return [];
+    try {
+      const v = JSON.parse(storage.getItem(PLACES + userId) || "[]");
+      if (!Array.isArray(v)) return [];
+      const seen = new Set();
+      const out = v.map(tidySaved).filter((p) => p && !seen.has(p.id) && seen.add(p.id));
+      // (one Home, one Work: the newest kept)
+      const one = (kind) => out.filter((p) => p.kind === kind).sort((a, b) => b.at - a.at).slice(0, 1);
+      const own = out.filter((p) => p.kind === "own").sort((a, b) => a.at - b.at);
+      return [...one("home"), ...one("work"), ...own].slice(0, PLACES_MAX);
+    } catch (_) {
+      return [];
+    }
+  }
+
+  function writePlaces(storage, userId, places) {
+    try {
+      if (!places.length) storage.removeItem(PLACES + userId);
+      else storage.setItem(PLACES + userId, JSON.stringify(places));
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  // → { ok: true, place } | { ok: false, error: "empty" | "name" | "full" | "storage" }
+  // Home or Work replaces the one before; your own by its id, else new
+  function savePlace(storage, userId, p, now = Date.now()) {
+    if (!storage || userId == null || !p || !KINDS.includes(p.kind)) return { ok: false, error: "storage" };
+    if (!tidyPlace(p)) return { ok: false, error: "empty" };
+    if (p.kind === "own" && !(typeof p.name === "string" && p.name.trim())) return { ok: false, error: "name" };
+    const places = readPlaces(storage, userId);
+    const same = places.find((x) => (p.id && x.id === p.id) || (p.kind !== "own" && x.kind === p.kind));
+    if (!same && places.length >= PLACES_MAX) return { ok: false, error: "full" };
+    const id = same ? same.id : p.kind === "own" ? "p" + now.toString(36) + Math.random().toString(36).slice(2, 8) : p.kind;
+    const place = tidySaved({ ...p, id, at: same ? same.at : now });
+    if (!place) return { ok: false, error: "empty" };
+    const next = same ? places.map((x) => (x === same ? place : x)) : [...places, place];
+    return writePlaces(storage, userId, next) ? { ok: true, place } : { ok: false, error: "storage" };
+  }
+
+  function removePlace(storage, userId, id) {
+    if (!storage || userId == null) return false;
+    return writePlaces(storage, userId, readPlaces(storage, userId).filter((p) => p.id !== id));
+  }
+
+  // sign-out, account deletion: this account's trips, number and saved places
   function forgetAccount(storage, userId) {
     if (userId == null) return;
     drop(storage, userId);
@@ -273,5 +355,5 @@
     drop(storage, null);
   }
 
-  return { MAX, cleanPhone, telHref, readPhone, savePhone, askedPhone, markAskedPhone, read, update, forgetAccount, forgetAll, placesOf, recentPlaces, smsHref };
+  return { MAX, PLACES_MAX, cleanPhone, telHref, readPhone, savePhone, askedPhone, markAskedPhone, read, update, forgetAccount, forgetAll, placesOf, recentPlaces, smsHref, readPlaces, savePlace, removePlace };
 });

@@ -71,6 +71,10 @@ await journey("desktopqr: a desktop gets the QR code, a phone or tablet the app"
     await pad.goto(`${BASE}/`);
     await pad.waitFor(`!document.getElementById("btn-google").closest(".hidden")`, "the sign-in", 15000);
     check(!(await shown(pad, "desktop-box")), "no QR box");
+    // (2026-12-08) …and its location steps are an iPhone's (Settings ›
+    // Privacy & Security › Location Services › Safari Websites), not a
+    // computer's "your browser's settings"
+    check((await pad.eval(`PLATFORM`)) === "ios", "an iPad as a Mac: an iPhone's location steps", await pad.eval(`PLATFORM`));
     await pad.close();
 
     step("…and a real Mac (no touchscreen): the QR screen");

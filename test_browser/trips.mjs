@@ -89,6 +89,22 @@ await journey("trips: your number to your ride partner, kept in their Trips unti
   await ria.waitFor(`state.ride && state.ride.status === "connected"`, "Ria in the ride");
   await dan.waitFor(`state.ride && state.ride.status === "connected"`, "Dan in the ride");
   await dan.waitFor(`HoodTripStore.read(localStorage, ${danId}).some((t) => t.phone === ${JSON.stringify(RIA_NUMBER)})`, "Ria's number in Dan's trip", 10000);
+  // (later list #2, 2026-12-08) the ride card read her number only from the
+  // trips kept on the phone: with storage blocked (Safari "Block all
+  // cookies"), nothing kept — her card showed no number, though she gave it
+  const blockedCard = await dan.eval(`(() => {
+    const real = window.storageOrNull;
+    window.storageOrNull = () => null;
+    try {
+      openPeerCard(state.ride.peer);
+      const box = document.getElementById("peer-phone");
+      return { shown: !box.classList.contains("hidden"), text: box.textContent };
+    } finally {
+      window.storageOrNull = real;
+      closePeerCard();
+    }
+  })()`);
+  check(blockedCard.shown && blockedCard.text.includes(RIA_NUMBER), "storage blocked: her number still on her card in the ride", blockedCard);
   const danTrips = await trips(dan);
   check(danTrips.length === 1 && danTrips[0].name === "BT-Ria" && danTrips[0].when.startsWith("You drove · "), "Dan: one trip, he drove Ria", danTrips);
   check(danTrips[0].number === RIA_NUMBER && danTrips[0].call === "tel:+15550100177", "Ria's number, a tap to call", danTrips);
@@ -207,6 +223,17 @@ await journey("trips: your number to your ride partner, kept in their Trips unti
   await vic.waitFor(`document.getElementById("btn-ride-action").textContent === "Request ride"`, "Request ride");
   await vic.click("btn-ride-action");
   await vic.waitFor(`state.ride && state.ride.status === "connected"`, "the pretend ride", 10000);
+  // (later list #3, 2026-12-08) the pretend partner's number is in Trips —
+  // and on their card during the pretend ride, as the real app's
+  const demoCard = await vic.eval(`(() => {
+    closeChat();
+    openPeerCard(state.ride.peer);
+    const box = document.getElementById("peer-phone");
+    const out = { shown: !box.classList.contains("hidden"), text: box.textContent };
+    closePeerCard();
+    return out;
+  })()`);
+  check(demoCard.shown && /\+1 202-555-01\d\d/.test(demoCard.text), "the pretend ride: the partner's number on their card", demoCard);
   const demo = await trips(vic);
   check(demo.length === 1 && demo[0].name === (await vic.eval(`drivers[0].name`)) && demo[0].when.startsWith("You rode · "), "the pretend trip", demo);
   check(/^\+1 202-555-01\d\d$/.test(demo[0].number || "") && /^tel:\+120255501\d\d$/.test(demo[0].call || ""), "a made-up +1 …555-01xx number", demo);

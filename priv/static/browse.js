@@ -83,8 +83,10 @@
     const toList = !!isOpen && endedBy === "me" && others > 0;
     // "neutral": no reason can be given — a block, or a chat found gone
     // after a reconnect (owner, 2026-11-15)
+    // "declined": he ended it with her request waiting — his decline's line
+    // says it; closed as any chat they ended, nothing over it (round SR)
     const banner =
-      endedBy === "me"
+      endedBy === "me" || endedBy === "declined"
         ? null
         : endedBy === "peer"
           ? t("{name} ended the chat", { name })

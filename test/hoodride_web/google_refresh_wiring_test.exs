@@ -127,7 +127,7 @@ defmodule HoodrideWeb.GoogleRefreshWiringTest do
     # (…and her trip kept for the next driver, the form closed — round AA4
     # review, 2026-12-06; requestformupdate.mjs)
     assert body("busyView") =~
-             "form: carSheetOpen() || paySheetOpen() || phoneSheetOpen() || reqFormOpen() || !!state.pickArmed || draftKept(),"
+             "form: carSheetOpen() || paySheetOpen() || phoneSheetOpen() || reqFormOpen() || !!state.pickArmed || draftKept() || placeSheetOpen(),"
 
     # (and an account deletion in flight, or its "signed out" message up: a
     # reload under it skipped the clean-up or lost the message —
@@ -146,11 +146,20 @@ defmodule HoodrideWeb.GoogleRefreshWiringTest do
           "paySheetOpen()",
           "phoneSheetOpen()",
           "deleteInFlight",
-          "deleteSignedOut"
+          "deleteSignedOut",
+          # (a saved place being typed or pinned: its words don't cross the
+          # reload, and it needs no GPS — round SC review, 2026-12-08)
+          "placeSheetOpen()",
+          ~s[state.pickArmed === "place"]
         ],
         do: assert(typing =~ part, part)
 
-    for part <- ["reqFormOpen()", "state.pickArmed"], do: refute(typing =~ part, part)
+    # (the request form's own picks, never: its "Current location" needs
+    # the GPS this reload brings back)
+    for part <- ["reqFormOpen()", "!!state.pickArmed", ~s["pickup"], ~s["dest"]],
+        do: refute(typing =~ part, part)
+
+    assert length(Regex.scan(~r/state\.pickArmed/, typing)) == 1
   end
 
   test "'back' is the page shown again, focus, a restored page, or opening the app" do
@@ -235,7 +244,12 @@ defmodule HoodrideWeb.GoogleRefreshWiringTest do
   # next reading replaces it, as before — a good reading a second later
   # mustn't leave "location is off" up for 11 s (review, 2026-11-12)
   test "location's own message is marked as such, and a redraw replaces it" do
-    assert @app =~ "message: (text) => queueMicrotask(() => transientBanner(text, 12000, true)),"
+    # (through onLocMessage — "blocked / off" left unsaid while a request
+    # waits, said again by location at the ride's start: owner (b), later
+    # list #13, 2026-12-08)
+    assert @app =~ "message: (text) => queueMicrotask(() => onLocMessage(text)),"
+    assert @app =~ "  transientBanner(text, 12000, true);
+}"
     [redraw] = Regex.run(~r/redrawBanner: \(\) => \{\n.*?\n    \},/s, @app)
     assert redraw =~ "clearTimeout(bannerTimer);"
     assert redraw =~ "bannerTimer = null;"

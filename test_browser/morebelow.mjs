@@ -151,7 +151,7 @@ await journey("morebelow: a soft shadow while there's more below — the form (S
   // unshaded rows under it. Every watched box: its shadow down to the edge
   const edges = await vic.eval(`(() => {
     const out = [];
-    for (const el of document.querySelectorAll("#req-sheet, #req-body, #requests-list, #trips-list, #blocked-list, #lang-list, #pile-list, #chat-messages, #settings-sheet, #car-sheet, #pay-sheet, #phone-sheet, #phoneask-sheet, #peer-card .peer-info")) {
+    for (const el of document.querySelectorAll("#places-list, #place-sheet, #req-sheet, #req-body, #requests-list, #trips-list, #blocked-list, #lang-list, #pile-list, #chat-messages, #settings-sheet, #car-sheet, #pay-sheet, #phone-sheet, #phoneask-sheet, #peer-card .peer-info")) {
       const had = el.classList.contains("more-below");
       el.classList.add("more-below");
       const pad = parseFloat(getComputedStyle(el).paddingBottom) || 0;

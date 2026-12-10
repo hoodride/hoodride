@@ -27,6 +27,7 @@ const VENDOR = /^(i18n-|maplibre|phoenix\.min|h3-js|bowser)|\.min\./;
 const TIMERS = [
   ["app.js", "setTimer: (f, ms) => setTimeout(f, ms),", "clearTimer", "plumbing", "the timers of the module it's handed to"],
   ["app.js", "bannerTimer = setTimeout(() => {", "bannerTimer = null;", "local", "a banner's time on screen"],
+  ["app.js", "chip.__back = setTimeout(() => (chip.textContent = t(\"Copy\")), 1200);", "} else showToast(", "local", "a Copy's \"Copied ✓\" back to \"Copy\""],
   ["app.js", "requestsTimer = setInterval(() => requestsSheetOpen() && renderRequests(), 30000);", "}", "local", "the Requests list's \"5m\" ages, while it's open"],
   ["app.js", "setTimeout(r, 5000)", "} else {", "local", "sign-in's message stays a moment"],
   ["app.js", "setTimeout(r, 2000)", "}", "local", "sign-in's message stays a moment"],

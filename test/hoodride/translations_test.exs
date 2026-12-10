@@ -128,11 +128,14 @@ defmodule Hoodride.TranslationsTest do
 
   # (round AG3 review, 2026-12-06) "chce svézt" / "chce odviezť" without
   # se/sa is GIVING a ride — the driver's banner said the rider offered
-  # one. "o odvoz" is these files' own word ("Ask {name} for a ride")
+  # one. (2026-12-09) Said as LOOKING for a ride, with the glossary's ride
+  # word — "hledá jízdu" / "hľadá jazdu", as the "Need a ride" lines — and
+  # never the giving verbs
   test "Czech and Slovak: wanting a ride is asking for one, not giving it" do
-    for lang <- ["cs", "sk"] do
+    for {lang, asking} <- [{"cs", ~r/hledá jízdu/u}, {"sk", ~r/hľadá jazdu/u}] do
       tr = pairs(lang) |> Map.new() |> Map.fetch!("{name} wants a ride")
-      assert tr =~ "odvoz", "#{lang}: #{inspect(tr)}"
+      assert tr =~ asking, "#{lang}: #{inspect(tr)}"
+      refute tr =~ ~r/svézt|odviezť|odvézt|sveze|odvezie/u, "#{lang}: #{inspect(tr)}"
     end
   end
 

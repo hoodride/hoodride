@@ -23,15 +23,19 @@ msgstr "Acceptation du trajet…"
 
 #: priv/static/app.js
 msgid "Accepting {name}'s ride…"
-msgstr "Acceptation de la course de {name}…"
+msgstr "Acceptation du trajet de {name}…"
 
 #: priv/static/app.js
 msgid "Accepting…"
 msgstr "Acceptation…"
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Add"
 msgstr "Ajouter"
+
+#: priv/static/app.js, priv/static/index.html
+msgid "Add a place"
+msgstr "Ajouter un lieu"
 
 #: priv/static/app.js
 msgid "Add at least one"
@@ -49,6 +53,10 @@ msgstr "Ajoutez votre voiture"
 msgid "Add your phone number?"
 msgstr "Ajouter votre numéro de téléphone ?"
 
+#: priv/static/index.html
+msgid "Address"
+msgstr "Adresse"
+
 #: priv/static/app.js
 msgid "Address (needed)"
 msgstr "Adresse (nécessaire)"
@@ -56,6 +64,10 @@ msgstr "Adresse (nécessaire)"
 #: priv/static/app.js
 msgid "Address (optional)"
 msgstr "Adresse (facultative)"
+
+#: priv/static/app.js
+msgid "Address: too long — at most {n}"
+msgstr "Adresse : trop longue — au plus {n}"
 
 #: priv/static/app.js
 msgid "Already added"
@@ -85,11 +97,11 @@ msgstr "Demandé la première fois que vous lancez la navigation"
 msgid "At least {min} characters"
 msgstr "Au moins {min} caractères"
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Back"
 msgstr "Retour"
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Back to the request"
 msgstr "Retour à la demande"
 
@@ -164,6 +176,22 @@ msgstr "Impossible de joindre Hood Ride. Nouvelle tentative…"
 #: priv/static/app.js
 msgid "Can't reach Hood Ride — try again"
 msgstr "Impossible de joindre Hood Ride. Réessayez"
+
+#: priv/static/app.js
+msgid "Can't remove it on this phone"
+msgstr "Impossible de le retirer de ce téléphone"
+
+#: priv/static/app.js
+msgid "Can't save changes on this phone"
+msgstr "Impossible d'enregistrer les modifications sur ce téléphone"
+
+#: priv/static/app.js
+msgid "Can't save more on this phone"
+msgstr "Impossible d'enregistrer davantage sur ce téléphone"
+
+#: priv/static/app.js
+msgid "Can't save on this phone"
+msgstr "Impossible d'enregistrer sur ce téléphone"
 
 #: priv/static/index.html
 msgid "Cancel"
@@ -407,6 +435,10 @@ msgid "Destination"
 msgstr "Destination"
 
 #: priv/static/app.js
+msgid "Destination: too long — at most {n}"
+msgstr "Destination : trop longue — au plus {n}"
+
+#: priv/static/app.js
 msgid "Draft"
 msgstr "Brouillon"
 
@@ -421,6 +453,10 @@ msgstr "Conducteur"
 #: priv/static/app.js
 msgid "Driver can't take this one — try another"
 msgstr "Ce conducteur ne peut pas prendre ce trajet. Essayez-en un autre"
+
+#: priv/static/app.js
+msgid "Edit"
+msgstr "Modifier"
 
 #: priv/static/app.js, priv/static/index.html
 msgid "End chat"
@@ -457,6 +493,10 @@ msgstr "PASSER HORS LIGNE"
 #: priv/static/app.js, priv/static/index.html
 msgid "GO ONLINE"
 msgstr "PASSER EN LIGNE"
+
+#: priv/static/app.js
+msgid "Give it a name"
+msgstr "Donnez-lui un nom"
 
 #: priv/static/app.js
 msgid "Give this driver a minute before asking again"
@@ -501,6 +541,10 @@ msgid "Green"
 msgstr "verte"
 
 #: priv/static/app.js
+msgid "Home"
+msgstr "Domicile"
+
+#: priv/static/app.js
 msgid "Hood Ride is busy — trying again…"
 msgstr "Hood Ride est saturé. Nouvelle tentative…"
 
@@ -529,10 +573,14 @@ msgid "I'm here"
 msgstr "Je suis là"
 
 #: priv/static/app.js
-msgid "Just the name — share links, handles and numbers in chat"
-msgstr "Juste le nom : partagez liens, pseudos et numéros dans le chat"
+msgid "In the demo: on this page only"
+msgstr "Dans la démo : sur cette page seulement"
 
-#: priv/static/index.html
+#: priv/static/app.js
+msgid "Just the name — share links, handles and numbers in chat"
+msgstr "Juste le nom : partagez liens, pseudos et numéros dans la discussion"
+
+#: priv/static/app.js, priv/static/index.html
 msgid "Kept on this phone until you sign out"
 msgstr "Gardés sur ce téléphone jusqu'à votre déconnexion"
 
@@ -617,6 +665,10 @@ msgid "My phone number"
 msgstr "Mon numéro de téléphone"
 
 #: priv/static/index.html
+msgid "Name"
+msgstr "Nom"
+
+#: priv/static/index.html
 msgid "Navigate"
 msgstr "Naviguer"
 
@@ -636,7 +688,7 @@ msgstr "Voisin"
 msgid "Neighbors giving neighbors rides. See cars and people who need a ride nearby, message each other, and ride together."
 msgstr "Des voisins qui emmènent des voisins. Voyez les voitures et les personnes à proximité qui ont besoin d'un trajet, écrivez-vous et faites la route ensemble."
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Never shown on your card. Kept on this phone until you sign out."
 msgstr "Jamais affiché sur votre fiche. Gardé sur ce téléphone jusqu'à votre déconnexion."
 
@@ -653,8 +705,12 @@ msgid "No phone number"
 msgstr "Pas de numéro de téléphone"
 
 #: priv/static/app.js
+msgid "No places yet"
+msgstr "Aucun lieu pour l'instant"
+
+#: priv/static/app.js
 msgid "No ride requests waiting"
-msgstr "Aucune demande de course en attente"
+msgstr "Aucune demande de trajet en attente"
 
 #: priv/static/app.js
 msgid "No trips yet"
@@ -675,6 +731,10 @@ msgstr "Non disponible"
 #: priv/static/index.html
 msgid "Note (optional)"
 msgstr "Note (facultatif)"
+
+#: priv/static/app.js
+msgid "Note: too long — at most {n}"
+msgstr "Note : trop longue — au plus {n}"
 
 #: priv/static/index.html
 msgid "Open directions in"
@@ -723,6 +783,10 @@ msgstr "Prise en charge de {name} · {seen} · touchez 🧭 pour naviguer"
 msgid "Pickup"
 msgstr "Prise en charge"
 
+#: priv/static/app.js
+msgid "Pickup: too long — at most {n}"
+msgstr "Prise en charge : trop longue — au plus {n}"
+
 #: priv/static/index.html
 msgid "Please read and agree to our {terms} and {privacy}."
 msgstr "Veuillez lire et accepter nos {terms} et notre {privacy}."
@@ -764,12 +828,16 @@ msgid "Refresh from Google"
 msgstr "Actualiser depuis Google"
 
 #: priv/static/index.html
+msgid "Remove"
+msgstr "Supprimer"
+
+#: priv/static/index.html
 msgid "Remove my number"
 msgstr "Supprimer mon numéro"
 
 #: priv/static/index.html
 msgid "Remove the pin"
-msgstr "Retirer l'épingle"
+msgstr "Retirer le repère"
 
 #: priv/static/index.html
 msgid "Removing it later stops it being sent on new rides; people you've already ridden with keep it."
@@ -813,7 +881,7 @@ msgstr "Trajet terminé"
 
 #: priv/static/index.html
 msgid "Ride requests"
-msgstr "Demandes de course"
+msgstr "Demandes de trajet"
 
 #: priv/static/app.js
 msgid "Ride with {name}"
@@ -862,6 +930,14 @@ msgstr "Enregistrer"
 #: priv/static/app.js
 msgid "Save & go online"
 msgstr "Enregistrer et passer en ligne"
+
+#: priv/static/app.js, priv/static/index.html
+msgid "Saved on this phone until you sign out"
+msgstr "Gardés sur ce téléphone jusqu'à votre déconnexion"
+
+#: priv/static/index.html
+msgid "Saved places"
+msgstr "Lieux enregistrés"
 
 #: priv/static/index.html
 msgid "Scan this with your phone's camera to open it."
@@ -997,10 +1073,6 @@ msgstr "Cette action est irréversible. Votre compte est supprimé, vous dispara
 msgid "This page doesn't exist."
 msgstr "Cette page n'existe pas."
 
-#: priv/static/app.js
-msgid "Too long — at most {n}"
-msgstr "Trop long — au plus {n}"
-
 #: priv/static/app.js, priv/static/chatlist.js
 msgid "Too long — shorten your message to send"
 msgstr "Message trop long : raccourcissez votre message pour l'envoyer"
@@ -1021,13 +1093,17 @@ msgstr "Trajets"
 msgid "Try again"
 msgstr "Réessayer"
 
+#: priv/static/app.js
+msgid "Type an address or pin it on the map"
+msgstr "Saisissez une adresse ou placez un repère sur la carte"
+
 #: priv/static/index.html
 msgid "Type one, then tap + Add"
 msgstr "Écrivez-en un, puis touchez + Ajouter"
 
 #: priv/static/app.js
 msgid "Type where you're going"
-msgstr "Écrivez où vous allez"
+msgstr "Écrivez votre destination"
 
 #: priv/static/index.html
 msgid "Type {word} to confirm"
@@ -1045,13 +1121,13 @@ msgstr "Débloquer"
 msgid "Unblock {name}?"
 msgstr "Débloquer {name} ?"
 
+#: priv/static/app.js, priv/static/index.html
+msgid "Up to 10 places — remove one to add another"
+msgstr "Jusqu'à 10 lieux — supprimez-en un pour en ajouter un autre"
+
 #: priv/static/app.js
 msgid "Update available — tap to reload"
 msgstr "Mise à jour disponible. Touchez pour recharger"
-
-#: priv/static/index.html
-msgid "Use current location"
-msgstr "Utiliser la position actuelle"
 
 #: priv/static/app.js
 msgid "Use here"
@@ -1066,6 +1142,14 @@ msgstr "Blanche"
 msgctxt "car color, describing a car"
 msgid "White"
 msgstr "blanche"
+
+#: priv/static/index.html
+msgid "Without an address, this place can only be a pickup."
+msgstr "Sans adresse, ce lieu ne peut être qu'un point de prise en charge."
+
+#: priv/static/app.js
+msgid "Work"
+msgstr "Travail"
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -1114,8 +1198,8 @@ msgid "You'll be able to see and message each other again."
 msgstr "Vous pourrez de nouveau vous voir et vous écrire."
 
 #: priv/static/index.html
-msgid "You'll be taken off the map, and your chats and trips on this phone will be removed."
-msgstr "Vous disparaîtrez de la carte, et vos discussions et trajets sur ce téléphone seront supprimés."
+msgid "You'll be taken off the map, and your chats, trips, saved places and phone number on this phone will be removed."
+msgstr "Vous disparaîtrez de la carte, et vos discussions, trajets, lieux enregistrés et numéro de téléphone sur ce téléphone seront supprimés."
 
 #: priv/static/rehydrate.js
 msgid "You're no longer online — tap GO ONLINE to drive again"
@@ -1249,7 +1333,11 @@ msgstr "marque"
 msgid "model"
 msgstr "modèle"
 
-#: priv/static/distance.js
+#: priv/static/app.js
+msgid "near the pickup"
+msgstr "près de la prise en charge"
+
+#: priv/static/app.js, priv/static/distance.js
 msgid "nearby"
 msgstr "à proximité"
 
@@ -1416,6 +1504,10 @@ msgstr[2] "{count} en trop: raccourcissez votre message pour l'envoyer"
 msgid "{distance} away"
 msgstr "à {distance}"
 
+#: priv/static/app.js
+msgid "{distance} from the pickup"
+msgstr "à {distance} de la prise en charge"
+
 #: priv/static/car.js
 msgctxt "car description, no color"
 msgid "{make} {model}"
@@ -1459,7 +1551,7 @@ msgstr "{name} n'est plus visible. Zoomez et retrouvez sa voiture"
 
 #: priv/static/app.js
 msgid "{name} wants a ride"
-msgstr "{name} veut une course"
+msgstr "{name} cherche un trajet"
 
 #: priv/static/app.js
 msgid "{name}'s gone offline — try another driver"
@@ -1559,7 +1651,7 @@ msgstr "🏁 Environ {distance} jusqu'à la destination"
 
 #: priv/static/app.js
 msgid "🏁 Move the map to put the pin where you're going"
-msgstr "🏁 Déplacez la carte pour placer l'épingle sur votre destination"
+msgstr "🏁 Déplacez la carte pour placer le repère sur votre destination"
 
 #: priv/static/app.js
 msgid "🏁 Pick on the map"
@@ -1605,6 +1697,10 @@ msgstr "📍 Position actuelle — modifier"
 msgid "📍 Finding your location…"
 msgstr "📍 Recherche de votre position…"
 
+#: priv/static/app.js
+msgid "📍 Hood Ride can't get your location — allow it or turn it on, or tap 📍 and pick your pickup on the map"
+msgstr "📍 Hood Ride n'arrive pas à obtenir votre position — autorisez-la ou activez-la, ou touchez 📍 et choisissez votre prise en charge sur la carte"
+
 #: priv/static/sendfilter.js
 msgid "📍 Hood Ride can't get your location — {why}: {device}. Still not working? Allow Hood Ride: {steps}"
 msgstr "📍 Hood Ride n'arrive pas à obtenir votre position — {why}, {device}. Ça ne fonctionne toujours pas ? Autorisez Hood Ride : {steps}"
@@ -1630,8 +1726,16 @@ msgid "📍 Move pin"
 msgstr "📍 Déplacer le repère"
 
 #: priv/static/app.js
+msgid "📍 Move the map to put the pin on this place"
+msgstr "📍 Déplacez la carte pour placer le repère sur ce lieu"
+
+#: priv/static/app.js
 msgid "📍 Move the map to put the pin on your pickup"
-msgstr "📍 Déplacez la carte pour placer l'épingle sur votre point de prise en charge"
+msgstr "📍 Déplacez la carte pour placer le repère sur votre point de prise en charge"
+
+#: priv/static/app.js
+msgid "📍 Picked on the map"
+msgstr "📍 Choisi sur la carte"
 
 #: priv/static/app.js
 msgid "📍 Picked on the map — change"
@@ -1639,7 +1743,7 @@ msgstr "📍 Choisi sur la carte — modifier"
 
 #: priv/static/app.js
 msgid "📍 Pin it on the map"
-msgstr "📍 Choisir sur la carte"
+msgstr "📍 Placer un repère sur la carte"
 
 #: priv/static/app.js
 msgid "📍 Pin removed — your driver will come to you"
@@ -1647,11 +1751,15 @@ msgstr "📍 Repère retiré : votre conducteur viendra jusqu'à vous"
 
 #: priv/static/app.js
 msgid "📍 Pinned place · {when}"
-msgstr "📍 Lieu épinglé · {when}"
+msgstr "📍 Repère placé · {when}"
 
 #: priv/static/app.js
 msgid "📍 Set pickup here"
 msgstr "📍 Prise en charge ici"
+
+#: priv/static/app.js
+msgid "📍 Set the pin here"
+msgstr "📍 Repère ici"
 
 #: priv/static/locator.js
 msgid "📍 Share your location"

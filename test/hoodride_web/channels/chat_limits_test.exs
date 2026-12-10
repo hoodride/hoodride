@@ -197,6 +197,81 @@ defmodule HoodrideWeb.ChatLimitsTest do
     assert_push "chat_closed", %{peer_id: ^b_id, ended_by: ^a_id}
   end
 
+  # (owner, 2026-12-08 — later list #10) a request between them ends with
+  # their chat: she was left "Waiting for the driver…" with no chat to him,
+  # and he still had her request. The driver ends it: declined (she's told,
+  # as by his Decline; his list told it ended). The rider ends it: her
+  # request withdrawn (he's told, as by her Cancel; her app quietly)
+  test "End chat by the driver: her request to him declined — she's told, his list too" do
+    [rider, driver] = users("cl-endreq-d", 2)
+    Hoodride.Geo.user_connected(driver.id)
+
+    :ok =
+      Hoodride.Geo.driver_update(
+        %{id: driver.id, name: driver.name, photo: nil},
+        "882a1072c7fffff",
+        "892a1072c63ffff",
+        []
+      )
+
+    :ok = Hoodride.Requests.create(rider, driver.id)
+    Chat.send_message(rider, driver.id, "can you take me?")
+    {_sr, _cr} = tab(rider)
+    {_sd, cd} = tab(driver)
+    driver_id = driver.id
+    rider_id = rider.id
+
+    assert {:ok, _} = reply(cd, "end_chat", %{"peer" => rider.id})
+    assert Hoodride.Requests.open_request_of(rider.id) == nil
+    assert_push "request_declined", %{by_id: ^driver_id}
+    assert_push "request_expired_driver", %{from_id: ^rider_id}
+  end
+
+  test "End chat by the rider: her request withdrawn — he's told, her app quietly" do
+    [rider, driver] = users("cl-endreq-r", 2)
+    Hoodride.Geo.user_connected(driver.id)
+
+    :ok =
+      Hoodride.Geo.driver_update(
+        %{id: driver.id, name: driver.name, photo: nil},
+        "882a1072c7fffff",
+        "892a1072c63ffff",
+        []
+      )
+
+    :ok = Hoodride.Requests.create(rider, driver.id)
+    Chat.send_message(rider, driver.id, "can you take me?")
+    {_sr, cr} = tab(rider)
+    {_sd, _cd} = tab(driver)
+    driver_id = driver.id
+    rider_id = rider.id
+
+    assert {:ok, _} = reply(cr, "end_chat", %{"peer" => driver.id})
+    assert Hoodride.Requests.open_request_of(rider.id) == nil
+    assert_push "request_cancelled", %{from_id: ^rider_id}
+    assert_push "request_withdrawn", %{driver_id: ^driver_id}
+  end
+
+  test "End chat with someone else: a request to another driver stays" do
+    [rider, driver, other] = users("cl-endreq-o", 3)
+    Hoodride.Geo.user_connected(driver.id)
+
+    :ok =
+      Hoodride.Geo.driver_update(
+        %{id: driver.id, name: driver.name, photo: nil},
+        "882a1072c7fffff",
+        "892a1072c63ffff",
+        []
+      )
+
+    :ok = Hoodride.Requests.create(rider, driver.id)
+    Chat.send_message(rider, other.id, "hi")
+    {_sr, cr} = tab(rider)
+
+    assert {:ok, _} = reply(cr, "end_chat", %{"peer" => other.id})
+    assert %{driver_id: _} = Hoodride.Requests.open_request_of(rider.id)
+  end
+
   test "End chat with your ride partner mid-ride: refused, the chat stays" do
     [a, b] = users("cl-ride", 2)
     Chat.open(a.id, b.id)

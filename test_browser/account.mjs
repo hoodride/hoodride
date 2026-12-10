@@ -30,6 +30,14 @@ await journey("account: another device, a new version, deleting the account", as
   await phone.click("btn-use-here");
   await phone.waitFor(`typeof liveNow === "function" && liveNow() && !document.getElementById("session-moved")`, "the phone live again", 15000);
   await laptop.waitFor(`!!document.getElementById("session-moved")`, "the laptop: 'opened on another device'");
+  // (later list #20, 2026-12-08) a refusal answering something the laptop
+  // asked BEFORE it stepped aside (a chat loading, a token refresh): it
+  // reloaded at once — the stepped-aside tab coming back on its own, the
+  // session pulled from the phone. Nothing reloads until "Use here"
+  await laptop.eval(`(window.__stillHere = 1, refusedReload("signed_out"), true)`).catch(() => {});
+  await new Promise((r) => setTimeout(r, 2500));
+  const stayed = await laptop.eval(`({ same: window.__stillHere === 1, cover: !!document.getElementById("session-moved") })`).catch(() => ({ same: false }));
+  check(stayed.same && stayed.cover, "a late refusal behind the cover: no reload — 'Use here' decides", stayed);
   check(!(await moved(phone)), "no notice on the phone");
 
   step("a new version is deployed: the open app offers 'Update available — tap to reload'");

@@ -317,6 +317,9 @@ html.on-map, html.on-map body { touch-action: pan-x pan-y; }
   cursor: pointer;
 }
 .btn-account:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+/* (a pin being placed: the top bar off — Set or Back first, 2026-12-09) */
+.btn-account:disabled { opacity: 0.5; cursor: default; }
+body.picking .topbar button:disabled { cursor: default; }
 .account-photo { width: 100%; height: 100%; object-fit: cover; display: block; }
 
 /* Settings: a drawer from the left (where the photo button is), over a dimmed
@@ -567,7 +570,7 @@ html.on-map, html.on-map body { touch-action: pan-x pan-y; }
   display: inline-flex; align-items: center; gap: 2px; max-width: 100%;
   padding-block: 4px; padding-inline: 10px 4px; border-radius: 999px;
   background: #3a3a3c; color: var(--text); font-size: 14px; line-height: 1.3;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word; overflow-wrap: anywhere;
 }
 /* on a driver's card: read-only, a little smaller, under the car */
 .pay-tags-card { margin-top: 6px; }
@@ -626,7 +629,7 @@ html.on-map, html.on-map body { touch-action: pan-x pan-y; }
   max-width: min(92vw, 560px);
   white-space: normal;
   text-wrap: balance;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word; overflow-wrap: anywhere;
   text-align: center;
 }
 /* a new text being fitted: laid out (measured, counted as a cover) but not
@@ -1062,7 +1065,7 @@ html.chat-side .bottom-controls {
 .trip-row { display: flex; align-items: flex-start; gap: 10px; padding: 8px 2px; border-top: 1px solid #2c2c2e; }
 .trip-row:first-child { border-top: 0; }
 .trip-text { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; text-align: start; font-size: 14px; }
-.trip-text > * { overflow-wrap: anywhere; }
+.trip-text > * { overflow-wrap: break-word; overflow-wrap: anywhere; }
 .trip-when, .trip-pay, .trip-nophone { font-size: 13px; }
 /* their number: a call link, a full tap target; long-press copies it */
 .trip-call {
@@ -1085,15 +1088,17 @@ html.chat-side .bottom-controls {
 /* the name, and Decline small and quiet at the top right — far from Accept
    at the bottom: a slip never declines (owner, 2026-12-07) */
 .req-row-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
-.req-row-head strong { min-width: 0; overflow-wrap: anywhere; }
+.req-row-head strong { min-width: 0; overflow-wrap: break-word; overflow-wrap: anywhere; }
 .req-row-decline { flex: none; min-height: 32px; padding: 4px 10px; font-size: 13px; }
 /* (not there — ended, or an Accept on its way — but its room kept, so the
    rows below never slide up under a thumb: round CB review, 2026-12-08) */
 .req-row-decline.req-row-gone { visibility: hidden; }
 .btn-quiet { background: transparent; color: var(--muted); border: 1px solid #3a3a3c; }
 .req-row-line { font-size: 13px; }
-.req-row-buttons { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; }
-.req-row-buttons .btn { min-height: 44px; }
+/* (one row: long words wrap inside the buttons — Accept dropped below
+   Chat, sideways under the list's fade, in Tamil: round SK review) */
+.req-row-buttons { display: flex; gap: 8px; margin-top: 6px; flex-wrap: nowrap; }
+.req-row-buttons .btn { min-height: 44px; min-width: 0; white-space: normal; }
 /* a ride request's details (owner, 2026-12-04): the form, scrolling when
    the keyboard leaves little room */
 /* (the fields keep a floor; when even that and the pinned part don't fit
@@ -1118,6 +1123,25 @@ html.chat-side .bottom-controls {
 .req-place-row { display: flex; gap: 6px; margin-bottom: 6px; }
 /* her recent places (step 4): chips under the box, wrapping; a long one cut */
 .req-recent { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 2px; }
+/* (saved places first — owner, 2026-12-08: a row that scrolls sideways
+   once they're many, never a taller form) */
+/* (saved places: a row of their own, sideways once many; recent ones wrap
+   under it — round SC review) */
+.req-saved-row { display: flex; flex: 0 0 100%; min-width: 0; gap: 6px; flex-wrap: nowrap; overflow-x: auto; }
+.req-recent .req-saved-row .req-chip { flex: none; max-width: min(100%, 70vw); }
+/* (the chips' rows in the form's own scrolling column: never squeezed — a
+   scroll container's flex minimum is 0, and on a phone the row went to
+   0 px, its chips unseen: round SB review; CSS Flexbox §4.5) */
+.req-recent { flex-shrink: 0; }
+/* (a long name with no spaces: within the drawer — round SC review) */
+#places-note { overflow-wrap: break-word; overflow-wrap: anywhere; }
+/* (recent places: the row's width — a 70%-of-screen cap cut their words, a
+   pinned one's date, with room to spare: round SJ review; and a long one
+   wraps, never cut — its date tells pinned places apart: round SK) */
+.req-recent > .req-chip { flex: none; max-width: 100%; white-space: normal; overflow-wrap: break-word; overflow-wrap: anywhere; text-overflow: clip; }
+.req-chip-saved { font-weight: 700; }
+.place-row { align-items: center; }
+.place-row .place-edit { flex: none; margin-inline-start: auto; }
 /* a partner's number: Call, Text, Copy in a row, wrapping (step 4) */
 .trip-phone { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
 .trip-sms, .trip-copy-phone { min-height: 36px; display: inline-flex; align-items: center; }
@@ -1128,8 +1152,8 @@ html.chat-side .bottom-controls {
 /* a long number, an unbroken address, a long "Open in maps": they wrap in
    their box (the card's narrow column — its last digits, most of the
    address, ran out of sight: step 4 layout pass, 2026-12-06) */
-.trip-call > span { min-width: 0; overflow-wrap: anywhere; }
-.trip-copy, .trip-open { overflow-wrap: anywhere; max-width: 100%; min-width: 0; }
+.trip-call > span { min-width: 0; overflow-wrap: break-word; overflow-wrap: anywhere; }
+.trip-copy, .trip-open { overflow-wrap: break-word; overflow-wrap: anywhere; max-width: 100%; min-width: 0; }
 .trip-open { min-height: 36px; }
 .trip-place .trip-copy { min-height: 36px; display: inline-flex; align-items: center; }
 /* (a block, from its start: as a centred flex box a long one lost its
@@ -1171,6 +1195,11 @@ body.picking #chat { visibility: hidden !important; }
 .peer-trip { display: flex; flex-direction: column; gap: 4px; margin-top: 6px; font-size: 13px; }
 .trip-place { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .trip-copy { font: inherit; color: var(--text); background: none; border: 0; padding: 4px 0; text-align: start; text-decoration: underline dotted; cursor: pointer; }
+/* a typed address's "Copy" (owner, 2026-12-09): in sight beside the
+   address — the phone number's own "Copy" (.trip-copy-phone): one look for
+   copying on a card, beside its accent "Text" / "Open in maps" */
+.copy-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.copy-chip { flex: none; min-height: 36px; min-width: 44px; display: inline-flex; align-items: center; background: none; border: 0; color: var(--accent); font: inherit; padding: 0 6px; cursor: pointer; }
 .trip-open { color: var(--accent); text-decoration: none; display: inline-flex; align-items: center; gap: 4px; min-height: 32px; }
 .trip-open .emoji-icon { width: 16px; height: 16px; margin: 0; }
 .chat-header .card-close { top: 14px; }
@@ -1288,8 +1317,11 @@ body.picking #chat { visibility: hidden !important; }
   padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
   border-top: 1px solid #2c2c2e;
 }
+/* (min-width 0: an input's own width kept a long "Send" — Russian —
+   past a small phone's edge: round SK review) */
 .chat-form input {
   flex: 1;
+  min-width: 0;
   background: #2c2c2e;
   border: none;
   border-radius: 999px;

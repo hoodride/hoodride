@@ -123,7 +123,7 @@ defmodule HoodrideWeb.PrivacyTest do
                ],
                # (2026-12-03: your number and trips — on your device only)
                [
-                 "Your phone number and your trips",
+                 "Your phone number, your trips and your saved places",
                  "Only on your device, until you sign out." <> _
                ],
                ["Error logs", "14 days"]
@@ -186,7 +186,12 @@ defmodule HoodrideWeb.PrivacyTest do
       assert html =~ "they keep it in their trips on their device, until they sign out."
 
       assert html =~
-               "<tr><td>Your phone number and your trips</td><td>Only on your device, until you sign out."
+               "<tr><td>Your phone number, your trips and your saved places</td><td>Only on your device, until you sign out."
+
+      # (saved places, owner 2026-12-08: on the device only; the driver gets the
+      # address and pin, never the name)
+      assert html =~
+               "<p><strong>Your saved places</strong> (Home, Work and up to 10 in all), if you save any, are kept on your device only — never sent to Hood Ride. When you use one in a request, its address and pin go with the request as if you'd typed them, never its name. Signing out removes them.</p>"
 
       assert html =~
                "Hood Ride can't remove it from the device of someone you've already ridden with"

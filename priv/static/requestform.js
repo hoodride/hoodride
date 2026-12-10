@@ -8,18 +8,24 @@
   // the server's own (Hoodride.Limits request_amount_max — LimitsTest)
   const AMOUNT_MAX = 9999999;
 
-  // the digits a phone's keyboard may type — Arabic-Indic (٠-٩) and
-  // Persian (۰-۹): an Arabic or Persian keyboard types these by default —
-  // and their decimal mark (٫) as ASCII
+  // the digits a phone's keyboard may type, each script's 0-9 as ASCII —
+  // Arabic-Indic and Persian (an Arabic or Persian keyboard types these by
+  // default), Bengali and Devanagari (the grey 0 is in these for Bengali and
+  // Marathi — round CA review, 2026-12-07), and Gujarati, Gurmukhi, Odia,
+  // Tamil, Telugu, Kannada, Malayalam and Thai (2026-12-08) — and the
+  // Arabic decimal mark (\u066b) as "."; and full-width ones — a Japanese,
+  // Chinese or Korean input method on a computer types "１０", "７．５０":
+  // its point (\uff0e) as ".", its comma (\uff0c) as "," (round SN review)
+  const DIGIT_ZEROS = [0x0660, 0x06f0, 0x09e6, 0x0966, 0x0ae6, 0x0a66, 0x0b66, 0x0be6, 0x0c66, 0x0ce6, 0x0d66, 0x0e50, 0xff10];
+  const MARKS = { 0x066b: ".", 0xff0e: ".", 0xff0c: "," };
   function asciiDigits(s) {
-    return s
-      .replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x0660))
-      .replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 0x06f0))
-      // (…and Bengali (০-৯) and Devanagari (०-९): the grey 0 is in these
-      // for Bengali and Marathi — round CA review, 2026-12-07)
-      .replace(/[০-৯]/g, (d) => String(d.charCodeAt(0) - 0x09e6))
-      .replace(/[०-९]/g, (d) => String(d.charCodeAt(0) - 0x0966))
-      .replace(/٫/g, ".");
+    let out = "";
+    for (const ch of s) {
+      const c = ch.codePointAt(0);
+      const zero = DIGIT_ZEROS.find((z) => c >= z && c <= z + 9);
+      out += zero !== undefined ? String(c - zero) : MARKS[c] || ch;
+    }
+    return out;
   }
 
   // what was typed → a number (whole, or with cents: "7.50" or "7,50"),

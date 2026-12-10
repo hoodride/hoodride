@@ -94,13 +94,13 @@
       <div class="topbar-left">
         <!-- your photo (or initial): opens Settings — sign out lives there,
              away from Drive and the main button, so it's never a misclick -->
-        <button id="btn-account" class="btn-account" aria-label="Settings" data-t-attr="aria-label" aria-haspopup="dialog" aria-expanded="false">
+        <button id="btn-account" class="btn-account" aria-label="Settings" data-t-attr="aria-label" aria-haspopup="dialog" aria-expanded="false" autocomplete="off">
           <img id="account-photo" class="account-photo" src="" alt="" />
         </button>
         <span class="topbar-title"><img class="car-icon" src="car.png" alt="" />Hood Ride</span>
       </div>
       <div class="topbar-right">
-        <button id="btn-mode" class="btn btn-small" data-t><img class="car-icon" src="car.png" alt="" />Drive</button>
+        <button id="btn-mode" class="btn btn-small" autocomplete="off" data-t><img class="car-icon" src="car.png" alt="" />Drive</button>
       </div>
     </header>
 
@@ -208,6 +208,12 @@
           <span class="settings-label" data-t><img class="emoji-icon" src="phone.svg" alt="" data-emoji="&#x1F4F1;" />My phone number</span>
           <span id="phone-note" class="muted settings-note"></span>
         </button>
+        <!-- saved places (owner, 2026-12-08): Home, Work and your own, up to
+             10 — on this phone only; chips in the request form -->
+        <button id="btn-places" class="drawer-row">
+          <span class="settings-label" data-t><img class="emoji-icon" src="pin.svg" alt="" data-emoji="&#x1F4CD;" />Saved places</span>
+          <span id="places-note" class="muted settings-note"></span>
+        </button>
         <!-- who you rode with, kept on this phone until you sign out -->
         <button id="btn-trips" class="drawer-row">
           <span class="settings-label" data-t><img class="emoji-icon" src="trips.svg" alt="" data-emoji="&#x1F9FE;" />Trips</span>
@@ -258,7 +264,7 @@
            no typed word (signing in again undoes it) -->
       <div id="signout-confirm" class="drawer-confirm" role="alertdialog" aria-labelledby="signout-title" aria-describedby="signout-desc">
         <h2 id="signout-title" data-t>Sign out on all your devices?</h2>
-        <p id="signout-desc" data-t>You'll be taken off the map, and your chats and trips on this phone will be removed.</p>
+        <p id="signout-desc" data-t>You'll be taken off the map, and your chats, trips, saved places and phone number on this phone will be removed.</p>
         <p id="signout-error" class="delete-error hidden" role="alert"></p>
         <button id="signout-yes" class="btn btn-primary" data-t>Sign out</button>
         <button id="signout-cancel" class="btn btn-small" data-t>Cancel</button>
@@ -331,7 +337,7 @@
       <!-- how long, next to the box: what makes keeping it past the visit
            your informed choice (WP29 Opinion 04/2012 §3.6) — and that
            removing it doesn't undo what was sent (GDPR Art. 7(3)) -->
-      <p class="muted" data-t>Never shown on your card. Kept on this phone until you sign out.</p>
+      <p id="phone-kept" class="muted" data-t>Never shown on your card. Kept on this phone until you sign out.</p>
       <p class="muted" data-t>Removing it later stops it being sent on new rides; people you've already ridden with keep it.</p>
       <input id="phone-input" class="phone-input" type="tel" autocomplete="tel" maxlength="32" enterkeyhint="done" aria-labelledby="phone-title" />
       <p id="phone-error" class="delete-error hidden" role="alert"></p>
@@ -368,8 +374,8 @@
       <!-- a picked place's ✕: the pin removed — the pickup back to where you
            are, or to the words typed if any (2026-12-08); the destination's
            pin removed (owner, 2026-12-05) -->
-      <div class="req-place-row"><button id="req-pickup-pin" type="button" class="btn btn-small req-place"></button><button id="req-pickup-clear" type="button" class="btn btn-small req-clear hidden" title="Use current location" aria-label="Use current location" data-t-attr="title aria-label">✕</button></div>
-      <input id="req-pickup-text" class="req-input" autocomplete="off" maxlength="200" enterkeyhint="next" />
+      <div class="req-place-row"><button id="req-pickup-pin" type="button" class="btn btn-small req-place"></button><button id="req-pickup-clear" type="button" class="btn btn-small req-clear hidden" title="Remove the pin" aria-label="Remove the pin" data-t-attr="title aria-label">✕</button></div>
+      <input id="req-pickup-text" class="req-input" dir="auto" autocomplete="off" maxlength="200" enterkeyhint="next" />
       <!-- her recent places, from her rides as a rider: a tap sets the words
            and the pin as she set them (step 4, owner 2026-12-06) -->
       <div id="req-pickup-recent" class="req-recent hidden"></div>
@@ -378,11 +384,11 @@
       <p id="req-pickup-hint" class="muted req-hint hidden" data-t>Meeting somewhere else? Pick it on the map so the driver goes there.</p>
       <p class="req-label" data-t>Destination</p>
       <div class="req-place-row"><button id="req-dest-pin" type="button" class="btn btn-small req-place"></button><button id="req-dest-clear" type="button" class="btn btn-small req-clear hidden" title="Remove the pin" aria-label="Remove the pin" data-t-attr="title aria-label">✕</button></div>
-      <input id="req-dest-text" class="req-input" autocomplete="off" maxlength="200" enterkeyhint="next" />
+      <input id="req-dest-text" class="req-input" dir="auto" autocomplete="off" maxlength="200" enterkeyhint="next" />
       <div id="req-dest-recent" class="req-recent hidden"></div>
       <p class="muted req-hint" data-t>The driver sees the addresses before accepting.</p>
       <p class="req-label"><span data-t>Note (optional)</span> <span id="req-note-count" class="muted req-count"></span></p>
-      <input id="req-note" class="req-input" autocomplete="off" maxlength="200" enterkeyhint="next" />
+      <input id="req-note" class="req-input" dir="auto" autocomplete="off" maxlength="200" enterkeyhint="next" />
       <p class="muted req-hint" data-t>The driver sees this before accepting. Put addresses in Pickup and Destination.</p>
       <p class="req-label" data-t>Amount (optional)</p>
       <!-- the money-field standard (owner, 2026-12-07): the currency symbol
@@ -418,11 +424,44 @@
       <button id="requests-close" class="btn btn-small" type="button" data-t>Close</button>
     </div>
 
+    <!-- "Saved places" (owner, 2026-12-08): Home and Work first, then your
+         own; Add / Edit — a name (your own's), the address, a pin if you
+         like — kept on this phone until you sign out -->
+    <div id="places-backdrop" class="car-backdrop hidden"></div>
+    <div id="places-sheet" class="car-sheet hidden" role="dialog" aria-modal="true" aria-labelledby="places-title">
+      <h2 id="places-title" tabindex="-1" data-t>Saved places</h2>
+      <!-- (its own words: the Trips line agrees with "trips" in some
+           languages, not "places" — round SB review) -->
+      <p id="places-kept" class="muted" data-t>Saved on this phone until you sign out</p>
+      <div id="places-list" class="trips-list"></div>
+      <p id="places-full" class="muted req-hint hidden" data-t>Up to 10 places — remove one to add another</p>
+      <button id="places-add" class="btn btn-small" type="button" data-t>Add a place</button>
+      <button id="places-close" class="btn btn-small" type="button" data-t>Close</button>
+    </div>
+    <div id="place-backdrop" class="car-backdrop hidden"></div>
+    <form id="place-sheet" class="car-sheet hidden" role="dialog" aria-modal="true" aria-labelledby="place-title" novalidate>
+      <h2 id="place-title" tabindex="-1"></h2>
+      <label id="place-name-row" class="car-field"><span data-t>Name</span>
+        <input id="place-name" dir="auto" autocomplete="off" maxlength="40" enterkeyhint="next" />
+      </label>
+      <label class="car-field"><span data-t>Address</span>
+        <input id="place-text" dir="auto" autocomplete="off" maxlength="200" enterkeyhint="done" />
+      </label>
+      <div class="req-place-row"><button id="place-pin" type="button" class="btn btn-small req-place"></button><button id="place-pin-clear" type="button" class="btn btn-small req-clear hidden" title="Remove the pin" aria-label="Remove the pin" data-t-attr="title aria-label">✕</button></div>
+      <!-- a pin and no address: a pickup only — a destination needs words
+           (owner, 2026-12-09) -->
+      <p id="place-pinonly" class="muted req-hint hidden" data-t>Without an address, this place can only be a pickup.</p>
+      <p id="place-error" class="delete-error hidden" role="alert"></p>
+      <button id="place-save" class="btn btn-primary" type="submit" data-t>Save</button>
+      <button id="place-remove" class="btn btn-small btn-quiet hidden" type="button" data-t>Remove</button>
+      <button id="place-cancel" class="btn btn-small" type="button" data-t>Cancel</button>
+    </form>
+
     <!-- "Trips": newest first, kept on this phone until you sign out -->
     <div id="trips-backdrop" class="car-backdrop hidden"></div>
     <div id="trips-sheet" class="car-sheet hidden" role="dialog" aria-modal="true" aria-labelledby="trips-title">
       <h2 id="trips-title" tabindex="-1" data-t>Trips</h2>
-      <p class="muted" data-t>Kept on this phone until you sign out</p>
+      <p id="trips-kept" class="muted" data-t>Kept on this phone until you sign out</p>
       <div id="trips-list" class="trips-list"></div>
       <button id="trips-close" class="btn btn-small" type="button" data-t>Close</button>
     </div>

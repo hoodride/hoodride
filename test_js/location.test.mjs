@@ -78,9 +78,23 @@ test("an approximate reading asks for Precise Location at once — with the righ
 // (owner, 2026-11-19: Precise already on, indoors, reads "approximate" too —
 // "turn on Precise Location" was wrong advice there)
 test("approximate: says to step outside if indoors, or CHECK Precise Location — not just 'turn it on'", () => {
-  for (const platform of ["ios", "android", "other"]) {
+  for (const platform of ["ios", "android"]) {
     const m = F.locationMessage({ status: "searching", quality: "approximate", waitedMs: 500, platform, context: "hand" });
     assert.match(m, /^📍 Your location is only approximate\. If you're indoors, step outside — or check that Precise Location is on to ask for a ride: /);
+  }
+});
+
+// (round DA review, 2026-12-08) "other" isn't a computer: the real app
+// never runs on one (device.js shows a QR code; the demo uses no real
+// location) — "other" is what's left once iPads-as-Macs and Android tablets
+// in desktop mode are told apart (platformOf): Windows tablets, Linux
+// phones. They keep the Precise Location line (a "This computer…" line,
+// tried, told tablets something false)
+test("approximate on 'other' (an iPad as a Mac, a tablet in desktop mode): the Precise Location line, no 'computer'", () => {
+  for (const context of ["request", "hand", "drive", "locate"]) {
+    const m = F.locationMessage({ status: "searching", quality: "approximate", waitedMs: 500, platform: "other", context });
+    assert.match(m, /^📍 Your location is only approximate\./, context);
+    assert.doesNotMatch(m, /computer/, context);
   }
 });
 
@@ -288,4 +302,36 @@ test("Android, only approximate: Chrome's per-site Approximate is undone with Re
   // an installed app has no address bar: not offered there
   const app = F.locationMessage({ status: "searching", quality: "approximate", waitedMs: 0, context: "drive", standalone: true, ...F.browserOf(UA.chromeAndroid) });
   assert.doesNotMatch(app, /address/);
+});
+
+// (2026-12-08, owner "go") an iPad's Safari says it's a Mac, and an Android
+// tablet's Chrome in desktop mode says "Linux": both got a computer's
+// browser-settings steps. What the device can do tells them apart, as
+// device.js does: a "Mac" with a touchscreen is an iPad (its Settings are an
+// iPhone's: Privacy & Security › Location Services › Safari Websites); a
+// "Linux" whose main input is touch is an Android tablet
+test("an iPad saying it's a Mac, an Android tablet in desktop mode: their own steps", () => {
+  const MAC = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Safari/605.1.15";
+  const LINUX = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36";
+  assert.deepEqual(F.browserOf(MAC, false, { maxTouchPoints: 5 }), { platform: "ios", app: null });
+  assert.deepEqual(F.browserOf(MAC, false, { maxTouchPoints: 0 }), { platform: "other", app: null });
+  assert.deepEqual(F.browserOf(MAC), { platform: "other", app: null });
+  assert.deepEqual(F.browserOf(LINUX, false, { coarse: true }), { platform: "android", app: "Chrome" });
+  assert.deepEqual(F.browserOf(LINUX, false, { coarse: false }), { platform: "other", app: null });
+  // (a Linux PHONE — PinePhone, Librem 5: "aarch64", touch its main input —
+  // isn't Android: its own browser's steps, not Android's; an Android
+  // tablet in desktop mode says "x86_64" — round DF review)
+  const LINUX_PHONE = "Mozilla/5.0 (X11; Linux aarch64; rv:128.0) Gecko/20100101 Firefox/128.0";
+  assert.deepEqual(F.browserOf(LINUX_PHONE, false, { coarse: true }), { platform: "other", app: null });
+  // (round SH review) Chrome's desktop mode — the default on bigger Android
+  // tablets — reports its platform as "Linux" too (developer.chrome.com/
+  // blog/desktop-mode; Chromium's SetDesktopUserAgentOverride): a tablet
+  // and a Linux 2-in-1 look the same to a page, and the tablet — far
+  // commoner — gets Android's steps
+  assert.deepEqual(F.browserOf(LINUX, false, { coarse: true, uaPlatform: "Linux" }), { platform: "android", app: "Chrome" });
+  // (round SK review) Edge on that tablet sends its desktop mark "Edg/", not
+  // "EdgA/": named Edge, its own steps — it was called Chrome
+  assert.deepEqual(F.browserOf(LINUX + " Edg/131.0.0.0", false, { coarse: true }), { platform: "android", app: "Edge" });
+  const ipad = F.locationMessage({ status: "denied", context: "hand", ...F.browserOf(MAC, false, { maxTouchPoints: 5 }) });
+  assert.match(ipad, /Location Services/);
 });

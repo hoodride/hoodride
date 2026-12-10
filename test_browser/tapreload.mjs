@@ -207,7 +207,9 @@ await journey("tapreload: what you do while the app reloads stays done", async (
   // her next position
   await bannerLike(sam, "BT-Dora is on the way");
   await dora.locate({ latitude: 40.719, longitude: -74.0086 });
-  await bannerLike(sam, "BT-Dora is on the way", " away", "the distance back");
+  // (a pin set: the distance is hers to IT — "… from the pickup" or "near
+  // the pickup", owner (b) 2026-12-08)
+  await bannerLike(sam, "BT-Dora is on the way", " the pickup", "the distance back — to the pin");
 
   step("Dora taps I'm here while a reload is loading: arrived, on both");
   await dora.waitFor(`!document.getElementById("btn-arrived").classList.contains("hidden")`, "the I'm here button");

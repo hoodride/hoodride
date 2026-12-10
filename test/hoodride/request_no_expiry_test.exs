@@ -110,7 +110,7 @@ defmodule Hoodride.RequestNoExpiryTest do
     place = {r.id, d.id, ts}
     :ets.insert(:request_after, {place, 42})
     # (out for an Accept: not in the table, its rider marked as accepting)
-    :ets.insert(:ride_requests_accepting, {r.id, {self(), make_ref()}})
+    :ets.insert(:ride_requests_accepting, {r.id, {self(), {make_ref(), 0}}})
 
     Hoodride.Requests.heal_index(300)
 

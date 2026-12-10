@@ -1,0 +1,4789 @@
+{
+  "note": "One word per key term per language (owner 2026-12-09): test_js/glossary.test.mjs checks every translation whose English uses a term uses that language's word (stem, a case-insensitive JS regex, flags iu). The brand name 'Hood Ride' is not the term 'ride'. 'exempt': the English word in another sense there (a verb, map apps, a settings path read as the phone's own menu).",
+  "patterns": {
+    "pin": "\\bpin(s|ned)?\\b",
+    "pickup": "\\bpick(-| )?up\\b|\\bpickup\\b",
+    "destination": "\\bdestination\\b|where you're going",
+    "map": "\\bmap\\b",
+    "driver": "\\bdriver(s)?\\b",
+    "ride": "\\bride(s)?\\b",
+    "trip": "\\btrip(s)?\\b",
+    "request": "\\brequest(s|ed)?\\b",
+    "chat": "\\bchat(s)?\\b",
+    "block": "\\bblock(ed|s)?\\b",
+    "location": "\\blocation\\b"
+  },
+  "exact": {
+    "place": [
+      "Saved places",
+      "Add a place",
+      "No places yet",
+      "Up to 10 places — remove one to add another",
+      "📍 Move the map to put the pin on this place"
+    ],
+    "home": [
+      "Home"
+    ],
+    "work": [
+      "Work"
+    ]
+  },
+  "langs": {
+    "am": {
+      "terms": {
+        "pin": {
+          "stem": "ምልክ",
+          "word": "ምልክት"
+        },
+        "pickup": {
+          "stem": "መሳፈሪያ",
+          "word": "የመሳፈሪያ ቦታ"
+        },
+        "destination": {
+          "stem": "መድረሻ",
+          "word": "መድረሻ"
+        },
+        "map": {
+          "stem": "ካርታ",
+          "word": "ካርታ"
+        },
+        "driver": {
+          "stem": "ሹፌ",
+          "word": "ሹፌር"
+        },
+        "ride": {
+          "stem": "ጉዞ",
+          "word": "ጉዞ"
+        },
+        "trip": {
+          "stem": "ጉዞ",
+          "word": "ጉዞ"
+        },
+        "request": {
+          "stem": "ጥያቄ|ጠይ|ጠየ",
+          "word": "ጥያቄ"
+        },
+        "chat": {
+          "stem": "ውይይ",
+          "word": "ውይይት"
+        },
+        "block": {
+          "stem": "ግድ|ግደ|ግዷ|ገድ|ገዱ|ገደ|ገዳ|ገዷ",
+          "word": "ማገድ (አግድ / የታገዱ)"
+        },
+        "location": {
+          "stem": "አካባቢ",
+          "word": "አካባቢ"
+        },
+        "place": {
+          "stem": "ቦታ",
+          "word": "ቦታ"
+        },
+        "home": {
+          "stem": "ቤት",
+          "word": "ቤት"
+        },
+        "work": {
+          "stem": "ሥራ|ስራ",
+          "word": "ሥራ"
+        }
+      },
+      "exempt": [
+        {
+          "term": "ride",
+          "msgid": "Riders who leave something in your car can call you. It's sent only to the people you ride with, and never shown on your card."
+        },
+        {
+          "term": "location",
+          "msgid": "Settings › Apps › {app} › Permissions › Location"
+        },
+        {
+          "term": "location",
+          "msgid": "Settings › Privacy & Security › Location Services › {app} › Precise Location: on"
+        },
+        {
+          "term": "location",
+          "msgid": "Settings › Privacy & Security › Location Services › {app} › While Using the App, and turn on Precise Location"
+        },
+        {
+          "term": "location",
+          "msgid": "click the icon at the left of the web address bar (top of the browser) › Location › Allow"
+        },
+        {
+          "term": "location",
+          "msgid": "open the menu › Settings › Sites and downloads › Site permissions › Location › allow Hood Ride"
+        },
+        {
+          "term": "location",
+          "msgid": "open your browser's Settings › Privacy and security › Site settings › Location › allow Hood Ride"
+        },
+        {
+          "term": "location",
+          "msgid": "open {app} › ⋮ › Settings › Site settings › Location › allow Hood Ride"
+        },
+        {
+          "term": "location",
+          "msgid": "open ⋮ › Settings › Site settings › Exceptions › this site › Location › Allowed"
+        },
+        {
+          "term": "location",
+          "msgid": "tap the icon at the left of the web address bar (top of the screen) › Permissions › Location › Allow (choose Precise if asked)"
+        },
+        {
+          "term": "location",
+          "msgid": "turn on Location (swipe down › Location)"
+        },
+        {
+          "term": "location",
+          "msgid": "turn on Location Services (Settings › Privacy & Security)"
+        },
+        {
+          "term": "pickup",
+          "msgid": "yo, saw your hand ✋ need a pickup?"
+        },
+        {
+          "term": "location",
+          "msgid": "{site} — and in your phone's {steps} › Allow, with Use precise location on"
+        },
+        {
+          "term": "location",
+          "msgid": "{steps} › Use precise location"
+        },
+        {
+          "term": "ride",
+          "msgid": "✋ Ride"
+        }
+      ]
+    },
+    "ar": {
+      "terms": {
+        "pin": {
+          "stem": "علام",
+          "word": "علامة"
+        },
+        "pickup": {
+          "stem": "ركوب",
+          "word": "مكان الركوب"
+        },
+        "destination": {
+          "stem": "وجه[ةت]",
+          "word": "الوجهة"
+        },
+        "map": {
+          "stem": "خريط",
+          "word": "خريطة"
+        },
+        "driver": {
+          "stem": "سائق",
+          "word": "سائق"
+        },
+        "ride": {
+          "stem": "توصيل",
+          "word": "توصيلة"
+        },
+        "trip": {
+          "stem": "رحل",
+          "word": "رحلة"
+        },
+        "request": {
+          "stem": "طلب",
+          "word": "طلب"
+        },
+        "chat": {
+          "stem": "دردش",
+          "word": "دردشة"
+        },
+        "block": {
+          "stem": "حظر|محظو",
+          "word": "حظر"
+        },
+        "location": {
+          "stem": "موقع",
+          "word": "موقع"
+        },
+        "place": {
+          "stem": "مكان|أماكن",
+          "word": "مكان / أماكن"
+        },
+        "home": {
+          "stem": "منزل",
+          "word": "المنزل"
+        },
+        "work": {
+          "stem": "عمل",
+          "word": "العمل"
+        }
+      },
+      "exempt": [
+        {
+          "term": "ride",
+          "msgid": "Riders who leave something in your car can call you. It's sent only to the people you ride with, and never shown on your card."
+        },
+        {
+          "term": "pickup",
+          "msgid": "yo, saw your hand ✋ need a pickup?"
+        },
+        {
+          "term": "ride",
+          "msgid": "✋ Ride"
+        }
+      ]
+    },
+    "bn": {
+      "terms": {
+        "pin": {
+          "stem": "পিন",
+          "word": "পিন"
+        },
+        "pickup": {
+          "stem": "পিকআপ",
+          "word": "পিকআপ"
+        },
+        "destination": {
+          "stem": "গন্তব্য",
+          "word": "গন্তব্য"
+        },
+        "map": {
+          "stem": "মানচিত্র",
+          "word": "মানচিত্র"
+        },
+        "driver": {
+          "stem": "ড্রাইভার",
+          "word": "ড্রাইভার"
+        },
+        "ride": {
+          "stem": "রাইড",
+          "word": "রাইড"
+        },
+        "trip": {
+          "stem": "যাত্রা",
+          "word": "যাত্রা"
+        },
+        "request": {
+          "stem": "অনুরোধ",
+          "word": "অনুরোধ"
+        },
+        "chat": {
+          "stem": "চ্যাট",
+          "word": "চ্যাট"
+        },
+        "block": {
+          "stem": "ব্লক",
+          "word": "ব্লক"
+        },
+        "location": {
+          "stem": "লোকেশন",
+          "word": "লোকেশন"
+        },
+        "place": {
+          "stem": "জা(য়|য়)গা",
+          "word": "জায়গা"
+        },
+        "home": {
+          "stem": "বা(ড়|ড়)ি",
+          "word": "বাড়ি"
+        },
+        "work": {
+          "stem": "কর্মস্থল",
+          "word": "কর্মস্থল"
+        }
+      },
+      "exempt": [
+        {
+          "term": "ride",
+          "msgid": "Riders who leave something in your car can call you. It's sent only to the people you ride with, and never shown on your card."
+        },
+        {
+          "term": "location",
+          "msgid": "open ⋮ › Settings › Site settings › Exceptions › this site › Location › Allowed"
+        },
+        {
+          "term": "pickup",
+          "msgid": "yo, saw your hand ✋ need a pickup?"
+        }
+      ]
+    },
+    "ca": {
+      "terms": {
+        "pin": {
+          "stem": "marca",
+          "word": "marcador"
+        },
+        "pickup": {
+          "stem": "recoll|recull",
+          "word": "recollida"
+        },
+        "destination": {
+          "stem": "destinaci",
+          "word": "destinació"
+        },
+        "map": {
+          "stem": "mapa",
+          "word": "mapa"
+        },
+        "driver": {
+          "stem": "conductor",
+          "word": "conductor"
+        },
+        "ride": {
+          "stem": "viat[gj]",
+          "word": "viatge"
+        },
+        "trip": {
+          "stem": "viat[gj]",
+          "word": "viatge"
+        },
+        "request": {
+          "stem": "sol·licit",
+          "word": "sol·licitud"
+        },
+        "chat": {
+          "stem": "xat",
+          "word": "xat"
+        },
+        "block": {
+          "stem": "bloqu",
+          "word": "bloquejar"
+        },
+        "location": {
+          "stem": "ubicaci",
+          "word": "ubicació"
+        },
+        "place": {
+          "stem": "lloc",
+          "word": "lloc"
+        },
+        "home": {
+          "stem": "casa",
+          "word": "Casa"
+        },
+        "work": {
+          "stem": "feina",
+          "word": "Feina"
+        }
+      },
+      "exempt": [
+        {
+          "term": "location",
+          "msgid": "turn on Location Services (Settings › Privacy & Security)"
+        },
+        {
+          "term": "pickup",
+          "msgid": "yo, saw your hand ✋ need a pickup?"
+        }
+      ]
+    },
+    "cs": {
+      "terms": {
+        "pin": {
+          "stem": "špendlík",
+          "word": "špendlík"
+        },
+        "pickup": {
+          "stem": "vyzvedn",
+          "word": "vyzvednutí"
+        },
+        "destination": {
+          "stem": "cíl",
+          "word": "cíl"
+        },
+        "map": {
+          "stem": "map",
+          "word": "mapa"
+        },
+        "driver": {
+          "stem": "řidič",
+          "word": "řidič"
+        },
+        "ride": {
+          "stem": "jízd",
+          "word": "jízda"
+        },
+        "trip": {
+          "stem": "jízd",
+          "word": "jízda"
+        },
+        "request": {
+          "stem": "žádost|požád|žádá|žádat",
+          "word": "žádost (požádat)"
+        },
+        "chat": {
+          "stem": "chat",
+          "word": "chat"
+        },
+        "block": {
+          "stem": "blok",
+          "word": "zablokovat"
+        },
+        "location": {
+          "stem": "polo[hzž]",
+          "word": "poloha"
+        },
+        "place": {
+          "stem": "míst",
+          "word": "místo"
+        },
+        "home": {
+          "stem": "domov",
+          "word": "Domov"
+        },
+        "work": {
+          "stem": "práce",
+          "word": "Práce"
+        }
+      },
+      "exempt": [
+        {
+          "term": "ride",
+          "msgid": "Riders who leave something in your car can call you. It's sent only to the people you ride with, and never shown on your card."
+        },
+        {
+          "term": "ride",
+          "msgid": "so your ride partner can find you"
+        },
+        {
+          "term": "ride",
+          "msgid": "✋ Ride"
+        },
+        {
+          "term": "ride",
+          "msgid": "📍 Share your location so your ride partner can find you"
+        }
+      ]
+    },
+    "da": {
+      "terms": {
+        "pin": {
+          "stem": "nål",
+          "word": "nål"
+        },
+        "pickup": {
+          "stem": "afhent",
+          "word": "afhentning"
+        },
+        "destination": {
+          "stem": "destination",
+          "word": "destination"
+        },
+        "map": {
+          "stem": "kort",
+          "word": "kort"
+        },
+        "driver": {
+          "stem": "chauffør",
+          "word": "chauffør"
+        },
+        "ride": {
+          "stem": "\\btur",
+          "word": "tur"
+        },
+        "trip": {
+          "stem": "\\btur",
+          "word": "tur"
+        },
+        "request": {
+          "stem": "anmod",
+          "word": "anmodning (anmode om)"
+        },
+        "chat": {
+          "stem": "chat",
+          "word": "chat"
+        },
+        "block": {
+          "stem": "bloker",
+          "word": "blokere"
+        },
+        "location": {
+          "stem": "placering",
+          "word": "placering"
+        },
+        "place": {
+          "stem": "sted",
+          "word": "sted"
+        },
+        "home": {
+          "stem": "hjem",
+          "word": "Hjem"
+        },
+        "work": {
+          "stem": "arbejde",
+          "word": "Arbejde"
+        }
+      },
+      "exempt": [
+        {
+          "term": "ride",
+          "msgid": "Riders who leave something in your car can call you. It's sent only to the people you ride with, and never shown on your card."
+        },
+        {
+          "term": "location",
+          "msgid": "Settings › Apps › {app} › Permissions › Location"
+        },
+        {
+          "term": "location",
+          "msgid": "Settings › Privacy & Security › Location Services › {app} › Precise Location: on"
+        },
+        {
+          "term": "location",
+          "msgid": "Settings › Privacy & Security › Location Services › {app} › While Using the App, and turn on Precise Location"
+        },
+        {
+          "term": "location",
+          "msgid": "click the icon at the left of the web address bar (top of the browser) › Location › Allow"
+        },
+        {
+          "term": "location",
+          "msgid": "open your browser's Settings › Privacy and security › Site settings › Location › allow Hood Ride"
+        },
+        {
+          "term": "location",
+          "msgid": "open {app} › ⋮ › Settings › Site settings › Location › allow Hood Ride"
+        },
+        {
+          "term": "location",
+          "msgid": "open ⋮ › Settings › Site settings › Exceptions › this site › Location › Allowed"
+        },
+        {
+          "term": "ride",
+          "msgid": "so your ride partner can find you"
+        },
+        {
+          "term": "location",
+          "msgid": "tap the icon at the left of the web address bar (top of the screen) › Permissions › Location › Allow (choose Precise if asked)"
+        },
+        {
+          "term": "location",
+          "msgid": "turn on Location (swipe down › Location)"
+        },
+        {
+          "term": "location",
+          "msgid": "turn on Location Services (Settings › Privacy & Security)"
+        },
+        {
+          "term": "pickup",
+          "msgid": "yo, saw your hand ✋ need a pickup?"
+        },
+        {
+          "term": "location",
+          "msgid": "{site} — and in your phone's {steps} › Allow, with Use precise location on"
+        },
+        {
+          "term": "location",
+          "msgid": "{steps} › Use precise location"
+        },
+        {
+          "term": "ride",
+          "msgid": "✋ Ride"
+        },
+        {
+          "term": "ride",
+          "msgid": "📍 Share your location so your ride partner can find you"
+        }
+      ]
+    },
+    "de": {
+      "terms": {
+        "pin": {
+          "stem": "markier",
+          "word": "Markierung"
+        },
+        "pickup": {
+          "stem": "abhol",
+          "word": "Abholung"
+        },
+        "destination": {
+          "stem": "ziel",
+          "word": "Ziel"
+        },
+        "map": {
+          "stem": "karte",
+          "word": "Karte"
+        },
+        "driver": {
+          "stem": "fahrer",
+          "word": "Fahrer"
+        },
+        "ride": {
+          "stem": "fahrt",
+          "word": "Fahrt"
+        },
+        "trip": {
+          "stem": "fahrt",
+          "word": "Fahrt"
+        },
+        "request": {
+          "stem": "an(ge)?frag",
+          "word": "Anfrage (anfragen)"
+        },
+        "chat": {
+          "stem": "chat",
+          "word": "Chat"
+        },
+        "block": {
+          "stem": "blockier",
+          "word": "blockieren"
+        },
+        "location": {
+          "stem": "standort",
+          "word": "Standort"
+        },
+        "place": {
+          "stem": "(^|[^a-zäöüß])ort(e|en|es|s)?([^a-zäöüß]|$)",
+          "word": "Ort"
+        },
+        "home": {
+          "stem": "zuhause",
+          "word": "Zuhause"
+        },
+        "work": {
+          "stem": "arbeit",
+          "word": "Arbeit"
+        }
+      },
+      "exempt": [
+        {
+          "term": "ride",
+          "msgid": "Riders who leave something in your car can call you. It's sent only to the people you ride with, and never shown on your card."
+        },
+        {
+          "term": "location",
+          "msgid": "turn on Location Services (Settings › Privacy & Security)"
+        },
+        {
+          "term": "ride",
+          "msgid": "✋ Ride"
+        }
+      ]
+    },
+    "el": {
+      "terms": {
+        "pin": {
+          "stem": "δείκτ|δεικτ",
+          "word": "δείκτης"
+        },
+        "pickup": {
+          "stem": "παραλαβ",
+          "word": "παραλαβή"
+        },
+        "destination": {
+          "stem": "προορισμ",
+          "word": "προορισμός"
+        },
+        "map": {
+          "stem": "χάρτ|χαρτ",
+          "word": "χάρτης"
+        },
+        "driver": {
+          "stem": "οδηγ(ός|ό|ού|οί|ούς|ών)",
+          "word": "οδηγός"
+        },
+        "ride": {
+          "stem": "διαδρομ",
+          "word": "διαδρομή"
+        },
+        "trip": {
+          "stem": "διαδρομ",
+          "word": "διαδρομή"
+        },
+        "request": {
+          "stem": "αίτημ|αιτήμ|αιτημ|ζητ|ζήτ",
+          "word": "αίτημα (ζητώ)"
+        },
+        "chat": {
+          "stem": "συνομιλ",
+          "word": "συνομιλία"
+        },
+        "block": {
+          "stem": "αποκλε",
+          "word": "αποκλεισμός"
+        },
+        "location": {
+          "stem": "τοποθεσ",
+          "word": "τοποθεσία"
+        },
+        "place": {
+          "stem": "(^|[^α-ωά-ώ])μέρ(ος|ους|η|ών)",
+          "word": "μέρος"
+        },
+        "home": {
+          "stem": "σπίτι",
+          "word": "Σπίτι"
+        },
+        "work": {
+          "stem": "δουλει",
+          "word": "Δουλειά"
+        }
+      },
+      "exempt": [
+        {
+          "term": "ride",
+          "msgid": "Riders who leave something in your car can call you. It's sent only to the people you ride with, and never shown on your card."
+        },
+        {
+          "term": "ride",
+          "msgid": "so your ride partner can find you"
+        },
+        {
+          "term": "pickup",
+          "msgid": "yo, saw your hand ✋ need a pickup?"
+        },
+        {
+          "term": "ride",
+          "msgid": "✋ Ride"
+        },
+        {
+          "term": "ride",
+          "msgid": "📍 Share your location so your ride partner can find you"
+        }
+      ]
+    },
+    "es": {
+      "terms": {
+        "pin": {
+          "stem": "m[aá]rca",
+          "word": "marcador"
+        },
+        "pickup": {
+          "stem": "recog",
+          "word": "recogida"
+        },
+        "destination": {
+          "stem": "destino",
+          "word": "destino"
+        },
+        "map": {
+          "stem": "mapa",
+          "word": "mapa"
+        },
+        "driver": {
+          "stem": "conductor",
+          "word": "conductor"
+        },
+        "ride": {
+          "stem": "viaje",
+          "word": "viaje"
+        },
+        "trip": {
+          "stem": "viaje",
+          "word": "viaje"
+        },
+        "request": {
+          "stem": "solicit",
+          "word": "solicitud (solicitar)"
+        },
+        "chat": {
+          "stem": "chat",
+          "word": "chat"
+        },
+        "block": {
+          "stem": "bloque",
+          "word": "bloquear"
+        },
+        "location": {
+          "stem": "ubicaci",
+          "word": "ubicación"
+        },
+        "place": {
+          "stem": "lugar",
+          "word": "lugar"
+        },
+        "home": {
+          "stem": "casa",
+          "word": "Casa"
+        },
+        "work": {
+          "stem": "trabajo",
+          "word": "Trabajo"
+        }
+      },
+      "exempt": [
+        {
+          "term": "ride",
+          "msgid": "Riders who leave something in your car can call you. It's sent only to the people you ride with, and never shown on your card."
+        },
+        {
+          "term": "location",
+          "msgid": "turn on Location Services (Settings › Privacy & Security)"
+        },
+        {
+          "term": "pickup",
+          "msgid": "yo, saw your hand ✋ need a pickup?"
+        },
+        {
+          "term": "ride",
+          "msgid": "✋ Ride"
+        }
+      ]
+    },
+    "fa": {
+      "terms": {
+        "pin": {
+          "stem": "پین",
+          "word": "پین"
+        },
+        "pickup": {
+          "stem": "سوار",
+          "word": "محل سوار شدن"
+        },
+        "destination": {
+          "stem": "مقصد",
+          "word": "مقصد"
+        },
+        "map": {
+          "stem": "نقشه",
+          "word": "نقشه"
+        },
+        "driver": {
+          "stem": "راننده",
+          "word": "راننده"
+        },
+        "ride": {
+          "stem": "سفر",
+          "word": "سفر"
+        },
+        "trip": {
+          "stem": "سفر",
+          "word": "سفر"
+        },
+        "request": {
+          "stem": "درخواست",
+          "word": "درخواست"
+        },
+        "chat": {
+          "stem": "گفتگو",
+          "word": "گفتگو"
+        },
+        "block": {
+          "stem": "مسدود",
+          "word": "مسدود کردن"
+        },
+        "location": {
+          "stem": "موقعیت",
+          "word": "موقعیت"
+        },
+        "place": {
+          "stem": "مکان",
+          "word": "مکان"
+        },
+        "home": {
+          "stem": "خانه",
+          "word": "خانه"
+        },
+        "work": {
+          "stem": "محل کار",
+          "word": "محل کار"
+        }
+      },
+      "exempt": [
+        {
+          "term": "location",
+          "msgid": "Settings › Apps › {app} › Permissions › Location"
+        },
+        {
+          "term": "location",
+          "msgid": "Settings › Privacy & Security › Location Services › {app} › Precise Location: on"
+        },
+        {
+          "term": "location",
+          "msgid": "Settings › Privacy & Security › Location Services › {app} › While Using the App, and turn on Precise Location"
+        },
+        {
+          "term": "location",
+          "msgid": "click the icon at the left of the web address bar (top of the browser) › Location › Allow"
+        },
+        {
+          "term": "location",
+          "msgid": "open the menu › Settings › Sites and downloads › Site permissions › Location › allow Hood Ride"
+        },
+        {
+          "term": "location",
+          "msgid": "open your browser's Settings › Privacy and security › Site settings › Location › allow Hood Ride"
+        },
+        {
+          "term": "location",
+          "msgid": "open {app} › ⋮ › Settings › Site settings › Location › allow Hood Ride"
+        },
+        {
+          "term": "location",
+          "msgid": "open ⋮ › Settings › Site settings › Exceptions › this site › Location › Allowed"
+        },
+        {
+          "term": "location",
+          "msgid": "tap the icon at the left of the web address bar (top of the screen) › Permissions › Location › Allow (choose Precise if asked)"
+        },
+        {
+          "term": "location",
+          "msgid": "turn on Location (swipe down › Location)"
+        },
+        {
+          "term": "location",
+          "msgid": "turn on Location Services (Settings › Privacy & Security)"
+        },
+        {
+          "term": "pickup",
+          "msgid": "yo, saw your hand ✋ need a pickup?"
+        },
+        {
+          "term": "location",
+          "msgid": "{site} — and in your phone's {steps} › Allow, with Use precise location on"
+        },
+        {
+          "term": "location",
+          "msgid": "{steps} › Use precise location"
+        },
+        {
+          "term": "ride",
+          "msgid": "✋ Ride"
+        }
+      ]
+    },
+    "fi": {
+      "terms": {
+        "pin": {
+          "stem": "merk",
+          "word": "merkki"
+        },
+        "pickup": {
+          "stem": "nou[dt]",
+          "word": "nouto"
+        },
+        "destination": {
+          "stem": "määränp",
+          "word": "määränpää"
+        },
+        "map": {
+          "stem": "kart",
+          "word": "kartta"
+        },
+        "driver": {
+          "stem": "kuljettaj",
+          "word": "kuljettaja"
+        },
+        "ride": {
+          "stem": "kyy[dt]",
+          "word": "kyyti"
+        },
+        "trip": {
+          "stem": "matk",
+          "word": "matka"
+        },
+        "request": {
+          "stem": "pyy[ndts]",
+          "word": "pyyntö (pyytää)"
+        },
+        "chat": {
+          "stem": "chat",
+          "word": "chat"
+        },
+        "block": {
+          "stem": "est[äe]",
+          "word": "estää"
+        },
+        "location": {
+          "stem": "sijain",
+          "word": "sijainti"
+        },
+        "place": {
+          "stem": "paik",
+          "word": "paikka"
+        },
+        "home": {
+          "stem": "ko[td]i",
+          "word": "Koti"
+        },
+        "work": {
+          "stem": "työ",
+          "word": "Työ"
+        }
+      },
+      "exempt": [
+        {
+          "term": "ride",
+          "msgid": "Riders who leave something in your car can call you. It's sent only to the people you ride with, and never shown on your card."
+        },
+        {
+          "term": "pickup",
+          "msgid": "yo, saw your hand ✋ need a pickup?"
+        },
+        {
+          "term": "ride",
+          "msgid": "✋ Ride"
+        }
+      ]
+    },
+    "fil": {
+      "terms": {
+        "pin": {
+          "stem": "pin",
+          "word": "pin"
+        },
+        "pickup": {
+          "stem": "sund[uo]",
+          "word": "sunduan"
+        },
+        "destination": {
+          "stem": "destinasyon",
+          "word": "destinasyon"
+        },
+        "map": {
+          "stem": "mapa",
+          "word": "mapa"
+        },
+        "driver": {
+          "stem": "driver",
+          "word": "driver"
+        },
+        "ride": {
+          "stem": "sakay",
+          "word": "sakay"
+        },
+        "trip": {
+          "stem": "biyahe",
+          "word": "biyahe"
+        },
+        "request": {
+          "stem": "hiling|humiling|hiniling",
+          "word": "hiling (humiling)"
+        },
+        "chat": {
+          "stem": "chat",
+          "word": "chat"
+        },
+        "block": {
+          "stem": "block",
+          "word": "i-block"
+        },
+        "location": {
+          "stem": "lokasyon",
+          "word": "lokasyon"
+        },
+        "place": {
+          "stem": "lugar",
+          "word": "lugar"
+        },
+        "home": {
+          "stem": "bahay",
+          "word": "Bahay"
+        },
+        "work": {
+          "stem": "trabaho",
+          "word": "Trabaho"
+        }
+      },
+      "exempt": [
+        {
+          "term": "ride",
+          "msgid": "Riders who leave something in your car can call you. It's sent only to the people you ride with, and never shown on your card."
+        },
+        {
+          "term": "location",
+          "msgid": "Settings › Privacy & Security › Location Services › {app} › Precise Location: on"
+        },
+        {
+          "term": "location",
+          "msgid": "Settings › Privacy & Security › Location Services › {app} › While Using the App, and turn on Precise Location"
+        },
+        {
+          "term": "location",
+          "msgid": "open the menu › Settings › Sites and downloads › Site permissions › Location › allow Hood Ride"
+        },
+        {
+          "term": "location",
+          "msgid": "turn on Location Services (Settings › Privacy & Security)"
+        },
+        {
+          "term": "ride",
+          "msgid": "✋ Ride"
+        }
+      ]
+    },
+    "fr": {
+      "terms": {
+        "pin": {
+          "stem": "repère",
+          "word": "repère"
+        },
+        "pickup": {
+          "stem": "prise en charge",
+          "word": "prise en charge"
+        },
+        "destination": {
+          "stem": "destination",
+          "word": "destination"
+        },
+        "map": {
+          "stem": "carte",
+          "word": "carte"
+        },
+        "driver": {
+          "stem": "conduct",
+          "word": "conducteur"
+        },
+        "ride": {
+          "stem": "trajet",
+          "word": "trajet"
+        },
+        "trip": {
+          "stem": "trajet",
+          "word": "trajet"
+        },
+        "request": {
+          "stem": "demand",
+          "word": "demande (demander)"
+        },
+        "chat": {
+          "stem": "discussion",
+          "word": "discussion"
+        },
+        "block": {
+          "stem": "bloqu",
+          "word": "bloquer"
+        },
+        "location": {
+          "stem": "position",
+          "word": "position"
+        },
+        "place": {
+          "stem": "lieu",
+          "word": "lieu"
+        },
+        "home": {
+          "stem": "domicile",
+          "word": "Domicile"
+        },
+        "work": {
+          "stem": "travail",
+          "word": "Travail"
+        }
+      },
+      "exempt": [
+        {
+          "term": "ride",
+          "msgid": "Riders who leave something in your car can call you. It's sent only to the people you ride with, and never shown on your card."
+        },
+        {
+          "term": "location",
+          "msgid": "open ⋮ › Settings › Site settings › Exceptions › this site › Location › Allowed"
+        },
+        {
+          "term": "location",
+          "msgid": "turn on Location Services (Settings › Privacy & Security)"
+        },
+        {
+          "term": "location",
+          "msgid": "turn on location for this device"
+        },
+        {
+          "term": "pickup",
+          "msgid": "yo, saw your hand ✋ need a pickup?"
+        },
+        {
+          "term": "ride",
+          "msgid": "✋ Ride"
+        },
+        {
+          "term": "location",
+          "msgid": "📍 Location is off on this device — {steps} {why}"
+        }
+      ]
+    },
+    "gu": {
+      "terms": {
+        "pin": {
+          "stem": "પિન",
+          "word": "પિન"
+        },
+        "pickup": {
+          "stem": "પિકઅપ",
+          "word": "પિકઅપ"
+        },
+        "destination": {
+          "stem": "મુકામ",
+          "word": "મુકામ"
+        },
+        "map": {
+          "stem": "નકશ",
+          "word": "નકશો"
+        },
+        "driver": {
+          "stem": "ડ્રાઇવર",
+          "word": "ડ્રાઇવર"
+        },
+        "ride": {
+          "stem": "રાઇડ",
+          "word": "રાઇડ"
+        },
+        "trip": {
+          "stem": "સફર",
+          "word": "સફર"
+        },
+        "request": {
+          "stem": "વિનંતી",
+          "word": "વિનંતી"
+        },
+        "chat": {
+          "stem": "ચૅટ",
+          "word": "ચૅટ"
+        },
+        "block": {
+          "stem": "બ્લૉક",
+          "word": "બ્લૉક"
+        },
+        "location": {
+          "stem": "સ્થાન",
+          "word": "સ્થાન"
+        },
+        "place": {
+          "stem": "જગ્યા",
+          "word": "જગ્યા"
+        },
+        "home": {
+          "stem": "ઘર",
+          "word": "ઘર"
+        },
+        "work": {
+          "stem": "ઓફિસ",
+          "word": "ઓફિસ"
+        }
+      },
+      "exempt": [
+        {
+          "term": "pin",
+          "msgid": "📍 Pin it on the map"
+        },
+        {
+          "term": "pickup",
+          "msgid": "yo, saw your hand ✋ need a pickup?"
+        },
+        {
+          "term": "destination",
+          "msgid": "Type where you're going"
+        },
+        {
+          "term": "ride",
+          "msgid": "Riders who leave something in your car can call you. It's sent only to the people you ride with, and never shown on your card."
+        },
+        {
+          "term": "location",
+          "msgid": "Settings › Apps › {app} › Permissions › Location"
+        },
+        {
+          "term": "location",
+          "msgid": "Settings › Privacy & Security › Location Services › {app} › Precise Location: on"
+        },
+        {
+          "term": "location",
+          "msgid": "Settings › Privacy & Security › Location Services › {app} › While Using the App, and turn on Precise Location"
+        },
+        {
+          "term": "location",
+          "msgid": "turn on Location (swipe down › Location)"
+        },
+        {
+          "term": "location",
+          "msgid": "turn on Location Services (Settings › Privacy & Security)"
+        },
+        {
+          "term": "location",
+          "msgid": "{site} — and in your phone's {steps} › Allow, with Use precise location on"
+        },
+        {
+          "term": "location",
+          "msgid": "{steps} › Use precise location"
+        }
+      ]
+    },
+    "he": {
+      "terms": {
+        "pin": {
+          "stem": "סיכ",
+          "word": "סיכה"
+        },
+        "pickup": {
+          "stem": "איסוף",
+          "word": "איסוף"
+        },
+        "destination": {
+          "stem": "יעד",
+          "word": "יעד"
+        },
+        "map": {
+          "stem": "מפ(ה|ת)",
+          "word": "מפה"
+        },
+        "driver": {
+          "stem": "נהג",
+          "word": "נהג"
+        },
+        "ride": {
+          "stem": "נסיע",
+          "word": "נסיעה"
+        },
+        "trip": {
+          "stem": "נסיע",
+          "word": "נסיעות"
+        },
+        "request": {
+          "stem": "ב(י)?קש",
+          "word": "בקשה"
+        },
+        "chat": {
+          "stem": "צ[׳']אט",
+          "word": "צ׳אט"
+        },
+        "block": {
+          "stem": "ח(ו)?ס(י|ו)?[מם]",
+          "word": "חסימה"
+        },
+        "location": {
+          "stem": "מיקום",
+          "word": "מיקום"
+        },
+        "place": {
+          "stem": "מקו?[מם]",
+          "word": "מקום"
+        },
+        "home": {
+          "stem": "בית",
+          "word": "בית"
+        },
+        "work": {
+          "stem": "עבודה",
+          "word": "עבודה"
+        }
+      },
+      "exempt": [
+        {
+          "term": "pin",
+          "msgid": "Type an address or pin it on the map"
+        },
+        {
+          "term": "pin",
+          "msgid": "📍 Pin it on the map"
+        },
+        {
+          "term": "pin",
+          "msgid": "📍 Pinned place · {when}"
+        },
+        {
+          "term": "destination",
+          "msgid": "Type where you're going"
+        },
+        {
+          "term": "ride",
+          "msgid": "Riders who leave something in your car can call you. It's sent only to the people you ride with, and never shown on your card."
+        }
+      ]
+    },
+    "hi": {
+      "terms": {
+        "pin": {
+          "stem": "पिन",
+          "word": "पिन"
+        },
+        "pickup": {
+          "stem": "पिकअप",
+          "word": "पिकअप"
+        },
+        "destination": {
+          "stem": "मंज़?िल",
+          "word": "मंज़िल"
+        },
+        "map": {
+          "stem": "मैप",
+          "word": "मैप"
+        },
+        "driver": {
+          "stem": "ड्राइवर",
+          "word": "ड्राइवर"
+        },
+        "ride": {
+          "stem": "राइड",
+          "word": "राइड"
+        },
+        "trip": {
+          "stem": "सफ़?र",
+          "word": "सफ़र"
+        },
+        "request": {
+          "stem": "अनुरोध",
+          "word": "अनुरोध"
+        },
+        "chat": {
+          "stem": "चैट",
+          "word": "चैट"
+        },
+        "block": {
+          "stem": "ब्लॉक",
+          "word": "ब्लॉक"
+        },
+        "location": {
+          "stem": "लोकेशन",
+          "word": "लोकेशन"
+        },
+        "place": {
+          "stem": "जगह",
+          "word": "जगह"
+        },
+        "home": {
+          "stem": "घर",
+          "word": "घर"
+        },
+        "work": {
+          "stem": "ऑफ़?िस",
+          "word": "ऑफ़िस"
+        }
+      },
+      "exempt": [
+        {
+          "term": "pin",
+          "msgid": "📍 Pin it on the map"
+        },
+        {
+          "term": "destination",
+          "msgid": "Type where you're going"
+        },
+        {
+          "term": "ride",
+          "msgid": "Riders who leave something in your car can call you. It's sent only to the people you ride with, and never shown on your card."
+        },
+        {
+          "term": "request",
+          "msgid": "📩 requested a ride"
+        },
+        {
+          "term": "location",
+          "msgid": "Settings › Apps › {app} › Permissions › Location"
+        },
+        {
+          "term": "location",
+          "msgid": "Settings › Privacy & Security › Location Services › {app} › Precise Location: on"
+        },
+        {
+          "term": "location",
+          "msgid": "Settings › Privacy & Security › Location Services › {app} › While Using the App, and turn on Precise Location"
+        },
+        {
+          "term": "location",
+          "msgid": "click the icon at the left of the web address bar (top of the browser) › Location › Allow"
+        },
+        {
+          "term": "location",
+          "msgid": "open the menu › Settings › Sites and downloads › Site permissions › Location › allow Hood Ride"
+        },
+        {
+          "term": "location",
+          "msgid": "open your browser's Settings › Privacy and security › Site settings › Location › allow Hood Ride"
+        },
+        {
+          "term": "location",
+          "msgid": "open {app} › ⋮ › Settings › Site settings › Location › allow Hood Ride"
+        },
+        {
+          "term": "location",
+          "msgid": "tap the icon at the left of the web address bar (top of the screen) › Permissions › Location › Allow (choose Precise if asked)"
+        },
+        {
+          "term": "location",
+          "msgid": "turn on Location (swipe down › Location)"
+        },
+        {
+          "term": "location",
+          "msgid": "turn on Location Services (Settings › Privacy & Security)"
+        },
+        {
+          "term": "location",
+          "msgid": "{site} — and in your phone's {steps} › Allow, with Use precise location on"
+        },
+        {
+          "term": "location",
+          "msgid": "{steps} › Use precise location"
+        }
+      ]
+    },
+    "hmn": {
+      "terms": {
+        "pin": {
+          "stem": "\\bpin\\b",
+          "word": "pin"
+        },
+        "pickup": {
+          "stem": "chaw tos",
+          "word": "qhov chaw tos"
+        },
+        "destination": {
+          "stem": "chaw mus",
+          "word": "qhov chaw mus"
+        },
+        "map": {
+          "stem": "ntawv qhia",
+          "word": "daim ntawv qhia chaw"
+        },
+        "driver": {
+          "stem": "tsav tsheb",
+          "word": "tus tsav tsheb"
+        },
+        "ride": {
+          "stem": "caij tsheb",
+          "word": "caij tsheb"
+        },
+        "trip": {
+          "stem": "caij tsheb",
+          "word": "kev caij tsheb"
+        },
+        "request": {
+          "stem": "\\bthov\\b",
+          "word": "thov"
+        },
+        "chat": {
+          "stem": "sib tham",
+          "word": "sib tham"
+        },
+        "block": {
+          "stem": "thaiv",
+          "word": "thaiv"
+        },
+        "location": {
+          "stem": "qhov chaw",
+          "word": "qhov chaw"
+        },
+        "place": {
+          "stem": "qhov chaw",
+          "word": "qhov chaw"
+        },
+        "home": {
+          "stem": "\\btsev\\b",
+          "word": "tsev"
+        },
+        "work": {
+          "stem": "chaw ua haujlwm",
+          "word": "chaw ua haujlwm"
+        }
+      },
+      "exempt": [
+        {
+          "term": "pin",
+          "msgid": "📍 Pin it on the map"
+        },
+        {
+          "term": "pin",
+          "msgid": "📍 Pinned place · {when}"
+        },
+        {
+          "term": "pickup",
+          "msgid": "yo, saw your hand ✋ need a pickup?"
+        },
+        {
+          "term": "destination",
+          "msgid": "Type where you're going"
+        },
+        {
+          "term": "destination",
+          "msgid": "🏁 Move the map to put the pin where you're going"
+        },
+        {
+          "term": "location",
+          "msgid": "Settings › Apps › {app} › Permissions › Location"
+        },
+        {
+          "term": "location",
+          "msgid": "Settings › Privacy & Security › Location Services › {app} › Precise Location: on"
+        },
+        {
+          "term": "location",
+          "msgid": "Settings › Privacy & Security › Location Services › {app} › While Using the App, and turn on Precise Location"
+        },
+        {
+          "term": "location",
+          "msgid": "open the menu › Settings › Sites and downloads › Site permissions › Location › allow Hood Ride"
+        },
+        {
+          "term": "location",
+          "msgid": "open your browser's Settings › Privacy and security › Site settings › Location › allow Hood Ride"
+        },
+        {
+          "term": "location",
+          "msgid": "open {app} › ⋮ › Settings › Site settings › Location › allow Hood Ride"
+        },
+        {
+          "term": "location",
+          "msgid": "open ⋮ › Settings › Site settings › Exceptions › this site › Location › Allowed"
+        },
+        {
+          "term": "location",
+          "msgid": "turn on Location (swipe down › Location)"
+        },
+        {
+          "term": "location",
+          "msgid": "turn on Location Services (Settings › Privacy & Security)"
+        },
+        {
+          "term": "location",
+          "msgid": "{site} — and in your phone's {steps} › Allow, with Use precise location on"
+        },
+        {
+          "term": "location",
+          "msgid": "{steps} › Use precise location"
+        }
+      ]
+    },
+    "hr": {
+      "terms": {
+        "pin": {
+          "stem": "pribadač",
+          "word": "pribadača"
+        },
+        "pickup": {
+          "stem": "preuzim",
+          "word": "preuzimanje"
+        },
+        "destination": {
+          "stem": "odredišt",
+          "word": "odredište"
+        },
+        "map": {
+          "stem": "kart",
+          "word": "karta"
+        },
+        "driver": {
+          "stem": "vozač",
+          "word": "vozač"
+        },
+        "ride": {
+          "stem": "vožnj",
+          "word": "vožnja"
+        },
+        "trip": {
+          "stem": "vožnj",
+          "word": "vožnje"
+        },
+        "request": {
+          "stem": "zahtjev",
+          "word": "zahtjev"
+        },
+        "chat": {
+          "stem": "chat",
+          "word": "chat"
+        },
+        "block": {
+          "stem": "blokir",
+          "word": "blokirati"
+        },
+        "location": {
+          "stem": "lokacij",
+          "word": "lokacija"
+        },
+        "place": {
+          "stem": "mjest",
+          "word": "mjesto"
+        },
+        "home": {
+          "stem": "\\bdom",
+          "word": "dom"
+        },
+        "work": {
+          "stem": "posao",
+          "word": "posao"
+        }
+      },
+      "exempt": [
+        {
+          "term": "pin",
+          "msgid": "Type an address or pin it on the map"
+        },
+        {
+          "term": "pin",
+          "msgid": "📍 Pin it on the map"
+        },
+        {
+          "term": "pin",
+          "msgid": "📍 Pinned place · {when}"
+        },
+        {
+          "term": "pickup",
+          "msgid": "yo, saw your hand ✋ need a pickup?"
+        },
+        {
+          "term": "destination",
+          "msgid": "Type where you're going"
+        },
+        {
+          "term": "ride",
+          "msgid": "Riders who leave something in your car can call you. It's sent only to the people you ride with, and never shown on your card."
+        },
+        {
+          "term": "ride",
+          "msgid": "so your ride partner can find you"
+        },
+        {
+          "term": "ride",
+          "msgid": "📍 Share your location so your ride partner can find you"
+        },
+        {
+          "term": "ride",
+          "msgid": "✋ Ride"
+        },
+        {
+          "term": "request",
+          "msgid": "Request ride"
+        },
+        {
+          "term": "request",
+          "msgid": "Requested…"
+        },
+        {
+          "term": "request",
+          "msgid": "📩 requested a ride"
+        }
+      ]
+    },
+    "ht": {
+      "terms": {
+        "pin": {
+          "stem": "pwen",
+          "word": "pwen"
+        },
+        "pickup": {
+          "stem": "vin pran",
+          "word": "kote pou vin pran w"
+        },
+        "destination": {
+          "stem": "destinasyon",
+          "word": "destinasyon"
+        },
+        "map": {
+          "stem": "\\bkat\\b",
+          "word": "kat"
+        },
+        "driver": {
+          "stem": "chofè",
+          "word": "chofè"
+        },
+        "ride": {
+          "stem": "woulib",
+          "word": "woulib"
+        },
+        "trip": {
+          "stem": "vwayaj",
+          "word": "vwayaj"
+        },
+        "request": {
+          "stem": "demann",
+          "word": "demann"
+        },
+        "chat": {
+          "stem": "\\bchat",
+          "word": "chat"
+        },
+        "block": {
+          "stem": "bloke",
+          "word": "bloke"
+        },
+        "location": {
+          "stem": "pozisyon",
+          "word": "pozisyon"
+        },
+        "place": {
+          "stem": "\\bkote\\b",
+          "word": "kote"
+        },
+        "home": {
+          "stem": "lakay",
+          "word": "lakay"
+        },
+        "work": {
+          "stem": "travay",
+          "word": "travay"
+        }
+      },
+      "exempt": [
+        {
+          "term": "pin",
+          "msgid": "Type an address or pin it on the map"
+        },
+        {
+          "term": "pin",
+          "msgid": "📍 Pin it on the map"
+        },
+        {
+          "term": "pin",
+          "msgid": "📍 Pinned place · {when}"
+        },
+        {
+          "term": "pickup",
+          "msgid": "yo, saw your hand ✋ need a pickup?"
+        },
+        {
+          "term": "destination",
+          "msgid": "Type where you're going"
+        },
+        {
+          "term": "destination",
+          "msgid": "🏁 Move the map to put the pin where you're going"
+        },
+        {
+          "term": "ride",
+          "msgid": "Riders who leave something in your car can call you. It's sent only to the people you ride with, and never shown on your card."
+        },
+        {
+          "term": "request",
+          "msgid": "Request ride"
+        },
+        {
+          "term": "request",
+          "msgid": "You already requested a ride from {name}"
+        },
+        {
+          "term": "request",
+          "msgid": "📩 requested a ride"
+        },
+        {
+          "term": "location",
+          "msgid": "Settings › Apps › {app} › Permissions › Location"
+        },
+        {
+          "term": "location",
+          "msgid": "Settings › Privacy & Security › Location Services › {app} › Precise Location: on"
+        },
+        {
+          "term": "location",
+          "msgid": "Settings › Privacy & Security › Location Services › {app} › While Using the App, and turn on Precise Location"
+        },
+        {
+          "term": "location",
+          "msgid": "click the icon at the left of the web address bar (top of the browser) › Location › Allow"
+        },
+        {
+          "term": "location",
+          "msgid": "open the menu › Settings › Sites and downloads › Site permissions › Location › allow Hood Ride"
+        },
+        {
+          "term": "location",
+          "msgid": "open your browser's Settings › Privacy and security › Site settings › Location › allow Hood Ride"
+        },
+        {
+          "term": "location",
+          "msgid": "open {app} › ⋮ › Settings › Site settings › Location › allow Hood Ride"
+        },
+        {
+          "term": "location",
+          "msgid": "open ⋮ › Settings › Site settings › Exceptions › this site › Location › Allowed"
+        },
+        {
+          "term": "location",
+          "msgid": "tap the icon at the left of the web address bar (top of the screen) › Permissions › Location › Allow (choose Precise if asked)"
+        },
+        {
+          "term": "location",
+          "msgid": "turn on Location (swipe down › Location)"
+        },
+        {
+          "term": "location",
+          "msgid": "turn on Location Services (Settings › Privacy & Security)"
+        },
+        {
+          "term": "location",
+          "msgid": "{site} — and in your phone's {steps} › Allow, with Use precise location on"
+        },
+        {
+          "term": "location",
+          "msgid": "{steps} › Use precise location"
+        }
+      ]
+    },
+    "hu": {
+      "terms": {
+        "pin": {
+          "stem": "jelölő",
+          "word": "jelölő"
+        },
+        "pickup": {
+          "stem": "felvétel",
+          "word": "felvétel"
+        },
+        "destination": {
+          "stem": "úti ?cél",
+          "word": "úti cél"
+        },
+        "map": {
+          "stem": "térkép",
+          "word": "térkép"
+        },
+        "driver": {
+          "stem": "sofőr",
+          "word": "sofőr"
+        },
+        "ride": {
+          "stem": "fuvar",
+          "word": "fuvar"
+        },
+        "trip": {
+          "stem": "(?<!\\p{L})[úu]t(ak|ad|at|ja|jai|jaid|jaim)?(?!\\p{L})",
+          "word": "út"
+        },
+        "request": {
+          "stem": "kérés|kéré",
+          "word": "kérés"
+        },
+        "chat": {
+          "stem": "csevegé",
+          "word": "csevegés"
+        },
+        "block": {
+          "stem": "tilt",
+          "word": "letiltás"
+        },
+        "location": {
+          "stem": "helyzet|hely",
+          "word": "helyzet"
+        },
+        "place": {
+          "stem": "hely",
+          "word": "hely"
+        },
+        "home": {
+          "stem": "otthon",
+          "word": "otthon"
+        },
+        "work": {
+          "stem": "munkahely",
+          "word": "munkahely"
+        }
+      },
+      "exempt": [
+        {
+          "term": "pin",
+          "msgid": "Type an address or pin it on the map"
+        },
+        {
+          "term": "pin",
+          "msgid": "📍 Pin it on the map"
+        },
+        {
+          "term": "pin",
+          "msgid": "📍 Pinned place · {when}"
+        },
+        {
+          "term": "pickup",
+          "msgid": "yo, saw your hand ✋ need a pickup?"
+        },
+        {
+          "term": "destination",
+          "msgid": "Type where you're going"
+        },
+        {
+          "term": "ride",
+          "msgid": "Riders who leave something in your car can call you. It's sent only to the people you ride with, and never shown on your card."
+        },
+        {
+          "term": "ride",
+          "msgid": "so your ride partner can find you"
+        },
+        {
+          "term": "ride",
+          "msgid": "📍 Share your location so your ride partner can find you"
+        },
+        {
+          "term": "ride",
+          "msgid": "✋ Ride"
+        },
+        {
+          "term": "request",
+          "msgid": "You already requested a ride from {name}"
+        },
+        {
+          "term": "request",
+          "msgid": "📩 requested a ride"
+        }
+      ]
+    },
+    "id": {
+      "terms": {
+        "pin": {
+          "stem": "\\bpin(nya)?\\b",
+          "word": "pin"
+        },
+        "pickup": {
+          "stem": "jemput",
+          "word": "penjemputan"
+        },
+        "destination": {
+          "stem": "tujuan",
+          "word": "tujuan"
+        },
+        "map": {
+          "stem": "\\bpeta\\b",
+          "word": "peta"
+        },
+        "driver": {
+          "stem": "pengemudi",
+          "word": "pengemudi"
+        },
+        "ride": {
+          "stem": "tumpangan",
+          "word": "tumpangan"
+        },
+        "trip": {
+          "stem": "perjalanan",
+          "word": "perjalanan"
+        },
+        "request": {
+          "stem": "permintaan",
+          "word": "permintaan"
+        },
+        "chat": {
+          "stem": "\\bchat",
+          "word": "chat"
+        },
+        "block": {
+          "stem": "blokir",
+          "word": "blokir"
+        },
+        "location": {
+          "stem": "lokasi",
+          "word": "lokasi"
+        },
+        "place": {
+          "stem": "tempat",
+          "word": "tempat"
+        },
+        "home": {
+          "stem": "rumah",
+          "word": "rumah"
+        },
+        "work": {
+          "stem": "kantor",
+          "word": "kantor"
+        }
+      },
+      "exempt": [
+        {
+          "term": "pin",
+          "msgid": "Type an address or pin it on the map"
+        },
+        {
+          "term": "pin",
+          "msgid": "📍 Pin it on the map"
+        },
+        {
+          "term": "pin",
+          "msgid": "📍 Pinned place · {when}"
+        },
+        {
+          "term": "ride",
+          "msgid": "Riders who leave something in your car can call you. It's sent only to the people you ride with, and never shown on your card."
+        },
+        {
+          "term": "ride",
+          "msgid": "so your ride partner can find you"
+        },
+        {
+          "term": "ride",
+          "msgid": "📍 Share your location so your ride partner can find you"
+        },
+        {
+          "term": "ride",
+          "msgid": "✋ Ride"
+        },
+        {
+          "term": "request",
+          "msgid": "Request ride"
+        },
+        {
+          "term": "request",
+          "msgid": "Requested…"
+        },
+        {
+          "term": "request",
+          "msgid": "You already requested a ride from {name}"
+        },
+        {
+          "term": "request",
+          "msgid": "📩 requested a ride"
+        }
+      ]
+    },
+    "it": {
+      "terms": {
+        "pin": {
+          "stem": "segnapost",
+          "word": "segnaposto"
+        },
+        "pickup": {
+          "stem": "ritiro",
+          "word": "ritiro"
+        },
+        "destination": {
+          "stem": "destinazion",
+          "word": "destinazione"
+        },
+        "map": {
+          "stem": "mapp",
+          "word": "mappa"
+        },
+        "driver": {
+          "stem": "conducent",
+          "word": "conducente"
+        },
+        "ride": {
+          "stem": "passaggi",
+          "word": "passaggio"
+        },
+        "trip": {
+          "stem": "viaggi",
+          "word": "viaggio"
+        },
+        "request": {
+          "stem": "richiest",
+          "word": "richiesta"
+        },
+        "chat": {
+          "stem": "\\bchat",
+          "word": "chat"
+        },
+        "block": {
+          "stem": "blocc",
+          "word": "bloccare"
+        },
+        "location": {
+          "stem": "posizion",
+          "word": "posizione"
+        },
+        "place": {
+          "stem": "luog",
+          "word": "luogo"
+        },
+        "home": {
+          "stem": "casa",
+          "word": "casa"
+        },
+        "work": {
+          "stem": "lavoro",
+          "word": "lavoro"
+        }
+      },
+      "exempt": [
+        {
+          "term": "pin",
+          "msgid": "Type an address or pin it on the map"
+        },
+        {
+          "term": "pin",
+          "msgid": "📍 Pin it on the map"
+        },
+        {
+          "term": "pin",
+          "msgid": "📍 Pinned place · {when}"
+        },
+        {
+          "term": "pickup",
+          "msgid": "yo, saw your hand ✋ need a pickup?"
+        },
+        {
+          "term": "destination",
+          "msgid": "Type where you're going"
+        },
+        {
+          "term": "destination",
+          "msgid": "🏁 Move the map to put the pin where you're going"
+        },
+        {
+          "term": "ride",
+          "msgid": "Riders who leave something in your car can call you. It's sent only to the people you ride with, and never shown on your card."
+        },
+        {
+          "term": "ride",
+          "msgid": "so your ride partner can find you"
+        },
+        {
+          "term": "ride",
+          "msgid": "📍 Share your location so your ride partner can find you"
+        },
+        {
+          "term": "ride",
+          "msgid": "✋ Ride"
+        },
+        {
+          "term": "request",
+          "msgid": "Request ride"
+        },
+        {
+          "term": "request",
+          "msgid": "You already requested a ride from {name}"
+        },
+        {
+          "term": "request",
+          "msgid": "📩 requested a ride"
+        },
+        {
+          "term": "location",
+          "msgid": "turn on Location Services (Settings › Privacy & Security)"
+        }
+      ]
+    },
+    "ja": {
+      "terms": {
+        "pin": {
+          "stem": "ピン",
+          "word": "ピン"
+        },
+        "pickup": {
+          "stem": "乗車場所",
+          "word": "乗車場所"
+        },
+        "destination": {
+          "stem": "行き先",
+          "word": "行き先"
+        },
+        "map": {
+          "stem": "地図",
+          "word": "地図"
+        },
+        "driver": {
+          "stem": "ドライバー",
+          "word": "ドライバー"
+        },
+        "ride": {
+          "stem": "乗車",
+          "word": "乗車"
+        },
+        "trip": {
+          "stem": "乗車履歴",
+          "word": "乗車履歴"
+        },
+        "request": {
+          "stem": "リクエスト",
+          "word": "リクエスト"
+        },
+        "chat": {
+          "stem": "チャット",
+          "word": "チャット"
+        },
+        "block": {
+          "stem": "ブロック",
+          "word": "ブロック"
+        },
+        "location": {
+          "stem": "位置|現在地",
+          "word": "位置情報"
+        },
+        "place": {
+          "stem": "場所",
+          "word": "場所"
+        },
+        "home": {
+          "stem": "自宅",
+          "word": "自宅"
+        },
+        "work": {
+          "stem": "職場",
+          "word": "職場"
+        }
+      },
+      "exempt": [
+        {
+          "term": "pin",
+          "msgid": "📍 Pin it on the map"
+        },
+        {
+          "term": "pickup",
+          "msgid": "yo, saw your hand ✋ need a pickup?"
+        },
+        {
+          "term": "ride",
+          "msgid": "Riders who leave something in your car can call you. It's sent only to the people you ride with, and never shown on your card."
+        },
+        {
+          "term": "ride",
+          "msgid": "Rides from your neighborhood"
+        },
+        {
+          "term": "ride",
+          "msgid": "so your ride partner can find you"
+        },
+        {
+          "term": "ride",
+          "msgid": "📍 Share your location so your ride partner can find you"
+        },
+        {
+          "term": "ride",
+          "msgid": "✋ Ride"
+        }
+      ],
+      "privacyExempt": [
+        {
+          "term": "trip",
+          "en": "the trip's length",
+          "why": "trip = 乗車履歴, the trips LIST; one ride's distance is 移動距離"
+        }
+      ]
+    },
+    "kn": {
+      "terms": {
+        "pin": {
+          "stem": "ಪಿನ್",
+          "word": "ಪಿನ್"
+        },
+        "pickup": {
+          "stem": "ಹತ್ತುವ",
+          "word": "ಹತ್ತುವ ಸ್ಥಳ"
+        },
+        "destination": {
+          "stem": "ಗಮ್ಯಸ್ಥಾನ",
+          "word": "ಗಮ್ಯಸ್ಥಾನ"
+        },
+        "map": {
+          "stem": "ನಕ್ಷೆ",
+          "word": "ನಕ್ಷೆ"
+        },
+        "driver": {
+          "stem": "ಡ್ರೈವರ್",
+          "word": "ಡ್ರೈವರ್"
+        },
+        "ride": {
+          "stem": "ರೈಡ್",
+          "word": "ರೈಡ್"
+        },
+        "trip": {
+          "stem": "ಪ್ರಯಾಣ",
+          "word": "ಪ್ರಯಾಣ"
+        },
+        "request": {
+          "stem": "ವಿನಂತಿ",
+          "word": "ವಿನಂತಿ"
+        },
+        "chat": {
+          "stem": "ಚಾಟ್",
+          "word": "ಚಾಟ್"
+        },
+        "block": {
+          "stem": "ನಿರ್ಬಂಧ",
+          "word": "ನಿರ್ಬಂಧಿಸು"
+        },
+        "location": {
+          "stem": "ಸ್ಥಳ",
+          "word": "ಸ್ಥಳ"
+        },
+        "place": {
+          "stem": "ಸ್ಥಳ",
+          "word": "ಸ್ಥಳ"
+        },
+        "home": {
+          "stem": "ಮನೆ",
+          "word": "ಮನೆ"
+        },
+        "work": {
+          "stem": "ಕಚೇರಿ",
+          "word": "ಕಚೇರಿ"
+        }
+      },
+      "exempt": [
+        {
+          "term": "pin",
+          "msgid": "📍 Pin it on the map"
+        },
+        {
+          "term": "pin",
+          "msgid": "📍 Pinned place · {when}"
+        },
+        {
+          "term": "pickup",
+          "msgid": "yo, saw your hand ✋ need a pickup?"
+        },
+        {
+          "term": "destination",
+          "msgid": "Type where you're going"
+        },
+        {
+          "term": "ride",
+          "msgid": "Riders who leave something in your car can call you. It's sent only to the people you ride with, and never shown on your card."
+        },
+        {
+          "term": "ride",
+          "msgid": "✋ Ride"
+        }
+      ]
+    },
+    "ko": {
+      "terms": {
+        "pin": {
+          "stem": "핀",
+          "word": "핀"
+        },
+        "pickup": {
+          "stem": "탑승 ?위치",
+          "word": "탑승 위치"
+        },
+        "destination": {
+          "stem": "목적지",
+          "word": "목적지"
+        },
+        "map": {
+          "stem": "지도",
+          "word": "지도"
+        },
+        "driver": {
+          "stem": "운전자",
+          "word": "운전자"
+        },
+        "ride": {
+          "stem": "탑승",
+          "word": "탑승"
+        },
+        "trip": {
+          "stem": "이용 ?기록",
+          "word": "이용 기록"
+        },
+        "request": {
+          "stem": "요청",
+          "word": "요청"
+        },
+        "chat": {
+          "stem": "채팅",
+          "word": "채팅"
+        },
+        "block": {
+          "stem": "차단",
+          "word": "차단"
+        },
+        "location": {
+          "stem": "위치",
+          "word": "위치"
+        },
+        "place": {
+          "stem": "장소",
+          "word": "장소"
+        },
+        "home": {
+          "stem": "집",
+          "word": "집"
+        },
+        "work": {
+          "stem": "직장",
+          "word": "직장"
+        }
+      },
+      "exempt": [
+        {
+          "term": "pin",
+          "msgid": "📍 Pin it on the map"
+        },
+        {
+          "term": "pickup",
+          "msgid": "yo, saw your hand ✋ need a pickup?"
+        },
+        {
+          "term": "destination",
+          "msgid": "Type where you're going"
+        },
+        {
+          "term": "ride",
+          "msgid": "Rides from your neighborhood"
+        },
+        {
+          "term": "ride",
+          "msgid": "so your ride partner can find you"
+        },
+        {
+          "term": "ride",
+          "msgid": "📍 Share your location so your ride partner can find you"
+        },
+        {
+          "term": "ride",
+          "msgid": "{name} is on a ride right now"
+        }
+      ],
+      "privacyExempt": [
+        {
+          "term": "trip",
+          "en": "the trip's length",
+          "why": "trip = 이용 기록, the trips LIST; one ride's distance is 이동 거리"
+        }
+      ]
+    },
+    "ml": {
+      "terms": {
+        "pin": {
+          "stem": "പിൻ|പിന്ന",
+          "word": "പിൻ"
+        },
+        "pickup": {
+          "stem": "കയറുന്ന",
+          "word": "കയറുന്ന സ്ഥലം"
+        },
+        "destination": {
+          "stem": "ലക്ഷ്യസ്ഥാന",
+          "word": "ലക്ഷ്യസ്ഥാനം"
+        },
+        "map": {
+          "stem": "മാപ്പ",
+          "word": "മാപ്പ്"
+        },
+        "driver": {
+          "stem": "ഡ്രൈവ(ർ|റ)",
+          "word": "ഡ്രൈവർ"
+        },
+        "ride": {
+          "stem": "റൈഡ",
+          "word": "റൈഡ്"
+        },
+        "trip": {
+          "stem": "യാത്ര",
+          "word": "യാത്ര"
+        },
+        "request": {
+          "stem": "അഭ്യർത്ഥ",
+          "word": "അഭ്യർത്ഥന"
+        },
+        "chat": {
+          "stem": "ചാറ്റ",
+          "word": "ചാറ്റ്"
+        },
+        "block": {
+          "stem": "ബ്ലോക്ക",
+          "word": "ബ്ലോക്ക്"
+        },
+        "location": {
+          "stem": "ലൊക്കേഷ",
+          "word": "ലൊക്കേഷൻ"
+        },
+        "place": {
+          "stem": "സ്ഥല",
+          "word": "സ്ഥലം"
+        },
+        "home": {
+          "stem": "വീട",
+          "word": "വീട്"
+        },
+        "work": {
+          "stem": "ജോലിസ്ഥല",
+          "word": "ജോലിസ്ഥലം"
+        }
+      },
+      "exempt": [
+        {
+          "term": "pin",
+          "msgid": "📍 Pin it on the map"
+        },
+        {
+          "term": "pickup",
+          "msgid": "yo, saw your hand ✋ need a pickup?"
+        },
+        {
+          "term": "destination",
+          "msgid": "Type where you're going"
+        },
+        {
+          "term": "ride",
+          "msgid": "Riders who leave something in your car can call you. It's sent only to the people you ride with, and never shown on your card."
+        },
+        {
+          "term": "ride",
+          "msgid": "✋ Ride"
+        },
+        {
+          "term": "location",
+          "msgid": "click the icon at the left of the web address bar (top of the browser) › Location › Allow"
+        },
+        {
+          "term": "location",
+          "msgid": "open your browser's Settings › Privacy and security › Site settings › Location › allow Hood Ride"
+        },
+        {
+          "term": "location",
+          "msgid": "open ⋮ › Settings › Site settings › Exceptions › this site › Location › Allowed"
+        }
+      ]
+    },
+    "mr": {
+      "terms": {
+        "pin": {
+          "stem": "पिन",
+          "word": "पिन"
+        },
+        "pickup": {
+          "stem": "पिकअप",
+          "word": "पिकअप"
+        },
+        "destination": {
+          "stem": "गंतव्य",
+          "word": "गंतव्य"
+        },
+        "map": {
+          "stem": "नकाश",
+          "word": "नकाशा"
+        },
+        "driver": {
+          "stem": "ड्रायव्हर",
+          "word": "ड्रायव्हर"
+        },
+        "ride": {
+          "stem": "राइड",
+          "word": "राइड"
+        },
+        "trip": {
+          "stem": "प्रवास",
+          "word": "प्रवास"
+        },
+        "request": {
+          "stem": "विनंत",
+          "word": "विनंती"
+        },
+        "chat": {
+          "stem": "चॅट",
+          "word": "चॅट"
+        },
+        "block": {
+          "stem": "ब्लॉक",
+          "word": "ब्लॉक"
+        },
+        "location": {
+          "stem": "स्थान",
+          "word": "स्थान"
+        },
+        "place": {
+          "stem": "ठिकाण",
+          "word": "ठिकाण"
+        },
+        "home": {
+          "stem": "^घर$",
+          "word": "घर"
+        },
+        "work": {
+          "stem": "^ऑफिस$",
+          "word": "ऑफिस"
+        }
+      },
+      "exempt": [
+        {
+          "term": "ride",
+          "msgid": "Riders who leave something in your car can call you. It's sent only to the people you ride with, and never shown on your card."
+        }
+      ]
+    },
+    "ms": {
+      "terms": {
+        "pin": {
+          "stem": "pin",
+          "word": "pin"
+        },
+        "pickup": {
+          "stem": "tempat ambil|diambil|ambil",
+          "word": "tempat ambil"
+        },
+        "destination": {
+          "stem": "destinasi",
+          "word": "destinasi"
+        },
+        "map": {
+          "stem": "peta",
+          "word": "peta"
+        },
+        "driver": {
+          "stem": "pemandu",
+          "word": "pemandu"
+        },
+        "ride": {
+          "stem": "tumpang|numpang",
+          "word": "tumpangan"
+        },
+        "trip": {
+          "stem": "perjalanan",
+          "word": "perjalanan"
+        },
+        "request": {
+          "stem": "permintaan|minta",
+          "word": "permintaan"
+        },
+        "chat": {
+          "stem": "sembang",
+          "word": "sembang"
+        },
+        "block": {
+          "stem": "sekat|nyekat",
+          "word": "sekat"
+        },
+        "location": {
+          "stem": "lokasi",
+          "word": "lokasi"
+        },
+        "place": {
+          "stem": "tempat",
+          "word": "tempat"
+        },
+        "home": {
+          "stem": "^Rumah$",
+          "word": "Rumah"
+        },
+        "work": {
+          "stem": "^Tempat kerja$",
+          "word": "Tempat kerja"
+        }
+      },
+      "exempt": [
+        {
+          "term": "pickup",
+          "msgid": "yo, saw your hand ✋ need a pickup?"
+        },
+        {
+          "term": "ride",
+          "msgid": "so your ride partner can find you"
+        },
+        {
+          "term": "ride",
+          "msgid": "📍 Share your location so your ride partner can find you"
+        },
+        {
+          "term": "location",
+          "msgid": "open ⋮ › Settings › Site settings › Exceptions › this site › Location › Allowed"
+        }
+      ]
+    },
+    "nb": {
+      "terms": {
+        "pin": {
+          "stem": "nål",
+          "word": "nål"
+        },
+        "pickup": {
+          "stem": "henting|hente",
+          "word": "henting"
+        },
+        "destination": {
+          "stem": "destinasjon",
+          "word": "destinasjon"
+        },
+        "map": {
+          "stem": "kart",
+          "word": "kart"
+        },
+        "driver": {
+          "stem": "sjåfør",
+          "word": "sjåfør"
+        },
+        "ride": {
+          "stem": "skyss",
+          "word": "skyss"
+        },
+        "trip": {
+          "stem": "tur",
+          "word": "tur"
+        },
+        "request": {
+          "stem": "forespør|forespurt",
+          "word": "forespørsel"
+        },
+        "chat": {
+          "stem": "chat",
+          "word": "chat"
+        },
+        "block": {
+          "stem": "blokk",
+          "word": "blokker"
+        },
+        "location": {
+          "stem": "posisjon",
+          "word": "posisjon"
+        },
+        "place": {
+          "stem": "sted",
+          "word": "sted"
+        },
+        "home": {
+          "stem": "^Hjem$",
+          "word": "Hjem"
+        },
+        "work": {
+          "stem": "^Jobb$",
+          "word": "Jobb"
+        }
+      },
+      "exempt": [
+        {
+          "term": "ride",
+          "msgid": "Riders who leave something in your car can call you. It's sent only to the people you ride with, and never shown on your card."
+        },
+        {
+          "term": "ride",
+          "msgid": "so your ride partner can find you"
+        },
+        {
+          "term": "ride",
+          "msgid": "📍 Share your location so your ride partner can find you"
+        },
+        {
+          "term": "ride",
+          "msgid": "✋ Ride"
+        },
+        {
+          "term": "request",
+          "msgid": "Request ride"
+        },
+        {
+          "term": "request",
+          "msgid": "📩 requested a ride"
+        },
+        {
+          "term": "location",
+          "msgid": "open ⋮ › Settings › Site settings › Exceptions › this site › Location › Allowed"
+        },
+        {
+          "term": "location",
+          "msgid": "turn on Location Services (Settings › Privacy & Security)"
+        }
+      ]
+    },
+    "nl": {
+      "terms": {
+        "pin": {
+          "stem": "pin",
+          "word": "pin"
+        },
+        "pickup": {
+          "stem": "ophaal|ophalen|opgehaald",
+          "word": "ophalen"
+        },
+        "destination": {
+          "stem": "bestemming",
+          "word": "bestemming"
+        },
+        "map": {
+          "stem": "kaart",
+          "word": "kaart"
+        },
+        "driver": {
+          "stem": "chauffeur",
+          "word": "chauffeur"
+        },
+        "ride": {
+          "stem": "rit",
+          "word": "rit"
+        },
+        "trip": {
+          "stem": "rit",
+          "word": "rit"
+        },
+        "request": {
+          "stem": "verzoek",
+          "word": "verzoek"
+        },
+        "chat": {
+          "stem": "chat",
+          "word": "chat"
+        },
+        "block": {
+          "stem": "blokk",
+          "word": "blokkeren"
+        },
+        "location": {
+          "stem": "locatie",
+          "word": "locatie"
+        },
+        "place": {
+          "stem": "plek",
+          "word": "plek"
+        },
+        "home": {
+          "stem": "^Thuis$",
+          "word": "Thuis"
+        },
+        "work": {
+          "stem": "^Werk$",
+          "word": "Werk"
+        }
+      },
+      "exempt": [
+        {
+          "term": "ride",
+          "msgid": "Riders who leave something in your car can call you. It's sent only to the people you ride with, and never shown on your card."
+        },
+        {
+          "term": "ride",
+          "msgid": "so your ride partner can find you"
+        },
+        {
+          "term": "ride",
+          "msgid": "📍 Share your location so your ride partner can find you"
+        },
+        {
+          "term": "ride",
+          "msgid": "✋ Ride"
+        },
+        {
+          "term": "request",
+          "msgid": "Request ride"
+        },
+        {
+          "term": "request",
+          "msgid": "Requested…"
+        },
+        {
+          "term": "request",
+          "msgid": "You already requested a ride from {name}"
+        },
+        {
+          "term": "request",
+          "msgid": "📩 requested a ride"
+        }
+      ]
+    },
+    "or": {
+      "terms": {
+        "pin": {
+          "stem": "ପିନ",
+          "word": "ପିନ"
+        },
+        "pickup": {
+          "stem": "ପିକଅପ",
+          "word": "ପିକଅପ"
+        },
+        "destination": {
+          "stem": "ଗନ୍ତବ୍ୟ",
+          "word": "ଗନ୍ତବ୍ୟ"
+        },
+        "map": {
+          "stem": "ମାନଚିତ୍ର",
+          "word": "ମାନଚିତ୍ର"
+        },
+        "driver": {
+          "stem": "ଡ୍ରାଇଭର",
+          "word": "ଡ୍ରାଇଭର"
+        },
+        "ride": {
+          "stem": "ରାଇଡ",
+          "word": "ରାଇଡ"
+        },
+        "trip": {
+          "stem": "ଯାତ୍ରା",
+          "word": "ଯାତ୍ରା"
+        },
+        "request": {
+          "stem": "ଅନୁରୋଧ",
+          "word": "ଅନୁରୋଧ"
+        },
+        "chat": {
+          "stem": "ଚାଟ",
+          "word": "ଚାଟ"
+        },
+        "block": {
+          "stem": "ବ୍ଲକ",
+          "word": "ବ୍ଲକ"
+        },
+        "location": {
+          "stem": "ଲୋକେସନ",
+          "word": "ଲୋକେସନ"
+        },
+        "place": {
+          "stem": "ସ୍ଥାନ",
+          "word": "ସ୍ଥାନ"
+        },
+        "home": {
+          "stem": "^ଘର$",
+          "word": "ଘର"
+        },
+        "work": {
+          "stem": "^ଅଫିସ$",
+          "word": "ଅଫିସ"
+        }
+      },
+      "exempt": [
+        {
+          "term": "ride",
+          "msgid": "Riders who leave something in your car can call you. It's sent only to the people you ride with, and never shown on your card."
+        },
+        {
+          "term": "ride",
+          "msgid": "✋ Ride"
+        },
+        {
+          "term": "location",
+          "msgid": "Settings › Privacy & Security › Location Services › {app} › Precise Location: on"
+        },
+        {
+          "term": "location",
+          "msgid": "Settings › Privacy & Security › Location Services › {app} › While Using the App, and turn on Precise Location"
+        },
+        {
+          "term": "location",
+          "msgid": "open ⋮ › Settings › Site settings › Exceptions › this site › Location › Allowed"
+        },
+        {
+          "term": "location",
+          "msgid": "turn on Location Services (Settings › Privacy & Security)"
+        }
+      ]
+    },
+    "pa": {
+      "terms": {
+        "pin": {
+          "stem": "ਪਿੰਨ",
+          "word": "ਪਿੰਨ"
+        },
+        "pickup": {
+          "stem": "ਪਿਕਅੱਪ",
+          "word": "ਪਿਕਅੱਪ"
+        },
+        "destination": {
+          "stem": "ਮੰਜ਼ਿਲ",
+          "word": "ਮੰਜ਼ਿਲ"
+        },
+        "map": {
+          "stem": "ਨਕਸ਼",
+          "word": "ਨਕਸ਼ਾ"
+        },
+        "driver": {
+          "stem": "ਡਰਾਈਵਰ",
+          "word": "ਡਰਾਈਵਰ"
+        },
+        "ride": {
+          "stem": "ਰਾਈਡ",
+          "word": "ਰਾਈਡ"
+        },
+        "trip": {
+          "stem": "ਸਫ਼ਰ",
+          "word": "ਸਫ਼ਰ"
+        },
+        "request": {
+          "stem": "ਬੇਨਤੀ",
+          "word": "ਬੇਨਤੀ"
+        },
+        "chat": {
+          "stem": "ਚੈਟ",
+          "word": "ਚੈਟ"
+        },
+        "block": {
+          "stem": "ਬਲੌਕ",
+          "word": "ਬਲੌਕ"
+        },
+        "location": {
+          "stem": "ਟਿਕਾਣ",
+          "word": "ਟਿਕਾਣਾ"
+        },
+        "place": {
+          "stem": "ਥਾਂ|ਥਾਵ",
+          "word": "ਥਾਂ"
+        },
+        "home": {
+          "stem": "^ਘਰ$",
+          "word": "ਘਰ"
+        },
+        "work": {
+          "stem": "^ਦਫ਼ਤਰ$",
+          "word": "ਦਫ਼ਤਰ"
+        }
+      },
+      "exempt": [
+        {
+          "term": "pickup",
+          "msgid": "yo, saw your hand ✋ need a pickup?"
+        },
+        {
+          "term": "ride",
+          "msgid": "Riders who leave something in your car can call you. It's sent only to the people you ride with, and never shown on your card."
+        },
+        {
+          "term": "ride",
+          "msgid": "✋ Ride"
+        },
+        {
+          "term": "location",
+          "msgid": "click the icon at the left of the web address bar (top of the browser) › Location › Allow"
+        },
+        {
+          "term": "location",
+          "msgid": "open your browser's Settings › Privacy and security › Site settings › Location › allow Hood Ride"
+        }
+      ]
+    },
+    "pl": {
+      "terms": {
+        "pin": {
+          "stem": "znacznik",
+          "word": "znacznik"
+        },
+        "pickup": {
+          "stem": "odbi[óo]r",
+          "word": "odbiór"
+        },
+        "destination": {
+          "stem": "\\bcel",
+          "word": "cel"
+        },
+        "map": {
+          "stem": "map",
+          "word": "mapa"
+        },
+        "driver": {
+          "stem": "kierowc",
+          "word": "kierowca"
+        },
+        "ride": {
+          "stem": "przejazd|przejeźd",
+          "word": "przejazd"
+        },
+        "trip": {
+          "stem": "przejazd",
+          "word": "przejazd"
+        },
+        "request": {
+          "stem": "pro[sś]|pró[sś]b",
+          "word": "prośba"
+        },
+        "chat": {
+          "stem": "cza[tc]",
+          "word": "czat"
+        },
+        "block": {
+          "stem": "blok",
+          "word": "zablokuj"
+        },
+        "location": {
+          "stem": "lokalizac",
+          "word": "lokalizacja"
+        },
+        "place": {
+          "stem": "miejsc",
+          "word": "miejsce"
+        },
+        "home": {
+          "stem": "^Dom$",
+          "word": "Dom"
+        },
+        "work": {
+          "stem": "^Praca$",
+          "word": "Praca"
+        }
+      },
+      "exempt": [
+        {
+          "term": "pickup",
+          "msgid": "yo, saw your hand ✋ need a pickup?"
+        },
+        {
+          "term": "ride",
+          "msgid": "Riders who leave something in your car can call you. It's sent only to the people you ride with, and never shown on your card."
+        },
+        {
+          "term": "ride",
+          "msgid": "so your ride partner can find you"
+        },
+        {
+          "term": "ride",
+          "msgid": "📍 Share your location so your ride partner can find you"
+        },
+        {
+          "term": "ride",
+          "msgid": "✋ Ride"
+        },
+        {
+          "term": "location",
+          "msgid": "open ⋮ › Settings › Site settings › Exceptions › this site › Location › Allowed"
+        }
+      ]
+    },
+    "pt_BR": {
+      "terms": {
+        "pin": {
+          "stem": "marcador",
+          "word": "marcador"
+        },
+        "pickup": {
+          "stem": "embarque",
+          "word": "embarque"
+        },
+        "destination": {
+          "stem": "destino",
+          "word": "destino"
+        },
+        "map": {
+          "stem": "mapa",
+          "word": "mapa"
+        },
+        "driver": {
+          "stem": "motorista",
+          "word": "motorista"
+        },
+        "ride": {
+          "stem": "carona",
+          "word": "carona"
+        },
+        "trip": {
+          "stem": "viage",
+          "word": "viagem"
+        },
+        "request": {
+          "stem": "pedi|pede|peç",
+          "word": "pedido"
+        },
+        "chat": {
+          "stem": "chat",
+          "word": "chat"
+        },
+        "block": {
+          "stem": "bloque",
+          "word": "bloquear"
+        },
+        "location": {
+          "stem": "localiza",
+          "word": "localização"
+        },
+        "place": {
+          "stem": "lugar",
+          "word": "lugar"
+        },
+        "home": {
+          "stem": "^Casa$",
+          "word": "Casa"
+        },
+        "work": {
+          "stem": "^Trabalho$",
+          "word": "Trabalho"
+        }
+      },
+      "exempt": [
+        {
+          "term": "pickup",
+          "msgid": "yo, saw your hand ✋ need a pickup?"
+        },
+        {
+          "term": "ride",
+          "msgid": "Riders who leave something in your car can call you. It's sent only to the people you ride with, and never shown on your card."
+        },
+        {
+          "term": "location",
+          "msgid": "open the menu › Settings › Sites and downloads › Site permissions › Location › allow Hood Ride"
+        },
+        {
+          "term": "location",
+          "msgid": "{site} — and in your phone's {steps} › Allow, with Use precise location on"
+        },
+        {
+          "term": "location",
+          "msgid": "{steps} › Use precise location"
+        }
+      ]
+    },
+    "ro": {
+      "terms": {
+        "pin": {
+          "stem": "marcaj",
+          "word": "marcaj"
+        },
+        "pickup": {
+          "stem": "preluar",
+          "word": "preluare"
+        },
+        "destination": {
+          "stem": "destinați",
+          "word": "destinație"
+        },
+        "map": {
+          "stem": "h[aă]r[tț]",
+          "word": "hartă"
+        },
+        "driver": {
+          "stem": "șofer",
+          "word": "șofer"
+        },
+        "ride": {
+          "stem": "curs",
+          "word": "cursă"
+        },
+        "trip": {
+          "stem": "curs",
+          "word": "cursă"
+        },
+        "request": {
+          "stem": "cer[eiu]",
+          "word": "cerere"
+        },
+        "chat": {
+          "stem": "chat",
+          "word": "chat"
+        },
+        "block": {
+          "stem": "bloc",
+          "word": "blochează"
+        },
+        "location": {
+          "stem": "locați",
+          "word": "locație"
+        },
+        "place": {
+          "stem": "\\bloc(ul|uri\\w*)?\\b",
+          "word": "loc"
+        },
+        "home": {
+          "stem": "^Acasă$",
+          "word": "Acasă"
+        },
+        "work": {
+          "stem": "^Serviciu$",
+          "word": "Serviciu"
+        }
+      },
+      "exempt": [
+        {
+          "term": "pickup",
+          "msgid": "yo, saw your hand ✋ need a pickup?"
+        },
+        {
+          "term": "ride",
+          "msgid": "Riders who leave something in your car can call you. It's sent only to the people you ride with, and never shown on your card."
+        },
+        {
+          "term": "ride",
+          "msgid": "so your ride partner can find you"
+        },
+        {
+          "term": "ride",
+          "msgid": "📍 Share your location so your ride partner can find you"
+        },
+        {
+          "term": "ride",
+          "msgid": "✋ Ride"
+        },
+        {
+          "term": "location",
+          "msgid": "Settings › Privacy & Security › Location Services › {app} › Precise Location: on"
+        },
+        {
+          "term": "location",
+          "msgid": "Settings › Privacy & Security › Location Services › {app} › While Using the App, and turn on Precise Location"
+        },
+        {
+          "term": "location",
+          "msgid": "turn on Location Services (Settings › Privacy & Security)"
+        }
+      ]
+    },
+    "ru": {
+      "terms": {
+        "pin": {
+          "stem": "метк",
+          "word": "метка"
+        },
+        "pickup": {
+          "stem": "посадк",
+          "word": "посадка"
+        },
+        "destination": {
+          "stem": "назначени",
+          "word": "пункт назначения"
+        },
+        "map": {
+          "stem": "карт",
+          "word": "карта"
+        },
+        "driver": {
+          "stem": "водител",
+          "word": "водитель"
+        },
+        "ride": {
+          "stem": "поездк",
+          "word": "поездка"
+        },
+        "trip": {
+          "stem": "поездк|поездок",
+          "word": "поездка"
+        },
+        "request": {
+          "stem": "запрос",
+          "word": "запрос"
+        },
+        "chat": {
+          "stem": "чат",
+          "word": "чат"
+        },
+        "block": {
+          "stem": "блокир|заблок",
+          "word": "заблокировать"
+        },
+        "location": {
+          "stem": "местоположени",
+          "word": "местоположение"
+        },
+        "place": {
+          "stem": "мест(?!оположен)",
+          "word": "место"
+        },
+        "home": {
+          "stem": "^Дом$",
+          "word": "Дом"
+        },
+        "work": {
+          "stem": "^Работа$",
+          "word": "Работа"
+        }
+      },
+      "exempt": [
+        {
+          "term": "pickup",
+          "msgid": "yo, saw your hand ✋ need a pickup?"
+        },
+        {
+          "term": "ride",
+          "msgid": "Ask {name} for a ride"
+        },
+        {
+          "term": "ride",
+          "msgid": "to ask for a ride"
+        },
+        {
+          "term": "ride",
+          "msgid": "Riders who leave something in your car can call you. It's sent only to the people you ride with, and never shown on your card."
+        },
+        {
+          "term": "ride",
+          "msgid": "so your ride partner can find you"
+        },
+        {
+          "term": "ride",
+          "msgid": "📍 Share your location so your ride partner can find you"
+        },
+        {
+          "term": "ride",
+          "msgid": "✋ Ride"
+        },
+        {
+          "term": "location",
+          "msgid": "turn on location for this device"
+        },
+        {
+          "term": "location",
+          "msgid": "📍 Location is off on this device — {steps} {why}"
+        },
+        {
+          "term": "location",
+          "msgid": "Settings › Privacy & Security › Location Services › {app} › Precise Location: on"
+        },
+        {
+          "term": "location",
+          "msgid": "Settings › Privacy & Security › Location Services › {app} › While Using the App, and turn on Precise Location"
+        },
+        {
+          "term": "location",
+          "msgid": "click the icon at the left of the web address bar (top of the browser) › Location › Allow"
+        },
+        {
+          "term": "location",
+          "msgid": "open your browser's Settings › Privacy and security › Site settings › Location › allow Hood Ride"
+        },
+        {
+          "term": "location",
+          "msgid": "open {app} › ⋮ › Settings › Site settings › Location › allow Hood Ride"
+        },
+        {
+          "term": "location",
+          "msgid": "tap the icon at the left of the web address bar (top of the screen) › Permissions › Location › Allow (choose Precise if asked)"
+        },
+        {
+          "term": "location",
+          "msgid": "turn on Location (swipe down › Location)"
+        },
+        {
+          "term": "location",
+          "msgid": "turn on Location Services (Settings › Privacy & Security)"
+        }
+      ],
+      "privacyExempt": [
+        {
+          "term": "ride",
+          "en": "ask you for a ride, or ride with you",
+          "why": "'просит подвезти' — the app's own 'Попросить {name} подвезти'"
+        },
+        {
+          "term": "ride",
+          "en": "People you message or ask for a ride",
+          "why": "'просите подвезти' — the app's own phrasing"
+        }
+      ]
+    },
+    "sk": {
+      "terms": {
+        "pin": {
+          "stem": "špendlík",
+          "word": "špendlík"
+        },
+        "pickup": {
+          "stem": "vyzdvihnut",
+          "word": "vyzdvihnutie"
+        },
+        "destination": {
+          "stem": "cie[lľ]",
+          "word": "cieľ"
+        },
+        "map": {
+          "stem": "map",
+          "word": "mapa"
+        },
+        "driver": {
+          "stem": "vodič",
+          "word": "vodič"
+        },
+        "ride": {
+          "stem": "jazd",
+          "word": "jazda"
+        },
+        "trip": {
+          "stem": "jazd",
+          "word": "jazda"
+        },
+        "request": {
+          "stem": "žiad",
+          "word": "žiadosť"
+        },
+        "chat": {
+          "stem": "chat",
+          "word": "chat"
+        },
+        "block": {
+          "stem": "blok",
+          "word": "zablokovať"
+        },
+        "location": {
+          "stem": "polo[hž]",
+          "word": "poloha"
+        },
+        "place": {
+          "stem": "miest",
+          "word": "miesto"
+        },
+        "home": {
+          "stem": "^Domov$",
+          "word": "Domov"
+        },
+        "work": {
+          "stem": "^Práca$",
+          "word": "Práca"
+        }
+      },
+      "exempt": [
+        {
+          "term": "pickup",
+          "msgid": "yo, saw your hand ✋ need a pickup?"
+        },
+        {
+          "term": "ride",
+          "msgid": "Riders who leave something in your car can call you. It's sent only to the people you ride with, and never shown on your card."
+        },
+        {
+          "term": "ride",
+          "msgid": "so your ride partner can find you"
+        },
+        {
+          "term": "ride",
+          "msgid": "📍 Share your location so your ride partner can find you"
+        },
+        {
+          "term": "ride",
+          "msgid": "✋ Ride"
+        },
+        {
+          "term": "location",
+          "msgid": "turn on Location Services (Settings › Privacy & Security)"
+        }
+      ]
+    },
+    "sl": {
+      "terms": {
+        "pin": {
+          "stem": "žebljič",
+          "word": "žebljiček"
+        },
+        "pickup": {
+          "stem": "prevzem",
+          "word": "prevzem"
+        },
+        "destination": {
+          "stem": "cilj",
+          "word": "cilj"
+        },
+        "map": {
+          "stem": "zemljevid",
+          "word": "zemljevid"
+        },
+        "driver": {
+          "stem": "voznik|voznic",
+          "word": "voznik"
+        },
+        "ride": {
+          "stem": "prevoz",
+          "word": "prevoz"
+        },
+        "trip": {
+          "stem": "vožnj|voženj",
+          "word": "vožnja"
+        },
+        "request": {
+          "stem": "prošnj|prošenj|prosi",
+          "word": "prošnja"
+        },
+        "chat": {
+          "stem": "klepet",
+          "word": "klepet"
+        },
+        "block": {
+          "stem": "blokir",
+          "word": "blokiraj"
+        },
+        "location": {
+          "stem": "lokacij",
+          "word": "lokacija"
+        },
+        "place": {
+          "stem": "kraj",
+          "word": "kraj"
+        },
+        "home": {
+          "stem": "^Dom$",
+          "word": "Dom"
+        },
+        "work": {
+          "stem": "^Služba$",
+          "word": "Služba"
+        }
+      },
+      "exempt": [
+        {
+          "term": "pickup",
+          "msgid": "yo, saw your hand ✋ need a pickup?"
+        },
+        {
+          "term": "ride",
+          "msgid": "Riders who leave something in your car can call you. It's sent only to the people you ride with, and never shown on your card."
+        },
+        {
+          "term": "ride",
+          "msgid": "so your ride partner can find you"
+        },
+        {
+          "term": "ride",
+          "msgid": "📍 Share your location so your ride partner can find you"
+        },
+        {
+          "term": "ride",
+          "msgid": "✋ Ride"
+        }
+      ]
+    },
+    "so": {
+      "terms": {
+        "pin": {
+          "stem": "calaamad",
+          "word": "calaamad"
+        },
+        "pickup": {
+          "stem": "laga+ qaad",
+          "word": "meesha laga qaado"
+        },
+        "destination": {
+          "stem": "loo socd|u socot",
+          "word": "meesha loo socdo"
+        },
+        "map": {
+          "stem": "khariidad",
+          "word": "khariidad"
+        },
+        "driver": {
+          "stem": "darawal",
+          "word": "darawal"
+        },
+        "ride": {
+          "stem": "safar|safr",
+          "word": "safar"
+        },
+        "trip": {
+          "stem": "safar|safr",
+          "word": "safar"
+        },
+        "request": {
+          "stem": "cods",
+          "word": "codsi"
+        },
+        "chat": {
+          "stem": "sheekeys",
+          "word": "sheekeysi"
+        },
+        "block": {
+          "stem": "xannib",
+          "word": "xannib"
+        },
+        "location": {
+          "stem": "goob",
+          "word": "goob"
+        },
+        "place": {
+          "stem": "mee(l|sh)",
+          "word": "meel (meesha)"
+        },
+        "home": {
+          "stem": "Guri",
+          "word": "Guri"
+        },
+        "work": {
+          "stem": "Shaqo",
+          "word": "Shaqo"
+        }
+      },
+      "exempt": [
+        {
+          "term": "location",
+          "msgid": "Settings › Apps › {app} › Permissions › Location"
+        },
+        {
+          "term": "location",
+          "msgid": "Settings › Privacy & Security › Location Services › {app} › Precise Location: on"
+        },
+        {
+          "term": "location",
+          "msgid": "Settings › Privacy & Security › Location Services › {app} › While Using the App, and turn on Precise Location"
+        },
+        {
+          "term": "location",
+          "msgid": "click the icon at the left of the web address bar (top of the browser) › Location › Allow"
+        },
+        {
+          "term": "location",
+          "msgid": "open the menu › Settings › Sites and downloads › Site permissions › Location › allow Hood Ride"
+        },
+        {
+          "term": "location",
+          "msgid": "open your browser's Settings › Privacy and security › Site settings › Location › allow Hood Ride"
+        },
+        {
+          "term": "location",
+          "msgid": "open {app} › ⋮ › Settings › Site settings › Location › allow Hood Ride"
+        },
+        {
+          "term": "location",
+          "msgid": "open ⋮ › Settings › Site settings › Exceptions › this site › Location › Allowed"
+        },
+        {
+          "term": "location",
+          "msgid": "tap the icon at the left of the web address bar (top of the screen) › Permissions › Location › Allow (choose Precise if asked)"
+        },
+        {
+          "term": "location",
+          "msgid": "turn on Location (swipe down › Location)"
+        },
+        {
+          "term": "location",
+          "msgid": "turn on Location Services (Settings › Privacy & Security)"
+        },
+        {
+          "term": "pickup",
+          "msgid": "yo, saw your hand ✋ need a pickup?"
+        },
+        {
+          "term": "location",
+          "msgid": "{site} — and in your phone's {steps} › Allow, with Use precise location on"
+        },
+        {
+          "term": "location",
+          "msgid": "{steps} › Use precise location"
+        },
+        {
+          "term": "ride",
+          "msgid": "✋ Ride"
+        },
+        {
+          "term": "block",
+          "msgid": "📍 Location is blocked for Hood Ride — allow it {why}: {steps}"
+        }
+      ]
+    },
+    "sv": {
+      "terms": {
+        "pin": {
+          "stem": "nål",
+          "word": "nål"
+        },
+        "pickup": {
+          "stem": "upphämtning",
+          "word": "upphämtning"
+        },
+        "destination": {
+          "stem": "destination|vart du ska|där du ska",
+          "word": "destination"
+        },
+        "map": {
+          "stem": "kart",
+          "word": "karta"
+        },
+        "driver": {
+          "stem": "förar",
+          "word": "förare"
+        },
+        "ride": {
+          "stem": "skjuts",
+          "word": "skjuts"
+        },
+        "trip": {
+          "stem": "res(a|or|an)",
+          "word": "resa"
+        },
+        "request": {
+          "stem": "förfråg",
+          "word": "förfrågan"
+        },
+        "chat": {
+          "stem": "chatt",
+          "word": "chatt"
+        },
+        "block": {
+          "stem": "block",
+          "word": "blockera"
+        },
+        "location": {
+          "stem": "plats",
+          "word": "plats"
+        },
+        "place": {
+          "stem": "plats",
+          "word": "plats"
+        },
+        "home": {
+          "stem": "Hem",
+          "word": "Hem"
+        },
+        "work": {
+          "stem": "Jobb",
+          "word": "Jobb"
+        }
+      },
+      "exempt": [
+        {
+          "term": "request",
+          "msgid": "Request ride"
+        },
+        {
+          "term": "ride",
+          "msgid": "Riders who leave something in your car can call you. It's sent only to the people you ride with, and never shown on your card."
+        },
+        {
+          "term": "request",
+          "msgid": "You already requested a ride from {name}"
+        },
+        {
+          "term": "ride",
+          "msgid": "so your ride partner can find you"
+        },
+        {
+          "term": "pickup",
+          "msgid": "yo, saw your hand ✋ need a pickup?"
+        },
+        {
+          "term": "ride",
+          "msgid": "✋ Ride"
+        },
+        {
+          "term": "ride",
+          "msgid": "📍 Share your location so your ride partner can find you"
+        },
+        {
+          "term": "request",
+          "msgid": "📩 requested a ride"
+        }
+      ]
+    },
+    "sw": {
+      "terms": {
+        "pin": {
+          "stem": "alama",
+          "word": "alama"
+        },
+        "pickup": {
+          "stem": "kuchukuliwa",
+          "word": "mahali pa kuchukuliwa"
+        },
+        "destination": {
+          "stem": "(una|ana|wana)koenda|mahali pa kwenda",
+          "word": "unakoenda"
+        },
+        "map": {
+          "stem": "ramani",
+          "word": "ramani"
+        },
+        "driver": {
+          "stem": "dereva",
+          "word": "dereva"
+        },
+        "ride": {
+          "stem": "safari",
+          "word": "safari"
+        },
+        "trip": {
+          "stem": "safari",
+          "word": "safari"
+        },
+        "request": {
+          "stem": "omb",
+          "word": "ombi"
+        },
+        "chat": {
+          "stem": "gumzo",
+          "word": "gumzo"
+        },
+        "block": {
+          "stem": "zui",
+          "word": "zuia"
+        },
+        "location": {
+          "stem": "mahali",
+          "word": "mahali"
+        },
+        "place": {
+          "stem": "eneo|maeneo",
+          "word": "eneo / maeneo"
+        },
+        "home": {
+          "stem": "Nyumbani",
+          "word": "Nyumbani"
+        },
+        "work": {
+          "stem": "Kazini",
+          "word": "Kazini"
+        }
+      },
+      "exempt": [
+        {
+          "term": "ride",
+          "msgid": "Riders who leave something in your car can call you. It's sent only to the people you ride with, and never shown on your card."
+        },
+        {
+          "term": "location",
+          "msgid": "Settings › Privacy & Security › Location Services › {app} › Precise Location: on"
+        },
+        {
+          "term": "location",
+          "msgid": "Settings › Privacy & Security › Location Services › {app} › While Using the App, and turn on Precise Location"
+        },
+        {
+          "term": "location",
+          "msgid": "open ⋮ › Settings › Site settings › Exceptions › this site › Location › Allowed"
+        },
+        {
+          "term": "location",
+          "msgid": "turn on Location Services (Settings › Privacy & Security)"
+        },
+        {
+          "term": "ride",
+          "msgid": "✋ Ride"
+        }
+      ]
+    },
+    "ta": {
+      "terms": {
+        "pin": {
+          "stem": "பின்",
+          "word": "பின்"
+        },
+        "pickup": {
+          "stem": "ஏறும் இட",
+          "word": "ஏறும் இடம்"
+        },
+        "destination": {
+          "stem": "சேருமிட|செல்லும் இட",
+          "word": "சேருமிடம்"
+        },
+        "map": {
+          "stem": "வரைபட",
+          "word": "வரைபடம்"
+        },
+        "driver": {
+          "stem": "டிரைவர",
+          "word": "டிரைவர்"
+        },
+        "ride": {
+          "stem": "பயண",
+          "word": "பயணம்"
+        },
+        "trip": {
+          "stem": "பயண",
+          "word": "பயணம்"
+        },
+        "request": {
+          "stem": "கோர",
+          "word": "கோரிக்கை"
+        },
+        "chat": {
+          "stem": "அரட்டை",
+          "word": "அரட்டை"
+        },
+        "block": {
+          "stem": "தடு|தடை",
+          "word": "தடு"
+        },
+        "location": {
+          "stem": "இருப்பிட",
+          "word": "இருப்பிடம்"
+        },
+        "place": {
+          "stem": "இட",
+          "word": "இடம்"
+        },
+        "home": {
+          "stem": "வீடு",
+          "word": "வீடு"
+        },
+        "work": {
+          "stem": "அலுவலகம்",
+          "word": "அலுவலகம்"
+        }
+      },
+      "exempt": [
+        {
+          "term": "pickup",
+          "msgid": "yo, saw your hand ✋ need a pickup?"
+        }
+      ]
+    },
+    "te": {
+      "terms": {
+        "pin": {
+          "stem": "పిన్",
+          "word": "పిన్"
+        },
+        "pickup": {
+          "stem": "పికప్",
+          "word": "పికప్"
+        },
+        "destination": {
+          "stem": "గమ్య|ఎక్కడికి వెళ్తున్నారో",
+          "word": "గమ్యం"
+        },
+        "map": {
+          "stem": "మ్యాప్",
+          "word": "మ్యాప్"
+        },
+        "driver": {
+          "stem": "డ్రైవర్",
+          "word": "డ్రైవర్"
+        },
+        "ride": {
+          "stem": "రైడ్",
+          "word": "రైడ్"
+        },
+        "trip": {
+          "stem": "ప్రయాణ",
+          "word": "ప్రయాణం"
+        },
+        "request": {
+          "stem": "రిక్వెస్ట్",
+          "word": "రిక్వెస్ట్"
+        },
+        "chat": {
+          "stem": "చాట్",
+          "word": "చాట్"
+        },
+        "block": {
+          "stem": "బ్లాక్",
+          "word": "బ్లాక్"
+        },
+        "location": {
+          "stem": "లొకేషన్",
+          "word": "లొకేషన్"
+        },
+        "place": {
+          "stem": "స్థల",
+          "word": "స్థలం"
+        },
+        "home": {
+          "stem": "ఇల్లు",
+          "word": "ఇల్లు"
+        },
+        "work": {
+          "stem": "ఆఫీసు",
+          "word": "ఆఫీసు"
+        }
+      },
+      "exempt": [
+        {
+          "term": "ride",
+          "msgid": "Riders who leave something in your car can call you. It's sent only to the people you ride with, and never shown on your card."
+        },
+        {
+          "term": "location",
+          "msgid": "open ⋮ › Settings › Site settings › Exceptions › this site › Location › Allowed"
+        }
+      ]
+    },
+    "th": {
+      "terms": {
+        "pin": {
+          "stem": "หมุด",
+          "word": "หมุด (ปักหมุด)"
+        },
+        "pickup": {
+          "stem": "จุดรับ",
+          "word": "จุดรับ"
+        },
+        "destination": {
+          "stem": "จุดหมาย|ที่ที่คุณจะไป",
+          "word": "จุดหมาย"
+        },
+        "map": {
+          "stem": "แผนที่",
+          "word": "แผนที่"
+        },
+        "driver": {
+          "stem": "คนขับ",
+          "word": "คนขับ"
+        },
+        "ride": {
+          "stem": "เดินทาง|ติดรถ",
+          "word": "การเดินทาง (verb form: ติดรถ = get a ride)"
+        },
+        "trip": {
+          "stem": "เดินทาง",
+          "word": "การเดินทาง"
+        },
+        "request": {
+          "stem": "คำขอ",
+          "word": "คำขอ"
+        },
+        "chat": {
+          "stem": "แชท",
+          "word": "แชท"
+        },
+        "block": {
+          "stem": "บล็อก",
+          "word": "บล็อก"
+        },
+        "location": {
+          "stem": "ตำแหน่ง",
+          "word": "ตำแหน่ง"
+        },
+        "place": {
+          "stem": "สถานที่|แห่ง",
+          "word": "สถานที่"
+        },
+        "home": {
+          "stem": "บ้าน",
+          "word": "บ้าน"
+        },
+        "work": {
+          "stem": "ที่ทำงาน",
+          "word": "ที่ทำงาน"
+        }
+      },
+      "exempt": [
+        {
+          "term": "ride",
+          "msgid": "Accept ride"
+        },
+        {
+          "term": "ride",
+          "msgid": "Accepting the ride…"
+        },
+        {
+          "term": "ride",
+          "msgid": "Accepting {name}'s ride…"
+        },
+        {
+          "term": "request",
+          "msgid": "Request ride"
+        },
+        {
+          "term": "request",
+          "msgid": "You already requested a ride from {name}"
+        },
+        {
+          "term": "pickup",
+          "msgid": "yo, saw your hand ✋ need a pickup?"
+        },
+        {
+          "term": "ride",
+          "msgid": "✋ Looking for a ride…"
+        },
+        {
+          "term": "ride",
+          "msgid": "✋ Ride"
+        },
+        {
+          "term": "request",
+          "msgid": "📩 requested a ride"
+        }
+      ]
+    },
+    "tr": {
+      "terms": {
+        "pin": {
+          "stem": "[iİ]şaret",
+          "word": "işaret"
+        },
+        "pickup": {
+          "stem": "alınma yer",
+          "word": "alınma yeri"
+        },
+        "destination": {
+          "stem": "varış yer|nereye gitti|gideceğin yer",
+          "word": "varış yeri"
+        },
+        "map": {
+          "stem": "harita",
+          "word": "harita"
+        },
+        "driver": {
+          "stem": "sürücü",
+          "word": "sürücü"
+        },
+        "ride": {
+          "stem": "yolculu",
+          "word": "yolculuk"
+        },
+        "trip": {
+          "stem": "yolculu",
+          "word": "yolculuk"
+        },
+        "request": {
+          "stem": "[iİ]ste",
+          "word": "istek"
+        },
+        "chat": {
+          "stem": "sohbet",
+          "word": "sohbet"
+        },
+        "block": {
+          "stem": "engel",
+          "word": "engelle"
+        },
+        "location": {
+          "stem": "konum",
+          "word": "konum"
+        },
+        "place": {
+          "stem": "yer",
+          "word": "yer"
+        },
+        "home": {
+          "stem": "^Ev$",
+          "word": "Ev"
+        },
+        "work": {
+          "stem": "(^|[^a-zçğıöşü])[iİ]ş([^a-zçğıöşü]|$)",
+          "word": "İş"
+        }
+      },
+      "exempt": [
+        {
+          "term": "ride",
+          "msgid": "so your ride partner can find you"
+        },
+        {
+          "term": "pickup",
+          "msgid": "yo, saw your hand ✋ need a pickup?"
+        },
+        {
+          "term": "ride",
+          "msgid": "✋ Ride"
+        },
+        {
+          "term": "ride",
+          "msgid": "📍 Share your location so your ride partner can find you"
+        }
+      ]
+    },
+    "uk": {
+      "terms": {
+        "pin": {
+          "stem": "міт(к|ц)",
+          "word": "мітка"
+        },
+        "pickup": {
+          "stem": "посад(к|ц|ок)",
+          "word": "посадка"
+        },
+        "destination": {
+          "stem": "призначен|куди (ви )?їдете",
+          "word": "пункт призначення"
+        },
+        "map": {
+          "stem": "карт(а|и|у|і|ою)",
+          "word": "карта"
+        },
+        "driver": {
+          "stem": "воді",
+          "word": "водій"
+        },
+        "ride": {
+          "stem": "поїзд(к|ок|ц)",
+          "word": "поїздка"
+        },
+        "trip": {
+          "stem": "поїзд(к|ок|ц)",
+          "word": "поїздка"
+        },
+        "request": {
+          "stem": "запит",
+          "word": "запит"
+        },
+        "chat": {
+          "stem": "чат",
+          "word": "чат"
+        },
+        "block": {
+          "stem": "блок",
+          "word": "заблокувати"
+        },
+        "location": {
+          "stem": "місцезнаходжен",
+          "word": "місцезнаходження"
+        },
+        "place": {
+          "stem": "місц",
+          "word": "місце"
+        },
+        "home": {
+          "stem": "Дім",
+          "word": "Дім"
+        },
+        "work": {
+          "stem": "Робот",
+          "word": "Робота"
+        }
+      },
+      "exempt": [
+        {
+          "term": "request",
+          "msgid": "Request ride"
+        },
+        {
+          "term": "ride",
+          "msgid": "Riders who leave something in your car can call you. It's sent only to the people you ride with, and never shown on your card."
+        },
+        {
+          "term": "location",
+          "msgid": "Settings › Privacy & Security › Location Services › {app} › Precise Location: on"
+        },
+        {
+          "term": "location",
+          "msgid": "Settings › Privacy & Security › Location Services › {app} › While Using the App, and turn on Precise Location"
+        },
+        {
+          "term": "request",
+          "msgid": "You already requested a ride from {name}"
+        },
+        {
+          "term": "ride",
+          "msgid": "so your ride partner can find you"
+        },
+        {
+          "term": "location",
+          "msgid": "turn on Location Services (Settings › Privacy & Security)"
+        },
+        {
+          "term": "pickup",
+          "msgid": "yo, saw your hand ✋ need a pickup?"
+        },
+        {
+          "term": "ride",
+          "msgid": "✋ Ride"
+        },
+        {
+          "term": "ride",
+          "msgid": "📍 Share your location so your ride partner can find you"
+        },
+        {
+          "term": "request",
+          "msgid": "📩 requested a ride"
+        },
+        {
+          "term": "location",
+          "msgid": "open ⋮ › Settings › Site settings › Exceptions › this site › Location › Allowed"
+        }
+      ]
+    },
+    "ur": {
+      "terms": {
+        "pin": {
+          "stem": "(?<![؀-ۿ])پن(?![؀-ۿ])",
+          "word": "پن"
+        },
+        "pickup": {
+          "stem": "سوار ہونے کی جگہ",
+          "word": "سوار ہونے کی جگہ"
+        },
+        "destination": {
+          "stem": "منزل|کہاں جا رہے",
+          "word": "منزل"
+        },
+        "map": {
+          "stem": "نقش",
+          "word": "نقشہ"
+        },
+        "driver": {
+          "stem": "ڈرائیور",
+          "word": "ڈرائیور"
+        },
+        "ride": {
+          "stem": "سواری",
+          "word": "سواری"
+        },
+        "trip": {
+          "stem": "سفر",
+          "word": "سفر"
+        },
+        "request": {
+          "stem": "درخواست",
+          "word": "درخواست"
+        },
+        "chat": {
+          "stem": "چیٹ",
+          "word": "چیٹ"
+        },
+        "block": {
+          "stem": "بلاک",
+          "word": "بلاک"
+        },
+        "location": {
+          "stem": "مقام",
+          "word": "مقام"
+        },
+        "place": {
+          "stem": "جگہ|جگہیں",
+          "word": "جگہ"
+        },
+        "home": {
+          "stem": "گھر",
+          "word": "گھر"
+        },
+        "work": {
+          "stem": "دفتر",
+          "word": "دفتر"
+        }
+      },
+      "exempt": [
+        {
+          "term": "ride",
+          "msgid": "Riders who leave something in your car can call you. It's sent only to the people you ride with, and never shown on your card."
+        },
+        {
+          "term": "location",
+          "msgid": "Settings › Privacy & Security › Location Services › {app} › Precise Location: on"
+        },
+        {
+          "term": "location",
+          "msgid": "Settings › Privacy & Security › Location Services › {app} › While Using the App, and turn on Precise Location"
+        },
+        {
+          "term": "ride",
+          "msgid": "so your ride partner can find you"
+        },
+        {
+          "term": "location",
+          "msgid": "turn on Location Services (Settings › Privacy & Security)"
+        },
+        {
+          "term": "pickup",
+          "msgid": "yo, saw your hand ✋ need a pickup?"
+        },
+        {
+          "term": "ride",
+          "msgid": "📍 Share your location so your ride partner can find you"
+        }
+      ]
+    },
+    "vi": {
+      "terms": {
+        "pin": {
+          "stem": "ghim",
+          "word": "ghim"
+        },
+        "pickup": {
+          "stem": "điểm đón",
+          "word": "điểm đón"
+        },
+        "destination": {
+          "stem": "điểm đến|nơi bạn đến",
+          "word": "điểm đến"
+        },
+        "map": {
+          "stem": "bản đồ",
+          "word": "bản đồ"
+        },
+        "driver": {
+          "stem": "tài xế",
+          "word": "tài xế"
+        },
+        "ride": {
+          "stem": "chuyến|đi xe",
+          "word": "chuyến đi (verb form: đi xe)"
+        },
+        "trip": {
+          "stem": "chuyến đi",
+          "word": "chuyến đi"
+        },
+        "request": {
+          "stem": "yêu cầu",
+          "word": "yêu cầu"
+        },
+        "chat": {
+          "stem": "trò chuyện",
+          "word": "trò chuyện"
+        },
+        "block": {
+          "stem": "chặn",
+          "word": "chặn"
+        },
+        "location": {
+          "stem": "vị trí",
+          "word": "vị trí"
+        },
+        "place": {
+          "stem": "địa điểm",
+          "word": "địa điểm"
+        },
+        "home": {
+          "stem": "Nhà",
+          "word": "Nhà"
+        },
+        "work": {
+          "stem": "Nơi làm việc",
+          "word": "Nơi làm việc"
+        }
+      },
+      "exempt": [
+        {
+          "term": "ride",
+          "msgid": "Riders who leave something in your car can call you. It's sent only to the people you ride with, and never shown on your card."
+        },
+        {
+          "term": "ride",
+          "msgid": "so your ride partner can find you"
+        },
+        {
+          "term": "location",
+          "msgid": "turn on Location Services (Settings › Privacy & Security)"
+        },
+        {
+          "term": "pickup",
+          "msgid": "yo, saw your hand ✋ need a pickup?"
+        },
+        {
+          "term": "ride",
+          "msgid": "📍 Share your location so your ride partner can find you"
+        }
+      ]
+    },
+    "zh_Hans": {
+      "terms": {
+        "pin": {
+          "stem": "标记",
+          "word": "标记"
+        },
+        "pickup": {
+          "stem": "上车点",
+          "word": "上车点"
+        },
+        "destination": {
+          "stem": "目的地|要去的地方",
+          "word": "目的地"
+        },
+        "map": {
+          "stem": "地图",
+          "word": "地图"
+        },
+        "driver": {
+          "stem": "司机",
+          "word": "司机"
+        },
+        "ride": {
+          "stem": "行程|搭车",
+          "word": "行程 (verb form: 搭车)"
+        },
+        "trip": {
+          "stem": "行程",
+          "word": "行程"
+        },
+        "request": {
+          "stem": "请求",
+          "word": "请求"
+        },
+        "chat": {
+          "stem": "聊天",
+          "word": "聊天"
+        },
+        "block": {
+          "stem": "屏蔽",
+          "word": "屏蔽"
+        },
+        "location": {
+          "stem": "位置",
+          "word": "位置"
+        },
+        "place": {
+          "stem": "地点",
+          "word": "地点"
+        },
+        "home": {
+          "stem": "家",
+          "word": "家"
+        },
+        "work": {
+          "stem": "公司",
+          "word": "公司"
+        }
+      },
+      "exempt": [
+        {
+          "term": "ride",
+          "msgid": "Riders who leave something in your car can call you. It's sent only to the people you ride with, and never shown on your card."
+        },
+        {
+          "term": "ride",
+          "msgid": "so your ride partner can find you"
+        },
+        {
+          "term": "location",
+          "msgid": "turn on Location Services (Settings › Privacy & Security)"
+        },
+        {
+          "term": "pickup",
+          "msgid": "yo, saw your hand ✋ need a pickup?"
+        },
+        {
+          "term": "ride",
+          "msgid": "✋ Looking for a ride…"
+        },
+        {
+          "term": "block",
+          "msgid": "📍 Location is blocked for Hood Ride — allow it {why}: {steps}"
+        },
+        {
+          "term": "ride",
+          "msgid": "📍 Share your location so your ride partner can find you"
+        }
+      ]
+    },
+    "zh_Hant": {
+      "terms": {
+        "pin": {
+          "stem": "標記",
+          "word": "標記"
+        },
+        "pickup": {
+          "stem": "上車點",
+          "word": "上車點"
+        },
+        "destination": {
+          "stem": "目的地|要去的地方",
+          "word": "目的地"
+        },
+        "map": {
+          "stem": "地圖",
+          "word": "地圖"
+        },
+        "driver": {
+          "stem": "司機",
+          "word": "司機"
+        },
+        "ride": {
+          "stem": "行程|搭車",
+          "word": "行程 (verb form: 搭車)"
+        },
+        "trip": {
+          "stem": "行程",
+          "word": "行程"
+        },
+        "request": {
+          "stem": "請求",
+          "word": "請求"
+        },
+        "chat": {
+          "stem": "聊天",
+          "word": "聊天"
+        },
+        "block": {
+          "stem": "封鎖",
+          "word": "封鎖"
+        },
+        "location": {
+          "stem": "位置",
+          "word": "位置"
+        },
+        "place": {
+          "stem": "地點",
+          "word": "地點"
+        },
+        "home": {
+          "stem": "家",
+          "word": "家"
+        },
+        "work": {
+          "stem": "公司",
+          "word": "公司"
+        }
+      },
+      "exempt": [
+        {
+          "term": "ride",
+          "msgid": "Riders who leave something in your car can call you. It's sent only to the people you ride with, and never shown on your card."
+        },
+        {
+          "term": "ride",
+          "msgid": "so your ride partner can find you"
+        },
+        {
+          "term": "location",
+          "msgid": "turn on Location Services (Settings › Privacy & Security)"
+        },
+        {
+          "term": "pickup",
+          "msgid": "yo, saw your hand ✋ need a pickup?"
+        },
+        {
+          "term": "ride",
+          "msgid": "✋ Looking for a ride…"
+        },
+        {
+          "term": "ride",
+          "msgid": "📍 Share your location so your ride partner can find you"
+        }
+      ]
+    }
+  },
+  "privacy": {
+    "note": "Phrases of the English privacy page taken out before checking a block, for every language — the word in another sense there: the ride-sharing idiom and \"giving neighbors rides\" (a verb — the app's own slogan says it so), requests as a verb, the phone's own map app, the phone's location setting, the table heading Your ride partner (a role name). The rest of the block is still checked. patterns: the page's own terms (saved places, Home, Work), case kept.",
+    "exempt": [
+      {
+        "term": "ride",
+        "en": "ride-sharing app"
+      },
+      {
+        "term": "ride",
+        "en": "neighbors giving neighbors rides"
+      },
+      {
+        "term": "request",
+        "en": "Your device requests them"
+      },
+      {
+        "term": "map",
+        "en": "Map apps"
+      },
+      {
+        "term": "map",
+        "en": "the map app you chose"
+      },
+      {
+        "term": "map",
+        "en": "That map app"
+      },
+      {
+        "term": "location",
+        "en": "control location access"
+      },
+      {
+        "term": "ride",
+        "en": "Your ride partner"
+      }
+    ],
+    "patterns": {
+      "place": "\\bsaved places\\b",
+      "home": "\\bHome\\b",
+      "work": "\\bWork\\b"
+    }
+  }
+}

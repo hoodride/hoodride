@@ -29,9 +29,13 @@ msgstr "{name} రైడ్‌ను అంగీకరిస్తున్న�
 msgid "Accepting…"
 msgstr "అంగీకరిస్తోంది…"
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Add"
 msgstr "జోడించు"
+
+#: priv/static/app.js, priv/static/index.html
+msgid "Add a place"
+msgstr "స్థలాన్ని జోడించు"
 
 #: priv/static/app.js
 msgid "Add at least one"
@@ -49,6 +53,10 @@ msgstr "మీ కారును జోడించండి"
 msgid "Add your phone number?"
 msgstr "మీ ఫోన్ నంబర్ జోడించాలా?"
 
+#: priv/static/index.html
+msgid "Address"
+msgstr "చిరునామా"
+
 #: priv/static/app.js
 msgid "Address (needed)"
 msgstr "చిరునామా (అవసరం)"
@@ -56,6 +64,10 @@ msgstr "చిరునామా (అవసరం)"
 #: priv/static/app.js
 msgid "Address (optional)"
 msgstr "చిరునామా (ఐచ్ఛికం)"
+
+#: priv/static/app.js
+msgid "Address: too long — at most {n}"
+msgstr "చిరునామా: చాలా పొడవు — గరిష్ఠంగా {n}"
 
 #: priv/static/app.js
 msgid "Already added"
@@ -85,13 +97,13 @@ msgstr "మీరు మొదటిసారి నావిగేట్ చే
 msgid "At least {min} characters"
 msgstr "కనీసం {min} అక్షరాలు"
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Back"
 msgstr "వెనుకకు"
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Back to the request"
-msgstr "అభ్యర్థనకు తిరిగి వెళ్ళండి"
+msgstr "రిక్వెస్ట్‌కు తిరిగి వెళ్ళండి"
 
 #: priv/static/index.html
 msgid "Before you start"
@@ -164,6 +176,22 @@ msgstr "Hood Rideకు కనెక్ట్ కాలేకపోతోంద�
 #: priv/static/app.js
 msgid "Can't reach Hood Ride — try again"
 msgstr "Hood Rideకు కనెక్ట్ కాలేకపోతోంది. మళ్లీ ట్రై చేయండి"
+
+#: priv/static/app.js
+msgid "Can't remove it on this phone"
+msgstr "ఈ ఫోన్ నుండి దీన్ని తీసివేయలేము"
+
+#: priv/static/app.js
+msgid "Can't save changes on this phone"
+msgstr "ఈ ఫోన్‌లో మార్పులను సేవ్ చేయలేము"
+
+#: priv/static/app.js
+msgid "Can't save more on this phone"
+msgstr "ఈ ఫోన్‌లో ఇంకా సేవ్ చేయలేము"
+
+#: priv/static/app.js
+msgid "Can't save on this phone"
+msgstr "ఈ ఫోన్‌లో సేవ్ చేయలేము"
 
 #: priv/static/index.html
 msgid "Cancel"
@@ -407,6 +435,10 @@ msgid "Destination"
 msgstr "గమ్యం"
 
 #: priv/static/app.js
+msgid "Destination: too long — at most {n}"
+msgstr "గమ్యం: చాలా పొడవు — గరిష్ఠంగా {n}"
+
+#: priv/static/app.js
 msgid "Draft"
 msgstr "డ్రాఫ్ట్"
 
@@ -421,6 +453,10 @@ msgstr "డ్రైవర్"
 #: priv/static/app.js
 msgid "Driver can't take this one — try another"
 msgstr "డ్రైవర్ ఈ రైడ్‌ను తీసుకోలేరు. వేరే డ్రైవర్‌ను ట్రై చేయండి"
+
+#: priv/static/app.js
+msgid "Edit"
+msgstr "సవరించు"
 
 #: priv/static/app.js, priv/static/index.html
 msgid "End chat"
@@ -457,6 +493,10 @@ msgstr "ఆఫ్‌లైన్‌కు వెళ్లండి"
 #: priv/static/app.js, priv/static/index.html
 msgid "GO ONLINE"
 msgstr "ఆన్‌లైన్‌కు వెళ్లండి"
+
+#: priv/static/app.js
+msgid "Give it a name"
+msgstr "దీనికి ఒక పేరు ఇవ్వండి"
 
 #: priv/static/app.js
 msgid "Give this driver a minute before asking again"
@@ -501,6 +541,10 @@ msgid "Green"
 msgstr "ఆకుపచ్చ రంగు"
 
 #: priv/static/app.js
+msgid "Home"
+msgstr "ఇల్లు"
+
+#: priv/static/app.js
 msgid "Hood Ride is busy — trying again…"
 msgstr "Hood Ride బిజీగా ఉంది. మళ్లీ ట్రై చేస్తోంది…"
 
@@ -529,10 +573,14 @@ msgid "I'm here"
 msgstr "నేను ఇక్కడ ఉన్నాను"
 
 #: priv/static/app.js
+msgid "In the demo: on this page only"
+msgstr "డెమోలో: ఈ పేజీలో మాత్రమే"
+
+#: priv/static/app.js
 msgid "Just the name — share links, handles and numbers in chat"
 msgstr "పేరు మాత్రమే — లింక్‌లు, హ్యాండిల్‌లు, నంబర్‌లను చాట్‌లో పంచుకోండి"
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Kept on this phone until you sign out"
 msgstr "మీరు సైన్ అవుట్ చేసే వరకు ఈ ఫోన్‌లో ఉంచబడతాయి"
 
@@ -617,6 +665,10 @@ msgid "My phone number"
 msgstr "నా ఫోన్ నంబర్"
 
 #: priv/static/index.html
+msgid "Name"
+msgstr "పేరు"
+
+#: priv/static/index.html
 msgid "Navigate"
 msgstr "నావిగేట్ చేయండి"
 
@@ -636,7 +688,7 @@ msgstr "పొరుగువారు"
 msgid "Neighbors giving neighbors rides. See cars and people who need a ride nearby, message each other, and ride together."
 msgstr "ఇరుగుపొరుగు వారికి ఇరుగుపొరుగు వారే రైడ్ ఇస్తారు. సమీపంలోని కార్లను, రైడ్ కావాల్సిన వ్యక్తులను చూడండి, ఒకరికొకరు మెసేజ్ చేసుకోండి, కలిసి ప్రయాణించండి."
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Never shown on your card. Kept on this phone until you sign out."
 msgstr "మీ కార్డ్‌పై ఎప్పుడూ చూపబడదు. మీరు సైన్ అవుట్ చేసే వరకు ఈ ఫోన్‌లో ఉంచబడుతుంది."
 
@@ -653,8 +705,12 @@ msgid "No phone number"
 msgstr "ఫోన్ నంబర్ లేదు"
 
 #: priv/static/app.js
+msgid "No places yet"
+msgstr "ఇంకా స్థలాలు లేవు"
+
+#: priv/static/app.js
 msgid "No ride requests waiting"
-msgstr "వేచి ఉన్న రైడ్ అభ్యర్థనలు లేవు"
+msgstr "వేచి ఉన్న రైడ్ రిక్వెస్ట్‌లు లేవు"
 
 #: priv/static/app.js
 msgid "No trips yet"
@@ -675,6 +731,10 @@ msgstr "అందుబాటులో లేదు"
 #: priv/static/index.html
 msgid "Note (optional)"
 msgstr "గమనిక (ఐచ్ఛికం)"
+
+#: priv/static/app.js
+msgid "Note: too long — at most {n}"
+msgstr "గమనిక: చాలా పొడవు — గరిష్ఠంగా {n}"
 
 #: priv/static/index.html
 msgid "Open directions in"
@@ -723,6 +783,10 @@ msgstr "{name}ను పికప్ చేస్తున్నారు · {se
 msgid "Pickup"
 msgstr "పికప్"
 
+#: priv/static/app.js
+msgid "Pickup: too long — at most {n}"
+msgstr "పికప్: చాలా పొడవు — గరిష్ఠంగా {n}"
+
 #: priv/static/index.html
 msgid "Please read and agree to our {terms} and {privacy}."
 msgstr "దయచేసి మా {terms}, {privacy}ని చదివి అంగీకరించండి."
@@ -764,6 +828,10 @@ msgid "Refresh from Google"
 msgstr "Google నుండి రిఫ్రెష్ చేయండి"
 
 #: priv/static/index.html
+msgid "Remove"
+msgstr "తీసివేయి"
+
+#: priv/static/index.html
 msgid "Remove my number"
 msgstr "నా నంబర్‌ను తీసివేయి"
 
@@ -773,7 +841,7 @@ msgstr "పిన్ తీసేయండి"
 
 #: priv/static/index.html
 msgid "Removing it later stops it being sent on new rides; people you've already ridden with keep it."
-msgstr "తర్వాత తీసివేస్తే కొత్త ప్రయాణాల్లో పంపబడదు; మీతో ఇప్పటికే ప్రయాణించినవారి దగ్గర అది ఉంటుంది."
+msgstr "తర్వాత తీసివేస్తే కొత్త రైడ్‌లలో పంపబడదు; మీతో ఇప్పటికే ప్రయాణించినవారి దగ్గర అది ఉంటుంది."
 
 #: priv/static/app.js
 msgid "Request cancelled"
@@ -785,7 +853,7 @@ msgstr "రిక్వెస్ట్ తిరస్కరించబడి�
 
 #: priv/static/app.js
 msgid "Request ended"
-msgstr "అభ్యర్థన ముగిసింది"
+msgstr "రిక్వెస్ట్ ముగిసింది"
 
 #: priv/static/app.js, priv/static/index.html
 msgid "Request ride"
@@ -805,7 +873,7 @@ msgstr "రిక్వెస్ట్ చేస్తోంది…"
 
 #: priv/static/index.html
 msgid "Requests"
-msgstr "అభ్యర్థనలు"
+msgstr "రిక్వెస్ట్‌లు"
 
 #: priv/static/app.js
 msgid "Ride ended"
@@ -813,7 +881,7 @@ msgstr "రైడ్ ముగిసింది"
 
 #: priv/static/index.html
 msgid "Ride requests"
-msgstr "రైడ్ అభ్యర్థనలు"
+msgstr "రైడ్ రిక్వెస్ట్‌లు"
 
 #: priv/static/app.js
 msgid "Ride with {name}"
@@ -863,6 +931,14 @@ msgstr "సేవ్ చేయండి"
 msgid "Save & go online"
 msgstr "సేవ్ చేసి ఆన్‌లైన్‌కు వెళ్లండి"
 
+#: priv/static/app.js, priv/static/index.html
+msgid "Saved on this phone until you sign out"
+msgstr "మీరు సైన్ అవుట్ చేసే వరకు ఈ ఫోన్‌లో ఉంచబడతాయి"
+
+#: priv/static/index.html
+msgid "Saved places"
+msgstr "సేవ్ చేసిన స్థలాలు"
+
 #: priv/static/index.html
 msgid "Scan this with your phone's camera to open it."
 msgstr "తెరవడానికి మీ ఫోన్ కెమెరాతో దీన్ని స్కాన్ చేయండి."
@@ -877,7 +953,7 @@ msgstr "పంపండి"
 
 #: priv/static/index.html
 msgid "Send request"
-msgstr "అభ్యర్థన పంపండి"
+msgstr "రిక్వెస్ట్ పంపండి"
 
 #: priv/static/app.js
 msgid "Set where to pick you up — tap 📍 and pick it on the map"
@@ -997,10 +1073,6 @@ msgstr "దీన్ని రద్దు చేయలేరు. మీ ఖా�
 msgid "This page doesn't exist."
 msgstr "ఈ పేజీ లేదు."
 
-#: priv/static/app.js
-msgid "Too long — at most {n}"
-msgstr "చాలా పొడవు — గరిష్ఠంగా {n}"
-
 #: priv/static/app.js, priv/static/chatlist.js
 msgid "Too long — shorten your message to send"
 msgstr "మెసేజ్ చాలా పెద్దగా ఉంది. పంపడానికి మీ మెసేజ్‌ను చిన్నది చేయండి"
@@ -1020,6 +1092,10 @@ msgstr "ప్రయాణాలు"
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/app.js
 msgid "Try again"
 msgstr "మళ్లీ ప్రయత్నించండి"
+
+#: priv/static/app.js
+msgid "Type an address or pin it on the map"
+msgstr "చిరునామా టైప్ చేయండి లేదా మ్యాప్‌లో పిన్ చేయండి"
 
 #: priv/static/index.html
 msgid "Type one, then tap + Add"
@@ -1045,13 +1121,13 @@ msgstr "అన్‌బ్లాక్ చేయండి"
 msgid "Unblock {name}?"
 msgstr "{name}ని అన్‌బ్లాక్ చేయాలా?"
 
+#: priv/static/app.js, priv/static/index.html
+msgid "Up to 10 places — remove one to add another"
+msgstr "గరిష్ఠంగా 10 స్థలాలు — మరొకటి జోడించడానికి ఒకదాన్ని తీసివేయండి"
+
 #: priv/static/app.js
 msgid "Update available — tap to reload"
 msgstr "అప్‌డేట్ అందుబాటులో ఉంది. రీలోడ్ చేయడానికి ట్యాప్ చేయండి"
-
-#: priv/static/index.html
-msgid "Use current location"
-msgstr "ప్రస్తుత లొకేషన్ వాడండి"
 
 #: priv/static/app.js
 msgid "Use here"
@@ -1066,6 +1142,14 @@ msgstr "తెలుపు"
 msgctxt "car color, describing a car"
 msgid "White"
 msgstr "తెలుపు రంగు"
+
+#: priv/static/index.html
+msgid "Without an address, this place can only be a pickup."
+msgstr "చిరునామా లేకుండా, ఈ స్థలం పికప్ స్థలంగా మాత్రమే ఉపయోగపడుతుంది."
+
+#: priv/static/app.js
+msgid "Work"
+msgstr "ఆఫీసు"
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -1114,8 +1198,8 @@ msgid "You'll be able to see and message each other again."
 msgstr "మీరు మళ్లీ ఒకరినొకరు చూడగలరు, మెసేజ్ చేసుకోగలరు."
 
 #: priv/static/index.html
-msgid "You'll be taken off the map, and your chats and trips on this phone will be removed."
-msgstr "మిమ్మల్ని మ్యాప్ నుండి తీసివేస్తాము, ఈ ఫోన్‌లోని మీ చాట్‌లు మరియు ప్రయాణాలు తొలగించబడతాయి."
+msgid "You'll be taken off the map, and your chats, trips, saved places and phone number on this phone will be removed."
+msgstr "మీరు మ్యాప్ నుండి తీసివేయబడతారు, ఈ ఫోన్‌లోని మీ చాట్‌లు, ప్రయాణాలు, సేవ్ చేసిన స్థలాలు మరియు ఫోన్ నంబర్ తొలగించబడతాయి."
 
 #: priv/static/rehydrate.js
 msgid "You're no longer online — tap GO ONLINE to drive again"
@@ -1167,7 +1251,7 @@ msgstr "మీ రైడ్ ముగిసింది"
 
 #: priv/static/app.js, priv/static/rehydrate.js
 msgid "Your ride request ended — ask again if you still need a ride"
-msgstr "మీ రైడ్ అభ్యర్థన ముగిసింది — ఇంకా రైడ్ కావాలంటే మళ్లీ అడగండి"
+msgstr "మీ రైడ్ రిక్వెస్ట్ ముగిసింది — ఇంకా రైడ్ కావాలంటే మళ్లీ అడగండి"
 
 #: priv/static/app.js
 msgid "Your rider"
@@ -1249,7 +1333,11 @@ msgstr "కంపెనీ"
 msgid "model"
 msgstr "మోడల్"
 
-#: priv/static/distance.js
+#: priv/static/app.js
+msgid "near the pickup"
+msgstr "పికప్ దగ్గర"
+
+#: priv/static/app.js, priv/static/distance.js
 msgid "nearby"
 msgstr "సమీపంలో"
 
@@ -1408,6 +1496,10 @@ msgstr[1] "{count} ఎక్కువ: పంపడానికి మీ మె
 #: priv/static/distance.js
 msgid "{distance} away"
 msgstr "{distance} దూరంలో"
+
+#: priv/static/app.js
+msgid "{distance} from the pickup"
+msgstr "పికప్ నుండి {distance}"
 
 #: priv/static/car.js
 msgctxt "car description, no color"
@@ -1584,7 +1676,7 @@ msgstr "💬 SMS"
 
 #: priv/static/app.js
 msgid "📋 Requests ({count})"
-msgstr "📋 అభ్యర్థనలు ({count})"
+msgstr "📋 రిక్వెస్ట్‌లు ({count})"
 
 #: priv/static/sendfilter.js
 msgid "📍 Allow location when your browser asks — Hood Ride needs it {why}"
@@ -1597,6 +1689,10 @@ msgstr "📍 ప్రస్తుత లొకేషన్ — మార్చ�
 #: priv/static/app.js, priv/static/locator.js, priv/static/sendfilter.js
 msgid "📍 Finding your location…"
 msgstr "📍 మీ లొకేషన్‌ను కనుగొంటోంది…"
+
+#: priv/static/app.js
+msgid "📍 Hood Ride can't get your location — allow it or turn it on, or tap 📍 and pick your pickup on the map"
+msgstr "📍 Hood Ride మీ లొకేషన్‌ను పొందలేకపోతోంది — అనుమతించండి లేదా ఆన్ చేయండి, లేదా 📍 నొక్కి మ్యాప్‌లో మీ పికప్‌ను ఎంచుకోండి"
 
 #: priv/static/sendfilter.js
 msgid "📍 Hood Ride can't get your location — {why}: {device}. Still not working? Allow Hood Ride: {steps}"
@@ -1623,8 +1719,16 @@ msgid "📍 Move pin"
 msgstr "📍 పిన్‌ను జరపండి"
 
 #: priv/static/app.js
+msgid "📍 Move the map to put the pin on this place"
+msgstr "📍 పిన్ ఈ స్థలంపై ఉండేలా మ్యాప్‌ను జరపండి"
+
+#: priv/static/app.js
 msgid "📍 Move the map to put the pin on your pickup"
 msgstr "📍 పిన్ పికప్ చోటుపై ఉండేలా మ్యాప్‌ను జరపండి"
+
+#: priv/static/app.js
+msgid "📍 Picked on the map"
+msgstr "📍 మ్యాప్‌లో ఎంచుకున్నారు"
 
 #: priv/static/app.js
 msgid "📍 Picked on the map — change"
@@ -1632,7 +1736,7 @@ msgstr "📍 మ్యాప్‌లో ఎంచుకున్నారు �
 
 #: priv/static/app.js
 msgid "📍 Pin it on the map"
-msgstr "📍 మ్యాప్‌లో ఎంచుకోండి"
+msgstr "📍 మ్యాప్‌లో పిన్ చేయండి"
 
 #: priv/static/app.js
 msgid "📍 Pin removed — your driver will come to you"
@@ -1645,6 +1749,10 @@ msgstr "📍 పిన్ చేసిన చోటు · {when}"
 #: priv/static/app.js
 msgid "📍 Set pickup here"
 msgstr "📍 పికప్ ఇక్కడ"
+
+#: priv/static/app.js
+msgid "📍 Set the pin here"
+msgstr "📍 పిన్ ఇక్కడ"
 
 #: priv/static/locator.js
 msgid "📍 Share your location"
@@ -1700,7 +1808,7 @@ msgstr "🧭 {name} కచ్చితమైన లొకేషన్ కోస�
 
 #: priv/static/app.js
 msgid "🧭 Where {name} was when they sent the request"
-msgstr "🧭 అభ్యర్థన పంపినప్పుడు {name} ఉన్న చోటు"
+msgstr "🧭 రిక్వెస్ట్ పంపినప్పుడు {name} ఉన్న చోటు"
 
 #: priv/static/ridepos.js
 msgid "🧭 {name} was last seen there over an hour ago"

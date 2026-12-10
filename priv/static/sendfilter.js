@@ -126,9 +126,21 @@
     return !!ride && (ride.status === "connected" || ride.status === "arrived");
   }
 
-  function platformOf(userAgent) {
+  // device: what it can do, beside what it says (device.js's two checks —
+  // 2026-12-08): an iPad's Safari says it's a Mac (a Mac has no
+  // touchscreen: more than one touch point is an iPad), an Android tablet's
+  // Chrome in desktop mode says "Linux" (touch its main input: pointer
+  // coarse) — their own steps, not a computer's
+  function platformOf(userAgent, device = {}) {
     if (/iPhone|iPad|iPod/.test(userAgent)) return "ios";
     if (/Android/.test(userAgent)) return "android";
+    if (/Macintosh/.test(userAgent) && device.maxTouchPoints > 1) return "ios";
+    // (desktop mode on an Android tablet says "Linux x86_64"; a Linux
+    // PHONE says "aarch64" — its own browser, not Android: round DF review)
+    // (a Linux 2-in-1 folded to a tablet says the same — and Chrome's own
+    // platform report says "Linux" for both, desktop mode on a tablet too:
+    // the tablet, far commoner, wins — round SH review)
+    if (/Linux x86_64/.test(userAgent) && device.coarse === true) return "android";
     return "other";
   }
 
@@ -138,15 +150,15 @@
   // wording covers both. hasBraveApi: navigator.brave exists (Brave's own
   // recommended check). In-app browsers (Instagram, Facebook): location
   // belongs to THAT app. → { platform, app }
-  function browserOf(userAgent, hasBraveApi = false) {
+  function browserOf(userAgent, hasBraveApi = false, device = {}) {
     const ua = userAgent || "";
-    const platform = platformOf(ua);
+    const platform = platformOf(ua, device);
     const marks =
       platform === "ios"
         ? [[/Instagram/, "Instagram"], [/FBAN|FBAV/, "Facebook"], [/CriOS\//, "Chrome"], [/FxiOS\//, "Firefox"],
            [/EdgiOS\//, "Edge"], [/\bBrave\b/, "Brave"]]
         : platform === "android"
-          ? [[/SamsungBrowser\//, "Samsung Internet"], [/EdgA\//, "Edge"], [/Firefox\//, "Firefox"], [/\bBrave\b/, "Brave"]]
+          ? [[/SamsungBrowser\//, "Samsung Internet"], [/EdgA?\//, "Edge"], [/Firefox\//, "Firefox"], [/\bBrave\b/, "Brave"]]
           : [];
     const found = marks.find(([re]) => re.test(ua));
     if (found) return { platform, app: found[1] };

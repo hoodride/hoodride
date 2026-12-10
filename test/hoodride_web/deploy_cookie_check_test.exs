@@ -19,7 +19,7 @@ defmodule HoodrideWeb.DeployCookieCheckTest do
     File.write!(path, Enum.join(lines, "\r\n") <> "\r\n\r\n")
 
     try do
-      System.cmd("bash", [@script, path], stderr_to_stdout: true)
+      Hoodride.TestHelpers.bash_capture([@script, path])
     after
       File.rm(path)
     end

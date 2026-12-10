@@ -269,3 +269,59 @@ test("the ride's price: kept, never wiped by a later write; none on an older tri
     assert.equal(S.read(s, 1).find((x) => x.ride === ride(4)).price, null, String(bad));
   }
 });
+
+// ---------- saved places (owner, 2026-12-08) ----------
+// Home, Work and your own — up to 10 in all — on this phone only, per
+// account, gone at sign-out with your trips. A place: its kind (home, work,
+// own), its name (your own's — Home and Work have none of their own), the
+// address as typed, and a pin if you picked one
+// (round SE review) a name or address cut at its limit: never through an
+// emoji — half of one showed as a broken symbol
+test("saved places: cut at the limit by whole characters, never half an emoji", () => {
+  const s = memory();
+  const name = "x".repeat(39) + "😀"; // 41 UTF-16 units: the emoji doesn't fit in 40
+  assert.ok(S.savePlace(s, 1, { kind: "own", name, text: "a".repeat(199) + "👨‍👩‍👧" }).ok);
+  const [p] = S.readPlaces(s, 1);
+  assert.equal(p.name, "x".repeat(39));
+  assert.equal(p.text, "a".repeat(199));
+  assert.ok(!/[\uD800-\uDFFF]/.test(p.name + p.text), "no lone half of a character");
+});
+
+test("saved places: Home, Work and your own — up to 10, per account, gone at sign-out", () => {
+  const s = memory();
+  assert.deepEqual(S.readPlaces(s, 1), [], "none yet");
+  const home = S.savePlace(s, 1, { kind: "home", text: "12 Elm St", lat: 40.71, lng: -74.0, pin: true });
+  assert.ok(home.ok);
+  const work = S.savePlace(s, 1, { kind: "work", text: "Pier 9", lat: null, lng: null, pin: false });
+  assert.ok(work.ok);
+  assert.ok(S.savePlace(s, 1, { kind: "own", name: "Mom's", text: "4 Oak Ave" }).ok);
+  // Home and Work first, then your own, oldest first
+  assert.deepEqual(S.readPlaces(s, 1).map((p) => [p.kind, p.name, p.text, p.pin]), [
+    ["home", "", "12 Elm St", true],
+    ["work", "", "Pier 9", false],
+    ["own", "Mom's", "4 Oak Ave", false],
+  ]);
+  // a second Home replaces the first (one each)
+  S.savePlace(s, 1, { kind: "home", text: "15 Elm St" });
+  assert.deepEqual(S.readPlaces(s, 1).filter((p) => p.kind === "home").map((p) => p.text), ["15 Elm St"]);
+  // edited by its id
+  const mom = S.readPlaces(s, 1).find((p) => p.name === "Mom's");
+  assert.ok(S.savePlace(s, 1, { id: mom.id, kind: "own", name: "Mom", text: "4 Oak Avenue" }).ok);
+  assert.deepEqual(S.readPlaces(s, 1).filter((p) => p.kind === "own").map((p) => [p.name, p.text]), [["Mom", "4 Oak Avenue"]]);
+  // up to 10 in all: the 11th refused
+  for (let i = 0; i < 7; i++) assert.ok(S.savePlace(s, 1, { kind: "own", name: "P" + i, text: "addr " + i }).ok, "place " + i);
+  assert.equal(S.readPlaces(s, 1).length, 10);
+  assert.deepEqual(S.savePlace(s, 1, { kind: "own", name: "Eleventh", text: "x" }), { ok: false, error: "full" });
+  // …but editing one still works at 10
+  assert.ok(S.savePlace(s, 1, { id: mom.id, kind: "own", name: "Mom", text: "5 Oak Avenue" }).ok);
+  // nothing to save: refused (no words and no pin); your own needs a name
+  assert.deepEqual(S.savePlace(s, 2, { kind: "own", name: "X", text: "  " }), { ok: false, error: "empty" });
+  assert.deepEqual(S.savePlace(s, 2, { kind: "own", name: " ", text: "somewhere" }), { ok: false, error: "name" });
+  // removed by its id
+  S.removePlace(s, 1, mom.id);
+  assert.equal(S.readPlaces(s, 1).length, 9);
+  // per account; gone at sign-out with the trips
+  assert.deepEqual(S.readPlaces(s, 2), []);
+  S.forgetAccount(s, 1);
+  assert.deepEqual(S.readPlaces(s, 1), []);
+});

@@ -29,9 +29,13 @@ msgstr "Accepterer {name}s tur…"
 msgid "Accepting…"
 msgstr "Accepterer…"
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Add"
 msgstr "Tilføj"
+
+#: priv/static/app.js, priv/static/index.html
+msgid "Add a place"
+msgstr "Tilføj et sted"
 
 #: priv/static/app.js
 msgid "Add at least one"
@@ -49,6 +53,10 @@ msgstr "Tilføj din bil"
 msgid "Add your phone number?"
 msgstr "Tilføj dit telefonnummer?"
 
+#: priv/static/index.html
+msgid "Address"
+msgstr "Adresse"
+
 #: priv/static/app.js
 msgid "Address (needed)"
 msgstr "Adresse (påkrævet)"
@@ -56,6 +64,10 @@ msgstr "Adresse (påkrævet)"
 #: priv/static/app.js
 msgid "Address (optional)"
 msgstr "Adresse (valgfri)"
+
+#: priv/static/app.js
+msgid "Address: too long — at most {n}"
+msgstr "Adresse: for lang — højst {n}"
 
 #: priv/static/app.js
 msgid "Already added"
@@ -75,7 +87,7 @@ msgstr "Beløb: højst {max}"
 
 #: priv/static/app.js
 msgid "Ask {name} for a ride"
-msgstr "Spørg {name} om et lift"
+msgstr "Spørg {name} om en tur"
 
 #: priv/static/app.js
 msgid "Asked the first time you navigate"
@@ -85,11 +97,11 @@ msgstr "Du bliver spurgt første gang, du navigerer"
 msgid "At least {min} characters"
 msgstr "Mindst {min} tegn"
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Back"
 msgstr "Tilbage"
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Back to the request"
 msgstr "Tilbage til anmodningen"
 
@@ -165,6 +177,22 @@ msgstr "Kan ikke få forbindelse til Hood Ride. Prøver igen…"
 msgid "Can't reach Hood Ride — try again"
 msgstr "Kan ikke få forbindelse til Hood Ride. Prøv igen"
 
+#: priv/static/app.js
+msgid "Can't remove it on this phone"
+msgstr "Kan ikke fjerne det fra denne telefon"
+
+#: priv/static/app.js
+msgid "Can't save changes on this phone"
+msgstr "Kan ikke gemme ændringer på denne telefon"
+
+#: priv/static/app.js
+msgid "Can't save more on this phone"
+msgstr "Kan ikke gemme mere på denne telefon"
+
+#: priv/static/app.js
+msgid "Can't save on this phone"
+msgstr "Kan ikke gemme på denne telefon"
+
 #: priv/static/index.html
 msgid "Cancel"
 msgstr "Annuller"
@@ -179,11 +207,11 @@ msgstr "Annuller anmodningen til {name}"
 
 #: priv/static/app.js
 msgid "Cancel your ride request first"
-msgstr "Annuller først din anmodning om et lift"
+msgstr "Annuller først din anmodning om en tur"
 
 #: priv/static/app.js
 msgid "Cancel your ride request first."
-msgstr "Annuller først din anmodning om et lift."
+msgstr "Annuller først din anmodning om en tur."
 
 #: priv/static/app.js
 msgid "Cash"
@@ -407,6 +435,10 @@ msgid "Destination"
 msgstr "Destination"
 
 #: priv/static/app.js
+msgid "Destination: too long — at most {n}"
+msgstr "Destination: for lang — højst {n}"
+
+#: priv/static/app.js
 msgid "Draft"
 msgstr "Kladde"
 
@@ -421,6 +453,10 @@ msgstr "Chauffør"
 #: priv/static/app.js
 msgid "Driver can't take this one — try another"
 msgstr "Chaufføren kan ikke tage denne tur. Prøv en anden"
+
+#: priv/static/app.js
+msgid "Edit"
+msgstr "Rediger"
 
 #: priv/static/app.js, priv/static/index.html
 msgid "End chat"
@@ -448,7 +484,7 @@ msgstr "Gratis"
 
 #: priv/static/app.js
 msgid "Free ride"
-msgstr "Gratis lift"
+msgstr "Gratis tur"
 
 #: priv/static/app.js
 msgid "GO OFFLINE"
@@ -457,6 +493,10 @@ msgstr "GÅ OFFLINE"
 #: priv/static/app.js, priv/static/index.html
 msgid "GO ONLINE"
 msgstr "GÅ ONLINE"
+
+#: priv/static/app.js
+msgid "Give it a name"
+msgstr "Giv det et navn"
 
 #: priv/static/app.js
 msgid "Give this driver a minute before asking again"
@@ -501,6 +541,10 @@ msgid "Green"
 msgstr "grøn"
 
 #: priv/static/app.js
+msgid "Home"
+msgstr "Hjem"
+
+#: priv/static/app.js
 msgid "Hood Ride is busy — trying again…"
 msgstr "Hood Ride har travlt. Prøver igen…"
 
@@ -529,10 +573,14 @@ msgid "I'm here"
 msgstr "Jeg er her"
 
 #: priv/static/app.js
+msgid "In the demo: on this page only"
+msgstr "I demoen: kun på denne side"
+
+#: priv/static/app.js
 msgid "Just the name — share links, handles and numbers in chat"
 msgstr "Kun navnet – del links, brugernavne og numre i chatten"
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Kept on this phone until you sign out"
 msgstr "Gemmes på denne telefon, indtil du logger ud"
 
@@ -617,6 +665,10 @@ msgid "My phone number"
 msgstr "Mit telefonnummer"
 
 #: priv/static/index.html
+msgid "Name"
+msgstr "Navn"
+
+#: priv/static/index.html
 msgid "Navigate"
 msgstr "Naviger"
 
@@ -626,7 +678,7 @@ msgstr "Navigationsapp"
 
 #: priv/static/index.html
 msgid "Need a ride"
-msgstr "Brug for et lift"
+msgstr "Brug for en tur"
 
 #: priv/static/app.js
 msgid "Neighbor"
@@ -634,9 +686,9 @@ msgstr "Nabo"
 
 #: priv/static/index.html
 msgid "Neighbors giving neighbors rides. See cars and people who need a ride nearby, message each other, and ride together."
-msgstr "Naboer, der giver naboer et lift. Se biler og folk i nærheden, der har brug for et lift, skriv til hinanden, og kør sammen."
+msgstr "Naboer, der giver naboer en tur. Se biler og folk i nærheden, der har brug for en tur, skriv til hinanden, og kør sammen."
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Never shown on your card. Kept on this phone until you sign out."
 msgstr "Vises aldrig på dit kort. Gemmes på denne telefon, indtil du logger ud."
 
@@ -651,6 +703,10 @@ msgstr "Ingen sprog fundet"
 #: priv/static/app.js
 msgid "No phone number"
 msgstr "Intet telefonnummer"
+
+#: priv/static/app.js
+msgid "No places yet"
+msgstr "Ingen steder endnu"
 
 #: priv/static/app.js
 msgid "No ride requests waiting"
@@ -675,6 +731,10 @@ msgstr "Ikke tilgængelig"
 #: priv/static/index.html
 msgid "Note (optional)"
 msgstr "Note (valgfrit)"
+
+#: priv/static/app.js
+msgid "Note: too long — at most {n}"
+msgstr "Note: for lang — højst {n}"
 
 #: priv/static/index.html
 msgid "Open directions in"
@@ -723,6 +783,10 @@ msgstr "Henter {name} · {seen} · tryk på 🧭 for at navigere"
 msgid "Pickup"
 msgstr "Afhentning"
 
+#: priv/static/app.js
+msgid "Pickup: too long — at most {n}"
+msgstr "Afhentning: for lang — højst {n}"
+
 #: priv/static/index.html
 msgid "Please read and agree to our {terms} and {privacy}."
 msgstr "Læs og accepter vores {terms} og vores {privacy}."
@@ -764,6 +828,10 @@ msgid "Refresh from Google"
 msgstr "Opdater fra Google"
 
 #: priv/static/index.html
+msgid "Remove"
+msgstr "Fjern"
+
+#: priv/static/index.html
 msgid "Remove my number"
 msgstr "Fjern mit nummer"
 
@@ -789,7 +857,7 @@ msgstr "Anmodningen er slut"
 
 #: priv/static/app.js, priv/static/index.html
 msgid "Request ride"
-msgstr "Bed om et lift"
+msgstr "Anmod om en tur"
 
 #: priv/static/app.js
 msgid "Requested…"
@@ -797,7 +865,7 @@ msgstr "Anmodet…"
 
 #: priv/static/app.js
 msgid "Requesting your ride…"
-msgstr "Beder om dit lift…"
+msgstr "Anmoder om din tur…"
 
 #: priv/static/app.js
 msgid "Requesting…"
@@ -845,7 +913,7 @@ msgstr "Passagerer, der glemmer noget i din bil, kan ringe til dig. Det sendes k
 
 #: priv/static/index.html
 msgid "Rides from your neighborhood"
-msgstr "Lift med dine naboer"
+msgstr "Ture med dine naboer"
 
 #: priv/static/app.js
 msgid "Riverside Mall"
@@ -862,6 +930,14 @@ msgstr "Gem"
 #: priv/static/app.js
 msgid "Save & go online"
 msgstr "Gem og gå online"
+
+#: priv/static/app.js, priv/static/index.html
+msgid "Saved on this phone until you sign out"
+msgstr "Gemmes på denne telefon, indtil du logger ud"
+
+#: priv/static/index.html
+msgid "Saved places"
+msgstr "Gemte steder"
 
 #: priv/static/index.html
 msgid "Scan this with your phone's camera to open it."
@@ -979,7 +1055,7 @@ msgstr "Chaufføren ser adresserne, før de accepterer."
 
 #: priv/static/index.html
 msgid "The driver sees the amount before accepting. Leave empty to ask for a free ride."
-msgstr "Chaufføren ser beløbet, før de accepterer. Lad det være tomt for at bede om et gratis lift."
+msgstr "Chaufføren ser beløbet, før de accepterer. Lad det være tomt for at bede om en gratis tur."
 
 #: priv/static/index.html
 msgid "The driver sees this before accepting. Put addresses in Pickup and Destination."
@@ -996,10 +1072,6 @@ msgstr "Det kan ikke fortrydes. Din konto slettes, du fjernes fra kortet, dine s
 #: priv/static/notfound.html
 msgid "This page doesn't exist."
 msgstr "Siden findes ikke."
-
-#: priv/static/app.js
-msgid "Too long — at most {n}"
-msgstr "For langt — højst {n}"
 
 #: priv/static/app.js, priv/static/chatlist.js
 msgid "Too long — shorten your message to send"
@@ -1021,13 +1093,17 @@ msgstr "Ture"
 msgid "Try again"
 msgstr "Prøv igen"
 
+#: priv/static/app.js
+msgid "Type an address or pin it on the map"
+msgstr "Skriv en adresse, eller sæt en nål på kortet"
+
 #: priv/static/index.html
 msgid "Type one, then tap + Add"
 msgstr "Skriv én, og tryk så på + Tilføj"
 
 #: priv/static/app.js
 msgid "Type where you're going"
-msgstr "Skriv, hvor du skal hen"
+msgstr "Skriv din destination"
 
 #: priv/static/index.html
 msgid "Type {word} to confirm"
@@ -1045,13 +1121,13 @@ msgstr "Fjern blokering"
 msgid "Unblock {name}?"
 msgstr "Vil du fjerne blokeringen af {name}?"
 
+#: priv/static/app.js, priv/static/index.html
+msgid "Up to 10 places — remove one to add another"
+msgstr "Op til 10 steder — fjern et for at tilføje et andet"
+
 #: priv/static/app.js
 msgid "Update available — tap to reload"
 msgstr "Opdatering tilgængelig. Tryk for at genindlæse"
-
-#: priv/static/index.html
-msgid "Use current location"
-msgstr "Brug nuværende placering"
 
 #: priv/static/app.js
 msgid "Use here"
@@ -1066,6 +1142,14 @@ msgstr "Hvid"
 msgctxt "car color, describing a car"
 msgid "White"
 msgstr "hvid"
+
+#: priv/static/index.html
+msgid "Without an address, this place can only be a pickup."
+msgstr "Uden en adresse kan dette sted kun være et afhentningssted."
+
+#: priv/static/app.js
+msgid "Work"
+msgstr "Arbejde"
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -1083,7 +1167,7 @@ msgstr "Du har allerede en åben anmodning"
 
 #: priv/static/app.js
 msgid "You already requested a ride from {name}"
-msgstr "Du har allerede bedt {name} om en tur"
+msgstr "Du har allerede anmodet {name} om en tur"
 
 #: priv/static/index.html
 msgid "You can refresh after your ride"
@@ -1114,8 +1198,8 @@ msgid "You'll be able to see and message each other again."
 msgstr "I kan se og skrive til hinanden igen."
 
 #: priv/static/index.html
-msgid "You'll be taken off the map, and your chats and trips on this phone will be removed."
-msgstr "Du bliver fjernet fra kortet, og dine chats og ture på denne telefon bliver slettet."
+msgid "You'll be taken off the map, and your chats, trips, saved places and phone number on this phone will be removed."
+msgstr "Du bliver fjernet fra kortet, og dine chats, ture, gemte steder og dit telefonnummer på denne telefon bliver slettet."
 
 #: priv/static/rehydrate.js
 msgid "You're no longer online — tap GO ONLINE to drive again"
@@ -1175,7 +1259,7 @@ msgstr "Din passager"
 
 #: priv/static/rehydrate.js
 msgid "Your ✋ ended — tap ✋ again if you still need a ride"
-msgstr "Din ✋ er slut. Tryk på ✋ igen, hvis du stadig har brug for et lift"
+msgstr "Din ✋ er slut. Tryk på ✋ igen, hvis du stadig har brug for en tur"
 
 #: priv/static/app.js
 msgid "Zoom in to see who's around"
@@ -1199,7 +1283,7 @@ msgstr "Okay, så kommer jeg hen til dig"
 
 #: priv/static/sendfilter.js
 msgid "allow precise location for this site in your browser's settings"
-msgstr "tillad præcis lokation for dette websted i din browsers indstillinger"
+msgstr "tillad præcis placering for dette websted i din browsers indstillinger"
 
 #: priv/static/app.js
 msgid "be there in a few"
@@ -1249,7 +1333,11 @@ msgstr "mærke"
 msgid "model"
 msgstr "model"
 
-#: priv/static/distance.js
+#: priv/static/app.js
+msgid "near the pickup"
+msgstr "tæt på afhentningen"
+
+#: priv/static/app.js, priv/static/distance.js
 msgid "nearby"
 msgstr "i nærheden"
 
@@ -1302,7 +1390,7 @@ msgstr "tryk på ikonet til venstre for adresselinjen (øverst på skærmen) ›
 #: priv/static/sendfilter.js
 msgctxt "why location is needed"
 msgid "to ask for a ride"
-msgstr "for at bede om et lift"
+msgstr "for at bede om en tur"
 
 #: priv/static/sendfilter.js
 msgctxt "why location is needed"
@@ -1390,8 +1478,8 @@ msgstr[1] "{count} personer her"
 #: priv/static/app.js
 msgid "{count} person needs a ride here"
 msgid_plural "{count} people need a ride here"
-msgstr[0] "{count} person har brug for et lift her"
-msgstr[1] "{count} personer har brug for et lift her"
+msgstr[0] "{count} person har brug for en tur her"
+msgstr[1] "{count} personer har brug for en tur her"
 
 #: priv/static/chatlist.js
 msgid "{count} too many"
@@ -1408,6 +1496,10 @@ msgstr[1] "{count} for mange: forkort din besked for at sende den"
 #: priv/static/distance.js
 msgid "{distance} away"
 msgstr "{distance} væk"
+
+#: priv/static/app.js
+msgid "{distance} from the pickup"
+msgstr "{distance} fra afhentningen"
 
 #: priv/static/car.js
 msgctxt "car description, no color"
@@ -1452,7 +1544,7 @@ msgstr "{name} er ikke synlig. Zoom ind, og find bilen igen"
 
 #: priv/static/app.js
 msgid "{name} wants a ride"
-msgstr "{name} vil gerne have et lift"
+msgstr "{name} vil gerne have en tur"
 
 #: priv/static/app.js
 msgid "{name}'s gone offline — try another driver"
@@ -1520,19 +1612,19 @@ msgstr "⏳ Du sender for hurtigt. Vent lige et øjeblik"
 
 #: priv/static/app.js
 msgid "✋ Looking for a ride…"
-msgstr "✋ Leder efter et lift…"
+msgstr "✋ Leder efter en tur…"
 
 #: priv/static/app.js
 msgid "✋ Nearby drivers can see you need a ride"
-msgstr "✋ Chauffører i nærheden kan se, at du har brug for et lift"
+msgstr "✋ Chauffører i nærheden kan se, at du har brug for en tur"
 
 #: priv/static/app.js
 msgid "✋ Nearby drivers can see you need a ride · nobody nearby yet"
-msgstr "✋ Chauffører i nærheden kan se, at du har brug for et lift · ingen i nærheden endnu"
+msgstr "✋ Chauffører i nærheden kan se, at du har brug for en tur · ingen i nærheden endnu"
 
 #: priv/static/app.js
 msgid "✋ Need a ride"
-msgstr "✋ Brug for et lift"
+msgstr "✋ Brug for en tur"
 
 #: priv/static/app.js
 msgid "✋ Ride"
@@ -1540,11 +1632,11 @@ msgstr "✋ Kør med"
 
 #: priv/static/app.js
 msgid "✋ Someone nearby needs a ride"
-msgstr "✋ En i nærheden har brug for et lift"
+msgstr "✋ En i nærheden har brug for en tur"
 
 #: priv/static/app.js
 msgid "✋ needs a ride"
-msgstr "✋ har brug for et lift"
+msgstr "✋ har brug for en tur"
 
 #: priv/static/distance.js
 msgid "🏁 About {distance} to the destination"
@@ -1552,7 +1644,7 @@ msgstr "🏁 Cirka {distance} til destinationen"
 
 #: priv/static/app.js
 msgid "🏁 Move the map to put the pin where you're going"
-msgstr "🏁 Flyt kortet, så nålen står, hvor du skal hen"
+msgstr "🏁 Flyt kortet, så nålen står på din destination"
 
 #: priv/static/app.js
 msgid "🏁 Pick on the map"
@@ -1598,6 +1690,10 @@ msgstr "📍 Nuværende placering — skift"
 msgid "📍 Finding your location…"
 msgstr "📍 Finder din placering…"
 
+#: priv/static/app.js
+msgid "📍 Hood Ride can't get your location — allow it or turn it on, or tap 📍 and pick your pickup on the map"
+msgstr "📍 Hood Ride kan ikke finde din placering — tillad den eller slå den til, eller tryk på 📍 og vælg din afhentning på kortet"
+
 #: priv/static/sendfilter.js
 msgid "📍 Hood Ride can't get your location — {why}: {device}. Still not working? Allow Hood Ride: {steps}"
 msgstr "📍 Hood Ride kan ikke finde din placering — {why}: {device}. Virker det stadig ikke? Tillad Hood Ride: {steps}"
@@ -1623,8 +1719,16 @@ msgid "📍 Move pin"
 msgstr "📍 Flyt nål"
 
 #: priv/static/app.js
+msgid "📍 Move the map to put the pin on this place"
+msgstr "📍 Flyt kortet, så nålen står på dette sted"
+
+#: priv/static/app.js
 msgid "📍 Move the map to put the pin on your pickup"
 msgstr "📍 Flyt kortet, så nålen står ved afhentningen"
+
+#: priv/static/app.js
+msgid "📍 Picked on the map"
+msgstr "📍 Valgt på kortet"
 
 #: priv/static/app.js
 msgid "📍 Picked on the map — change"
@@ -1632,7 +1736,7 @@ msgstr "📍 Valgt på kortet — skift"
 
 #: priv/static/app.js
 msgid "📍 Pin it on the map"
-msgstr "📍 Vælg på kortet"
+msgstr "📍 Sæt en nål på kortet"
 
 #: priv/static/app.js
 msgid "📍 Pin removed — your driver will come to you"
@@ -1640,11 +1744,15 @@ msgstr "📍 Nålen er fjernet: din chauffør kommer hen til dig"
 
 #: priv/static/app.js
 msgid "📍 Pinned place · {when}"
-msgstr "📍 Markeret sted · {when}"
+msgstr "📍 Placeret nål · {when}"
 
 #: priv/static/app.js
 msgid "📍 Set pickup here"
 msgstr "📍 Afhentning her"
+
+#: priv/static/app.js
+msgid "📍 Set the pin here"
+msgstr "📍 Nålen her"
 
 #: priv/static/locator.js
 msgid "📍 Share your location"
@@ -1668,7 +1776,7 @@ msgstr "📍 Din placering er kun omtrentlig. Er du indenfor, så gå udenfor �
 
 #: priv/static/app.js
 msgid "📩 requested a ride"
-msgstr "📩 bad om et lift"
+msgstr "📩 anmodede om en tur"
 
 #: priv/static/app.js
 msgid "🟢 You're online"

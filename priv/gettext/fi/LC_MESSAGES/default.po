@@ -29,9 +29,13 @@ msgstr "Hyväksytään kyyti: {name}…"
 msgid "Accepting…"
 msgstr "Hyväksytään…"
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Add"
 msgstr "Lisää"
+
+#: priv/static/app.js, priv/static/index.html
+msgid "Add a place"
+msgstr "Lisää paikka"
 
 #: priv/static/app.js
 msgid "Add at least one"
@@ -49,6 +53,10 @@ msgstr "Lisää autosi"
 msgid "Add your phone number?"
 msgstr "Lisätäänkö puhelinnumerosi?"
 
+#: priv/static/index.html
+msgid "Address"
+msgstr "Osoite"
+
 #: priv/static/app.js
 msgid "Address (needed)"
 msgstr "Osoite (pakollinen)"
@@ -56,6 +64,10 @@ msgstr "Osoite (pakollinen)"
 #: priv/static/app.js
 msgid "Address (optional)"
 msgstr "Osoite (valinnainen)"
+
+#: priv/static/app.js
+msgid "Address: too long — at most {n}"
+msgstr "Osoite: liian pitkä — enintään {n}"
 
 #: priv/static/app.js
 msgid "Already added"
@@ -85,11 +97,11 @@ msgstr "Kysytään, kun navigoit ensimmäisen kerran"
 msgid "At least {min} characters"
 msgstr "Vähintään {min} merkkiä"
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Back"
 msgstr "Takaisin"
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Back to the request"
 msgstr "Takaisin pyyntöön"
 
@@ -164,6 +176,22 @@ msgstr "Hood Rideen ei saada yhteyttä. Yritetään uudelleen…"
 #: priv/static/app.js
 msgid "Can't reach Hood Ride — try again"
 msgstr "Hood Rideen ei saada yhteyttä. Yritä uudelleen"
+
+#: priv/static/app.js
+msgid "Can't remove it on this phone"
+msgstr "Tätä ei voi poistaa tästä puhelimesta"
+
+#: priv/static/app.js
+msgid "Can't save changes on this phone"
+msgstr "Muutoksia ei voi tallentaa tähän puhelimeen"
+
+#: priv/static/app.js
+msgid "Can't save more on this phone"
+msgstr "Tähän puhelimeen ei voi tallentaa enempää"
+
+#: priv/static/app.js
+msgid "Can't save on this phone"
+msgstr "Tähän puhelimeen ei voi tallentaa"
 
 #: priv/static/index.html
 msgid "Cancel"
@@ -311,7 +339,7 @@ msgstr "Tilin poistaminen epäonnistui. Sinut on kirjattu ulos – kirjaudu uude
 
 #: priv/static/app.js
 msgid "Couldn't end the chat — try again"
-msgstr "Keskustelun lopettaminen ei onnistunut. Yritä uudelleen"
+msgstr "Chatin lopettaminen ei onnistunut. Yritä uudelleen"
 
 #: lib/hoodride_web/controllers/page_controller.ex
 msgid "Couldn't load Hood Ride — check your connection"
@@ -407,6 +435,10 @@ msgid "Destination"
 msgstr "Määränpää"
 
 #: priv/static/app.js
+msgid "Destination: too long — at most {n}"
+msgstr "Määränpää: liian pitkä — enintään {n}"
+
+#: priv/static/app.js
 msgid "Draft"
 msgstr "Luonnos"
 
@@ -422,9 +454,13 @@ msgstr "Kuljettaja"
 msgid "Driver can't take this one — try another"
 msgstr "Kuljettaja ei voi ottaa tätä kyytiä. Kokeile toista"
 
+#: priv/static/app.js
+msgid "Edit"
+msgstr "Muokkaa"
+
 #: priv/static/app.js, priv/static/index.html
 msgid "End chat"
-msgstr "Lopeta keskustelu"
+msgstr "Lopeta chat"
 
 #: priv/static/app.js, priv/static/index.html
 msgid "End ride"
@@ -457,6 +493,10 @@ msgstr "POIS LINJOILTA"
 #: priv/static/app.js, priv/static/index.html
 msgid "GO ONLINE"
 msgstr "LINJOILLE"
+
+#: priv/static/app.js
+msgid "Give it a name"
+msgstr "Anna sille nimi"
 
 #: priv/static/app.js
 msgid "Give this driver a minute before asking again"
@@ -501,6 +541,10 @@ msgid "Green"
 msgstr "vihreä"
 
 #: priv/static/app.js
+msgid "Home"
+msgstr "Koti"
+
+#: priv/static/app.js
 msgid "Hood Ride is busy — trying again…"
 msgstr "Hood Ride on ruuhkautunut. Yritetään uudelleen…"
 
@@ -529,10 +573,14 @@ msgid "I'm here"
 msgstr "Olen täällä"
 
 #: priv/static/app.js
+msgid "In the demo: on this page only"
+msgstr "Esittelyssä: vain tällä sivulla"
+
+#: priv/static/app.js
 msgid "Just the name — share links, handles and numbers in chat"
 msgstr "Vain nimi – jaa linkit, käyttäjänimet ja numerot chatissa"
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Kept on this phone until you sign out"
 msgstr "Säilytetään tässä puhelimessa, kunnes kirjaudut ulos"
 
@@ -617,6 +665,10 @@ msgid "My phone number"
 msgstr "Puhelinnumeroni"
 
 #: priv/static/index.html
+msgid "Name"
+msgstr "Nimi"
+
+#: priv/static/index.html
 msgid "Navigate"
 msgstr "Navigoi"
 
@@ -636,7 +688,7 @@ msgstr "Naapuri"
 msgid "Neighbors giving neighbors rides. See cars and people who need a ride nearby, message each other, and ride together."
 msgstr "Naapurit antavat kyytejä naapureille. Näe lähellä olevat autot ja kyytiä tarvitsevat ihmiset, lähetä viestejä ja matkustakaa yhdessä."
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Never shown on your card. Kept on this phone until you sign out."
 msgstr "Ei koskaan näy kortillasi. Säilytetään tässä puhelimessa, kunnes kirjaudut ulos."
 
@@ -651,6 +703,10 @@ msgstr "Kieliä ei löytynyt"
 #: priv/static/app.js
 msgid "No phone number"
 msgstr "Ei puhelinnumeroa"
+
+#: priv/static/app.js
+msgid "No places yet"
+msgstr "Ei vielä paikkoja"
 
 #: priv/static/app.js
 msgid "No ride requests waiting"
@@ -675,6 +731,10 @@ msgstr "Ei saatavilla"
 #: priv/static/index.html
 msgid "Note (optional)"
 msgstr "Huomautus (valinnainen)"
+
+#: priv/static/app.js
+msgid "Note: too long — at most {n}"
+msgstr "Huomautus: liian pitkä — enintään {n}"
 
 #: priv/static/index.html
 msgid "Open directions in"
@@ -723,6 +783,10 @@ msgstr "Noudetaan: {name} · {seen} · navigoi napauttamalla 🧭"
 msgid "Pickup"
 msgstr "Nouto"
 
+#: priv/static/app.js
+msgid "Pickup: too long — at most {n}"
+msgstr "Nouto: liian pitkä — enintään {n}"
+
 #: priv/static/index.html
 msgid "Please read and agree to our {terms} and {privacy}."
 msgstr "Lue ja hyväksy seuraavat: {terms} ja {privacy}."
@@ -764,16 +828,20 @@ msgid "Refresh from Google"
 msgstr "Päivitä Googlesta"
 
 #: priv/static/index.html
+msgid "Remove"
+msgstr "Poista"
+
+#: priv/static/index.html
 msgid "Remove my number"
 msgstr "Poista numeroni"
 
 #: priv/static/index.html
 msgid "Remove the pin"
-msgstr "Poista nasta"
+msgstr "Poista merkki"
 
 #: priv/static/index.html
 msgid "Removing it later stops it being sent on new rides; people you've already ridden with keep it."
-msgstr "Jos poistat sen myöhemmin, sitä ei enää lähetetä uusilla matkoilla; ne, joiden kanssa olet jo matkustanut, säilyttävät sen."
+msgstr "Jos poistat sen myöhemmin, sitä ei enää lähetetä uusilla kyydeillä; ne, joiden kanssa olet jo matkustanut, säilyttävät sen."
 
 #: priv/static/app.js
 msgid "Request cancelled"
@@ -862,6 +930,14 @@ msgstr "Tallenna"
 #: priv/static/app.js
 msgid "Save & go online"
 msgstr "Tallenna ja siirry linjoille"
+
+#: priv/static/app.js, priv/static/index.html
+msgid "Saved on this phone until you sign out"
+msgstr "Säilytetään tässä puhelimessa, kunnes kirjaudut ulos"
+
+#: priv/static/index.html
+msgid "Saved places"
+msgstr "Tallennetut paikat"
 
 #: priv/static/index.html
 msgid "Scan this with your phone's camera to open it."
@@ -997,10 +1073,6 @@ msgstr "Tätä ei voi kumota. Tilisi poistetaan, sinut poistetaan kartalta, kesk
 msgid "This page doesn't exist."
 msgstr "Tätä sivua ei ole olemassa."
 
-#: priv/static/app.js
-msgid "Too long — at most {n}"
-msgstr "Liian pitkä — enintään {n}"
-
 #: priv/static/app.js, priv/static/chatlist.js
 msgid "Too long — shorten your message to send"
 msgstr "Viesti on liian pitkä: lyhennä viestiä, jotta voit lähettää sen"
@@ -1021,13 +1093,17 @@ msgstr "Matkat"
 msgid "Try again"
 msgstr "Yritä uudelleen"
 
+#: priv/static/app.js
+msgid "Type an address or pin it on the map"
+msgstr "Kirjoita osoite tai merkitse se kartalle"
+
 #: priv/static/index.html
 msgid "Type one, then tap + Add"
 msgstr "Kirjoita yksi ja napauta + Lisää"
 
 #: priv/static/app.js
 msgid "Type where you're going"
-msgstr "Kirjoita, minne olet menossa"
+msgstr "Kirjoita määränpää"
 
 #: priv/static/index.html
 msgid "Type {word} to confirm"
@@ -1045,13 +1121,13 @@ msgstr "Poista esto"
 msgid "Unblock {name}?"
 msgstr "Poistetaanko käyttäjän {name} esto?"
 
+#: priv/static/app.js, priv/static/index.html
+msgid "Up to 10 places — remove one to add another"
+msgstr "Enintään 10 paikkaa — poista yksi lisätäksesi toisen"
+
 #: priv/static/app.js
 msgid "Update available — tap to reload"
 msgstr "Päivitys saatavilla. Lataa uudelleen napauttamalla"
-
-#: priv/static/index.html
-msgid "Use current location"
-msgstr "Käytä nykyistä sijaintia"
 
 #: priv/static/app.js
 msgid "Use here"
@@ -1066,6 +1142,14 @@ msgstr "Valkoinen"
 msgctxt "car color, describing a car"
 msgid "White"
 msgstr "valkoinen"
+
+#: priv/static/index.html
+msgid "Without an address, this place can only be a pickup."
+msgstr "Ilman osoitetta tämä paikka voi olla vain noutopaikka."
+
+#: priv/static/app.js
+msgid "Work"
+msgstr "Työ"
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -1107,15 +1191,15 @@ msgstr "Kyydissä · {when}"
 
 #: priv/static/app.js
 msgid "You won't see each other, and your chat and any ride will end."
-msgstr "Ette näe toisianne, ja keskustelunne sekä mahdollinen kyyti päättyvät."
+msgstr "Ette näe toisianne, ja chattinne sekä mahdollinen kyyti päättyvät."
 
 #: priv/static/app.js
 msgid "You'll be able to see and message each other again."
 msgstr "Näette taas toisenne ja voitte lähettää viestejä."
 
 #: priv/static/index.html
-msgid "You'll be taken off the map, and your chats and trips on this phone will be removed."
-msgstr "Sinut poistetaan kartalta, ja chattisi ja matkasi tässä puhelimessa poistetaan."
+msgid "You'll be taken off the map, and your chats, trips, saved places and phone number on this phone will be removed."
+msgstr "Sinut poistetaan kartalta, ja chattisi, matkasi, tallennetut paikkasi ja puhelinnumerosi tässä puhelimessa poistetaan."
 
 #: priv/static/rehydrate.js
 msgid "You're no longer online — tap GO ONLINE to drive again"
@@ -1147,7 +1231,7 @@ msgstr "Olet aloittanut monta uutta chatia. Yritä myöhemmin uudelleen"
 
 #: priv/static/app.js
 msgid "You've started too many chats — end one of them first"
-msgstr "Olet aloittanut liian monta keskustelua. Lopeta ensin yksi niistä"
+msgstr "Olet aloittanut liian monta chattia. Lopeta ensin yksi niistä"
 
 #: lib/hoodride_web/controllers/page_controller.ex
 msgid "Your browser is too old for Hood Ride — update it to continue"
@@ -1249,7 +1333,11 @@ msgstr "merkki"
 msgid "model"
 msgstr "malli"
 
-#: priv/static/distance.js
+#: priv/static/app.js
+msgid "near the pickup"
+msgstr "noutopaikan lähellä"
+
+#: priv/static/app.js, priv/static/distance.js
 msgid "nearby"
 msgstr "lähellä"
 
@@ -1409,6 +1497,10 @@ msgstr[1] "{count} liikaa: lyhennä viestiä, jotta voit lähettää sen"
 msgid "{distance} away"
 msgstr "{distance} päässä"
 
+#: priv/static/app.js
+msgid "{distance} from the pickup"
+msgstr "{distance} noutopaikasta"
+
 #: priv/static/car.js
 msgctxt "car description, no color"
 msgid "{make} {model}"
@@ -1420,7 +1512,7 @@ msgstr "Enintään {max}"
 
 #: priv/static/browse.js
 msgid "{name} ended the chat"
-msgstr "{name} lopetti keskustelun"
+msgstr "{name} lopetti chatin"
 
 #: priv/static/app.js
 msgid "{name} has arrived"
@@ -1552,7 +1644,7 @@ msgstr "🏁 Noin {distance} määränpäähän"
 
 #: priv/static/app.js
 msgid "🏁 Move the map to put the pin where you're going"
-msgstr "🏁 Siirrä karttaa, kunnes nasta on määränpäässä"
+msgstr "🏁 Siirrä karttaa, kunnes merkki on määränpäässä"
 
 #: priv/static/app.js
 msgid "🏁 Pick on the map"
@@ -1598,6 +1690,10 @@ msgstr "📍 Nykyinen sijainti — vaihda"
 msgid "📍 Finding your location…"
 msgstr "📍 Haetaan sijaintiasi…"
 
+#: priv/static/app.js
+msgid "📍 Hood Ride can't get your location — allow it or turn it on, or tap 📍 and pick your pickup on the map"
+msgstr "📍 Hood Ride ei saa sijaintiasi — salli se tai laita se päälle, tai napauta 📍 ja valitse noutopaikka kartalta"
+
 #: priv/static/sendfilter.js
 msgid "📍 Hood Ride can't get your location — {why}: {device}. Still not working? Allow Hood Ride: {steps}"
 msgstr "📍 Hood Ride ei saa sijaintiasi — {why}: {device}. Eikö vieläkään toimi? Salli Hood Ride: {steps}"
@@ -1623,8 +1719,16 @@ msgid "📍 Move pin"
 msgstr "📍 Siirrä merkkiä"
 
 #: priv/static/app.js
+msgid "📍 Move the map to put the pin on this place"
+msgstr "📍 Siirrä karttaa, kunnes merkki on tässä paikassa"
+
+#: priv/static/app.js
 msgid "📍 Move the map to put the pin on your pickup"
-msgstr "📍 Siirrä karttaa, kunnes nasta on noutopaikassa"
+msgstr "📍 Siirrä karttaa, kunnes merkki on noutopaikassa"
+
+#: priv/static/app.js
+msgid "📍 Picked on the map"
+msgstr "📍 Valittu kartalta"
 
 #: priv/static/app.js
 msgid "📍 Picked on the map — change"
@@ -1632,7 +1736,7 @@ msgstr "📍 Valittu kartalta — vaihda"
 
 #: priv/static/app.js
 msgid "📍 Pin it on the map"
-msgstr "📍 Valitse kartalta"
+msgstr "📍 Merkitse kartalle"
 
 #: priv/static/app.js
 msgid "📍 Pin removed — your driver will come to you"
@@ -1645,6 +1749,10 @@ msgstr "📍 Merkitty paikka · {when}"
 #: priv/static/app.js
 msgid "📍 Set pickup here"
 msgstr "📍 Nouto tähän"
+
+#: priv/static/app.js
+msgid "📍 Set the pin here"
+msgstr "📍 Merkki tähän"
 
 #: priv/static/locator.js
 msgid "📍 Share your location"

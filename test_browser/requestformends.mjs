@@ -267,9 +267,9 @@ await journey("requestformends: End chat while picking a place ends the form and
   await vic.click("req-pickup-clear");
   check(await vic.eval(`reqForm.pickup === null && !reqMarkers.pickup && !${shown("req-pickup-clear")}`), "✕: the pickup back to where you are, its pin gone");
   // (owner, 2026-12-06: "Current location", as Uber, Lyft and Google Maps
-  // say it — "Where you are" before; its ✕ "Use current location")
+  // say it — "Where you are" before; its ✕ "Remove the pin", 2026-12-08)
   check((await vic.eval(`document.getElementById("req-pickup-pin").textContent`)).includes("Current location"), "…said so", await vic.eval(`document.getElementById("req-pickup-pin").textContent`));
-  check((await vic.eval(`document.getElementById("req-pickup-clear").getAttribute("aria-label") + "|" + document.getElementById("req-pickup-clear").title`)) === "Use current location|Use current location", "its ✕: 'Use current location'", await vic.eval(`document.getElementById("req-pickup-clear").title`));
+  check((await vic.eval(`document.getElementById("req-pickup-clear").getAttribute("aria-label") + "|" + document.getElementById("req-pickup-clear").title`)) === "Remove the pin|Remove the pin", "its ✕: 'Remove the pin' (2026-12-08: with an address typed it isn't 'current location')", await vic.eval(`document.getElementById("req-pickup-clear").title`));
   await vic.click("req-dest-clear");
   check(await vic.eval(`reqForm.dest === null && !reqMarkers.dest && !${shown("req-dest-clear")}`), "✕: the destination's pin removed");
   check((await vic.eval(`document.getElementById("req-dest-text").value`)) === "Library", "its address kept", await vic.eval(`document.getElementById("req-dest-text").value`));

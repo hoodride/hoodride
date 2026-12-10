@@ -117,6 +117,16 @@ test("I ended it with other chats left (even one): the list, nothing said", () =
   }
 });
 
+// (round SR review) he ended it with her request waiting: his decline's line
+// ("Driver can't take this one — try another") says it — closed as any
+// chat they ended (never the list: she didn't end it), nothing said over it
+test("ended by him with her request (declined): closed, not the list, nothing said", () => {
+  for (const others of [0, 3]) {
+    const a = B.chatClosedActions({ hasChat: true, isOpen: true, name: "Maria", endedBy: "declined", others });
+    assert.deepEqual(a, { remove: true, close: true, toList: false, banner: null });
+  }
+});
+
 test("they or the server ended it, other chats left: closed with the banner — not the list", () => {
   for (const endedBy of ["peer", "neutral", null]) {
     const a = B.chatClosedActions({ hasChat: true, isOpen: true, name: "Maria", endedBy, others: 3 });

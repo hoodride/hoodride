@@ -99,14 +99,38 @@ requested ──→ accepted   (becomes the ride)
 ```
 
 - **No timer (owner, 2026-12-04).** A request ends the way a chat does:
-  answered, cancelled, a block, a sign-out, or either person gone past the
-  5-minute presence grace — the driver's side by the grace-reap below, the
-  rider's by `Sweeper.end_requests_of_gone_riders` (asked again just before
-  each one ends: they may be back). Until then a request unanswered for 5
+  answered, cancelled, a block, End chat (owner, 2026-12-08 —
+  `Requests.end_with_chat`: the driver ending it declines it, the rider told
+  as by his Decline — ended before the chat, as a block's. The rider's app
+  shows no End chat while her request waits: Cancel withdraws it, one button
+  (owner (a), 2026-12-09); the server's rider half — withdrawn, he's told as
+  by her Cancel — is a safeguard for an older app; journey `requestblocked`
+  checks End chat shown before the request and hidden while it waits), a
+  sign-out, or either person gone past the 5-minute presence grace — the
+  driver's side by the grace-reap below, the rider's by
+  `Sweeper.end_requests_of_gone_riders` (asked again just before each one
+  ends: they may be back). Until then a request unanswered for 5
   minutes expired, however long both people were still there. The rider is
   told the fact ("Your ride request ended"), never "expired".
   (`request_repair_after_ms` is only the repair pass's patience with a
   request's leftovers.)
+- **End chat's order on the server** (rounds SL–SR, 2026-12-09;
+  UserChannel `end_chat`, `cancel_accept_race_test.exs`): ride partners →
+  "in_ride"; no chat on the server → "none" (nothing ended, a request left
+  alone); else any request between the two ended first (no Accept can take
+  it after); then a wait — `Requests.accepts_settled?/2`, up to the
+  Cancel's `accept_wait_ms` (5 s) — for an Accept between THESE two that
+  took it already (the Accept's mark carries its driver: one with someone
+  else isn't waited for); a ride started → "in_ride" (the app says nothing:
+  the ride arrives, its chat kept); still at work after the wait → "busy"
+  (the app: "Couldn't end the chat — try again"); else the request ended
+  once more (a failed Accept puts it back) and the chat ended → ok, or
+  "none" if the chat was gone meanwhile. The driver ending it with her
+  request waiting: she's told "Driver can't take this one — try another"
+  (the decline, sent first) and the chat's close right after says nothing
+  over it (round SQ) — only End chat's own decline (the server's
+  `with_chat_end: true`); a Decline he tapped, then End chat: "{name}
+  ended the chat" said (round SR; journey `endchatdecline`, both).
 
 - **Details (owner, 2026-12-04; `Hoodride.RequestDetails`).** A request
   carries a pickup — a spot picked on the map, or "Current location": her
@@ -124,7 +148,11 @@ requested ──→ accepted   (becomes the ride)
   the driver gets the preview: the typed addresses, the pickup's block
   (~170 m) and the destination's (when its pin was set), the trip's
   straight-line length rounded to 100 m, note and amount — never an exact
-  point. On Accept the exact details go to the
+  point. Each typed address has a "Copy" beside it, in sight (owner,
+  2026-12-09 — the standard: a copy control next to the text; the phone
+  number's own "Copy" look, accent text; it says "Copied ✓" itself; a tap
+  on the address copies too) — in the request card, the ride's card and
+  Trips (`copyableAddress`). On Accept the exact details go to the
   ride (`Rides` state `:trip`); a chosen pickup becomes the 📍 meeting
   pin. Navigate to pickup: the pin → the rider's live position → where she
   was at Send ("Current location", `live`; said so — her phone locked, no
@@ -149,6 +177,8 @@ requested ──→ accepted   (becomes the ride)
   GenServer serializing all mutations. First action wins, the loser gets told.
 - **Chats survive requests.** Cancel/decline resolves the request; the conversation and its
   history remain, and the Request/Accept buttons simply reflect current request state.
+  The other way round, no: a request never outlives its chat — End chat ends it too
+  (owner, 2026-12-08).
   Re-requesting after decline is allowed (anti-pester cooldown only if real usage demands;
   block/mute is the real abuse lever, future).
 - Every state has an exit, for both people: ✋ toggle-off, Cancel request (rider),
@@ -2745,6 +2775,53 @@ off. Hood Ride never handles money; it's a note riders read before asking.
   online, the rider's card shows them, 5/5 hides the box, none refused —
   proven by breaking the go-online ask and the card).
 
+## Saved places: on each rider's phone (owner 2026-12-08, BUILT)
+
+Home, Work and the rider's own named places — up to 10 in all
+(`HoodTripStore.PLACES_MAX`) — kept on the phone only, beside the trips
+(`priv/static/tripstore.js` `readPlaces` / `savePlace` / `removePlace`,
+localStorage `hoodride_places_<user>`), removed with the trips at sign-out
+(`forgetAccount` / `forgetAll`). Nothing about them reaches the server.
+
+- Settings: a "📍 Saved places" row → its sheet (Home, Work first, each Add
+  or Edit; then her own; "Add a place", off at 10 with the reason said). The
+  editor: a name (her own places only — Home and Work are named by the app),
+  the address, an optional pin picked with the request form's picker in its
+  own mode (`state.pickArmed === "place"`: the banner "📍 Move the map to put
+  the pin on this place", Set / Back to the editor).
+- The request form: her saved places are the first chips under the pickup
+  and destination boxes (called by their names there only), before the
+  recent places (a recent one that IS a saved place is offered once, by
+  name: the same words, and a recent one without a pin, or — the saved one
+  pinned — a pin within 30 m;
+  a pin-only saved place hides its own pin as a recent pickup. Offered
+  still: a recent pinned place at the words of a saved one without a pin,
+  or pinned more than 30 m from the saved pin — `renderRecentPlaces`). A
+  tap fills the box as a recent place does (`useRecentPlace`): the address
+  and the pin — the driver is sent those, never the name (journey
+  `savedplaces`, break-proven). A pin-only place is offered for the pickup
+  only (a destination needs words); the editor says so while a pin is set
+  and the address box is empty — "Without an address, this place can only
+  be a pickup." (owner, 2026-12-09: pin-only kept — a gate, a park corner).
+- The demo: the same, in a storage of its own on the page (`demoPlacesStorage`).
+- Riders only: a driver's Settings has no row (rounds SA/SB review). The row's
+  note: the first two places' names, "+N" for the rest, or "No places yet" (its own words, agreeing with
+  "places"). The sheet: "Saved on this phone until you sign out".
+- The editor checks the address as the request form will (100 counted, the
+  byte cap, stacked marks) — said on Save, not at every Send. Its pin: the
+  Settings drawer closes first (the picker sits under it), Back says "Back",
+  a request form's own picking is ended properly first (its words kept for
+  the next "Request ride"), a ride's start ends the place's picking (back to
+  the editor); a double tap after it is ignored for 0.6 s. An update reload,
+  a Google refresh or new Terms wait for the editor (busyView, refusedReload).
+
+- Placing any pin (a saved place's, or a request's pickup or destination) is
+  one step: "Set" or "Back", nothing else. The top bar's account picture and
+  Ride/Drive are off until then (owner "go", 2026-12-09 — the standard pin
+  step of Google Maps, Grab and Uber; Settings or Drive opened over a
+  half-placed pin was most of rounds SA–SE's bugs). One map: a second live
+  WebGL map is a risk on phones' browsers.
+
 ## Trips: on each phone (owner 2026-12-03 – 12-07, BUILT)
 
 Trips live only on the phone (`priv/static/tripstore.js`, localStorage per
@@ -3101,7 +3178,18 @@ sandbox; per-address budgets off) and runs each journey script in
   its journey. Not covered: Refresh from Google (needs a real Google
   sign-in) and the drawn zoomed-out layer (map style from the internet). Any page error fails a journey.
 - **Run:** `mix test test/browser` (about a minute); one:
-  `--only journey:chats`; `BROWSER_VERBOSE=1` prints the steps.
+  `--only journey:chats`; `BROWSER_VERBOSE=1` prints the steps, each with
+  the seconds since the script started.
+- **Time limit (2026-12-09):** a journey has 150 s in all (cdp.mjs
+  `journey()`; the runner stops it at 170 s), so a hang names its step. A
+  journey near the limit is split, not given more: `requestdetails` (148 s)
+  gave its location-blocked steps to `requestblocked` — a picked pickup
+  sends with location blocked, her screen while she waits, her own ◎ tap
+  answered (late, and after an "only approximate": locator.js
+  `tapAnswered`), the location line said at the ride's start.
+  `requestdetails`' real waits are shortened by the test only: it checks `REQ_FIX_WAIT_MS` is
+  15 s, then sets 2 s (a `let` for that); the demo rider's first ask 3 s,
+  not 14.
 - **Proof:** 26 deliberate breaks of the app, each caught by its journey.
 - **First find:** tapping ✋ offline started a GPS wait; the reading then
   redrew the banner and wiped "Can't reach Hood Ride — try again". Fixed:
@@ -3947,3 +4035,36 @@ here say the rest.
   breaks), DeviceGateTest, journey `desktopqr` (Windows → QR and no
   request at all, privacy and Terms open; iPhone and an iPad-as-Mac → the
   app; a real Mac → QR).
+
+## Translations: one word per term (glossary, 2026-12-09, owner)
+
+The app's text is in 50 languages (priv/gettext/<lang>/LC_MESSAGES/default.po,
+built to priv/static/i18n-*.js by `mix hoodride.i18n.build`) and so is the
+privacy page (priv/static/privacy.<lang>.html). Each language uses ONE word
+for each key term — the standard termbase practice — kept in
+test_js/glossary.json: per language, the word for pin, pickup, destination,
+map, driver, ride, trip, request, chat, block, location, a saved place, Home
+and Work, as a stem (a case-insensitive regex covering its inflections).
+- **The check** (test_js/glossary.test.mjs, in `mix precommit`): every
+  translation whose English uses a term uses that language's word (the 11
+  word terms by a pattern in the English; a saved place, Home and Work on
+  their listed strings — `exact`); every
+  privacy page lines up with the English one block by block (paragraphs,
+  list items, table cells; the same links and bold parts) and each block
+  whose English uses a term uses the word (and the page's own terms: saved
+  places, Home, Work).
+- **Exempt:** in the app, a string listed under the language's `exempt`
+  (the English word in another sense: a verb, the phone's map app, a
+  settings path); on the page, a PHRASE of the English (`privacy.exempt`
+  for every language, a language's `privacyExempt`) taken out before
+  looking — the rest of its block is still checked.
+- **Guards on the guard:** each exemption names a live use; each `exact`
+  string is in the English list; each pattern is used by some English
+  string and some block; each catalog reads as (nearly) all the English
+  strings, none of them empty; the English page reads as blocks; no
+  control characters in the patterns (a scripted edit once wrote
+  `\b` as a backspace — its check then passed matching nothing).
+- **Meaning, not words:** test/hoodride/translations_test.exs checks
+  meanings a word list can't (Czech/Slovak "wants a ride" is asking, not
+  giving; Kannada/Amharic pickup). Native speakers check the text in the
+  real screens before launch.

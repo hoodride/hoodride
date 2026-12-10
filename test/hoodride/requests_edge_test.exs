@@ -454,7 +454,7 @@ defmodule Hoodride.RequestsEdgeTest do
       Application.put_env(:hoodride, :requests_hook, fn
         :saved ->
           # as accept/3 does: marked at work, then the request taken
-          :ets.insert(:ride_requests_accepting, {11, {self(), make_ref()}})
+          :ets.insert(:ride_requests_accepting, {11, {self(), {make_ref(), 0}}})
           :ets.delete(:ride_requests, 11)
 
         _ ->
@@ -605,7 +605,7 @@ defmodule Hoodride.RequestsEdgeTest do
     test "an Accept finishing between the 'at work' look and the seats look: no cancel" do
       HoodrideWeb.Endpoint.subscribe("user:22")
       on_map(22)
-      work = {self(), make_ref()}
+      work = {self(), {make_ref(), 0}}
 
       Application.put_env(:hoodride, :requests_hook, fn
         :saved ->
@@ -635,7 +635,7 @@ defmodule Hoodride.RequestsEdgeTest do
 
       Application.put_env(:hoodride, :requests_hook, fn
         :saved ->
-          :ets.insert(:ride_requests_accepting, {11, {self(), make_ref()}})
+          :ets.insert(:ride_requests_accepting, {11, {self(), {make_ref(), 0}}})
           :ets.delete(:ride_requests, 11)
 
         :resend_reads ->
@@ -671,7 +671,7 @@ defmodule Hoodride.RequestsEdgeTest do
     test "put back by a failed Accept between the announcement's reads: no cancel" do
       HoodrideWeb.Endpoint.subscribe("user:22")
       on_map(22)
-      work = {self(), make_ref()}
+      work = {self(), {make_ref(), 0}}
 
       Application.put_env(:hoodride, :requests_hook, fn
         :saved ->
@@ -707,7 +707,7 @@ defmodule Hoodride.RequestsEdgeTest do
         :saved ->
           # driver 33's Accept at work, its ride started, its start-up's
           # cancel of the rider's other request (this one) done
-          :ets.insert(:ride_requests_accepting, {11, {self(), make_ref()}})
+          :ets.insert(:ride_requests_accepting, {11, {self(), {make_ref(), 0}}})
           :ets.insert(:rides_by_user, [{11, "r-11-33"}, {33, "r-11-33"}])
           Requests.cancel(11)
 
@@ -852,7 +852,7 @@ defmodule Hoodride.RequestsEdgeTest do
       Application.put_env(:hoodride, :requests_hook, fn
         :heal_between ->
           # the driver's Accept: its mark, then the take
-          :ets.insert(:ride_requests_accepting, {11, {self(), make_ref()}})
+          :ets.insert(:ride_requests_accepting, {11, {self(), {make_ref(), 0}}})
           :ets.delete(:ride_requests, 11)
 
         _ ->
@@ -871,7 +871,7 @@ defmodule Hoodride.RequestsEdgeTest do
       dead = spawn(fn -> :ok end)
       ref = Process.monitor(dead)
       assert_receive {:DOWN, ^ref, :process, ^dead, _}
-      :ets.insert(:ride_requests_accepting, {11, {dead, make_ref()}})
+      :ets.insert(:ride_requests_accepting, {11, {dead, {make_ref(), 0}}})
       :ets.insert(:request_details, {{11, 22, old}, %{note: "old"}})
       :ets.insert(:request_after, {{11, 22, old}, 5})
 
@@ -918,7 +918,7 @@ defmodule Hoodride.RequestsEdgeTest do
     # request stood with no block
     test "an Accept with the request out: the repair pass keeps its block" do
       old = System.monotonic_time(:second) - 10
-      :ets.insert(:ride_requests_accepting, {11, {self(), make_ref()}})
+      :ets.insert(:ride_requests_accepting, {11, {self(), {make_ref(), 0}}})
 
       :ets.insert(
         :request_spots,

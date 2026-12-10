@@ -29,9 +29,13 @@ msgstr "Αποδοχή της διαδρομής του/της {name}…"
 msgid "Accepting…"
 msgstr "Αποδοχή…"
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Add"
 msgstr "Προσθήκη"
+
+#: priv/static/app.js, priv/static/index.html
+msgid "Add a place"
+msgstr "Προσθήκη μέρους"
 
 #: priv/static/app.js
 msgid "Add at least one"
@@ -49,6 +53,10 @@ msgstr "Πρόσθεσε το αυτοκίνητό σου"
 msgid "Add your phone number?"
 msgstr "Προσθήκη του αριθμού τηλεφώνου σου;"
 
+#: priv/static/index.html
+msgid "Address"
+msgstr "Διεύθυνση"
+
 #: priv/static/app.js
 msgid "Address (needed)"
 msgstr "Διεύθυνση (απαραίτητη)"
@@ -56,6 +64,10 @@ msgstr "Διεύθυνση (απαραίτητη)"
 #: priv/static/app.js
 msgid "Address (optional)"
 msgstr "Διεύθυνση (προαιρετική)"
+
+#: priv/static/app.js
+msgid "Address: too long — at most {n}"
+msgstr "Διεύθυνση: πολύ μεγάλη — έως {n}"
 
 #: priv/static/app.js
 msgid "Already added"
@@ -85,11 +97,11 @@ msgstr "Θα σε ρωτήσουμε την πρώτη φορά που θα κά
 msgid "At least {min} characters"
 msgstr "Τουλάχιστον {min} χαρακτήρες"
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Back"
 msgstr "Πίσω"
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Back to the request"
 msgstr "Πίσω στο αίτημα"
 
@@ -164,6 +176,22 @@ msgstr "Δεν είναι δυνατή η σύνδεση με το Hood Ride —
 #: priv/static/app.js
 msgid "Can't reach Hood Ride — try again"
 msgstr "Δεν είναι δυνατή η σύνδεση με το Hood Ride — δοκίμασε ξανά"
+
+#: priv/static/app.js
+msgid "Can't remove it on this phone"
+msgstr "Δεν είναι δυνατή η αφαίρεση από αυτό το τηλέφωνο"
+
+#: priv/static/app.js
+msgid "Can't save changes on this phone"
+msgstr "Δεν είναι δυνατή η αποθήκευση αλλαγών σε αυτό το τηλέφωνο"
+
+#: priv/static/app.js
+msgid "Can't save more on this phone"
+msgstr "Δεν είναι δυνατή η αποθήκευση άλλων σε αυτό το τηλέφωνο"
+
+#: priv/static/app.js
+msgid "Can't save on this phone"
+msgstr "Δεν είναι δυνατή η αποθήκευση σε αυτό το τηλέφωνο"
 
 #: priv/static/index.html
 msgid "Cancel"
@@ -407,6 +435,10 @@ msgid "Destination"
 msgstr "Προορισμός"
 
 #: priv/static/app.js
+msgid "Destination: too long — at most {n}"
+msgstr "Προορισμός: πολύ μεγάλος — έως {n}"
+
+#: priv/static/app.js
 msgid "Draft"
 msgstr "Πρόχειρο"
 
@@ -421,6 +453,10 @@ msgstr "Οδηγός"
 #: priv/static/app.js
 msgid "Driver can't take this one — try another"
 msgstr "Ο οδηγός δεν μπορεί να αναλάβει αυτή τη διαδρομή — δοκίμασε άλλον"
+
+#: priv/static/app.js
+msgid "Edit"
+msgstr "Επεξεργασία"
 
 #: priv/static/app.js, priv/static/index.html
 msgid "End chat"
@@ -457,6 +493,10 @@ msgstr "ΕΚΤΟΣ ΥΠΗΡΕΣΙΑΣ"
 #: priv/static/app.js, priv/static/index.html
 msgid "GO ONLINE"
 msgstr "ΣΕ ΥΠΗΡΕΣΙΑ"
+
+#: priv/static/app.js
+msgid "Give it a name"
+msgstr "Δώσε του ένα όνομα"
 
 #: priv/static/app.js
 msgid "Give this driver a minute before asking again"
@@ -501,6 +541,10 @@ msgid "Green"
 msgstr "πράσινο"
 
 #: priv/static/app.js
+msgid "Home"
+msgstr "Σπίτι"
+
+#: priv/static/app.js
 msgid "Hood Ride is busy — trying again…"
 msgstr "Το Hood Ride είναι απασχολημένο — νέα προσπάθεια…"
 
@@ -529,10 +573,14 @@ msgid "I'm here"
 msgstr "Είμαι εδώ"
 
 #: priv/static/app.js
+msgid "In the demo: on this page only"
+msgstr "Στην επίδειξη: μόνο σε αυτή τη σελίδα"
+
+#: priv/static/app.js
 msgid "Just the name — share links, handles and numbers in chat"
 msgstr "Μόνο το όνομα — μοιραστείτε συνδέσμους, ονόματα χρήστη και αριθμούς στη συνομιλία"
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Kept on this phone until you sign out"
 msgstr "Αποθηκεύονται σε αυτό το τηλέφωνο μέχρι να αποσυνδεθείς"
 
@@ -617,6 +665,10 @@ msgid "My phone number"
 msgstr "Ο αριθμός τηλεφώνου μου"
 
 #: priv/static/index.html
+msgid "Name"
+msgstr "Όνομα"
+
+#: priv/static/index.html
 msgid "Navigate"
 msgstr "Πλοήγηση"
 
@@ -636,7 +688,7 @@ msgstr "Γείτονας"
 msgid "Neighbors giving neighbors rides. See cars and people who need a ride nearby, message each other, and ride together."
 msgstr "Γείτονες μεταφέρουν γείτονες. Δες αυτοκίνητα και ανθρώπους κοντά σου που χρειάζονται διαδρομή, στείλτε μηνύματα και πηγαίνετε μαζί."
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Never shown on your card. Kept on this phone until you sign out."
 msgstr "Δεν εμφανίζεται ποτέ στην κάρτα σου. Αποθηκεύεται σε αυτό το τηλέφωνο μέχρι να αποσυνδεθείς."
 
@@ -651,6 +703,10 @@ msgstr "Δεν βρέθηκαν γλώσσες"
 #: priv/static/app.js
 msgid "No phone number"
 msgstr "Χωρίς αριθμό τηλεφώνου"
+
+#: priv/static/app.js
+msgid "No places yet"
+msgstr "Κανένα μέρος ακόμα"
 
 #: priv/static/app.js
 msgid "No ride requests waiting"
@@ -675,6 +731,10 @@ msgstr "Μη διαθέσιμο"
 #: priv/static/index.html
 msgid "Note (optional)"
 msgstr "Σημείωση (προαιρετικό)"
+
+#: priv/static/app.js
+msgid "Note: too long — at most {n}"
+msgstr "Σημείωση: πολύ μεγάλη — έως {n}"
 
 #: priv/static/index.html
 msgid "Open directions in"
@@ -723,6 +783,10 @@ msgstr "Παραλαβή: {name} · {seen} · πάτησε 🧭 για πλοή�
 msgid "Pickup"
 msgstr "Παραλαβή"
 
+#: priv/static/app.js
+msgid "Pickup: too long — at most {n}"
+msgstr "Παραλαβή: πολύ μεγάλη — έως {n}"
+
 #: priv/static/index.html
 msgid "Please read and agree to our {terms} and {privacy}."
 msgstr "Διάβασε και αποδέξου τα εξής: {terms} και {privacy}."
@@ -764,12 +828,16 @@ msgid "Refresh from Google"
 msgstr "Ανανέωση από Google"
 
 #: priv/static/index.html
+msgid "Remove"
+msgstr "Αφαίρεση"
+
+#: priv/static/index.html
 msgid "Remove my number"
 msgstr "Αφαίρεση του αριθμού μου"
 
 #: priv/static/index.html
 msgid "Remove the pin"
-msgstr "Αφαίρεση καρφίτσας"
+msgstr "Αφαίρεση δείκτη"
 
 #: priv/static/index.html
 msgid "Removing it later stops it being sent on new rides; people you've already ridden with keep it."
@@ -785,7 +853,7 @@ msgstr "Το αίτημα απορρίφθηκε"
 
 #: priv/static/app.js
 msgid "Request ended"
-msgstr "Το αίτημα έληξε"
+msgstr "Το αίτημα τελείωσε"
 
 #: priv/static/app.js, priv/static/index.html
 msgid "Request ride"
@@ -862,6 +930,14 @@ msgstr "Αποθήκευση"
 #: priv/static/app.js
 msgid "Save & go online"
 msgstr "Αποθήκευση και έναρξη υπηρεσίας"
+
+#: priv/static/app.js, priv/static/index.html
+msgid "Saved on this phone until you sign out"
+msgstr "Αποθηκεύονται σε αυτό το τηλέφωνο μέχρι να αποσυνδεθείς"
+
+#: priv/static/index.html
+msgid "Saved places"
+msgstr "Αποθηκευμένα μέρη"
 
 #: priv/static/index.html
 msgid "Scan this with your phone's camera to open it."
@@ -997,10 +1073,6 @@ msgstr "Αυτό δεν αναιρείται. Ο λογαριασμός σου �
 msgid "This page doesn't exist."
 msgstr "Αυτή η σελίδα δεν υπάρχει."
 
-#: priv/static/app.js
-msgid "Too long — at most {n}"
-msgstr "Πολύ μεγάλο — έως {n}"
-
 #: priv/static/app.js, priv/static/chatlist.js
 msgid "Too long — shorten your message to send"
 msgstr "Πολύ μεγάλο μήνυμα — συντόμευσε το μήνυμά σου για να σταλεί"
@@ -1021,13 +1093,17 @@ msgstr "Διαδρομές"
 msgid "Try again"
 msgstr "Δοκίμασε ξανά"
 
+#: priv/static/app.js
+msgid "Type an address or pin it on the map"
+msgstr "Γράψε μια διεύθυνση ή βάλε δείκτη στον χάρτη"
+
 #: priv/static/index.html
 msgid "Type one, then tap + Add"
 msgstr "Γράψτε έναν και πατήστε + Προσθήκη"
 
 #: priv/static/app.js
 msgid "Type where you're going"
-msgstr "Γράψε πού πας"
+msgstr "Γράψε τον προορισμό σου"
 
 #: priv/static/index.html
 msgid "Type {word} to confirm"
@@ -1045,13 +1121,13 @@ msgstr "Άρση αποκλεισμού"
 msgid "Unblock {name}?"
 msgstr "Άρση αποκλεισμού του/της {name};"
 
+#: priv/static/app.js, priv/static/index.html
+msgid "Up to 10 places — remove one to add another"
+msgstr "Έως 10 μέρη — αφαίρεσε ένα για να προσθέσεις άλλο"
+
 #: priv/static/app.js
 msgid "Update available — tap to reload"
 msgstr "Υπάρχει ενημέρωση — πάτησε για επαναφόρτωση"
-
-#: priv/static/index.html
-msgid "Use current location"
-msgstr "Χρήση τρέχουσας τοποθεσίας"
 
 #: priv/static/app.js
 msgid "Use here"
@@ -1066,6 +1142,14 @@ msgstr "Λευκό"
 msgctxt "car color, describing a car"
 msgid "White"
 msgstr "λευκό"
+
+#: priv/static/index.html
+msgid "Without an address, this place can only be a pickup."
+msgstr "Χωρίς διεύθυνση, αυτό το μέρος μπορεί να είναι μόνο σημείο παραλαβής."
+
+#: priv/static/app.js
+msgid "Work"
+msgstr "Δουλειά"
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -1114,8 +1198,8 @@ msgid "You'll be able to see and message each other again."
 msgstr "Θα μπορείτε ξανά να βλέπετε ο ένας τον άλλον και να στέλνετε μηνύματα."
 
 #: priv/static/index.html
-msgid "You'll be taken off the map, and your chats and trips on this phone will be removed."
-msgstr "Θα αφαιρεθείς από τον χάρτη και οι συνομιλίες και οι διαδρομές σου σε αυτό το τηλέφωνο θα διαγραφούν."
+msgid "You'll be taken off the map, and your chats, trips, saved places and phone number on this phone will be removed."
+msgstr "Θα αφαιρεθείς από τον χάρτη και οι συνομιλίες, οι διαδρομές, τα αποθηκευμένα μέρη και ο αριθμός τηλεφώνου σου σε αυτό το τηλέφωνο θα διαγραφούν."
 
 #: priv/static/rehydrate.js
 msgid "You're no longer online — tap GO ONLINE to drive again"
@@ -1223,7 +1307,7 @@ msgstr "π.χ. {example}"
 
 #: priv/static/app.js
 msgid "got it, heading to your pin 📍"
-msgstr "Εντάξει, έρχομαι στο σημείο σου 📍"
+msgstr "Εντάξει, έρχομαι στο σημείο του δείκτη σου 📍"
 
 #: priv/static/app.js
 msgid "here! {car}"
@@ -1249,7 +1333,11 @@ msgstr "μάρκα"
 msgid "model"
 msgstr "μοντέλο"
 
-#: priv/static/distance.js
+#: priv/static/app.js
+msgid "near the pickup"
+msgstr "κοντά στην παραλαβή"
+
+#: priv/static/app.js, priv/static/distance.js
 msgid "nearby"
 msgstr "κοντά"
 
@@ -1409,6 +1497,10 @@ msgstr[1] "{count} παραπάνω — συντόμευσε το μήνυμά �
 msgid "{distance} away"
 msgstr "σε απόσταση {distance}"
 
+#: priv/static/app.js
+msgid "{distance} from the pickup"
+msgstr "{distance} από την παραλαβή"
+
 #: priv/static/car.js
 msgctxt "car description, no color"
 msgid "{make} {model}"
@@ -1552,7 +1644,7 @@ msgstr "🏁 Περίπου {distance} ως τον προορισμό"
 
 #: priv/static/app.js
 msgid "🏁 Move the map to put the pin where you're going"
-msgstr "🏁 Μετακίνησε τον χάρτη ώστε η καρφίτσα να είναι στον προορισμό σου"
+msgstr "🏁 Μετακίνησε τον χάρτη ώστε ο δείκτης να είναι στον προορισμό σου"
 
 #: priv/static/app.js
 msgid "🏁 Pick on the map"
@@ -1598,6 +1690,10 @@ msgstr "📍 Τρέχουσα τοποθεσία — αλλαγή"
 msgid "📍 Finding your location…"
 msgstr "📍 Εύρεση της τοποθεσίας σου…"
 
+#: priv/static/app.js
+msgid "📍 Hood Ride can't get your location — allow it or turn it on, or tap 📍 and pick your pickup on the map"
+msgstr "📍 Το Hood Ride δεν μπορεί να βρει την τοποθεσία σου — επίτρεψέ τη ή άνοιξέ τη, ή πάτα 📍 και διάλεξε την παραλαβή στον χάρτη"
+
 #: priv/static/sendfilter.js
 msgid "📍 Hood Ride can't get your location — {why}: {device}. Still not working? Allow Hood Ride: {steps}"
 msgstr "📍 Το Hood Ride δεν μπορεί να βρει την τοποθεσία σου — {why}: {device}. Ακόμα δεν λειτουργεί; Επίτρεψε το Hood Ride: {steps}"
@@ -1623,8 +1719,16 @@ msgid "📍 Move pin"
 msgstr "📍 Μετακίνηση δείκτη"
 
 #: priv/static/app.js
+msgid "📍 Move the map to put the pin on this place"
+msgstr "📍 Μετακίνησε τον χάρτη ώστε ο δείκτης να είναι σε αυτό το μέρος"
+
+#: priv/static/app.js
 msgid "📍 Move the map to put the pin on your pickup"
-msgstr "📍 Μετακίνησε τον χάρτη ώστε η καρφίτσα να είναι στο σημείο παραλαβής"
+msgstr "📍 Μετακίνησε τον χάρτη ώστε ο δείκτης να είναι στο σημείο παραλαβής"
+
+#: priv/static/app.js
+msgid "📍 Picked on the map"
+msgstr "📍 Επιλέχθηκε στον χάρτη"
 
 #: priv/static/app.js
 msgid "📍 Picked on the map — change"
@@ -1632,7 +1736,7 @@ msgstr "📍 Επιλέχθηκε στον χάρτη — αλλαγή"
 
 #: priv/static/app.js
 msgid "📍 Pin it on the map"
-msgstr "📍 Επιλογή στον χάρτη"
+msgstr "📍 Τοποθέτηση δείκτη στον χάρτη"
 
 #: priv/static/app.js
 msgid "📍 Pin removed — your driver will come to you"
@@ -1640,11 +1744,15 @@ msgstr "📍 Ο δείκτης αφαιρέθηκε — ο οδηγός σου �
 
 #: priv/static/app.js
 msgid "📍 Pinned place · {when}"
-msgstr "📍 Σημειωμένο μέρος · {when}"
+msgstr "📍 Μέρος με δείκτη · {when}"
 
 #: priv/static/app.js
 msgid "📍 Set pickup here"
 msgstr "📍 Παραλαβή εδώ"
+
+#: priv/static/app.js
+msgid "📍 Set the pin here"
+msgstr "📍 Δείκτης εδώ"
 
 #: priv/static/locator.js
 msgid "📍 Share your location"

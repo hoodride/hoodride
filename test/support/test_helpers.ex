@@ -47,6 +47,32 @@ defmodule Hoodride.TestHelpers do
   ]
 
   @doc """
+  `bash` with `args` → `{output, exit code}` — its output written to a FILE
+  and read back, not taken from the port's pipe: five times in a full run
+  (Windows, Git Bash, under load) a script's exit code was right and its
+  output came back empty (memory: errors-sh-mystery; 2026-12-08). Options:
+  `env:` as System.cmd's; `stderr: false` drops stderr (else it's in the
+  output, as `stderr_to_stdout: true`).
+  """
+  def bash_capture(args, opts \\ []) do
+    out = Path.join(System.tmp_dir!(), "hr_bash_#{System.unique_integer([:positive])}.txt")
+
+    redirect =
+      if Keyword.get(opts, :stderr, true), do: ~s(> "$o" 2>&1), else: ~s(> "$o" 2>/dev/null)
+
+    try do
+      {_, code} =
+        System.cmd("bash", ["-c", ~s(o="$1"; shift; "$@" ) <> redirect, "_", out, "bash" | args],
+          env: Keyword.get(opts, :env, [])
+        )
+
+      {File.read!(out), code}
+    after
+      File.rm(out)
+    end
+  end
+
+  @doc """
   The module of a migration file, for tests of its SQL. Loaded once per VM:
   a second `Code.require_file` returns nil (`mix test --repeat-until-failure`
   reruns the suite in the same VM).

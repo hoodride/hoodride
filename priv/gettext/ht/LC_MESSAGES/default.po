@@ -29,9 +29,13 @@ msgstr "N ap aksepte woulib {name}…"
 msgid "Accepting…"
 msgstr "N ap aksepte…"
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Add"
 msgstr "Ajoute"
+
+#: priv/static/app.js, priv/static/index.html
+msgid "Add a place"
+msgstr "Ajoute yon kote"
 
 #: priv/static/app.js
 msgid "Add at least one"
@@ -49,6 +53,10 @@ msgstr "Ajoute machin ou"
 msgid "Add your phone number?"
 msgstr "Ajoute nimewo telefòn ou?"
 
+#: priv/static/index.html
+msgid "Address"
+msgstr "Adrès"
+
 #: priv/static/app.js
 msgid "Address (needed)"
 msgstr "Adrès (obligatwa)"
@@ -56,6 +64,10 @@ msgstr "Adrès (obligatwa)"
 #: priv/static/app.js
 msgid "Address (optional)"
 msgstr "Adrès (si ou vle)"
+
+#: priv/static/app.js
+msgid "Address: too long — at most {n}"
+msgstr "Adrès: twò long — pou pi plis {n}"
 
 #: priv/static/app.js
 msgid "Already added"
@@ -85,11 +97,11 @@ msgstr "Y ap mande ou premye fwa ou navige"
 msgid "At least {min} characters"
 msgstr "Omwen {min} karaktè"
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Back"
 msgstr "Retounen"
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Back to the request"
 msgstr "Retounen nan demann lan"
 
@@ -164,6 +176,22 @@ msgstr "Pa ka jwenn Hood Ride — n ap eseye ankò…"
 #: priv/static/app.js
 msgid "Can't reach Hood Ride — try again"
 msgstr "Pa ka jwenn Hood Ride — eseye ankò"
+
+#: priv/static/app.js
+msgid "Can't remove it on this phone"
+msgstr "Pa ka retire l sou telefòn sa a"
+
+#: priv/static/app.js
+msgid "Can't save changes on this phone"
+msgstr "Pa ka anrejistre chanjman yo sou telefòn sa a"
+
+#: priv/static/app.js
+msgid "Can't save more on this phone"
+msgstr "Pa ka anrejistre plis sou telefòn sa a"
+
+#: priv/static/app.js
+msgid "Can't save on this phone"
+msgstr "Pa ka anrejistre sou telefòn sa a"
 
 #: priv/static/index.html
 msgid "Cancel"
@@ -407,6 +435,10 @@ msgid "Destination"
 msgstr "Destinasyon"
 
 #: priv/static/app.js
+msgid "Destination: too long — at most {n}"
+msgstr "Destinasyon: twò long — pou pi plis {n}"
+
+#: priv/static/app.js
 msgid "Draft"
 msgstr "Bouyon"
 
@@ -421,6 +453,10 @@ msgstr "Chofè"
 #: priv/static/app.js
 msgid "Driver can't take this one — try another"
 msgstr "Chofè a pa ka pran sa a — eseye yon lòt"
+
+#: priv/static/app.js
+msgid "Edit"
+msgstr "Modifye"
 
 #: priv/static/app.js, priv/static/index.html
 msgid "End chat"
@@ -457,6 +493,10 @@ msgstr "SOTI AN LIY"
 #: priv/static/app.js, priv/static/index.html
 msgid "GO ONLINE"
 msgstr "ANTRE AN LIY"
+
+#: priv/static/app.js
+msgid "Give it a name"
+msgstr "Ba l yon non"
 
 #: priv/static/app.js
 msgid "Give this driver a minute before asking again"
@@ -501,6 +541,10 @@ msgid "Green"
 msgstr "vèt"
 
 #: priv/static/app.js
+msgid "Home"
+msgstr "Lakay"
+
+#: priv/static/app.js
 msgid "Hood Ride is busy — trying again…"
 msgstr "Hood Ride okipe — n ap eseye ankò…"
 
@@ -529,10 +573,14 @@ msgid "I'm here"
 msgstr "Mwen la"
 
 #: priv/static/app.js
+msgid "In the demo: on this page only"
+msgstr "Nan demo a: sou paj sa a sèlman"
+
+#: priv/static/app.js
 msgid "Just the name — share links, handles and numbers in chat"
 msgstr "Jis non an — pataje lyen, non itilizatè ak nimewo nan chat la"
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Kept on this phone until you sign out"
 msgstr "Yo rete sou telefòn sa a jiskaske ou dekonekte"
 
@@ -617,6 +665,10 @@ msgid "My phone number"
 msgstr "Nimewo telefòn mwen"
 
 #: priv/static/index.html
+msgid "Name"
+msgstr "Non"
+
+#: priv/static/index.html
 msgid "Navigate"
 msgstr "Navige"
 
@@ -636,7 +688,7 @@ msgstr "Vwazen"
 msgid "Neighbors giving neighbors rides. See cars and people who need a ride nearby, message each other, and ride together."
 msgstr "Vwazen k ap bay vwazen woulib. Gade machin ak moun ki bezwen woulib toupre ou, voye mesaj bay youn lòt, epi fè woulib ansanm."
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Never shown on your card. Kept on this phone until you sign out."
 msgstr "Li pa janm parèt sou kat ou. Li rete sou telefòn sa a jiskaske ou dekonekte."
 
@@ -651,6 +703,10 @@ msgstr "Pa jwenn okenn lang"
 #: priv/static/app.js
 msgid "No phone number"
 msgstr "Pa gen nimewo telefòn"
+
+#: priv/static/app.js
+msgid "No places yet"
+msgstr "Poko gen kote"
 
 #: priv/static/app.js
 msgid "No ride requests waiting"
@@ -676,13 +732,17 @@ msgstr "Pa disponib"
 msgid "Note (optional)"
 msgstr "Nòt (opsyonèl)"
 
+#: priv/static/app.js
+msgid "Note: too long — at most {n}"
+msgstr "Nòt: twò long — pou pi plis {n}"
+
 #: priv/static/index.html
 msgid "Open directions in"
 msgstr "Louvri direksyon nan"
 
 #: priv/static/index.html
 msgid "Optional. When a ride starts, it's sent to the person you ride with, so they can call you if something's left behind. They keep it in their trips."
-msgstr "Opsyonèl. Lè yon vwayaj kòmanse, yo voye l bay moun w ap vwayaje avè l la, pou l ka rele w si yon bagay rete nan machin nan. Li kenbe l nan vwayaj li yo."
+msgstr "Opsyonèl. Lè yon woulib kòmanse, yo voye l bay moun w ap vwayaje avè l la, pou l ka rele w si yon bagay rete nan machin nan. Li kenbe l nan vwayaj li yo."
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -722,6 +782,10 @@ msgstr "W ap pran {name} · {seen} · peze 🧭 pou navige"
 #: priv/static/app.js, priv/static/index.html
 msgid "Pickup"
 msgstr "Kote pou vin pran w"
+
+#: priv/static/app.js
+msgid "Pickup: too long — at most {n}"
+msgstr "Kote pou vin pran w: twò long — pou pi plis {n}"
 
 #: priv/static/index.html
 msgid "Please read and agree to our {terms} and {privacy}."
@@ -764,16 +828,20 @@ msgid "Refresh from Google"
 msgstr "Mete ajou ak Google"
 
 #: priv/static/index.html
+msgid "Remove"
+msgstr "Retire"
+
+#: priv/static/index.html
 msgid "Remove my number"
 msgstr "Retire nimewo mwen"
 
 #: priv/static/index.html
 msgid "Remove the pin"
-msgstr "Retire pinn lan"
+msgstr "Retire pwen an"
 
 #: priv/static/index.html
 msgid "Removing it later stops it being sent on new rides; people you've already ridden with keep it."
-msgstr "Si ou retire l pita, yo p ap voye l ankò nan nouvo vwayaj; moun ou te deja vwayaje avè yo kenbe l."
+msgstr "Si ou retire l pita, yo p ap voye l ankò nan nouvo woulib; moun ou te deja vwayaje avè yo kenbe l."
 
 #: priv/static/app.js
 msgid "Request cancelled"
@@ -862,6 +930,14 @@ msgstr "Anrejistre"
 #: priv/static/app.js
 msgid "Save & go online"
 msgstr "Anrejistre epi antre an liy"
+
+#: priv/static/app.js, priv/static/index.html
+msgid "Saved on this phone until you sign out"
+msgstr "Yo rete sou telefòn sa a jiskaske ou dekonekte"
+
+#: priv/static/index.html
+msgid "Saved places"
+msgstr "Kote ki anrejistre"
 
 #: priv/static/index.html
 msgid "Scan this with your phone's camera to open it."
@@ -997,10 +1073,6 @@ msgstr "Ou p ap ka defèt sa. Kont ou ap efase, ou ap soti sou kat la, konvèsas
 msgid "This page doesn't exist."
 msgstr "Paj sa a pa egziste."
 
-#: priv/static/app.js
-msgid "Too long — at most {n}"
-msgstr "Twò long — pou pi plis {n}"
-
 #: priv/static/app.js, priv/static/chatlist.js
 msgid "Too long — shorten your message to send"
 msgstr "Mesaj la twò long — rakousi mesaj ou a pou voye l"
@@ -1020,6 +1092,10 @@ msgstr "Vwayaj"
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/app.js
 msgid "Try again"
 msgstr "Eseye ankò"
+
+#: priv/static/app.js
+msgid "Type an address or pin it on the map"
+msgstr "Tape yon adrès oswa make l sou kat la"
 
 #: priv/static/index.html
 msgid "Type one, then tap + Add"
@@ -1045,13 +1121,13 @@ msgstr "Debloke"
 msgid "Unblock {name}?"
 msgstr "Debloke {name}?"
 
+#: priv/static/app.js, priv/static/index.html
+msgid "Up to 10 places — remove one to add another"
+msgstr "Jiska 10 kote — retire youn pou ajoute yon lòt"
+
 #: priv/static/app.js
 msgid "Update available — tap to reload"
 msgstr "Gen yon mizajou — peze pou rechaje"
-
-#: priv/static/index.html
-msgid "Use current location"
-msgstr "Sèvi ak pozisyon kounye a"
 
 #: priv/static/app.js
 msgid "Use here"
@@ -1066,6 +1142,14 @@ msgstr "Blan"
 msgctxt "car color, describing a car"
 msgid "White"
 msgstr "blan"
+
+#: priv/static/index.html
+msgid "Without an address, this place can only be a pickup."
+msgstr "San adrès, kote sa a ka sèvi sèlman kòm kote pou vin pran w."
+
+#: priv/static/app.js
+msgid "Work"
+msgstr "Travay"
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -1114,8 +1198,8 @@ msgid "You'll be able to see and message each other again."
 msgstr "N ap ka wè youn lòt epi voye mesaj ankò."
 
 #: priv/static/index.html
-msgid "You'll be taken off the map, and your chats and trips on this phone will be removed."
-msgstr "Yo pral retire w sou kat la, epi chat ak vwayaj ou yo sou telefòn sa a pral efase."
+msgid "You'll be taken off the map, and your chats, trips, saved places and phone number on this phone will be removed."
+msgstr "Yo pral retire w sou kat la, epi chat, vwayaj, kote ki anrejistre ak nimewo telefòn ou yo sou telefòn sa a pral efase."
 
 #: priv/static/rehydrate.js
 msgid "You're no longer online — tap GO ONLINE to drive again"
@@ -1199,7 +1283,7 @@ msgstr "oke, m ap vin jwenn ou lè sa a"
 
 #: priv/static/sendfilter.js
 msgid "allow precise location for this site in your browser's settings"
-msgstr "pèmèt lokalizasyon egzak pou sit sa a nan paramèt navigatè ou"
+msgstr "pèmèt pozisyon egzak pou sit sa a nan paramèt navigatè ou"
 
 #: priv/static/app.js
 msgid "be there in a few"
@@ -1249,7 +1333,11 @@ msgstr "mak"
 msgid "model"
 msgstr "modèl"
 
-#: priv/static/distance.js
+#: priv/static/app.js
+msgid "near the pickup"
+msgstr "toupre kote pou vin pran w"
+
+#: priv/static/app.js, priv/static/distance.js
 msgid "nearby"
 msgstr "toupre"
 
@@ -1328,7 +1416,7 @@ msgstr "limen Location Services (Settings › Privacy & Security)"
 
 #: priv/static/sendfilter.js
 msgid "turn on location for this device"
-msgstr "limen lokalizasyon pou aparèy sa a"
+msgstr "limen pozisyon pou aparèy sa a"
 
 #: priv/static/app.js
 msgid "yea I can grab you"
@@ -1401,6 +1489,10 @@ msgstr[0] "{count} twòp — rakousi mesaj ou a pou voye l"
 #: priv/static/distance.js
 msgid "{distance} away"
 msgstr "a {distance}"
+
+#: priv/static/app.js
+msgid "{distance} from the pickup"
+msgstr "a {distance} de kote pou vin pran w"
 
 #: priv/static/car.js
 msgctxt "car description, no color"
@@ -1545,7 +1637,7 @@ msgstr "🏁 Anviwon {distance} rive nan destinasyon an"
 
 #: priv/static/app.js
 msgid "🏁 Move the map to put the pin where you're going"
-msgstr "🏁 Deplase kat la pou mete pinn lan kote w prale"
+msgstr "🏁 Deplase kat la pou mete pwen an kote w prale"
 
 #: priv/static/app.js
 msgid "🏁 Pick on the map"
@@ -1581,7 +1673,7 @@ msgstr "📋 Demann ({count})"
 
 #: priv/static/sendfilter.js
 msgid "📍 Allow location when your browser asks — Hood Ride needs it {why}"
-msgstr "📍 Pèmèt lokalizasyon lè navigatè ou mande — Hood Ride bezwen l {why}"
+msgstr "📍 Pèmèt pozisyon lè navigatè ou mande — Hood Ride bezwen l {why}"
 
 #: priv/static/app.js
 msgid "📍 Current location — change"
@@ -1591,17 +1683,21 @@ msgstr "📍 Pozisyon kounye a — chanje"
 msgid "📍 Finding your location…"
 msgstr "📍 N ap chèche pozisyon ou…"
 
+#: priv/static/app.js
+msgid "📍 Hood Ride can't get your location — allow it or turn it on, or tap 📍 and pick your pickup on the map"
+msgstr "📍 Hood Ride pa ka jwenn pozisyon ou — pèmèt li oswa limen l, oswa tape 📍 epi chwazi kote pou vin pran w sou kat la"
+
 #: priv/static/sendfilter.js
 msgid "📍 Hood Ride can't get your location — {why}: {device}. Still not working? Allow Hood Ride: {steps}"
-msgstr "📍 Hood Ride pa ka jwenn kote ou ye — {why}: {device}. Li toujou pa mache? Pèmèt Hood Ride: {steps}"
+msgstr "📍 Hood Ride pa ka jwenn pozisyon ou — {why}: {device}. Li toujou pa mache? Pèmèt Hood Ride: {steps}"
 
 #: priv/static/sendfilter.js
 msgid "📍 Location is blocked for Hood Ride — allow it {why}: {steps}"
-msgstr "📍 Lokalizasyon bloke pou Hood Ride — pèmèt li {why}: {steps}"
+msgstr "📍 Pozisyon bloke pou Hood Ride — pèmèt li {why}: {steps}"
 
 #: priv/static/sendfilter.js
 msgid "📍 Location is off on this device — {steps} {why}"
-msgstr "📍 Lokalizasyon fèmen sou aparèy sa a — {steps} {why}"
+msgstr "📍 Pozisyon fèmen sou aparèy sa a — {steps} {why}"
 
 #: priv/static/app.js
 msgid "📍 Meet here"
@@ -1616,8 +1712,16 @@ msgid "📍 Move pin"
 msgstr "📍 Deplase pwen an"
 
 #: priv/static/app.js
+msgid "📍 Move the map to put the pin on this place"
+msgstr "📍 Deplase kat la pou mete pwen an sou kote sa a"
+
+#: priv/static/app.js
 msgid "📍 Move the map to put the pin on your pickup"
-msgstr "📍 Deplase kat la pou mete pinn lan kote pou vin chèche w"
+msgstr "📍 Deplase kat la pou mete pwen an kote pou vin pran w"
+
+#: priv/static/app.js
+msgid "📍 Picked on the map"
+msgstr "📍 Chwazi sou kat la"
 
 #: priv/static/app.js
 msgid "📍 Picked on the map — change"
@@ -1637,7 +1741,11 @@ msgstr "📍 Kote ki make · {when}"
 
 #: priv/static/app.js
 msgid "📍 Set pickup here"
-msgstr "📍 Pran isit la"
+msgstr "📍 Se isit la pou vin pran w"
+
+#: priv/static/app.js
+msgid "📍 Set the pin here"
+msgstr "📍 Pwen an isit la"
 
 #: priv/static/locator.js
 msgid "📍 Share your location"

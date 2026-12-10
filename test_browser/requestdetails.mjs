@@ -1,10 +1,11 @@
 // A ride request's details (owner, 2026-12-04 — Hoodride.RequestDetails):
 // Request ride opens a form — pickup (optional: where you are), where to
-// (required: a pin and/or an address), a note, an amount (empty: a free
-// ride). The driver sees areas, a rough length, the note and the amount
-// before accepting — never the addresses; after accepting, everything, a
-// typed address copies and a pin opens in the map app; after "I'm here",
-// Navigate goes to the destination.
+// (required: an address — its pin optional, it adds the length), a note,
+// an amount (empty: a free ride). The driver sees the typed addresses, the
+// rough areas, a rough length, the note and the amount before accepting —
+// never an exact point; after accepting, everything, a typed address
+// copies and a pin opens in the map app; after "I'm here", Navigate goes
+// to the destination.
 import { journey, step, check, server, HOME, BASE } from "./cdp.mjs";
 import { goOnline, sees, openChatWith, dropAndWait, restoreAndWait, bannerIs } from "./app.mjs";
 
@@ -37,6 +38,27 @@ await journey("requestdetails: the request's form, what the driver sees before a
     return { pre: pre && pre.textContent, post: post && post.textContent, preLeft: !!pr && pr.right <= br.left + 1 && pr.width > 0, placeholder: box.placeholder, hint: document.getElementById("req-amount-hint") && document.getElementById("req-amount-hint").textContent };
   })()`);
   check(money.pre === "$" && money.post === "" && money.preLeft, "the $ beside the box, before it (USD)", money);
+  // (2026-12-08, owner's next batch) right to left: the $ where every
+  // amount shows it — at the box's LEFT ("$8.00" in Persian and Urdu; "8.00 $"
+  // read right to left in Hebrew and Arabic) — Hebrew and Arabic had it right — Persian and Urdu now too
+  const rtlSides = await ria.eval(`(() => {
+    const realLang = HoodI18n.lang, out = {};
+    document.documentElement.dir = "rtl";
+    for (const lang of ["fa", "ur", "he", "ar"]) {
+      HoodI18n.lang = () => lang;
+      moneyBox();
+      const cur = document.getElementById(document.getElementById("req-cur-pre").textContent ? "req-cur-pre" : "req-cur-post").getBoundingClientRect();
+      out[lang] = cur.right <= document.getElementById("req-amount").getBoundingClientRect().left + 1;
+    }
+    HoodI18n.lang = realLang;
+    document.documentElement.dir = "ltr";
+    moneyBox();
+    return out;
+  })()`);
+  check(Object.values(rtlSides).every(Boolean), "right to left: the $ at the box's left, as amounts show it", rtlSides);
+  // (2026-12-08) the pickup pin's ✕ removes the pin — "Use current location"
+  // wasn't so with an address typed (then the address is the pickup)
+  check((await ria.eval(`document.getElementById("req-pickup-clear").title`)) === "Remove the pin", "the pickup's ✕: 'Remove the pin'", await ria.eval(`document.getElementById("req-pickup-clear").title`));
   // (owner, 2026-12-08) a pickup ADDRESS typed, no pin: the words are the
   // pickup — her exact point isn't sent (Trips' "Open in maps" went to
   // where her phone was, not the address); only her block, as before
@@ -94,7 +116,7 @@ await journey("requestdetails: the request's form, what the driver sees before a
   step("an address the server would refuse as too heavy: 'Too long' here");
   await ria.eval(`(document.getElementById("req-dest-text").value = "\\u{1F468}\\u200D\\u{1F469}\\u200D\\u{1F467}\\u200D\\u{1F466}".repeat(18), document.getElementById("req-amount").value = "", document.getElementById("req-error").textContent = "", true)`);
   await ria.click("req-send");
-  check((await text(ria, "req-error")) === "Too long — at most 100", "too long", await text(ria, "req-error"));
+  check((await text(ria, "req-error")) === "Destination: too long — at most 100", "too long — the box named", await text(ria, "req-error"));
 
   // (round D4 review, 2026-12-05) chat's limit for text piling up over the
   // screen: said here, not a refusal with no reason
@@ -117,7 +139,14 @@ await journey("requestdetails: the request's form, what the driver sees before a
   step("an address that grows when made standard: 'Too long' here");
   await ria.eval(`(document.getElementById("req-dest-text").value = "क़".repeat(70), document.getElementById("req-amount").value = "", document.getElementById("req-error").textContent = "", true)`);
   await ria.click("req-send");
-  check((await text(ria, "req-error")) === "Too long — at most 100", "too long", await text(ria, "req-error"));
+  check((await text(ria, "req-error")) === "Destination: too long — at most 100", "too long — the box named", await text(ria, "req-error"));
+
+  // (2026-12-08, owner) which box: "Too long" named none of the three
+  step("a note too long: the note named");
+  await ria.eval(`(document.getElementById("req-dest-text").value = "Riverside Mall", document.getElementById("req-note").value = "x".repeat(101), document.getElementById("req-amount").value = "", document.getElementById("req-error").textContent = "", true)`);
+  await ria.click("req-send");
+  check((await text(ria, "req-error")) === "Note: too long — at most 100", "the note named", await text(ria, "req-error"));
+  await ria.eval(`(document.getElementById("req-note").value = "", true)`);
 
   step("a destination pin with no address: still refused");
   await ria.eval(`(document.getElementById("req-dest-text").value = "", document.getElementById("req-amount").value = "", state.pickArmed = "dest", placeReqPick(${HOME.latitude + 0.03}, ${HOME.longitude + 0.02}), true)`);
@@ -276,10 +305,16 @@ await journey("requestdetails: the request's form, what the driver sees before a
   await ria.locate({ latitude: HOME.latitude + 0.0001, longitude: HOME.longitude });
   await ria.waitFor(`document.getElementById("req-error").textContent === "Amount: a number, like 10 or 7.50"`, "a live reading: Send went again (stopped at the amount)", 15000);
   check(!(await ria.eval(`!!state.ride || !!askingPeer`)), "nothing sent (the amount)");
-  await ria.eval(`(loc.liveFix = () => false, true)`);
+  // (the app's wait IS 15 s — checked; then 2 s here: three real 15 s
+  // waits kept this journey at its 150 s limit, 2026-12-09)
+  check((await ria.eval(`REQ_FIX_WAIT_MS`)) === 15000, "Send waits 15 s for a reading", await ria.eval(`REQ_FIX_WAIT_MS`));
+  await ria.eval(`(loc.liveFix = () => false, REQ_FIX_WAIT_MS = 2000, true)`);
   await ria.click("req-send");
-  await new Promise((r) => setTimeout(r, 16000));
+  await new Promise((r) => setTimeout(r, 1000));
+  check((await text(ria, "req-error")) === "📍 Finding your location…", "still waiting before the time is up", await text(ria, "req-error"));
+  await new Promise((r) => setTimeout(r, 1500));
   check((await text(ria, "req-error")) === "Still finding where you are — try again in a moment, or tap 📍 and pick it on the map", "none in 15 s: said so", await text(ria, "req-error"));
+  await ria.eval(`(REQ_FIX_WAIT_MS = 15000, true)`);
   await ria.eval(`(loc.liveFix = window.realLiveFix, true)`);
   await ria.locate(HOME);
 
@@ -293,11 +328,12 @@ await journey("requestdetails: the request's form, what the driver sees before a
   await ria.eval(`(() => { Object.defineProperty(document, "visibilityState", { configurable: true, get: () => "visible" }); Object.defineProperty(document, "hidden", { configurable: true, get: () => false }); document.dispatchEvent(new Event("visibilitychange")); return true; })()`);
   await ria.locate({ latitude: HOME.latitude + 0.0001, longitude: HOME.longitude, accuracy: 5000 });
   await ria.waitFor(`loc.liveFix() === false && loc.quality === "approximate"`, "rough readings only: nothing live", 15000);
-  await ria.eval(`(document.getElementById("req-error").classList.add("hidden"), true)`);
+  await ria.eval(`(document.getElementById("req-error").classList.add("hidden"), REQ_FIX_WAIT_MS = 2000, true)`);
   await ria.click("req-send");
-  await new Promise((r) => setTimeout(r, 16000));
+  await new Promise((r) => setTimeout(r, 2500));
   const approx = await text(ria, "req-error");
   check(approx.startsWith("📍 Your location is only approximate") && approx.includes("Precise"), "after 15 s: Precise Location, in the form", approx);
+  await ria.eval(`(REQ_FIX_WAIT_MS = 15000, true)`);
   await ria.locate(HOME);
   await ria.waitFor(`loc.liveFix()`, "a good reading again", 15000);
   await ria.waitFor(`document.getElementById("req-error").classList.contains("hidden")`, "a good reading: the message goes");
@@ -345,6 +381,34 @@ await ria.eval(`(() => { Object.defineProperty(document, "visibilityState", { co
   await ria.eval(`(window.__status = Object.getOwnPropertyDescriptor(loc, "status"), window.__perm = Object.getOwnPropertyDescriptor(loc, "permission"), Object.defineProperty(loc, "status", { get: () => "denied", configurable: true }), Object.defineProperty(loc, "permission", { get: () => "denied", configurable: true }), loc.liveFix = () => false, true)`);
   await ria.click("req-send");
   check((await text(ria, "req-error")) === "Set where to pick you up — tap 📍 and pick it on the map", "said at once", await text(ria, "req-error"));
+  // (2026-12-08, owner) …an address typed: "Set where to pick you up" read
+  // as if it didn't count — she had. Location is what's missing (her area)
+  const pickupWas = await ria.eval(`document.getElementById("req-pickup-text").value`);
+  await ria.eval(`(document.getElementById("req-pickup-text").value = "12 Main St", true)`);
+  await ria.click("req-send");
+  check((await text(ria, "req-error")) === "📍 Hood Ride can't get your location — allow it or turn it on, or tap 📍 and pick your pickup on the map", "an address typed: location named as what's missing", await text(ria, "req-error"));
+  // (rounds DC/DD review, owner (a), 2026-12-08) …and on Android too — the
+  // same line: "blocked" isn't knowable there (Chrome answers the same when
+  // the PHONE's Location is off; iPhones and tablets alike) — one wording
+  // true either way: allow it or turn it on
+  // (round SQ review: changing the user agent after the page loaded proved
+  // nothing — the platform is read once, at load. The line is the same
+  // everywhere because its function never asks which platform it is on)
+  // (round SR review: and calls nothing that could — only t, $ and trim; a
+  // helper like the locator's location message passes the platform)
+  const platformFree = await ria.eval(`(() => {
+    const src = blockedPickupText.toString();
+    const calls = [...src.matchAll(/([A-Za-z_$][\\w$]*)\\s*\\(/g)].map((m) => m[1]).filter((n) => n !== "function" && n !== "blockedPickupText");
+    const allowed = ["t", "$", "trim"];
+    // (round SS review: every NAME it reads too — a constant read without a
+    // call, IOS ? … : …, passed. Its strings taken out first)
+    const names = [...src.replace(/"(?:[^"\\\\]|\\\\.)*"/g, '""').matchAll(/[A-Za-z_$][\\w$]*/g)].map((m) => m[0]);
+    const known = ["function", "blockedPickupText", "return", "t", "$", "value", "trim"];
+    const strange = names.filter((n) => !known.includes(n));
+    return { ok: calls.length > 0 && calls.every((n) => allowed.includes(n)) && strange.length === 0, calls, strange, src: src.slice(0, 200) };
+  })()`);
+  check(platformFree.ok, "the blocked-location line: the same on every platform (its function reads none, calls only t, $, trim)", platformFree);
+  await ria.eval(`(document.getElementById("req-pickup-text").value = ${JSON.stringify(pickupWas)}, true)`);
   await ria.eval(`(Object.defineProperty(loc, "status", window.__status), window.__perm && Object.defineProperty(loc, "permission", window.__perm), loc.liveFix = window.realLiveFix, true)`);
 
   // a Send waiting, the form closed: nothing sent later; GPS off
@@ -379,10 +443,12 @@ await ria.eval(`(() => { Object.defineProperty(document, "visibilityState", { co
     check(!(await ria.eval(`document.getElementById("req-error").textContent.startsWith("Amount")`)), `${what}: nothing went by itself`, await text(ria, "req-error"));
     await ria.locate(HOME);
   };
+  await ria.eval(`(REQ_FIX_WAIT_MS = 2000, true)`);
   await waitingSend();
   await ria.eval(`([...document.querySelectorAll("#req-pickup-recent .req-chip")].find((c) => c.textContent.startsWith("📍")).click(), true)`);
-  await new Promise((r) => setTimeout(r, 16000));
+  await new Promise((r) => setTimeout(r, 2500));
   check(await ria.eval(`document.getElementById("req-error").classList.contains("hidden")`), "a pinned chip: no 'Still finding' 15 s on", await text(ria, "req-error"));
+  await ria.eval(`(REQ_FIX_WAIT_MS = 15000, true)`);
   await ria.eval(`(clearReqPlace("pickup"), true)`);
   await noSendLater("a pinned chip, then ✕");
   await waitingSend();
@@ -404,6 +470,18 @@ await ria.eval(`(() => { Object.defineProperty(document, "visibilityState", { co
   await ria.waitFor(shown("req-sheet"), "back to the form");
   check(await ria.eval(`document.getElementById("req-error").classList.contains("hidden")`), "Back: no 'Finding' left up", await text(ria, "req-error"));
   await noSendLater("picking, Back");
+  // (later list #16, 2026-12-08) …location blocked WHILE she picks, then
+  // Back: the wait ended when she went picking — no message from it after
+  await waitingSend();
+  await ria.click("req-dest-pin");
+  await ria.waitFor(`state.pickArmed === "dest"`, "picking the destination (2)");
+  await ria.eval(`(window.__st16 = Object.getOwnPropertyDescriptor(loc, "status"), Object.defineProperty(loc, "status", { get: () => "denied", configurable: true }), refreshControls(), true)`);
+  await ria.click("req-pick-back");
+  await ria.waitFor(shown("req-sheet"), "back to the form (2)");
+  const after16 = await ria.eval(`({ hidden: document.getElementById("req-error").classList.contains("hidden"), text: document.getElementById("req-error").textContent })`);
+  await ria.eval(`(Object.defineProperty(loc, "status", window.__st16), loc.liveFix = window.realLiveFix, refreshControls(), true)`);
+  check(after16.hidden, "blocked while picking, then Back: no message from the ended wait", after16);
+  await noSendLater("blocked while picking, Back");
   await waitingSend();
   await ria.eval(`(clearReqPlace("dest"), true)`);
   check(await ria.eval(`document.getElementById("req-error").classList.contains("hidden")`), "the destination's ✕: no 'Finding' left up", await text(ria, "req-error"));
@@ -567,9 +645,48 @@ await ria.eval(`(() => { Object.defineProperty(document, "visibilityState", { co
   check(before.includes("12 Elm St, side door") && before.includes("Riverside Mall"), "both addresses shown", before);
   check(!(await dan.eval(`JSON.stringify(realPeersById.get(${riaId}).reqDetails)`)).includes("lat"), "no exact point before accepting");
   // a tap on an address copies it
+  await dan.eval(`(window.__realCopy = copyText, true)`);
   await dan.eval(`(window.copyText = (t) => (window.__copied = t), true)`);
   await dan.eval(`(copyText = (t) => (window.__copied = t), document.querySelector("#chat-messages .req-details .trip-copy").click(), true)`);
   check((await dan.eval(`window.__copied`)) === "12 Elm St, side door", "the pickup address copied", await dan.eval(`window.__copied`));
+  // (round SU review) the address's tap is its own too: the bubble's Copy shut
+  check(!(await dan.eval(`!!document.querySelector("#chat-messages .msg-copy")`)), "the address's tap: the bubble's own Copy not opened");
+  // (owner, 2026-12-09 — the standard: a copy control in sight beside the
+  // text; the chat's own "Copy" chip) each address with its "Copy" chip
+  const copyChips = await dan.eval(`[...document.querySelectorAll("#chat-messages .req-details .copy-chip")].map((c) => { c.scrollIntoView({ block: "nearest" }); const r = c.getBoundingClientRect(); const top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return { text: c.textContent, seen: r.width > 0 && r.height > 0 && (top === c || c.contains(top)) && r.left >= 0 && r.top >= 0 && r.right <= innerWidth && r.bottom <= innerHeight && c.checkVisibility({ opacityProperty: true, visibilityProperty: true }) && document.getElementById("toast").classList.contains("hidden"), after: !!c.previousElementSibling && c.previousElementSibling.classList.contains("trip-copy") }; })`);
+  check(copyChips.length === 2 && copyChips.every((c) => c.text === "Copy" && c.seen && c.after), "each typed address: a 'Copy' chip in sight beside it", copyChips);
+  // (the look scrolled the chat: back at its newest — round SW review)
+  await dan.eval(`(() => { const b = document.getElementById("chat-messages"); b.scrollTop = b.scrollHeight; return true; })()`);
+  // (round SU review) another message's floating Copy, open: a copy of an
+  // address closes it — it stayed up beside its message
+  await dan.eval(`(receiveMsg(state.chatPeer, "see you soon (journey)"), true)`);
+  await dan.waitFor(`[...document.querySelectorAll("#chat-messages .msg")].some((d) => d.textContent.includes("see you soon (journey)"))`, "Dan: a message to tap");
+  await dan.eval(`(() => { const m = [...document.querySelectorAll("#chat-messages .msg")].find((d) => d.textContent.includes("see you soon (journey)")); m.click(); return true; })()`);
+  check(await dan.eval(`!!document.querySelector("#chat-messages .msg-copy")`), "(another message's Copy open)");
+  await dan.eval(`(document.querySelectorAll("#chat-messages .req-details .copy-chip")[1].click(), true)`);
+  check((await dan.eval(`window.__copied`)) === "Riverside Mall", "its chip copies the destination", await dan.eval(`window.__copied`));
+  check(!(await dan.eval(`!!document.querySelector("#chat-messages .msg-copy")`)), "an address copied: another message's open Copy closed");
+  // (round ST/SV review) the chip's own tap, no other Copy open: the
+  // bubble's floating "Copy" (the whole line) stays shut
+  await dan.eval(`(msgCopy.close(), document.querySelectorAll("#chat-messages .req-details .copy-chip")[0].click(), true)`);
+  check(!(await dan.eval(`!!document.querySelector("#chat-messages .msg-copy")`)), "the chip's tap: the bubble's own Copy not opened");
+  // (round SV review) the REAL copy — the clipboard recording what's
+  // written — by a REAL Enter (the browser's own key): on the address, then
+  // on its chip; the bubble took the key before (its preventDefault)
+  await dan.eval(`(copyText = window.__realCopy, window.copyText = window.__realCopy, window.__clip = [], navigator.clipboard.writeText = (t) => (window.__clip.push(t), setTimeout(() => (window.__said = window.__said || []).push(document.activeElement && document.activeElement.textContent), 0), Promise.resolve()), true)`);
+  await dan.eval(`(document.querySelectorAll("#chat-messages .req-details .trip-copy")[0].focus(), true)`);
+  await dan.key("Enter");
+  await dan.eval(`(document.querySelectorAll("#chat-messages .req-details .copy-chip")[1].focus(), true)`);
+  await dan.key("Enter");
+  // (the chip's "Copied ✓" read in the same look: it goes back in 1.2 s —
+  // round SW review)
+  // (its "Copied ✓" recorded the moment it copied — it goes back in 1.2 s,
+  // a busy run's checks could come later: round SX review)
+  await dan.waitFor(`window.__clip.length >= 2 && (window.__said || []).length >= 2`, "both copied by Enter", 3000);
+  const keyed = await dan.eval(`({ clip: window.__clip, said: window.__said, open: !!document.querySelector("#chat-messages .msg-copy") })`);
+  check(keyed.clip[0] === "12 Elm St, side door" && keyed.clip[1] === "Riverside Mall" && !keyed.open, "Enter on the address and on its chip: each copied, the bubble's own Copy not opened", keyed);
+  check(keyed.said[1] === "Copied ✓", "the chip: 'Copied ✓'", keyed.said);
+  await dan.waitFor(`document.querySelectorAll("#chat-messages .req-details .copy-chip")[1].textContent === "Copy"`, "the chip: 'Copy' again", 3000);
 
   // (round BF3/BF4 review, 2026-12-07) a Decline that never reached the
   // server said "Request declined" — and, requests no longer running out,
@@ -864,6 +981,12 @@ await ria.eval(`(() => { Object.defineProperty(document, "visibilityState", { co
   const card = await text(dan, "peer-trip");
   check(card.includes("12 Elm St, side door") && card.includes("Riverside Mall") && card.includes("2 bags") && card.includes("$10.00"), "everything as sent", card);
   check((await dan.eval(`document.querySelectorAll("#peer-trip .trip-open").length`)) === 2, "both places she picked open in maps");
+  // (owner, 2026-12-09) …and each typed address its "Copy" chip, in sight
+  const tripChips = await dan.eval(`[...document.querySelectorAll("#peer-trip .trip-copy")].map((a) => { const c = a.nextElementSibling; if (!c) return false; c.scrollIntoView({ block: "nearest" }); const r = c.getBoundingClientRect(); const top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return c.classList.contains("copy-chip") && c.textContent === "Copy" && r.width > 0 && (top === c || c.contains(top)) && r.left >= 0 && r.top >= 0 && r.right <= innerWidth && r.bottom <= innerHeight && c.checkVisibility({ opacityProperty: true, visibilityProperty: true }) && document.getElementById("toast").classList.contains("hidden"); })`);
+  check(tripChips.length === 2 && tripChips.every(Boolean), "the ride's card: a 'Copy' chip beside each address", tripChips);
+  // (round ST review) …and its chip copies: the destination's, as typed
+  await dan.eval(`(window.__copied = null, window.__keepCopy = copyText, copyText = (t) => (window.__copied = t), document.querySelectorAll("#peer-trip .copy-chip")[1].click(), copyText = window.__keepCopy, true)`);
+  check((await dan.eval(`window.__copied`)) === "Riverside Mall", "the ride's card: its chip copies the destination", await dan.eval(`window.__copied`));
   check(await dan.eval(`state.ride.trip.pickup.chosen === true`), "(pickup: picked)");
   // (step 4, owner 2026-12-06) the ride's places in BOTH phones' Trips,
   // as she set them — the words, the pins she picked
@@ -886,6 +1009,12 @@ await ria.eval(`(() => { Object.defineProperty(document, "visibilityState", { co
   const priceLine = await dan.eval(`(document.querySelector("#trips-list .trip-row .trip-price") || {}).textContent || null`);
   check(priceLine === "$10.00", "the Trips row: the price, just the price", priceLine);
   check((await dan.eval(`document.querySelectorAll("#trips-list .trip-row .trip-open").length`)) === 2, "each opens in maps");
+  // (round ST review) …and each typed address its "Copy", in Trips too
+  const tripsChips = await dan.eval(`[...document.querySelector("#trips-list .trip-row").querySelectorAll(".trip-copy")].map((a) => { const c = a.nextElementSibling; if (!c) return false; c.scrollIntoView({ block: "nearest" }); const r = c.getBoundingClientRect(); const top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return c.classList.contains("copy-chip") && c.textContent === "Copy" && r.width > 0 && (top === c || c.contains(top)) && r.left >= 0 && r.top >= 0 && r.right <= innerWidth && r.bottom <= innerHeight && c.checkVisibility({ opacityProperty: true, visibilityProperty: true }) && document.getElementById("toast").classList.contains("hidden"); })`);
+  check(tripsChips.length === 2 && tripsChips.every(Boolean), "Trips: a 'Copy' chip beside each address", tripsChips);
+  // (round SU review) …and the first trip's destination chip copies it
+  await dan.eval(`(window.__copied = null, window.__keepCopy = copyText, copyText = (t) => (window.__copied = t), document.querySelector("#trips-list .trip-row").querySelectorAll(".copy-chip")[1].click(), copyText = window.__keepCopy, true)`);
+  check((await dan.eval(`window.__copied`)) === "Riverside Mall", "Trips: its chip copies the destination", await dan.eval(`window.__copied`));
   // (round AO review, 2026-12-06) no map app chosen yet: the chooser opens
   // OVER Trips — it opened behind it, the tap seemed to do nothing
   const navApp = await dan.eval(`localStorage.getItem("hoodride_navapp")`);
@@ -1107,6 +1236,16 @@ await ria.eval(`(() => { Object.defineProperty(document, "visibilityState", { co
   await vic.eval(`new Promise((done) => setTimeout(() => done(true), 2000))`);
   check((await vic.banner()).includes("two minutes away"), "demo: a driver's message still up after 2 s", await vic.banner());
   check((await vic.eval(`state.ride.trip && state.ride.trip.dest_text`)) === "Riverside Mall", "the trip with it");
+  // (owner (b), later list #22, 2026-12-08) with a pickup pin, the banner's
+  // distance is the driver's to the PIN — said so; her chat header says
+  // his distance to her: two "away"s, two numbers, nothing said why
+  const lines22 = await vic.eval(`(() => {
+    const none = contextBanner();
+    placePin({ lat: state.me.lat + 0.004, lng: state.me.lng });
+    const pinned = contextBanner();
+    return { none, pinned };
+  })()`);
+  check(/ away$|· nearby$/.test(lines22.none) && /· (\d+(\.\d+)? (mi|ft|km|m) from the pickup|near the pickup)$/.test(lines22.pinned), "no pin: 'away'; a pin: '… from the pickup'", lines22);
 
   // (review round 2, 2026-12-04) the demo driver's pretend request: the
   // addresses before accepting, as the real one; her chosen pickup the pin
@@ -1119,16 +1258,21 @@ await ria.eval(`(() => { Object.defineProperty(document, "visibilityState", { co
   await dex.eval(`(reqDraft = { pickup: null, dest: null, values: { "req-pickup-text": "", "req-dest-text": "Old", "req-note": "", "req-amount": "" } }, true)`);
   await dex.click("btn-mode");
   await dex.waitFor(`state.mode === "driver"`, "Drive mode");
-  await dex.click("btn-online");
-  await dex.waitFor(`state.online`, "online");
-  // (the phone ask, if it comes: skipped)
-  if (await dex.eval(shown("phoneask-sheet"))) await dex.click("phoneask-skip");
   // (rounds U4/V4/W2 review, 2026-12-05) her request comes ALL AT ONCE —
   // waiting only with its line, as the real app's — and her message after
   // its banner has had its time: both seen, one after the other (pending
   // recorded at each banner)
+  // (watched from before going online — her ask comes 3 s on: round SL review)
   await dex.eval(`(() => { window.__seen = []; const b = document.getElementById("banner"); new MutationObserver(() => { if (!b.classList.contains("hidden") && b.textContent) window.__seen.push([Math.round(performance.now()), b.textContent.slice(0, 40), [...chats.keys()].some((p) => p.kind === "rider" && p.pending)]); }).observe(b, { childList: true, characterData: true, subtree: true, attributes: true }); return true; })()`);
+  // (her first ask: 3 s on, not 14 — watched from before, above; her message keeps its
+  // real 6.2 s; the journey was at its time limit, 2026-12-09)
+  await dex.eval(`(() => { const st = window.setTimeout; window.__st0 = st; window.setTimeout = (f, ms, ...a) => st(f, ms === 14000 ? 3000 : ms, ...a); return true; })()`);
+  await dex.click("btn-online");
+  await dex.waitFor(`state.online`, "online");
+  // (the phone ask, if it comes: skipped)
+  if (await dex.eval(shown("phoneask-sheet"))) await dex.click("phoneask-skip");
   await dex.waitFor(`[...chats.keys()].some((p) => p.kind === "rider" && p.pending && p.reqDetails) && window.__seen.some((s) => s[1].includes("laundromat"))`, "her request, then her message", 40000);
+  await dex.eval(`(window.setTimeout = window.__st0, true)`);
   const seen = JSON.parse(await dex.eval(`JSON.stringify(window.__seen)`));
   const reqI = seen.findIndex((s) => s[1].includes("wants a ride"));
   const msgAt = seen.find((s) => s[1].includes("laundromat"));

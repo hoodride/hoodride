@@ -8,12 +8,14 @@ defmodule Hoodride.Requests do
   """
 
   @requests :ride_requests
-  # an Accept at work on a rider's request ({rider_id, its pid}): a Cancel
-  # that finds no request waits for it (accepting/1)
+  # an Accept at work on a rider's request ({rider_id, work}, below): a
+  # Cancel that finds no request waits for it (accepting?/1); End chat
+  # waits for one between its two people (accepts_settled?/2)
   @accepting :ride_requests_accepting
   # a rider's Cancel that gave up waiting for the Accepts still at work: each
   # of THOSE Accepts, failing, cancels the request instead of putting it
-  # back ({rider_id, work} — work: {pid, ref}, ONE Accept's, never reused:
+  # back ({rider_id, work} — work: {pid, {ref, driver_id}}, ONE Accept's
+  # (its driver kept for End chat: round SN), never reused:
   # a mark the rider's alone was wiped by any other Accept on them; one the
   # accepting process's (a driver's connection, which lives on) cancelled
   # its later Accept's request — reviews, 2026-11-20; cancel_by_rider/1,
@@ -456,10 +458,81 @@ defmodule Hoodride.Requests do
   def withdraw(rider_id, driver_id, ts),
     do: cancel_exact(rider_id, driver_id, ts) || {:error, :none}
 
+  @doc """
+  A chat between them ended (End chat — HoodrideWeb.UserChannel): a
+  request between them ends with it (owner, 2026-12-08). She was left
+  "Waiting for the driver…" with no chat to him, and he still had her
+  request. Ended by the driver: declined — she's told as by his Decline,
+  his list as by any request gone (`decline_for_driver/3`, its decline
+  saying `with_chat_end: true`: her app keeps its line over the chat's
+  close). Ended by the
+  rider: THIS request withdrawn — he's told as by her Cancel, her app
+  quietly (as a block's, Hoodride.BlockEffects). A request to anyone else
+  stays.
+  """
+  def end_with_chat(actor_id, other_id) do
+    for {rider, driver} <- [{actor_id, other_id}, {other_id, actor_id}] do
+      case open_request_of(rider) do
+        %{driver_id: ^driver, ts: ts} ->
+          if rider == actor_id do
+            with :ok <- withdraw(rider, driver, ts),
+                 do:
+                   HoodrideWeb.Endpoint.broadcast("user:#{rider}", "request_withdrawn", %{
+                     driver_id: driver
+                   })
+          else
+            # (her app keeps the decline's line over the chat's close: SR)
+            decline_for_driver(driver, rider, %{with_chat_end: true})
+          end
+
+        _ ->
+          :ok
+      end
+    end
+
+    :ok
+  end
+
   defp take_to_cancel(rider_id) do
     case :ets.take(@requests, rider_id) do
       [row] -> row
       [] -> :none
+    end
+  end
+
+  @doc """
+  Waits (as long as a Cancel does) for an Accept at work between these two
+  people — either one's request, the other accepting it; `true` once none
+  is, `false` if one still is after the wait. For End chat (rounds SL/SN
+  review, 2026-12-09): it checked "ride partners?" before an Accept at work
+  had started the ride, and deleted the new ride partners' chat — now it
+  looks after the Accept is done. An Accept with someone else isn't waited
+  for (it made End chat wait, and say "busy" after it had ended things).
+  """
+  def accepts_settled?(a, b) do
+    wait = Application.get_env(:hoodride, :accept_wait_ms, @accept_wait_ms)
+    deadline = System.monotonic_time(:millisecond) + wait
+    wait_between(a, b, deadline)
+    settled = not accepting_between?(a, b)
+    # (tests: a pause just after the look — an Accept beginning there)
+    hook(:settled)
+    settled
+  end
+
+  defp accepting_between?(a, b), do: accepting_by?(a, b) or accepting_by?(b, a)
+
+  # an Accept by `driver_id` at work on `rider_id`'s request (alive)
+  defp accepting_by?(rider_id, driver_id) do
+    Enum.any?(:ets.lookup(@accepting, rider_id), fn
+      {_, {pid, {_, ^driver_id}}} -> Process.alive?(pid)
+      _ -> false
+    end)
+  end
+
+  defp wait_between(a, b, deadline) do
+    if accepting_between?(a, b) and System.monotonic_time(:millisecond) < deadline do
+      Process.sleep(1)
+      wait_between(a, b, deadline)
     end
   end
 
@@ -577,14 +650,16 @@ defmodule Hoodride.Requests do
 
   @doc """
   The server declines a request the driver never saw answered (the repair
-  pass: the driver off the map or in a ride) — the rider told as by a
-  Decline, and the driver's app too: with no timer, its Requests list showed
-  the request waiting until a reload (full review, 2026-12-04).
+  pass: the driver off the map or in a ride), or ends it with his End chat
+  (`end_with_chat/2`) — the rider told as by a Decline, and the driver's app
+  too: with no timer, its Requests list showed the request waiting until a
+  reload (full review, 2026-12-04). `extra` goes into the rider's
+  "request_declined" (End chat's: `%{with_chat_end: true}` — round SR).
   """
-  def decline_for_driver(driver_id, rider_id) do
+  def decline_for_driver(driver_id, rider_id, extra \\ %{}) do
     case take_if_ours(rider_id, driver_id) do
       {:ok, ts} ->
-        declined(driver_id, rider_id, ts)
+        declined(driver_id, rider_id, ts, extra)
 
         HoodrideWeb.Endpoint.broadcast("user:#{driver_id}", "request_expired_driver", %{
           from_id: rider_id,
@@ -601,11 +676,19 @@ defmodule Hoodride.Requests do
     end
   end
 
-  defp declined(driver_id, rider_id, ts) do
+  # (`extra`: End chat's decline says so — `with_chat_end: true` — her app
+  # then lets its line stand over the chat's close right after: round SR)
+  defp declined(driver_id, rider_id, ts, extra \\ %{}) do
     consumed(rider_id, driver_id, ts)
     # "no" sticks for a full minute from the moment it's said
     Hoodride.Throttle.start_request_cooldown(rider_id, driver_id)
-    HoodrideWeb.Endpoint.broadcast("user:#{rider_id}", "request_declined", %{by_id: driver_id})
+
+    HoodrideWeb.Endpoint.broadcast(
+      "user:#{rider_id}",
+      "request_declined",
+      Map.merge(%{by_id: driver_id}, extra)
+    )
+
     :ok
   end
 
@@ -625,7 +708,9 @@ defmodule Hoodride.Requests do
   # Cancel finding nothing but the mark waits for it, then answers by what
   # it did (cancel/1)
   def accept(driver, rider_id, still_signed_in \\ nil, ts \\ nil) do
-    work = {self(), make_ref()}
+    # (the driver kept in the mark: End chat waits only for an Accept
+    # between ITS two people — accepts_settled?/2, round SN review)
+    work = {self(), {make_ref(), driver.id}}
     :ets.insert(@accepting, {rider_id, work})
     # (tests: a pause with the Accept marked at work, nothing taken yet)
     hook(:accepting)

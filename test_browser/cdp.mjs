@@ -97,8 +97,11 @@ export async function server(what) {
 
 // ---- the steps, printed as they go: a failure shows where ----
 let stepNo = 0;
+// each step with the seconds since the script started: a journey near its
+// 150 s limit shows which steps cost the time (requestdetails, 2026-12-09)
+const scriptStart = Date.now();
 export function step(text) {
-  console.log(`  ${++stepNo}. ${text}`);
+  console.log(`  ${++stepNo}. ${text} [${Math.round((Date.now() - scriptStart) / 1000)} s]`);
 }
 export function check(ok, what, got) {
   if (!ok) throw new Error(`FAILED: ${what}${got === undefined ? "" : ` — got ${JSON.stringify(got)}`}`);
@@ -513,8 +516,17 @@ function page(cdp, sessionId, name, browserContextId) {
     async holdResponses(urlPatterns) {
       let done = false;
       const paused = [];
+      // (a probe: Chrome can answer Fetch.enable before the page's loaders
+      // use it — a request soon after slipped past, asked and answered but
+      // never held: the page-2 mystery's trace, 2026-12-08. Held only once
+      // a probe of our own is caught — answered here, never the server)
+      // (under /api/: the service worker steps aside there — sw.js)
+      const PROBE = "/api/__hold_probe";
+      let probeCaught = false;
       await send("Network.enable");
-      await send("Fetch.enable", { patterns: [].concat(urlPatterns).map((urlPattern) => ({ urlPattern, requestStage: "Response" })) });
+      await send("Fetch.enable", {
+        patterns: [].concat(urlPatterns).map((urlPattern) => ({ urlPattern, requestStage: "Response" })).concat([{ urlPattern: `*${PROBE}*`, requestStage: "Request" }]),
+      });
       // what the browser's own network saw of matching requests — sent,
       // answered, finished — beside what was held: a hold that "got 0"
       // tells whether the app never asked, the answer never came, or it
@@ -526,6 +538,11 @@ function page(cdp, sessionId, name, browserContextId) {
       const t0 = Date.now();
       cdp.on((msg) => {
         if (done || msg.sessionId !== sessionId) return;
+        if (msg.method === "Fetch.requestPaused" && msg.params.request.url.includes(PROBE)) {
+          probeCaught = true;
+          send("Fetch.fulfillRequest", { requestId: msg.params.requestId, responseCode: 204, responseHeaders: [] }).catch(() => {});
+          return;
+        }
         if (msg.method === "Fetch.requestPaused") {
           paused.push({ id: msg.params.requestId, url: msg.params.request.url });
           // (by Chrome's own id for it — the same as its Network events';
@@ -543,10 +560,22 @@ function page(cdp, sessionId, name, browserContextId) {
         else if (msg.method === "Network.loadingFinished" && seen.has(id)) seen.get(id).finished = Date.now() - t0;
         else if (msg.method === "Network.loadingFailed" && seen.has(id)) seen.get(id).failed = msg.params.errorText;
       });
+      // …the probe, until caught (a few tries). Not caught in 15 s (once,
+      // under a full precommit's load — chatolder2, 2026-12-08; three runs
+      // after it, caught at once): the hold goes on as it did before the
+      // probe, and its trace says so — a "held — got 0" then tells whether
+      // interception was live
+      const probeUntil = Date.now() + 15000;
+      for (let n = 1; !probeCaught && Date.now() < probeUntil; n++) {
+        await send("Runtime.evaluate", { expression: `fetch("${PROBE}?${n}").catch(() => {}), true` }).catch(() => {});
+        const tryUntil = Date.now() + 500;
+        while (!probeCaught && Date.now() < tryUntil) await new Promise((r) => setTimeout(r, 20));
+      }
+      const probeNote = probeCaught ? [] : [{ probe: "not caught in 15 s — interception may not have been live" }];
       return {
         count: (part = "") => paused.filter((r) => r.url.includes(part)).length,
         // (ms since the hold began: sent, answered, held, finished, failed)
-        trace: () => [...seen.values()],
+        trace: () => [...probeNote, ...seen.values()],
         // until `n` answers are held (or `ms` pass) → how many are. A
         // request is held when its ANSWER comes: the test server's one
         // database connection can keep it waiting its turn ~10 s or more

@@ -131,6 +131,20 @@ test("the iOS version read from the identity text", () => {
   assert.equal(N.iosVersion("Mozilla/5.0 (Linux; Android 14)"), null);
 });
 
+// (round SG review) an iPad's Safari says it's a Mac ("Mac OS X 10_15_7",
+// since iPadOS 13): its OS isn't in the text — Safari's own version is, and
+// follows it. An older iPad got the unified link Apple documents only from
+// 18.4 (developer.apple.com/documentation/mapkit/unified-map-urls)
+test("an iPad (a Mac's identity text): its Safari version decides the link", () => {
+  const IPAD = (v) => `Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/${v} Safari/605.1.15`;
+  const T = { lat: 40.7, lng: -74 };
+  assert.deepEqual(N.iosVersion(IPAD("17.4")), [17, 4]);
+  assert.equal(N.href(T, "apple", IPAD("17.4")), "https://maps.apple.com/?daddr=40.7,-74&dirflg=d");
+  assert.equal(N.href(T, "apple", IPAD("18.4")), "https://maps.apple.com/directions?destination=40.7,-74&mode=driving");
+  // (Chrome on a Mac: no Safari version — the current link, as before)
+  assert.equal(N.iosVersion("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"), null);
+});
+
 // (owner, 2026-12-04) a destination typed as an address, never looked up by
 // Hood Ride: the map app searches it — each app's documented query form
 test("a typed address: each app's search for it, encoded", () => {

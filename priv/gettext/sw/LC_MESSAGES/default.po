@@ -29,9 +29,13 @@ msgstr "Inakubali safari ya {name}…"
 msgid "Accepting…"
 msgstr "Inakubali…"
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Add"
 msgstr "Ongeza"
+
+#: priv/static/app.js, priv/static/index.html
+msgid "Add a place"
+msgstr "Ongeza eneo"
 
 #: priv/static/app.js
 msgid "Add at least one"
@@ -49,6 +53,10 @@ msgstr "Ongeza gari lako"
 msgid "Add your phone number?"
 msgstr "Ungependa kuongeza namba yako ya simu?"
 
+#: priv/static/index.html
+msgid "Address"
+msgstr "Anwani"
+
 #: priv/static/app.js
 msgid "Address (needed)"
 msgstr "Anwani (inahitajika)"
@@ -56,6 +64,10 @@ msgstr "Anwani (inahitajika)"
 #: priv/static/app.js
 msgid "Address (optional)"
 msgstr "Anwani (si lazima)"
+
+#: priv/static/app.js
+msgid "Address: too long — at most {n}"
+msgstr "Anwani: ndefu mno — si zaidi ya {n}"
 
 #: priv/static/app.js
 msgid "Already added"
@@ -75,7 +87,7 @@ msgstr "Kiasi: kisichozidi {max}"
 
 #: priv/static/app.js
 msgid "Ask {name} for a ride"
-msgstr "Muombe {name} usafiri"
+msgstr "Muombe {name} safari"
 
 #: priv/static/app.js
 msgid "Asked the first time you navigate"
@@ -85,11 +97,11 @@ msgstr "Utaulizwa mara ya kwanza unapofungua maelekezo"
 msgid "At least {min} characters"
 msgstr "Angalau herufi {min}"
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Back"
 msgstr "Rudi"
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Back to the request"
 msgstr "Rudi kwenye ombi"
 
@@ -165,6 +177,22 @@ msgstr "Imeshindwa kufikia Hood Ride — inajaribu tena…"
 msgid "Can't reach Hood Ride — try again"
 msgstr "Imeshindwa kufikia Hood Ride — jaribu tena"
 
+#: priv/static/app.js
+msgid "Can't remove it on this phone"
+msgstr "Haiwezekani kuiondoa kwenye simu hii"
+
+#: priv/static/app.js
+msgid "Can't save changes on this phone"
+msgstr "Haiwezekani kuhifadhi mabadiliko kwenye simu hii"
+
+#: priv/static/app.js
+msgid "Can't save more on this phone"
+msgstr "Haiwezekani kuhifadhi zaidi kwenye simu hii"
+
+#: priv/static/app.js
+msgid "Can't save on this phone"
+msgstr "Haiwezekani kuhifadhi kwenye simu hii"
+
 #: priv/static/index.html
 msgid "Cancel"
 msgstr "Ghairi"
@@ -179,11 +207,11 @@ msgstr "Ghairi ombi kwa {name}"
 
 #: priv/static/app.js
 msgid "Cancel your ride request first"
-msgstr "Ghairi kwanza ombi lako la usafiri"
+msgstr "Ghairi kwanza ombi lako la safari"
 
 #: priv/static/app.js
 msgid "Cancel your ride request first."
-msgstr "Ghairi kwanza ombi lako la usafiri."
+msgstr "Ghairi kwanza ombi lako la safari."
 
 #: priv/static/app.js
 msgid "Cash"
@@ -407,6 +435,10 @@ msgid "Destination"
 msgstr "Unakoenda"
 
 #: priv/static/app.js
+msgid "Destination: too long — at most {n}"
+msgstr "Unakoenda: kurefu mno — si zaidi ya {n}"
+
+#: priv/static/app.js
 msgid "Draft"
 msgstr "Rasimu"
 
@@ -421,6 +453,10 @@ msgstr "Dereva"
 #: priv/static/app.js
 msgid "Driver can't take this one — try another"
 msgstr "Dereva hawezi kuchukua safari hii — jaribu mwingine"
+
+#: priv/static/app.js
+msgid "Edit"
+msgstr "Hariri"
 
 #: priv/static/app.js, priv/static/index.html
 msgid "End chat"
@@ -448,7 +484,7 @@ msgstr "Bure"
 
 #: priv/static/app.js
 msgid "Free ride"
-msgstr "Usafiri wa bure"
+msgstr "Safari ya bure"
 
 #: priv/static/app.js
 msgid "GO OFFLINE"
@@ -457,6 +493,10 @@ msgstr "MALIZA KAZI"
 #: priv/static/app.js, priv/static/index.html
 msgid "GO ONLINE"
 msgstr "ANZA KAZI"
+
+#: priv/static/app.js
+msgid "Give it a name"
+msgstr "Lipe jina"
 
 #: priv/static/app.js
 msgid "Give this driver a minute before asking again"
@@ -501,6 +541,10 @@ msgid "Green"
 msgstr "ya kijani"
 
 #: priv/static/app.js
+msgid "Home"
+msgstr "Nyumbani"
+
+#: priv/static/app.js
 msgid "Hood Ride is busy — trying again…"
 msgstr "Hood Ride ina shughuli nyingi — inajaribu tena…"
 
@@ -529,10 +573,14 @@ msgid "I'm here"
 msgstr "Nimefika"
 
 #: priv/static/app.js
+msgid "In the demo: on this page only"
+msgstr "Kwenye onyesho: kwenye ukurasa huu tu"
+
+#: priv/static/app.js
 msgid "Just the name — share links, handles and numbers in chat"
 msgstr "Jina tu — shiriki viungo, majina ya mtumiaji na namba kwenye gumzo"
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Kept on this phone until you sign out"
 msgstr "Huhifadhiwa kwenye simu hii hadi utakapoondoka"
 
@@ -617,6 +665,10 @@ msgid "My phone number"
 msgstr "Namba yangu ya simu"
 
 #: priv/static/index.html
+msgid "Name"
+msgstr "Jina"
+
+#: priv/static/index.html
 msgid "Navigate"
 msgstr "Elekeza njia"
 
@@ -626,7 +678,7 @@ msgstr "Programu ya maelekezo"
 
 #: priv/static/index.html
 msgid "Need a ride"
-msgstr "Nahitaji usafiri"
+msgstr "Nahitaji safari"
 
 #: priv/static/app.js
 msgid "Neighbor"
@@ -634,9 +686,9 @@ msgstr "Jirani"
 
 #: priv/static/index.html
 msgid "Neighbors giving neighbors rides. See cars and people who need a ride nearby, message each other, and ride together."
-msgstr "Majirani wakiwapa majirani usafiri. Ona magari na watu wanaohitaji usafiri karibu nawe, tumianeni ujumbe, na msafiri pamoja."
+msgstr "Majirani wakiwapa majirani safari. Ona magari na watu wanaohitaji safari karibu nawe, tumianeni ujumbe, na msafiri pamoja."
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Never shown on your card. Kept on this phone until you sign out."
 msgstr "Haionyeshwi kamwe kwenye kadi yako. Huhifadhiwa kwenye simu hii hadi utakapoondoka."
 
@@ -651,6 +703,10 @@ msgstr "Hakuna lugha iliyopatikana"
 #: priv/static/app.js
 msgid "No phone number"
 msgstr "Hakuna namba ya simu"
+
+#: priv/static/app.js
+msgid "No places yet"
+msgstr "Bado hakuna maeneo"
 
 #: priv/static/app.js
 msgid "No ride requests waiting"
@@ -675,6 +731,10 @@ msgstr "Haipatikani"
 #: priv/static/index.html
 msgid "Note (optional)"
 msgstr "Dokezo (si lazima)"
+
+#: priv/static/app.js
+msgid "Note: too long — at most {n}"
+msgstr "Dokezo: refu mno — si zaidi ya {n}"
 
 #: priv/static/index.html
 msgid "Open directions in"
@@ -723,6 +783,10 @@ msgstr "Unamchukua {name} · {seen} · gusa 🧭 ili upate maelekezo"
 msgid "Pickup"
 msgstr "Mahali pa kuchukuliwa"
 
+#: priv/static/app.js
+msgid "Pickup: too long — at most {n}"
+msgstr "Mahali pa kuchukuliwa: parefu mno — si zaidi ya {n}"
+
 #: priv/static/index.html
 msgid "Please read and agree to our {terms} and {privacy}."
 msgstr "Tafadhali soma na ukubali {terms} na {privacy}."
@@ -764,12 +828,16 @@ msgid "Refresh from Google"
 msgstr "Sasisha kutoka Google"
 
 #: priv/static/index.html
+msgid "Remove"
+msgstr "Ondoa"
+
+#: priv/static/index.html
 msgid "Remove my number"
 msgstr "Ondoa namba yangu"
 
 #: priv/static/index.html
 msgid "Remove the pin"
-msgstr "Ondoa pini"
+msgstr "Ondoa alama"
 
 #: priv/static/index.html
 msgid "Removing it later stops it being sent on new rides; people you've already ridden with keep it."
@@ -862,6 +930,14 @@ msgstr "Hifadhi"
 #: priv/static/app.js
 msgid "Save & go online"
 msgstr "Hifadhi na uanze kazi"
+
+#: priv/static/app.js, priv/static/index.html
+msgid "Saved on this phone until you sign out"
+msgstr "Huhifadhiwa kwenye simu hii hadi utakapoondoka"
+
+#: priv/static/index.html
+msgid "Saved places"
+msgstr "Maeneo yaliyohifadhiwa"
 
 #: priv/static/index.html
 msgid "Scan this with your phone's camera to open it."
@@ -979,7 +1055,7 @@ msgstr "Dereva huona anwani kabla ya kukubali."
 
 #: priv/static/index.html
 msgid "The driver sees the amount before accepting. Leave empty to ask for a free ride."
-msgstr "Dereva huona kiasi kabla ya kukubali. Acha wazi ili kuomba usafiri wa bure."
+msgstr "Dereva huona kiasi kabla ya kukubali. Acha wazi ili kuomba safari ya bure."
 
 #: priv/static/index.html
 msgid "The driver sees this before accepting. Put addresses in Pickup and Destination."
@@ -996,10 +1072,6 @@ msgstr "Hatua hii haiwezi kutenduliwa. Akaunti yako itafutwa, utaondolewa kwenye
 #: priv/static/notfound.html
 msgid "This page doesn't exist."
 msgstr "Ukurasa huu haupo."
-
-#: priv/static/app.js
-msgid "Too long — at most {n}"
-msgstr "Ndefu mno — si zaidi ya {n}"
 
 #: priv/static/app.js, priv/static/chatlist.js
 msgid "Too long — shorten your message to send"
@@ -1020,6 +1092,10 @@ msgstr "Safari"
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/app.js
 msgid "Try again"
 msgstr "Jaribu tena"
+
+#: priv/static/app.js
+msgid "Type an address or pin it on the map"
+msgstr "Andika anwani au weka alama kwenye ramani"
 
 #: priv/static/index.html
 msgid "Type one, then tap + Add"
@@ -1045,13 +1121,13 @@ msgstr "Ondoa kizuizi"
 msgid "Unblock {name}?"
 msgstr "Ungependa kumwondolea {name} kizuizi?"
 
+#: priv/static/app.js, priv/static/index.html
+msgid "Up to 10 places — remove one to add another"
+msgstr "Hadi maeneo 10 — ondoa moja ili kuongeza jingine"
+
 #: priv/static/app.js
 msgid "Update available — tap to reload"
 msgstr "Sasisho linapatikana — gusa ili upakie upya"
-
-#: priv/static/index.html
-msgid "Use current location"
-msgstr "Tumia mahali ulipo sasa"
 
 #: priv/static/app.js
 msgid "Use here"
@@ -1066,6 +1142,14 @@ msgstr "Nyeupe"
 msgctxt "car color, describing a car"
 msgid "White"
 msgstr "nyeupe"
+
+#: priv/static/index.html
+msgid "Without an address, this place can only be a pickup."
+msgstr "Bila anwani, mahali hapa panaweza kuwa mahali pa kuchukuliwa tu."
+
+#: priv/static/app.js
+msgid "Work"
+msgstr "Kazini"
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -1114,8 +1198,8 @@ msgid "You'll be able to see and message each other again."
 msgstr "Mtaweza kuonana na kutumiana ujumbe tena."
 
 #: priv/static/index.html
-msgid "You'll be taken off the map, and your chats and trips on this phone will be removed."
-msgstr "Utaondolewa kwenye ramani, na mazungumzo na safari zako kwenye simu hii zitafutwa."
+msgid "You'll be taken off the map, and your chats, trips, saved places and phone number on this phone will be removed."
+msgstr "Utaondolewa kwenye ramani, na mazungumzo, safari, maeneo yaliyohifadhiwa na namba yako ya simu kwenye simu hii vitafutwa."
 
 #: priv/static/rehydrate.js
 msgid "You're no longer online — tap GO ONLINE to drive again"
@@ -1175,7 +1259,7 @@ msgstr "Abiria wako"
 
 #: priv/static/rehydrate.js
 msgid "Your ✋ ended — tap ✋ again if you still need a ride"
-msgstr "✋ yako imeisha — gusa ✋ tena kama bado unahitaji usafiri"
+msgstr "✋ yako imeisha — gusa ✋ tena kama bado unahitaji safari"
 
 #: priv/static/app.js
 msgid "Zoom in to see who's around"
@@ -1249,7 +1333,11 @@ msgstr "chapa"
 msgid "model"
 msgstr "modeli"
 
-#: priv/static/distance.js
+#: priv/static/app.js
+msgid "near the pickup"
+msgstr "karibu na mahali pa kuchukuliwa"
+
+#: priv/static/app.js, priv/static/distance.js
 msgid "nearby"
 msgstr "karibu"
 
@@ -1302,7 +1390,7 @@ msgstr "gusa aikoni iliyo kushoto mwa sehemu ya anwani ya wavuti (juu ya skrini)
 #: priv/static/sendfilter.js
 msgctxt "why location is needed"
 msgid "to ask for a ride"
-msgstr "ili uombe usafiri"
+msgstr "ili uombe safari"
 
 #: priv/static/sendfilter.js
 msgctxt "why location is needed"
@@ -1390,8 +1478,8 @@ msgstr[1] "Watu {count} hapa"
 #: priv/static/app.js
 msgid "{count} person needs a ride here"
 msgid_plural "{count} people need a ride here"
-msgstr[0] "Mtu {count} anahitaji usafiri hapa"
-msgstr[1] "Watu {count} wanahitaji usafiri hapa"
+msgstr[0] "Mtu {count} anahitaji safari hapa"
+msgstr[1] "Watu {count} wanahitaji safari hapa"
 
 #: priv/static/chatlist.js
 msgid "{count} too many"
@@ -1408,6 +1496,10 @@ msgstr[1] "{count} zaidi ya kikomo — fupisha ujumbe wako ili uutume"
 #: priv/static/distance.js
 msgid "{distance} away"
 msgstr "umbali wa {distance}"
+
+#: priv/static/app.js
+msgid "{distance} from the pickup"
+msgstr "umbali wa {distance} kutoka mahali pa kuchukuliwa"
 
 #: priv/static/car.js
 msgctxt "car description, no color"
@@ -1452,7 +1544,7 @@ msgstr "{name} haonekani — vuta karibu na utafute gari lake tena"
 
 #: priv/static/app.js
 msgid "{name} wants a ride"
-msgstr "{name} anataka usafiri"
+msgstr "{name} anataka safari"
 
 #: priv/static/app.js
 msgid "{name}'s gone offline — try another driver"
@@ -1520,19 +1612,19 @@ msgstr "⏳ Unatuma haraka mno — punguza kasi kidogo"
 
 #: priv/static/app.js
 msgid "✋ Looking for a ride…"
-msgstr "✋ Inatafuta usafiri…"
+msgstr "✋ Inatafuta safari…"
 
 #: priv/static/app.js
 msgid "✋ Nearby drivers can see you need a ride"
-msgstr "✋ Madereva walio karibu wanaona kwamba unahitaji usafiri"
+msgstr "✋ Madereva walio karibu wanaona kwamba unahitaji safari"
 
 #: priv/static/app.js
 msgid "✋ Nearby drivers can see you need a ride · nobody nearby yet"
-msgstr "✋ Madereva walio karibu wanaona kwamba unahitaji usafiri · bado hakuna mtu karibu"
+msgstr "✋ Madereva walio karibu wanaona kwamba unahitaji safari · bado hakuna mtu karibu"
 
 #: priv/static/app.js
 msgid "✋ Need a ride"
-msgstr "✋ Nahitaji usafiri"
+msgstr "✋ Nahitaji safari"
 
 #: priv/static/app.js
 msgid "✋ Ride"
@@ -1540,11 +1632,11 @@ msgstr "✋ Safiri"
 
 #: priv/static/app.js
 msgid "✋ Someone nearby needs a ride"
-msgstr "✋ Mtu aliye karibu anahitaji usafiri"
+msgstr "✋ Mtu aliye karibu anahitaji safari"
 
 #: priv/static/app.js
 msgid "✋ needs a ride"
-msgstr "✋ anahitaji usafiri"
+msgstr "✋ anahitaji safari"
 
 #: priv/static/distance.js
 msgid "🏁 About {distance} to the destination"
@@ -1552,7 +1644,7 @@ msgstr "🏁 Takriban {distance} hadi unakoenda"
 
 #: priv/static/app.js
 msgid "🏁 Move the map to put the pin where you're going"
-msgstr "🏁 Sogeza ramani ili pini iwe unakoenda"
+msgstr "🏁 Sogeza ramani ili alama iwe unakoenda"
 
 #: priv/static/app.js
 msgid "🏁 Pick on the map"
@@ -1564,7 +1656,7 @@ msgstr "🏁 Imechaguliwa kwenye ramani — badilisha"
 
 #: priv/static/app.js
 msgid "🏁 Set destination here"
-msgstr "🏁 Mwisho wa safari hapa"
+msgstr "🏁 Weka unakoenda hapa"
 
 #: priv/static/distance.js
 msgid "🏁 The destination is close by"
@@ -1598,6 +1690,10 @@ msgstr "📍 Mahali ulipo sasa — badilisha"
 msgid "📍 Finding your location…"
 msgstr "📍 Inatafuta mahali ulipo…"
 
+#: priv/static/app.js
+msgid "📍 Hood Ride can't get your location — allow it or turn it on, or tap 📍 and pick your pickup on the map"
+msgstr "📍 Hood Ride haiwezi kupata mahali ulipo — iruhusu au iwashe, au gusa 📍 na uchague mahali pa kuchukuliwa kwenye ramani"
+
 #: priv/static/sendfilter.js
 msgid "📍 Hood Ride can't get your location — {why}: {device}. Still not working? Allow Hood Ride: {steps}"
 msgstr "📍 Hood Ride haiwezi kupata mahali ulipo — {why}: {device}. Bado haifanyi kazi? Ruhusu Hood Ride: {steps}"
@@ -1623,8 +1719,16 @@ msgid "📍 Move pin"
 msgstr "📍 Hamisha alama"
 
 #: priv/static/app.js
+msgid "📍 Move the map to put the pin on this place"
+msgstr "📍 Sogeza ramani ili alama iwe kwenye eneo hili"
+
+#: priv/static/app.js
 msgid "📍 Move the map to put the pin on your pickup"
-msgstr "📍 Sogeza ramani ili pini iwe mahali pa kuchukuliwa"
+msgstr "📍 Sogeza ramani ili alama iwe mahali pa kuchukuliwa"
+
+#: priv/static/app.js
+msgid "📍 Picked on the map"
+msgstr "📍 Imechaguliwa kwenye ramani"
 
 #: priv/static/app.js
 msgid "📍 Picked on the map — change"
@@ -1632,7 +1736,7 @@ msgstr "📍 Imechaguliwa kwenye ramani — badilisha"
 
 #: priv/static/app.js
 msgid "📍 Pin it on the map"
-msgstr "📍 Chagua kwenye ramani"
+msgstr "📍 Weka alama kwenye ramani"
 
 #: priv/static/app.js
 msgid "📍 Pin removed — your driver will come to you"
@@ -1645,6 +1749,10 @@ msgstr "📍 Mahali palipowekwa alama · {when}"
 #: priv/static/app.js
 msgid "📍 Set pickup here"
 msgstr "📍 Kuchukuliwa hapa"
+
+#: priv/static/app.js
+msgid "📍 Set the pin here"
+msgstr "📍 Alama hapa"
 
 #: priv/static/locator.js
 msgid "📍 Share your location"
@@ -1668,7 +1776,7 @@ msgstr "📍 Mahali ulipo ni pa kukadiria tu. Ukiwa ndani, toka nje — au hakik
 
 #: priv/static/app.js
 msgid "📩 requested a ride"
-msgstr "📩 ameomba usafiri"
+msgstr "📩 ameomba safari"
 
 #: priv/static/app.js
 msgid "🟢 You're online"

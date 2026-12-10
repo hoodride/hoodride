@@ -33,6 +33,15 @@ test("Arabic-Indic and Persian digits, and the Arabic decimal mark", () => {
   assert.equal(F.parseAmount("۷,۵"), 7.5);
 });
 
+// (round SN review) a Japanese, Chinese or Korean input method on a
+// computer can type full-width digits and marks: "１０", "７．５０", "７，５"
+test("full-width digits, decimal point and comma", () => {
+  assert.equal(F.parseAmount("１０"), 10);
+  assert.equal(F.parseAmount("７．５０"), 7.5);
+  assert.equal(F.parseAmount("７，５"), 7.5);
+  assert.equal(F.parseAmount("１，０００"), false);
+});
+
 test("how it reads: the reader's way; 0 or none: free", () => {
   assert.equal(F.amountText(10, "en-US", "USD", "Free ride"), "$10.00");
   assert.equal(F.amountText(0, "en-US", "USD", "Free ride"), "Free ride");
@@ -53,4 +62,15 @@ test("Bengali and Devanagari digits: an amount", () => {
   assert.equal(F.parseAmount("१०"), 10);
   assert.equal(F.parseAmount("७,५०"), 7.5);
   assert.equal(F.parseAmount("০"), 0);
+});
+
+// (2026-12-08, owner's next batch) the other scripts a phone's keyboard in
+// our languages may type digits in: Gujarati, Gurmukhi (Punjabi), Odia,
+// Tamil, Telugu, Kannada, Malayalam, Thai — "10" in each
+test("Gujarati, Gurmukhi, Odia, Tamil, Telugu, Kannada, Malayalam and Thai digits: an amount", () => {
+  for (const zero of [0x0ae6, 0x0a66, 0x0b66, 0x0be6, 0x0c66, 0x0ce6, 0x0d66, 0x0e50]) {
+    const d = (n) => String.fromCodePoint(zero + n);
+    assert.equal(F.parseAmount(d(1) + d(0)), 10, zero.toString(16));
+    assert.equal(F.parseAmount(d(7) + "." + d(5) + d(0)), 7.5, zero.toString(16));
+  }
 });

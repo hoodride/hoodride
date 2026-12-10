@@ -29,9 +29,13 @@ msgstr "{name}さんの乗車を承諾中…"
 msgid "Accepting…"
 msgstr "承諾しています…"
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Add"
 msgstr "追加"
+
+#: priv/static/app.js, priv/static/index.html
+msgid "Add a place"
+msgstr "場所を追加"
 
 #: priv/static/app.js
 msgid "Add at least one"
@@ -49,6 +53,10 @@ msgstr "車を追加"
 msgid "Add your phone number?"
 msgstr "電話番号を登録しますか？"
 
+#: priv/static/index.html
+msgid "Address"
+msgstr "住所"
+
 #: priv/static/app.js
 msgid "Address (needed)"
 msgstr "住所（必須）"
@@ -56,6 +64,10 @@ msgstr "住所（必須）"
 #: priv/static/app.js
 msgid "Address (optional)"
 msgstr "住所（任意）"
+
+#: priv/static/app.js
+msgid "Address: too long — at most {n}"
+msgstr "住所：長すぎます — 最大 {n}"
 
 #: priv/static/app.js
 msgid "Already added"
@@ -85,11 +97,11 @@ msgstr "初めてナビを使うときに確認"
 msgid "At least {min} characters"
 msgstr "{min}文字以上"
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Back"
 msgstr "戻る"
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Back to the request"
 msgstr "リクエストに戻る"
 
@@ -164,6 +176,22 @@ msgstr "Hood Ride に接続できません。再試行しています…"
 #: priv/static/app.js
 msgid "Can't reach Hood Ride — try again"
 msgstr "Hood Ride に接続できません。もう一度お試しください"
+
+#: priv/static/app.js
+msgid "Can't remove it on this phone"
+msgstr "このスマホからは削除できません"
+
+#: priv/static/app.js
+msgid "Can't save changes on this phone"
+msgstr "このスマホには変更を保存できません"
+
+#: priv/static/app.js
+msgid "Can't save more on this phone"
+msgstr "このスマホにはこれ以上保存できません"
+
+#: priv/static/app.js
+msgid "Can't save on this phone"
+msgstr "このスマホには保存できません"
 
 #: priv/static/index.html
 msgid "Cancel"
@@ -407,6 +435,10 @@ msgid "Destination"
 msgstr "行き先"
 
 #: priv/static/app.js
+msgid "Destination: too long — at most {n}"
+msgstr "行き先：長すぎます — 最大 {n}"
+
+#: priv/static/app.js
 msgid "Draft"
 msgstr "下書き"
 
@@ -421,6 +453,10 @@ msgstr "ドライバー"
 #: priv/static/app.js
 msgid "Driver can't take this one — try another"
 msgstr "このドライバーは対応できません。別のドライバーをお試しください"
+
+#: priv/static/app.js
+msgid "Edit"
+msgstr "編集"
 
 #: priv/static/app.js, priv/static/index.html
 msgid "End chat"
@@ -457,6 +493,10 @@ msgstr "オフラインにする"
 #: priv/static/app.js, priv/static/index.html
 msgid "GO ONLINE"
 msgstr "オンラインにする"
+
+#: priv/static/app.js
+msgid "Give it a name"
+msgstr "名前を付けてください"
 
 #: priv/static/app.js
 msgid "Give this driver a minute before asking again"
@@ -501,6 +541,10 @@ msgid "Green"
 msgstr "緑"
 
 #: priv/static/app.js
+msgid "Home"
+msgstr "自宅"
+
+#: priv/static/app.js
 msgid "Hood Ride is busy — trying again…"
 msgstr "Hood Ride が混み合っています。再試行しています…"
 
@@ -529,10 +573,14 @@ msgid "I'm here"
 msgstr "着きました"
 
 #: priv/static/app.js
+msgid "In the demo: on this page only"
+msgstr "デモでは：このページ内だけ"
+
+#: priv/static/app.js
 msgid "Just the name — share links, handles and numbers in chat"
 msgstr "名前だけにしてください。リンク・ユーザー名・番号はチャットで伝えましょう"
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Kept on this phone until you sign out"
 msgstr "ログアウトするまでこのスマホに保存されます"
 
@@ -617,6 +665,10 @@ msgid "My phone number"
 msgstr "自分の電話番号"
 
 #: priv/static/index.html
+msgid "Name"
+msgstr "名前"
+
+#: priv/static/index.html
 msgid "Navigate"
 msgstr "ナビ"
 
@@ -626,7 +678,7 @@ msgstr "ナビアプリ"
 
 #: priv/static/index.html
 msgid "Need a ride"
-msgstr "乗せてほしい"
+msgstr "乗車希望"
 
 #: priv/static/app.js
 msgid "Neighbor"
@@ -634,9 +686,9 @@ msgstr "ご近所さん"
 
 #: priv/static/index.html
 msgid "Neighbors giving neighbors rides. See cars and people who need a ride nearby, message each other, and ride together."
-msgstr "ご近所どうしで送り合う相乗りアプリ。近くの車や乗せてほしい人を地図で見て、メッセージを送り合い、一緒に移動しましょう。"
+msgstr "ご近所どうしで送り合う相乗りアプリ。近くの車や乗車希望の人を地図で見て、メッセージを送り合い、一緒に移動しましょう。"
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Never shown on your card. Kept on this phone until you sign out."
 msgstr "カードには表示されません。ログアウトするまでこのスマホに保存されます。"
 
@@ -651,6 +703,10 @@ msgstr "言語が見つかりません"
 #: priv/static/app.js
 msgid "No phone number"
 msgstr "電話番号なし"
+
+#: priv/static/app.js
+msgid "No places yet"
+msgstr "まだ場所はありません"
 
 #: priv/static/app.js
 msgid "No ride requests waiting"
@@ -675,6 +731,10 @@ msgstr "利用できません"
 #: priv/static/index.html
 msgid "Note (optional)"
 msgstr "メモ（任意）"
+
+#: priv/static/app.js
+msgid "Note: too long — at most {n}"
+msgstr "メモ：長すぎます — 最大 {n}"
 
 #: priv/static/index.html
 msgid "Open directions in"
@@ -723,6 +783,10 @@ msgstr "{name}さんを迎えに行っています · {seen} · 🧭 をタッ�
 msgid "Pickup"
 msgstr "乗車場所"
 
+#: priv/static/app.js
+msgid "Pickup: too long — at most {n}"
+msgstr "乗車場所：長すぎます — 最大 {n}"
+
 #: priv/static/index.html
 msgid "Please read and agree to our {terms} and {privacy}."
 msgstr "{terms}と{privacy}を読んで同意してください。"
@@ -762,6 +826,10 @@ msgstr "赤"
 #: priv/static/index.html
 msgid "Refresh from Google"
 msgstr "Google から更新"
+
+#: priv/static/index.html
+msgid "Remove"
+msgstr "削除"
 
 #: priv/static/index.html
 msgid "Remove my number"
@@ -862,6 +930,14 @@ msgstr "保存"
 #: priv/static/app.js
 msgid "Save & go online"
 msgstr "保存してオンラインにする"
+
+#: priv/static/app.js, priv/static/index.html
+msgid "Saved on this phone until you sign out"
+msgstr "ログアウトするまでこのスマホに保存されます"
+
+#: priv/static/index.html
+msgid "Saved places"
+msgstr "保存した場所"
 
 #: priv/static/index.html
 msgid "Scan this with your phone's camera to open it."
@@ -997,10 +1073,6 @@ msgstr "この操作は元に戻せません。アカウントが削除され、
 msgid "This page doesn't exist."
 msgstr "このページは存在しません。"
 
-#: priv/static/app.js
-msgid "Too long — at most {n}"
-msgstr "長すぎます — 最大 {n}"
-
 #: priv/static/app.js, priv/static/chatlist.js
 msgid "Too long — shorten your message to send"
 msgstr "メッセージが長すぎます。メッセージを短くしてから送信してください"
@@ -1020,6 +1092,10 @@ msgstr "乗車履歴"
 #: lib/hoodride_web/controllers/page_controller.ex, priv/static/app.js
 msgid "Try again"
 msgstr "もう一度試す"
+
+#: priv/static/app.js
+msgid "Type an address or pin it on the map"
+msgstr "住所を入力するか、地図でピンを置いてください"
 
 #: priv/static/index.html
 msgid "Type one, then tap + Add"
@@ -1045,13 +1121,13 @@ msgstr "ブロック解除"
 msgid "Unblock {name}?"
 msgstr "{name}さんのブロックを解除しますか？"
 
+#: priv/static/app.js, priv/static/index.html
+msgid "Up to 10 places — remove one to add another"
+msgstr "場所は最大10か所 — 追加するには1つ削除してください"
+
 #: priv/static/app.js
 msgid "Update available — tap to reload"
 msgstr "アップデートがあります。タップして再読み込み"
-
-#: priv/static/index.html
-msgid "Use current location"
-msgstr "現在地を使う"
 
 #: priv/static/app.js
 msgid "Use here"
@@ -1066,6 +1142,14 @@ msgstr "白"
 msgctxt "car color, describing a car"
 msgid "White"
 msgstr "白"
+
+#: priv/static/index.html
+msgid "Without an address, this place can only be a pickup."
+msgstr "住所がないと、この場所は乗車場所としてだけ使えます。"
+
+#: priv/static/app.js
+msgid "Work"
+msgstr "職場"
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -1107,15 +1191,15 @@ msgstr "乗車 · {when}"
 
 #: priv/static/app.js
 msgid "You won't see each other, and your chat and any ride will end."
-msgstr "お互いに見えなくなり、チャットと進行中の相乗りは終了します。"
+msgstr "お互いに見えなくなり、チャットと進行中の乗車は終了します。"
 
 #: priv/static/app.js
 msgid "You'll be able to see and message each other again."
 msgstr "再びお互いが見え、メッセージを送り合えるようになります。"
 
 #: priv/static/index.html
-msgid "You'll be taken off the map, and your chats and trips on this phone will be removed."
-msgstr "地図から外れ、このスマホ上のチャットと乗車履歴は削除されます。"
+msgid "You'll be taken off the map, and your chats, trips, saved places and phone number on this phone will be removed."
+msgstr "地図から表示が消え、このスマホ上のチャット、乗車履歴、保存した場所、電話番号は削除されます。"
 
 #: priv/static/rehydrate.js
 msgid "You're no longer online — tap GO ONLINE to drive again"
@@ -1249,7 +1333,11 @@ msgstr "メーカー"
 msgid "model"
 msgstr "車種"
 
-#: priv/static/distance.js
+#: priv/static/app.js
+msgid "near the pickup"
+msgstr "乗車場所の近く"
+
+#: priv/static/app.js, priv/static/distance.js
 msgid "nearby"
 msgstr "近く"
 
@@ -1386,7 +1474,7 @@ msgstr[0] "ここに{count}人"
 #: priv/static/app.js
 msgid "{count} person needs a ride here"
 msgid_plural "{count} people need a ride here"
-msgstr[0] "ここで{count}人が乗せてほしいと待っています"
+msgstr[0] "ここで{count}人が乗車を希望しています"
 
 #: priv/static/chatlist.js
 msgid "{count} too many"
@@ -1401,6 +1489,10 @@ msgstr[0] "{count}オーバーです。メッセージを短くしてから送�
 #: priv/static/distance.js
 msgid "{distance} away"
 msgstr "{distance}先"
+
+#: priv/static/app.js
+msgid "{distance} from the pickup"
+msgstr "乗車場所まで{distance}"
 
 #: priv/static/car.js
 msgctxt "car description, no color"
@@ -1513,7 +1605,7 @@ msgstr "⏳ 送信が速すぎます。少し待ってください"
 
 #: priv/static/app.js
 msgid "✋ Looking for a ride…"
-msgstr "✋ 乗せてくれる車を探しています…"
+msgstr "✋ 乗車できる車を探しています…"
 
 #: priv/static/app.js
 msgid "✋ Nearby drivers can see you need a ride"
@@ -1525,7 +1617,7 @@ msgstr "✋ 近くのドライバーに、あなたが乗車を希望してい�
 
 #: priv/static/app.js
 msgid "✋ Need a ride"
-msgstr "✋ 乗せてほしい"
+msgstr "✋ 乗車希望"
 
 #: priv/static/app.js
 msgid "✋ Ride"
@@ -1533,11 +1625,11 @@ msgstr "✋ 乗る"
 
 #: priv/static/app.js
 msgid "✋ Someone nearby needs a ride"
-msgstr "✋ 近くに乗せてほしい人がいます"
+msgstr "✋ 近くに乗車希望の人がいます"
 
 #: priv/static/app.js
 msgid "✋ needs a ride"
-msgstr "✋ 乗せてほしい"
+msgstr "✋ 乗車希望"
 
 #: priv/static/distance.js
 msgid "🏁 About {distance} to the destination"
@@ -1591,6 +1683,10 @@ msgstr "📍 現在地 — 変更"
 msgid "📍 Finding your location…"
 msgstr "📍 現在地を探しています…"
 
+#: priv/static/app.js
+msgid "📍 Hood Ride can't get your location — allow it or turn it on, or tap 📍 and pick your pickup on the map"
+msgstr "📍 Hood Ride が位置情報を取得できません — 許可するかオンにするか、📍 をタップして地図で乗車場所を選んでください"
+
 #: priv/static/sendfilter.js
 msgid "📍 Hood Ride can't get your location — {why}: {device}. Still not working? Allow Hood Ride: {steps}"
 msgstr "📍 Hood Ride が位置情報を取得できません。{why}、{device}。それでもうまくいかない場合は、Hood Ride を許可してください：{steps}"
@@ -1616,8 +1712,16 @@ msgid "📍 Move pin"
 msgstr "📍 ピンを移動"
 
 #: priv/static/app.js
+msgid "📍 Move the map to put the pin on this place"
+msgstr "📍 地図を動かしてピンをこの場所に合わせてください"
+
+#: priv/static/app.js
 msgid "📍 Move the map to put the pin on your pickup"
 msgstr "📍 地図を動かしてピンを乗車場所に合わせてください"
+
+#: priv/static/app.js
+msgid "📍 Picked on the map"
+msgstr "📍 地図で選択済み"
 
 #: priv/static/app.js
 msgid "📍 Picked on the map — change"
@@ -1638,6 +1742,10 @@ msgstr "📍 ピンした場所 · {when}"
 #: priv/static/app.js
 msgid "📍 Set pickup here"
 msgstr "📍 乗車場所をここに"
+
+#: priv/static/app.js
+msgid "📍 Set the pin here"
+msgstr "📍 ピンをここに"
 
 #: priv/static/locator.js
 msgid "📍 Share your location"

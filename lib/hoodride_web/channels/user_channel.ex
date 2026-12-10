@@ -408,8 +408,13 @@ defmodule HoodrideWeb.UserChannel do
       Hoodride.Rides.partners?(me, peer_id) ->
         {:reply, {:error, %{reason: "in_ride"}}, socket}
 
-      Hoodride.Chat.end_chat(me, peer_id) == :ok ->
-        {:reply, :ok, socket}
+      Hoodride.Chat.exists?(me, peer_id) ->
+        # (a request between them ends with it — owner, 2026-12-08 —
+        # FIRST, as a block's: its "(request withdrawn)" line after the
+        # chat's end brought the chat back on the driver's phone: round DA.
+        # And first so no Accept can take it after: rounds SL/SM)
+        Hoodride.Requests.end_with_chat(me, peer_id)
+        end_chat_settled(me, peer_id, socket)
 
       true ->
         {:reply, {:error, %{reason: "none"}}, socket}
@@ -469,6 +474,31 @@ defmodule HoodrideWeb.UserChannel do
   # malformed payloads get an error reply, never a channel crash
   defp event(_event, _payload, socket) do
     {:reply, {:error, %{reason: "bad_request"}}, socket}
+  end
+
+  # An Accept that took the request BEFORE it was ended above may be
+  # starting the ride now (rounds SL/SM review: the new ride's chat was
+  # deleted, or "ended" said and then the ride came): looked at once it's
+  # done — a ride: not ended; still at work after the wait: not ended
+  # either, the app says "Couldn't end the chat"
+  defp end_chat_settled(me, peer_id, socket) do
+    cond do
+      not Hoodride.Requests.accepts_settled?(me, peer_id) ->
+        {:reply, {:error, %{reason: "busy"}}, socket}
+
+      Hoodride.Rides.partners?(me, peer_id) ->
+        {:reply, {:error, %{reason: "in_ride"}}, socket}
+
+      true ->
+        # (an Accept that took the request and couldn't start the ride put
+        # it back meanwhile: ended now too — never a request left without
+        # its chat: round SN review)
+        Hoodride.Requests.end_with_chat(me, peer_id)
+
+        if Hoodride.Chat.end_chat(me, peer_id) == :ok,
+          do: {:reply, :ok, socket},
+          else: {:reply, {:error, %{reason: "none"}}, socket}
+    end
   end
 
   defp sees_details(nil, _driver_id), do: :ok

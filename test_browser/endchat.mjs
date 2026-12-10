@@ -46,6 +46,30 @@ await journey("endchat: tap twice to end — gone for both, the other told; 10 c
   check(await rita.eval(hasChatWith(danId)), "one tap after reopening ends nothing");
   await rita.waitFor(`${endText} === "End chat"`, "back to End chat after 3 s", 6000);
 
+  // (round SO review) the server says "in_ride" — an Accept won the race,
+  // the ride is starting: no "try again" (it can't work; the ride arrives).
+  // The answer stubbed: two people at the instant of an Accept
+  step("End chat answered 'in_ride': no 'try again' — the ride is coming");
+  await rita.eval(`(() => {
+    window.__realPush = userChannel.push.bind(userChannel);
+    window.__banners = [];
+    const b = document.getElementById("banner");
+    window.__bannerWatch = new MutationObserver(() => b.textContent && window.__banners.push(b.textContent));
+    window.__bannerWatch.observe(b, { childList: true, characterData: true, subtree: true });
+    userChannel.push = (event, payload) => {
+      if (event !== "end_chat") return window.__realPush(event, payload);
+      window.__endHit = true;
+      const fake = { receive: (status, cb) => { if (status === "error") setTimeout(() => cb({ reason: "in_ride" }), 0); return fake; } };
+      return fake;
+    };
+    return true;
+  })()`);
+  await rita.click("chat-end");
+  await rita.click("chat-end");
+  await new Promise((r) => setTimeout(r, 300));
+  const inRide = await rita.eval(`(() => { userChannel.push = window.__realPush; window.__bannerWatch.disconnect(); return { hit: window.__endHit === true, banners: window.__banners, chat: ${hasChatWith(danId)}, end: document.getElementById("chat-end").textContent }; })()`);
+  check(inRide.hit && !inRide.banners.some((t) => t.includes("Couldn't end the chat")) && inRide.chat && inRide.end === "End chat", "'in_ride': nothing said, the chat kept, End chat not left armed", inRide);
+
   step("two taps: gone for both — Dan told 'BT-Rita ended the chat'; Rita told nothing");
   await rita.click("chat-end");
   await rita.click("chat-end");

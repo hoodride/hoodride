@@ -54,6 +54,7 @@ function phone({ perm = "prompt", mode = "rider", platform = "android", appleLoc
     hideShare: () => log.push(["hideShare"]),
     reload: () => log.push(["reload"]),
     typing: () => st.typing,
+    tapAnswered: () => log.push(["tapAnswered"]),
   };
   const loc = create({
     geolocation,
@@ -539,6 +540,45 @@ test("◎ with a live watch reuses it; ◎ when blocked says so", () => {
   q.loc.tapLocate();
   q.lookups[0].err({ code: 1 });
   assert.match(q.did("message")[0][1], /can't get your location.*show where you are/);
+});
+
+// (round SJ review) a ◎ tap's answer is said even while a request waits
+// (the app's rule) — so the app is told when the tap is OVER: answered at
+// once from the live watch, or its own lookup ended (refused, off, timed
+// out) — after any message it said, never before
+test("◎: the app told when the tap is over — at once, or when its lookup ends", async () => {
+  const p = phone({ mode: "driver" });
+  p.loc.tapOnline();
+  p.fix(10);
+  p.loc.tapLocate();
+  assert.equal(p.did("tapAnswered").length, 1, "answered at once from the live watch");
+  const q = phone();
+  q.loc.tapLocate();
+  assert.equal(q.did("tapAnswered").length, 0, "its lookup still out");
+  q.lookups[0].err({ code: 3 });
+  await flush();
+  assert.equal(q.did("tapAnswered").length, 1, "timed out, nothing said: over");
+  const r = phone();
+  r.loc.tapLocate();
+  r.lookups[0].err({ code: 1 });
+  await flush();
+  const order = r.log.map((x) => x[0]).filter((k) => k === "message" || k === "tapAnswered");
+  assert.deepEqual(order, ["message", "tapAnswered"], "refused: said, then over");
+});
+
+// (round SK review) the quiet look at the app's opening is not her tap: its
+// end leaves a ◎ tap made meanwhile still waiting for its own answer
+test("◎: the quiet look at opening doesn't end a tap made meanwhile", async () => {
+  const p = phone({ perm: "granted" });
+  await p.loc.start();
+  p.loc.tapLocate();
+  assert.equal(p.lookups.length, 2, "the opening's look, then the tap's");
+  p.lookups[0].err({ code: 3 });
+  await flush();
+  assert.equal(p.did("tapAnswered").length, 0, "the opening's look ended: the tap still out");
+  p.lookups[1].err({ code: 3 });
+  await flush();
+  assert.equal(p.did("tapAnswered").length, 1, "the tap's own look ended: over");
 });
 
 test("location off (2) on a plain ◎ lookup that's already centred: no nagging", () => {

@@ -221,7 +221,13 @@
     // finds location already allowed)
     function locateOnce(ctx, { quiet = false } = {}) {
       if (!geolocation) return;
-      if (s.watchId !== null && s.best) return; // the live watch already knows
+      // the live watch already knows — a ◎ tap answered at once: over
+      // (round SJ review: the app holds "blocked / off" while a request
+      // waits unless it answers a tap still out)
+      if (s.watchId !== null && s.best) {
+        if (ctx === "locate" && !quiet && app.tapAnswered) app.tapAnswered();
+        return;
+      }
       s.askedAt = s.askedAt || now();
       geolocation.getCurrentPosition(
         (fix) => {
@@ -242,6 +248,11 @@
           // 2026-11-10). (The live watch timing out meanwhile — every 15 s
           // indoors — is not this tap failing: it keeps waiting.)
           if (ctx === "locate" && (e.code === 1 || e.code === 2 || e.code === 3)) s.wantsCentre = false;
+          // (…and the app told the tap is over — after any message it said:
+          // app.message is queued, so this goes after it: round SJ review)
+          // (the quiet look at the app's opening is no tap: its end leaves a
+          // tap made meanwhile waiting for its own — round SK review)
+          if (ctx === "locate" && !quiet && app.tapAnswered) queueMicrotask(() => app.tapAnswered());
         },
         { enableHighAccuracy: ctx !== "locate", maximumAge: 60000, timeout: 15000 }
       );

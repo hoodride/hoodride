@@ -83,8 +83,26 @@ defmodule HoodrideWeb.SignedOutWiringTest do
 
     assert f =~ "if (!why) return false;"
     # (the payment form too — 2026-12-02: its tags were lost)
-    assert f =~
-             ~s[if (why === "terms" && (carSheetOpen() || paySheetOpen() || phoneSheetOpen())) reloadAfterCarForm = true;]
+    assert f =~ ~s[if (why === "terms" && termsReloadHeld()) reloadAfterCarForm = true;]
+
+    # (what holds it: the car, payment and phone forms, a saved place being
+    # typed or pinned — rounds AJ2/SB/SD)
+    [h] =
+      Regex.run(
+        ~r/function termsReloadHeld\(\) \{.*?
+\}
+/s,
+        @app
+      )
+
+    for part <- [
+          "carSheetOpen()",
+          "paySheetOpen()",
+          "phoneSheetOpen()",
+          "placeSheetOpen()",
+          ~s[state.pickArmed === "place"]
+        ],
+        do: assert(h =~ part, part)
 
     assert f =~ ~s[else if (why === "terms") reloadKeepingTrip();]
     assert f =~ ~s[else location.reload();]
@@ -92,8 +110,18 @@ defmodule HoodrideWeb.SignedOutWiringTest do
     # (her trip crosses a Terms reload — never a signed-out one — and the
     # car/payment form's held one: one helper, rounds AI4/AJ2, 2026-12-06;
     # test_browser/requestformupdate.mjs)
-    # (car, payment and phone forms — the phone form too: round AJ2)
-    assert length(String.split(@app, "if (reloadAfterCarForm) reloadKeepingTrip();")) - 1 == 3
+    # (car, payment and phone forms — the phone form too: round AJ2 — each
+    # asking again as it closes: a place's pin may still be picked, round SD;
+    # and the Drive switch, done and saved first: round SE; and a re-read
+    # that made her a driver: round SF)
+    assert length(
+             String.split(
+               @app,
+               "if (reloadAfterCarForm && !termsReloadHeld()) reloadKeepingTrip();"
+             )
+           ) - 1 == 5
+
+    refute @app =~ "if (reloadAfterCarForm) reloadKeepingTrip();"
     refute @app =~ "if (reloadAfterCarForm) location.reload();"
 
     [o] =
@@ -114,7 +142,7 @@ defmodule HoodrideWeb.SignedOutWiringTest do
         @app
       )
 
-    assert c =~ "if (reloadAfterCarForm) reloadKeepingTrip();"
+    assert c =~ "if (reloadAfterCarForm && !termsReloadHeld()) reloadKeepingTrip();"
     # every refusal goes through it: no reload straight off ownRefusal
     refute @app =~ "(await ownRefusal(res))) return location.reload()"
     refute @app =~ "if (await ownRefusal(res)) return location.reload()"

@@ -35,7 +35,8 @@ defmodule HoodrideWeb.AppPeerHoldersTest do
     "demoTrips" =>
       "the demo's pretend trips: copied text (tripFields), no person object — and the demo's people are never in realPeersById",
     "gotWaiting" => "message ids to confirm (\"got\"), by the person's id — no person held",
-    "reqDraft" => "her request form as last typed (one, whoever she asks) — no person held"
+    "reqDraft" => "her request form as last typed (one, whoever she asks) — no person held",
+    "placeDraft" => "a saved place being edited: its own words and pin — no person held"
   }
 
   defp in_use_body do
