@@ -523,6 +523,12 @@ function page(cdp, sessionId, name, browserContextId) {
       // (under /api/: the service worker steps aside there — sw.js)
       const PROBE = "/api/__hold_probe";
       let probeCaught = false;
+      // (the probe's own network life when it isn't caught — sent at all?
+      // answered by the server? — says which: the page stuck, or the
+      // interception not live; 4th sighting, 2026-12-09, only knew "not
+      // caught" — 2026-12-10)
+      const probeNet = { sent: 0, answered: [], failed: 0 };
+      const probeIds = new Set();
       await send("Network.enable");
       await send("Fetch.enable", {
         patterns: [].concat(urlPatterns).map((urlPattern) => ({ urlPattern, requestStage: "Response" })).concat([{ urlPattern: `*${PROBE}*`, requestStage: "Request" }]),
@@ -553,6 +559,16 @@ function page(cdp, sessionId, name, browserContextId) {
           return;
         }
         const id = msg.params && msg.params.requestId;
+        if (msg.method === "Network.requestWillBeSent" && msg.params.request.url.includes(PROBE)) {
+          probeNet.sent++;
+          probeIds.add(id);
+          return;
+        }
+        if (probeIds.has(id)) {
+          if (msg.method === "Network.responseReceived") probeNet.answered.push(msg.params.response.status);
+          else if (msg.method === "Network.loadingFailed") probeNet.failed++;
+          return;
+        }
         if (msg.method === "Network.requestWillBeSent" && globs.some((g) => g.test(msg.params.request.url)))
           seen.set(id, { url: msg.params.request.url, sent: Date.now() - t0, from: msg.params.initiator && msg.params.initiator.type });
         else if (msg.method === "Network.responseReceived" && seen.has(id))
@@ -571,11 +587,12 @@ function page(cdp, sessionId, name, browserContextId) {
         const tryUntil = Date.now() + 500;
         while (!probeCaught && Date.now() < tryUntil) await new Promise((r) => setTimeout(r, 20));
       }
-      const probeNote = probeCaught ? [] : [{ probe: "not caught in 15 s — interception may not have been live" }];
+      // (read when the trace is printed: what came of the probes by then)
+      const probeNote = () => (probeCaught ? [] : [{ probe: "not caught in 15 s — interception may not have been live", probeNet }]);
       return {
         count: (part = "") => paused.filter((r) => r.url.includes(part)).length,
         // (ms since the hold began: sent, answered, held, finished, failed)
-        trace: () => [...probeNote, ...seen.values()],
+        trace: () => [...probeNote(), ...seen.values()],
         // until `n` answers are held (or `ms` pass) → how many are. A
         // request is held when its ANSWER comes: the test server's one
         // database connection can keep it waiting its turn ~10 s or more

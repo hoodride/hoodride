@@ -705,7 +705,10 @@ defmodule Hoodride.BlocksTest do
     forget_memory()
     :ok = Blocks.preload(ann.id)
     assert [{_, <<>>}] = :ets.lookup(:block_loaded, ann.id), "her own list: empty"
-    assert :ets.info(:block_loaded, :size) == 1, "nobody else's in memory"
+    # (none of THEIR lists — not the table's size: a map channel left by an
+    # earlier test may load its own person's list meanwhile, and did once
+    # in a full run — fullrun-mysteries 2026-12-05; proven 2026-12-10)
+    assert Enum.all?(ids, &(:ets.lookup(:block_loaded, &1) == [])), "none of theirs in memory"
 
     for id <- Enum.take_random(ids, 20) do
       assert Blocks.blocked?(ann.id, id)
@@ -739,7 +742,9 @@ defmodule Hoodride.BlocksTest do
 
     for i <- 1..1_000, do: refute(Blocks.blocked?(me.id, 9_000_000_000_000 + i))
 
-    assert :ets.info(:block_loaded, :size) == 1, "only my own list kept"
+    # (none of THEIRS — not the table's size: see above)
+    assert Enum.all?(1..1_000, &(:ets.lookup(:block_loaded, 9_000_000_000_000 + &1) == [])),
+           "none of the made-up ids' lists kept"
 
     # (…and a block BY someone not around still counts: read, not kept)
     other = user("ka-other")
