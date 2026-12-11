@@ -69,6 +69,10 @@ msgstr "Địa chỉ (không bắt buộc)"
 msgid "Address: too long — at most {n}"
 msgstr "Địa chỉ: quá dài — tối đa {n}"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Admin"
+msgstr "Quản trị"
+
 #: priv/static/app.js
 msgid "Already added"
 msgstr "Đã thêm rồi"
@@ -84,6 +88,10 @@ msgstr "Số tiền: một con số, như 10 hoặc 7,50"
 #: priv/static/app.js
 msgid "Amount: at most {max}"
 msgstr "Số tiền: tối đa {max}"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Amounts in ride requests and Trips are shown in it."
+msgstr "Số tiền trong yêu cầu chuyến đi và trong Chuyến đi được hiển thị bằng tiền tệ này."
 
 #: priv/static/app.js
 msgid "Ask {name} for a ride"
@@ -281,6 +289,10 @@ msgstr "Đóng cài đặt"
 msgid "Color"
 msgstr "Màu"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Confirm it's you with Google to open the admin panel."
+msgstr "Xác nhận với Google rằng đó là bạn để mở bảng quản trị viên."
+
 #: priv/static/index.html
 msgid "Connecting…"
 msgstr "Đang kết nối…"
@@ -405,6 +417,10 @@ msgstr "Không thể đăng xuất — hãy thử lại"
 msgid "Couldn't unblock — try again"
 msgstr "Không thể bỏ chặn — hãy thử lại"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Currency"
+msgstr "Tiền tệ"
+
 #: priv/static/app.js, priv/static/index.html
 msgctxt "the word typed to delete the account"
 msgid "DELETE"
@@ -437,6 +453,10 @@ msgstr "Điểm đến"
 #: priv/static/app.js
 msgid "Destination: too long — at most {n}"
 msgstr "Điểm đến: quá dài — tối đa {n}"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Download"
+msgstr "Tải xuống"
 
 #: priv/static/app.js
 msgid "Draft"
@@ -473,6 +493,10 @@ msgstr "Hãy kết thúc chuyến đi trước"
 #: priv/static/app.js
 msgid "End your ride first."
 msgstr "Hãy kết thúc chuyến đi trước."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Error log"
+msgstr "Nhật ký lỗi"
 
 #: priv/static/app.js
 msgid "Finish your current ride first"
@@ -515,6 +539,10 @@ msgstr "Vàng kim"
 msgctxt "car color, describing a car"
 msgid "Gold"
 msgstr "vàng kim"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Google came back with a different account — pick the account you're signed in with."
+msgstr "Google quay lại với một tài khoản khác — hãy chọn tài khoản bạn đang đăng nhập."
 
 #: priv/static/index.html
 msgid "Google can take a little while"
@@ -632,6 +660,10 @@ msgstr "Gặp ở đây"
 msgid "Meeting somewhere else? Pick it on the map so the driver goes there."
 msgstr "Gặp ở chỗ khác? Chọn trên bản đồ để tài xế đến đó."
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Memory, connections and what the server is doing, live."
+msgstr "Bộ nhớ, kết nối và việc máy chủ đang làm, trực tiếp."
+
 #: priv/static/index.html
 msgid "Message"
 msgstr "Tin nhắn"
@@ -720,6 +752,10 @@ msgstr "Chưa có chuyến đi nào"
 msgid "None yet"
 msgstr "Chưa có"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Not a currency code — pick one from the list."
+msgstr "Không phải mã tiền tệ — hãy chọn một mục trong danh sách."
+
 #: priv/static/app.js
 msgid "Not added"
 msgstr "Chưa thêm"
@@ -736,9 +772,17 @@ msgstr "Ghi chú (không bắt buộc)"
 msgid "Note: too long — at most {n}"
 msgstr "Ghi chú: quá dài — tối đa {n}"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Open Hood Ride"
+msgstr "Mở Hood Ride"
+
 #: priv/static/index.html
 msgid "Open directions in"
 msgstr "Mở chỉ đường bằng"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Open the dashboard"
+msgstr "Mở bảng điều khiển"
 
 #: priv/static/index.html
 msgid "Optional. When a ride starts, it's sent to the person you ride with, so they can call you if something's left behind. They keep it in their trips."
@@ -923,7 +967,7 @@ msgstr "Trung tâm thương mại ven sông"
 msgid "Safari Websites (or your browser's name, if you don't use Safari)"
 msgstr "Trang web Safari (hoặc tên trình duyệt của bạn, nếu bạn không dùng Safari)"
 
-#: priv/static/app.js, priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js, priv/static/index.html
 msgid "Save"
 msgstr "Lưu"
 
@@ -939,9 +983,17 @@ msgstr "Lưu trên điện thoại này đến khi bạn đăng xuất"
 msgid "Saved places"
 msgstr "Địa điểm đã lưu"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Saved."
+msgstr "Đã lưu."
+
 #: priv/static/index.html
 msgid "Scan this with your phone's camera to open it."
 msgstr "Quét mã này bằng camera điện thoại để mở."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Search"
+msgstr "Tìm kiếm"
 
 #: priv/static/index.html
 msgid "Search languages"
@@ -954,6 +1006,10 @@ msgstr "Gửi"
 #: priv/static/index.html
 msgid "Send request"
 msgstr "Gửi yêu cầu"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Server dashboard"
+msgstr "Bảng điều khiển máy chủ"
 
 #: priv/static/app.js
 msgid "Set where to pick you up — tap 📍 and pick it on the map"
@@ -983,13 +1039,33 @@ msgstr "Cài đặt › Quyền riêng tư & bảo mật › Dịch vụ định
 msgid "Show or hide the map's credits"
 msgstr "Hiện hoặc ẩn thông tin ghi công của bản đồ"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign in to Hood Ride first, then come back to this page."
+msgstr "Hãy đăng nhập vào Hood Ride trước, rồi quay lại trang này."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign in with Google"
+msgstr "Đăng nhập bằng Google"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign in with Google to become this install's admin."
+msgstr "Đăng nhập bằng Google để trở thành quản trị viên của bản cài đặt này."
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Sign out"
 msgstr "Đăng xuất"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign out of admin"
+msgstr "Đăng xuất khỏi quản trị"
+
 #: priv/static/index.html
 msgid "Sign out on all your devices?"
 msgstr "Đăng xuất trên tất cả thiết bị của bạn?"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign-in didn't work — try again."
+msgstr "Đăng nhập không thành công — hãy thử lại."
 
 #: lib/hoodride_web/controllers/auth_controller.ex
 msgid "Sign-in is busy right now — try again in a moment."
@@ -1061,6 +1137,14 @@ msgstr "Tài xế thấy số tiền trước khi nhận. Để trống nếu mu
 msgid "The driver sees this before accepting. Put addresses in Pickup and Destination."
 msgstr "Tài xế thấy nội dung này trước khi nhận. Ghi địa chỉ vào Điểm đón và Điểm đến."
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "This account isn't the admin."
+msgstr "Tài khoản này không phải là quản trị viên."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "This admin link didn't work — it was already used, replaced by a newer one, or more than {n} minutes old. Ask for a new one."
+msgstr "Liên kết quản trị này không dùng được — nó đã được dùng, đã bị thay bằng liên kết mới hơn, hoặc đã quá {n} phút. Hãy xin liên kết mới."
+
 #: priv/static/app.js
 msgid "This browser can't show the map — turn on hardware acceleration in its settings, or try another browser"
 msgstr "Trình duyệt này không hiển thị được bản đồ — hãy bật tăng tốc phần cứng trong phần cài đặt, hoặc thử trình duyệt khác"
@@ -1084,6 +1168,10 @@ msgstr "Quá dài — tối đa {max} ký tự"
 #: priv/static/app.js
 msgid "Too many marks stacked on one letter"
 msgstr "Quá nhiều dấu chồng trên một chữ"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Too many tries — wait a few minutes, then try again."
+msgstr "Thử quá nhiều lần — hãy đợi vài phút rồi thử lại."
 
 #: priv/static/index.html
 msgid "Trips"
@@ -1132,6 +1220,10 @@ msgstr "Đã có bản cập nhật — nhấn để tải lại"
 #: priv/static/app.js
 msgid "Use here"
 msgstr "Dùng ở đây"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Warnings and errors from the last few days, as a text file — to send to whoever fixes the app."
+msgstr "Cảnh báo và lỗi trong vài ngày qua, dưới dạng tệp văn bản — để gửi cho người sửa ứng dụng."
 
 #: priv/static/car.js
 msgctxt "car color"

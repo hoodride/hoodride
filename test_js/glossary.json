@@ -11,7 +11,9 @@
     "request": "\\brequest(s|ed)?\\b",
     "chat": "\\bchat(s)?\\b",
     "block": "\\bblock(ed|s)?\\b",
-    "location": "\\blocation\\b"
+    "location": "\\blocation\\b",
+    "admin": "\\badmin\\b",
+    "currency": "\\bcurrenc(y|ies)\\b"
   },
   "exact": {
     "place": [
@@ -86,6 +88,14 @@
         "work": {
           "stem": "ሥራ|ስራ",
           "word": "ሥራ"
+        },
+        "admin": {
+          "stem": "አስተዳዳሪ",
+          "word": "አስተዳዳሪ"
+        },
+        "currency": {
+          "stem": "ምንዛሬ",
+          "word": "ምንዛሬ"
         }
       },
       "exempt": [
@@ -212,6 +222,14 @@
         "work": {
           "stem": "عمل",
           "word": "العمل"
+        },
+        "admin": {
+          "stem": "مشرف",
+          "word": "المشرف"
+        },
+        "currency": {
+          "stem": "عملة",
+          "word": "العملة"
         }
       },
       "exempt": [
@@ -286,6 +304,14 @@
         "work": {
           "stem": "কর্মস্থল",
           "word": "কর্মস্থল"
+        },
+        "admin": {
+          "stem": "অ্যাডমিন",
+          "word": "অ্যাডমিন"
+        },
+        "currency": {
+          "stem": "মুদ্রা",
+          "word": "মুদ্রা"
         }
       },
       "exempt": [
@@ -360,6 +386,14 @@
         "work": {
           "stem": "feina",
           "word": "Feina"
+        },
+        "admin": {
+          "stem": "administra",
+          "word": "administrador"
+        },
+        "currency": {
+          "stem": "moneda",
+          "word": "moneda"
         }
       },
       "exempt": [
@@ -430,6 +464,14 @@
         "work": {
           "stem": "práce",
           "word": "Práce"
+        },
+        "admin": {
+          "stem": "správ",
+          "word": "správce"
+        },
+        "currency": {
+          "stem": "měn",
+          "word": "měna"
         }
       },
       "exempt": [
@@ -508,6 +550,14 @@
         "work": {
           "stem": "arbejde",
           "word": "Arbejde"
+        },
+        "admin": {
+          "stem": "administrator",
+          "word": "administrator"
+        },
+        "currency": {
+          "stem": "valuta",
+          "word": "valuta"
         }
       },
       "exempt": [
@@ -638,6 +688,14 @@
         "work": {
           "stem": "arbeit",
           "word": "Arbeit"
+        },
+        "admin": {
+          "stem": "admin",
+          "word": "Admin"
+        },
+        "currency": {
+          "stem": "währung",
+          "word": "Währung"
         }
       },
       "exempt": [
@@ -712,6 +770,14 @@
         "work": {
           "stem": "δουλει",
           "word": "Δουλειά"
+        },
+        "admin": {
+          "stem": "διαχειρ",
+          "word": "διαχειριστής"
+        },
+        "currency": {
+          "stem": "ν[οό]μ[ιί]σμ",
+          "word": "νόμισμα"
         }
       },
       "exempt": [
@@ -794,6 +860,14 @@
         "work": {
           "stem": "trabajo",
           "word": "Trabajo"
+        },
+        "admin": {
+          "stem": "administra",
+          "word": "administrador"
+        },
+        "currency": {
+          "stem": "moneda",
+          "word": "moneda"
         }
       },
       "exempt": [
@@ -872,6 +946,14 @@
         "work": {
           "stem": "محل کار",
           "word": "محل کار"
+        },
+        "admin": {
+          "stem": "مدیر",
+          "word": "مدیر"
+        },
+        "currency": {
+          "stem": "واحد پول",
+          "word": "واحد پول"
         }
       },
       "exempt": [
@@ -994,6 +1076,14 @@
         "work": {
           "stem": "työ",
           "word": "Työ"
+        },
+        "admin": {
+          "stem": "ylläpi",
+          "word": "ylläpitäjä"
+        },
+        "currency": {
+          "stem": "valuut",
+          "word": "valuutta"
         }
       },
       "exempt": [
@@ -1068,6 +1158,14 @@
         "work": {
           "stem": "trabaho",
           "word": "Trabaho"
+        },
+        "admin": {
+          "stem": "admin",
+          "word": "admin"
+        },
+        "currency": {
+          "stem": "salapi",
+          "word": "salapi"
         }
       },
       "exempt": [
@@ -1154,6 +1252,14 @@
         "work": {
           "stem": "travail",
           "word": "Travail"
+        },
+        "admin": {
+          "stem": "administra",
+          "word": "administrateur"
+        },
+        "currency": {
+          "stem": "devise",
+          "word": "devise"
         }
       },
       "exempt": [
@@ -1244,6 +1350,14 @@
         "work": {
           "stem": "ઓફિસ",
           "word": "ઓફિસ"
+        },
+        "admin": {
+          "stem": "એડમિન",
+          "word": "એડમિન"
+        },
+        "currency": {
+          "stem": "ચલણ",
+          "word": "ચલણ"
         }
       },
       "exempt": [
@@ -1350,6 +1464,14 @@
         "work": {
           "stem": "עבודה",
           "word": "עבודה"
+        },
+        "admin": {
+          "stem": "מנהל",
+          "word": "מנהל"
+        },
+        "currency": {
+          "stem": "מטבע",
+          "word": "מטבע"
         }
       },
       "exempt": [
@@ -1432,6 +1554,14 @@
         "work": {
           "stem": "ऑफ़?िस",
           "word": "ऑफ़िस"
+        },
+        "admin": {
+          "stem": "एडमिन",
+          "word": "एडमिन"
+        },
+        "currency": {
+          "stem": "मुद्रा",
+          "word": "मुद्रा"
         }
       },
       "exempt": [
@@ -1558,6 +1688,14 @@
         "work": {
           "stem": "chaw ua haujlwm",
           "word": "chaw ua haujlwm"
+        },
+        "admin": {
+          "stem": "tswj",
+          "word": "tus tswj"
+        },
+        "currency": {
+          "stem": "nyiaj",
+          "word": "nyiaj"
         }
       },
       "exempt": [
@@ -1684,6 +1822,14 @@
         "work": {
           "stem": "posao",
           "word": "posao"
+        },
+        "admin": {
+          "stem": "administrator",
+          "word": "administrator"
+        },
+        "currency": {
+          "stem": "valut",
+          "word": "valuta"
         }
       },
       "exempt": [
@@ -1794,6 +1940,14 @@
         "work": {
           "stem": "travay",
           "word": "travay"
+        },
+        "admin": {
+          "stem": "administra",
+          "word": "administratè"
+        },
+        "currency": {
+          "stem": "deviz",
+          "word": "deviz"
         }
       },
       "exempt": [
@@ -1948,6 +2102,14 @@
         "work": {
           "stem": "munkahely",
           "word": "munkahely"
+        },
+        "admin": {
+          "stem": "adminisztr",
+          "word": "adminisztrátor"
+        },
+        "currency": {
+          "stem": "pénznem",
+          "word": "pénznem"
         }
       },
       "exempt": [
@@ -2054,6 +2216,14 @@
         "work": {
           "stem": "kantor",
           "word": "kantor"
+        },
+        "admin": {
+          "stem": "admin",
+          "word": "admin"
+        },
+        "currency": {
+          "stem": "mata uang",
+          "word": "mata uang"
         }
       },
       "exempt": [
@@ -2160,6 +2330,14 @@
         "work": {
           "stem": "lavoro",
           "word": "lavoro"
+        },
+        "admin": {
+          "stem": "amministra",
+          "word": "amministratore"
+        },
+        "currency": {
+          "stem": "valut",
+          "word": "valuta"
         }
       },
       "exempt": [
@@ -2278,6 +2456,14 @@
         "work": {
           "stem": "職場",
           "word": "職場"
+        },
+        "admin": {
+          "stem": "管理者",
+          "word": "管理者"
+        },
+        "currency": {
+          "stem": "通貨",
+          "word": "通貨"
         }
       },
       "exempt": [
@@ -2375,6 +2561,14 @@
         "work": {
           "stem": "ಕಚೇರಿ",
           "word": "ಕಚೇರಿ"
+        },
+        "admin": {
+          "stem": "ನಿರ್ವಾಹಕ",
+          "word": "ನಿರ್ವಾಹಕ"
+        },
+        "currency": {
+          "stem": "ಕರೆನ್ಸಿ",
+          "word": "ಕರೆನ್ಸಿ"
         }
       },
       "exempt": [
@@ -2461,6 +2655,14 @@
         "work": {
           "stem": "직장",
           "word": "직장"
+        },
+        "admin": {
+          "stem": "관리자",
+          "word": "관리자"
+        },
+        "currency": {
+          "stem": "통화",
+          "word": "통화"
         }
       },
       "exempt": [
@@ -2558,6 +2760,14 @@
         "work": {
           "stem": "ജോലിസ്ഥല",
           "word": "ജോലിസ്ഥലം"
+        },
+        "admin": {
+          "stem": "അഡ്മി",
+          "word": "അഡ്മിൻ"
+        },
+        "currency": {
+          "stem": "കറൻസി",
+          "word": "കറൻസി"
         }
       },
       "exempt": [
@@ -2652,6 +2862,14 @@
         "work": {
           "stem": "^ऑफिस$",
           "word": "ऑफिस"
+        },
+        "admin": {
+          "stem": "प्रशासक",
+          "word": "प्रशासक"
+        },
+        "currency": {
+          "stem": "चलन",
+          "word": "चलन"
         }
       },
       "exempt": [
@@ -2718,6 +2936,14 @@
         "work": {
           "stem": "^Tempat kerja$",
           "word": "Tempat kerja"
+        },
+        "admin": {
+          "stem": "pentadbir",
+          "word": "pentadbir"
+        },
+        "currency": {
+          "stem": "mata wang",
+          "word": "mata wang"
         }
       },
       "exempt": [
@@ -2796,6 +3022,14 @@
         "work": {
           "stem": "^Jobb$",
           "word": "Jobb"
+        },
+        "admin": {
+          "stem": "administrator",
+          "word": "administrator"
+        },
+        "currency": {
+          "stem": "valuta",
+          "word": "valuta"
         }
       },
       "exempt": [
@@ -2890,6 +3124,14 @@
         "work": {
           "stem": "^Werk$",
           "word": "Werk"
+        },
+        "admin": {
+          "stem": "beheer",
+          "word": "beheerder"
+        },
+        "currency": {
+          "stem": "valuta",
+          "word": "valuta"
         }
       },
       "exempt": [
@@ -2984,6 +3226,14 @@
         "work": {
           "stem": "^ଅଫିସ$",
           "word": "ଅଫିସ"
+        },
+        "admin": {
+          "stem": "ଆଡମିନ",
+          "word": "ଆଡମିନ"
+        },
+        "currency": {
+          "stem": "ମୁଦ୍ରା",
+          "word": "ମୁଦ୍ରା"
         }
       },
       "exempt": [
@@ -3070,6 +3320,14 @@
         "work": {
           "stem": "^ਦਫ਼ਤਰ$",
           "word": "ਦਫ਼ਤਰ"
+        },
+        "admin": {
+          "stem": "ਐਡਮਿਨ",
+          "word": "ਐਡਮਿਨ"
+        },
+        "currency": {
+          "stem": "ਮੁਦਰਾ",
+          "word": "ਮੁਦਰਾ"
         }
       },
       "exempt": [
@@ -3152,6 +3410,14 @@
         "work": {
           "stem": "^Praca$",
           "word": "Praca"
+        },
+        "admin": {
+          "stem": "administr",
+          "word": "administrator"
+        },
+        "currency": {
+          "stem": "walut",
+          "word": "waluta"
         }
       },
       "exempt": [
@@ -3238,6 +3504,14 @@
         "work": {
           "stem": "^Trabalho$",
           "word": "Trabalho"
+        },
+        "admin": {
+          "stem": "administra",
+          "word": "administrador"
+        },
+        "currency": {
+          "stem": "moeda",
+          "word": "moeda"
         }
       },
       "exempt": [
@@ -3320,6 +3594,14 @@
         "work": {
           "stem": "^Serviciu$",
           "word": "Serviciu"
+        },
+        "admin": {
+          "stem": "administr",
+          "word": "administrator"
+        },
+        "currency": {
+          "stem": "moned",
+          "word": "monedă"
         }
       },
       "exempt": [
@@ -3414,6 +3696,14 @@
         "work": {
           "stem": "^Работа$",
           "word": "Работа"
+        },
+        "admin": {
+          "stem": "администр",
+          "word": "администратор"
+        },
+        "currency": {
+          "stem": "валют",
+          "word": "валюта"
         }
       },
       "exempt": [
@@ -3556,6 +3846,14 @@
         "work": {
           "stem": "^Práca$",
           "word": "Práca"
+        },
+        "admin": {
+          "stem": "správ",
+          "word": "správca"
+        },
+        "currency": {
+          "stem": "men",
+          "word": "mena"
         }
       },
       "exempt": [
@@ -3642,6 +3940,14 @@
         "work": {
           "stem": "^Služba$",
           "word": "Služba"
+        },
+        "admin": {
+          "stem": "skrbni",
+          "word": "skrbnik"
+        },
+        "currency": {
+          "stem": "valut",
+          "word": "valuta"
         }
       },
       "exempt": [
@@ -3724,6 +4030,14 @@
         "work": {
           "stem": "Shaqo",
           "word": "Shaqo"
+        },
+        "admin": {
+          "stem": "maamul",
+          "word": "maamule"
+        },
+        "currency": {
+          "stem": "lacag",
+          "word": "lacag"
         }
       },
       "exempt": [
@@ -3850,6 +4164,14 @@
         "work": {
           "stem": "Jobb",
           "word": "Jobb"
+        },
+        "admin": {
+          "stem": "administr",
+          "word": "administratör"
+        },
+        "currency": {
+          "stem": "valuta",
+          "word": "valuta"
         }
       },
       "exempt": [
@@ -3944,6 +4266,14 @@
         "work": {
           "stem": "Kazini",
           "word": "Kazini"
+        },
+        "admin": {
+          "stem": "msimamizi",
+          "word": "msimamizi"
+        },
+        "currency": {
+          "stem": "sarafu",
+          "word": "sarafu"
         }
       },
       "exempt": [
@@ -4030,6 +4360,14 @@
         "work": {
           "stem": "அலுவலகம்",
           "word": "அலுவலகம்"
+        },
+        "admin": {
+          "stem": "நிர்வாகி",
+          "word": "நிர்வாகி"
+        },
+        "currency": {
+          "stem": "நாணய",
+          "word": "நாணயம்"
         }
       },
       "exempt": [
@@ -4096,6 +4434,14 @@
         "work": {
           "stem": "ఆఫీసు",
           "word": "ఆఫీసు"
+        },
+        "admin": {
+          "stem": "అడ్మిన్",
+          "word": "అడ్మిన్"
+        },
+        "currency": {
+          "stem": "కరెన్సీ",
+          "word": "కరెన్సీ"
         }
       },
       "exempt": [
@@ -4166,6 +4512,14 @@
         "work": {
           "stem": "ที่ทำงาน",
           "word": "ที่ทำงาน"
+        },
+        "admin": {
+          "stem": "ผู้ดูแลระบบ",
+          "word": "ผู้ดูแลระบบ"
+        },
+        "currency": {
+          "stem": "สกุลเงิน",
+          "word": "สกุลเงิน"
         }
       },
       "exempt": [
@@ -4264,6 +4618,14 @@
         "work": {
           "stem": "(^|[^a-zçğıöşü])[iİ]ş([^a-zçğıöşü]|$)",
           "word": "İş"
+        },
+        "admin": {
+          "stem": "yönetici",
+          "word": "yönetici"
+        },
+        "currency": {
+          "stem": "para birim",
+          "word": "para birimi"
         }
       },
       "exempt": [
@@ -4342,6 +4704,14 @@
         "work": {
           "stem": "Робот",
           "word": "Робота"
+        },
+        "admin": {
+          "stem": "адміністр",
+          "word": "адміністратор"
+        },
+        "currency": {
+          "stem": "валют",
+          "word": "валюта"
         }
       },
       "exempt": [
@@ -4452,6 +4822,14 @@
         "work": {
           "stem": "دفتر",
           "word": "دفتر"
+        },
+        "admin": {
+          "stem": "ایڈمن",
+          "word": "ایڈمن"
+        },
+        "currency": {
+          "stem": "کرنسی",
+          "word": "کرنسی"
         }
       },
       "exempt": [
@@ -4542,6 +4920,14 @@
         "work": {
           "stem": "Nơi làm việc",
           "word": "Nơi làm việc"
+        },
+        "admin": {
+          "stem": "quản trị",
+          "word": "quản trị viên"
+        },
+        "currency": {
+          "stem": "tiền tệ",
+          "word": "tiền tệ"
         }
       },
       "exempt": [
@@ -4624,6 +5010,14 @@
         "work": {
           "stem": "公司",
           "word": "公司"
+        },
+        "admin": {
+          "stem": "管理员",
+          "word": "管理员"
+        },
+        "currency": {
+          "stem": "货币",
+          "word": "货币"
         }
       },
       "exempt": [
@@ -4714,6 +5108,14 @@
         "work": {
           "stem": "公司",
           "word": "公司"
+        },
+        "admin": {
+          "stem": "管理員",
+          "word": "管理員"
+        },
+        "currency": {
+          "stem": "貨幣",
+          "word": "貨幣"
         }
       },
       "exempt": [
@@ -4785,5 +5187,9 @@
       "home": "\\bHome\\b",
       "work": "\\bWork\\b"
     }
+  },
+  "appOnly": {
+    "admin": "the admin panel's word: the privacy page has no admin (2026-12-10)",
+    "currency": "the admin panel's word: the privacy page names no currency (2026-12-10)"
   }
 }

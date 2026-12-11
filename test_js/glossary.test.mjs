@@ -175,7 +175,17 @@ test("every glossary pattern is used — in the app's English and on the privacy
     const rx = new RegExp(pat, "i");
     assert.ok([...potIds].some((id) => rx.test(id.replace(/Hood Ride/g, ""))), `"${term}": no English string uses it`);
   }
-  for (const [term, rx] of PATTERNS) assert.ok(enBlocks.some((b) => rx.test(b.text.replace(/Hood Ride/g, ""))), `"${term}": no block of the English page uses it`);
+  // (an app-only term — the admin panel's — never on the privacy page:
+  // listed with why, G.appOnly)
+  for (const [term, rx] of PATTERNS) {
+    if ((G.appOnly || {})[term]) continue;
+    assert.ok(enBlocks.some((b) => rx.test(b.text.replace(/Hood Ride/g, ""))), `"${term}": no block of the English page uses it`);
+  }
+  // …and an app-only term really is: none of the page's blocks uses it
+  for (const term of Object.keys(G.appOnly || {})) {
+    const rx = new RegExp(G.patterns[term], "i");
+    assert.ok(!enBlocks.some((b) => rx.test(b.text.replace(/Hood Ride/g, ""))), `"${term}" is listed app-only but the page uses it`);
+  }
 });
 
 test("each privacy exemption is a phrase of the English page that uses its term", () => {

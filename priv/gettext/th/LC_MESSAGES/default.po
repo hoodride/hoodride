@@ -69,6 +69,10 @@ msgstr "ที่อยู่ (ไม่บังคับ)"
 msgid "Address: too long — at most {n}"
 msgstr "ที่อยู่: ยาวเกินไป — ไม่เกิน {n}"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Admin"
+msgstr "ผู้ดูแลระบบ"
+
 #: priv/static/app.js
 msgid "Already added"
 msgstr "เพิ่มแล้ว"
@@ -84,6 +88,10 @@ msgstr "จำนวนเงิน: ตัวเลข เช่น 10 หร�
 #: priv/static/app.js
 msgid "Amount: at most {max}"
 msgstr "จำนวนเงิน: ไม่เกิน {max}"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Amounts in ride requests and Trips are shown in it."
+msgstr "จำนวนเงินในคำขอการเดินทางและในการเดินทางจะแสดงด้วยสกุลเงินนี้"
 
 #: priv/static/app.js
 msgid "Ask {name} for a ride"
@@ -281,6 +289,10 @@ msgstr "ปิดการตั้งค่า"
 msgid "Color"
 msgstr "สี"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Confirm it's you with Google to open the admin panel."
+msgstr "ยืนยันกับ Google ว่าเป็นคุณเพื่อเปิดแผงผู้ดูแลระบบ"
+
 #: priv/static/index.html
 msgid "Connecting…"
 msgstr "กำลังเชื่อมต่อ…"
@@ -405,6 +417,10 @@ msgstr "ออกจากระบบไม่ได้ โปรดลอง�
 msgid "Couldn't unblock — try again"
 msgstr "เลิกบล็อกไม่ได้ โปรดลองอีกครั้ง"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Currency"
+msgstr "สกุลเงิน"
+
 #: priv/static/app.js, priv/static/index.html
 msgctxt "the word typed to delete the account"
 msgid "DELETE"
@@ -437,6 +453,10 @@ msgstr "จุดหมาย"
 #: priv/static/app.js
 msgid "Destination: too long — at most {n}"
 msgstr "จุดหมาย: ยาวเกินไป — ไม่เกิน {n}"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Download"
+msgstr "ดาวน์โหลด"
 
 #: priv/static/app.js
 msgid "Draft"
@@ -473,6 +493,10 @@ msgstr "จบการเดินทางของคุณก่อน"
 #: priv/static/app.js
 msgid "End your ride first."
 msgstr "โปรดจบการเดินทางของคุณก่อน"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Error log"
+msgstr "บันทึกข้อผิดพลาด"
 
 #: priv/static/app.js
 msgid "Finish your current ride first"
@@ -515,6 +539,10 @@ msgstr "ทอง"
 msgctxt "car color, describing a car"
 msgid "Gold"
 msgstr "ทอง"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Google came back with a different account — pick the account you're signed in with."
+msgstr "Google กลับมาพร้อมบัญชีอื่น — เลือกบัญชีที่คุณเข้าสู่ระบบอยู่"
 
 #: priv/static/index.html
 msgid "Google can take a little while"
@@ -632,6 +660,10 @@ msgstr "เจอกันที่นี่"
 msgid "Meeting somewhere else? Pick it on the map so the driver goes there."
 msgstr "นัดเจอที่อื่นไหม เลือกบนแผนที่ เพื่อให้คนขับไปที่นั่น"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Memory, connections and what the server is doing, live."
+msgstr "หน่วยความจำ การเชื่อมต่อ และสิ่งที่เซิร์ฟเวอร์กำลังทำ แบบสด"
+
 #: priv/static/index.html
 msgid "Message"
 msgstr "ข้อความ"
@@ -720,6 +752,10 @@ msgstr "ยังไม่มีการเดินทาง"
 msgid "None yet"
 msgstr "ยังไม่มี"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Not a currency code — pick one from the list."
+msgstr "ไม่ใช่รหัสสกุลเงิน — เลือกหนึ่งรายการจากรายการ"
+
 #: priv/static/app.js
 msgid "Not added"
 msgstr "ยังไม่ได้เพิ่ม"
@@ -736,9 +772,17 @@ msgstr "บันทึก (ไม่บังคับ)"
 msgid "Note: too long — at most {n}"
 msgstr "บันทึก: ยาวเกินไป — ไม่เกิน {n}"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Open Hood Ride"
+msgstr "เปิด Hood Ride"
+
 #: priv/static/index.html
 msgid "Open directions in"
 msgstr "เปิดเส้นทางใน"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Open the dashboard"
+msgstr "เปิดแดชบอร์ด"
 
 #: priv/static/index.html
 msgid "Optional. When a ride starts, it's sent to the person you ride with, so they can call you if something's left behind. They keep it in their trips."
@@ -923,7 +967,7 @@ msgstr "ห้างริมแม่น้ำ"
 msgid "Safari Websites (or your browser's name, if you don't use Safari)"
 msgstr "เว็บไซต์ Safari (หรือชื่อเบราว์เซอร์ของคุณ หากไม่ได้ใช้ Safari)"
 
-#: priv/static/app.js, priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js, priv/static/index.html
 msgid "Save"
 msgstr "บันทึก"
 
@@ -939,9 +983,17 @@ msgstr "เก็บไว้ในโทรศัพท์เครื่อง
 msgid "Saved places"
 msgstr "สถานที่ที่บันทึกไว้"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Saved."
+msgstr "บันทึกแล้ว"
+
 #: priv/static/index.html
 msgid "Scan this with your phone's camera to open it."
 msgstr "สแกนรหัสนี้ด้วยกล้องโทรศัพท์เพื่อเปิด"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Search"
+msgstr "ค้นหา"
 
 #: priv/static/index.html
 msgid "Search languages"
@@ -954,6 +1006,10 @@ msgstr "ส่ง"
 #: priv/static/index.html
 msgid "Send request"
 msgstr "ส่งคำขอ"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Server dashboard"
+msgstr "แดชบอร์ดเซิร์ฟเวอร์"
 
 #: priv/static/app.js
 msgid "Set where to pick you up — tap 📍 and pick it on the map"
@@ -983,13 +1039,33 @@ msgstr "การตั้งค่า › ความเป็นส่วน�
 msgid "Show or hide the map's credits"
 msgstr "แสดงหรือซ่อนเครดิตของแผนที่"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign in to Hood Ride first, then come back to this page."
+msgstr "เข้าสู่ระบบ Hood Ride ก่อน แล้วกลับมาที่หน้านี้"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign in with Google"
+msgstr "เข้าสู่ระบบด้วย Google"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign in with Google to become this install's admin."
+msgstr "เข้าสู่ระบบด้วย Google เพื่อเป็นผู้ดูแลระบบของการติดตั้งนี้"
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Sign out"
 msgstr "ออกจากระบบ"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign out of admin"
+msgstr "ออกจากระบบผู้ดูแลระบบ"
+
 #: priv/static/index.html
 msgid "Sign out on all your devices?"
 msgstr "ออกจากระบบในอุปกรณ์ทั้งหมดของคุณไหม"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign-in didn't work — try again."
+msgstr "เข้าสู่ระบบไม่สำเร็จ — ลองอีกครั้ง"
 
 #: lib/hoodride_web/controllers/auth_controller.ex
 msgid "Sign-in is busy right now — try again in a moment."
@@ -1061,6 +1137,14 @@ msgstr "คนขับเห็นจำนวนเงินก่อนรั
 msgid "The driver sees this before accepting. Put addresses in Pickup and Destination."
 msgstr "คนขับเห็นข้อความนี้ก่อนรับงาน ใส่ที่อยู่ในจุดรับและจุดหมาย"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "This account isn't the admin."
+msgstr "บัญชีนี้ไม่ใช่ผู้ดูแลระบบ"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "This admin link didn't work — it was already used, replaced by a newer one, or more than {n} minutes old. Ask for a new one."
+msgstr "ลิงก์ผู้ดูแลระบบนี้ใช้ไม่ได้ — ถูกใช้ไปแล้ว ถูกแทนที่ด้วยลิงก์ใหม่กว่า หรือเกิน {n} นาทีแล้ว ขอลิงก์ใหม่"
+
 #: priv/static/app.js
 msgid "This browser can't show the map — turn on hardware acceleration in its settings, or try another browser"
 msgstr "เบราว์เซอร์นี้แสดงแผนที่ไม่ได้ โปรดเปิดการเร่งด้วยฮาร์ดแวร์ในการตั้งค่า หรือลองใช้เบราว์เซอร์อื่น"
@@ -1084,6 +1168,10 @@ msgstr "ยาวเกินไป — ไม่เกิน {max} ตัวอ
 #: priv/static/app.js
 msgid "Too many marks stacked on one letter"
 msgstr "มีเครื่องหมายซ้อนบนตัวอักษรเดียวมากเกินไป"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Too many tries — wait a few minutes, then try again."
+msgstr "ลองหลายครั้งเกินไป — รอสักครู่ แล้วลองอีกครั้ง"
 
 #: priv/static/index.html
 msgid "Trips"
@@ -1132,6 +1220,10 @@ msgstr "มีอัปเดตใหม่ แตะเพื่อโหล�
 #: priv/static/app.js
 msgid "Use here"
 msgstr "ใช้ตรงนี้"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Warnings and errors from the last few days, as a text file — to send to whoever fixes the app."
+msgstr "คำเตือนและข้อผิดพลาดจากไม่กี่วันที่ผ่านมา เป็นไฟล์ข้อความ — สำหรับส่งให้คนที่แก้ไขแอป"
 
 #: priv/static/car.js
 msgctxt "car color"

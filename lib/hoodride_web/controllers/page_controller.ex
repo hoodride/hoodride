@@ -1,6 +1,9 @@
 defmodule HoodrideWeb.PageController do
   use HoodrideWeb, :controller
 
+  # where the page's currency goes (with_currency/1)
+  @currency_mark "__HOODRIDE_CURRENCY__"
+
   alias Hoodride.I18n
   alias HoodrideWeb.{Build, Lang, StaticVersions}
 
@@ -38,6 +41,7 @@ defmodule HoodrideWeb.PageController do
   defp home(conn, lang) do
     html =
       page()
+      |> with_currency()
       |> with_link_preview(address(lang, ""))
       |> with_languages()
       |> with_alternates("", lang, I18n.addressed())
@@ -468,19 +472,26 @@ defmodule HoodrideWeb.PageController do
       StaticVersions.stamp(html),
       "</head>",
       # the money amounts are in (owner, 2026-12-04): one per install, an
-      # ISO 4217 code — config :hoodride, :currency (USD by default)
+      # ISO 4217 code — the admin's choice (Hoodride.Admin.currency/0, the
+      # admin panel — 2026-12-10), else config :hoodride, :currency, else USD
       ~s(  <meta name="hoodride-build" content="#{Build.current()}">\n) <>
         ~s(  <meta name="hoodride-providers" content="#{providers}">\n) <>
-        ~s(  <meta name="hoodride-currency" content="#{currency()}">\n) <>
+        ~s(  <meta name="hoodride-currency" content="#{@currency_mark}">\n) <>
         turnstile <> any_device <> "</head>",
       global: false
     )
   end
 
+  # The currency goes in at EACH request, not into the page made at
+  # start-up (prod prepares it before the database is up, and an admin's
+  # change must show without a restart: review round 2, 2026-12-10) — read
+  # from memory (Hoodride.Admin's settings), no database per request
+  defp with_currency(html), do: String.replace(html, @currency_mark, currency(), global: false)
+
   # (3 capital letters, or USD: nothing odd ever reaches the page)
   defp currency do
-    c = Application.get_env(:hoodride, :currency, "USD")
-    if is_binary(c) and Regex.match?(~r/\A[A-Z]{3}\z/, c), do: c, else: "USD"
+    c = Hoodride.Admin.currency()
+    if Hoodride.Admin.currency_code?(c), do: c, else: "USD"
   end
 
   # The link preview (owner, 2026-11-02): what Facebook, iMessage, WhatsApp,

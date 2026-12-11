@@ -1,0 +1,20 @@
+/* the admin panel (AdminController): a file, not an inline <style>, so the
+   Content-Security-Policy needs no 'unsafe-inline' (HoodrideWeb.CSP). The
+   privacy page's look: dark, yellow accent, the system font */
+:root { color-scheme: dark light; --bg: #121212; --text: #ececec; --muted: #a0a0a0; --accent: #ffc107; --line: #2c2c2e; --field: #1e1e20; }
+@media (prefers-color-scheme: light) { :root { --bg: #fff; --text: #1a1a1a; --muted: #555; --accent: #8a6100; --line: #ddd; --field: #f4f4f5; } }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, Ebrima, Nyala, Kefa, sans-serif; }
+.admin { max-width: 640px; margin: 0 auto; padding: 24px 16px 64px; }
+h1 { font-size: 28px; margin: 8px 0 16px; }
+h2 { font-size: 20px; margin: 24px 0 8px; padding-top: 16px; border-top: 1px solid var(--line); }
+p { margin: 8px 0; }
+a { color: var(--accent); }
+.admin-button { display: inline-block; padding: 12px 22px; border: 0; border-radius: 999px; background: #ffc107; color: #111; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
+.admin-link { padding: 12px 0; border: 0; background: none; color: var(--accent); font: inherit; text-decoration: underline; cursor: pointer; margin-top: 24px; }
+.admin-input { box-sizing: border-box; width: 100%; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--field); color: var(--text); font: inherit; }
+.admin-currency { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+.admin-currency select.admin-input { min-height: 12em; }
+.admin-note { padding: 10px 12px; border-radius: 10px; border: 1px solid #b3261e; }
+.admin-ok { color: #2e7d32; font-weight: 600; }
+@media (prefers-color-scheme: dark) { .admin-ok { color: #81c784; } }
+[hidden] { display: none !important; }

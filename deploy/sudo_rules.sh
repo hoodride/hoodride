@@ -13,7 +13,10 @@
 #       hoodride-host        the site's name, nothing else of its settings
 #       hoodride-socket-get  ask the app on its socket, as cloudflared
 #   * reading the app's log: as a member of systemd-journal (no sudo).
-# Everything else as root asks for the account's password.
+# Everything else as root asks for the account's password — including a
+# fourth helper installed here the same way, root-owned:
+#       hoodride-admin-link  a one-time admin link (admin_link.sh): it makes
+#                            an admin, so it asks for your password
 #
 # It used to be wider: db_copy.sh run from YOUR folder (edit it, and it runs
 # anything as root), curl as cloudflared with any options (the tunnel's key),
@@ -29,6 +32,7 @@ echo "== helpers: root-owned copies in /usr/local/sbin"
 install -o root -g root -m 0755 "$HERE/db_copy.sh" /usr/local/sbin/hoodride-db-copy
 install -o root -g root -m 0755 "$HERE/host.sh" /usr/local/sbin/hoodride-host
 install -o root -g root -m 0755 "$HERE/socket_get.sh" /usr/local/sbin/hoodride-socket-get
+install -o root -g root -m 0755 "$HERE/admin_link.sh" /usr/local/sbin/hoodride-admin-link
 
 echo "== the log: $ADMIN reads it as a member of systemd-journal (from the next login)"
 usermod -aG systemd-journal "$ADMIN"

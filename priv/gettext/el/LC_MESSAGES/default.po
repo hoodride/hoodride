@@ -69,6 +69,10 @@ msgstr "Διεύθυνση (προαιρετική)"
 msgid "Address: too long — at most {n}"
 msgstr "Διεύθυνση: πολύ μεγάλη — έως {n}"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Admin"
+msgstr "Διαχειριστής"
+
 #: priv/static/app.js
 msgid "Already added"
 msgstr "Έχει ήδη προστεθεί"
@@ -84,6 +88,10 @@ msgstr "Ποσό: ένας αριθμός, όπως 10 ή 7,50"
 #: priv/static/app.js
 msgid "Amount: at most {max}"
 msgstr "Ποσό: το πολύ {max}"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Amounts in ride requests and Trips are shown in it."
+msgstr "Τα ποσά στα αιτήματα διαδρομής και στις Διαδρομές εμφανίζονται σε αυτό."
 
 #: priv/static/app.js
 msgid "Ask {name} for a ride"
@@ -281,6 +289,10 @@ msgstr "Κλείσιμο ρυθμίσεων"
 msgid "Color"
 msgstr "Χρώμα"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Confirm it's you with Google to open the admin panel."
+msgstr "Επιβεβαίωσε με το Google ότι είσαι εσύ για να ανοίξεις τον πίνακα διαχειριστή."
+
 #: priv/static/index.html
 msgid "Connecting…"
 msgstr "Σύνδεση…"
@@ -405,6 +417,10 @@ msgstr "Δεν ήταν δυνατή η αποσύνδεση — δοκίμασ�
 msgid "Couldn't unblock — try again"
 msgstr "Δεν ήταν δυνατή η άρση αποκλεισμού — δοκίμασε ξανά"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Currency"
+msgstr "Νόμισμα"
+
 #: priv/static/app.js, priv/static/index.html
 msgctxt "the word typed to delete the account"
 msgid "DELETE"
@@ -437,6 +453,10 @@ msgstr "Προορισμός"
 #: priv/static/app.js
 msgid "Destination: too long — at most {n}"
 msgstr "Προορισμός: πολύ μεγάλος — έως {n}"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Download"
+msgstr "Λήψη"
 
 #: priv/static/app.js
 msgid "Draft"
@@ -473,6 +493,10 @@ msgstr "Τελείωσε πρώτα τη διαδρομή σου"
 #: priv/static/app.js
 msgid "End your ride first."
 msgstr "Τελείωσε πρώτα τη διαδρομή σου."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Error log"
+msgstr "Αρχείο σφαλμάτων"
 
 #: priv/static/app.js
 msgid "Finish your current ride first"
@@ -515,6 +539,10 @@ msgstr "Χρυσό"
 msgctxt "car color, describing a car"
 msgid "Gold"
 msgstr "χρυσό"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Google came back with a different account — pick the account you're signed in with."
+msgstr "Το Google επέστρεψε με άλλον λογαριασμό — διάλεξε τον λογαριασμό με τον οποίο είσαι συνδεδεμένος."
 
 #: priv/static/index.html
 msgid "Google can take a little while"
@@ -632,6 +660,10 @@ msgstr "Συνάντηση εδώ"
 msgid "Meeting somewhere else? Pick it on the map so the driver goes there."
 msgstr "Θα συναντηθείτε κάπου αλλού; Διάλεξέ το στον χάρτη για να πάει εκεί ο οδηγός."
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Memory, connections and what the server is doing, live."
+msgstr "Μνήμη, συνδέσεις και τι κάνει ο διακομιστής, ζωντανά."
+
 #: priv/static/index.html
 msgid "Message"
 msgstr "Μήνυμα"
@@ -720,6 +752,10 @@ msgstr "Καμία διαδρομή ακόμα"
 msgid "None yet"
 msgstr "Καμία ακόμα"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Not a currency code — pick one from the list."
+msgstr "Δεν είναι κωδικός νομίσματος — διάλεξε ένα από τη λίστα."
+
 #: priv/static/app.js
 msgid "Not added"
 msgstr "Δεν έχει προστεθεί"
@@ -736,9 +772,17 @@ msgstr "Σημείωση (προαιρετικό)"
 msgid "Note: too long — at most {n}"
 msgstr "Σημείωση: πολύ μεγάλη — έως {n}"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Open Hood Ride"
+msgstr "Άνοιγμα του Hood Ride"
+
 #: priv/static/index.html
 msgid "Open directions in"
 msgstr "Άνοιγμα οδηγιών σε"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Open the dashboard"
+msgstr "Άνοιγμα του πίνακα"
 
 #: priv/static/index.html
 msgid "Optional. When a ride starts, it's sent to the person you ride with, so they can call you if something's left behind. They keep it in their trips."
@@ -923,7 +967,7 @@ msgstr "Εμπορικό κέντρο του ποταμού"
 msgid "Safari Websites (or your browser's name, if you don't use Safari)"
 msgstr "Ιστότοποι Safari (ή το όνομα του προγράμματος περιήγησής σου, αν δεν χρησιμοποιείς Safari)"
 
-#: priv/static/app.js, priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js, priv/static/index.html
 msgid "Save"
 msgstr "Αποθήκευση"
 
@@ -939,9 +983,17 @@ msgstr "Αποθηκεύονται σε αυτό το τηλέφωνο μέχρ�
 msgid "Saved places"
 msgstr "Αποθηκευμένα μέρη"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Saved."
+msgstr "Αποθηκεύτηκε."
+
 #: priv/static/index.html
 msgid "Scan this with your phone's camera to open it."
 msgstr "Σάρωσε αυτόν τον κωδικό με την κάμερα του κινητού σου για να το ανοίξεις."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Search"
+msgstr "Αναζήτηση"
 
 #: priv/static/index.html
 msgid "Search languages"
@@ -954,6 +1006,10 @@ msgstr "Αποστολή"
 #: priv/static/index.html
 msgid "Send request"
 msgstr "Αποστολή αιτήματος"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Server dashboard"
+msgstr "Πίνακας διακομιστή"
 
 #: priv/static/app.js
 msgid "Set where to pick you up — tap 📍 and pick it on the map"
@@ -983,13 +1039,33 @@ msgstr "Ρυθμίσεις › Απόρρητο και ασφάλεια › Υπ
 msgid "Show or hide the map's credits"
 msgstr "Εμφάνιση ή απόκρυψη των αναφορών του χάρτη"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign in to Hood Ride first, then come back to this page."
+msgstr "Συνδέσου πρώτα στο Hood Ride και μετά γύρνα σε αυτή τη σελίδα."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign in with Google"
+msgstr "Σύνδεση με Google"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign in with Google to become this install's admin."
+msgstr "Συνδέσου με το Google για να γίνεις ο διαχειριστής αυτής της εγκατάστασης."
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Sign out"
 msgstr "Αποσύνδεση"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign out of admin"
+msgstr "Έξοδος από τον διαχειριστή"
+
 #: priv/static/index.html
 msgid "Sign out on all your devices?"
 msgstr "Αποσύνδεση σε όλες τις συσκευές σου;"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign-in didn't work — try again."
+msgstr "Η σύνδεση δεν πέτυχε — δοκίμασε ξανά."
 
 #: lib/hoodride_web/controllers/auth_controller.ex
 msgid "Sign-in is busy right now — try again in a moment."
@@ -1061,6 +1137,14 @@ msgstr "Ο οδηγός βλέπει το ποσό πριν αποδεχτεί. 
 msgid "The driver sees this before accepting. Put addresses in Pickup and Destination."
 msgstr "Ο οδηγός το βλέπει πριν αποδεχτεί. Βάλε τις διευθύνσεις στην Παραλαβή και τον Προορισμό."
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "This account isn't the admin."
+msgstr "Αυτός ο λογαριασμός δεν είναι ο διαχειριστής."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "This admin link didn't work — it was already used, replaced by a newer one, or more than {n} minutes old. Ask for a new one."
+msgstr "Αυτός ο σύνδεσμος διαχειριστή δεν λειτούργησε — έχει ήδη χρησιμοποιηθεί, τον αντικατέστησε νεότερος ή είναι πάνω από {n} λεπτά παλιός. Ζήτα καινούργιο."
+
 #: priv/static/app.js
 msgid "This browser can't show the map — turn on hardware acceleration in its settings, or try another browser"
 msgstr "Αυτό το πρόγραμμα περιήγησης δεν μπορεί να δείξει τον χάρτη — ενεργοποίησε την επιτάχυνση υλικού στις ρυθμίσεις του ή δοκίμασε άλλο πρόγραμμα περιήγησης"
@@ -1084,6 +1168,10 @@ msgstr "Πολύ μεγάλο — έως {max} χαρακτήρες"
 #: priv/static/app.js
 msgid "Too many marks stacked on one letter"
 msgstr "Πάρα πολλά σημάδια πάνω σε ένα γράμμα"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Too many tries — wait a few minutes, then try again."
+msgstr "Πάρα πολλές προσπάθειες — περίμενε λίγα λεπτά και δοκίμασε ξανά."
 
 #: priv/static/index.html
 msgid "Trips"
@@ -1132,6 +1220,10 @@ msgstr "Υπάρχει ενημέρωση — πάτησε για επαναφό
 #: priv/static/app.js
 msgid "Use here"
 msgstr "Χρήση εδώ"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Warnings and errors from the last few days, as a text file — to send to whoever fixes the app."
+msgstr "Προειδοποιήσεις και σφάλματα των τελευταίων ημερών, ως αρχείο κειμένου — για να το στείλεις σε όποιον διορθώνει την εφαρμογή."
 
 #: priv/static/car.js
 msgctxt "car color"

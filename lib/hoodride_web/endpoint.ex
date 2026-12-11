@@ -53,6 +53,20 @@ defmodule HoodrideWeb.Endpoint do
     longpoll: false,
     auth_token: true
 
+  # the admin's server dashboard (LiveDashboard): its live connection. The
+  # session for its checks (HoodrideWeb.AdminLiveSocket, AdminAuth); no
+  # long-poll and small frames — EEF-CVE-2026-121807's workaround, kept
+  # whatever Phoenix's version ("set a low WebSocket frame limit on every
+  # socket in the endpoint, including the LiveView /live socket")
+  # (HoodrideWeb.AdminLiveSocket: no open admin session, no connection —
+  # review round 3)
+  socket "/live", HoodrideWeb.AdminLiveSocket,
+    websocket: [
+      connect_info: [session: @session_options],
+      max_frame_size: Hoodride.Limits.ws_frame_bytes()
+    ],
+    longpoll: false
+
   # browser protections on every answer, static files included (so: before
   # Plug.Static) — security_headers_test.exs
   plug :security_headers

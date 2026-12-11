@@ -69,6 +69,10 @@ msgstr "Adresse (optional)"
 msgid "Address: too long — at most {n}"
 msgstr "Adresse: zu lang — höchstens {n}"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Admin"
+msgstr "Admin"
+
 #: priv/static/app.js
 msgid "Already added"
 msgstr "Schon hinzugefügt"
@@ -84,6 +88,10 @@ msgstr "Betrag: eine Zahl, etwa 10 oder 7,50"
 #: priv/static/app.js
 msgid "Amount: at most {max}"
 msgstr "Betrag: höchstens {max}"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Amounts in ride requests and Trips are shown in it."
+msgstr "Beträge in Fahrtanfragen und in Fahrten werden darin angezeigt."
 
 #: priv/static/app.js
 msgid "Ask {name} for a ride"
@@ -281,6 +289,10 @@ msgstr "Einstellungen schließen"
 msgid "Color"
 msgstr "Farbe"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Confirm it's you with Google to open the admin panel."
+msgstr "Bestätige mit Google, dass du es bist, um den Admin-Bereich zu öffnen."
+
 #: priv/static/index.html
 msgid "Connecting…"
 msgstr "Verbinden…"
@@ -405,6 +417,10 @@ msgstr "Abmeldung fehlgeschlagen. Versuch es noch mal"
 msgid "Couldn't unblock — try again"
 msgstr "Entblocken fehlgeschlagen. Versuch es noch mal"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Currency"
+msgstr "Währung"
+
 #: priv/static/app.js, priv/static/index.html
 msgctxt "the word typed to delete the account"
 msgid "DELETE"
@@ -437,6 +453,10 @@ msgstr "Ziel"
 #: priv/static/app.js
 msgid "Destination: too long — at most {n}"
 msgstr "Ziel: zu lang — höchstens {n}"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Download"
+msgstr "Herunterladen"
 
 #: priv/static/app.js
 msgid "Draft"
@@ -473,6 +493,10 @@ msgstr "Beende zuerst deine Fahrt"
 #: priv/static/app.js
 msgid "End your ride first."
 msgstr "Beende zuerst deine Fahrt."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Error log"
+msgstr "Fehlerprotokoll"
 
 #: priv/static/app.js
 msgid "Finish your current ride first"
@@ -515,6 +539,10 @@ msgstr "Gold"
 msgctxt "car color, describing a car"
 msgid "Gold"
 msgstr "Gold"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Google came back with a different account — pick the account you're signed in with."
+msgstr "Google kam mit einem anderen Konto zurück — wähle das Konto, mit dem du angemeldet bist."
 
 #: priv/static/index.html
 msgid "Google can take a little while"
@@ -632,6 +660,10 @@ msgstr "Hier treffen"
 msgid "Meeting somewhere else? Pick it on the map so the driver goes there."
 msgstr "Trefft ihr euch woanders? Wähle es auf der Karte, damit der Fahrer dorthin fährt."
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Memory, connections and what the server is doing, live."
+msgstr "Speicher, Verbindungen und was der Server gerade tut, live."
+
 #: priv/static/index.html
 msgid "Message"
 msgstr "Nachricht"
@@ -720,6 +752,10 @@ msgstr "Noch keine Fahrten"
 msgid "None yet"
 msgstr "Noch keine"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Not a currency code — pick one from the list."
+msgstr "Kein Währungscode — wähle einen aus der Liste."
+
 #: priv/static/app.js
 msgid "Not added"
 msgstr "Nicht hinzugefügt"
@@ -736,9 +772,17 @@ msgstr "Notiz (optional)"
 msgid "Note: too long — at most {n}"
 msgstr "Notiz: zu lang — höchstens {n}"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Open Hood Ride"
+msgstr "Hood Ride öffnen"
+
 #: priv/static/index.html
 msgid "Open directions in"
 msgstr "Route öffnen in"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Open the dashboard"
+msgstr "Übersicht öffnen"
 
 #: priv/static/index.html
 msgid "Optional. When a ride starts, it's sent to the person you ride with, so they can call you if something's left behind. They keep it in their trips."
@@ -923,7 +967,7 @@ msgstr "Einkaufszentrum am Fluss"
 msgid "Safari Websites (or your browser's name, if you don't use Safari)"
 msgstr "Safari-Websites (oder der Name deines Browsers, wenn du nicht Safari nutzt)"
 
-#: priv/static/app.js, priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js, priv/static/index.html
 msgid "Save"
 msgstr "Speichern"
 
@@ -939,9 +983,17 @@ msgstr "Auf diesem Handy gespeichert, bis du dich abmeldest"
 msgid "Saved places"
 msgstr "Gespeicherte Orte"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Saved."
+msgstr "Gespeichert."
+
 #: priv/static/index.html
 msgid "Scan this with your phone's camera to open it."
 msgstr "Scanne das mit der Kamera deines Handys, um es zu öffnen."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Search"
+msgstr "Suchen"
 
 #: priv/static/index.html
 msgid "Search languages"
@@ -954,6 +1006,10 @@ msgstr "Senden"
 #: priv/static/index.html
 msgid "Send request"
 msgstr "Anfrage senden"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Server dashboard"
+msgstr "Server-Übersicht"
 
 #: priv/static/app.js
 msgid "Set where to pick you up — tap 📍 and pick it on the map"
@@ -983,13 +1039,33 @@ msgstr "Einstellungen › Datenschutz & Sicherheit › Ortungsdienste › {app} 
 msgid "Show or hide the map's credits"
 msgstr "Kartennachweise ein- oder ausblenden"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign in to Hood Ride first, then come back to this page."
+msgstr "Melde dich zuerst bei Hood Ride an und komm dann zu dieser Seite zurück."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign in with Google"
+msgstr "Mit Google anmelden"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign in with Google to become this install's admin."
+msgstr "Melde dich mit Google an, um Admin dieser Installation zu werden."
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Sign out"
 msgstr "Abmelden"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign out of admin"
+msgstr "Als Admin abmelden"
+
 #: priv/static/index.html
 msgid "Sign out on all your devices?"
 msgstr "Auf all deinen Geräten abmelden?"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign-in didn't work — try again."
+msgstr "Anmeldung hat nicht geklappt — versuch es noch mal."
 
 #: lib/hoodride_web/controllers/auth_controller.ex
 msgid "Sign-in is busy right now — try again in a moment."
@@ -1061,6 +1137,14 @@ msgstr "Der Fahrer sieht den Betrag vor dem Annehmen. Leer lassen, um um eine ko
 msgid "The driver sees this before accepting. Put addresses in Pickup and Destination."
 msgstr "Der Fahrer sieht das vor dem Annehmen. Adressen gehören in Abholung und Ziel."
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "This account isn't the admin."
+msgstr "Dieses Konto ist nicht der Admin."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "This admin link didn't work — it was already used, replaced by a newer one, or more than {n} minutes old. Ask for a new one."
+msgstr "Dieser Admin-Link hat nicht funktioniert — er wurde schon benutzt, durch einen neueren ersetzt oder ist älter als {n} Minuten. Bitte um einen neuen."
+
 #: priv/static/app.js
 msgid "This browser can't show the map — turn on hardware acceleration in its settings, or try another browser"
 msgstr "Dieser Browser kann die Karte nicht anzeigen. Schalte in seinen Einstellungen die Hardwarebeschleunigung ein oder versuch einen anderen Browser"
@@ -1084,6 +1168,10 @@ msgstr "Zu lang – höchstens {max} Zeichen"
 #: priv/static/app.js
 msgid "Too many marks stacked on one letter"
 msgstr "Zu viele Zeichen auf einem Buchstaben gestapelt"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Too many tries — wait a few minutes, then try again."
+msgstr "Zu viele Versuche — warte ein paar Minuten und versuch es dann noch mal."
 
 #: priv/static/index.html
 msgid "Trips"
@@ -1132,6 +1220,10 @@ msgstr "Update verfügbar – zum Neuladen tippen"
 #: priv/static/app.js
 msgid "Use here"
 msgstr "Hier verwenden"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Warnings and errors from the last few days, as a text file — to send to whoever fixes the app."
+msgstr "Warnungen und Fehler der letzten Tage als Textdatei — zum Senden an die Person, die die App repariert."
 
 #: priv/static/car.js
 msgctxt "car color"

@@ -69,6 +69,10 @@ msgstr "住所（任意）"
 msgid "Address: too long — at most {n}"
 msgstr "住所：長すぎます — 最大 {n}"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Admin"
+msgstr "管理者"
+
 #: priv/static/app.js
 msgid "Already added"
 msgstr "追加済みです"
@@ -84,6 +88,10 @@ msgstr "金額：10 や 7.50 のような数字"
 #: priv/static/app.js
 msgid "Amount: at most {max}"
 msgstr "金額：{max} まで"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Amounts in ride requests and Trips are shown in it."
+msgstr "乗車リクエストと乗車履歴の金額はこの通貨で表示されます。"
 
 #: priv/static/app.js
 msgid "Ask {name} for a ride"
@@ -281,6 +289,10 @@ msgstr "設定を閉じる"
 msgid "Color"
 msgstr "色"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Confirm it's you with Google to open the admin panel."
+msgstr "管理者パネルを開くには、Google で本人確認をしてください。"
+
 #: priv/static/index.html
 msgid "Connecting…"
 msgstr "接続しています…"
@@ -405,6 +417,10 @@ msgstr "ログアウトできませんでした。もう一度お試しくださ
 msgid "Couldn't unblock — try again"
 msgstr "ブロックを解除できませんでした。もう一度お試しください"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Currency"
+msgstr "通貨"
+
 #: priv/static/app.js, priv/static/index.html
 msgctxt "the word typed to delete the account"
 msgid "DELETE"
@@ -437,6 +453,10 @@ msgstr "行き先"
 #: priv/static/app.js
 msgid "Destination: too long — at most {n}"
 msgstr "行き先：長すぎます — 最大 {n}"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Download"
+msgstr "ダウンロード"
 
 #: priv/static/app.js
 msgid "Draft"
@@ -473,6 +493,10 @@ msgstr "先に乗車を終了してください"
 #: priv/static/app.js
 msgid "End your ride first."
 msgstr "先に乗車を終了してください。"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Error log"
+msgstr "エラーログ"
 
 #: priv/static/app.js
 msgid "Finish your current ride first"
@@ -515,6 +539,10 @@ msgstr "ゴールド"
 msgctxt "car color, describing a car"
 msgid "Gold"
 msgstr "ゴールド"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Google came back with a different account — pick the account you're signed in with."
+msgstr "Google が別のアカウントで戻りました。ログインしているアカウントを選んでください。"
 
 #: priv/static/index.html
 msgid "Google can take a little while"
@@ -632,6 +660,10 @@ msgstr "ここで待ち合わせ"
 msgid "Meeting somewhere else? Pick it on the map so the driver goes there."
 msgstr "別の場所で会いますか？ドライバーがそこへ向かえるよう地図で選んでください。"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Memory, connections and what the server is doing, live."
+msgstr "メモリ、接続、サーバーが今していることをリアルタイムで表示します。"
+
 #: priv/static/index.html
 msgid "Message"
 msgstr "メッセージ"
@@ -720,6 +752,10 @@ msgstr "乗車履歴はまだありません"
 msgid "None yet"
 msgstr "まだありません"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Not a currency code — pick one from the list."
+msgstr "通貨コードではありません。リストから選んでください。"
+
 #: priv/static/app.js
 msgid "Not added"
 msgstr "未登録"
@@ -736,9 +772,17 @@ msgstr "メモ（任意）"
 msgid "Note: too long — at most {n}"
 msgstr "メモ：長すぎます — 最大 {n}"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Open Hood Ride"
+msgstr "Hood Ride を開く"
+
 #: priv/static/index.html
 msgid "Open directions in"
 msgstr "経路を開くアプリ"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Open the dashboard"
+msgstr "ダッシュボードを開く"
 
 #: priv/static/index.html
 msgid "Optional. When a ride starts, it's sent to the person you ride with, so they can call you if something's left behind. They keep it in their trips."
@@ -923,7 +967,7 @@ msgstr "リバーサイドモール"
 msgid "Safari Websites (or your browser's name, if you don't use Safari)"
 msgstr "Safari Webサイト（Safari 以外を使っている場合はそのブラウザ名）"
 
-#: priv/static/app.js, priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js, priv/static/index.html
 msgid "Save"
 msgstr "保存"
 
@@ -939,9 +983,17 @@ msgstr "ログアウトするまでこのスマホに保存されます"
 msgid "Saved places"
 msgstr "保存した場所"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Saved."
+msgstr "保存しました。"
+
 #: priv/static/index.html
 msgid "Scan this with your phone's camera to open it."
 msgstr "スマートフォンのカメラでこれを読み取って開いてください。"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Search"
+msgstr "検索"
 
 #: priv/static/index.html
 msgid "Search languages"
@@ -954,6 +1006,10 @@ msgstr "送信"
 #: priv/static/index.html
 msgid "Send request"
 msgstr "リクエストを送信"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Server dashboard"
+msgstr "サーバーのダッシュボード"
 
 #: priv/static/app.js
 msgid "Set where to pick you up — tap 📍 and pick it on the map"
@@ -983,13 +1039,33 @@ msgstr "設定 › プライバシーとセキュリティ › 位置情報サ�
 msgid "Show or hide the map's credits"
 msgstr "地図のクレジットを表示または非表示"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign in to Hood Ride first, then come back to this page."
+msgstr "先に Hood Ride にログインしてから、このページに戻ってください。"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign in with Google"
+msgstr "Google でログイン"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign in with Google to become this install's admin."
+msgstr "Google でログインすると、このインストールの管理者になります。"
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Sign out"
 msgstr "ログアウト"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign out of admin"
+msgstr "管理者画面からログアウト"
+
 #: priv/static/index.html
 msgid "Sign out on all your devices?"
 msgstr "すべてのデバイスでログアウトしますか？"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign-in didn't work — try again."
+msgstr "ログインできませんでした。もう一度お試しください。"
 
 #: lib/hoodride_web/controllers/auth_controller.ex
 msgid "Sign-in is busy right now — try again in a moment."
@@ -1061,6 +1137,14 @@ msgstr "ドライバーは承諾前に金額を見ます。無料の乗車をお
 msgid "The driver sees this before accepting. Put addresses in Pickup and Destination."
 msgstr "ドライバーは承諾前にこれを見ます。住所は乗車場所と行き先に入力してください。"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "This account isn't the admin."
+msgstr "このアカウントは管理者ではありません。"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "This admin link didn't work — it was already used, replaced by a newer one, or more than {n} minutes old. Ask for a new one."
+msgstr "この管理者リンクは使えませんでした。すでに使われたか、新しいリンクに置き換えられたか、{n} 分以上たっています。新しいリンクを依頼してください。"
+
 #: priv/static/app.js
 msgid "This browser can't show the map — turn on hardware acceleration in its settings, or try another browser"
 msgstr "このブラウザでは地図を表示できません。設定でハードウェアアクセラレーションをオンにするか、別のブラウザをお試しください"
@@ -1084,6 +1168,10 @@ msgstr "長すぎます(最大{max}文字)"
 #: priv/static/app.js
 msgid "Too many marks stacked on one letter"
 msgstr "1文字に重ねた記号が多すぎます"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Too many tries — wait a few minutes, then try again."
+msgstr "試行回数が多すぎます。数分待ってから、もう一度お試しください。"
 
 #: priv/static/index.html
 msgid "Trips"
@@ -1132,6 +1220,10 @@ msgstr "アップデートがあります。タップして再読み込み"
 #: priv/static/app.js
 msgid "Use here"
 msgstr "ここで使う"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Warnings and errors from the last few days, as a text file — to send to whoever fixes the app."
+msgstr "ここ数日の警告とエラーをテキストファイルで。アプリを直す人に送るためのものです。"
 
 #: priv/static/car.js
 msgctxt "car color"

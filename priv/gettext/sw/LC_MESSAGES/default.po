@@ -69,6 +69,10 @@ msgstr "Anwani (si lazima)"
 msgid "Address: too long — at most {n}"
 msgstr "Anwani: ndefu mno — si zaidi ya {n}"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Admin"
+msgstr "Msimamizi"
+
 #: priv/static/app.js
 msgid "Already added"
 msgstr "Tayari imeongezwa"
@@ -84,6 +88,10 @@ msgstr "Kiasi: namba, kama 10 au 7.50"
 #: priv/static/app.js
 msgid "Amount: at most {max}"
 msgstr "Kiasi: kisichozidi {max}"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Amounts in ride requests and Trips are shown in it."
+msgstr "Kiasi katika maombi ya safari na katika Safari huonyeshwa kwa sarafu hii."
 
 #: priv/static/app.js
 msgid "Ask {name} for a ride"
@@ -281,6 +289,10 @@ msgstr "Funga mipangilio"
 msgid "Color"
 msgstr "Rangi"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Confirm it's you with Google to open the admin panel."
+msgstr "Thibitisha kwa Google kuwa ni wewe ili kufungua paneli ya msimamizi."
+
 #: priv/static/index.html
 msgid "Connecting…"
 msgstr "Inaunganisha…"
@@ -405,6 +417,10 @@ msgstr "Imeshindwa kutoka — jaribu tena"
 msgid "Couldn't unblock — try again"
 msgstr "Imeshindwa kuondoa kizuizi — jaribu tena"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Currency"
+msgstr "Sarafu"
+
 #: priv/static/app.js, priv/static/index.html
 msgctxt "the word typed to delete the account"
 msgid "DELETE"
@@ -437,6 +453,10 @@ msgstr "Unakoenda"
 #: priv/static/app.js
 msgid "Destination: too long — at most {n}"
 msgstr "Unakoenda: kurefu mno — si zaidi ya {n}"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Download"
+msgstr "Pakua"
 
 #: priv/static/app.js
 msgid "Draft"
@@ -473,6 +493,10 @@ msgstr "Maliza safari yako kwanza"
 #: priv/static/app.js
 msgid "End your ride first."
 msgstr "Maliza safari yako kwanza."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Error log"
+msgstr "Kumbukumbu ya hitilafu"
 
 #: priv/static/app.js
 msgid "Finish your current ride first"
@@ -515,6 +539,10 @@ msgstr "Dhahabu"
 msgctxt "car color, describing a car"
 msgid "Gold"
 msgstr "ya dhahabu"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Google came back with a different account — pick the account you're signed in with."
+msgstr "Google imerudi na akaunti tofauti — chagua akaunti uliyoingia nayo."
 
 #: priv/static/index.html
 msgid "Google can take a little while"
@@ -632,6 +660,10 @@ msgstr "Tukutane hapa"
 msgid "Meeting somewhere else? Pick it on the map so the driver goes there."
 msgstr "Mnakutana mahali pengine? Chagua kwenye ramani ili dereva aende huko."
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Memory, connections and what the server is doing, live."
+msgstr "Kumbukumbu ya mfumo, miunganisho na kile seva inachofanya, moja kwa moja."
+
 #: priv/static/index.html
 msgid "Message"
 msgstr "Ujumbe"
@@ -720,6 +752,10 @@ msgstr "Bado hakuna safari"
 msgid "None yet"
 msgstr "Bado hakuna"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Not a currency code — pick one from the list."
+msgstr "Si msimbo wa sarafu — chagua moja kutoka kwenye orodha."
+
 #: priv/static/app.js
 msgid "Not added"
 msgstr "Haijaongezwa"
@@ -736,9 +772,17 @@ msgstr "Dokezo (si lazima)"
 msgid "Note: too long — at most {n}"
 msgstr "Dokezo: refu mno — si zaidi ya {n}"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Open Hood Ride"
+msgstr "Fungua Hood Ride"
+
 #: priv/static/index.html
 msgid "Open directions in"
 msgstr "Fungua maelekezo kwenye"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Open the dashboard"
+msgstr "Fungua dashibodi"
 
 #: priv/static/index.html
 msgid "Optional. When a ride starts, it's sent to the person you ride with, so they can call you if something's left behind. They keep it in their trips."
@@ -923,7 +967,7 @@ msgstr "Duka kuu la kando ya mto"
 msgid "Safari Websites (or your browser's name, if you don't use Safari)"
 msgstr "Safari Websites (au jina la kivinjari chako, kama hutumii Safari)"
 
-#: priv/static/app.js, priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js, priv/static/index.html
 msgid "Save"
 msgstr "Hifadhi"
 
@@ -939,9 +983,17 @@ msgstr "Huhifadhiwa kwenye simu hii hadi utakapoondoka"
 msgid "Saved places"
 msgstr "Maeneo yaliyohifadhiwa"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Saved."
+msgstr "Imehifadhiwa."
+
 #: priv/static/index.html
 msgid "Scan this with your phone's camera to open it."
 msgstr "Changanua hii kwa kamera ya simu yako ili uifungue."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Search"
+msgstr "Tafuta"
 
 #: priv/static/index.html
 msgid "Search languages"
@@ -954,6 +1006,10 @@ msgstr "Tuma"
 #: priv/static/index.html
 msgid "Send request"
 msgstr "Tuma ombi"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Server dashboard"
+msgstr "Dashibodi ya seva"
 
 #: priv/static/app.js
 msgid "Set where to pick you up — tap 📍 and pick it on the map"
@@ -983,13 +1039,33 @@ msgstr "Settings › Privacy & Security › Location Services › {app} › Whil
 msgid "Show or hide the map's credits"
 msgstr "Onyesha au ficha wachangiaji wa ramani"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign in to Hood Ride first, then come back to this page."
+msgstr "Ingia kwenye Hood Ride kwanza, kisha urudi kwenye ukurasa huu."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign in with Google"
+msgstr "Ingia kwa Google"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign in with Google to become this install's admin."
+msgstr "Ingia kwa Google ili uwe msimamizi wa usakinishaji huu."
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Sign out"
 msgstr "Ondoka"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign out of admin"
+msgstr "Toka kwenye msimamizi"
+
 #: priv/static/index.html
 msgid "Sign out on all your devices?"
 msgstr "Ungependa kuondoka kwenye vifaa vyako vyote?"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign-in didn't work — try again."
+msgstr "Kuingia hakukufanikiwa — jaribu tena."
 
 #: lib/hoodride_web/controllers/auth_controller.ex
 msgid "Sign-in is busy right now — try again in a moment."
@@ -1061,6 +1137,14 @@ msgstr "Dereva huona kiasi kabla ya kukubali. Acha wazi ili kuomba safari ya bur
 msgid "The driver sees this before accepting. Put addresses in Pickup and Destination."
 msgstr "Dereva huona hili kabla ya kukubali. Weka anwani kwenye Mahali pa kuchukuliwa na Unakoenda."
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "This account isn't the admin."
+msgstr "Akaunti hii si msimamizi."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "This admin link didn't work — it was already used, replaced by a newer one, or more than {n} minutes old. Ask for a new one."
+msgstr "Kiungo hiki cha msimamizi hakikufanya kazi — kimeshatumika, kimebadilishwa na kipya zaidi, au kina zaidi ya dakika {n}. Omba kipya."
+
 #: priv/static/app.js
 msgid "This browser can't show the map — turn on hardware acceleration in its settings, or try another browser"
 msgstr "Kivinjari hiki hakiwezi kuonyesha ramani — washa uongezaji kasi wa maunzi kwenye mipangilio yake, au jaribu kivinjari kingine"
@@ -1084,6 +1168,10 @@ msgstr "Ndefu mno — herufi {max} zaidi"
 #: priv/static/app.js
 msgid "Too many marks stacked on one letter"
 msgstr "Alama nyingi mno juu ya herufi moja"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Too many tries — wait a few minutes, then try again."
+msgstr "Majaribio mengi mno — subiri dakika chache, kisha ujaribu tena."
 
 #: priv/static/index.html
 msgid "Trips"
@@ -1132,6 +1220,10 @@ msgstr "Sasisho linapatikana — gusa ili upakie upya"
 #: priv/static/app.js
 msgid "Use here"
 msgstr "Tumia hapa"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Warnings and errors from the last few days, as a text file — to send to whoever fixes the app."
+msgstr "Maonyo na hitilafu za siku chache zilizopita, kama faili ya maandishi — ya kumtumia anayerekebisha programu."
 
 #: priv/static/car.js
 msgctxt "car color"

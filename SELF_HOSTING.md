@@ -151,6 +151,9 @@ inviting anyone, change:
   (`og:` tags) shown when the link is shared
 - `priv/static/app.js` and `priv/static/sendfilter.js`: a few messages
   ("Can't reach Hood Ride…", the location-permission steps)
+- `lib/hoodride_web/controllers/admin_controller.ex`: the admin panel's
+  page title and a few of its lines ("Open Hood Ride")
+- `lib/hoodride/error_log.ex`: the error log file's first line
 - the translations, `priv/gettext/<lang>/LC_MESSAGES/default.po` (one
   per language): the name in their English lines (`msgid`) and their
   translated ones (`msgstr`)
@@ -174,10 +177,36 @@ inviting anyone, change:
 address at your own domain: Cloudflare **Email Routing** (Email → Email
 Routing) forwards it to an inbox you already have.
 
-**Your currency:** amounts on ride requests show in US dollars. For
-another, add its three-letter code to `config/config.exs`, e.g.
-`config :hoodride, currency: "EUR"`. (A choice in an admin page is
-planned.)
+**Your currency:** amounts on ride requests show in US dollars until you
+pick another in the admin panel (below). (Before the panel's choice, a
+`config :hoodride, currency: "EUR"` line in `config/config.exs` still sets
+the starting one.)
+
+## The admin panel
+
+`https://YOUR-DOMAIN/admin` — the currency, the error log to download, and
+the server's dashboard (Phoenix's LiveDashboard: memory, connections, what
+the server is doing).
+
+**Becoming the admin** (once): sign into your app with Google as usual,
+then on the server, from your own account:
+
+```
+sudo bash ~/hoodride/deploy/sudo_rules.sh     # once: installs the helper
+sudo /usr/local/sbin/hoodride-admin-link
+```
+
+It asks for your account's password and prints a one-time link. Open it in
+the browser where you're signed into the app, tap **Sign in with Google**,
+and that Google account is the admin. The link works once, for 15
+minutes; run the command again for a new one (that's also how you add
+another admin, or get back in if you lose access). Nobody can become
+admin without a link from the server.
+
+**Afterwards:** open `/admin` and confirm with Google. You stay signed in
+to the admin panel for 15 minutes without using it, 8 hours at most;
+"Sign out of admin" ends it at once. A restart of the app signs the admin
+out too.
 
 ## Moving to another Cloudflare account
 

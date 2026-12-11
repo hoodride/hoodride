@@ -69,6 +69,10 @@ msgstr "Cím (nem kötelező)"
 msgid "Address: too long — at most {n}"
 msgstr "Cím: túl hosszú — legfeljebb {n}"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Admin"
+msgstr "Adminisztráció"
+
 #: priv/static/app.js
 msgid "Already added"
 msgstr "Már hozzáadtad"
@@ -84,6 +88,10 @@ msgstr "Összeg: szám, pl. 10 vagy 7,50"
 #: priv/static/app.js
 msgid "Amount: at most {max}"
 msgstr "Összeg: legfeljebb {max}"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Amounts in ride requests and Trips are shown in it."
+msgstr "A fuvarkérésekben és az Utak listában szereplő összegek ebben jelennek meg."
 
 #: priv/static/app.js
 msgid "Ask {name} for a ride"
@@ -281,6 +289,10 @@ msgstr "Beállítások bezárása"
 msgid "Color"
 msgstr "Szín"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Confirm it's you with Google to open the admin panel."
+msgstr "Erősítsd meg a Google-lal, hogy te vagy az, és nyisd meg az adminisztrátori panelt."
+
 #: priv/static/index.html
 msgid "Connecting…"
 msgstr "Csatlakozás…"
@@ -405,6 +417,10 @@ msgstr "Nem sikerült kijelentkezni – próbáld újra"
 msgid "Couldn't unblock — try again"
 msgstr "Nem sikerült feloldani a letiltást – próbáld újra"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Currency"
+msgstr "Pénznem"
+
 #: priv/static/app.js, priv/static/index.html
 msgctxt "the word typed to delete the account"
 msgid "DELETE"
@@ -437,6 +453,10 @@ msgstr "Úti cél"
 #: priv/static/app.js
 msgid "Destination: too long — at most {n}"
 msgstr "Úti cél: túl hosszú — legfeljebb {n}"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Download"
+msgstr "Letöltés"
 
 #: priv/static/app.js
 msgid "Draft"
@@ -473,6 +493,10 @@ msgstr "Előbb fejezd be a fuvart"
 #: priv/static/app.js
 msgid "End your ride first."
 msgstr "Előbb fejezd be a fuvart."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Error log"
+msgstr "Hibanapló"
 
 #: priv/static/app.js
 msgid "Finish your current ride first"
@@ -515,6 +539,10 @@ msgstr "Arany"
 msgctxt "car color, describing a car"
 msgid "Gold"
 msgstr "arany"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Google came back with a different account — pick the account you're signed in with."
+msgstr "A Google egy másik fiókkal tért vissza — válaszd azt a fiókot, amellyel be vagy jelentkezve."
 
 #: priv/static/index.html
 msgid "Google can take a little while"
@@ -632,6 +660,10 @@ msgstr "Találkozzunk itt"
 msgid "Meeting somewhere else? Pick it on the map so the driver goes there."
 msgstr "Máshol találkoztok? Válaszd ki a térképen, hogy a sofőr oda menjen."
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Memory, connections and what the server is doing, live."
+msgstr "Memória, kapcsolatok és amit a szerver éppen csinál, élőben."
+
 #: priv/static/index.html
 msgid "Message"
 msgstr "Üzenet"
@@ -720,6 +752,10 @@ msgstr "Még nincs út"
 msgid "None yet"
 msgstr "Még nincs"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Not a currency code — pick one from the list."
+msgstr "Ez nem pénznemkód — válassz egyet a listából."
+
 #: priv/static/app.js
 msgid "Not added"
 msgstr "Nincs megadva"
@@ -736,9 +772,17 @@ msgstr "Megjegyzés (nem kötelező)"
 msgid "Note: too long — at most {n}"
 msgstr "Megjegyzés: túl hosszú — legfeljebb {n}"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Open Hood Ride"
+msgstr "A Hood Ride megnyitása"
+
 #: priv/static/index.html
 msgid "Open directions in"
 msgstr "Útvonal megnyitása itt:"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Open the dashboard"
+msgstr "Az irányítópult megnyitása"
 
 #: priv/static/index.html
 msgid "Optional. When a ride starts, it's sent to the person you ride with, so they can call you if something's left behind. They keep it in their trips."
@@ -923,7 +967,7 @@ msgstr "Folyóparti bevásárlóközpont"
 msgid "Safari Websites (or your browser's name, if you don't use Safari)"
 msgstr "Safari-webhelyek (vagy a böngésződ neve, ha nem a Safarit használod)"
 
-#: priv/static/app.js, priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js, priv/static/index.html
 msgid "Save"
 msgstr "Mentés"
 
@@ -939,9 +983,17 @@ msgstr "Ezen a telefonon maradnak, amíg ki nem jelentkezel"
 msgid "Saved places"
 msgstr "Mentett helyek"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Saved."
+msgstr "Mentve."
+
 #: priv/static/index.html
 msgid "Scan this with your phone's camera to open it."
 msgstr "Olvasd be ezt a telefonod kamerájával a megnyitáshoz."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Search"
+msgstr "Keresés"
 
 #: priv/static/index.html
 msgid "Search languages"
@@ -954,6 +1006,10 @@ msgstr "Küldés"
 #: priv/static/index.html
 msgid "Send request"
 msgstr "Kérés küldése"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Server dashboard"
+msgstr "Szerver irányítópult"
 
 #: priv/static/app.js
 msgid "Set where to pick you up — tap 📍 and pick it on the map"
@@ -983,13 +1039,33 @@ msgstr "Beállítások › Adatvédelem és biztonság › Helymeghatározás �
 msgid "Show or hide the map's credits"
 msgstr "Térképforrások megjelenítése vagy elrejtése"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign in to Hood Ride first, then come back to this page."
+msgstr "Először jelentkezz be a Hood Ride-ba, aztán gyere vissza erre az oldalra."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign in with Google"
+msgstr "Bejelentkezés a Google-lal"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign in with Google to become this install's admin."
+msgstr "Jelentkezz be a Google-lal, hogy te legyél ennek a telepítésnek az adminisztrátora."
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Sign out"
 msgstr "Kijelentkezés"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign out of admin"
+msgstr "Kijelentkezés az adminisztrációból"
+
 #: priv/static/index.html
 msgid "Sign out on all your devices?"
 msgstr "Kijelentkezel minden eszközödön?"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign-in didn't work — try again."
+msgstr "A bejelentkezés nem sikerült — próbáld újra."
 
 #: lib/hoodride_web/controllers/auth_controller.ex
 msgid "Sign-in is busy right now — try again in a moment."
@@ -1061,6 +1137,14 @@ msgstr "A sofőr elfogadás előtt látja az összeget. Hagyd üresen, ha ingyen
 msgid "The driver sees this before accepting. Put addresses in Pickup and Destination."
 msgstr "A sofőr ezt elfogadás előtt látja. A címeket a Felvétel és az Úti cél mezőbe írd."
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "This account isn't the admin."
+msgstr "Ez a fiók nem az adminisztrátoré."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "This admin link didn't work — it was already used, replaced by a newer one, or more than {n} minutes old. Ask for a new one."
+msgstr "Ez az adminisztrátori link nem működött — már felhasználták, egy újabb váltotta fel, vagy {n} percnél régebbi. Kérj egy újat."
+
 #: priv/static/app.js
 msgid "This browser can't show the map — turn on hardware acceleration in its settings, or try another browser"
 msgstr "Ez a böngésző nem tudja megjeleníteni a térképet – kapcsold be a hardveres gyorsítást a beállításaiban, vagy próbálj ki egy másik böngészőt"
@@ -1084,6 +1168,10 @@ msgstr "Túl hosszú – legfeljebb {max} karakter"
 #: priv/static/app.js
 msgid "Too many marks stacked on one letter"
 msgstr "Túl sok jel egy betűn"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Too many tries — wait a few minutes, then try again."
+msgstr "Túl sok próbálkozás — várj néhány percet, aztán próbáld újra."
 
 #: priv/static/index.html
 msgid "Trips"
@@ -1132,6 +1220,10 @@ msgstr "Frissítés érhető el – koppints az újratöltéshez"
 #: priv/static/app.js
 msgid "Use here"
 msgstr "Használat itt"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Warnings and errors from the last few days, as a text file — to send to whoever fixes the app."
+msgstr "Az elmúlt napok figyelmeztetései és hibái szövegfájlként — hogy elküldd annak, aki az alkalmazást javítja."
 
 #: priv/static/car.js
 msgctxt "car color"

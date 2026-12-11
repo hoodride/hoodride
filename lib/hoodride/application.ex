@@ -19,6 +19,8 @@ defmodule Hoodride.Application do
   @impl true
   def start(_type, _args) do
     check_otp!(List.to_string(:erlang.system_info(:otp_release)))
+    # the admin's error log file, when one is configured (prod)
+    Hoodride.ErrorLog.attach()
     Hoodride.Geo.init_tables()
     Hoodride.Chat.init_tables()
     Hoodride.Requests.init_tables()
@@ -30,6 +32,7 @@ defmodule Hoodride.Application do
     Hoodride.SessionStamp.init_table()
     Hoodride.SessionTokens.init_table()
     Hoodride.Blocks.init_table()
+    HoodrideWeb.AdminAuth.init_table()
     Hoodride.Admission.init_table()
     # the build is fixed at boot: files edited later are the NEXT build
     HoodrideWeb.Build.current()
@@ -114,7 +117,12 @@ defmodule Hoodride.Application do
     # See https://elixir.hexdocs.pm/Supervisor.html
     # for other strategies and supported options
     opts = [strategy: :one_for_one, name: Hoodride.Supervisor]
-    Supervisor.start_link(children, opts)
+
+    with {:ok, pid} <- Supervisor.start_link(children, opts) do
+      # the admin's settings into memory (the currency on the app's page)
+      Hoodride.Admin.warm_settings()
+      {:ok, pid}
+    end
   end
 
   # A polite stop (SIGTERM — systemctl restart, deploy.sh): before anything

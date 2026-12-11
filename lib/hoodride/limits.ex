@@ -164,6 +164,13 @@ defmodule Hoodride.Limits do
      "Which device was chosen last is kept this long after an account's last connection."},
     {:sign_in, :language_cookie_ms, 365 * @day,
      "A chosen language is remembered this long (a cookie)."},
+    {:sign_in, :admin_link_ms, 15 * @minute,
+     "A one-time admin link works this long, once (Phoenix's own sign-in links)."},
+    {:sign_in, :admin_link_bytes, 32, "Random bytes in a one-time admin link's code."},
+    {:sign_in, :admin_idle_ms, 15 * @minute,
+     "The admin panel signs its admin out after this long without an admin page (OWASP's idle timeout)…"},
+    {:sign_in, :admin_max_ms, 8 * @hour,
+     "…and after this long in all, then asks for Google again (OWASP's absolute timeout)."},
 
     # ---------- per-address and per-account rate budgets (budget/1) ----------
     {:budgets, :http_budget, [per_minute: 60, burst: 120],
@@ -196,6 +203,11 @@ defmodule Hoodride.Limits do
 
     # ---------- sizes ----------
     {:sizes, :ws_frame_bytes, 65_536, "Bytes in one message on the live connection."},
+    {:sizes, :admin_form_bytes, 4_000,
+     "Bytes in one admin panel form (the only place the app reads a form, not JSON)."},
+    {:sizes, :error_log_file_bytes, 1_000_000,
+     "The admin's error log: each file at most this big (then a new one starts)…"},
+    {:sizes, :error_log_files, 4, "…and this many older files kept beside it; the oldest goes."},
     {:sizes, :turnstile_token_bytes, 2_048,
      "A Turnstile pass at most this long (Cloudflare's limit): anything else is refused without asking Cloudflare."},
     {:sizes, :http_body_bytes, 64_000, "Bytes in one request's body."},

@@ -69,6 +69,10 @@ msgstr "Address (opsyonal)"
 msgid "Address: too long — at most {n}"
 msgstr "Address: masyadong mahaba — hanggang {n}"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Admin"
+msgstr "Admin"
+
 #: priv/static/app.js
 msgid "Already added"
 msgstr "Naidagdag na"
@@ -84,6 +88,10 @@ msgstr "Halaga: isang numero, gaya ng 10 o 7.50"
 #: priv/static/app.js
 msgid "Amount: at most {max}"
 msgstr "Halaga: hanggang {max} lang"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Amounts in ride requests and Trips are shown in it."
+msgstr "Dito ipinapakita ang mga halaga sa mga hiling ng sakay at sa Mga biyahe."
 
 #: priv/static/app.js
 msgid "Ask {name} for a ride"
@@ -281,6 +289,10 @@ msgstr "Isara ang mga setting"
 msgid "Color"
 msgstr "Kulay"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Confirm it's you with Google to open the admin panel."
+msgstr "Kumpirmahin gamit ang Google na ikaw ito para buksan ang admin panel."
+
 #: priv/static/index.html
 msgid "Connecting…"
 msgstr "Kumokonekta…"
@@ -405,6 +417,10 @@ msgstr "Hindi maka-sign out — subukan ulit"
 msgid "Couldn't unblock — try again"
 msgstr "Hindi ma-unblock — subukan ulit"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Currency"
+msgstr "Salapi"
+
 #: priv/static/app.js, priv/static/index.html
 msgctxt "the word typed to delete the account"
 msgid "DELETE"
@@ -437,6 +453,10 @@ msgstr "Destinasyon"
 #: priv/static/app.js
 msgid "Destination: too long — at most {n}"
 msgstr "Destinasyon: masyadong mahaba — hanggang {n}"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Download"
+msgstr "I-download"
 
 #: priv/static/app.js
 msgid "Draft"
@@ -473,6 +493,10 @@ msgstr "Tapusin muna ang sakay mo"
 #: priv/static/app.js
 msgid "End your ride first."
 msgstr "Tapusin muna ang sakay mo."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Error log"
+msgstr "Log ng mga error"
 
 #: priv/static/app.js
 msgid "Finish your current ride first"
@@ -515,6 +539,10 @@ msgstr "Ginto"
 msgctxt "car color, describing a car"
 msgid "Gold"
 msgstr "ginto"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Google came back with a different account — pick the account you're signed in with."
+msgstr "Ibang account ang ibinalik ng Google — piliin ang account na naka-sign in ka."
 
 #: priv/static/index.html
 msgid "Google can take a little while"
@@ -632,6 +660,10 @@ msgstr "Dito tayo magkita"
 msgid "Meeting somewhere else? Pick it on the map so the driver goes there."
 msgstr "Sa ibang lugar kayo magkikita? Piliin ito sa mapa para doon pumunta ang driver."
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Memory, connections and what the server is doing, live."
+msgstr "Memory, mga koneksyon at ang ginagawa ng server, live."
+
 #: priv/static/index.html
 msgid "Message"
 msgstr "Mensahe"
@@ -720,6 +752,10 @@ msgstr "Wala pang biyahe"
 msgid "None yet"
 msgstr "Wala pa"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Not a currency code — pick one from the list."
+msgstr "Hindi code ng salapi — pumili ng isa mula sa listahan."
+
 #: priv/static/app.js
 msgid "Not added"
 msgstr "Hindi pa naidagdag"
@@ -736,9 +772,17 @@ msgstr "Note (opsyonal)"
 msgid "Note: too long — at most {n}"
 msgstr "Note: masyadong mahaba — hanggang {n}"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Open Hood Ride"
+msgstr "Buksan ang Hood Ride"
+
 #: priv/static/index.html
 msgid "Open directions in"
 msgstr "Buksan ang direksyon sa"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Open the dashboard"
+msgstr "Buksan ang dashboard"
 
 #: priv/static/index.html
 msgid "Optional. When a ride starts, it's sent to the person you ride with, so they can call you if something's left behind. They keep it in their trips."
@@ -923,7 +967,7 @@ msgstr "Riverside Mall"
 msgid "Safari Websites (or your browser's name, if you don't use Safari)"
 msgstr "Safari Websites (o ang pangalan ng browser mo, kung hindi ka gumagamit ng Safari)"
 
-#: priv/static/app.js, priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js, priv/static/index.html
 msgid "Save"
 msgstr "I-save"
 
@@ -939,9 +983,17 @@ msgstr "Itinatago sa phone na ito hanggang mag-sign out ka"
 msgid "Saved places"
 msgstr "Mga naka-save na lugar"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Saved."
+msgstr "Na-save."
+
 #: priv/static/index.html
 msgid "Scan this with your phone's camera to open it."
 msgstr "I-scan ito gamit ang camera ng phone mo para buksan ito."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Search"
+msgstr "Maghanap"
 
 #: priv/static/index.html
 msgid "Search languages"
@@ -954,6 +1006,10 @@ msgstr "Ipadala"
 #: priv/static/index.html
 msgid "Send request"
 msgstr "Ipadala ang hiling"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Server dashboard"
+msgstr "Dashboard ng server"
 
 #: priv/static/app.js
 msgid "Set where to pick you up — tap 📍 and pick it on the map"
@@ -983,13 +1039,33 @@ msgstr "Settings › Privacy & Security › Location Services › {app} › Whil
 msgid "Show or hide the map's credits"
 msgstr "Ipakita o itago ang mga credit ng mapa"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign in to Hood Ride first, then come back to this page."
+msgstr "Mag-sign in muna sa Hood Ride, tapos bumalik sa pahinang ito."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign in with Google"
+msgstr "Mag-sign in gamit ang Google"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign in with Google to become this install's admin."
+msgstr "Mag-sign in gamit ang Google para maging admin ng install na ito."
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Sign out"
 msgstr "Mag-sign out"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign out of admin"
+msgstr "Mag-sign out sa admin"
+
 #: priv/static/index.html
 msgid "Sign out on all your devices?"
 msgstr "Mag-sign out sa lahat ng device mo?"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign-in didn't work — try again."
+msgstr "Hindi gumana ang pag-sign in — subukan ulit."
 
 #: lib/hoodride_web/controllers/auth_controller.ex
 msgid "Sign-in is busy right now — try again in a moment."
@@ -1061,6 +1137,14 @@ msgstr "Nakikita ng driver ang halaga bago tumanggap. Iwanang walang laman para 
 msgid "The driver sees this before accepting. Put addresses in Pickup and Destination."
 msgstr "Nakikita ito ng driver bago tumanggap. Ilagay ang mga address sa Sunduan at Destinasyon."
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "This account isn't the admin."
+msgstr "Hindi admin ang account na ito."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "This admin link didn't work — it was already used, replaced by a newer one, or more than {n} minutes old. Ask for a new one."
+msgstr "Hindi gumana ang admin link na ito — nagamit na, napalitan na ng mas bago, o lampas na sa {n} minuto. Humingi ng bago."
+
 #: priv/static/app.js
 msgid "This browser can't show the map — turn on hardware acceleration in its settings, or try another browser"
 msgstr "Hindi maipakita ng browser na ito ang mapa — i-on ang hardware acceleration sa settings nito, o sumubok ng ibang browser"
@@ -1084,6 +1168,10 @@ msgstr "Masyadong mahaba — hanggang {max} na character lang"
 #: priv/static/app.js
 msgid "Too many marks stacked on one letter"
 msgstr "Masyadong maraming marka sa isang titik"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Too many tries — wait a few minutes, then try again."
+msgstr "Masyadong maraming subok — maghintay ng ilang minuto, tapos subukan ulit."
 
 #: priv/static/index.html
 msgid "Trips"
@@ -1132,6 +1220,10 @@ msgstr "May update — i-tap para i-reload"
 #: priv/static/app.js
 msgid "Use here"
 msgstr "Gamitin dito"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Warnings and errors from the last few days, as a text file — to send to whoever fixes the app."
+msgstr "Mga babala at error mula sa nakaraang ilang araw, bilang text file — para ipadala sa nag-aayos ng app."
 
 #: priv/static/car.js
 msgctxt "car color"

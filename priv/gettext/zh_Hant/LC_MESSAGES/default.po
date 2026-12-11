@@ -69,6 +69,10 @@ msgstr "地址（選填）"
 msgid "Address: too long — at most {n}"
 msgstr "地址：太長了 — 最多 {n}"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Admin"
+msgstr "管理員"
+
 #: priv/static/app.js
 msgid "Already added"
 msgstr "已新增"
@@ -84,6 +88,10 @@ msgstr "金額：一個數字，例如 10 或 7.50"
 #: priv/static/app.js
 msgid "Amount: at most {max}"
 msgstr "金額：最多 {max}"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Amounts in ride requests and Trips are shown in it."
+msgstr "搭車請求和行程中的金額以此貨幣顯示。"
 
 #: priv/static/app.js
 msgid "Ask {name} for a ride"
@@ -281,6 +289,10 @@ msgstr "關閉設定"
 msgid "Color"
 msgstr "顏色"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Confirm it's you with Google to open the admin panel."
+msgstr "用 Google 確認是你本人，以開啟管理員面板。"
+
 #: priv/static/index.html
 msgid "Connecting…"
 msgstr "連線中…"
@@ -405,6 +417,10 @@ msgstr "無法登出，請再試一次"
 msgid "Couldn't unblock — try again"
 msgstr "無法解除封鎖，請再試一次"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Currency"
+msgstr "貨幣"
+
 #: priv/static/app.js, priv/static/index.html
 msgctxt "the word typed to delete the account"
 msgid "DELETE"
@@ -437,6 +453,10 @@ msgstr "目的地"
 #: priv/static/app.js
 msgid "Destination: too long — at most {n}"
 msgstr "目的地：太長了 — 最多 {n}"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Download"
+msgstr "下載"
 
 #: priv/static/app.js
 msgid "Draft"
@@ -473,6 +493,10 @@ msgstr "請先結束你的行程"
 #: priv/static/app.js
 msgid "End your ride first."
 msgstr "請先結束你的行程。"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Error log"
+msgstr "錯誤紀錄"
 
 #: priv/static/app.js
 msgid "Finish your current ride first"
@@ -515,6 +539,10 @@ msgstr "金色"
 msgctxt "car color, describing a car"
 msgid "Gold"
 msgstr "金色"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Google came back with a different account — pick the account you're signed in with."
+msgstr "Google 返回了另一個帳號——請選擇你已登入的帳號。"
 
 #: priv/static/index.html
 msgid "Google can take a little while"
@@ -632,6 +660,10 @@ msgstr "在這裡碰面"
 msgid "Meeting somewhere else? Pick it on the map so the driver goes there."
 msgstr "在別處碰面？在地圖上選，讓司機去那裡。"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Memory, connections and what the server is doing, live."
+msgstr "記憶體、連線以及伺服器正在做什麼，即時顯示。"
+
 #: priv/static/index.html
 msgid "Message"
 msgstr "訊息"
@@ -720,6 +752,10 @@ msgstr "還沒有行程"
 msgid "None yet"
 msgstr "尚無"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Not a currency code — pick one from the list."
+msgstr "這不是貨幣代碼——請從清單中選擇一個。"
+
 #: priv/static/app.js
 msgid "Not added"
 msgstr "未新增"
@@ -736,9 +772,17 @@ msgstr "備註（選填）"
 msgid "Note: too long — at most {n}"
 msgstr "備註：太長了 — 最多 {n}"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Open Hood Ride"
+msgstr "開啟 Hood Ride"
+
 #: priv/static/index.html
 msgid "Open directions in"
 msgstr "在以下應用程式中開啟路線"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Open the dashboard"
+msgstr "開啟儀表板"
 
 #: priv/static/index.html
 msgid "Optional. When a ride starts, it's sent to the person you ride with, so they can call you if something's left behind. They keep it in their trips."
@@ -923,7 +967,7 @@ msgstr "河畔購物中心"
 msgid "Safari Websites (or your browser's name, if you don't use Safari)"
 msgstr "Safari網站（如果你不是使用 Safari，則為你使用的瀏覽器名稱）"
 
-#: priv/static/app.js, priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js, priv/static/index.html
 msgid "Save"
 msgstr "儲存"
 
@@ -939,9 +983,17 @@ msgstr "儲存在這支手機上，直到你登出"
 msgid "Saved places"
 msgstr "儲存的地點"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Saved."
+msgstr "已儲存。"
+
 #: priv/static/index.html
 msgid "Scan this with your phone's camera to open it."
 msgstr "用手機相機掃描此碼即可開啟。"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Search"
+msgstr "搜尋"
 
 #: priv/static/index.html
 msgid "Search languages"
@@ -954,6 +1006,10 @@ msgstr "傳送"
 #: priv/static/index.html
 msgid "Send request"
 msgstr "送出請求"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Server dashboard"
+msgstr "伺服器儀表板"
 
 #: priv/static/app.js
 msgid "Set where to pick you up — tap 📍 and pick it on the map"
@@ -983,13 +1039,33 @@ msgstr "設定 › 隱私權與安全性 › 定位服務 › {app} › 使用 A
 msgid "Show or hide the map's credits"
 msgstr "顯示或隱藏地圖版權資訊"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign in to Hood Ride first, then come back to this page."
+msgstr "請先登入 Hood Ride，然後回到此頁面。"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign in with Google"
+msgstr "使用 Google 登入"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign in with Google to become this install's admin."
+msgstr "使用 Google 登入，成為此安裝的管理員。"
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Sign out"
 msgstr "登出"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign out of admin"
+msgstr "登出管理員面板"
+
 #: priv/static/index.html
 msgid "Sign out on all your devices?"
 msgstr "要在你的所有裝置上登出嗎？"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign-in didn't work — try again."
+msgstr "登入失敗——請再試一次。"
 
 #: lib/hoodride_web/controllers/auth_controller.ex
 msgid "Sign-in is busy right now — try again in a moment."
@@ -1061,6 +1137,14 @@ msgstr "司機接單前能看到金額。留空即請求免費搭車。"
 msgid "The driver sees this before accepting. Put addresses in Pickup and Destination."
 msgstr "司機在接單前會看到這些。地址請寫在上車點和目的地裡。"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "This account isn't the admin."
+msgstr "此帳號不是管理員。"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "This admin link didn't work — it was already used, replaced by a newer one, or more than {n} minutes old. Ask for a new one."
+msgstr "此管理員連結無效——它已被使用、已被較新的連結取代，或已超過 {n} 分鐘。請索取新連結。"
+
 #: priv/static/app.js
 msgid "This browser can't show the map — turn on hardware acceleration in its settings, or try another browser"
 msgstr "此瀏覽器無法顯示地圖，請在其設定中開啟硬體加速，或改用其他瀏覽器"
@@ -1084,6 +1168,10 @@ msgstr "太長了——最多 {max} 個字元"
 #: priv/static/app.js
 msgid "Too many marks stacked on one letter"
 msgstr "一個字上疊了太多符號"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Too many tries — wait a few minutes, then try again."
+msgstr "嘗試次數過多——請等幾分鐘後再試。"
 
 #: priv/static/index.html
 msgid "Trips"
@@ -1132,6 +1220,10 @@ msgstr "有可用的更新，輕觸即可重新載入"
 #: priv/static/app.js
 msgid "Use here"
 msgstr "在這裡使用"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Warnings and errors from the last few days, as a text file — to send to whoever fixes the app."
+msgstr "過去幾天的警告和錯誤，以文字檔形式——用於傳給修復應用程式的人。"
 
 #: priv/static/car.js
 msgctxt "car color"

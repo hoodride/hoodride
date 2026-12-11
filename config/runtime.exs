@@ -41,6 +41,13 @@ if config_env() in [:prod, :loadtest] do
       For example: /etc/hoodride/hoodride.db
       """
 
+  # the app's own warnings-and-errors file, for the admin's "Download"
+  # (Hoodride.ErrorLog): beside the database, where only the app's user may
+  # enter (hoodride.service StateDirectory)
+  config :hoodride,
+         :error_log,
+         System.get_env("ERROR_LOG_PATH") || Path.join(Path.dirname(database_path), "errors.log")
+
   # The pool: 5 (ecto_sqlite3's default; cores × 2 + 1 for a 2-core server
   # — HikariCP's "About Pool Sizing": small pools are faster; SQLite runs
   # one write at a time anyway). A BURST may wait rather than fail:

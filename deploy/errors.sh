@@ -50,7 +50,7 @@ elif ! log=$(ssh ${key[@]+"${key[@]}"} "$HOST" "id -nG | grep -qw systemd-journa
 fi
 
 lines=$(printf '%s\n' "$log" |
-  grep -E 'client error:|repair: |sweep step .* failed|sign-in: |turnstile: |memory: (refusing|accepting) |^copies cleanup: ' |
+  grep -E 'client error:|repair: |sweep step .* failed|sign-in: |turnstile: |memory: (refusing|accepting) |^copies cleanup: |error log: ' |
   sed -E 's/^.*\[(warning|error)\] //; s/ build=[0-9a-f]+//')
 
 # a load report's facts ([how: …; after 3s] — loadcheck.js) differ phone to

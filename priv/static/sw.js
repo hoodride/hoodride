@@ -140,6 +140,10 @@ self.addEventListener("fetch", (e) => {
   // profile photos: the browser's own cache keeps them (private, immutable);
   // a copy here would hold others' photos past a sign-out, errors included
   if (url.pathname.startsWith("/avatars/")) return;
+  // the admin panel: its pages and the error log never kept here (a shared
+  // phone kept them past "Sign out of admin"; offline, a stale panel —
+  // review round 3, 2026-12-10)
+  if (url.pathname === "/admin" || url.pathname.startsWith("/admin/")) return;
 
   // the home page in a language (/, /ja, /pt-BR): "/" sends a visitor to
   // theirs, so the one they opened is also kept as "/" — offline, "/" (the

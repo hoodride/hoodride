@@ -1,5 +1,6 @@
 defmodule HoodrideWeb.Router do
   use HoodrideWeb, :router
+  import Phoenix.LiveDashboard.Router
 
   # every HTTP endpoint: who is signed in — decided on the server
   # (HoodrideWeb.Auth) — then its budget, per account or per address
@@ -109,6 +110,61 @@ defmodule HoodrideWeb.Router do
     pipe_through [:session, :own_pages]
 
     post "/start", AuthController, :checked_start
+  end
+
+  # the admin panel (owner, 2026-12-10): pages made on the server, with
+  # Phoenix's forgery token on every form (protect_from_forgery — the
+  # session's token, checked on each POST); never kept by a browser
+  pipeline :admin_page do
+    plug :accepts, ["html"]
+    # the admin's forms are plain HTML forms (an encoded body): read HERE
+    # only, and small — the rest of the app stays JSON-only (Endpoint's
+    # Plug.Parsers passes this body on unread)
+    plug Plug.Parsers,
+      parsers: [:urlencoded],
+      pass: ["*/*"],
+      length: Hoodride.Limits.admin_form_bytes()
+    plug :fetch_session
+    plug HoodrideWeb.CurrentUser
+    plug HoodrideWeb.HttpBudget
+    plug :protect_from_forgery
+  end
+
+  # …and what only an open admin time may reach (HoodrideWeb.AdminAuth),
+  # with this page's own CSP nonce for LiveDashboard (HoodrideWeb.AdminCsp)
+  pipeline :admin_only do
+    plug HoodrideWeb.AdminAuth
+    plug HoodrideWeb.AdminCsp
+  end
+
+  scope "/admin", HoodrideWeb do
+    pipe_through :admin_page
+
+    get "/", AdminController, :index
+    get "/claim", AdminController, :claim
+    post "/sign-out", AdminController, :sign_out
+  end
+
+  scope "/admin", HoodrideWeb do
+    pipe_through [:admin_page, :admin_only]
+
+    post "/currency", AdminController, :currency
+    get "/log", AdminController, :log
+  end
+
+  # the server dashboard: the Phoenix team's LiveDashboard — its page behind
+  # the admin pipeline, its live connection checked by the same rule at its
+  # start (on_mount — the official README: "put authentication in front
+  # of it"). Its own scope: the dashboard's modules aren't HoodrideWeb's
+  scope "/admin" do
+    pipe_through [:admin_page, :admin_only]
+
+    live_dashboard "/dashboard",
+      metrics: HoodrideWeb.Telemetry,
+      on_mount: HoodrideWeb.AdminAuth,
+      csp_nonce_assign_key: :csp_nonce,
+      # (its log stream needs a plug in the endpoint the app doesn't run)
+      request_logger: false
   end
 
   # the PWA itself. Any other path: the app too — typos and stray links

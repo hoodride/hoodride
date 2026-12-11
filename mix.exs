@@ -10,7 +10,11 @@ defmodule Hoodride.MixProject do
       start_permanent: Mix.env() == :prod,
       aliases: aliases(),
       deps: deps(),
-      listeners: [Phoenix.CodeReloader]
+      listeners: [Phoenix.CodeReloader],
+      # os_mon serves only the admin dashboard's OS page: if it ever gives
+      # up, the page goes — never the app (Mix's default for an app is
+      # :permanent: its end stops the node — admin panel review round 7)
+      releases: [hoodride: [applications: [os_mon: :temporary]]]
     ]
   end
 
@@ -20,7 +24,9 @@ defmodule Hoodride.MixProject do
   def application do
     [
       mod: {Hoodride.Application, []},
-      extra_applications: [:logger, :runtime_tools]
+      # :os_mon — the server's CPU, memory and disk on the admin's dashboard
+      # (LiveDashboard's OS page; Erlang's own monitor)
+      extra_applications: [:logger, :runtime_tools, :os_mon]
     ]
   end
 
@@ -39,7 +45,7 @@ defmodule Hoodride.MixProject do
   # Type `mix help deps` for examples and options.
   defp deps do
     [
-      {:phoenix, "~> 1.8.16"},
+      {:phoenix, "~> 1.8.18"},
       {:phoenix_ecto, "~> 4.5"},
       {:ecto_sql, "~> 3.13"},
       {:ecto_sqlite3, ">= 0.0.0"},
@@ -50,6 +56,12 @@ defmodule Hoodride.MixProject do
       {:bandit, "~> 1.5"},
       {:req, "~> 0.5"},
       {:hammer, "~> 7.0"},
+      # the admin's server dashboard (owner, 2026-12-10): the Phoenix team's
+      # LiveDashboard and what it runs on — official Phoenix libraries,
+      # behind the admin sign-in only (HoodrideWeb.AdminAuth)
+      {:phoenix_live_dashboard, "~> 0.9.1"},
+      {:phoenix_live_view, "~> 1.2"},
+      {:phoenix_html, "~> 4.4"},
       # minifies our own JS at deploy (and for the browser journeys): the
       # Phoenix team's package; it downloads the esbuild program, checking
       # npm's signature and its SHA-512 (config :esbuild, Mix.Tasks.Hoodride.Minify)

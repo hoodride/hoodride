@@ -69,6 +69,10 @@ msgstr "Адрес (необязательно)"
 msgid "Address: too long — at most {n}"
 msgstr "Адрес: слишком длинный — не больше {n}"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Admin"
+msgstr "Администрирование"
+
 #: priv/static/app.js
 msgid "Already added"
 msgstr "Уже добавлено"
@@ -84,6 +88,10 @@ msgstr "Сумма: число, например 10 или 7,50"
 #: priv/static/app.js
 msgid "Amount: at most {max}"
 msgstr "Сумма: не больше {max}"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Amounts in ride requests and Trips are shown in it."
+msgstr "Суммы в запросах на поездку и в Поездках показываются в этой валюте."
 
 #: priv/static/app.js
 msgid "Ask {name} for a ride"
@@ -281,6 +289,10 @@ msgstr "Закрыть настройки"
 msgid "Color"
 msgstr "Цвет"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Confirm it's you with Google to open the admin panel."
+msgstr "Подтвердите через Google, что это вы, чтобы открыть панель администратора."
+
 #: priv/static/index.html
 msgid "Connecting…"
 msgstr "Подключение…"
@@ -405,6 +417,10 @@ msgstr "Не удалось выйти. Попробуйте ещё раз"
 msgid "Couldn't unblock — try again"
 msgstr "Не удалось разблокировать. Попробуйте ещё раз"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Currency"
+msgstr "Валюта"
+
 #: priv/static/app.js, priv/static/index.html
 msgctxt "the word typed to delete the account"
 msgid "DELETE"
@@ -437,6 +453,10 @@ msgstr "Пункт назначения"
 #: priv/static/app.js
 msgid "Destination: too long — at most {n}"
 msgstr "Пункт назначения: слишком длинный — не больше {n}"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Download"
+msgstr "Скачать"
 
 #: priv/static/app.js
 msgid "Draft"
@@ -473,6 +493,10 @@ msgstr "Сначала завершите поездку"
 #: priv/static/app.js
 msgid "End your ride first."
 msgstr "Сначала завершите поездку."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Error log"
+msgstr "Журнал ошибок"
 
 #: priv/static/app.js
 msgid "Finish your current ride first"
@@ -515,6 +539,10 @@ msgstr "Золотистый"
 msgctxt "car color, describing a car"
 msgid "Gold"
 msgstr "золотистый"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Google came back with a different account — pick the account you're signed in with."
+msgstr "Google вернулся с другим аккаунтом — выберите аккаунт, в который вы вошли."
 
 #: priv/static/index.html
 msgid "Google can take a little while"
@@ -632,6 +660,10 @@ msgstr "Встретимся здесь"
 msgid "Meeting somewhere else? Pick it on the map so the driver goes there."
 msgstr "Встречаетесь в другом месте? Выберите его на карте, чтобы водитель поехал туда."
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Memory, connections and what the server is doing, live."
+msgstr "Память, подключения и что делает сервер, в реальном времени."
+
 #: priv/static/index.html
 msgid "Message"
 msgstr "Сообщение"
@@ -720,6 +752,10 @@ msgstr "Поездок пока нет"
 msgid "None yet"
 msgstr "Пока нет"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Not a currency code — pick one from the list."
+msgstr "Это не код валюты — выберите валюту из списка."
+
 #: priv/static/app.js
 msgid "Not added"
 msgstr "Не добавлен"
@@ -736,9 +772,17 @@ msgstr "Заметка (необязательно)"
 msgid "Note: too long — at most {n}"
 msgstr "Заметка: слишком длинная — не больше {n}"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Open Hood Ride"
+msgstr "Открыть Hood Ride"
+
 #: priv/static/index.html
 msgid "Open directions in"
 msgstr "Открыть маршрут в"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Open the dashboard"
+msgstr "Открыть панель"
 
 #: priv/static/index.html
 msgid "Optional. When a ride starts, it's sent to the person you ride with, so they can call you if something's left behind. They keep it in their trips."
@@ -923,7 +967,7 @@ msgstr "Торговый центр у реки"
 msgid "Safari Websites (or your browser's name, if you don't use Safari)"
 msgstr "Сайты Safari (или название вашего браузера, если вы не пользуетесь Safari)"
 
-#: priv/static/app.js, priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js, priv/static/index.html
 msgid "Save"
 msgstr "Сохранить"
 
@@ -939,9 +983,17 @@ msgstr "Хранятся на этом телефоне, пока вы не вы
 msgid "Saved places"
 msgstr "Сохранённые места"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Saved."
+msgstr "Сохранено."
+
 #: priv/static/index.html
 msgid "Scan this with your phone's camera to open it."
 msgstr "Отсканируйте этот код камерой телефона, чтобы открыть приложение."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Search"
+msgstr "Поиск"
 
 #: priv/static/index.html
 msgid "Search languages"
@@ -954,6 +1006,10 @@ msgstr "Отправить"
 #: priv/static/index.html
 msgid "Send request"
 msgstr "Отправить запрос"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Server dashboard"
+msgstr "Панель сервера"
 
 #: priv/static/app.js
 msgid "Set where to pick you up — tap 📍 and pick it on the map"
@@ -983,13 +1039,33 @@ msgstr "Настройки › Конфиденциальность и безо�
 msgid "Show or hide the map's credits"
 msgstr "Показать или скрыть авторов карты"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign in to Hood Ride first, then come back to this page."
+msgstr "Сначала войдите в Hood Ride, а потом вернитесь на эту страницу."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign in with Google"
+msgstr "Войти через Google"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign in with Google to become this install's admin."
+msgstr "Войдите через Google, чтобы стать администратором этой установки."
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Sign out"
 msgstr "Выйти"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign out of admin"
+msgstr "Выйти из администрирования"
+
 #: priv/static/index.html
 msgid "Sign out on all your devices?"
 msgstr "Выйти на всех ваших устройствах?"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign-in didn't work — try again."
+msgstr "Войти не получилось — попробуйте ещё раз."
 
 #: lib/hoodride_web/controllers/auth_controller.ex
 msgid "Sign-in is busy right now — try again in a moment."
@@ -1061,6 +1137,14 @@ msgstr "Водитель видит сумму до принятия. Остав
 msgid "The driver sees this before accepting. Put addresses in Pickup and Destination."
 msgstr "Водитель видит это до принятия. Адреса пишите в «Посадка» и «Пункт назначения»."
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "This account isn't the admin."
+msgstr "Этот аккаунт — не администратор."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "This admin link didn't work — it was already used, replaced by a newer one, or more than {n} minutes old. Ask for a new one."
+msgstr "Эта ссылка администратора не сработала — ею уже воспользовались, её заменила более новая, или ей больше {n} минут. Попросите новую."
+
 #: priv/static/app.js
 msgid "This browser can't show the map — turn on hardware acceleration in its settings, or try another browser"
 msgstr "Этот браузер не может показать карту. Включите аппаратное ускорение в его настройках или попробуйте другой браузер"
@@ -1084,6 +1168,10 @@ msgstr "Слишком длинно — не больше {max} символов
 #: priv/static/app.js
 msgid "Too many marks stacked on one letter"
 msgstr "Слишком много знаков на одной букве"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Too many tries — wait a few minutes, then try again."
+msgstr "Слишком много попыток — подождите несколько минут и попробуйте снова."
 
 #: priv/static/index.html
 msgid "Trips"
@@ -1132,6 +1220,10 @@ msgstr "Доступно обновление. Нажмите, чтобы пер
 #: priv/static/app.js
 msgid "Use here"
 msgstr "Использовать здесь"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Warnings and errors from the last few days, as a text file — to send to whoever fixes the app."
+msgstr "Предупреждения и ошибки за последние дни, текстовым файлом — чтобы отправить тому, кто чинит приложение."
 
 #: priv/static/car.js
 msgctxt "car color"

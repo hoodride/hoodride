@@ -69,6 +69,10 @@ msgstr "Adres (optioneel)"
 msgid "Address: too long — at most {n}"
 msgstr "Adres: te lang — hoogstens {n}"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Admin"
+msgstr "Beheer"
+
 #: priv/static/app.js
 msgid "Already added"
 msgstr "Al toegevoegd"
@@ -84,6 +88,10 @@ msgstr "Bedrag: een getal, zoals 10 of 7,50"
 #: priv/static/app.js
 msgid "Amount: at most {max}"
 msgstr "Bedrag: hoogstens {max}"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Amounts in ride requests and Trips are shown in it."
+msgstr "Bedragen in ritverzoeken en in Ritten worden erin getoond."
 
 #: priv/static/app.js
 msgid "Ask {name} for a ride"
@@ -281,6 +289,10 @@ msgstr "Instellingen sluiten"
 msgid "Color"
 msgstr "Kleur"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Confirm it's you with Google to open the admin panel."
+msgstr "Bevestig met Google dat jij het bent om het beheerpaneel te openen."
+
 #: priv/static/index.html
 msgid "Connecting…"
 msgstr "Verbinden…"
@@ -405,6 +417,10 @@ msgstr "Uitloggen mislukt. Probeer het opnieuw"
 msgid "Couldn't unblock — try again"
 msgstr "Deblokkeren lukt niet. Probeer het opnieuw"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Currency"
+msgstr "Valuta"
+
 #: priv/static/app.js, priv/static/index.html
 msgctxt "the word typed to delete the account"
 msgid "DELETE"
@@ -437,6 +453,10 @@ msgstr "Bestemming"
 #: priv/static/app.js
 msgid "Destination: too long — at most {n}"
 msgstr "Bestemming: te lang — hoogstens {n}"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Download"
+msgstr "Downloaden"
 
 #: priv/static/app.js
 msgid "Draft"
@@ -473,6 +493,10 @@ msgstr "Beëindig eerst je rit"
 #: priv/static/app.js
 msgid "End your ride first."
 msgstr "Beëindig eerst je rit."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Error log"
+msgstr "Foutenlogboek"
 
 #: priv/static/app.js
 msgid "Finish your current ride first"
@@ -515,6 +539,10 @@ msgstr "Goud"
 msgctxt "car color, describing a car"
 msgid "Gold"
 msgstr "goudkleurige"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Google came back with a different account — pick the account you're signed in with."
+msgstr "Google kwam terug met een ander account — kies het account waarmee je bent ingelogd."
 
 #: priv/static/index.html
 msgid "Google can take a little while"
@@ -632,6 +660,10 @@ msgstr "Hier afspreken"
 msgid "Meeting somewhere else? Pick it on the map so the driver goes there."
 msgstr "Spreek je ergens anders af? Kies het op de kaart zodat de chauffeur daarheen rijdt."
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Memory, connections and what the server is doing, live."
+msgstr "Geheugen, verbindingen en wat de server doet, live."
+
 #: priv/static/index.html
 msgid "Message"
 msgstr "Bericht"
@@ -720,6 +752,10 @@ msgstr "Nog geen ritten"
 msgid "None yet"
 msgstr "Nog geen"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Not a currency code — pick one from the list."
+msgstr "Geen valutacode — kies er een uit de lijst."
+
 #: priv/static/app.js
 msgid "Not added"
 msgstr "Niet toegevoegd"
@@ -736,9 +772,17 @@ msgstr "Notitie (optioneel)"
 msgid "Note: too long — at most {n}"
 msgstr "Notitie: te lang — hoogstens {n}"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Open Hood Ride"
+msgstr "Hood Ride openen"
+
 #: priv/static/index.html
 msgid "Open directions in"
 msgstr "Route openen in"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Open the dashboard"
+msgstr "Dashboard openen"
 
 #: priv/static/index.html
 msgid "Optional. When a ride starts, it's sent to the person you ride with, so they can call you if something's left behind. They keep it in their trips."
@@ -923,7 +967,7 @@ msgstr "Winkelcentrum aan de rivier"
 msgid "Safari Websites (or your browser's name, if you don't use Safari)"
 msgstr "Safari-sites (of de naam van je browser als je Safari niet gebruikt)"
 
-#: priv/static/app.js, priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js, priv/static/index.html
 msgid "Save"
 msgstr "Opslaan"
 
@@ -939,9 +983,17 @@ msgstr "Bewaard op deze telefoon tot je uitlogt"
 msgid "Saved places"
 msgstr "Opgeslagen plekken"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Saved."
+msgstr "Opgeslagen."
+
 #: priv/static/index.html
 msgid "Scan this with your phone's camera to open it."
 msgstr "Scan dit met de camera van je telefoon om het te openen."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Search"
+msgstr "Zoeken"
 
 #: priv/static/index.html
 msgid "Search languages"
@@ -954,6 +1006,10 @@ msgstr "Versturen"
 #: priv/static/index.html
 msgid "Send request"
 msgstr "Verzoek sturen"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Server dashboard"
+msgstr "Serverdashboard"
 
 #: priv/static/app.js
 msgid "Set where to pick you up — tap 📍 and pick it on the map"
@@ -983,13 +1039,33 @@ msgstr "Instellingen › Privacy en beveiliging › Locatievoorzieningen › {ap
 msgid "Show or hide the map's credits"
 msgstr "Bronvermelding van de kaart tonen of verbergen"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign in to Hood Ride first, then come back to this page."
+msgstr "Log eerst in bij Hood Ride en kom dan terug naar deze pagina."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign in with Google"
+msgstr "Inloggen met Google"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign in with Google to become this install's admin."
+msgstr "Log in met Google om beheerder van deze installatie te worden."
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Sign out"
 msgstr "Uitloggen"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign out of admin"
+msgstr "Uitloggen als beheerder"
+
 #: priv/static/index.html
 msgid "Sign out on all your devices?"
 msgstr "Uitloggen op al je apparaten?"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign-in didn't work — try again."
+msgstr "Inloggen is niet gelukt — probeer het opnieuw."
 
 #: lib/hoodride_web/controllers/auth_controller.ex
 msgid "Sign-in is busy right now — try again in a moment."
@@ -1061,6 +1137,14 @@ msgstr "De chauffeur ziet het bedrag vóór het accepteren. Laat leeg om om een 
 msgid "The driver sees this before accepting. Put addresses in Pickup and Destination."
 msgstr "De chauffeur ziet dit vóór het accepteren. Zet adressen bij Ophalen en Bestemming."
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "This account isn't the admin."
+msgstr "Dit account is niet de beheerder."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "This admin link didn't work — it was already used, replaced by a newer one, or more than {n} minutes old. Ask for a new one."
+msgstr "Deze beheerlink werkte niet — hij is al gebruikt, vervangen door een nieuwere of ouder dan {n} minuten. Vraag een nieuwe aan."
+
 #: priv/static/app.js
 msgid "This browser can't show the map — turn on hardware acceleration in its settings, or try another browser"
 msgstr "Deze browser kan de kaart niet tonen. Zet hardwareversnelling aan in de instellingen of probeer een andere browser"
@@ -1084,6 +1168,10 @@ msgstr "Te lang: maximaal {max} tekens"
 #: priv/static/app.js
 msgid "Too many marks stacked on one letter"
 msgstr "Te veel tekens op één letter gestapeld"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Too many tries — wait a few minutes, then try again."
+msgstr "Te veel pogingen — wacht een paar minuten en probeer het dan opnieuw."
 
 #: priv/static/index.html
 msgid "Trips"
@@ -1132,6 +1220,10 @@ msgstr "Update beschikbaar. Tik om opnieuw te laden"
 #: priv/static/app.js
 msgid "Use here"
 msgstr "Hier gebruiken"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Warnings and errors from the last few days, as a text file — to send to whoever fixes the app."
+msgstr "Waarschuwingen en fouten van de afgelopen dagen als tekstbestand — om te sturen naar wie de app repareert."
 
 #: priv/static/car.js
 msgctxt "car color"

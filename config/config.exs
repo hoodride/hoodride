@@ -22,6 +22,12 @@ config :hoodride, HoodrideWeb.Endpoint,
   pubsub_server: Hoodride.PubSub,
   live_view: [signing_salt: "Z7pykpL4"]
 
+# os_mon (the admin dashboard's OS page): system memory only — by default
+# memsup walks EVERY process each minute for the biggest one, which its own
+# docs call costly with many processes (ours: one per person), dashboard
+# open or not (admin panel review round 6, 2026-12-10)
+config :os_mon, memsup_system_only: true
+
 # Configure Elixir's Logger
 config :logger, :default_formatter,
   format: "$time $metadata[$level] $message\n",

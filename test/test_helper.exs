@@ -19,3 +19,6 @@ ExUnit.start(
 )
 
 Ecto.Adapters.SQL.Sandbox.mode(Hoodride.Repo, :manual)
+# the admin's settings as installed (nothing set): the app's start reads
+# them before the sandbox lets anyone in, so the tests start from this
+Hoodride.Admin.forget_settings()

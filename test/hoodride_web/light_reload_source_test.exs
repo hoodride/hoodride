@@ -20,7 +20,15 @@ defmodule HoodrideWeb.LightReloadSourceTest do
     asks = Regex.scan(~r/apiFetch\("\/api\/state[^)]*\)/, @app) |> Enum.map(&hd/1)
     assert length(asks) == 3
     assert Enum.all?(asks, &String.contains?(&1, "/api/state?chats=list")), inspect(asks)
-    assert length(Regex.scan(~r/open_peer=/, @app)) == 1
+    # (two: a reload's chat on screen, and the page's first load naming the
+    # chat that was on screen before the app's own reload — later list
+    # #15, 2026-12-10: reopenChatAcross)
+    assert length(Regex.scan(~r/open_peer=/, @app)) == 2
+
+    assert @app =~
+             ~s[const open = Number.isSafeInteger(openChatAcross.open) ? openChatAcross.open : null;]
+
+    assert @app =~ "(open ? `&open_peer=${encodeURIComponent(open)}` : \"\")"
 
     # inside the reload's fetch (asked again on each try), and only for a chat
     # on screen — not the list

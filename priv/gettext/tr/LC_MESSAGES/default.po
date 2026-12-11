@@ -69,6 +69,10 @@ msgstr "Adres (isteğe bağlı)"
 msgid "Address: too long — at most {n}"
 msgstr "Adres: çok uzun — en fazla {n}"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Admin"
+msgstr "Yönetici"
+
 #: priv/static/app.js
 msgid "Already added"
 msgstr "Zaten eklendi"
@@ -84,6 +88,10 @@ msgstr "Tutar: bir sayı, 10 ya da 7,50 gibi"
 #: priv/static/app.js
 msgid "Amount: at most {max}"
 msgstr "Tutar: en fazla {max}"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Amounts in ride requests and Trips are shown in it."
+msgstr "Yolculuk isteklerindeki ve Yolculuklardaki tutarlar bu para biriminde gösterilir."
 
 #: priv/static/app.js
 msgid "Ask {name} for a ride"
@@ -281,6 +289,10 @@ msgstr "Ayarları kapat"
 msgid "Color"
 msgstr "Renk"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Confirm it's you with Google to open the admin panel."
+msgstr "Yönetici panelini açmak için Google ile siz olduğunuzu doğrulayın."
+
 #: priv/static/index.html
 msgid "Connecting…"
 msgstr "Bağlanılıyor…"
@@ -405,6 +417,10 @@ msgstr "Çıkış yapılamadı. Tekrar dene"
 msgid "Couldn't unblock — try again"
 msgstr "Engel kaldırılamadı. Tekrar dene"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Currency"
+msgstr "Para birimi"
+
 #: priv/static/app.js, priv/static/index.html
 msgctxt "the word typed to delete the account"
 msgid "DELETE"
@@ -437,6 +453,10 @@ msgstr "Varış yeri"
 #: priv/static/app.js
 msgid "Destination: too long — at most {n}"
 msgstr "Varış yeri: çok uzun — en fazla {n}"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Download"
+msgstr "İndir"
 
 #: priv/static/app.js
 msgid "Draft"
@@ -473,6 +493,10 @@ msgstr "Önce yolculuğunu bitir"
 #: priv/static/app.js
 msgid "End your ride first."
 msgstr "Önce yolculuğunu bitir."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Error log"
+msgstr "Hata kaydı"
 
 #: priv/static/app.js
 msgid "Finish your current ride first"
@@ -515,6 +539,10 @@ msgstr "Altın"
 msgctxt "car color, describing a car"
 msgid "Gold"
 msgstr "altın"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Google came back with a different account — pick the account you're signed in with."
+msgstr "Google başka bir hesapla döndü — giriş yaptığınız hesabı seçin."
 
 #: priv/static/index.html
 msgid "Google can take a little while"
@@ -632,6 +660,10 @@ msgstr "Burada buluşalım"
 msgid "Meeting somewhere else? Pick it on the map so the driver goes there."
 msgstr "Başka bir yerde mi buluşuyorsunuz? Sürücü oraya gitsin diye haritada seç."
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Memory, connections and what the server is doing, live."
+msgstr "Bellek, bağlantılar ve sunucunun şu an ne yaptığı, canlı."
+
 #: priv/static/index.html
 msgid "Message"
 msgstr "Mesaj"
@@ -720,6 +752,10 @@ msgstr "Henüz yolculuk yok"
 msgid "None yet"
 msgstr "Henüz yok"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Not a currency code — pick one from the list."
+msgstr "Bu bir para birimi kodu değil — listeden birini seçin."
+
 #: priv/static/app.js
 msgid "Not added"
 msgstr "Eklenmedi"
@@ -736,9 +772,17 @@ msgstr "Not (isteğe bağlı)"
 msgid "Note: too long — at most {n}"
 msgstr "Not: çok uzun — en fazla {n}"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Open Hood Ride"
+msgstr "Hood Ride'ı aç"
+
 #: priv/static/index.html
 msgid "Open directions in"
 msgstr "Yol tarifini şurada aç"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Open the dashboard"
+msgstr "Paneli aç"
 
 #: priv/static/index.html
 msgid "Optional. When a ride starts, it's sent to the person you ride with, so they can call you if something's left behind. They keep it in their trips."
@@ -923,7 +967,7 @@ msgstr "Nehir kenarı AVM"
 msgid "Safari Websites (or your browser's name, if you don't use Safari)"
 msgstr "Safari Siteleri (Safari kullanmıyorsan tarayıcının adı)"
 
-#: priv/static/app.js, priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js, priv/static/index.html
 msgid "Save"
 msgstr "Kaydet"
 
@@ -939,9 +983,17 @@ msgstr "Çıkış yapana kadar bu telefonda saklanır"
 msgid "Saved places"
 msgstr "Kayıtlı yerler"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Saved."
+msgstr "Kaydedildi."
+
 #: priv/static/index.html
 msgid "Scan this with your phone's camera to open it."
 msgstr "Açmak için bunu telefonunun kamerasıyla tara."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Search"
+msgstr "Ara"
 
 #: priv/static/index.html
 msgid "Search languages"
@@ -954,6 +1006,10 @@ msgstr "Gönder"
 #: priv/static/index.html
 msgid "Send request"
 msgstr "İsteği gönder"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Server dashboard"
+msgstr "Sunucu paneli"
 
 #: priv/static/app.js
 msgid "Set where to pick you up — tap 📍 and pick it on the map"
@@ -983,13 +1039,33 @@ msgstr "Ayarlar › Gizlilik ve Güvenlik › Konum Servisleri › {app} › Uyg
 msgid "Show or hide the map's credits"
 msgstr "Harita kaynaklarını göster veya gizle"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign in to Hood Ride first, then come back to this page."
+msgstr "Önce Hood Ride'a giriş yapın, sonra bu sayfaya dönün."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign in with Google"
+msgstr "Google ile giriş yap"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign in with Google to become this install's admin."
+msgstr "Bu kurulumun yöneticisi olmak için Google ile giriş yapın."
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Sign out"
 msgstr "Çıkış yap"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign out of admin"
+msgstr "Yönetici panelinden çıkış yap"
+
 #: priv/static/index.html
 msgid "Sign out on all your devices?"
 msgstr "Tüm cihazlarında çıkış yapılsın mı?"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign-in didn't work — try again."
+msgstr "Giriş yapılamadı — tekrar deneyin."
 
 #: lib/hoodride_web/controllers/auth_controller.ex
 msgid "Sign-in is busy right now — try again in a moment."
@@ -1061,6 +1137,14 @@ msgstr "Sürücü tutarı kabul etmeden önce görür. Ücretsiz yolculuk isteme
 msgid "The driver sees this before accepting. Put addresses in Pickup and Destination."
 msgstr "Sürücü bunu kabul etmeden önce görür. Adresleri Alınma yeri ve Varış yeri'ne yaz."
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "This account isn't the admin."
+msgstr "Bu hesap yönetici değil."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "This admin link didn't work — it was already used, replaced by a newer one, or more than {n} minutes old. Ask for a new one."
+msgstr "Bu yönetici bağlantısı çalışmadı — zaten kullanılmış, daha yenisiyle değiştirilmiş ya da {n} dakikadan eski. Yenisini isteyin."
+
 #: priv/static/app.js
 msgid "This browser can't show the map — turn on hardware acceleration in its settings, or try another browser"
 msgstr "Bu tarayıcı haritayı gösteremiyor. Ayarlarından donanım hızlandırmayı aç veya başka bir tarayıcı dene"
@@ -1084,6 +1168,10 @@ msgstr "Çok uzun — en fazla {max} karakter"
 #: priv/static/app.js
 msgid "Too many marks stacked on one letter"
 msgstr "Tek harfin üstünde çok fazla işaret var"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Too many tries — wait a few minutes, then try again."
+msgstr "Çok fazla deneme — birkaç dakika bekleyin, sonra tekrar deneyin."
 
 #: priv/static/index.html
 msgid "Trips"
@@ -1132,6 +1220,10 @@ msgstr "Güncelleme var. Yeniden yüklemek için dokun"
 #: priv/static/app.js
 msgid "Use here"
 msgstr "Burada kullan"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Warnings and errors from the last few days, as a text file — to send to whoever fixes the app."
+msgstr "Son birkaç günün uyarıları ve hataları, metin dosyası olarak — uygulamayı düzelten kişiye göndermek için."
 
 #: priv/static/car.js
 msgctxt "car color"

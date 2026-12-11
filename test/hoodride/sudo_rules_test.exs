@@ -56,7 +56,8 @@ defmodule Hoodride.SudoRulesTest do
     for {from, to} <- [
           {"db_copy.sh", "hoodride-db-copy"},
           {"socket_get.sh", "hoodride-socket-get"},
-          {"host.sh", "hoodride-host"}
+          {"host.sh", "hoodride-host"},
+          {"admin_link.sh", "hoodride-admin-link"}
         ] do
       assert @rules =~ ~s(install -o root -g root -m 0755 "$HERE/#{from}" /usr/local/sbin/#{to}),
              "#{from} isn't installed root-owned"

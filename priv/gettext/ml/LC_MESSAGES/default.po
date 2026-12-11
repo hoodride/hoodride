@@ -69,6 +69,10 @@ msgstr "വിലാസം (ഐച്ഛികം)"
 msgid "Address: too long — at most {n}"
 msgstr "വിലാസം: വളരെ നീളം — പരമാവധി {n}"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Admin"
+msgstr "അഡ്മിൻ"
+
 #: priv/static/app.js
 msgid "Already added"
 msgstr "ഇതിനകം ചേർത്തിട്ടുണ്ട്"
@@ -84,6 +88,10 @@ msgstr "തുക: ഒരു സംഖ്യ, ഉദാ. 10 അല്ലെങ�
 #: priv/static/app.js
 msgid "Amount: at most {max}"
 msgstr "തുക: പരമാവധി {max}"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Amounts in ride requests and Trips are shown in it."
+msgstr "റൈഡ് അഭ്യർത്ഥനകളിലെയും യാത്രകളിലെയും തുകകൾ ഇതിൽ കാണിക്കുന്നു."
 
 #: priv/static/app.js
 msgid "Ask {name} for a ride"
@@ -281,6 +289,10 @@ msgstr "ക്രമീകരണം അടയ്ക്കുക"
 msgid "Color"
 msgstr "നിറം"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Confirm it's you with Google to open the admin panel."
+msgstr "അഡ്മിൻ പാനൽ തുറക്കാൻ ഇത് നിങ്ങളാണെന്ന് Google ഉപയോഗിച്ച് സ്ഥിരീകരിക്കുക."
+
 #: priv/static/index.html
 msgid "Connecting…"
 msgstr "കണക്റ്റ് ചെയ്യുന്നു…"
@@ -405,6 +417,10 @@ msgstr "സൈൻ ഔട്ട് ചെയ്യാനായില്ല — �
 msgid "Couldn't unblock — try again"
 msgstr "അൺബ്ലോക്ക് ചെയ്യാനായില്ല — വീണ്ടും ശ്രമിക്കുക"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Currency"
+msgstr "കറൻസി"
+
 #: priv/static/app.js, priv/static/index.html
 msgctxt "the word typed to delete the account"
 msgid "DELETE"
@@ -437,6 +453,10 @@ msgstr "ലക്ഷ്യസ്ഥാനം"
 #: priv/static/app.js
 msgid "Destination: too long — at most {n}"
 msgstr "ലക്ഷ്യസ്ഥാനം: വളരെ നീളം — പരമാവധി {n}"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Download"
+msgstr "ഡൗൺലോഡ് ചെയ്യുക"
 
 #: priv/static/app.js
 msgid "Draft"
@@ -473,6 +493,10 @@ msgstr "ആദ്യം നിങ്ങളുടെ റൈഡ് അവസാന
 #: priv/static/app.js
 msgid "End your ride first."
 msgstr "ആദ്യം നിങ്ങളുടെ റൈഡ് അവസാനിപ്പിക്കുക."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Error log"
+msgstr "പിശക് ലോഗ്"
 
 #: priv/static/app.js
 msgid "Finish your current ride first"
@@ -515,6 +539,10 @@ msgstr "സ്വർണ്ണനിറം"
 msgctxt "car color, describing a car"
 msgid "Gold"
 msgstr "സ്വർണ്ണനിറമുള്ള"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Google came back with a different account — pick the account you're signed in with."
+msgstr "Google മറ്റൊരു അക്കൗണ്ടുമായി തിരിച്ചെത്തി — നിങ്ങൾ സൈൻ ഇൻ ചെയ്‌ത അക്കൗണ്ട് തിരഞ്ഞെടുക്കുക."
 
 #: priv/static/index.html
 msgid "Google can take a little while"
@@ -632,6 +660,10 @@ msgstr "ഇവിടെ കാണാം"
 msgid "Meeting somewhere else? Pick it on the map so the driver goes there."
 msgstr "മറ്റൊരിടത്താണോ കണ്ടുമുട്ടുന്നത്? ഡ്രൈവർ അവിടെ എത്താൻ മാപ്പിൽ തിരഞ്ഞെടുക്കുക."
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Memory, connections and what the server is doing, live."
+msgstr "മെമ്മറി, കണക്ഷനുകൾ, സെർവർ ഇപ്പോൾ ചെയ്യുന്നത്, തത്സമയം."
+
 #: priv/static/index.html
 msgid "Message"
 msgstr "സന്ദേശം"
@@ -720,6 +752,10 @@ msgstr "ഇതുവരെ യാത്രകളില്ല"
 msgid "None yet"
 msgstr "ഇതുവരെ ഇല്ല"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Not a currency code — pick one from the list."
+msgstr "ഇത് ഒരു കറൻസി കോഡ് അല്ല — പട്ടികയിൽ നിന്ന് ഒന്ന് തിരഞ്ഞെടുക്കുക."
+
 #: priv/static/app.js
 msgid "Not added"
 msgstr "ചേർത്തിട്ടില്ല"
@@ -736,9 +772,17 @@ msgstr "കുറിപ്പ് (നിർബന്ധമില്ല)"
 msgid "Note: too long — at most {n}"
 msgstr "കുറിപ്പ്: വളരെ നീളം — പരമാവധി {n}"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Open Hood Ride"
+msgstr "Hood Ride തുറക്കുക"
+
 #: priv/static/index.html
 msgid "Open directions in"
 msgstr "വഴി തുറക്കേണ്ടത്"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Open the dashboard"
+msgstr "ഡാഷ്‌ബോർഡ് തുറക്കുക"
 
 #: priv/static/index.html
 msgid "Optional. When a ride starts, it's sent to the person you ride with, so they can call you if something's left behind. They keep it in their trips."
@@ -923,7 +967,7 @@ msgstr "നദിക്കരയിലെ മാൾ"
 msgid "Safari Websites (or your browser's name, if you don't use Safari)"
 msgstr "Safari വെബ്സൈറ്റുകൾ (Safari ഉപയോഗിക്കുന്നില്ലെങ്കിൽ നിങ്ങളുടെ ബ്രൗസറിന്റെ പേര്)"
 
-#: priv/static/app.js, priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js, priv/static/index.html
 msgid "Save"
 msgstr "സംരക്ഷിക്കുക"
 
@@ -939,9 +983,17 @@ msgstr "സൈൻ ഔട്ട് ചെയ്യുന്നതുവരെ ഈ
 msgid "Saved places"
 msgstr "സേവ് ചെയ്ത സ്ഥലങ്ങൾ"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Saved."
+msgstr "സംരക്ഷിച്ചു."
+
 #: priv/static/index.html
 msgid "Scan this with your phone's camera to open it."
 msgstr "തുറക്കാൻ നിങ്ങളുടെ ഫോണിന്റെ ക്യാമറ ഉപയോഗിച്ച് ഇത് സ്കാൻ ചെയ്യുക."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Search"
+msgstr "തിരയുക"
 
 #: priv/static/index.html
 msgid "Search languages"
@@ -954,6 +1006,10 @@ msgstr "അയയ്ക്കുക"
 #: priv/static/index.html
 msgid "Send request"
 msgstr "അഭ്യർത്ഥന അയയ്ക്കുക"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Server dashboard"
+msgstr "സെർവർ ഡാഷ്‌ബോർഡ്"
 
 #: priv/static/app.js
 msgid "Set where to pick you up — tap 📍 and pick it on the map"
@@ -983,13 +1039,33 @@ msgstr "ക്രമീകരണം › സ്വകാര്യതയും സ
 msgid "Show or hide the map's credits"
 msgstr "മാപ്പിന്റെ ക്രെഡിറ്റുകൾ കാണിക്കുക അല്ലെങ്കിൽ മറയ്ക്കുക"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign in to Hood Ride first, then come back to this page."
+msgstr "ആദ്യം Hood Ride-ൽ സൈൻ ഇൻ ചെയ്യുക, തുടർന്ന് ഈ പേജിലേക്ക് തിരികെ വരിക."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign in with Google"
+msgstr "Google ഉപയോഗിച്ച് സൈൻ ഇൻ ചെയ്യുക"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign in with Google to become this install's admin."
+msgstr "ഈ ഇൻസ്റ്റാളിന്റെ അഡ്മിൻ ആകാൻ Google ഉപയോഗിച്ച് സൈൻ ഇൻ ചെയ്യുക."
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Sign out"
 msgstr "സൈൻ ഔട്ട് ചെയ്യുക"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign out of admin"
+msgstr "അഡ്മിനിൽ നിന്ന് സൈൻ ഔട്ട് ചെയ്യുക"
+
 #: priv/static/index.html
 msgid "Sign out on all your devices?"
 msgstr "നിങ്ങളുടെ എല്ലാ ഉപകരണങ്ങളിലും സൈൻ ഔട്ട് ചെയ്യണോ?"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign-in didn't work — try again."
+msgstr "സൈൻ ഇൻ ആയില്ല — വീണ്ടും ശ്രമിക്കുക."
 
 #: lib/hoodride_web/controllers/auth_controller.ex
 msgid "Sign-in is busy right now — try again in a moment."
@@ -1061,6 +1137,14 @@ msgstr "സ്വീകരിക്കുന്നതിന് മുമ്പ�
 msgid "The driver sees this before accepting. Put addresses in Pickup and Destination."
 msgstr "സ്വീകരിക്കുന്നതിന് മുമ്പ് ഡ്രൈവർ ഇത് കാണും. വിലാസങ്ങൾ കയറുന്ന സ്ഥലത്തും ലക്ഷ്യസ്ഥാനത്തും എഴുതുക."
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "This account isn't the admin."
+msgstr "ഈ അക്കൗണ്ട് അഡ്മിൻ അല്ല."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "This admin link didn't work — it was already used, replaced by a newer one, or more than {n} minutes old. Ask for a new one."
+msgstr "ഈ അഡ്മിൻ ലിങ്ക് പ്രവർത്തിച്ചില്ല — ഇത് ഇതിനകം ഉപയോഗിച്ചു, പുതിയ ഒന്ന് പകരം വന്നു, അല്ലെങ്കിൽ {n} മിനിറ്റിൽ കൂടുതൽ പഴയതാണ്. പുതിയൊരെണ്ണം ചോദിക്കുക."
+
 #: priv/static/app.js
 msgid "This browser can't show the map — turn on hardware acceleration in its settings, or try another browser"
 msgstr "ഈ ബ്രൗസറിന് മാപ്പ് കാണിക്കാനാകില്ല — അതിന്റെ ക്രമീകരണങ്ങളിൽ ഹാർഡ്‌വെയർ ആക്സിലറേഷൻ ഓണാക്കുക, അല്ലെങ്കിൽ മറ്റൊരു ബ്രൗസർ ശ്രമിക്കുക"
@@ -1084,6 +1168,10 @@ msgstr "വളരെ നീളം — പരമാവധി {max} അക്ഷ�
 #: priv/static/app.js
 msgid "Too many marks stacked on one letter"
 msgstr "ഒരു അക്ഷരത്തിൽ വളരെയധികം ചിഹ്നങ്ങൾ"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Too many tries — wait a few minutes, then try again."
+msgstr "വളരെയധികം ശ്രമങ്ങൾ — കുറച്ച് മിനിറ്റ് കാത്തിരുന്ന് വീണ്ടും ശ്രമിക്കുക."
 
 #: priv/static/index.html
 msgid "Trips"
@@ -1132,6 +1220,10 @@ msgstr "അപ്ഡേറ്റ് ലഭ്യമാണ് — റീലോഡ
 #: priv/static/app.js
 msgid "Use here"
 msgstr "ഇവിടെ ഉപയോഗിക്കുക"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Warnings and errors from the last few days, as a text file — to send to whoever fixes the app."
+msgstr "കഴിഞ്ഞ കുറച്ച് ദിവസങ്ങളിലെ മുന്നറിയിപ്പുകളും പിശകുകളും, ടെക്സ്റ്റ് ഫയലായി — ആപ്പ് ശരിയാക്കുന്നയാൾക്ക് അയയ്ക്കാൻ."
 
 #: priv/static/car.js
 msgctxt "car color"

@@ -69,6 +69,10 @@ msgstr "Адреса (необов'язково)"
 msgid "Address: too long — at most {n}"
 msgstr "Адреса: задовга — не більше {n}"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Admin"
+msgstr "Адміністрування"
+
 #: priv/static/app.js
 msgid "Already added"
 msgstr "Уже додано"
@@ -84,6 +88,10 @@ msgstr "Сума: число, наприклад 10 або 7,50"
 #: priv/static/app.js
 msgid "Amount: at most {max}"
 msgstr "Сума: не більше {max}"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Amounts in ride requests and Trips are shown in it."
+msgstr "У ній показуються суми в запитах на поїздку та в Поїздках."
 
 #: priv/static/app.js
 msgid "Ask {name} for a ride"
@@ -281,6 +289,10 @@ msgstr "Закрити налаштування"
 msgid "Color"
 msgstr "Колір"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Confirm it's you with Google to open the admin panel."
+msgstr "Підтвердьте через Google, що це ви, щоб відкрити панель адміністратора."
+
 #: priv/static/index.html
 msgid "Connecting…"
 msgstr "Підключення…"
@@ -405,6 +417,10 @@ msgstr "Не вдалося вийти. Спробуйте ще раз"
 msgid "Couldn't unblock — try again"
 msgstr "Не вдалося розблокувати. Спробуйте ще раз"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Currency"
+msgstr "Валюта"
+
 #: priv/static/app.js, priv/static/index.html
 msgctxt "the word typed to delete the account"
 msgid "DELETE"
@@ -437,6 +453,10 @@ msgstr "Пункт призначення"
 #: priv/static/app.js
 msgid "Destination: too long — at most {n}"
 msgstr "Пункт призначення: задовгий — не більше {n}"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Download"
+msgstr "Завантажити"
 
 #: priv/static/app.js
 msgid "Draft"
@@ -473,6 +493,10 @@ msgstr "Спершу завершіть поїздку"
 #: priv/static/app.js
 msgid "End your ride first."
 msgstr "Спершу завершіть поїздку."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Error log"
+msgstr "Журнал помилок"
 
 #: priv/static/app.js
 msgid "Finish your current ride first"
@@ -515,6 +539,10 @@ msgstr "Золотистий"
 msgctxt "car color, describing a car"
 msgid "Gold"
 msgstr "золотистий"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Google came back with a different account — pick the account you're signed in with."
+msgstr "Google повернувся з іншим обліковим записом — виберіть обліковий запис, у який ви ввійшли."
 
 #: priv/static/index.html
 msgid "Google can take a little while"
@@ -632,6 +660,10 @@ msgstr "Зустрінемося тут"
 msgid "Meeting somewhere else? Pick it on the map so the driver goes there."
 msgstr "Зустрічаєтеся деінде? Виберіть місце на карті, щоб водій поїхав туди."
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Memory, connections and what the server is doing, live."
+msgstr "Пам'ять, підключення і що робить сервер, у реальному часі."
+
 #: priv/static/index.html
 msgid "Message"
 msgstr "Повідомлення"
@@ -720,6 +752,10 @@ msgstr "Поїздок поки немає"
 msgid "None yet"
 msgstr "Поки немає"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Not a currency code — pick one from the list."
+msgstr "Це не код валюти — виберіть її зі списку."
+
 #: priv/static/app.js
 msgid "Not added"
 msgstr "Не додано"
@@ -736,9 +772,17 @@ msgstr "Примітка (необов'язково)"
 msgid "Note: too long — at most {n}"
 msgstr "Примітка: задовга — не більше {n}"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Open Hood Ride"
+msgstr "Відкрити Hood Ride"
+
 #: priv/static/index.html
 msgid "Open directions in"
 msgstr "Відкрити маршрут у"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Open the dashboard"
+msgstr "Відкрити панель"
 
 #: priv/static/index.html
 msgid "Optional. When a ride starts, it's sent to the person you ride with, so they can call you if something's left behind. They keep it in their trips."
@@ -923,7 +967,7 @@ msgstr "Торговий центр біля річки"
 msgid "Safari Websites (or your browser's name, if you don't use Safari)"
 msgstr "Вебсайти Safari (або назва вашого браузера, якщо ви не користуєтеся Safari)"
 
-#: priv/static/app.js, priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js, priv/static/index.html
 msgid "Save"
 msgstr "Зберегти"
 
@@ -939,9 +983,17 @@ msgstr "Зберігаються на цьому телефоні, доки ви
 msgid "Saved places"
 msgstr "Збережені місця"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Saved."
+msgstr "Збережено."
+
 #: priv/static/index.html
 msgid "Scan this with your phone's camera to open it."
 msgstr "Відскануйте цей код камерою телефона, щоб відкрити застосунок."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Search"
+msgstr "Пошук"
 
 #: priv/static/index.html
 msgid "Search languages"
@@ -954,6 +1006,10 @@ msgstr "Надіслати"
 #: priv/static/index.html
 msgid "Send request"
 msgstr "Надіслати запит"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Server dashboard"
+msgstr "Панель сервера"
 
 #: priv/static/app.js
 msgid "Set where to pick you up — tap 📍 and pick it on the map"
@@ -983,13 +1039,33 @@ msgstr "Параметри › Приватність і безпека › Сл
 msgid "Show or hide the map's credits"
 msgstr "Показати або сховати авторів карти"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign in to Hood Ride first, then come back to this page."
+msgstr "Спершу увійдіть у Hood Ride, а потім поверніться на цю сторінку."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign in with Google"
+msgstr "Увійти через Google"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign in with Google to become this install's admin."
+msgstr "Увійдіть через Google, щоб стати адміністратором цього встановлення."
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Sign out"
 msgstr "Вийти"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign out of admin"
+msgstr "Вийти з адміністрування"
+
 #: priv/static/index.html
 msgid "Sign out on all your devices?"
 msgstr "Вийти на всіх ваших пристроях?"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign-in didn't work — try again."
+msgstr "Увійти не вдалося — спробуйте ще раз."
 
 #: lib/hoodride_web/controllers/auth_controller.ex
 msgid "Sign-in is busy right now — try again in a moment."
@@ -1061,6 +1137,14 @@ msgstr "Водій бачить суму до прийняття. Залиште
 msgid "The driver sees this before accepting. Put addresses in Pickup and Destination."
 msgstr "Водій бачить це до прийняття. Адреси пишіть у «Посадка» та «Пункт призначення»."
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "This account isn't the admin."
+msgstr "Цей обліковий запис — не адміністратор."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "This admin link didn't work — it was already used, replaced by a newer one, or more than {n} minutes old. Ask for a new one."
+msgstr "Це посилання адміністратора не спрацювало — ним уже скористалися, його замінило новіше або йому понад {n} хвилин. Попросіть нове."
+
 #: priv/static/app.js
 msgid "This browser can't show the map — turn on hardware acceleration in its settings, or try another browser"
 msgstr "Цей браузер не може показати карту. Увімкніть апаратне прискорення в його налаштуваннях або спробуйте інший браузер"
@@ -1084,6 +1168,10 @@ msgstr "Задовго — не більше {max} символів"
 #: priv/static/app.js
 msgid "Too many marks stacked on one letter"
 msgstr "Забагато знаків на одній літері"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Too many tries — wait a few minutes, then try again."
+msgstr "Забагато спроб — зачекайте кілька хвилин і спробуйте знову."
 
 #: priv/static/index.html
 msgid "Trips"
@@ -1132,6 +1220,10 @@ msgstr "Доступне оновлення. Торкніться, щоб пер
 #: priv/static/app.js
 msgid "Use here"
 msgstr "Використовувати тут"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Warnings and errors from the last few days, as a text file — to send to whoever fixes the app."
+msgstr "Попередження та помилки за останні дні, текстовим файлом — щоб надіслати тому, хто лагодить застосунок."
 
 #: priv/static/car.js
 msgctxt "car color"

@@ -69,6 +69,10 @@ msgstr "Alamat (pilihan)"
 msgid "Address: too long — at most {n}"
 msgstr "Alamat: terlalu panjang — paling banyak {n}"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Admin"
+msgstr "Pentadbir"
+
 #: priv/static/app.js
 msgid "Already added"
 msgstr "Sudah ditambah"
@@ -84,6 +88,10 @@ msgstr "Jumlah: nombor, seperti 10 atau 7.50"
 #: priv/static/app.js
 msgid "Amount: at most {max}"
 msgstr "Jumlah: paling banyak {max}"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Amounts in ride requests and Trips are shown in it."
+msgstr "Jumlah dalam permintaan tumpangan dan Perjalanan dipaparkan dalamnya."
 
 #: priv/static/app.js
 msgid "Ask {name} for a ride"
@@ -281,6 +289,10 @@ msgstr "Tutup tetapan"
 msgid "Color"
 msgstr "Warna"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Confirm it's you with Google to open the admin panel."
+msgstr "Sahkan dengan Google bahawa ini anda untuk membuka panel pentadbir."
+
 #: priv/static/index.html
 msgid "Connecting…"
 msgstr "Menyambung…"
@@ -405,6 +417,10 @@ msgstr "Tidak dapat log keluar — cuba lagi"
 msgid "Couldn't unblock — try again"
 msgstr "Tidak dapat menyahsekat — cuba lagi"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Currency"
+msgstr "Mata wang"
+
 #: priv/static/app.js, priv/static/index.html
 msgctxt "the word typed to delete the account"
 msgid "DELETE"
@@ -437,6 +453,10 @@ msgstr "Destinasi"
 #: priv/static/app.js
 msgid "Destination: too long — at most {n}"
 msgstr "Destinasi: terlalu panjang — paling banyak {n}"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Download"
+msgstr "Muat turun"
 
 #: priv/static/app.js
 msgid "Draft"
@@ -473,6 +493,10 @@ msgstr "Tamatkan tumpangan anda dahulu"
 #: priv/static/app.js
 msgid "End your ride first."
 msgstr "Tamatkan tumpangan anda dahulu."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Error log"
+msgstr "Log ralat"
 
 #: priv/static/app.js
 msgid "Finish your current ride first"
@@ -515,6 +539,10 @@ msgstr "Emas"
 msgctxt "car color, describing a car"
 msgid "Gold"
 msgstr "emas"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Google came back with a different account — pick the account you're signed in with."
+msgstr "Google kembali dengan akaun lain — pilih akaun yang anda gunakan untuk log masuk."
 
 #: priv/static/index.html
 msgid "Google can take a little while"
@@ -632,6 +660,10 @@ msgstr "Jumpa di sini"
 msgid "Meeting somewhere else? Pick it on the map so the driver goes there."
 msgstr "Berjumpa di tempat lain? Pilih pada peta supaya pemandu pergi ke sana."
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Memory, connections and what the server is doing, live."
+msgstr "Memori, sambungan dan apa yang sedang dilakukan pelayan, secara langsung."
+
 #: priv/static/index.html
 msgid "Message"
 msgstr "Mesej"
@@ -720,6 +752,10 @@ msgstr "Belum ada perjalanan"
 msgid "None yet"
 msgstr "Belum ada"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Not a currency code — pick one from the list."
+msgstr "Bukan kod mata wang — pilih satu daripada senarai."
+
 #: priv/static/app.js
 msgid "Not added"
 msgstr "Belum ditambah"
@@ -736,9 +772,17 @@ msgstr "Nota (pilihan)"
 msgid "Note: too long — at most {n}"
 msgstr "Nota: terlalu panjang — paling banyak {n}"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Open Hood Ride"
+msgstr "Buka Hood Ride"
+
 #: priv/static/index.html
 msgid "Open directions in"
 msgstr "Buka arah dalam"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Open the dashboard"
+msgstr "Buka papan pemuka"
 
 #: priv/static/index.html
 msgid "Optional. When a ride starts, it's sent to the person you ride with, so they can call you if something's left behind. They keep it in their trips."
@@ -923,7 +967,7 @@ msgstr "Pusat beli-belah tepi sungai"
 msgid "Safari Websites (or your browser's name, if you don't use Safari)"
 msgstr "Laman Web Safari (atau nama pelayar anda, jika anda tidak menggunakan Safari)"
 
-#: priv/static/app.js, priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js, priv/static/index.html
 msgid "Save"
 msgstr "Simpan"
 
@@ -939,9 +983,17 @@ msgstr "Disimpan pada telefon ini sehingga anda log keluar"
 msgid "Saved places"
 msgstr "Tempat disimpan"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Saved."
+msgstr "Disimpan."
+
 #: priv/static/index.html
 msgid "Scan this with your phone's camera to open it."
 msgstr "Imbas ini dengan kamera telefon anda untuk membukanya."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Search"
+msgstr "Cari"
 
 #: priv/static/index.html
 msgid "Search languages"
@@ -954,6 +1006,10 @@ msgstr "Hantar"
 #: priv/static/index.html
 msgid "Send request"
 msgstr "Hantar permintaan"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Server dashboard"
+msgstr "Papan pemuka pelayan"
 
 #: priv/static/app.js
 msgid "Set where to pick you up — tap 📍 and pick it on the map"
@@ -983,13 +1039,33 @@ msgstr "Seting › Privasi & Keselamatan › Perkhidmatan Lokasi › {app} › S
 msgid "Show or hide the map's credits"
 msgstr "Tunjukkan atau sembunyikan kredit peta"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign in to Hood Ride first, then come back to this page."
+msgstr "Log masuk ke Hood Ride dahulu, kemudian kembali ke halaman ini."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign in with Google"
+msgstr "Log masuk dengan Google"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign in with Google to become this install's admin."
+msgstr "Log masuk dengan Google untuk menjadi pentadbir pemasangan ini."
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Sign out"
 msgstr "Log keluar"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign out of admin"
+msgstr "Log keluar daripada pentadbir"
+
 #: priv/static/index.html
 msgid "Sign out on all your devices?"
 msgstr "Log keluar pada semua peranti anda?"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign-in didn't work — try again."
+msgstr "Log masuk tidak berjaya — cuba lagi."
 
 #: lib/hoodride_web/controllers/auth_controller.ex
 msgid "Sign-in is busy right now — try again in a moment."
@@ -1061,6 +1137,14 @@ msgstr "Pemandu melihat jumlahnya sebelum menerima. Biarkan kosong untuk meminta
 msgid "The driver sees this before accepting. Put addresses in Pickup and Destination."
 msgstr "Pemandu melihat ini sebelum menerima. Tulis alamat dalam Tempat ambil dan Destinasi."
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "This account isn't the admin."
+msgstr "Akaun ini bukan pentadbir."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "This admin link didn't work — it was already used, replaced by a newer one, or more than {n} minutes old. Ask for a new one."
+msgstr "Pautan pentadbir ini tidak berfungsi — ia sudah digunakan, diganti dengan yang lebih baharu, atau lebih {n} minit lama. Minta yang baharu."
+
 #: priv/static/app.js
 msgid "This browser can't show the map — turn on hardware acceleration in its settings, or try another browser"
 msgstr "Pelayar ini tidak dapat memaparkan peta — hidupkan pecutan perkakasan dalam tetapannya, atau cuba pelayar lain"
@@ -1084,6 +1168,10 @@ msgstr "Terlalu panjang — maksimum {max} aksara"
 #: priv/static/app.js
 msgid "Too many marks stacked on one letter"
 msgstr "Terlalu banyak tanda bertindih pada satu huruf"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Too many tries — wait a few minutes, then try again."
+msgstr "Terlalu banyak cubaan — tunggu beberapa minit, kemudian cuba lagi."
 
 #: priv/static/index.html
 msgid "Trips"
@@ -1132,6 +1220,10 @@ msgstr "Kemas kini tersedia — ketik untuk memuat semula"
 #: priv/static/app.js
 msgid "Use here"
 msgstr "Guna di sini"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Warnings and errors from the last few days, as a text file — to send to whoever fixes the app."
+msgstr "Amaran dan ralat dari beberapa hari lepas, sebagai fail teks — untuk dihantar kepada orang yang membaiki aplikasi."
 
 #: priv/static/car.js
 msgctxt "car color"

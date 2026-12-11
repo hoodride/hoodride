@@ -66,6 +66,10 @@ msgstr ""
 msgid "Address: too long — at most {n}"
 msgstr ""
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Admin"
+msgstr ""
+
 #: priv/static/app.js
 msgid "Already added"
 msgstr ""
@@ -80,6 +84,10 @@ msgstr ""
 
 #: priv/static/app.js
 msgid "Amount: at most {max}"
+msgstr ""
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Amounts in ride requests and Trips are shown in it."
 msgstr ""
 
 #: priv/static/app.js
@@ -278,6 +286,10 @@ msgstr ""
 msgid "Color"
 msgstr ""
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Confirm it's you with Google to open the admin panel."
+msgstr ""
+
 #: priv/static/index.html
 msgid "Connecting…"
 msgstr ""
@@ -402,6 +414,10 @@ msgstr ""
 msgid "Couldn't unblock — try again"
 msgstr ""
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Currency"
+msgstr ""
+
 #: priv/static/app.js, priv/static/index.html
 msgctxt "the word typed to delete the account"
 msgid "DELETE"
@@ -433,6 +449,10 @@ msgstr ""
 
 #: priv/static/app.js
 msgid "Destination: too long — at most {n}"
+msgstr ""
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Download"
 msgstr ""
 
 #: priv/static/app.js
@@ -469,6 +489,10 @@ msgstr ""
 
 #: priv/static/app.js
 msgid "End your ride first."
+msgstr ""
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Error log"
 msgstr ""
 
 #: priv/static/app.js
@@ -511,6 +535,10 @@ msgstr ""
 #: priv/static/car.js
 msgctxt "car color, describing a car"
 msgid "Gold"
+msgstr ""
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Google came back with a different account — pick the account you're signed in with."
 msgstr ""
 
 #: priv/static/index.html
@@ -629,6 +657,10 @@ msgstr ""
 msgid "Meeting somewhere else? Pick it on the map so the driver goes there."
 msgstr ""
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Memory, connections and what the server is doing, live."
+msgstr ""
+
 #: priv/static/index.html
 msgid "Message"
 msgstr ""
@@ -717,6 +749,10 @@ msgstr ""
 msgid "None yet"
 msgstr ""
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Not a currency code — pick one from the list."
+msgstr ""
+
 #: priv/static/app.js
 msgid "Not added"
 msgstr ""
@@ -733,8 +769,16 @@ msgstr ""
 msgid "Note: too long — at most {n}"
 msgstr ""
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Open Hood Ride"
+msgstr ""
+
 #: priv/static/index.html
 msgid "Open directions in"
+msgstr ""
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Open the dashboard"
 msgstr ""
 
 #: priv/static/index.html
@@ -920,7 +964,7 @@ msgstr ""
 msgid "Safari Websites (or your browser's name, if you don't use Safari)"
 msgstr ""
 
-#: priv/static/app.js, priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js, priv/static/index.html
 msgid "Save"
 msgstr ""
 
@@ -936,8 +980,16 @@ msgstr ""
 msgid "Saved places"
 msgstr ""
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Saved."
+msgstr ""
+
 #: priv/static/index.html
 msgid "Scan this with your phone's camera to open it."
+msgstr ""
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Search"
 msgstr ""
 
 #: priv/static/index.html
@@ -950,6 +1002,10 @@ msgstr ""
 
 #: priv/static/index.html
 msgid "Send request"
+msgstr ""
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Server dashboard"
 msgstr ""
 
 #: priv/static/app.js
@@ -980,12 +1036,32 @@ msgstr ""
 msgid "Show or hide the map's credits"
 msgstr ""
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign in to Hood Ride first, then come back to this page."
+msgstr ""
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign in with Google"
+msgstr ""
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign in with Google to become this install's admin."
+msgstr ""
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Sign out"
 msgstr ""
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign out of admin"
+msgstr ""
+
 #: priv/static/index.html
 msgid "Sign out on all your devices?"
+msgstr ""
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign-in didn't work — try again."
 msgstr ""
 
 #: lib/hoodride_web/controllers/auth_controller.ex
@@ -1058,6 +1134,14 @@ msgstr ""
 msgid "The driver sees this before accepting. Put addresses in Pickup and Destination."
 msgstr ""
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "This account isn't the admin."
+msgstr ""
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "This admin link didn't work — it was already used, replaced by a newer one, or more than {n} minutes old. Ask for a new one."
+msgstr ""
+
 #: priv/static/app.js
 msgid "This browser can't show the map — turn on hardware acceleration in its settings, or try another browser"
 msgstr ""
@@ -1080,6 +1164,10 @@ msgstr ""
 
 #: priv/static/app.js
 msgid "Too many marks stacked on one letter"
+msgstr ""
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Too many tries — wait a few minutes, then try again."
 msgstr ""
 
 #: priv/static/index.html
@@ -1128,6 +1216,10 @@ msgstr ""
 
 #: priv/static/app.js
 msgid "Use here"
+msgstr ""
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Warnings and errors from the last few days, as a text file — to send to whoever fixes the app."
 msgstr ""
 
 #: priv/static/car.js

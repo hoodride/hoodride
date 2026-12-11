@@ -69,6 +69,10 @@ msgstr "Adress (valfritt)"
 msgid "Address: too long — at most {n}"
 msgstr "Adress: för lång — högst {n}"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Admin"
+msgstr "Administration"
+
 #: priv/static/app.js
 msgid "Already added"
 msgstr "Redan tillagt"
@@ -84,6 +88,10 @@ msgstr "Belopp: ett tal, t.ex. 10 eller 7,50"
 #: priv/static/app.js
 msgid "Amount: at most {max}"
 msgstr "Belopp: högst {max}"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Amounts in ride requests and Trips are shown in it."
+msgstr "Belopp i förfrågningar om skjuts och i Resor visas i den."
 
 #: priv/static/app.js
 msgid "Ask {name} for a ride"
@@ -281,6 +289,10 @@ msgstr "Stäng inställningar"
 msgid "Color"
 msgstr "Färg"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Confirm it's you with Google to open the admin panel."
+msgstr "Bekräfta med Google att det är du för att öppna administratörspanelen."
+
 #: priv/static/index.html
 msgid "Connecting…"
 msgstr "Ansluter…"
@@ -405,6 +417,10 @@ msgstr "Det gick inte att logga ut. Försök igen"
 msgid "Couldn't unblock — try again"
 msgstr "Det gick inte att häva blockeringen. Försök igen"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Currency"
+msgstr "Valuta"
+
 #: priv/static/app.js, priv/static/index.html
 msgctxt "the word typed to delete the account"
 msgid "DELETE"
@@ -437,6 +453,10 @@ msgstr "Destination"
 #: priv/static/app.js
 msgid "Destination: too long — at most {n}"
 msgstr "Destination: för lång — högst {n}"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Download"
+msgstr "Ladda ner"
 
 #: priv/static/app.js
 msgid "Draft"
@@ -473,6 +493,10 @@ msgstr "Avsluta skjutsen först"
 #: priv/static/app.js
 msgid "End your ride first."
 msgstr "Avsluta skjutsen först."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Error log"
+msgstr "Fellogg"
 
 #: priv/static/app.js
 msgid "Finish your current ride first"
@@ -515,6 +539,10 @@ msgstr "Guld"
 msgctxt "car color, describing a car"
 msgid "Gold"
 msgstr "guldfärgad"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Google came back with a different account — pick the account you're signed in with."
+msgstr "Google kom tillbaka med ett annat konto — välj kontot du är inloggad med."
 
 #: priv/static/index.html
 msgid "Google can take a little while"
@@ -632,6 +660,10 @@ msgstr "Ses här"
 msgid "Meeting somewhere else? Pick it on the map so the driver goes there."
 msgstr "Möts ni någon annanstans? Välj det på kartan så att föraren åker dit."
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Memory, connections and what the server is doing, live."
+msgstr "Minne, anslutningar och vad servern gör, live."
+
 #: priv/static/index.html
 msgid "Message"
 msgstr "Meddelande"
@@ -720,6 +752,10 @@ msgstr "Inga resor än"
 msgid "None yet"
 msgstr "Inga än"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Not a currency code — pick one from the list."
+msgstr "Inte en valutakod — välj en ur listan."
+
 #: priv/static/app.js
 msgid "Not added"
 msgstr "Inte tillagt"
@@ -736,9 +772,17 @@ msgstr "Anteckning (valfritt)"
 msgid "Note: too long — at most {n}"
 msgstr "Anteckning: för lång — högst {n}"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Open Hood Ride"
+msgstr "Öppna Hood Ride"
+
 #: priv/static/index.html
 msgid "Open directions in"
 msgstr "Öppna vägbeskrivning i"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Open the dashboard"
+msgstr "Öppna översikten"
 
 #: priv/static/index.html
 msgid "Optional. When a ride starts, it's sent to the person you ride with, so they can call you if something's left behind. They keep it in their trips."
@@ -923,7 +967,7 @@ msgstr "Köpcentret vid floden"
 msgid "Safari Websites (or your browser's name, if you don't use Safari)"
 msgstr "Safari-webbplatser (eller namnet på din webbläsare om du inte använder Safari)"
 
-#: priv/static/app.js, priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js, priv/static/index.html
 msgid "Save"
 msgstr "Spara"
 
@@ -939,9 +983,17 @@ msgstr "Sparas på den här telefonen tills du loggar ut"
 msgid "Saved places"
 msgstr "Sparade platser"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Saved."
+msgstr "Sparat."
+
 #: priv/static/index.html
 msgid "Scan this with your phone's camera to open it."
 msgstr "Skanna den här med mobilens kamera för att öppna den."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Search"
+msgstr "Sök"
 
 #: priv/static/index.html
 msgid "Search languages"
@@ -954,6 +1006,10 @@ msgstr "Skicka"
 #: priv/static/index.html
 msgid "Send request"
 msgstr "Skicka förfrågan"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Server dashboard"
+msgstr "Serveröversikt"
 
 #: priv/static/app.js
 msgid "Set where to pick you up — tap 📍 and pick it on the map"
@@ -983,13 +1039,33 @@ msgstr "Inställningar › Integritet och säkerhet › Platstjänster › {app}
 msgid "Show or hide the map's credits"
 msgstr "Visa eller dölj kartans källhänvisningar"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign in to Hood Ride first, then come back to this page."
+msgstr "Logga in på Hood Ride först och kom sedan tillbaka till den här sidan."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign in with Google"
+msgstr "Logga in med Google"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign in with Google to become this install's admin."
+msgstr "Logga in med Google för att bli administratör för den här installationen."
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Sign out"
 msgstr "Logga ut"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign out of admin"
+msgstr "Logga ut som administratör"
+
 #: priv/static/index.html
 msgid "Sign out on all your devices?"
 msgstr "Logga ut på alla dina enheter?"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign-in didn't work — try again."
+msgstr "Inloggningen fungerade inte — försök igen."
 
 #: lib/hoodride_web/controllers/auth_controller.ex
 msgid "Sign-in is busy right now — try again in a moment."
@@ -1061,6 +1137,14 @@ msgstr "Föraren ser beloppet innan hen godkänner. Lämna tomt för att be om g
 msgid "The driver sees this before accepting. Put addresses in Pickup and Destination."
 msgstr "Föraren ser det här innan hen godkänner. Skriv adresser under Upphämtning och Destination."
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "This account isn't the admin."
+msgstr "Det här kontot är inte administratören."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "This admin link didn't work — it was already used, replaced by a newer one, or more than {n} minutes old. Ask for a new one."
+msgstr "Den här administratörslänken fungerade inte — den har redan använts, ersatts av en nyare eller är äldre än {n} minuter. Be om en ny."
+
 #: priv/static/app.js
 msgid "This browser can't show the map — turn on hardware acceleration in its settings, or try another browser"
 msgstr "Den här webbläsaren kan inte visa kartan. Slå på maskinvaruacceleration i inställningarna eller prova en annan webbläsare"
@@ -1084,6 +1168,10 @@ msgstr "För långt – högst {max} tecken"
 #: priv/static/app.js
 msgid "Too many marks stacked on one letter"
 msgstr "För många tecken staplade på en bokstav"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Too many tries — wait a few minutes, then try again."
+msgstr "För många försök — vänta några minuter och försök sedan igen."
 
 #: priv/static/index.html
 msgid "Trips"
@@ -1132,6 +1220,10 @@ msgstr "Uppdatering tillgänglig. Tryck för att läsa in igen"
 #: priv/static/app.js
 msgid "Use here"
 msgstr "Använd här"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Warnings and errors from the last few days, as a text file — to send to whoever fixes the app."
+msgstr "Varningar och fel från de senaste dagarna som textfil — att skicka till den som lagar appen."
 
 #: priv/static/car.js
 msgctxt "car color"

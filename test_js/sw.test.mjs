@@ -147,6 +147,14 @@ test("/api/, /auth/, /avatars/ and non-GETs are left to the browser (never saved
   assert.equal(await w.get("/", "POST"), null);
 });
 
+// (review round 3, 2026-12-10) the admin panel: its pages and the error log
+// never kept in this browser (a shared phone kept them past "Sign out of
+// admin"), never shown stale offline
+test("/admin and everything under it is left to the browser (never saved)", async () => {
+  const w = worker({ network: () => answer(502) });
+  for (const path of ["/admin", "/admin/log", "/admin/dashboard/home"]) assert.equal(await w.get(path), null, path);
+});
+
 // ----- each language's own home (owner, 2026-11-05): "/" can be a redirect
 // to /ja — a saved redirect can't be shown offline (browsers refuse it), so
 // "/" isn't saved at install; the home the person opens is kept as "/" -----

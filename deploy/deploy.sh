@@ -26,7 +26,7 @@ fi
 # the root-owned helpers (sudo_rules.sh) must be THIS version's — an old
 # database copy step with a new deploy could copy the wrong files. Stopped
 # before anything is built: reinstalling them asks for your password.
-for pair in db_copy.sh:hoodride-db-copy host.sh:hoodride-host socket_get.sh:hoodride-socket-get; do
+for pair in db_copy.sh:hoodride-db-copy host.sh:hoodride-host socket_get.sh:hoodride-socket-get admin_link.sh:hoodride-admin-link; do
   if ! cmp -s "deploy/${pair%%:*}" "/usr/local/sbin/${pair#*:}"; then
     echo "deploy: /usr/local/sbin/${pair#*:} isn't this version's deploy/${pair%%:*} — run first:"
     echo "  sudo bash $PWD/deploy/sudo_rules.sh"

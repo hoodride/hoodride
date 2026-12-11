@@ -69,6 +69,10 @@ msgstr "Adresa (nepovinná)"
 msgid "Address: too long — at most {n}"
 msgstr "Adresa: příliš dlouhá — nejvýš {n}"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Admin"
+msgstr "Správa"
+
 #: priv/static/app.js
 msgid "Already added"
 msgstr "Už je přidáno"
@@ -84,6 +88,10 @@ msgstr "Částka: číslo, třeba 10 nebo 7,50"
 #: priv/static/app.js
 msgid "Amount: at most {max}"
 msgstr "Částka: nejvýš {max}"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Amounts in ride requests and Trips are shown in it."
+msgstr "Zobrazují se v ní částky v žádostech o jízdu a v Jízdách."
 
 #: priv/static/app.js
 msgid "Ask {name} for a ride"
@@ -281,6 +289,10 @@ msgstr "Zavřít nastavení"
 msgid "Color"
 msgstr "Barva"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Confirm it's you with Google to open the admin panel."
+msgstr "Potvrď přes Google, že jsi to ty, a otevři panel správce."
+
 #: priv/static/index.html
 msgid "Connecting…"
 msgstr "Připojování…"
@@ -405,6 +417,10 @@ msgstr "Odhlášení se nezdařilo – zkus to znovu"
 msgid "Couldn't unblock — try again"
 msgstr "Odblokování se nezdařilo – zkus to znovu"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Currency"
+msgstr "Měna"
+
 #: priv/static/app.js, priv/static/index.html
 msgctxt "the word typed to delete the account"
 msgid "DELETE"
@@ -437,6 +453,10 @@ msgstr "Cíl"
 #: priv/static/app.js
 msgid "Destination: too long — at most {n}"
 msgstr "Cíl: příliš dlouhý — nejvýš {n}"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Download"
+msgstr "Stáhnout"
 
 #: priv/static/app.js
 msgid "Draft"
@@ -473,6 +493,10 @@ msgstr "Nejdřív ukonči jízdu"
 #: priv/static/app.js
 msgid "End your ride first."
 msgstr "Nejdřív ukonči jízdu."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Error log"
+msgstr "Protokol chyb"
 
 #: priv/static/app.js
 msgid "Finish your current ride first"
@@ -515,6 +539,10 @@ msgstr "Zlaté"
 msgctxt "car color, describing a car"
 msgid "Gold"
 msgstr "zlatý"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Google came back with a different account — pick the account you're signed in with."
+msgstr "Google se vrátil s jiným účtem — vyber účet, kterým jsi přihlášený."
 
 #: priv/static/index.html
 msgid "Google can take a little while"
@@ -632,6 +660,10 @@ msgstr "Sejdeme se tady"
 msgid "Meeting somewhere else? Pick it on the map so the driver goes there."
 msgstr "Sejdete se jinde? Vyber místo na mapě, ať tam řidič jede."
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Memory, connections and what the server is doing, live."
+msgstr "Paměť, připojení a co server právě dělá, živě."
+
 #: priv/static/index.html
 msgid "Message"
 msgstr "Zpráva"
@@ -720,6 +752,10 @@ msgstr "Zatím žádné jízdy"
 msgid "None yet"
 msgstr "Zatím žádné"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Not a currency code — pick one from the list."
+msgstr "To není kód měny — vyber jednu ze seznamu."
+
 #: priv/static/app.js
 msgid "Not added"
 msgstr "Nepřidáno"
@@ -736,9 +772,17 @@ msgstr "Poznámka (nepovinné)"
 msgid "Note: too long — at most {n}"
 msgstr "Poznámka: příliš dlouhá — nejvýš {n}"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Open Hood Ride"
+msgstr "Otevřít Hood Ride"
+
 #: priv/static/index.html
 msgid "Open directions in"
 msgstr "Otevřít navigaci v aplikaci"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Open the dashboard"
+msgstr "Otevřít přehled"
 
 #: priv/static/index.html
 msgid "Optional. When a ride starts, it's sent to the person you ride with, so they can call you if something's left behind. They keep it in their trips."
@@ -923,7 +967,7 @@ msgstr "Nákupní centrum u řeky"
 msgid "Safari Websites (or your browser's name, if you don't use Safari)"
 msgstr "Stránky v Safari (nebo název tvého prohlížeče, pokud nepoužíváš Safari)"
 
-#: priv/static/app.js, priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js, priv/static/index.html
 msgid "Save"
 msgstr "Uložit"
 
@@ -939,9 +983,17 @@ msgstr "Uložená v tomto telefonu, dokud se neodhlásíš"
 msgid "Saved places"
 msgstr "Uložená místa"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Saved."
+msgstr "Uloženo."
+
 #: priv/static/index.html
 msgid "Scan this with your phone's camera to open it."
 msgstr "Naskenuj tento kód fotoaparátem telefonu a otevři ho."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Search"
+msgstr "Hledat"
 
 #: priv/static/index.html
 msgid "Search languages"
@@ -954,6 +1006,10 @@ msgstr "Odeslat"
 #: priv/static/index.html
 msgid "Send request"
 msgstr "Odeslat žádost"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Server dashboard"
+msgstr "Přehled serveru"
 
 #: priv/static/app.js
 msgid "Set where to pick you up — tap 📍 and pick it on the map"
@@ -983,13 +1039,33 @@ msgstr "Nastavení › Soukromí a zabezpečení › Polohové služby › {app}
 msgid "Show or hide the map's credits"
 msgstr "Zobrazit nebo skrýt zdroje mapy"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign in to Hood Ride first, then come back to this page."
+msgstr "Nejdřív se přihlas do Hood Ride a pak se vrať na tuto stránku."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign in with Google"
+msgstr "Přihlásit se přes Google"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign in with Google to become this install's admin."
+msgstr "Přihlas se přes Google a staň se správcem této instalace."
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Sign out"
 msgstr "Odhlásit se"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign out of admin"
+msgstr "Odhlásit se ze správy"
+
 #: priv/static/index.html
 msgid "Sign out on all your devices?"
 msgstr "Odhlásit se na všech tvých zařízeních?"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign-in didn't work — try again."
+msgstr "Přihlášení se nepovedlo — zkus to znovu."
 
 #: lib/hoodride_web/controllers/auth_controller.ex
 msgid "Sign-in is busy right now — try again in a moment."
@@ -1061,6 +1137,14 @@ msgstr "Řidič vidí částku před přijetím. Nech prázdné, pokud žádáš
 msgid "The driver sees this before accepting. Put addresses in Pickup and Destination."
 msgstr "Řidič to uvidí před přijetím. Adresy napiš do Vyzvednutí a Cíle."
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "This account isn't the admin."
+msgstr "Tento účet není správce."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "This admin link didn't work — it was already used, replaced by a newer one, or more than {n} minutes old. Ask for a new one."
+msgstr "Tento odkaz správce nefungoval — už byl použit, nahradil ho novější, nebo je starší než {n} minut. Požádej o nový."
+
 #: priv/static/app.js
 msgid "This browser can't show the map — turn on hardware acceleration in its settings, or try another browser"
 msgstr "Tento prohlížeč neumí zobrazit mapu – zapni v jeho nastavení hardwarovou akceleraci, nebo zkus jiný prohlížeč"
@@ -1084,6 +1168,10 @@ msgstr "Příliš dlouhé – nejvýše {max} znaků"
 #: priv/static/app.js
 msgid "Too many marks stacked on one letter"
 msgstr "Příliš mnoho znamének na jednom písmenu"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Too many tries — wait a few minutes, then try again."
+msgstr "Příliš mnoho pokusů — počkej pár minut a zkus to znovu."
 
 #: priv/static/index.html
 msgid "Trips"
@@ -1132,6 +1220,10 @@ msgstr "K dispozici je aktualizace – klepnutím načteš znovu"
 #: priv/static/app.js
 msgid "Use here"
 msgstr "Používat tady"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Warnings and errors from the last few days, as a text file — to send to whoever fixes the app."
+msgstr "Varování a chyby z posledních dnů jako textový soubor — k odeslání tomu, kdo aplikaci opravuje."
 
 #: priv/static/car.js
 msgctxt "car color"

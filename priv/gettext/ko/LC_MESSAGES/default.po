@@ -69,6 +69,10 @@ msgstr "주소(선택)"
 msgid "Address: too long — at most {n}"
 msgstr "주소: 너무 깁니다 — 최대 {n}"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Admin"
+msgstr "관리자"
+
 #: priv/static/app.js
 msgid "Already added"
 msgstr "이미 추가했어요"
@@ -84,6 +88,10 @@ msgstr "금액: 10이나 7.50 같은 숫자"
 #: priv/static/app.js
 msgid "Amount: at most {max}"
 msgstr "금액: 최대 {max}"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Amounts in ride requests and Trips are shown in it."
+msgstr "탑승 요청과 이용 기록의 금액이 이 통화로 표시돼요."
 
 #: priv/static/app.js
 msgid "Ask {name} for a ride"
@@ -281,6 +289,10 @@ msgstr "설정 닫기"
 msgid "Color"
 msgstr "색상"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Confirm it's you with Google to open the admin panel."
+msgstr "관리자 패널을 열려면 Google로 본인임을 확인하세요."
+
 #: priv/static/index.html
 msgid "Connecting…"
 msgstr "연결 중…"
@@ -405,6 +417,10 @@ msgstr "로그아웃하지 못했어요. 다시 시도해 주세요"
 msgid "Couldn't unblock — try again"
 msgstr "차단을 해제하지 못했어요. 다시 시도해 주세요"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Currency"
+msgstr "통화"
+
 #: priv/static/app.js, priv/static/index.html
 msgctxt "the word typed to delete the account"
 msgid "DELETE"
@@ -437,6 +453,10 @@ msgstr "목적지"
 #: priv/static/app.js
 msgid "Destination: too long — at most {n}"
 msgstr "목적지: 너무 깁니다 — 최대 {n}"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Download"
+msgstr "다운로드"
 
 #: priv/static/app.js
 msgid "Draft"
@@ -473,6 +493,10 @@ msgstr "먼저 탑승을 종료하세요"
 #: priv/static/app.js
 msgid "End your ride first."
 msgstr "먼저 탑승을 종료하세요."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Error log"
+msgstr "오류 로그"
 
 #: priv/static/app.js
 msgid "Finish your current ride first"
@@ -515,6 +539,10 @@ msgstr "금색"
 msgctxt "car color, describing a car"
 msgid "Gold"
 msgstr "금색"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Google came back with a different account — pick the account you're signed in with."
+msgstr "Google이 다른 계정으로 돌아왔어요 — 로그인한 계정을 고르세요."
 
 #: priv/static/index.html
 msgid "Google can take a little while"
@@ -632,6 +660,10 @@ msgstr "여기서 만나요"
 msgid "Meeting somewhere else? Pick it on the map so the driver goes there."
 msgstr "다른 곳에서 만나나요? 운전자가 그곳으로 가도록 지도에서 고르세요."
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Memory, connections and what the server is doing, live."
+msgstr "메모리, 연결, 서버가 지금 하는 일을 실시간으로 보여 줘요."
+
 #: priv/static/index.html
 msgid "Message"
 msgstr "메시지"
@@ -720,6 +752,10 @@ msgstr "아직 이용 기록이 없어요"
 msgid "None yet"
 msgstr "아직 없음"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Not a currency code — pick one from the list."
+msgstr "통화 코드가 아니에요 — 목록에서 하나를 고르세요."
+
 #: priv/static/app.js
 msgid "Not added"
 msgstr "추가 안 됨"
@@ -736,9 +772,17 @@ msgstr "메모(선택)"
 msgid "Note: too long — at most {n}"
 msgstr "메모: 너무 깁니다 — 최대 {n}"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Open Hood Ride"
+msgstr "Hood Ride 열기"
+
 #: priv/static/index.html
 msgid "Open directions in"
 msgstr "길 안내 열기"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Open the dashboard"
+msgstr "대시보드 열기"
 
 #: priv/static/index.html
 msgid "Optional. When a ride starts, it's sent to the person you ride with, so they can call you if something's left behind. They keep it in their trips."
@@ -923,7 +967,7 @@ msgstr "리버사이드 몰"
 msgid "Safari Websites (or your browser's name, if you don't use Safari)"
 msgstr "Safari 웹 사이트(Safari를 사용하지 않는다면 사용 중인 브라우저 이름)"
 
-#: priv/static/app.js, priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js, priv/static/index.html
 msgid "Save"
 msgstr "저장"
 
@@ -939,9 +983,17 @@ msgstr "로그아웃할 때까지 이 휴대폰에 저장됩니다"
 msgid "Saved places"
 msgstr "저장한 장소"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Saved."
+msgstr "저장했어요."
+
 #: priv/static/index.html
 msgid "Scan this with your phone's camera to open it."
 msgstr "휴대폰 카메라로 이 코드를 스캔해서 열어 보세요."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Search"
+msgstr "검색"
 
 #: priv/static/index.html
 msgid "Search languages"
@@ -954,6 +1006,10 @@ msgstr "보내기"
 #: priv/static/index.html
 msgid "Send request"
 msgstr "요청 보내기"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Server dashboard"
+msgstr "서버 대시보드"
 
 #: priv/static/app.js
 msgid "Set where to pick you up — tap 📍 and pick it on the map"
@@ -983,13 +1039,33 @@ msgstr "설정 › 개인정보 보호 및 보안 › 위치 서비스 › {app}
 msgid "Show or hide the map's credits"
 msgstr "지도 출처 표시 또는 숨기기"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign in to Hood Ride first, then come back to this page."
+msgstr "먼저 Hood Ride에 로그인한 다음 이 페이지로 돌아오세요."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign in with Google"
+msgstr "Google로 로그인"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign in with Google to become this install's admin."
+msgstr "Google로 로그인하면 이 설치의 관리자가 돼요."
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Sign out"
 msgstr "로그아웃"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign out of admin"
+msgstr "관리자에서 로그아웃"
+
 #: priv/static/index.html
 msgid "Sign out on all your devices?"
 msgstr "모든 기기에서 로그아웃할까요?"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign-in didn't work — try again."
+msgstr "로그인하지 못했어요 — 다시 시도하세요."
 
 #: lib/hoodride_web/controllers/auth_controller.ex
 msgid "Sign-in is busy right now — try again in a moment."
@@ -1061,6 +1137,14 @@ msgstr "운전자는 수락 전에 금액을 봅니다. 무료 탑승을 요청�
 msgid "The driver sees this before accepting. Put addresses in Pickup and Destination."
 msgstr "운전자는 수락 전에 이것을 봅니다. 주소는 탑승 위치와 목적지에 적어 주세요."
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "This account isn't the admin."
+msgstr "이 계정은 관리자가 아니에요."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "This admin link didn't work — it was already used, replaced by a newer one, or more than {n} minutes old. Ask for a new one."
+msgstr "이 관리자 링크가 작동하지 않았어요 — 이미 사용됐거나, 새 링크로 바뀌었거나, {n}분이 지났어요. 새 링크를 요청하세요."
+
 #: priv/static/app.js
 msgid "This browser can't show the map — turn on hardware acceleration in its settings, or try another browser"
 msgstr "이 브라우저에서는 지도를 표시할 수 없어요. 설정에서 하드웨어 가속을 켜거나 다른 브라우저를 사용해 주세요"
@@ -1084,6 +1168,10 @@ msgstr "너무 길어요 — 최대 {max}자"
 #: priv/static/app.js
 msgid "Too many marks stacked on one letter"
 msgstr "한 글자에 쌓인 기호가 너무 많아요"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Too many tries — wait a few minutes, then try again."
+msgstr "시도 횟수가 너무 많아요 — 몇 분 기다린 다음 다시 시도하세요."
 
 #: priv/static/index.html
 msgid "Trips"
@@ -1132,6 +1220,10 @@ msgstr "업데이트가 있어요. 탭하여 새로고침하세요"
 #: priv/static/app.js
 msgid "Use here"
 msgstr "여기서 사용"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Warnings and errors from the last few days, as a text file — to send to whoever fixes the app."
+msgstr "최근 며칠간의 경고와 오류를 텍스트 파일로 — 앱을 고치는 사람에게 보내기 위한 거예요."
 
 #: priv/static/car.js
 msgctxt "car color"

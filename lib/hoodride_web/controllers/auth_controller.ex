@@ -36,7 +36,13 @@ defmodule HoodrideWeb.AuthController do
   # GET /auth/:provider — kick off the OAuth dance
   # sobelow_skip ["XSS.SendResp"]
   def request(conn, %{"provider" => p} = params) when p in @providers do
-    refreshing = params["refresh"] in ["1", "silent"] and conn.assigns[:current_user] != nil
+    # the admin's confirming sign-in (HoodrideWeb.AdminAuth): someone
+    # already signed in, back from Google as the SAME account — as a refresh
+    admin = params["admin"] == "1" and conn.assigns[:current_user] != nil
+    conn = assign(conn, :admin_sign_in, admin)
+
+    refreshing =
+      (params["refresh"] in ["1", "silent"] or admin) and conn.assigns[:current_user] != nil
 
     # (no address is blocked any more — one person on a café's Wi-Fi could
     # block sign-in there for an hour: the start budget per address and
@@ -55,6 +61,9 @@ defmodule HoodrideWeb.AuthController do
       # trip to Google that would end the same way
       Hoodride.SignInFailures.paused?() ->
         busy(conn, refreshing, Hoodride.SignInFailures.wait_ms())
+
+      admin ->
+        start(conn, p, admin_start(conn, p))
 
       true ->
         start(conn, p, refresh(conn, p, params["refresh"]))
@@ -93,8 +102,28 @@ defmodule HoodrideWeb.AuthController do
     end
   end
 
-  # back to the app with the refresh's outcome (googlerefresh.js shows it)
+  # back to the app with the refresh's outcome (googlerefresh.js shows it) —
+  # the admin's sign-in back to /admin, which says it
+  defp back(%{assigns: %{admin_sign_in: true}} = conn, why),
+    do: redirect(conn, to: "/admin?signin=" <> why)
+
   defp back(conn, why), do: redirect(conn, to: "/?refresh=" <> why)
+
+  # the admin's confirming sign-in: Google, as the account signed in now
+  # (its id as the hint — Google's "login_hint"), the refresh budget
+  # (Hoodride.Limits :refresh_budget); no ride check (refresh's) — /admin
+  # isn't the app's page
+  defp admin_start(conn, "google") do
+    with %{id: id} <- conn.assigns[:current_user],
+         %Accounts.User{provider: "google", provider_id: sub} <- Accounts.profile(id) do
+      if refresh_allowed?(id), do: {"admin", %{login_hint: sub}}, else: {:back, "limit"}
+    else
+      {:error, :unavailable} -> {:back, "failed"}
+      _ -> {:back, "not_admin"}
+    end
+  end
+
+  defp admin_start(_conn, _p), do: {:back, "not_admin"}
 
   # "Refresh from Google" (owner, 2026-10-29): Hood Ride keeps its own copy
   # of the name and photo, made at sign-in, so a changed Google profile
@@ -214,6 +243,7 @@ defmodule HoodrideWeb.AuthController do
   # GET /auth/:provider/callback — state-checked, then code → token → profile → session
   # sobelow_skip ["XSS.SendResp"]
   def callback(conn, %{"provider" => p, "code" => code, "state" => state}) when p in @providers do
+    conn = assign(conn, :admin_sign_in, get_session(conn, :oauth_refresh) == "admin")
     expected = get_session(conn, :oauth_state)
     verifier = get_session(conn, :oauth_verifier)
     refreshing = get_session(conn, :oauth_refresh) != nil
@@ -242,8 +272,8 @@ defmodule HoodrideWeb.AuthController do
   # is told, and whoever was signed in still is
   def callback(conn, _params) do
     refresh = get_session(conn, :oauth_refresh)
-    conn = forget_sign_in(conn)
-    if refresh, do: redirect(conn, to: "/?refresh=failed"), else: redirect(conn, to: "/")
+    conn = conn |> assign(:admin_sign_in, refresh == "admin") |> forget_sign_in()
+    if refresh, do: back(conn, "failed"), else: redirect(conn, to: "/")
   end
 
   # The state, used up ONCE (RFC 9700) before the provider is asked: the
@@ -253,8 +283,12 @@ defmodule HoodrideWeb.AuthController do
   # session alone: rewriting it could sign out the one that won.
   defp once(conn, p, code, state, issued, verifier, refreshing) do
     case Hoodride.SignInStates.consume(state, issued) do
+      # (the admin's sign-in back to /admin, which shows where it stands —
+      # a double tap there landed on the app: review round 2)
       :used ->
-        conn |> configure_session(ignore: true) |> redirect(to: "/")
+        conn
+        |> configure_session(ignore: true)
+        |> redirect(to: if(conn.assigns[:admin_sign_in], do: "/admin", else: "/"))
 
       :full ->
         busy(conn, refreshing, 5_000)
@@ -289,6 +323,9 @@ defmodule HoodrideWeb.AuthController do
       # instead of the friendly page when Google was down
       {:ok, %Accounts.User{} = user} ->
         case Auth.sign_in(conn, user) do
+          {:ok, %{assigns: %{admin_sign_in: true}} = conn} ->
+            HoodrideWeb.AdminAuth.after_sign_in(conn, user)
+
           {:ok, conn} ->
             redirect(conn, to: "/")
 
@@ -577,11 +614,31 @@ defmodule HoodrideWeb.AuthController do
       # text only, and small: the name and photo go into the session cookie
       # (4 KB). Anything else used to crash halfway — after the account was
       # written (server review, 2026-11-08)
-      if dev_name?(name) and dev_photo?(photo),
-        do: dev_sign_in(conn, name, photo, params["agree_terms"] == true),
-        else: conn |> put_status(400) |> json(%{error: "invalid"})
+      cond do
+        not (dev_name?(name) and dev_photo?(photo)) ->
+          conn |> put_status(400) |> json(%{error: "invalid"})
+
+        # the admin's confirming sign-in, as the journeys can do it (no
+        # Google here): the account signed in NOW, as /auth/google?admin=1
+        # would come back (HoodrideWeb.AdminAuth)
+        params["admin"] == true ->
+          dev_admin(conn)
+
+        true ->
+          dev_sign_in(conn, name, photo, params["agree_terms"] == true)
+      end
     else
       send_resp(conn, 404, "not found")
+    end
+  end
+
+  defp dev_admin(conn) do
+    with %{id: id} <- conn.assigns[:current_user],
+         %Accounts.User{} = user <- Accounts.profile(id) do
+      {conn, result} = HoodrideWeb.AdminAuth.open(conn, user)
+      json(conn, %{admin: result == :ok, why: if(result == :ok, do: nil, else: result)})
+    else
+      _ -> conn |> put_status(401) |> json(%{error: "signed_out"})
     end
   end
 

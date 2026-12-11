@@ -2902,6 +2902,121 @@ and a point when she picked it on the map (a pin). Both phones keep them.
 - Nothing exact reaches the driver before Accept. The privacy page says
   so.
 
+## Admin panel v1 (owner 2026-12-10, BUILT)
+
+/admin — for whoever runs the install. Every piece follows a published
+standard (the owner's rule: no wheels reinvented):
+
+- **Who is the admin:** a sign-in's PERMANENT account id, `google:<sub>`
+  (`admins` table) — never an email: Google's Sign in with Google best
+  practices ("Use the sub claim as the unique and permanent user
+  identifier… don't use email address as an identifier"). The app still
+  never asks Google for anyone's email.
+- **Becoming the admin:** only a ONE-TIME ADMIN LINK made on the server
+  (`deploy/admin_link.sh`, installed root-owned as
+  /usr/local/sbin/hoodride-admin-link — run with the account's password,
+  NOT a password-free rule: it makes an admin). It runs `bin/hoodride
+  eval` (Release.admin_link: its own VM opens the database, like
+  `migrate`), never `rpc` — rpc hands the app's real release cookie to a
+  command line other users can read (review round 1); eval's VM joins
+  nothing and gets a random throwaway cookie. Never "the first visitor
+  becomes admin" (the setup-token pattern: OneUptime, Infisical; Mastodon's
+  and Discourse's server commands). The code is Phoenix's own sign-in link
+  recipe (phx.gen.auth, read in deps/phoenix): 32 random bytes, only the
+  SHA-256 kept (`admin_claims`), 15 minutes, used once, claimed in ONE
+  delete (two can't both win); a newer link replaces an older. The link
+  puts its code in the session and redirects (off the address bar; the
+  browser's history and the proxy's log saw it — once, 15 minutes). Only a
+  code that's waiting is kept: another site sending junk to /admin/claim
+  can't replace a real one.
+- **Signing in:** someone signed into the app confirms with a Google
+  round trip (it proves this browser holds that Google account's session;
+  Google may answer at once, without asking for a password) — `/auth/google?admin=1`, the "refresh" path: Google must come
+  back as the SAME account (login_hint = its sub). Then an ADMIN SESSION
+  opens ON THE SERVER (review round 1): the cookie holds a random token,
+  its SHA-256 and times live in ETS (`:admin_sessions`) — Phoenix's own
+  sign-in token pattern — so "Sign out of admin" ends it and a copy of the
+  cookie opens nothing after (OWASP: logout invalidates server-side); a
+  restart ends every admin session. 15 minutes without an admin page, 8
+  hours at most (OWASP's
+  Session Management Cheat Sheet: idle 15–30 min for low-risk apps,
+  absolute 4–8 h; the admin touches no money and no one's details). Every
+  admin request checks it all again: still signed in, still that account,
+  still an admin, still fresh (HoodrideWeb.AdminAuth). Limits in
+  Hoodride.Limits (admin_link_ms, admin_idle_ms, admin_max_ms).
+- **Forms:** Phoenix's protect_from_forgery; the admin pipeline alone
+  reads an encoded form body (4 KB) — the rest of the app stays JSON-only.
+- **The server dashboard:** the Phoenix team's LiveDashboard at
+  /admin/dashboard, behind the admin pipeline AND its live connection's
+  `on_mount` (the official README: "put authentication in front of it";
+  the socket can be reached without the page), and checked again every
+  minute: signed out elsewhere, idle or over → closed. Its request logger
+  is off (it needs an endpoint plug the app doesn't run). One cosmetic
+  loss: an inline `style="width:…"` on the Applications tree is refused by
+  the CSP (a nonce can't cover a style attribute) — accepted. The `/live` socket is HoodrideWeb.AdminLiveSocket: no open admin
+  session, no connection at all (LiveView's own accepts anyone until a
+  page joins — review round 3); no long-poll, 64 KB frames (EEF-CVE-2026-121807's
+  workaround; Phoenix 1.8.18 has the fix too). The strict CSP stays: its
+  scripts and styles allowed by a per-page nonce (its official
+  `csp_nonce_assign_key`; HoodrideWeb.AdminCsp), plus `font-src data:`
+  there only (its icon font is inline — the admin journey saw it
+  refused). OS data via Erlang's `os_mon`. Its Ecto page is
+  PostgreSQL-only: empty on our SQLite.
+- **Currency:** the browser's own list and names (Intl.supportedValuesOf
+  + Intl.DisplayNames — Safari 15.4+), searchable by name or code, saved
+  as the ISO code (`settings`); a browser without them keeps a plain
+  three-letter box. The search rebuilds the list (iPhone's Safari shows
+  hidden options all the same — WebKit 255335); code and sign are
+  bidi-isolated (U+2068…2069) for right-to-left pages. A write re-reads
+  the settings from the database (never patched in memory). Settings are
+  read into memory at start
+  (Admin.warm_settings): the app's page doesn't wait on the database (if
+  that first read fails, the next ones try until one works).
+- **Error log:** Erlang's own file handler (`logger_std_h`), warning and
+  up, 1 MB files — the current one and 4 older (Hoodride.ErrorLog; by size,
+  so "the last few days" is a usual server's, not a promise) — beside the database
+  (/var/lib/hoodride/errors.log, ERROR_LOG_PATH). The app's user can't read
+  the journal and shouldn't. "Download" gives it straight (owner,
+  2026-12-05: our log lines carry no personal data); a file the rotation
+  moves away mid-read is skipped. A path it can't write is logged and
+  skipped — never a failed start.
+- **Known costs, accepted (review round 4):** the dashboard's Processes
+  page lists every process each refresh — one per connected person — so
+  with very many people connected it's heavy while an admin keeps it
+  open. And LiveView puts the page's session (signed, not encrypted) in
+  the dashboard page itself, as every LiveView does: a script running on
+  that page could read the admin's tokens — the strict CSP with a nonce is
+  what stands in front of that. `errors.sh` reports "error log: can't
+  write" (the Download would be empty). A database hiccup while an admin
+  opens a page signs the admin session out (Google again — never lets
+  anyone in; review round 6, reported, not reproduced).
+- **os_mon, system memory only** (`config :os_mon, memsup_system_only:
+  true`): by default its memsup walks every process each minute for the
+  biggest — one per connected person here — whether or not anyone looks
+  (review round 6). And `:temporary` in the release (mix.exs `releases:`):
+  if it ever gives up, only the OS page goes — Mix's default `:permanent`
+  would stop the app (review round 7).
+- **Also accepted (round 7):** in a warning storm the error log's file
+  handler adds a file write per warning to the journal's (it costs
+  nothing when quiet); an admin's save rewrites the settings' persistent
+  term, which makes the VM look over every process once — rare, admin
+  only.
+- **Never kept by the browser:** `no-store`, and the app's service worker
+  leaves /admin and everything under it alone (sw.js — it saved the panel
+  and the error log past "Sign out of admin": review round 3).
+- **Languages:** all 50, the same pipeline (server text via `I18n.t`); the
+  glossary has `admin` and `currency` (app-only terms: `appOnly`).
+- Tests: AdminTest (the link: once, hash only, 15 min, replaced, made-up,
+  one winner of eight), AdminWebTest (who gets in; 15 min / 8 h; another
+  account; no longer admin; a real encoded form with its token; one
+  without, 403; the log; the dashboard's nonce; on_mount), journey
+  `admin` (link → admin; a used link refused; currency searched and saved;
+  the log; the dashboard live with nothing refused by the CSP; sign-out;
+  someone else kept out).
+- Next (owner's order): driver approvals and bans/appeals (sensitive
+  actions: Phoenix's "sudo mode" — signed in within 10 minutes), then
+  the app's name, logo and link preview, then the installer wizard.
+
 ## Chat list
 
 Like chat apps (Messenger, Instagram, WhatsApp): the conversation with the

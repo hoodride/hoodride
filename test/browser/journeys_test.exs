@@ -186,7 +186,15 @@ defmodule HoodrideWeb.BrowserJourneysTest do
   for journey <- HoodrideWeb.Journeys.list() do
     @tag journey: journey
     test "journey: #{journey}", %{server_log: log} do
-      {out, code} = run_journey(unquote(journey))
+      # (the admin journey changes the install's settings: put back however
+      # it ended — a failure part-way, or a crash, left EUR for the next
+      # journeys, which expect "$": review rounds 1 and 5, 2026-12-10)
+      {out, code} =
+        try do
+          run_journey(unquote(journey))
+        after
+          if unquote(journey) == "admin", do: server("admin_reset")
+        end
       # BROWSER_VERBOSE=1: the steps of a passing journey too
       if System.get_env("BROWSER_VERBOSE"), do: IO.puts(out)
       assert code == 0, out <> "\n" <> server_log(log)
@@ -766,6 +774,21 @@ defmodule HoodrideWeb.BrowserJourneysTest do
   defp server("end_chat " <> ids) do
     [a, b] = ids |> String.split() |> Enum.map(&String.to_integer/1)
     Hoodride.Chat.end_chat(a, b)
+    "ok"
+  end
+
+  # the admin panel (test_browser/admin.mjs): a one-time admin link's code,
+  # as the server's helper makes it (Hoodride.Release.admin_link/0)…
+  defp server("admin_link") do
+    Hoodride.Admin.new_claim_code()
+  end
+
+  # …and a clean start: no admins, no links, the settings as installed
+  defp server("admin_reset") do
+    Hoodride.Repo.query!("DELETE FROM admins")
+    Hoodride.Repo.query!("DELETE FROM admin_claims")
+    Hoodride.Repo.query!("DELETE FROM settings")
+    Hoodride.Admin.forget_settings()
     "ok"
   end
 

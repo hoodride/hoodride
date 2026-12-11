@@ -69,6 +69,10 @@ msgstr "Adreça (opcional)"
 msgid "Address: too long — at most {n}"
 msgstr "Adreça: massa llarga — com a màxim {n}"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Admin"
+msgstr "Administració"
+
 #: priv/static/app.js
 msgid "Already added"
 msgstr "Ja s'ha afegit"
@@ -84,6 +88,10 @@ msgstr "Import: un número, com 10 o 7,50"
 #: priv/static/app.js
 msgid "Amount: at most {max}"
 msgstr "Import: com a màxim {max}"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Amounts in ride requests and Trips are shown in it."
+msgstr "Els imports de les sol·licituds de viatge i de Viatges s'hi mostren."
 
 #: priv/static/app.js
 msgid "Ask {name} for a ride"
@@ -281,6 +289,10 @@ msgstr "Tanca la configuració"
 msgid "Color"
 msgstr "Color"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Confirm it's you with Google to open the admin panel."
+msgstr "Confirma que ets tu amb Google per obrir el tauler d'administració."
+
 #: priv/static/index.html
 msgid "Connecting…"
 msgstr "S'està connectant…"
@@ -405,6 +417,10 @@ msgstr "No s'ha pogut tancar la sessió. Torna-ho a provar"
 msgid "Couldn't unblock — try again"
 msgstr "No s'ha pogut desbloquejar. Torna-ho a provar"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Currency"
+msgstr "Moneda"
+
 #: priv/static/app.js, priv/static/index.html
 msgctxt "the word typed to delete the account"
 msgid "DELETE"
@@ -437,6 +453,10 @@ msgstr "Destinació"
 #: priv/static/app.js
 msgid "Destination: too long — at most {n}"
 msgstr "Destinació: massa llarga — com a màxim {n}"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Download"
+msgstr "Baixa"
 
 #: priv/static/app.js
 msgid "Draft"
@@ -473,6 +493,10 @@ msgstr "Primer acaba el teu viatge"
 #: priv/static/app.js
 msgid "End your ride first."
 msgstr "Primer acaba el teu viatge."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Error log"
+msgstr "Registre d'errors"
 
 #: priv/static/app.js
 msgid "Finish your current ride first"
@@ -515,6 +539,10 @@ msgstr "Daurat"
 msgctxt "car color, describing a car"
 msgid "Gold"
 msgstr "daurat"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Google came back with a different account — pick the account you're signed in with."
+msgstr "Google ha tornat amb un altre compte — tria el compte amb què has iniciat la sessió."
 
 #: priv/static/index.html
 msgid "Google can take a little while"
@@ -632,6 +660,10 @@ msgstr "Ens trobem aquí"
 msgid "Meeting somewhere else? Pick it on the map so the driver goes there."
 msgstr "Us trobeu en un altre lloc? Tria'l al mapa perquè el conductor hi vagi."
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Memory, connections and what the server is doing, live."
+msgstr "Memòria, connexions i què fa el servidor, en directe."
+
 #: priv/static/index.html
 msgid "Message"
 msgstr "Missatge"
@@ -720,6 +752,10 @@ msgstr "Encara no hi ha viatges"
 msgid "None yet"
 msgstr "Encara cap"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Not a currency code — pick one from the list."
+msgstr "No és un codi de moneda — tria'n un de la llista."
+
 #: priv/static/app.js
 msgid "Not added"
 msgstr "No afegit"
@@ -736,9 +772,17 @@ msgstr "Nota (opcional)"
 msgid "Note: too long — at most {n}"
 msgstr "Nota: massa llarga — com a màxim {n}"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Open Hood Ride"
+msgstr "Obre Hood Ride"
+
 #: priv/static/index.html
 msgid "Open directions in"
 msgstr "Obre les indicacions a"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Open the dashboard"
+msgstr "Obre el tauler"
 
 #: priv/static/index.html
 msgid "Optional. When a ride starts, it's sent to the person you ride with, so they can call you if something's left behind. They keep it in their trips."
@@ -923,7 +967,7 @@ msgstr "Centre comercial del riu"
 msgid "Safari Websites (or your browser's name, if you don't use Safari)"
 msgstr "Llocs web del Safari (o el nom del teu navegador, si no fas servir el Safari)"
 
-#: priv/static/app.js, priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js, priv/static/index.html
 msgid "Save"
 msgstr "Desa"
 
@@ -939,9 +983,17 @@ msgstr "Es guarden en aquest telèfon fins que tanquis la sessió"
 msgid "Saved places"
 msgstr "Llocs desats"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Saved."
+msgstr "Desat."
+
 #: priv/static/index.html
 msgid "Scan this with your phone's camera to open it."
 msgstr "Escaneja això amb la càmera del mòbil per obrir-lo."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Search"
+msgstr "Cerca"
 
 #: priv/static/index.html
 msgid "Search languages"
@@ -954,6 +1006,10 @@ msgstr "Envia"
 #: priv/static/index.html
 msgid "Send request"
 msgstr "Envia la sol·licitud"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Server dashboard"
+msgstr "Tauler del servidor"
 
 #: priv/static/app.js
 msgid "Set where to pick you up — tap 📍 and pick it on the map"
@@ -983,13 +1039,33 @@ msgstr "Configuració › Privacitat i seguretat › Localització › {app} ›
 msgid "Show or hide the map's credits"
 msgstr "Mostra o amaga els crèdits del mapa"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign in to Hood Ride first, then come back to this page."
+msgstr "Inicia la sessió a Hood Ride primer i després torna a aquesta pàgina."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign in with Google"
+msgstr "Inicia la sessió amb Google"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign in with Google to become this install's admin."
+msgstr "Inicia la sessió amb Google per ser l'administrador d'aquesta instal·lació."
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Sign out"
 msgstr "Tanca la sessió"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign out of admin"
+msgstr "Surt de l'administració"
+
 #: priv/static/index.html
 msgid "Sign out on all your devices?"
 msgstr "Vols tancar la sessió a tots els teus dispositius?"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign-in didn't work — try again."
+msgstr "No s'ha pogut iniciar la sessió — torna-ho a provar."
 
 #: lib/hoodride_web/controllers/auth_controller.ex
 msgid "Sign-in is busy right now — try again in a moment."
@@ -1061,6 +1137,14 @@ msgstr "El conductor veu l'import abans d'acceptar. Deixa-ho buit per demanar un
 msgid "The driver sees this before accepting. Put addresses in Pickup and Destination."
 msgstr "El conductor ho veu abans d'acceptar. Posa les adreces a Recollida i Destinació."
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "This account isn't the admin."
+msgstr "Aquest compte no és l'administrador."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "This admin link didn't work — it was already used, replaced by a newer one, or more than {n} minutes old. Ask for a new one."
+msgstr "Aquest enllaç d'administració no ha funcionat — ja s'ha fet servir, l'ha substituït un de més nou o té més de {n} minuts. Demana'n un de nou."
+
 #: priv/static/app.js
 msgid "This browser can't show the map — turn on hardware acceleration in its settings, or try another browser"
 msgstr "Aquest navegador no pot mostrar el mapa. Activa l'acceleració per maquinari a la configuració o prova un altre navegador"
@@ -1084,6 +1168,10 @@ msgstr "Massa llarg: {max} caràcters com a màxim"
 #: priv/static/app.js
 msgid "Too many marks stacked on one letter"
 msgstr "Massa signes apilats en una lletra"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Too many tries — wait a few minutes, then try again."
+msgstr "Massa intents — espera uns minuts i torna-ho a provar."
 
 #: priv/static/index.html
 msgid "Trips"
@@ -1132,6 +1220,10 @@ msgstr "Hi ha una actualització. Toca per tornar a carregar"
 #: priv/static/app.js
 msgid "Use here"
 msgstr "Fes servir aquí"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Warnings and errors from the last few days, as a text file — to send to whoever fixes the app."
+msgstr "Avisos i errors dels últims dies, en un fitxer de text — per enviar-lo a qui arregli l'aplicació."
 
 #: priv/static/car.js
 msgctxt "car color"

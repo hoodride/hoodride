@@ -69,6 +69,10 @@ msgstr "पत्ता (पर्यायी)"
 msgid "Address: too long — at most {n}"
 msgstr "पत्ता: खूप लांब — जास्तीत जास्त {n}"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Admin"
+msgstr "प्रशासक"
+
 #: priv/static/app.js
 msgid "Already added"
 msgstr "आधीच जोडले आहे"
@@ -84,6 +88,10 @@ msgstr "रक्कम: एक संख्या, उदा. 10 किंव�
 #: priv/static/app.js
 msgid "Amount: at most {max}"
 msgstr "रक्कम: जास्तीत जास्त {max}"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Amounts in ride requests and Trips are shown in it."
+msgstr "राइड विनंत्या आणि प्रवास यांमधील रकमा यात दाखवल्या जातात."
 
 #: priv/static/app.js
 msgid "Ask {name} for a ride"
@@ -281,6 +289,10 @@ msgstr "सेटिंग्ज बंद करा"
 msgid "Color"
 msgstr "रंग"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Confirm it's you with Google to open the admin panel."
+msgstr "प्रशासक पॅनेल उघडण्यासाठी हे तुम्हीच आहात याची Google ने पुष्टी करा."
+
 #: priv/static/index.html
 msgid "Connecting…"
 msgstr "कनेक्ट करत आहे…"
@@ -405,6 +417,10 @@ msgstr "साइन आउट करता आले नाही. पुन्
 msgid "Couldn't unblock — try again"
 msgstr "अनब्लॉक करता आले नाही. पुन्हा प्रयत्न करा"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Currency"
+msgstr "चलन"
+
 #: priv/static/app.js, priv/static/index.html
 msgctxt "the word typed to delete the account"
 msgid "DELETE"
@@ -437,6 +453,10 @@ msgstr "गंतव्य"
 #: priv/static/app.js
 msgid "Destination: too long — at most {n}"
 msgstr "गंतव्य: खूप लांब — जास्तीत जास्त {n}"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Download"
+msgstr "डाउनलोड करा"
 
 #: priv/static/app.js
 msgid "Draft"
@@ -473,6 +493,10 @@ msgstr "आधी तुमची राइड संपवा"
 #: priv/static/app.js
 msgid "End your ride first."
 msgstr "आधी तुमची राइड संपवा."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Error log"
+msgstr "त्रुटी लॉग"
 
 #: priv/static/app.js
 msgid "Finish your current ride first"
@@ -515,6 +539,10 @@ msgstr "सोनेरी"
 msgctxt "car color, describing a car"
 msgid "Gold"
 msgstr "सोनेरी"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Google came back with a different account — pick the account you're signed in with."
+msgstr "Google दुसऱ्या खात्यासह परत आले — ज्या खात्याने साइन इन आहात ते निवडा."
 
 #: priv/static/index.html
 msgid "Google can take a little while"
@@ -632,6 +660,10 @@ msgstr "इथे भेटू"
 msgid "Meeting somewhere else? Pick it on the map so the driver goes there."
 msgstr "दुसरीकडे भेटायचे आहे? ड्रायव्हर तिथे जावा म्हणून नकाशावर निवडा."
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Memory, connections and what the server is doing, live."
+msgstr "मेमरी, कनेक्शन आणि सर्व्हर आत्ता काय करत आहे, थेट."
+
 #: priv/static/index.html
 msgid "Message"
 msgstr "मेसेज"
@@ -720,6 +752,10 @@ msgstr "अजून कोणताही प्रवास नाही"
 msgid "None yet"
 msgstr "अजून नाही"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Not a currency code — pick one from the list."
+msgstr "हा चलन कोड नाही — यादीतून एक निवडा."
+
 #: priv/static/app.js
 msgid "Not added"
 msgstr "जोडलेला नाही"
@@ -736,9 +772,17 @@ msgstr "टीप (ऐच्छिक)"
 msgid "Note: too long — at most {n}"
 msgstr "टीप: खूप लांब — जास्तीत जास्त {n}"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Open Hood Ride"
+msgstr "Hood Ride उघडा"
+
 #: priv/static/index.html
 msgid "Open directions in"
 msgstr "दिशानिर्देश यात उघडा"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Open the dashboard"
+msgstr "डॅशबोर्ड उघडा"
 
 #: priv/static/index.html
 msgid "Optional. When a ride starts, it's sent to the person you ride with, so they can call you if something's left behind. They keep it in their trips."
@@ -923,7 +967,7 @@ msgstr "नदीकाठचा मॉल"
 msgid "Safari Websites (or your browser's name, if you don't use Safari)"
 msgstr "Safari वेबसाइट्स (किंवा तुम्ही Safari वापरत नसल्यास तुमच्या ब्राउझरचे नाव)"
 
-#: priv/static/app.js, priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js, priv/static/index.html
 msgid "Save"
 msgstr "सेव्ह करा"
 
@@ -939,9 +983,17 @@ msgstr "तुम्ही साइन आउट करेपर्यंत �
 msgid "Saved places"
 msgstr "जतन केलेली ठिकाणे"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Saved."
+msgstr "सेव्ह झाले."
+
 #: priv/static/index.html
 msgid "Scan this with your phone's camera to open it."
 msgstr "उघडण्यासाठी हे तुमच्या फोनच्या कॅमेऱ्याने स्कॅन करा."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Search"
+msgstr "शोधा"
 
 #: priv/static/index.html
 msgid "Search languages"
@@ -954,6 +1006,10 @@ msgstr "पाठवा"
 #: priv/static/index.html
 msgid "Send request"
 msgstr "विनंती पाठवा"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Server dashboard"
+msgstr "सर्व्हर डॅशबोर्ड"
 
 #: priv/static/app.js
 msgid "Set where to pick you up — tap 📍 and pick it on the map"
@@ -983,13 +1039,33 @@ msgstr "सेटिंग › गोपनीयता व सुरक्ष�
 msgid "Show or hide the map's credits"
 msgstr "नकाशाचे श्रेय दाखवा किंवा लपवा"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign in to Hood Ride first, then come back to this page."
+msgstr "आधी Hood Ride मध्ये साइन इन करा, मग या पेजवर परत या."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign in with Google"
+msgstr "Google ने साइन इन करा"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign in with Google to become this install's admin."
+msgstr "या इंस्टॉलचे प्रशासक होण्यासाठी Google ने साइन इन करा."
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Sign out"
 msgstr "साइन आउट करा"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign out of admin"
+msgstr "प्रशासकातून साइन आउट करा"
+
 #: priv/static/index.html
 msgid "Sign out on all your devices?"
 msgstr "तुमच्या सर्व डिव्हाइसवर साइन आउट करायचे?"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Sign-in didn't work — try again."
+msgstr "साइन इन झाले नाही — पुन्हा प्रयत्न करा."
 
 #: lib/hoodride_web/controllers/auth_controller.ex
 msgid "Sign-in is busy right now — try again in a moment."
@@ -1061,6 +1137,14 @@ msgstr "स्वीकारण्यापूर्वी ड्रायव�
 msgid "The driver sees this before accepting. Put addresses in Pickup and Destination."
 msgstr "स्वीकारण्यापूर्वी ड्रायव्हर हे पाहतो. पत्ते पिकअप आणि गंतव्यमध्ये लिहा."
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "This account isn't the admin."
+msgstr "हे खाते प्रशासक नाही."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "This admin link didn't work — it was already used, replaced by a newer one, or more than {n} minutes old. Ask for a new one."
+msgstr "ही प्रशासक लिंक चालली नाही — ती आधीच वापरली गेली, नव्या लिंकने तिची जागा घेतली, किंवा ती {n} मिनिटांपेक्षा जुनी आहे. नवीन मागा."
+
 #: priv/static/app.js
 msgid "This browser can't show the map — turn on hardware acceleration in its settings, or try another browser"
 msgstr "हा ब्राउझर नकाशा दाखवू शकत नाही. त्याच्या सेटिंग्जमध्ये हार्डवेअर ॲक्सिलरेशन सुरू करा, किंवा दुसरा ब्राउझर वापरून पहा"
@@ -1084,6 +1168,10 @@ msgstr "खूप लांब — जास्तीत जास्त {max} �
 #: priv/static/app.js
 msgid "Too many marks stacked on one letter"
 msgstr "एका अक्षरावर खूप चिन्हे"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Too many tries — wait a few minutes, then try again."
+msgstr "खूप प्रयत्न झाले — काही मिनिटे थांबा, मग पुन्हा प्रयत्न करा."
 
 #: priv/static/index.html
 msgid "Trips"
@@ -1132,6 +1220,10 @@ msgstr "अपडेट उपलब्ध आहे. रीलोड करण�
 #: priv/static/app.js
 msgid "Use here"
 msgstr "इथे वापरा"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Warnings and errors from the last few days, as a text file — to send to whoever fixes the app."
+msgstr "गेल्या काही दिवसांतील इशारे आणि त्रुटी, मजकूर फाइल म्हणून — अ‍ॅप दुरुस्त करणाऱ्याला पाठवण्यासाठी."
 
 #: priv/static/car.js
 msgctxt "car color"

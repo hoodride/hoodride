@@ -46,6 +46,28 @@ defmodule Hoodride.ErrorsShTest do
     assert out =~ ~r/^\s*1 repair: online without a channel$/m
   end
 
+  # (admin panel review round 4, 2026-12-10) the admin's error log file not
+  # writable: the Download has nothing — said by the app at start, and it
+  # must reach this report
+  @tag :tmp_dir
+  test "the error log file can't be written: reported", %{tmp_dir: dir} do
+    path = Path.join(dir, "log.txt")
+
+    File.write!(
+      path,
+      "12:00:00.000 [warning] error log: can't write /var/lib/hoodride/errors.log (:eacces) — the admin's Download has nothing
+"
+    )
+
+    {out, code} =
+      Hoodride.TestHelpers.bash_capture(["deploy/errors.sh"],
+        env: [{"HOODRIDE_LOG_FILE", path}, {"HOODRIDE_HOST", "nobody@invalid.invalid"}]
+      )
+
+    assert code == 1, out
+    assert out =~ "error log: can't write"
+  end
+
   # (round AX3 review, 2026-12-07) the daily delete of expired sign-ins (the
   # privacy page: "deleted within a day") failing went unseen: its warnings
   # matched none of the patterns. The REAL lines, as the app logs them (the

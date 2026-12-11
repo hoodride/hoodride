@@ -41,15 +41,24 @@ defmodule HoodrideWeb.CSP do
   # its check runs in (Cloudflare's CSP page; HoodrideWeb.Turnstile)
   @turnstile "https://challenges.cloudflare.com"
 
-  @doc "The full policy."
-  def policy do
+  @doc """
+  The full policy. With a `nonce`: the admin's server dashboard
+  (LiveDashboard writes its own scripts and styles into the page — its
+  official `csp_nonce_assign_key` option, HoodrideWeb.AdminCsp), allowed by
+  that page's one-time value only; every other page has none.
+  """
+  def policy(nonce \\ nil) do
+    n = if nonce, do: " 'nonce-#{nonce}'", else: ""
+
     Enum.join(
       [
         "default-src 'self'",
-        "script-src 'self' #{@web_analytics} #{@turnstile}",
-        "style-src 'self'",
+        "script-src 'self' #{@web_analytics} #{@turnstile}#{n}",
+        "style-src 'self'#{n}",
         "img-src 'self' data: blob:",
-        "font-src 'self'",
+        # (the admin dashboard's stylesheet carries its icon font inline — a
+        # data: font; only there, beside its nonce: a font runs nothing)
+        "font-src 'self'" <> if(nonce, do: " data:", else: ""),
         "connect-src 'self' #{socket_origin()} #{@map}",
         "worker-src 'self' blob:",
         "child-src blob:",
@@ -67,16 +76,16 @@ defmodule HoodrideWeb.CSP do
   @doc "Violation reports on? (off: see the moduledoc)"
   def reporting?, do: Application.get_env(:hoodride, :csp_reporting, false)
 
-  @doc "The headers every answer carries (Endpoint)."
-  def headers do
+  @doc "The headers every answer carries (Endpoint) — with a page's nonce for the admin dashboard."
+  def headers(nonce \\ nil) do
     report = if reporting?(), do: [{"reporting-endpoints", ~s(csp="/api/csp-report")}], else: []
 
     if Application.get_env(:hoodride, :csp_report_only, false),
       do: [
         {"content-security-policy", "frame-ancestors 'none'"},
-        {"content-security-policy-report-only", policy()} | report
+        {"content-security-policy-report-only", policy(nonce)} | report
       ],
-      else: [{"content-security-policy", policy()} | report]
+      else: [{"content-security-policy", policy(nonce)} | report]
   end
 
   # wss://hoodride.app in prod (the endpoint's public address)
