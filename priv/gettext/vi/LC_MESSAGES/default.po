@@ -329,7 +329,7 @@ msgstr "Không thể nhận chuyến"
 msgid "Couldn't block — try again"
 msgstr "Không thể chặn — hãy thử lại"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't check your browser — allow challenges.cloudflare.com, or try another browser"
 msgstr "Không kiểm tra được trình duyệt của bạn — hãy cho phép challenges.cloudflare.com, hoặc thử trình duyệt khác"
 
@@ -772,10 +772,6 @@ msgstr "Ghi chú (không bắt buộc)"
 msgid "Note: too long — at most {n}"
 msgstr "Ghi chú: quá dài — tối đa {n}"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Open Hood Ride"
-msgstr "Mở Hood Ride"
-
 #: priv/static/index.html
 msgid "Open directions in"
 msgstr "Mở chỉ đường bằng"
@@ -1038,10 +1034,6 @@ msgstr "Cài đặt › Quyền riêng tư & bảo mật › Dịch vụ định
 #: priv/static/app.js
 msgid "Show or hide the map's credits"
 msgstr "Hiện hoặc ẩn thông tin ghi công của bản đồ"
-
-#: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Sign in to Hood Ride first, then come back to this page."
-msgstr "Hãy đăng nhập vào Hood Ride trước, rồi quay lại trang này."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Sign in with Google"

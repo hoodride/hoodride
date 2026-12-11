@@ -39,7 +39,15 @@ defmodule HoodrideWeb.AuthController do
     # the admin's confirming sign-in (HoodrideWeb.AdminAuth): someone
     # already signed in, back from Google as the SAME account — as a refresh
     admin = params["admin"] == "1" and conn.assigns[:current_user] != nil
-    conn = assign(conn, :admin_sign_in, admin)
+    # …or someone NOT signed in, from /admin (a computer: the app itself is
+    # phone-only — owner, 2026-12-11): a whole sign-in, any account, then
+    # the admin step — back to /admin, never the app
+    admin_new = params["admin"] == "1" and conn.assigns[:current_user] == nil
+
+    conn =
+      conn
+      |> assign(:admin_sign_in, admin or admin_new)
+      |> assign(:admin_new, admin_new)
 
     refreshing =
       (params["refresh"] in ["1", "silent"] or admin) and conn.assigns[:current_user] != nil
@@ -55,7 +63,7 @@ defmodule HoodrideWeb.AuthController do
       # each; without, back to the sign-in screen, whose tap runs it. The
       # silent refresh of someone signed in is already known: none needed
       HoodrideWeb.Turnstile.on?() and not refreshing and not checked?(conn) ->
-        redirect(conn, to: "/")
+        if admin_new, do: back(conn, "failed"), else: redirect(conn, to: "/")
 
       # the providers asked us to wait (throttling): said now, not after a
       # trip to Google that would end the same way
@@ -237,13 +245,20 @@ defmodule HoodrideWeb.AuthController do
     |> put_session(:oauth_at, System.os_time(:second))
     # a refresh's outcome is reported back to the app ("/?refresh=failed")
     |> put_session(:oauth_refresh, mode)
+    # (a signed-out sign-in from /admin: its return does the admin step)
+    |> put_session(:oauth_admin, conn.assigns[:admin_new] == true)
     |> redirect(external: @auth_urls[p] <> "?" <> params)
   end
 
   # GET /auth/:provider/callback — state-checked, then code → token → profile → session
   # sobelow_skip ["XSS.SendResp"]
   def callback(conn, %{"provider" => p, "code" => code, "state" => state}) when p in @providers do
-    conn = assign(conn, :admin_sign_in, get_session(conn, :oauth_refresh) == "admin")
+    conn =
+      assign(
+        conn,
+        :admin_sign_in,
+        get_session(conn, :oauth_refresh) == "admin" or get_session(conn, :oauth_admin) == true
+      )
     expected = get_session(conn, :oauth_state)
     verifier = get_session(conn, :oauth_verifier)
     refreshing = get_session(conn, :oauth_refresh) != nil
@@ -272,8 +287,9 @@ defmodule HoodrideWeb.AuthController do
   # is told, and whoever was signed in still is
   def callback(conn, _params) do
     refresh = get_session(conn, :oauth_refresh)
-    conn = conn |> assign(:admin_sign_in, refresh == "admin") |> forget_sign_in()
-    if refresh, do: back(conn, "failed"), else: redirect(conn, to: "/")
+    admin = refresh == "admin" or get_session(conn, :oauth_admin) == true
+    conn = conn |> assign(:admin_sign_in, admin) |> forget_sign_in()
+    if refresh || admin, do: back(conn, "failed"), else: redirect(conn, to: "/")
   end
 
   # The state, used up ONCE (RFC 9700) before the provider is asked: the
@@ -379,6 +395,8 @@ defmodule HoodrideWeb.AuthController do
     signed_in = conn.assigns[:current_user] != nil
 
     cond do
+      # (the admin's sign-in, signed in or not: told on /admin)
+      conn.assigns[:admin_sign_in] -> back(conn, "failed")
       signed_in and refreshing -> back(conn, "failed")
       signed_in -> redirect(conn, to: "/")
       true -> send_resp(conn, status, text)
@@ -390,6 +408,7 @@ defmodule HoodrideWeb.AuthController do
     |> delete_session(:oauth_state)
     |> delete_session(:oauth_verifier)
     |> delete_session(:oauth_refresh)
+    |> delete_session(:oauth_admin)
     |> delete_session(:oauth_provider)
     |> delete_session(:oauth_at)
   end

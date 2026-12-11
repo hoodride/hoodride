@@ -197,8 +197,8 @@ sudo /usr/local/sbin/hoodride-admin-link
 ```
 
 It asks for your account's password and prints a one-time link. Open it in
-the browser where you're signed into the app, tap **Sign in with Google**,
-and that Google account is the admin. The link works once, for 15
+any browser — a computer is fine — tap **Sign in with Google**, and that
+Google account is the admin. The link works once, for 15
 minutes; run the command again for a new one (that's also how you add
 another admin, or get back in if you lose access). Nobody can become
 admin without a link from the server.

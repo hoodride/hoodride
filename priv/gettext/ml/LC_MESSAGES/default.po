@@ -329,7 +329,7 @@ msgstr "സ്വീകരിക്കാനായില്ല"
 msgid "Couldn't block — try again"
 msgstr "ബ്ലോക്ക് ചെയ്യാനായില്ല — വീണ്ടും ശ്രമിക്കുക"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't check your browser — allow challenges.cloudflare.com, or try another browser"
 msgstr "നിങ്ങളുടെ ബ്രൗസർ പരിശോധിക്കാനായില്ല — challenges.cloudflare.com അനുവദിക്കുക, അല്ലെങ്കിൽ മറ്റൊരു ബ്രൗസർ ശ്രമിക്കുക"
 
@@ -772,10 +772,6 @@ msgstr "കുറിപ്പ് (നിർബന്ധമില്ല)"
 msgid "Note: too long — at most {n}"
 msgstr "കുറിപ്പ്: വളരെ നീളം — പരമാവധി {n}"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Open Hood Ride"
-msgstr "Hood Ride തുറക്കുക"
-
 #: priv/static/index.html
 msgid "Open directions in"
 msgstr "വഴി തുറക്കേണ്ടത്"
@@ -1038,10 +1034,6 @@ msgstr "ക്രമീകരണം › സ്വകാര്യതയും സ
 #: priv/static/app.js
 msgid "Show or hide the map's credits"
 msgstr "മാപ്പിന്റെ ക്രെഡിറ്റുകൾ കാണിക്കുക അല്ലെങ്കിൽ മറയ്ക്കുക"
-
-#: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Sign in to Hood Ride first, then come back to this page."
-msgstr "ആദ്യം Hood Ride-ൽ സൈൻ ഇൻ ചെയ്യുക, തുടർന്ന് ഈ പേജിലേക്ക് തിരികെ വരിക."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Sign in with Google"

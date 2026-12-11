@@ -329,7 +329,7 @@ msgstr "לא ניתן היה לאשר"
 msgid "Couldn't block — try again"
 msgstr "החסימה נכשלה — כדאי לנסות שוב"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't check your browser — allow challenges.cloudflare.com, or try another browser"
 msgstr "לא ניתן היה לבדוק את הדפדפן — כדאי לאפשר את challenges.cloudflare.com, או לנסות דפדפן אחר"
 
@@ -772,10 +772,6 @@ msgstr "הערה (לא חובה)"
 msgid "Note: too long — at most {n}"
 msgstr "הערה: ארוכה מדי — עד {n}"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Open Hood Ride"
-msgstr "פתיחת Hood Ride"
-
 #: priv/static/index.html
 msgid "Open directions in"
 msgstr "פתיחת מסלול ב-"
@@ -1038,10 +1034,6 @@ msgstr "הגדרות › פרטיות ואבטחה › שירותי מיקום �
 #: priv/static/app.js
 msgid "Show or hide the map's credits"
 msgstr "הצגה או הסתרה של הקרדיטים של המפה"
-
-#: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Sign in to Hood Ride first, then come back to this page."
-msgstr "צריך להתחבר קודם ל-Hood Ride, ואז לחזור לדף הזה."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Sign in with Google"

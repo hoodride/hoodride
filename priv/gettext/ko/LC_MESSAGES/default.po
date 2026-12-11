@@ -329,7 +329,7 @@ msgstr "수락하지 못했어요"
 msgid "Couldn't block — try again"
 msgstr "차단하지 못했어요. 다시 시도해 주세요"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't check your browser — allow challenges.cloudflare.com, or try another browser"
 msgstr "브라우저를 확인하지 못했어요. challenges.cloudflare.com을 허용하거나 다른 브라우저를 사용해 주세요"
 
@@ -772,10 +772,6 @@ msgstr "메모(선택)"
 msgid "Note: too long — at most {n}"
 msgstr "메모: 너무 깁니다 — 최대 {n}"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Open Hood Ride"
-msgstr "Hood Ride 열기"
-
 #: priv/static/index.html
 msgid "Open directions in"
 msgstr "길 안내 열기"
@@ -1038,10 +1034,6 @@ msgstr "설정 › 개인정보 보호 및 보안 › 위치 서비스 › {app}
 #: priv/static/app.js
 msgid "Show or hide the map's credits"
 msgstr "지도 출처 표시 또는 숨기기"
-
-#: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Sign in to Hood Ride first, then come back to this page."
-msgstr "먼저 Hood Ride에 로그인한 다음 이 페이지로 돌아오세요."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Sign in with Google"

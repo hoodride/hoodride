@@ -329,7 +329,7 @@ msgstr "รับงานไม่ได้"
 msgid "Couldn't block — try again"
 msgstr "บล็อกไม่ได้ โปรดลองอีกครั้ง"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't check your browser — allow challenges.cloudflare.com, or try another browser"
 msgstr "ตรวจสอบเบราว์เซอร์ของคุณไม่ได้ โปรดอนุญาต challenges.cloudflare.com หรือลองใช้เบราว์เซอร์อื่น"
 
@@ -772,10 +772,6 @@ msgstr "บันทึก (ไม่บังคับ)"
 msgid "Note: too long — at most {n}"
 msgstr "บันทึก: ยาวเกินไป — ไม่เกิน {n}"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Open Hood Ride"
-msgstr "เปิด Hood Ride"
-
 #: priv/static/index.html
 msgid "Open directions in"
 msgstr "เปิดเส้นทางใน"
@@ -1038,10 +1034,6 @@ msgstr "การตั้งค่า › ความเป็นส่วน�
 #: priv/static/app.js
 msgid "Show or hide the map's credits"
 msgstr "แสดงหรือซ่อนเครดิตของแผนที่"
-
-#: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Sign in to Hood Ride first, then come back to this page."
-msgstr "เข้าสู่ระบบ Hood Ride ก่อน แล้วกลับมาที่หน้านี้"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Sign in with Google"

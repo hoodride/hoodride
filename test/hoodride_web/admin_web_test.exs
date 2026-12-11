@@ -57,9 +57,14 @@ defmodule HoodrideWeb.AdminWebTest do
   end
 
   describe "who gets in" do
-    test "signed out: told to sign into the app first" do
+    # (owner, 2026-12-11: on a computer the app is phone-only — "sign into
+    # the app first" was a dead end) the admin page signs in by itself
+    test "signed out (a computer): Sign in with Google right here, with the bot check's place — never sent to the app" do
       body = build_conn() |> get("/admin") |> html_response(200)
-      assert body =~ "Sign in to Hood Ride first"
+      assert body =~ ~s(href="/auth/google?admin=1")
+      assert body =~ ~s(id="turnstile-box")
+      assert body =~ ~s(src="/turnstile.js)
+      refute body =~ "Sign in to Hood Ride first"
       refute body =~ "Server dashboard"
     end
 
@@ -224,15 +229,24 @@ defmodule HoodrideWeb.AdminWebTest do
       assert get_session(conn, :oauth_refresh) == "admin"
     end
 
-    test "signed out: no admin sign-in start (the normal sign-in's rules)" do
+    test "signed out: a full sign-in (any account, no hint), marked as the admin's — not a refresh" do
       Application.put_env(:hoodride, :google_client_id, "test-client")
       on_exit(fn -> Application.delete_env(:hoodride, :google_client_id) end)
       conn = build_conn() |> init_test_session(%{}) |> get("/auth/google?admin=1")
-      # the ordinary sign-in's start (to Google, as any visitor) — not the
-      # admin's
       assert redirected_to(conn, 302) =~ "accounts.google.com"
       refute redirected_to(conn, 302) =~ "login_hint"
       assert get_session(conn, :oauth_refresh) == nil
+      assert get_session(conn, :oauth_admin) == true
+    end
+
+    test "signed out with the bot check on and not passed: back to /admin, told — never the app" do
+      for {k, v} <- [turnstile_site_key: "sk", turnstile_secret: "secret", google_client_id: "test-client"] do
+        Application.put_env(:hoodride, k, v)
+        on_exit(fn -> Application.delete_env(:hoodride, k) end)
+      end
+
+      conn = build_conn() |> init_test_session(%{}) |> get("/auth/google?admin=1")
+      assert redirected_to(conn, 302) == "/admin?signin=failed"
     end
   end
 
@@ -266,6 +280,51 @@ defmodule HoodrideWeb.AdminWebTest do
       q = URI.decode_query(URI.parse(redirected_to(conn, 302)).query)
       google_says(sub)
       get(recycle(conn), "/auth/google/callback", %{"code" => "c", "state" => q["state"]})
+    end
+
+    # (owner, 2026-12-11) from a computer: signed out, the whole sign-in
+    # from /admin — back to the panel, signed in
+    defp round_trip_signed_out(sub, extra \\ %{}) do
+      conn = build_conn() |> init_test_session(extra) |> get("/auth/google?admin=1")
+      q = URI.decode_query(URI.parse(redirected_to(conn, 302)).query)
+      google_says(sub)
+      get(recycle(conn), "/auth/google/callback", %{"code" => "c", "state" => q["state"]})
+    end
+
+    test "signed out, an admin's Google account: signed in AND the panel open — on /admin" do
+      _ = google_user("g-ann")
+      make_admin("google:g-ann")
+      conn = round_trip_signed_out("g-ann")
+      assert redirected_to(conn, 302) == "/admin"
+      assert is_binary(get_session(conn, :admin_token))
+      assert is_integer(get_session(conn, :user_id))
+      assert conn |> recycle() |> get("/admin") |> html_response(200) =~ "Server dashboard"
+    end
+
+    test "signed out, with a one-time link: that account becomes the admin, on /admin" do
+      code = Admin.new_claim_code()
+      conn = round_trip_signed_out("g-new", %{"admin_claim" => code})
+      assert redirected_to(conn, 302) == "/admin"
+      assert Admin.admin?("google:g-new")
+    end
+
+    test "signed out, not an admin: signed in, told on /admin — never the app" do
+      conn = round_trip_signed_out("g-nobody")
+      assert redirected_to(conn, 302) == "/admin?signin=not_admin"
+    end
+
+    test "signed out, Google refuses the code: back to /admin, told" do
+      conn = build_conn() |> init_test_session(%{}) |> get("/auth/google?admin=1")
+      q = URI.decode_query(URI.parse(redirected_to(conn, 302)).query)
+      Req.Test.stub(HoodrideWeb.Google, fn c -> c |> Plug.Conn.put_status(400) |> Req.Test.json(%{"error" => "invalid_grant"}) end)
+      conn = get(recycle(conn), "/auth/google/callback", %{"code" => "c", "state" => q["state"]})
+      assert redirected_to(conn, 302) == "/admin?signin=failed"
+    end
+
+    test "signed out, cancelled at Google: back to /admin" do
+      conn = build_conn() |> init_test_session(%{}) |> get("/auth/google?admin=1")
+      conn = get(recycle(conn), "/auth/google/callback", %{"error" => "access_denied"})
+      assert redirected_to(conn, 302) == "/admin?signin=failed"
     end
 
     test "back as the same account, an admin: to the panel, its session open" do

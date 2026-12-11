@@ -329,7 +329,7 @@ msgstr "Sprejem ni uspel"
 msgid "Couldn't block — try again"
 msgstr "Blokiranje ni uspelo – poskusi znova"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't check your browser — allow challenges.cloudflare.com, or try another browser"
 msgstr "Tvojega brskalnika ni bilo mogoče preveriti – dovoli challenges.cloudflare.com ali poskusi drug brskalnik"
 
@@ -772,10 +772,6 @@ msgstr "Opomba (neobvezno)"
 msgid "Note: too long — at most {n}"
 msgstr "Opomba: predolga — največ {n}"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Open Hood Ride"
-msgstr "Odpri Hood Ride"
-
 #: priv/static/index.html
 msgid "Open directions in"
 msgstr "Odpri navodila za pot v aplikaciji"
@@ -1038,10 +1034,6 @@ msgstr "Nastavitve › Zasebnost in varnost › Lokacijske storitve › {app} �
 #: priv/static/app.js
 msgid "Show or hide the map's credits"
 msgstr "Pokaži ali skrij vire zemljevida"
-
-#: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Sign in to Hood Ride first, then come back to this page."
-msgstr "Najprej se prijavi v Hood Ride, nato se vrni na to stran."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Sign in with Google"

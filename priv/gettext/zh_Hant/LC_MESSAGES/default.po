@@ -329,7 +329,7 @@ msgstr "無法接受"
 msgid "Couldn't block — try again"
 msgstr "無法封鎖，請再試一次"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't check your browser — allow challenges.cloudflare.com, or try another browser"
 msgstr "無法檢查你的瀏覽器，請允許 challenges.cloudflare.com，或改用其他瀏覽器"
 
@@ -772,10 +772,6 @@ msgstr "備註（選填）"
 msgid "Note: too long — at most {n}"
 msgstr "備註：太長了 — 最多 {n}"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Open Hood Ride"
-msgstr "開啟 Hood Ride"
-
 #: priv/static/index.html
 msgid "Open directions in"
 msgstr "在以下應用程式中開啟路線"
@@ -1038,10 +1034,6 @@ msgstr "設定 › 隱私權與安全性 › 定位服務 › {app} › 使用 A
 #: priv/static/app.js
 msgid "Show or hide the map's credits"
 msgstr "顯示或隱藏地圖版權資訊"
-
-#: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Sign in to Hood Ride first, then come back to this page."
-msgstr "請先登入 Hood Ride，然後回到此頁面。"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Sign in with Google"

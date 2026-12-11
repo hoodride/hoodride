@@ -326,7 +326,7 @@ msgstr ""
 msgid "Couldn't block — try again"
 msgstr ""
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't check your browser — allow challenges.cloudflare.com, or try another browser"
 msgstr ""
 
@@ -769,10 +769,6 @@ msgstr ""
 msgid "Note: too long — at most {n}"
 msgstr ""
 
-#: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Open Hood Ride"
-msgstr ""
-
 #: priv/static/index.html
 msgid "Open directions in"
 msgstr ""
@@ -1034,10 +1030,6 @@ msgstr ""
 
 #: priv/static/app.js
 msgid "Show or hide the map's credits"
-msgstr ""
-
-#: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Sign in to Hood Ride first, then come back to this page."
 msgstr ""
 
 #: lib/hoodride_web/controllers/admin_controller.ex

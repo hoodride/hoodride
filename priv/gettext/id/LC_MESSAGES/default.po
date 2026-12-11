@@ -329,7 +329,7 @@ msgstr "Tidak dapat menerima"
 msgid "Couldn't block — try again"
 msgstr "Tidak dapat memblokir — coba lagi"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't check your browser — allow challenges.cloudflare.com, or try another browser"
 msgstr "Browser Anda tidak dapat diperiksa — izinkan challenges.cloudflare.com, atau coba browser lain"
 
@@ -772,10 +772,6 @@ msgstr "Catatan (opsional)"
 msgid "Note: too long — at most {n}"
 msgstr "Catatan: terlalu panjang — paling banyak {n}"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Open Hood Ride"
-msgstr "Buka Hood Ride"
-
 #: priv/static/index.html
 msgid "Open directions in"
 msgstr "Buka petunjuk arah di"
@@ -1038,10 +1034,6 @@ msgstr "Pengaturan › Privasi & Keamanan › Layanan Lokasi › {app} › Saat 
 #: priv/static/app.js
 msgid "Show or hide the map's credits"
 msgstr "Tampilkan atau sembunyikan kredit peta"
-
-#: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Sign in to Hood Ride first, then come back to this page."
-msgstr "Masuk ke Hood Ride dulu, lalu kembali ke halaman ini."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Sign in with Google"

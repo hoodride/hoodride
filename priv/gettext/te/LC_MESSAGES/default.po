@@ -329,7 +329,7 @@ msgstr "అంగీకరించడం సాధ్యపడలేదు"
 msgid "Couldn't block — try again"
 msgstr "బ్లాక్ చేయడం సాధ్యపడలేదు. మళ్లీ ట్రై చేయండి"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't check your browser — allow challenges.cloudflare.com, or try another browser"
 msgstr "మీ బ్రౌజర్‌ను తనిఖీ చేయడం సాధ్యపడలేదు. challenges.cloudflare.com‌ను అనుమతించండి, లేదా వేరే బ్రౌజర్ ట్రై చేయండి"
 
@@ -772,10 +772,6 @@ msgstr "గమనిక (ఐచ్ఛికం)"
 msgid "Note: too long — at most {n}"
 msgstr "గమనిక: చాలా పొడవు — గరిష్ఠంగా {n}"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Open Hood Ride"
-msgstr "Hood Ride తెరవండి"
-
 #: priv/static/index.html
 msgid "Open directions in"
 msgstr "దిశలను దీనిలో తెరవండి"
@@ -1038,10 +1034,6 @@ msgstr "సెట్టింగ్స్ › గోప్యత, భద్ర�
 #: priv/static/app.js
 msgid "Show or hide the map's credits"
 msgstr "మ్యాప్ క్రెడిట్‌లను చూపించండి లేదా దాచండి"
-
-#: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Sign in to Hood Ride first, then come back to this page."
-msgstr "ముందుగా Hood Rideలో సైన్ ఇన్ చేసి, ఆ తర్వాత ఈ పేజీకి తిరిగి రండి."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Sign in with Google"

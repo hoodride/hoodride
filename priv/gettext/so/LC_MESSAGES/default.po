@@ -329,7 +329,7 @@ msgstr "Lama aqbali karin"
 msgid "Couldn't block — try again"
 msgstr "Lama xannibi karin — isku day mar kale"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't check your browser — allow challenges.cloudflare.com, or try another browser"
 msgstr "Browser-kaaga lama hubin karin — u oggolow challenges.cloudflare.com, ama isku day browser kale"
 
@@ -772,10 +772,6 @@ msgstr "Qoraal (ikhtiyaari)"
 msgid "Note: too long — at most {n}"
 msgstr "Qoraal: aad u dheer — ugu badnaan {n}"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Open Hood Ride"
-msgstr "Fur Hood Ride"
-
 #: priv/static/index.html
 msgid "Open directions in"
 msgstr "Ku fur tilmaamaha"
@@ -1038,10 +1034,6 @@ msgstr "Settings › Privacy & Security › Location Services › {app} › Whil
 #: priv/static/app.js
 msgid "Show or hide the map's credits"
 msgstr "Muuji ama qari tixraacyada khariidadda"
-
-#: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Sign in to Hood Ride first, then come back to this page."
-msgstr "Marka hore gal Hood Ride, kadib ku soo noqo boggan."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Sign in with Google"

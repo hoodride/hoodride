@@ -329,7 +329,7 @@ msgstr "Nepodarilo sa prijať"
 msgid "Couldn't block — try again"
 msgstr "Zablokovanie zlyhalo – skús to znova"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't check your browser — allow challenges.cloudflare.com, or try another browser"
 msgstr "Tvoj prehliadač sa nepodarilo overiť – povoľ challenges.cloudflare.com, alebo skús iný prehliadač"
 
@@ -772,10 +772,6 @@ msgstr "Poznámka (nepovinné)"
 msgid "Note: too long — at most {n}"
 msgstr "Poznámka: príliš dlhá — najviac {n}"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Open Hood Ride"
-msgstr "Otvoriť Hood Ride"
-
 #: priv/static/index.html
 msgid "Open directions in"
 msgstr "Otvoriť navigáciu v aplikácii"
@@ -1038,10 +1034,6 @@ msgstr "Nastavenia › Súkromie a bezpečnosť › Lokalizačné služby › {a
 #: priv/static/app.js
 msgid "Show or hide the map's credits"
 msgstr "Zobraziť alebo skryť zdroje mapy"
-
-#: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Sign in to Hood Ride first, then come back to this page."
-msgstr "Najprv sa prihlás do Hood Ride a potom sa vráť na túto stránku."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Sign in with Google"

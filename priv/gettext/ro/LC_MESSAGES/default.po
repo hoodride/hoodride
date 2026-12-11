@@ -329,7 +329,7 @@ msgstr "Nu s-a putut accepta"
 msgid "Couldn't block — try again"
 msgstr "Nu s-a putut bloca – încearcă din nou"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't check your browser — allow challenges.cloudflare.com, or try another browser"
 msgstr "Nu ți-am putut verifica browserul – permite challenges.cloudflare.com sau încearcă alt browser"
 
@@ -772,10 +772,6 @@ msgstr "Notă (opțional)"
 msgid "Note: too long — at most {n}"
 msgstr "Notă: prea lungă — cel mult {n}"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Open Hood Ride"
-msgstr "Deschide Hood Ride"
-
 #: priv/static/index.html
 msgid "Open directions in"
 msgstr "Deschide indicațiile în"
@@ -1038,10 +1034,6 @@ msgstr "Configurări › Intimitate și securitate › Servicii de localizare �
 #: priv/static/app.js
 msgid "Show or hide the map's credits"
 msgstr "Afișează sau ascunde sursele hărții"
-
-#: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Sign in to Hood Ride first, then come back to this page."
-msgstr "Conectează-te mai întâi la Hood Ride, apoi revino pe această pagină."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Sign in with Google"

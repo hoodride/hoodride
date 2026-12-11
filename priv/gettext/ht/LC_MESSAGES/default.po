@@ -329,7 +329,7 @@ msgstr "Pa t ka aksepte"
 msgid "Couldn't block — try again"
 msgstr "Pa t ka bloke — eseye ankò"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't check your browser — allow challenges.cloudflare.com, or try another browser"
 msgstr "Nou pa t ka verifye navigatè w la — otorize challenges.cloudflare.com, oswa eseye yon lòt navigatè"
 
@@ -772,10 +772,6 @@ msgstr "Nòt (opsyonèl)"
 msgid "Note: too long — at most {n}"
 msgstr "Nòt: twò long — pou pi plis {n}"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Open Hood Ride"
-msgstr "Louvri Hood Ride"
-
 #: priv/static/index.html
 msgid "Open directions in"
 msgstr "Louvri direksyon nan"
@@ -1038,10 +1034,6 @@ msgstr "Settings › Privacy & Security › Location Services › {app} › Whil
 #: priv/static/app.js
 msgid "Show or hide the map's credits"
 msgstr "Montre oswa kache kredi kat la"
-
-#: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Sign in to Hood Ride first, then come back to this page."
-msgstr "Konekte nan Hood Ride anvan, epi tounen sou paj sa a."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Sign in with Google"

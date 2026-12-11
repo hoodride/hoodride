@@ -329,7 +329,7 @@ msgstr "Hyväksyminen epäonnistui"
 msgid "Couldn't block — try again"
 msgstr "Estäminen ei onnistunut. Yritä uudelleen"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't check your browser — allow challenges.cloudflare.com, or try another browser"
 msgstr "Selaintasi ei voitu tarkistaa. Salli challenges.cloudflare.com tai kokeile toista selainta"
 
@@ -772,10 +772,6 @@ msgstr "Huomautus (valinnainen)"
 msgid "Note: too long — at most {n}"
 msgstr "Huomautus: liian pitkä — enintään {n}"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Open Hood Ride"
-msgstr "Avaa Hood Ride"
-
 #: priv/static/index.html
 msgid "Open directions in"
 msgstr "Avaa reittiohjeet sovelluksessa"
@@ -1038,10 +1034,6 @@ msgstr "Asetukset › Tietosuoja ja suojaus › Sijaintipalvelut › {app} › K
 #: priv/static/app.js
 msgid "Show or hide the map's credits"
 msgstr "Näytä tai piilota kartan tekijätiedot"
-
-#: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Sign in to Hood Ride first, then come back to this page."
-msgstr "Kirjaudu ensin Hood Rideen ja palaa sitten tälle sivulle."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Sign in with Google"

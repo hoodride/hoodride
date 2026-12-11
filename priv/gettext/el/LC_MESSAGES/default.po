@@ -329,7 +329,7 @@ msgstr "Δεν ήταν δυνατή η αποδοχή"
 msgid "Couldn't block — try again"
 msgstr "Δεν ήταν δυνατός ο αποκλεισμός — δοκίμασε ξανά"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't check your browser — allow challenges.cloudflare.com, or try another browser"
 msgstr "Δεν ήταν δυνατός ο έλεγχος του προγράμματος περιήγησής σου — επίτρεψε το challenges.cloudflare.com ή δοκίμασε άλλο πρόγραμμα περιήγησης"
 
@@ -772,10 +772,6 @@ msgstr "Σημείωση (προαιρετικό)"
 msgid "Note: too long — at most {n}"
 msgstr "Σημείωση: πολύ μεγάλη — έως {n}"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Open Hood Ride"
-msgstr "Άνοιγμα του Hood Ride"
-
 #: priv/static/index.html
 msgid "Open directions in"
 msgstr "Άνοιγμα οδηγιών σε"
@@ -1038,10 +1034,6 @@ msgstr "Ρυθμίσεις › Απόρρητο και ασφάλεια › Υπ
 #: priv/static/app.js
 msgid "Show or hide the map's credits"
 msgstr "Εμφάνιση ή απόκρυψη των αναφορών του χάρτη"
-
-#: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Sign in to Hood Ride first, then come back to this page."
-msgstr "Συνδέσου πρώτα στο Hood Ride και μετά γύρνα σε αυτή τη σελίδα."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Sign in with Google"

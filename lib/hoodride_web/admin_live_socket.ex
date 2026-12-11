@@ -14,7 +14,8 @@ defmodule HoodrideWeb.AdminLiveSocket do
   """
   use Phoenix.LiveView.Socket
 
-  @impl true
+  # (no @impl: LiveView's `use` defines id/1 as well — marking only this one
+  # warned)
   def connect(_params, socket, connect_info) do
     session = connect_info[:session]
     user = if is_map(session), do: HoodrideWeb.Auth.session_user(session)

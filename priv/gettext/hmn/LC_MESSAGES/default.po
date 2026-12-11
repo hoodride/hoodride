@@ -329,7 +329,7 @@ msgstr "Txais tsis tau"
 msgid "Couldn't block — try again"
 msgstr "Thaiv tsis tau — sim dua"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't check your browser — allow challenges.cloudflare.com, or try another browser"
 msgstr "Kuaj tsis tau koj lub browser — tso cai rau challenges.cloudflare.com, lossis sim lwm lub browser"
 
@@ -772,10 +772,6 @@ msgstr "Lus ceeb toom (tsis yuam)"
 msgid "Note: too long — at most {n}"
 msgstr "Lus ceeb toom: ntev dhau — tsis pub dhau {n}"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Open Hood Ride"
-msgstr "Qhib Hood Ride"
-
 #: priv/static/index.html
 msgid "Open directions in"
 msgstr "Qhib kev qhia hauv"
@@ -1038,10 +1034,6 @@ msgstr "Settings › Privacy & Security › Location Services › {app} › Whil
 #: priv/static/app.js
 msgid "Show or hide the map's credits"
 msgstr "Qhia lossis zais daim ntawv qhia chaw cov npe tshaj tawm"
-
-#: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Sign in to Hood Ride first, then come back to this page."
-msgstr "Nkag rau Hood Ride ua ntej, ces rov qab los rau nplooj ntawv no."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Sign in with Google"

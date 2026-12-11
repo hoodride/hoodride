@@ -1,3 +1,49 @@
+// The admin's sign-in from a computer (owner, 2026-12-11 — the app itself
+// is phone-only): signed out, the button runs Cloudflare's check first, as
+// the app's own sign-in does (HoodTurnstile, turnstile.js: the pass POSTed
+// to /auth/start, never in the address), then goes to Google marked as the
+// admin's sign-in. No check on the page (it's off, or signed in): the
+// button is a plain link.
+(function () {
+  "use strict";
+  var a = document.getElementById("admin-google");
+  var key = a && a.getAttribute("data-turnstile");
+  if (!key || typeof HoodTurnstile === "undefined") return;
+  HoodTurnstile.preload(document, window);
+  var busy = false;
+  a.addEventListener("click", function (e) {
+    e.preventDefault();
+    if (busy) return;
+    busy = true;
+    document.getElementById("admin-blocked").hidden = true;
+    document.getElementById("admin-failed").hidden = true;
+    HoodTurnstile.start("google", {
+      siteKey: key,
+      getTurnstile: function () {
+        return HoodTurnstile.load(document, window);
+      },
+      container: document.getElementById("turnstile-box"),
+      lang: a.getAttribute("data-lang") || "en",
+      post: function (body) {
+        return fetch("/auth/start", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(body),
+        }).then(function (r) {
+          return r.json();
+        });
+      },
+    }).then(function (go) {
+      busy = false;
+      if (go.url) {
+        location.href = go.url + (go.url.indexOf("?") < 0 ? "?" : "&") + "admin=1";
+        return;
+      }
+      document.getElementById(go.error === "blocked" ? "admin-blocked" : "admin-failed").hidden = false;
+    });
+  });
+})();
+
 // The admin panel's currency picker (AdminController): the browser's own
 // list of currencies and their names in the page's language —
 // Intl.supportedValuesOf("currency") and Intl.DisplayNames (MDN; Safari

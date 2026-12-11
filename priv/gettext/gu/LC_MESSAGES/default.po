@@ -329,7 +329,7 @@ msgstr "સ્વીકારી શકાયું નહીં"
 msgid "Couldn't block — try again"
 msgstr "બ્લૉક કરી શકાયું નહીં. ફરી પ્રયાસ કરો"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't check your browser — allow challenges.cloudflare.com, or try another browser"
 msgstr "તમારું બ્રાઉઝર તપાસી શકાયું નહીં. challenges.cloudflare.com ને મંજૂરી આપો, અથવા બીજું બ્રાઉઝર અજમાવો"
 
@@ -772,10 +772,6 @@ msgstr "નોંધ (વૈકલ્પિક)"
 msgid "Note: too long — at most {n}"
 msgstr "નોંધ: ખૂબ લાંબી — વધુમાં વધુ {n}"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Open Hood Ride"
-msgstr "Hood Ride ખોલો"
-
 #: priv/static/index.html
 msgid "Open directions in"
 msgstr "દિશાઓ આમાં ખોલો"
@@ -1038,10 +1034,6 @@ msgstr "સેટિંગ્સ › પ્રાઇવસી અને સુ�
 #: priv/static/app.js
 msgid "Show or hide the map's credits"
 msgstr "નકશાની ક્રેડિટ બતાવો અથવા છુપાવો"
-
-#: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Sign in to Hood Ride first, then come back to this page."
-msgstr "પહેલાં Hood Ride માં સાઇન ઇન કરો, પછી આ પેજ પર પાછા આવો."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Sign in with Google"

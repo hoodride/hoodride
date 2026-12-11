@@ -329,7 +329,7 @@ msgstr "Accepteren mislukt"
 msgid "Couldn't block — try again"
 msgstr "Blokkeren lukt niet. Probeer het opnieuw"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't check your browser — allow challenges.cloudflare.com, or try another browser"
 msgstr "Je browser kon niet worden gecontroleerd. Sta challenges.cloudflare.com toe of probeer een andere browser"
 
@@ -772,10 +772,6 @@ msgstr "Notitie (optioneel)"
 msgid "Note: too long — at most {n}"
 msgstr "Notitie: te lang — hoogstens {n}"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Open Hood Ride"
-msgstr "Hood Ride openen"
-
 #: priv/static/index.html
 msgid "Open directions in"
 msgstr "Route openen in"
@@ -1038,10 +1034,6 @@ msgstr "Instellingen › Privacy en beveiliging › Locatievoorzieningen › {ap
 #: priv/static/app.js
 msgid "Show or hide the map's credits"
 msgstr "Bronvermelding van de kaart tonen of verbergen"
-
-#: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Sign in to Hood Ride first, then come back to this page."
-msgstr "Log eerst in bij Hood Ride en kom dan terug naar deze pagina."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Sign in with Google"

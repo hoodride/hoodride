@@ -329,7 +329,7 @@ msgstr "ஏற்க முடியவில்லை"
 msgid "Couldn't block — try again"
 msgstr "தடுக்க முடியவில்லை. மீண்டும் முயலவும்"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't check your browser — allow challenges.cloudflare.com, or try another browser"
 msgstr "உங்கள் உலாவியைச் சரிபார்க்க முடியவில்லை. challenges.cloudflare.com-ஐ அனுமதிக்கவும் அல்லது வேறு உலாவியை முயலவும்"
 
@@ -772,10 +772,6 @@ msgstr "குறிப்பு (விருப்பத்துக்கு�
 msgid "Note: too long — at most {n}"
 msgstr "குறிப்பு: மிக நீளம் — அதிகபட்சம் {n}"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Open Hood Ride"
-msgstr "Hood Ride ஐத் திற"
-
 #: priv/static/index.html
 msgid "Open directions in"
 msgstr "வழிகளை இதில் திற"
@@ -1038,10 +1034,6 @@ msgstr "அமைப்புகள் › தனியுரிமை & பா�
 #: priv/static/app.js
 msgid "Show or hide the map's credits"
 msgstr "வரைபடத்தின் கிரெடிட்களைக் காட்டு அல்லது மறை"
-
-#: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Sign in to Hood Ride first, then come back to this page."
-msgstr "முதலில் Hood Ride இல் உள்நுழைந்து, பின்னர் இந்தப் பக்கத்திற்குத் திரும்புங்கள்."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Sign in with Google"

@@ -329,7 +329,7 @@ msgstr "Kabul edilemedi"
 msgid "Couldn't block — try again"
 msgstr "Engellenemedi. Tekrar dene"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't check your browser — allow challenges.cloudflare.com, or try another browser"
 msgstr "Tarayıcın kontrol edilemedi. challenges.cloudflare.com'a izin ver veya başka bir tarayıcı dene"
 
@@ -772,10 +772,6 @@ msgstr "Not (isteğe bağlı)"
 msgid "Note: too long — at most {n}"
 msgstr "Not: çok uzun — en fazla {n}"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Open Hood Ride"
-msgstr "Hood Ride'ı aç"
-
 #: priv/static/index.html
 msgid "Open directions in"
 msgstr "Yol tarifini şurada aç"
@@ -1038,10 +1034,6 @@ msgstr "Ayarlar › Gizlilik ve Güvenlik › Konum Servisleri › {app} › Uyg
 #: priv/static/app.js
 msgid "Show or hide the map's credits"
 msgstr "Harita kaynaklarını göster veya gizle"
-
-#: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Sign in to Hood Ride first, then come back to this page."
-msgstr "Önce Hood Ride'a giriş yapın, sonra bu sayfaya dönün."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Sign in with Google"

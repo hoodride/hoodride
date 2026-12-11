@@ -329,7 +329,7 @@ msgstr "Nem sikerült elfogadni"
 msgid "Couldn't block — try again"
 msgstr "Nem sikerült letiltani – próbáld újra"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't check your browser — allow challenges.cloudflare.com, or try another browser"
 msgstr "Nem sikerült ellenőrizni a böngésződet – engedélyezd a challenges.cloudflare.com oldalt, vagy próbálj ki egy másik böngészőt"
 
@@ -772,10 +772,6 @@ msgstr "Megjegyzés (nem kötelező)"
 msgid "Note: too long — at most {n}"
 msgstr "Megjegyzés: túl hosszú — legfeljebb {n}"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Open Hood Ride"
-msgstr "A Hood Ride megnyitása"
-
 #: priv/static/index.html
 msgid "Open directions in"
 msgstr "Útvonal megnyitása itt:"
@@ -1038,10 +1034,6 @@ msgstr "Beállítások › Adatvédelem és biztonság › Helymeghatározás �
 #: priv/static/app.js
 msgid "Show or hide the map's credits"
 msgstr "Térképforrások megjelenítése vagy elrejtése"
-
-#: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Sign in to Hood Ride first, then come back to this page."
-msgstr "Először jelentkezz be a Hood Ride-ba, aztán gyere vissza erre az oldalra."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Sign in with Google"

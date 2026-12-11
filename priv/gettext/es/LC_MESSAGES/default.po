@@ -329,7 +329,7 @@ msgstr "No se pudo aceptar"
 msgid "Couldn't block — try again"
 msgstr "No se pudo bloquear. Inténtalo de nuevo"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't check your browser — allow challenges.cloudflare.com, or try another browser"
 msgstr "No se pudo comprobar tu navegador. Permite challenges.cloudflare.com o prueba otro navegador"
 
@@ -772,10 +772,6 @@ msgstr "Nota (opcional)"
 msgid "Note: too long — at most {n}"
 msgstr "Nota: demasiado larga — como máximo {n}"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Open Hood Ride"
-msgstr "Abrir Hood Ride"
-
 #: priv/static/index.html
 msgid "Open directions in"
 msgstr "Abrir indicaciones en"
@@ -1038,10 +1034,6 @@ msgstr "Configuración › Privacidad y seguridad › Localización › {app} �
 #: priv/static/app.js
 msgid "Show or hide the map's credits"
 msgstr "Mostrar u ocultar los créditos del mapa"
-
-#: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Sign in to Hood Ride first, then come back to this page."
-msgstr "Inicia sesión en Hood Ride primero y luego vuelve a esta página."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Sign in with Google"

@@ -21,15 +21,17 @@ defmodule HoodrideWeb.AdminController do
 
     {conn, body} =
       cond do
+        # (a computer, say — the app itself is phone-only: the sign-in
+        # starts here, the bot check included; owner, 2026-12-11)
         is_nil(user) ->
-          {conn, signed_out(lang)}
+          {conn, sign_in(conn, lang, params["signin"], true)}
 
         AdminAuth.fresh?(get_session(conn), user) ->
           AdminAuth.touch(conn)
           {conn, panel(lang, params)}
 
         true ->
-          {AdminAuth.sign_out(conn), sign_in(conn, lang, params["signin"])}
+          {AdminAuth.sign_out(conn), sign_in(conn, lang, params["signin"], false)}
       end
 
     page(conn, lang, body)
@@ -104,6 +106,7 @@ defmodule HoodrideWeb.AdminController do
       <h1>#{title}</h1>
       #{body}
       </main>
+      <script src="/turnstile.js"></script>
       <script src="/admin.js"></script>
       </body>
       </html>
@@ -116,14 +119,12 @@ defmodule HoodrideWeb.AdminController do
     |> send_resp(200, html)
   end
 
-  defp signed_out(lang) do
-    """
-    <p>#{e(I18n.t(lang, "Sign in to Hood Ride first, then come back to this page."))}</p>
-    <p><a class="admin-button" href="/">#{e(I18n.t(lang, "Open Hood Ride"))}</a></p>
-    """
-  end
-
-  defp sign_in(conn, lang, why) do
+  # Sign in with Google. Signed out: a whole sign-in from here — with
+  # Cloudflare's check first when it's on, as the app's own sign-in
+  # (turnstile.js → POST /auth/start → /auth/google?admin=1; admin.js).
+  # Signed in: Google confirms it's the same account (no check needed — the
+  # server knows who's signed in)
+  defp sign_in(conn, lang, why, signed_out) do
     claiming = is_binary(get_session(conn, :admin_claim))
 
     lead =
@@ -131,10 +132,19 @@ defmodule HoodrideWeb.AdminController do
         do: I18n.t(lang, "Sign in with Google to become this install's admin."),
         else: I18n.t(lang, "Confirm it's you with Google to open the admin panel.")
 
+    check =
+      case signed_out && HoodrideWeb.Turnstile.on?() && HoodrideWeb.Turnstile.site_key() do
+        key when is_binary(key) -> ~s( data-turnstile="#{e(key)}")
+        _ -> ""
+      end
+
     """
     #{note(lang, why)}
     <p>#{e(lead)}</p>
-    <p><a class="admin-button" href="/auth/google?admin=1">#{e(I18n.t(lang, "Sign in with Google"))}</a></p>
+    <p><a id="admin-google" class="admin-button" href="/auth/google?admin=1" data-lang="#{lang}"#{check}>#{e(I18n.t(lang, "Sign in with Google"))}</a></p>
+    <div id="turnstile-box" class="admin-turnstile"></div>
+    <p id="admin-blocked" class="admin-note" role="alert" hidden>#{e(I18n.t(lang, "Couldn't check your browser — allow challenges.cloudflare.com, or try another browser"))}</p>
+    <p id="admin-failed" class="admin-note" role="alert" hidden>#{e(I18n.t(lang, "Sign-in didn't work — try again."))}</p>
     """
   end
 

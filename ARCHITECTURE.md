@@ -2929,6 +2929,16 @@ standard (the owner's rule: no wheels reinvented):
   browser's history and the proxy's log saw it — once, 15 minutes). Only a
   code that's waiting is kept: another site sending junk to /admin/claim
   can't replace a real one.
+- **Signing in from a computer** (owner, 2026-12-11: the app itself is
+  phone-only, so "sign into the app first" was a dead end there): signed
+  out, `/admin` shows Sign in with Google itself — Cloudflare's check
+  first when it's on, exactly as the app's sign-in (turnstile.js → POST
+  /auth/start; admin.js), then `/auth/google?admin=1` as a WHOLE sign-in
+  (any account, no hint; `:oauth_admin` in the session). Back from Google
+  the app sign-in happens as usual, then the admin step below (a waiting
+  link claimed, or the account already an admin) — and every way back
+  (refused, cancelled, not an admin, check not passed) lands on
+  `/admin?signin=…`, never the phone-only app.
 - **Signing in:** someone signed into the app confirms with a Google
   round trip (it proves this browser holds that Google account's session;
   Google may answer at once, without asking for a password) — `/auth/google?admin=1`, the "refresh" path: Google must come
