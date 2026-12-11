@@ -30,6 +30,31 @@ await journey("admin: a one-time link makes an admin; currency, log, the live da
   await ann.goto(`${BASE}/admin`);
   check((await text(ann)).includes("Server dashboard"), "the panel", await text(ann));
 
+  // (owner, 2026-12-11: one narrow column, the desktop's width unused) —
+  // Google's "feed" layout: cards side by side when there's room, one
+  // column on a phone; the title and Sign out of admin in a top bar
+  step("on a desktop: the cards side by side, Sign out at the top; on a phone: one column, nothing sideways");
+  const layout = `(() => {
+    const r = (el) => el.getBoundingClientRect();
+    const cards = [...document.querySelectorAll(".admin-card")].map((c) => { const b = r(c); return { top: Math.round(b.top), left: Math.round(b.left), width: Math.round(b.width) }; });
+    const out = document.querySelector(".admin-bar form button");
+    const h1 = document.querySelector(".admin-bar h1");
+    return { cards, out: out && { top: Math.round(r(out).top), left: Math.round(r(out).left) }, h1: h1 && { top: Math.round(r(h1).top), right: Math.round(r(h1).right) },
+             sideways: document.documentElement.scrollWidth > window.innerWidth, w: window.innerWidth };
+  })()`;
+  await ann.desktop(1280, 800);
+  let L = await ann.eval(layout);
+  check(L.cards.length === 3 && new Set(L.cards.map((c) => c.top)).size === 1, "desktop: the three cards in one row", L);
+  check(L.cards.every((c) => c.width >= 300), "desktop: each card at least 300 px", L);
+  check(L.out && L.h1 && L.out.left > L.h1.right && L.out.top < L.cards[0].top, "desktop: Sign out of admin at the top, right of the title", L);
+  check(!L.sideways, "desktop: nothing sideways", L);
+  await ann.desktop(390, 844);
+  L = await ann.eval(layout);
+  check(L.cards.length === 3 && L.cards[0].top < L.cards[1].top && L.cards[1].top < L.cards[2].top && new Set(L.cards.map((c) => c.left)).size === 1, "phone: one column, in order", L);
+  check(L.out && L.out.top < L.cards[0].top, "phone: Sign out of admin still at the top", L);
+  check(!L.sideways, "phone: nothing sideways", L);
+  await ann.normalView();
+
   step("the link again: used — nobody else made admin with it");
   const bob = await browser.person("BT-AdminBob");
   await bob.goto(`${BASE}/admin/claim?code=${code}`);

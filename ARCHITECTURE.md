@@ -2954,6 +2954,21 @@ standard (the owner's rule: no wheels reinvented):
   admin request checks it all again: still signed in, still that account,
   still an admin, still fresh (HoodrideWeb.AdminAuth). Limits in
   Hoodride.Limits (admin_link_ms, admin_idle_ms, admin_max_ms).
+- **Layout** (owner, 2026-12-11: one narrow column left a desktop's width
+  unused): a top bar (title; Sign out of admin on the right, wrapping under
+  it when narrow), then the sections as cards in one grid — Google's "feed"
+  canonical layout (developer.android.com, adaptive canonical layouts: a
+  grid "from a single, scrolling column to a multi-column scrolling feed")
+  in web.dev's CSS pattern (`repeat(auto-fit, minmax(min(100%, 300px),
+  1fr))`, "RAM"): as many 300 px+ columns as fit, one on a phone, no
+  breakpoints. Cards per PatternFly's dashboard guidelines (one topic, a
+  title, the action at the bottom, 16 px gaps, most used first). Up to
+  1400 px wide, then centred. Plain CSS (admin.css) — Google's own web
+  library (Material Web) is in maintenance mode since 2024, and the app
+  has no Tailwind; when pages come (admins, approvals, bans), Google's
+  navigation rule: a bar at the bottom on phones, a rail on wider screens.
+  Journey `admin` checks a desktop window (cards in one row) and a phone
+  (one column, nothing sideways).
 - **Forms:** Phoenix's protect_from_forgery; the admin pipeline alone
   reads an encoded form body (4 KB) — the rest of the app stays JSON-only.
 - **The server dashboard:** the Phoenix team's LiveDashboard at

@@ -394,6 +394,14 @@ function page(cdp, sessionId, name, browserContextId) {
     async phone(width, height, scale = 2) {
       await send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: scale, mobile: true });
     },
+    // a desktop-sized window (CSS pixels) — the admin panel's layout
+    // (journey `admin`); `normalView()` puts the window back
+    async desktop(width, height) {
+      await send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 1, mobile: false });
+    },
+    async normalView() {
+      await send("Emulation.clearDeviceMetricsOverride", {});
+    },
     // this page as another device: what it says it is, and its touchscreen
     // (touch points; none = a desktop's) — for phones-and-tablets-only
     // (HoodDevice: journey `desktopqr`). Before goto: the next load sees it

@@ -94,6 +94,30 @@ defmodule HoodrideWeb.AdminWebTest do
       assert body =~ ~s(href="/admin/log")
     end
 
+    # (owner, 2026-12-11: one narrow column, the desktop's width unused) —
+    # Google's "feed" canonical layout (cards in a grid that adapts from one
+    # column to several) and PatternFly's dashboard cards; the top bar holds
+    # the title and Sign out of admin
+    test "the panel: a top bar (title, Sign out of admin), then its sections as cards in one grid — most used first" do
+      u = google_user("g-ann")
+      make_admin("google:g-ann")
+      body = u |> conn_for(60) |> get("/admin") |> html_response(200)
+      [bar] = Regex.run(~r{<header class="admin-bar">.*?</header>}s, body)
+      assert bar =~ "<h1>"
+      assert bar =~ ~s(action="/admin/sign-out")
+      [grid] = Regex.run(~r{<div class="admin-grid">.*</div>}s, body)
+      cards = Regex.scan(~r{<section class="admin-card">.*?<h2>(.*?)</h2>}s, grid, capture: :all_but_first)
+      assert List.flatten(cards) == ["Server dashboard", "Currency", "Error log"]
+      # sign out once — in the bar, not under the cards any more
+      assert length(String.split(body, ~s(action="/admin/sign-out"))) == 2
+    end
+
+    test "signed out: the sign-in card alone, the title in the bar — no Sign out of admin" do
+      body = build_conn() |> get("/admin") |> html_response(200)
+      assert body =~ ~s(<header class="admin-bar">)
+      refute body =~ ~s(action="/admin/sign-out")
+    end
+
     test "the admin time ends: 15 minutes unused, 8 hours at most (OWASP)" do
       u = google_user("g-ann")
       make_admin("google:g-ann")

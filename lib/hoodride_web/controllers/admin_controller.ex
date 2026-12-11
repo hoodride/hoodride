@@ -19,22 +19,23 @@ defmodule HoodrideWeb.AdminController do
     lang = HoodrideWeb.Lang.pick(conn)
     user = conn.assigns[:current_user]
 
-    {conn, body} =
+    # (the bar's actions: Sign out of admin, once the panel's open)
+    {conn, body, actions} =
       cond do
         # (a computer, say — the app itself is phone-only: the sign-in
         # starts here, the bot check included; owner, 2026-12-11)
         is_nil(user) ->
-          {conn, sign_in(conn, lang, params["signin"], true)}
+          {conn, solo(sign_in(conn, lang, params["signin"], true)), ""}
 
         AdminAuth.fresh?(get_session(conn), user) ->
           AdminAuth.touch(conn)
-          {conn, panel(lang, params)}
+          {conn, panel(lang, params), sign_out_button(lang)}
 
         true ->
-          {AdminAuth.sign_out(conn), sign_in(conn, lang, params["signin"], false)}
+          {AdminAuth.sign_out(conn), solo(sign_in(conn, lang, params["signin"], false)), ""}
       end
 
-    page(conn, lang, body)
+    page(conn, lang, body, actions)
   end
 
   # GET /admin/claim?code=… — a one-time admin link: the code goes into the
@@ -86,7 +87,18 @@ defmodule HoodrideWeb.AdminController do
 
   # ===== The page =====
 
-  defp page(conn, lang, body) do
+  # The layout (owner, 2026-12-11: one narrow column left a desktop's width
+  # unused): a top bar — the title, and Sign out of admin on the right
+  # (wrapping under it when narrow) — then the content. The panel's
+  # sections are cards in one grid: Google's "feed" canonical layout ("the
+  # grid can adapt from a single, scrolling column to a multi-column
+  # scrolling feed", developer.android.com/develop/ui/compose/layouts/
+  # adaptive/canonical-layouts) in web.dev's CSS (repeat(auto-fit,
+  # minmax(…, 1fr)) — "RAM"), cards as PatternFly's dashboard guidelines
+  # (one topic each, a title, actions at the bottom; 16 px gaps; most
+  # important first — the order a phone shows them in). Plain CSS
+  # (admin.css), no framework.
+  defp page(conn, lang, body, actions) do
     dir = if I18n.rtl?(lang), do: ~s( dir="rtl"), else: ""
     title = e(I18n.t(lang, "Admin"))
 
@@ -103,7 +115,7 @@ defmodule HoodrideWeb.AdminController do
       </head>
       <body>
       <main class="admin">
-      <h1>#{title}</h1>
+      <header class="admin-bar"><h1>#{title}</h1>#{actions}</header>
       #{body}
       </main>
       <script src="/turnstile.js"></script>
@@ -198,12 +210,13 @@ defmodule HoodrideWeb.AdminController do
         else: ""
 
     """
-    <section>
+    <div class="admin-grid">
+    <section class="admin-card">
       <h2>#{e(I18n.t(lang, "Server dashboard"))}</h2>
       <p>#{e(I18n.t(lang, "Memory, connections and what the server is doing, live."))}</p>
       <p><a class="admin-button" href="/admin/dashboard">#{e(I18n.t(lang, "Open the dashboard"))}</a></p>
     </section>
-    <section>
+    <section class="admin-card">
       <h2>#{e(I18n.t(lang, "Currency"))}</h2>
       <p>#{e(I18n.t(lang, "Amounts in ride requests and Trips are shown in it."))}</p>
       #{saved}#{error}
@@ -214,17 +227,26 @@ defmodule HoodrideWeb.AdminController do
         <button type="submit" class="admin-button">#{e(I18n.t(lang, "Save"))}</button>
       </form>
     </section>
-    <section>
+    <section class="admin-card">
       <h2>#{e(I18n.t(lang, "Error log"))}</h2>
       <p>#{e(I18n.t(lang, "Warnings and errors from the last few days, as a text file — to send to whoever fixes the app."))}</p>
       <p><a class="admin-button" href="/admin/log">#{e(I18n.t(lang, "Download"))}</a></p>
     </section>
+    </div>
+    """
+  end
+
+  defp sign_out_button(lang) do
+    """
     <form method="post" action="/admin/sign-out">
-      <input type="hidden" name="_csrf_token" value="#{e(token)}">
+      <input type="hidden" name="_csrf_token" value="#{e(Plug.CSRFProtection.get_csrf_token())}">
       <button type="submit" class="admin-link">#{e(I18n.t(lang, "Sign out of admin"))}</button>
     </form>
     """
   end
+
+  # a page of one thing (signing in, a link's answer): one readable column
+  defp solo(body), do: ~s(<div class="admin-solo">#{body}</div>)
 
   defp e(text), do: text |> Plug.HTML.html_escape() |> IO.iodata_to_binary()
 end

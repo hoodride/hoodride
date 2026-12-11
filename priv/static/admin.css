@@ -4,9 +4,27 @@
 :root { color-scheme: dark light; --bg: #121212; --text: #ececec; --muted: #a0a0a0; --accent: #ffc107; --line: #2c2c2e; --field: #1e1e20; }
 @media (prefers-color-scheme: light) { :root { --bg: #fff; --text: #1a1a1a; --muted: #555; --accent: #8a6100; --line: #ddd; --field: #f4f4f5; } }
 body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, Ebrima, Nyala, Kefa, sans-serif; }
-.admin { max-width: 640px; margin: 0 auto; padding: 24px 16px 64px; }
+/* The layout (AdminController.page — owner, 2026-12-11): the page fills
+   the window up to 1400 px, then centres (PatternFly's dashboards fill
+   1200–1400 px), 16 px margins. */
+.admin { max-width: 1400px; margin: 0 auto; padding: 16px 16px 64px; box-sizing: border-box; }
+/* the top bar: the title left, Sign out of admin right — under it when
+   there's no room (flex-wrap), never squeezed */
+.admin-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding-bottom: 12px; margin-bottom: 16px; border-bottom: 1px solid var(--line); }
+.admin-bar h1 { margin: 0; }
+.admin-bar .admin-link { margin: 0; }
 h1 { font-size: 28px; margin: 8px 0 16px; }
-h2 { font-size: 20px; margin: 24px 0 8px; padding-top: 16px; border-top: 1px solid var(--line); }
+h2 { font-size: 20px; margin: 0 0 8px; }
+/* the cards: Google's "feed" layout in web.dev's CSS ("RAM": repeat,
+   auto-fit, minmax) — as many columns as fit at 300 px or more, sharing
+   the rest; one column on a phone (min(100%, …): never wider than it).
+   No breakpoints: the browser works it out as the window changes */
+.admin-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); align-items: stretch; }
+/* a card (PatternFly): one topic, its title, its action at the bottom */
+.admin-card { display: flex; flex-direction: column; min-width: 0; padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--field); }
+.admin-card > :last-child { margin-top: auto; padding-top: 8px; }
+/* a page of one thing (signing in): a readable column */
+.admin-solo { max-width: 560px; }
 p { margin: 8px 0; }
 a { color: var(--accent); }
 .admin-button { display: inline-block; padding: 12px 22px; border: 0; border-radius: 999px; background: #ffc107; color: #111; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
