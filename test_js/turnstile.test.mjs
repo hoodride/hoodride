@@ -8,21 +8,27 @@ import { createRequire } from "node:module";
 const require = createRequire(import.meta.url);
 const T = require("../priv/static/turnstile.js");
 
-// a Turnstile that answers as told: "pass", "error", "expire", or nothing
+// a Turnstile that answers as told once rendered (Cloudflare's default mode
+// runs at once): "pass", "error", "timeout", or nothing
 function fakeTurnstile(answer) {
-  const seen = { renders: [], executed: 0, removed: 0 };
+  const seen = { renders: [], executed: 0, removed: 0, resets: 0 };
   return {
     seen,
     render(_container, opts) {
       seen.renders.push(opts);
       seen.opts = opts;
+      setImmediate(() => {
+        if (answer === "pass") opts.callback("PASS-TOKEN");
+        if (answer === "error") opts["error-callback"]();
+        if (answer === "timeout") opts["timeout-callback"]();
+      });
       return "w1";
     },
     execute() {
       seen.executed++;
-      if (answer === "pass") seen.opts.callback("PASS-TOKEN");
-      if (answer === "error") seen.opts["error-callback"]();
-      if (answer === "expire") seen.opts["expired-callback"]();
+    },
+    reset() {
+      seen.resets++;
     },
     remove() {
       seen.removed++;
@@ -52,14 +58,13 @@ test("on: the check runs on the tap, its pass is POSTed, and the server says whe
   const o = ts.seen.opts;
   assert.equal(o.sitekey, "k");
   assert.equal(o.action, "signin");
-  assert.equal(o.execution, "execute");
+  assert.notEqual(o.execution, "execute", "Cloudflare's default mode");
   assert.equal(o.appearance, "interaction-only");
   assert.equal(o.language, "es");
-  assert.equal(ts.seen.removed, 1, "the widget is cleared after use (a pass is single-use)");
 });
 
-test("the check fails or expires: nothing is sent, the person is told", async () => {
-  for (const answer of ["error", "expire"]) {
+test("the check fails or times out: nothing is sent, the person is told", async () => {
+  for (const answer of ["error", "timeout"]) {
     const s = server({ go: "/auth/google" });
     const r = await T.start("google", { siteKey: "k", getTurnstile: async () => fakeTurnstile(answer), post: s.post });
     assert.deepEqual(r, { error: "blocked" });
@@ -156,4 +161,127 @@ test("preload: waits for the page to finish loading first", async () => {
   onLoad();
   await r;
   assert.equal(added.length, 1, "fetched once it has loaded");
+});
+
+// (owner, 2026-12-11: the tap waited for the check) Cloudflare's default and
+// recommendation: the check runs as the sign-in screen shows ("execution:
+// render" — "so that the verification is complete … once the visitor
+// attempts an action", developers.cloudflare.com/turnstile/get-started/
+// client-side-rendering/), renewed by Cloudflare when it expires
+// ("refresh-expired: auto"); the tap uses the pass that's ready
+function warmTurnstile() {
+  const seen = { renders: [], executed: 0, resets: 0, removed: 0 };
+  return {
+    seen,
+    render(_c, opts) {
+      seen.renders.push(opts);
+      seen.opts = opts;
+      return "w" + seen.renders.length;
+    },
+    execute() {
+      seen.executed++;
+    },
+    reset() {
+      seen.resets++;
+    },
+    remove() {
+      seen.removed++;
+    },
+  };
+}
+const loadedDoc = { readyState: "complete" };
+
+test("warm: the check starts as the screen shows — Cloudflare's default mode, renewed by Cloudflare, invisible", async () => {
+  const ts = warmTurnstile();
+  await T.warm(loadedDoc, { turnstile: ts }, { siteKey: "k2", container: {}, lang: "de" });
+  assert.equal(ts.seen.renders.length, 1, "rendered at once, before any tap");
+  const o = ts.seen.opts;
+  assert.notEqual(o.execution, "execute", "Cloudflare's default (render): runs at once");
+  assert.equal(ts.seen.executed, 0);
+  assert.equal(o["refresh-expired"], "auto");
+  assert.equal(o.appearance, "interaction-only");
+  assert.equal(o.action, "signin");
+  assert.equal(o.sitekey, "k2");
+  assert.equal(o.language, "de");
+});
+
+test("warm, the pass ready: the tap posts it at once — no new check", async () => {
+  const ts = warmTurnstile();
+  const container = {};
+  await T.warm(loadedDoc, { turnstile: ts }, { siteKey: "k3", container, lang: "en" });
+  ts.seen.opts.callback("READY");
+  const s = server({ go: "/auth/google" });
+  const r = await T.start("google", { siteKey: "k3", getTurnstile: async () => ts, container, lang: "en", post: s.post });
+  assert.deepEqual(r, { url: "/auth/google" });
+  assert.deepEqual(s.posted, [{ provider: "google", token: "READY" }]);
+  assert.equal(ts.seen.renders.length, 1, "the warm widget, not a new one");
+  assert.equal(ts.seen.resets, 0);
+});
+
+test("warm, tapped before the pass: waits for it, then posts", async () => {
+  const ts = warmTurnstile();
+  const container = {};
+  await T.warm(loadedDoc, { turnstile: ts }, { siteKey: "k4", container, lang: "en" });
+  const s = server({ go: "/auth/google" });
+  const r = T.start("google", { siteKey: "k4", getTurnstile: async () => ts, container, lang: "en", post: s.post });
+  await new Promise((ok) => setImmediate(ok));
+  assert.equal(s.posted.length, 0);
+  ts.seen.opts.callback("LATE");
+  assert.deepEqual(await r, { url: "/auth/google" });
+  assert.deepEqual(s.posted, [{ provider: "google", token: "LATE" }]);
+});
+
+test("a pass works once: tapped again (the server refused), a fresh check — never the used one", async () => {
+  const ts = warmTurnstile();
+  const container = {};
+  await T.warm(loadedDoc, { turnstile: ts }, { siteKey: "k5", container, lang: "en" });
+  ts.seen.opts.callback("ONE");
+  const s = server({ error: "check_failed" });
+  const args = { siteKey: "k5", getTurnstile: async () => ts, container, lang: "en", post: s.post };
+  assert.deepEqual(await T.start("google", args), { error: "failed" });
+  const again = T.start("google", args);
+  await new Promise((ok) => setImmediate(ok));
+  assert.equal(ts.seen.resets, 1, "Cloudflare asked for a new pass (turnstile.reset)");
+  ts.seen.opts.callback("TWO");
+  await again;
+  assert.deepEqual(s.posted.map((p) => p.token), ["ONE", "TWO"]);
+});
+
+test("the check fails before the tap: nothing said then; the tap tries afresh, told only if it fails again", async () => {
+  const ts = warmTurnstile();
+  const container = {};
+  await T.warm(loadedDoc, { turnstile: ts }, { siteKey: "k6", container, lang: "en" });
+  ts.seen.opts["error-callback"]();
+  const s = server({ go: "/auth/google" });
+  const args = { siteKey: "k6", getTurnstile: async () => ts, container, lang: "en", post: s.post };
+  const r1 = T.start("google", args);
+  await new Promise((ok) => setImmediate(ok));
+  assert.equal(ts.seen.resets, 1, "tried afresh on the tap");
+  ts.seen.opts.callback("RETRIED");
+  assert.deepEqual(await r1, { url: "/auth/google" });
+  ts.seen.opts["error-callback"]();
+  const r2 = T.start("google", args);
+  await new Promise((ok) => setImmediate(ok));
+  ts.seen.opts["error-callback"]();
+  assert.deepEqual(await r2, { error: "blocked" });
+});
+
+test("the pass expired while waiting on the screen: the renewed one is posted, never the old", async () => {
+  const ts = warmTurnstile();
+  const container = {};
+  await T.warm(loadedDoc, { turnstile: ts }, { siteKey: "k7", container, lang: "en" });
+  ts.seen.opts.callback("OLD");
+  ts.seen.opts["expired-callback"]();
+  const s = server({ go: "/auth/google" });
+  const r = T.start("google", { siteKey: "k7", getTurnstile: async () => ts, container, lang: "en", post: s.post });
+  await new Promise((ok) => setImmediate(ok));
+  assert.equal(s.posted.length, 0, "the expired one isn't sent");
+  ts.seen.opts.callback("NEW");
+  await r;
+  assert.deepEqual(s.posted.map((p) => p.token), ["NEW"]);
+});
+
+test("warm: Cloudflare's script blocked — quiet (said only on the tap)", async () => {
+  const doc = { readyState: "complete", head: { appendChild: (sc) => setImmediate(() => sc.onerror()) }, createElement: () => ({}) };
+  assert.equal(await T.warm(doc, {}, { siteKey: "k8", container: {}, lang: "en" }), null);
 });

@@ -27,18 +27,22 @@ const REAL_SITE = (answer) => `(() => {
       w.style.height = "65px";
       el.appendChild(w);
       window.__widget = w;
-      return "w1";
-    },
-    // (a pass waits for the test's go: it sends the page off to Google, and
-    // a page read made mid-navigation was never answered — the journey hung,
-    // 2026-11-14)
-    execute: () =>
+      // (Cloudflare's default mode: it runs as soon as it's rendered. A pass
+      // waits for the test's go: it sends the page off to Google, and a page
+      // read made mid-navigation was never answered — the journey hung,
+      // 2026-11-14)
       setTimeout(() => {
         window.__buttonTopDuring = top();
-        if (${JSON.stringify(answer)} !== "pass") return window.__ts["error-callback"]();
-        const go = () => (window.__go ? window.__ts.callback("XXXX.DUMMY.TOKEN.XXXX") : setTimeout(go, 50));
+        if (${JSON.stringify(answer)} !== "pass") return opts["error-callback"]();
+        const go = () => (window.__go ? opts.callback("XXXX.DUMMY.TOKEN.XXXX") : setTimeout(go, 50));
         go();
-      }, 300),
+      }, 300);
+      return "w1";
+    },
+    execute: () => {},
+    reset: () => {
+      if (${JSON.stringify(answer)} !== "pass") setTimeout(() => window.__ts["error-callback"](), 100);
+    },
     remove: () => window.__widget && window.__widget.remove(),
   };
   return true;
@@ -72,6 +76,26 @@ await journey("turnstile: sign-in passes Cloudflare's check first; without it, n
   while (google.count() < 1 && Date.now() - t0 < 10000) await new Promise((r) => setTimeout(r, 100));
   check(google.count() >= 1, "on to Google (the server allowed the start)");
   await tia.close();
+
+  // (owner, 2026-12-11: the tap waited for the check) Cloudflare's default:
+  // the check runs as the sign-in screen shows — done before the tap
+  step("Uma opens the app: the check runs as the sign-in screen shows — her tap goes straight on to Google");
+  const uma = await browser.visitor("BT-Uma");
+  const held3 = await uma.holdRequests(["https://accounts.google.com/*", "https://challenges.cloudflare.com/*"]);
+  await uma.onEveryPage(`window.turnstile = {
+    render: (el, opts) => { window.__ts = opts; setTimeout(() => { window.__answered = true; opts.callback("XXXX.DUMMY.TOKEN.XXXX"); }, 200); return "w1"; },
+    execute: () => {}, reset: () => {}, remove: () => {},
+  };`);
+  await uma.goto(`${BASE}/`);
+  await uma.waitFor(`!document.getElementById("btn-google").closest(".hidden")`, "the sign-in button", 15000);
+  await uma.waitFor(`window.__answered === true`, "the check done, no tap yet", 10000);
+  check(await uma.eval(`window.__ts.action === "signin" && window.__ts.execution !== "execute" && window.__ts["refresh-expired"] === "auto"`), "Cloudflare's default mode, renewed by Cloudflare");
+  await uma.eval(`HoodSession.loginRoute = () => "google"; true`);
+  await uma.click("btn-google");
+  const t3 = Date.now();
+  while (held3.count("https://accounts.google.com/") < 1 && Date.now() - t3 < 10000) await new Promise((r) => setTimeout(r, 50));
+  check(held3.count("https://accounts.google.com/") >= 1, "on to Google with the ready pass");
+  await uma.close();
 
   step("a script skipping the check: the start sends it back to the sign-in screen, not to Google");
   const bot = await browser.visitor("BT-Bot");

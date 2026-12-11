@@ -192,16 +192,18 @@ defmodule HoodrideWeb.TurnstileTest do
 
   # (owner, 2026-11-14: sign-in got slower) Cloudflare's script is fetched
   # when the sign-in buttons appear — not on the tap
-  test "the app fetches Cloudflare's script as the sign-in screen shows" do
+  # (owner, 2026-12-11) not only fetched: the check itself runs then —
+  # Cloudflare's default and recommendation (HoodTurnstile.warm)
+  test "the app runs Cloudflare's check as the sign-in screen shows" do
     app = File.read!("priv/static/app.js")
 
     [shown] =
       Regex.run(
-        ~r/\$\("auth-buttons"\)\.classList\.remove\("hidden"\);[^\n]*\n(?:[^\n]*\n){0,3}/,
+        ~r/\$\("auth-buttons"\)\.classList\.remove\("hidden"\);[^\n]*\n(?:[^\n]*\n){0,4}/,
         app
       )
 
-    assert shown =~ "HoodTurnstile.preload(document, window)"
+    assert shown =~ "HoodTurnstile.warm(document, window,"
   end
 
   test "the page's rules let Cloudflare's check run (its script and its frame)" do

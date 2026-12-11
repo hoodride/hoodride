@@ -9,7 +9,12 @@
   var a = document.getElementById("admin-google");
   var key = a && a.getAttribute("data-turnstile");
   if (!key || typeof HoodTurnstile === "undefined") return;
-  HoodTurnstile.preload(document, window);
+  // run now, ready by the tap (Cloudflare's default and recommendation)
+  HoodTurnstile.warm(document, window, {
+    siteKey: key,
+    container: document.getElementById("turnstile-box"),
+    lang: a.getAttribute("data-lang") || "en",
+  });
   var busy = false;
   a.addEventListener("click", function (e) {
     e.preventDefault();

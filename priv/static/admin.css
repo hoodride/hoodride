@@ -20,5 +20,7 @@ a { color: var(--accent); }
 [hidden] { display: none !important; }
 /* Cloudflare's check on the admin's sign-in (admin.js): room only while it
    needs a click — as the app's own .turnstile-box */
-.admin-turnstile { display: none; margin: 8px 0; }
-.admin-turnstile.shown { display: block; }
+/* (in the page, not display:none — the check runs in it from the start;
+   even invisible it puts its own box in while it checks: no room taken) */
+.admin-turnstile { height: 0; overflow: hidden; }
+.admin-turnstile.shown { height: auto; overflow: visible; margin: 8px 0; }

@@ -3829,9 +3829,18 @@ here say the rest.
   your other device, and your new stamp, wait for the JOIN — see "One
   socket per account" above.
 - **Cloudflare Turnstile** on sign-in START, off until its keys are set
-  (GOOGLE_SETUP.md, "Turnstile"). The page runs the check on the tap
-  (`turnstile.js`: execute on tap, interaction-only, the reader's language),
-  POSTs the pass as JSON to `/auth/start`; the server checks it with
+  (GOOGLE_SETUP.md, "Turnstile"). The check runs AS THE SIGN-IN SCREEN
+  SHOWS (the app's, and /admin's) — Cloudflare's default (`execution:
+  render`) and recommendation ("execute the Turnstile script as early upon
+  the visitor's page entry as possible, so that the verification is
+  complete … once the visitor attempts an action", its client-side
+  rendering page); owner, 2026-12-11: the tap waited for it. It was
+  "execute on tap" before. A pass lasts 5 minutes and works once:
+  Cloudflare renews it (`refresh-expired: auto`), a used or failed one is
+  asked for afresh on the next tap (`turnstile.reset`), an expired one is
+  never sent, and a failure before the tap is said only on the tap
+  (`turnstile.js`: `warm`; interaction-only, the reader's language). The
+  tap POSTs the pass as JSON to `/auth/start`; the server checks it with
   Cloudflare (hostname, the `signin` action, the visitor's address, an
   idempotency key; junk refused unasked) and allows ONE start for a minute.
   Cloudflare unreachable: let through, logged; a failed check: never. Not on

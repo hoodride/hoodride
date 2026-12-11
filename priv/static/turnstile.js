@@ -43,52 +43,111 @@
       .then(() => load(doc, win))
       .catch(() => null);
 
-  // one pass: rendered on the tap, run at once ("execute"), shown only if
-  // it needs a click ("interaction-only"); the action the server expects
-  function pass({ turnstile, siteKey, container, lang, setTimer = setTimeout }) {
-    return new Promise((ok, fail) => {
-      let id = null;
-      // the box takes room only while Cloudflare needs a click (Turnstile's
-      // before/after-interactive callbacks) — invisible, nothing on the
-      // screen moves (owner, 2026-11-14: the button jumped down and back)
-      const shown = (on) => container && container.classList && container.classList[on ? "add" : "remove"]("shown");
-      const done = (f) => (v) => {
+  // The widget, run as the sign-in screen shows — Cloudflare's default
+  // ("execution: render") and recommendation: "execute the Turnstile script
+  // as early upon the visitor's page entry as possible, so that the
+  // verification is complete … once the visitor attempts an action"
+  // (developers.cloudflare.com/turnstile/get-started/client-side-rendering/;
+  // owner, 2026-12-11: the tap waited for the check). A pass lasts 5 minutes
+  // and works once: Cloudflare renews it ("refresh-expired: auto"), a used
+  // or failed one is asked for afresh on the next tap (turnstile.reset).
+  // Shown only if it needs a click ("interaction-only"); the action the
+  // server expects. One per page.
+  let w = null;
+
+  function warmWith({ turnstile, siteKey, container, lang }) {
+    const language = lang || "auto";
+    if (w && w.turnstile === turnstile && w.container === container && w.siteKey === siteKey && w.language === language) return w;
+    if (w) {
+      try {
+        w.turnstile.remove(w.id);
+      } catch (_) {}
+    }
+    const me = { turnstile, container, siteKey, language, id: null, token: null, state: "pending", waiters: [] };
+    // the box takes room only while Cloudflare needs a click (Turnstile's
+    // before/after-interactive callbacks) — invisible, nothing on the
+    // screen moves (owner, 2026-11-14: the button jumped down and back)
+    const shown = (on) => container && container.classList && container.classList[on ? "add" : "remove"]("shown");
+    const tell = (good) => me.waiters.splice(0).forEach((f) => f(good));
+    const failed = () => {
+      me.token = null;
+      me.state = "error";
+      shown(false);
+      tell(false);
+    };
+    w = me;
+    me.id = turnstile.render(container, {
+      sitekey: siteKey,
+      action: "signin",
+      appearance: "interaction-only",
+      "refresh-expired": "auto",
+      language,
+      callback: (token) => {
+        me.token = token;
+        me.state = "ready";
         shown(false);
-        if (id !== null) {
-          try {
-            turnstile.remove(id);
-          } catch (_) {}
-        }
-        id = null;
-        f(v);
+        tell(true);
+      },
+      "before-interactive-callback": () => shown(true),
+      "after-interactive-callback": () => shown(false),
+      "error-callback": failed,
+      "timeout-callback": failed,
+      // gone: never sent; Cloudflare brings a new one (refresh-expired)
+      "expired-callback": () => {
+        me.token = null;
+        me.state = "pending";
+      },
+    });
+    return me;
+  }
+
+  // the pass for this tap: the ready one, or the next one (at most WAIT_MS)
+  function take(me, setTimer) {
+    const use = () => {
+      const t = me.token;
+      me.token = null;
+      me.state = "used";
+      return t;
+    };
+    if (me.state === "ready") return Promise.resolve(use());
+    if (me.state === "error" || me.state === "used") {
+      me.state = "pending";
+      me.token = null;
+      try {
+        me.turnstile.reset(me.id);
+      } catch (_) {}
+    }
+    return new Promise((ok, fail) => {
+      let over = false;
+      const settle = (good) => {
+        if (over) return;
+        over = true;
+        if (good && me.state === "ready") ok(use());
+        else fail(new Error("check"));
       };
-      const yes = done(ok);
-      const no = done(() => fail(new Error("check")));
-      id = turnstile.render(container, {
-        sitekey: siteKey,
-        action: "signin",
-        appearance: "interaction-only",
-        execution: "execute",
-        language: lang || "auto",
-        callback: yes,
-        "before-interactive-callback": () => shown(true),
-        "after-interactive-callback": () => shown(false),
-        "error-callback": no,
-        "expired-callback": no,
-        "timeout-callback": no,
-      });
-      turnstile.execute(container);
-      setTimer(() => id !== null && no(), WAIT_MS);
+      me.waiters.push(settle);
+      setTimer(() => {
+        if (over) return;
+        if (me.state === "pending") me.state = "error";
+        settle(false);
+      }, WAIT_MS);
     });
   }
 
+  // as the sign-in screen shows: Cloudflare's script, then the check — quiet
+  // (a blocker is only said on the tap)
+  const warm = (doc, win, { siteKey, container, lang }) =>
+    preload(doc, win)
+      .then((turnstile) => (turnstile && siteKey ? (warmWith({ turnstile, siteKey, container, lang }), turnstile) : null))
+      .catch(() => null);
+
   // → { url } where to go, or { error: "blocked" | "failed" }
-  async function start(provider, { siteKey, getTurnstile, container, lang, post, setTimer }) {
+  async function start(provider, { siteKey, getTurnstile, container, lang, post, setTimer = setTimeout }) {
     const fallback = `/auth/${provider === "facebook" ? "facebook" : "google"}`;
     if (!siteKey) return { url: fallback };
     let token;
     try {
-      token = await pass({ turnstile: await getTurnstile(), siteKey, container, lang, setTimer });
+      token = await take(warmWith({ turnstile: await getTurnstile(), siteKey, container, lang }), setTimer);
     } catch (_) {
       // the check couldn't run here (a blocker, a privacy setting) — said so
       return { error: "blocked" };
@@ -100,5 +159,5 @@
     return { error: "failed" };
   }
 
-  return { start, load, preload, SCRIPT };
+  return { start, warm, load, preload, SCRIPT };
 });
