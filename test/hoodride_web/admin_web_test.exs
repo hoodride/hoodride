@@ -427,6 +427,12 @@ defmodule HoodrideWeb.AdminWebTest do
       assert body =~ ~s(nonce="#{nonce}")
       assert csp =~ "frame-ancestors 'none'"
 
+      # a way back to the panel in its menu (its official additional pages:
+      # HoodrideWeb.DashboardBackPage) — and that page goes straight there
+      assert body =~ "← Admin"
+      back = conn |> recycle() |> get("/admin/dashboard/admin")
+      assert redirected_to(back) == "/admin"
+
       # never kept by a browser or proxy (its page carries the session —
       # review round 5)
       assert get_resp_header(conn, "cache-control") == ["no-store"]

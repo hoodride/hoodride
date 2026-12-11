@@ -89,6 +89,10 @@ await journey("admin: a one-time link makes an admin; currency, log, the live da
   await new Promise((r) => setTimeout(r, 2500));
   const osRefused = await ann.eval(settled);
   check(osRefused.length === 0, "the OS page: nothing refused by the CSP", osRefused);
+  // (owner, 2026-12-11) back to the panel from the dashboard's own menu
+  const inDash = await ann.eval(`performance.timeOrigin`);
+  await ann.eval(`([...document.querySelectorAll("a")].find((a) => a.textContent.trim() === "← Admin").click(), true)`);
+  await ann.waitFor(`performance.timeOrigin !== ${inDash} && location.pathname === "/admin" && document.body.innerText.includes("Server dashboard")`, "'← Admin': back on the panel", 15000);
   check(ann.errors.length === 0, "no page errors", ann.errors);
 
   step("signing out of admin: the confirmation again; the dashboard closed to her");

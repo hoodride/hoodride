@@ -164,7 +164,9 @@ defmodule HoodrideWeb.Router do
       on_mount: HoodrideWeb.AdminAuth,
       csp_nonce_assign_key: :csp_nonce,
       # (its log stream needs a plug in the endpoint the app doesn't run)
-      request_logger: false
+      request_logger: false,
+      # "← Admin" in its menu: back to the panel (HoodrideWeb.DashboardBackPage)
+      additional_pages: [admin: HoodrideWeb.DashboardBackPage]
   end
 
   # the PWA itself. Any other path: the app too — typos and stray links

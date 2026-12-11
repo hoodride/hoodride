@@ -2950,7 +2950,10 @@ standard (the owner's rule: no wheels reinvented):
   /admin/dashboard, behind the admin pipeline AND its live connection's
   `on_mount` (the official README: "put authentication in front of it";
   the socket can be reached without the page), and checked again every
-  minute: signed out elsewhere, idle or over → closed. Its request logger
+  minute: signed out elsewhere, idle or over → closed. "← Admin" in its
+  menu goes back to the panel (owner, 2026-12-11: it felt apart) — its
+  documented `additional_pages` (HoodrideWeb.DashboardBackPage; it has no
+  "back to my app" link of its own). Its request logger
   is off (it needs an endpoint plug the app doesn't run). One cosmetic
   loss: an inline `style="width:…"` on the Applications tree is refused by
   the CSP (a nonce can't cover a style attribute) — accepted. The `/live` socket is HoodrideWeb.AdminLiveSocket: no open admin
