@@ -195,8 +195,9 @@ defmodule HoodrideWeb.PrivacyTest do
     test "the effective date is the date of the last change", %{conn: conn} do
       html = conn |> get("/privacy") |> html_response(200)
       # (deploy day of the ride-requests + sign-in release: owner, 2026-12-07;
-      # 2026-12-11: reports, bans, appeals, approvals — admin batch 2)
-      assert html =~ "Effective December 11, 2026"
+      # 2026-12-11: reports, bans, appeals, approvals — admin batch 2,
+      # deployed 2026-12-16 UTC, the evening of the 15th in the US)
+      assert html =~ "Effective December 16, 2026"
     end
 
     # your phone number and Trips (owner, 2026-12-03): optional, on your
