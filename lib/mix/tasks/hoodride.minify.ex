@@ -83,16 +83,29 @@ defmodule Mix.Tasks.Hoodride.Minify do
     status
   end
 
+  # the server's own marks (strip_html_comments/1) — the whole comment is
+  # the mark: one that merely starts like it goes
+  @server_mark ~S"(?:hoodride-links:\d+|/?op-[a-z-]+)-->"
+
   @doc """
   `html` without its `<!-- … -->` comments; a comment alone on its line(s)
   takes the line with it. Safe only because the pages hold no inline
   script, style, textarea or pre (HoodrideWeb.NoCommentsTest checks), and
   never reaching past a comment's own end — markup after it stays.
+
+  The server's own marks are kept: `<!--hoodride-links:N-->` (the
+  community links' place — PageController) and `<!--op-…-->` /
+  `<!--/op-…-->` (the legal pages' operator sentences — Hoodride.Legal).
+  The server fills them in and takes them out at each request, so they
+  never reach the public; stripped here, prod had no links and its legal
+  pages always named Hood Ride (admin batch 2).
   """
   def strip_html_comments(html) do
     html
-    |> then(&Regex.replace(~r/^[ \t]*<!--(?:(?!-->).)*-->[ \t]*\r?\n/ms, &1, ""))
-    |> then(&Regex.replace(~r/<!--(?:(?!-->).)*-->/s, &1, ""))
+    |> then(
+      &Regex.replace(~r/^[ \t]*<!--(?!#{@server_mark})(?:(?!-->).)*-->[ \t]*\r?\n/ms, &1, "")
+    )
+    |> then(&Regex.replace(~r/<!--(?!#{@server_mark})(?:(?!-->).)*-->/s, &1, ""))
   end
 
   @doc """

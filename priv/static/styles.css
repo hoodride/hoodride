@@ -56,6 +56,9 @@ body {
 
 .screen {
   display: none;
+  /* (vh first: dvh is Chrome 108+, Safari 15.4+ — older ones keep this:
+     round 45, the sign-in screen's footer needs the full height) */
+  min-height: 100vh;
   min-height: 100dvh;
   flex-direction: column;
   align-items: center;
@@ -109,10 +112,11 @@ a.btn { text-decoration: none; }
 
 /* ----- Login ----- */
 .brand { text-align: center; }
-/* the owner's car (car.png), not the emoji: the same on every phone */
+/* the install's logo (the admin's, else the owner's car, car.png), not an
+   emoji: the same on every phone */
 /* (tucked close to the name under it: owner, 2026-10-31) */
 .brand-car { display: block; width: 190px; height: auto; margin: 0 auto -2px; }
-/* the car beside words (top bar, buttons, banners): text-sized */
+/* the car beside words (buttons, banners) and the top bar's logo: text-sized */
 .car-icon { height: 1.15em; width: auto; vertical-align: -0.25em; margin-inline-end: 0.35em; }
 /* in a button the button's own 10 px gap already separates it: a space's
    width in all (owner, 2026-10-31: "Drive" was too wide) */
@@ -126,6 +130,10 @@ a.btn { text-decoration: none; }
   font-weight: 800;
   letter-spacing: -1px;
   color: var(--accent);
+  /* (the admin's name: up to 30 letters — one long word wraps, never runs
+     off a phone's screen: round 41) */
+  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
 }
 .tagline { color: var(--muted); margin-top: 4px; }
 .about { color: var(--text); opacity: 0.85; max-width: 320px; margin: 14px auto 0; font-size: 15px; line-height: 1.45; }
@@ -194,6 +202,8 @@ html.desktop #screen-login .fineprint {
 }
 .desktop-title { font-size: 18px; font-weight: 700; margin: 0; }
 /* black on white with its own border: scanned reliably on a dark page */
+.desktop-scan { display: contents; }
+.desktop-scan[hidden] { display: none; }
 .desktop-qr { width: 200px; height: 200px; padding: 10px; background: #fff; border-radius: 12px; }
 .desktop-line { color: var(--muted); margin: 0; font-size: 14px; }
 .desktop-links { margin: 6px 0 0; font-size: 13px; color: var(--muted); }
@@ -212,6 +222,11 @@ html.desktop #screen-login .fineprint {
   display: flex;
   justify-content: center;
 }
+/* …but wanting a click, its own room under the buttons: the footer (in the
+   page's flow) moves down rather than lying under it — its Terms and
+   Privacy Policy covered on a phone on its side (round 44). Only then: the
+   invisible check still never moves anything */
+.turnstile-box.shown { position: static; margin-top: 0; }
 
 .auth-buttons {
   position: relative;
@@ -222,14 +237,29 @@ html.desktop #screen-login .fineprint {
   max-width: 340px;
 }
 
+/* the sign-in screen's footer: the agreement line, the marks under it —
+   stacked, so the admin's links on a second line push the line up, never
+   lie over its Terms and Privacy Policy (round 42). In the page's flow,
+   last, at the bottom (its margin-top: auto, and the brand's — the rest
+   stays centered in the room above): never over the sign-in button
+   on a short screen or a phone on its side, where it was fixed — the page
+   scrolls instead (round 43). Edge to edge, 6 px from the bottom (the
+   screen's 24 px padding taken back) */
+/* (the brand: the first item IN the flow — the language button before it is
+   placed on its own, and an auto margin there did nothing: the screen
+   pinned to the top, the button over the logo — round 44) */
+#screen-login > .brand { margin-top: auto; }
+.login-foot {
+  margin: auto -24px calc(-18px + env(safe-area-inset-bottom));
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
 .fineprint {
   color: var(--muted);
   font-size: 12px;
-  position: fixed;
-  /* room below for the GitHub mark (.source-login) */
-  bottom: calc(52px + env(safe-area-inset-bottom));
-  left: 0;
-  right: 0;
+  margin: 0;
   padding: 0 16px;
   line-height: 1.4;
   text-align: center;
@@ -243,10 +273,11 @@ html.desktop #screen-login .fineprint {
   width: 100%;
   max-width: 360px;
 }
-/* the car again, smaller than on the sign-in screen: still Hood Ride */
+/* the logo again, smaller than on the sign-in screen (the install's own:
+   round 57) */
 /* (as tight under it as the sign-in name: the card's 18 px gap taken back, -2 px) */
 .terms-car { display: block; width: 120px; height: auto; margin: 0 auto -20px; }
-.terms-card h1 { font-size: 28px; line-height: 1.1; font-weight: 800; color: var(--accent); text-align: center; }
+.terms-card h1 { font-size: 28px; line-height: 1.1; font-weight: 800; color: var(--accent); text-align: center; overflow-wrap: break-word; overflow-wrap: anywhere; }
 .terms-line { text-align: center; line-height: 1.45; text-wrap: balance; }
 .terms-line a { color: var(--accent); }
 .terms-error { color: var(--danger); text-align: center; font-size: 14px; }
@@ -296,6 +327,7 @@ html.on-map, html.on-map body { touch-action: pan-x pan-y; }
 #map {
   position: absolute;
   inset: 0;
+  height: 100vh;
   height: 100dvh;
   width: 100%;
 }
@@ -319,7 +351,9 @@ html.on-map, html.on-map body { touch-action: pan-x pan-y; }
   pointer-events: none;
 }
 .topbar button { pointer-events: auto; }
-.topbar-title { font-weight: 800; font-size: 18px; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,0.6); }
+/* (a long name: cut short with "…" — an app bar's title is one line
+   (Material's top app bar) — never under the buttons: round 41) */
+.topbar-title { font-weight: 800; font-size: 18px; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,0.6); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .topbar-right { display: flex; gap: 8px; }
 .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
 
@@ -488,21 +522,22 @@ body.picking .topbar button:disabled { cursor: default; }
 .source-link { display: inline-block; line-height: 0; }
 .source-link img { display: block; }
 .source-login {
-  position: fixed;
-  bottom: calc(6px + env(safe-area-inset-bottom));
-  left: 0;
-  right: 0;
-  /* GitHub and Discord, centred as a pair, 24 px apart */
+  margin: 0;
+  /* GitHub and Discord, centered as a pair, 24 px apart — the admin's own
+     links beside them: onto a second line when they don't fit, never off
+     both sides of the screen (round 41: ten links on a 320 px phone) */
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   gap: 24px;
+  padding: 0 12px;
   line-height: 0;
 }
 .source-login .source-link { padding: 12px; margin: 0 -12px; }
 /* the menu: its own line between Sign out and the legal links, lined up
    with their text; the margins keep both at least 24 px away, and the gap
    keeps GitHub and Discord 24 px apart */
-.drawer-source { display: flex; align-items: center; gap: 24px; margin: 14px 10px 6px; line-height: 0; }
+.drawer-source { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; margin: 14px 10px 6px; line-height: 0; }
 .drawer-source .source-link { padding: 10px; margin: 0 -10px; }
 /* a button that looks like the link beside it (Delete account) */
 .link-button { background: none; border: 0; padding: 4px 0; font: inherit; color: var(--muted); text-decoration: underline; cursor: pointer; }
@@ -558,13 +593,18 @@ body.picking .topbar button:disabled { cursor: default; }
   border-radius: 18px;
   box-shadow: 0 4px 20px rgba(0,0,0,0.5);
 }
-.car-sheet h2 { margin: 0; font-size: 20px; }
+/* (a name in it — "Report {name}": one long word wraps, never pushes the
+   sheet sideways: round 42) */
+.car-sheet h2 { margin: 0; font-size: 20px; overflow-wrap: break-word; overflow-wrap: anywhere; }
 /* focused by code when the box opens (not a Tab stop, nothing to press):
    no ring — app.js openCarSheet */
 .car-sheet h2:focus { outline: none; }
 .car-sheet p { margin: 0; line-height: 1.4; }
+/* the admin's turn-down reason (app.js openDriveSheet): its own lines, a
+   long word or link wrapped — as the waiting screen's (round 40) */
+#drive-desc { white-space: pre-wrap; overflow-wrap: break-word; overflow-wrap: anywhere; }
 .car-field { display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 600; }
-.car-field select, .car-field input {
+.car-field select, .car-field input, .car-field textarea {
   font: inherit; font-weight: 400; font-size: 16px; /* 16px: iOS doesn't zoom in */
   padding: 10px 12px; min-height: 44px;
   border-radius: 10px; border: 1px solid #3a3a3c; background: #2c2c2e; color: var(--text);
@@ -928,6 +968,7 @@ body.picking .topbar button:disabled { cursor: default; }
   max-width: 640px;
   margin: 0 auto;
   z-index: 12;
+  height: min(48vh, 420px);
   height: min(48dvh, 420px);
   background: var(--card);
   border-radius: 20px 20px 0 0;
@@ -1059,12 +1100,21 @@ html.chat-side .bottom-controls {
    room in an open chat even with neither showing: hiding them (a ride
    asked for, nothing said yet) shifted the whole header up (owner,
    2026-11-21). One line of the links' own size */
-.chat-links { display: flex; gap: 16px; align-items: center; min-height: 22px; }
+/* (round 40: they wrap — the name's one clipped line, `.chat-title > span`,
+   cut off Report at 360 px in longer languages) */
+.chat-links { display: flex; gap: 2px 16px; align-items: center; min-height: 22px; }
+.chat-title > .chat-links { overflow: visible; white-space: normal; flex-wrap: wrap; }
+/* (and a label wider than the header itself — Malayalam's "End chat" —
+   on two lines of its own) */
+.chat-links > button { min-width: 0; text-align: start; overflow-wrap: break-word; overflow-wrap: anywhere; }
 .chat-list-view .chat-links { min-height: 0; }
 .chat-block { color: var(--muted); font-weight: 500; }
 /* the card's Block: small and quiet, under who they are (owner, 2026-11-15) */
+/* (Block and Report stacked: each at least 24 px tall — WCAG 2.2's 2.5.8
+   target size; they were about 20, 2 px apart: round 42) */
 .peer-block {
   align-self: flex-start; background: none; border: 0; padding: 4px 0 0; margin: 0;
+  min-height: 24px;
   color: var(--muted); font: inherit; font-size: 13px; cursor: pointer;
 }
 /* the Blocked people list */
@@ -1442,6 +1492,17 @@ body.picking #chat { visibility: hidden !important; }
   cursor: pointer;
 }
 #screen-login { position: relative; }
+/* the language button's room kept at the top (its 14 px, its ~36 px, a
+   14 px gap): the content never under it — on a screen too short for it
+   all (the footer in the flow), the car lay under it (round 45). Only
+   where it can be over something: shown (.has-lang — stamped by the
+   server, PageController.lang_room; app.js keeps it in step), on a narrow
+   screen; wider, it sits in the corner far
+   from the centered column, and the room pushed a phone on its side's
+   Google button below the fold (round 46) */
+@media (max-width: 599px) {
+  #screen-login.has-lang { padding-top: calc(64px + env(safe-area-inset-top)); }
+}
 /* the search (Apple's search field: an icon, a hint of what it finds, a
    Clear button — the browser's own on type=search; Google's the same) */
 .lang-search { position: relative; }
@@ -1553,3 +1614,21 @@ body.picking #chat { visibility: hidden !important; }
    jumped as the shadow went on and off, and the last row sat on the edge
    (round CA review, 2026-12-07) */
 .drawer.more-below::after { height: calc(16px + env(safe-area-inset-bottom)); margin-top: 0; }
+
+/* the banned screen (admin batch 2 — app.js showBanned): the Terms card's
+   look; the reason as the admin wrote it, kept apart */
+.banned-card { text-align: start; }
+.banned-label { margin: 16px 0 4px; font-size: 14px; }
+.banned-reason { margin: 0 0 16px; padding: 12px 14px; border-radius: 12px; background: var(--surface-2, rgba(127, 127, 127, 0.12)); white-space: pre-wrap; overflow-wrap: break-word; overflow-wrap: anywhere; }
+.banned-status { margin: 12px 0; font-weight: 600; }
+.appeal-form { display: flex; flex-direction: column; gap: 10px; margin: 12px 0; }
+.appeal-form textarea { width: 100%; box-sizing: border-box; resize: vertical; }
+.banned-leave { margin-top: 24px; text-align: center; }
+/* the report sheet (app.js openReportSheet): the reasons, one per line */
+.report-reasons { display: flex; flex-direction: column; gap: 6px; margin: 8px 0 12px; }
+.report-reasons label, .report-block { display: flex; align-items: center; gap: 8px; padding: 6px 0; }
+.report-reasons label > span, .report-block > span { min-width: 0; overflow-wrap: break-word; overflow-wrap: anywhere; }
+
+/* the banned/waiting screen's actions while one is being sent (app.js
+   gateLock: inert) — seen as off, as the spec asks */
+.gate-locked { opacity: 0.5; }

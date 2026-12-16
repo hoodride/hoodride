@@ -357,7 +357,7 @@ defmodule HoodrideWeb.LogoutAcceptRaceTest do
     # THEN take_down/2 looks; after the erase, memory forgotten, THEN it
     # looks again)
     src = File.read!("lib/hoodride/account_deletion.ex")
-    [shut_down] = Regex.run(~r/defp shut_down\(user_id\) do.*?\n  end\n/s, src)
+    [shut_down] = Regex.run(~r/defp? shut_down\(user_id\) do.*?\n  end\n/s, src)
     {revoke, _} = :binary.match(shut_down, "Hoodride.SessionTokens.revoke_all(user_id)")
     {down, _} = :binary.match(shut_down, "take_down(user_id, 1)")
     assert revoke < down

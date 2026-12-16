@@ -42,6 +42,10 @@ config :phoenix,
 
 config :hoodride, dev_login: true
 
+# the day's ride count written in place, not in its own process (a count
+# left running landed in the next test's table — Hoodride.Rides, round 9)
+config :hoodride, count_ride_inline: true
+
 # the tests' own session cookie name (prod: __Host-hoodride; dev the plain
 # default): SessionCookieTest sees the endpoint really reads the config —
 # a fixed name there passed every test (round 9 review, 2026-12-06)
@@ -66,6 +70,7 @@ config :hoodride, :warm_start, path: nil
 # profile photos (Hoodride.Avatars): a folder of their own, and every photo
 # request answered 404 unless a test stubs its own (Hoodride.AvatarsOffPlug)
 config :hoodride, :avatar_dir, Path.expand("../tmp/test_avatars", __DIR__)
+config :hoodride, :brand_dir, Path.expand("../tmp/test_brand", __DIR__)
 config :hoodride, :avatar_req, plug: Hoodride.AvatarsOffPlug
 
 # map batching off here, so the :per_message tests (one update, one

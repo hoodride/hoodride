@@ -130,48 +130,39 @@ defmodule Hoodride.DocsTest do
     end
   end
 
-  test "'Make it yours' lists every file that shows the Hood Ride name or hoodride.app" do
+  # The name is the admin's now (admin batch 2 — Hoodride.Brand, set in
+  # the panel): no file is renamed by hand, so 'Make it yours' points to the
+  # panel. What a person sees names the app only through it; the files
+  # that still say "Hood Ride" are its defaults — each filled in or
+  # replaced at each request when the admin has set their own
+  test "'Make it yours': the name is set in the panel; files keep only its defaults" do
     [_, yours] = String.split(doc("SELF_HOSTING.md"), "## Make it yours", parts: 2)
     [yours | _] = String.split(yours, "\n## ", parts: 2)
+    assert yours =~ "set these in the admin panel"
+    assert yours =~ "the app's name"
 
     showing =
       for f <- Path.wildcard("priv/static/*.{html,json,js,txt}") ++ Path.wildcard("lib/**/*.ex"),
-          visible(f, File.read!(f)) =~ ~r/Hood Ride|hoodride\.app/,
+          # (the legal pages' operator blocks: replaced by Hoodride.Legal)
+          text = Regex.replace(~r/<!--op-([\w-]+)-->.*?<!--\/op-\1-->/s, File.read!(f), ""),
+          visible(f, text) =~ ~r/Hood Ride|hoodride\.app/,
           do: f
 
-    # the checker itself sees the name where it should
-    assert "priv/static/index.html" in showing and "priv/static/terms.html" in showing
+    defaults = [
+      # the fallback when the page has no name in it (i18n.js own())
+      "priv/static/i18n.js",
+      # the manifest's base: its name and icons replaced (PageController)
+      "priv/static/manifest.json",
+      # the defaults themselves
+      "lib/hoodride/brand.ex",
+      "lib/hoodride/legal.ex"
+    ]
 
-    # the language files are made from the translations, one per language:
-    # one general line covers them all, so a new language never touches the
-    # guide (owner, 2026-11-04 — docs don't list what's generated). Every
-    # other file is listed by its own name
-    generated = ~r|^priv/static/i18n-[A-Za-z]{2,3}(-[A-Za-z0-9]+)?\.js$|
-    assert yours =~ "`priv/static/i18n-<lang>.js`"
-    assert yours =~ "`priv/gettext/<lang>/LC_MESSAGES/default.po`"
-    assert Enum.any?(showing, &(&1 =~ generated)), "the checker sees a language file"
+    # (the scan finds it where it is — never an empty scan passing: round 7)
+    assert "lib/hoodride/brand.ex" in showing
 
-    # the legal pages' translations, one pair per language (2026-11-05):
-    # one general line too
-    legal = ~r|^priv/static/(privacy\|terms)\.[A-Za-z]{2,3}(-[A-Za-z0-9]+)?\.html$|
-    assert yours =~ "`priv/static/privacy.<lang>.html`"
-    assert yours =~ "`priv/static/terms.<lang>.html`"
-    assert Enum.any?(showing, &(&1 =~ legal)), "the checker sees a translated legal page"
-
-    for f <- showing,
-        not (f =~ generated),
-        not (f =~ legal),
-        do: assert(yours =~ "`#{f}`", "#{f} shows the name but 'Make it yours' doesn't list it")
-  end
-
-  # the rename order (gettext practice: change a message inside the .po
-  # files BEFORE merging, or it comes back as a new, blank message)
-  test "'Make it yours': rename in the translations first, then extract, then build" do
-    [_, yours] = String.split(doc("SELF_HOSTING.md"), "## Make it yours", parts: 2)
-    {po, _} = :binary.match(yours, "**then** in every\n  `default.po`")
-    {extract, _} = :binary.match(yours, "`mix hoodride.i18n.extract`")
-    {build, _} = :binary.match(yours, "`mix hoodride.i18n.build`")
-    assert po < extract and extract < build
+    assert showing -- defaults == [],
+           "shows the name outside Hoodride.Brand: #{inspect(showing -- defaults)}"
   end
 
   # the load and stress scripts live in test_load/, beside test_js/ and

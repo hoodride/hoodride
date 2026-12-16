@@ -8,7 +8,11 @@
   # Config.CSRF reviewed: no server-rendered forms exist; session cookie is
   # SameSite=Lax (cross-site POSTs carry no cookie), and the OAuth flow is
   # protected against login-CSRF with a session-bound `state` parameter.
-  ignore: ["Config.CSRF"],
+  # Config.Headers reviewed (2026-12-15, the admin panel's :admin_page
+  # pipeline): the Endpoint's security_headers puts x-frame-options DENY,
+  # nosniff, referrer-policy and the CSP on EVERY response — stricter than
+  # put_secure_browser_headers' SAMEORIGIN, which would only weaken it.
+  ignore: ["Config.CSRF", "Config.Headers"],
   # skip: true honours `# sobelow_skip ["Type"]` above a function. The 18
   # marked 2026-10-29 were each reviewed: fixed text replies, our own files
   # by constant names, photo names random or matching Avatars.valid_name?.

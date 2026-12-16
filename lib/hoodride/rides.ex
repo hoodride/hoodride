@@ -57,6 +57,17 @@ defmodule Hoodride.Rides do
                trip: Hoodride.Rides.Hidden.wrap(trip)
              }),
            :ok <- begin(pid) do
+        # (the admin's daily number — Hoodride.Stats; never holds a ride up:
+        # its own process — a write waiting on a busy database held the
+        # driver's Accept answer up to 5 s: round 8)
+        # (a bare process: nothing it needs can be down — a supervisor
+        # gone made the start itself crash: round 8)
+        # (tests: counted in place — a count left running landed in the
+        # next test's empty table: round 9)
+        if Application.get_env(:hoodride, :count_ride_inline, false),
+          do: Hoodride.Stats.count_ride(),
+          else: spawn_count(Application.get_env(:hoodride, :stats_write))
+
         {:ok, id}
       else
         error ->
@@ -75,6 +86,12 @@ defmodule Hoodride.Rides do
       {:error, :busy}
     end
   end
+
+  # (the count's way of writing read HERE, before the spawn — read in the
+  # spawned process, a test's stand-in could be gone by then and the real
+  # write land in the next test: round 10)
+  defp spawn_count(nil), do: spawn(fn -> Hoodride.Stats.count_ride() end)
+  defp spawn_count(write), do: spawn(fn -> Hoodride.Stats.count_ride(write) end)
 
   @doc """
   A start abandoned — its caller (the accepting driver's connection) gone
@@ -714,6 +731,9 @@ defmodule Hoodride.Rides.Ride do
   # both apps sit on a dead ride.
   def terminate(reason, state) do
     free_seats(state)
+    # approvals turned on during the ride: its people checked now
+    # (Hoodride.Approvals — never mid-ride; review round 1)
+    Hoodride.Approvals.after_ride(state.rider, state.driver)
 
     unless reason == :normal or reason == :shutdown or match?({:shutdown, _}, reason) do
       broadcast(state.id, "ended", %{by: nil, reason: "error"})

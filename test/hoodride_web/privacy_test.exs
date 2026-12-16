@@ -53,7 +53,9 @@ defmodule HoodrideWeb.PrivacyTest do
     test "journald keeps 14 days, in daily files, installed by setup.sh" do
       conf = File.read!("deploy/journald-hoodride.conf")
       assert conf =~ ~r/^\[Journal\]/m
-      assert conf =~ ~r/^MaxRetentionSec=14day$/m
+      # (13: a whole daily file goes once its newest entry is that old — its
+      # oldest at most 14 days; round 20)
+      assert conf =~ ~r/^MaxRetentionSec=13day$/m
       assert conf =~ ~r/^MaxFileSec=1day$/m
       setup = File.read!("deploy/setup.sh")
       assert setup =~ "/etc/systemd/journald.conf.d/hoodride.conf"
@@ -126,6 +128,26 @@ defmodule HoodrideWeb.PrivacyTest do
                  "Your phone number, your trips and your saved places",
                  "Only on your device, until you sign out." <> _
                ],
+               # (2026-12-11, admin batch 2: reports, bans, appeals,
+               # approvals and the admins' log — each with its limit:
+               # Hoodride.Reports.prune, Moderation.prune_appeals,
+               # Admin.prune_actions, daily — Hoodride.TokenPrune)
+               ["Reports", "Until an admin deals with them, then 90 days"],
+               # (owner, 2026-12-12: an admin can turn someone's reporting
+               # off — kept on the account until it's turned back on)
+               [
+                 "Reporting turned off by an admin",
+                 "Until an admin turns it back on, or the account is deleted"
+               ],
+               [
+                 "A ban (its reason, when, and which admin)",
+                 "Until it's lifted or the account is deleted." <> _
+               ],
+               ["Appeals", "Until an admin decides, then 30 days"],
+               ["Your approval" <> _, "Until you delete your account"],
+               # (kept its year whoever it names deletes their account:
+               # review round 1 — the page says so)
+               ["The admins' activity log", "1 year, even if the account is deleted"],
                ["Error logs", "14 days"]
              ] = rows
 
@@ -172,8 +194,9 @@ defmodule HoodrideWeb.PrivacyTest do
 
     test "the effective date is the date of the last change", %{conn: conn} do
       html = conn |> get("/privacy") |> html_response(200)
-      # (deploy day of the ride-requests + sign-in release: owner, 2026-12-07)
-      assert html =~ "Effective December 7, 2026"
+      # (deploy day of the ride-requests + sign-in release: owner, 2026-12-07;
+      # 2026-12-11: reports, bans, appeals, approvals — admin batch 2)
+      assert html =~ "Effective December 11, 2026"
     end
 
     # your phone number and Trips (owner, 2026-12-03): optional, on your
@@ -441,5 +464,17 @@ defmodule HoodrideWeb.PrivacyTest do
       [account] = Regex.run(~r/<p class="drawer-account[^"]*">.*?<\/p>/s, drawer)
       assert account =~ ~s(id="btn-delete") and account =~ ~s(id="btn-logout")
     end
+  end
+
+  # (owner, 2026-12-12) reports: whether each side was riding or driving is
+  # noted; admins see every report, one about an admin included; an admin
+  # can turn reporting off for an account and back on — said as it is
+  test "reports, as they work: roles noted, admins see every report, reporting can be turned off" do
+    body = File.read!("priv/static/privacy.html")
+    [_, li] = Regex.run(~r{<li><strong>Reports\.</strong>(.*?)</li>}s, body)
+    assert li =~ "whether each of you was riding or driving"
+    assert li =~ "never told who reported them, unless they're an admin"
+    assert li =~ "An admin can turn off reporting for an account"
+    assert body =~ "They also see whether an admin turned off your reporting."
   end
 end

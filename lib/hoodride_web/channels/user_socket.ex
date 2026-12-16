@@ -79,6 +79,9 @@ defmodule HoodrideWeb.UserSocket do
       # the database couldn't say (SessionTokens): refused for now, not
       # counted as a failure — the app tries again with its usual wait
       :unavailable -> :error
+      # a pass from before the approvals check changed (HoodrideWeb.Auth.
+      # token_user/1): refused, not counted — the app fetches a new one
+      :stale -> :error
       user -> authorize(socket, user, params)
     end
   end
@@ -130,11 +133,56 @@ defmodule HoodrideWeb.UserSocket do
 
   defp user_of(params, connect_info) do
     case connect_info do
-      %{auth_token: token} when is_binary(token) -> Auth.token_user(token)
-      _ when is_map_key(params, "token") -> Auth.token_user(params["token"])
-      %{session: session} when is_map(session) -> Auth.session_user(session)
-      _ -> nil
+      %{auth_token: token} when is_binary(token) ->
+        Auth.token_user(token)
+
+      _ when is_map_key(params, "token") ->
+        Auth.token_user(params["token"])
+
+      # (a banned session, or one told to wait for approval while
+      # Everyone stands: no connection this way either — the pass route
+      # checks it at /api/socket_token. Review round 2)
+      %{session: session} when is_map(session) ->
+        if gated?(session), do: nil, else: session |> Auth.session_user() |> may_connect(session)
+
+      _ ->
+        nil
     end
+  end
+
+  # Everyone, and this session not checked approved for this generation of
+  # checks: the account read, as the pass route does (/api/socket_token) —
+  # approved, an admin, or in a ride connects; a session never marked
+  # waiting (an admin's, then removed) came in unchecked: review round 14
+  defp may_connect(nil, _session), do: nil
+  # (the database not answering: as before — connect/3 refuses quietly; round 15)
+  defp may_connect(:unavailable, _session), do: :unavailable
+
+  defp may_connect(user, session) do
+    epoch_ok = Map.get(session, "approval_ok") || Map.get(session, :approval_ok)
+
+    if Hoodride.Approvals.mode() != "everyone" or epoch_ok == Hoodride.Approvals.epoch() or
+         approved_now?(user.id),
+       do: user,
+       else: nil
+  end
+
+  defp approved_now?(id) do
+    case Hoodride.Accounts.get_user(id) do
+      nil -> false
+      acct -> Hoodride.Approvals.approved?(acct) or Hoodride.Rides.ride_id_of_user(id) != nil
+    end
+  rescue
+    # (the database not answering: refused — the app tries again)
+    e -> if Hoodride.Repo.down?(e), do: false, else: reraise(e, __STACKTRACE__)
+  end
+
+  # sobelow_skip ["DOS.StringToAtom"]
+  defp gated?(session) do
+    mark = &(Map.get(session, &1) || Map.get(session, String.to_atom(&1)))
+
+    mark.("banned") == true or
+      (mark.("approval_pending") == true and Hoodride.Approvals.mode() == "everyone")
   end
 
   defp authorize(socket, user, params) do

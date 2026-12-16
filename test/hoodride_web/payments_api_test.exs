@@ -182,6 +182,34 @@ defmodule HoodrideWeb.PaymentsApiTest do
       assert_reply ref, :error, %{reason: "no_car"}
     end
 
+    # (admin batch 2 — Hoodride.Approvals) with "Drivers only" on: refused
+    # until an admin approves, never on the map; approved, it counts
+    test "approvals on: not approved — refused, never on the map; approved, it counts" do
+      d = user("pay-appr")
+      Hoodride.TestHelpers.give_car(d.id)
+      :ok = Hoodride.Approvals.set_mode("drivers", "google:a")
+      on_exit(fn -> Hoodride.Repo.delete_all("settings") && Hoodride.Admin.forget_settings() end)
+      chan = join!(d)
+
+      ref = Phoenix.ChannelTest.push(chan, "driver_update", %{"spot" => "892a1072c67ffff"})
+      # (where driving stands too — the app said "Apply" to someone turned
+      # down: review round 2)
+      assert_reply ref, :error, %{reason: "not_approved", drive: %{status: "none", reason: nil}}
+      assert Geo.driver_cell(d.id) == nil
+      :ok = Hoodride.Approvals.reject(d.id, "Not from our area", "google:a")
+      ref = Phoenix.ChannelTest.push(chan, "driver_update", %{"spot" => "892a1072c67ffff"})
+
+      assert_reply ref, :error, %{
+        reason: "not_approved",
+        drive: %{status: "rejected", reason: "Not from our area"}
+      }
+
+      :ok = Hoodride.Approvals.approve(d.id, "google:a")
+      ref = Phoenix.ChannelTest.push(chan, "driver_update", %{"spot" => "892a1072c67ffff"})
+      assert_reply ref, :ok
+      assert Geo.driver_cell(d.id) != nil
+    end
+
     test "Accounts.ready_to_drive?/1" do
       d = user("pay-ready")
       assert Accounts.ready_to_drive?(d.id) == :no_car
@@ -196,7 +224,7 @@ defmodule HoodrideWeb.PaymentsApiTest do
     html = File.read!("priv/static/privacy.html")
     assert html =~ "and the ways you take payment, as you set them in the app"
     assert html =~ "your car and the ways you take payment if you drive"
-    assert html =~ "Hood Ride doesn't handle payments or ask for payment details"
+    assert html =~ "{brand} doesn't handle payments or ask for payment details"
   end
 
   describe "who sees them: where the car goes, riders only" do

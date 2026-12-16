@@ -29,6 +29,18 @@ msgstr "Hyväksytään kyyti: {name}…"
 msgid "Accepting…"
 msgstr "Hyväksytään…"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Accounts"
+msgstr "Tilit"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Accounts that would need approval now: {n}"
+msgstr "Tilit, jotka tarvitsisivat nyt hyväksynnän: {n}"
+
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex
+msgid "Activity"
+msgstr "Toiminta"
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Add"
 msgstr "Lisää"
@@ -69,13 +81,37 @@ msgstr "Osoite (valinnainen)"
 msgid "Address: too long — at most {n}"
 msgstr "Osoite: liian pitkä — enintään {n}"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/admin_page.ex
 msgid "Admin"
 msgstr "Ylläpito"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Admin since {date}"
+msgstr "Ylläpitäjä {date} alkaen"
+
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex
+msgid "Admins"
+msgstr "Ylläpitäjät"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Admins can't be banned — remove them as admin first."
+msgstr "Ylläpitäjälle ei voi antaa käyttökieltoa – poista hänet ensin ylläpitäjistä."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Allow reports again"
+msgstr "Salli ilmoitukset taas"
 
 #: priv/static/app.js
 msgid "Already added"
 msgstr "Jo lisätty"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Already banned — their ban stays as it is."
+msgstr "Jo käyttökiellossa — kielto pysyy ennallaan."
+
+#: priv/static/app.js
+msgid "Also block {name}"
+msgstr "Estä myös {name}"
 
 #: priv/static/index.html
 msgid "Amount (optional)"
@@ -94,12 +130,80 @@ msgid "Amounts in ride requests and Trips are shown in it."
 msgstr "Kyytipyyntöjen ja Matkojen summat näytetään siinä."
 
 #: priv/static/app.js
+msgid "An admin sees your name and photo, and approves or turns it down."
+msgstr "Ylläpitäjä näkee nimesi ja kuvasi ja hyväksyy tai hylkää."
+
+#: priv/static/app.js
+msgid "An admin will look at your account. This screen updates by itself."
+msgstr "Ylläpitäjä katsoo tilisi. Tämä näkymä päivittyy itsestään."
+
+#: priv/static/index.html
+msgid "Appeal"
+msgstr "Valita"
+
+#: priv/static/app.js
+msgid "Appeal sent — waiting for review."
+msgstr "Valitus lähetetty – odottaa käsittelyä."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Appeal: ban kept"
+msgstr "Valitus: käyttökielto pysyy"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Appeal: ban lifted"
+msgstr "Valitus: käyttökielto poistettu"
+
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Appeals"
+msgstr "Valitukset"
+
+#: priv/static/index.html
+msgid "Apply to be a driver"
+msgstr "Hae kuljettajaksi"
+
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Approvals"
+msgstr "Hyväksynnät"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Approvals are off — turn them on at Home."
+msgstr "Hyväksynnät ovat pois päältä – ota ne käyttöön Etusivulla."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Approvals set"
+msgstr "Hyväksynnät muutettu"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Approve"
+msgstr "Hyväksy"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Approved"
+msgstr "Hyväksytty"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Approved."
+msgstr "Hyväksytty."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Apps keep old previews for a while: Facebook for days, X up to a week. Links shared before a change keep the old one."
+msgstr "Sovellukset säilyttävät vanhoja esikatseluja jonkin aikaa: Facebook päiviä, X jopa viikon. Ennen muutosta jaetut linkit pitävät vanhan."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Ask Facebook to look again"
+msgstr "Pyydä Facebookia lukemaan uudelleen"
+
+#: priv/static/app.js
 msgid "Ask {name} for a ride"
 msgstr "Pyydä kyytiä henkilöltä {name}"
 
 #: priv/static/app.js
 msgid "Asked the first time you navigate"
 msgstr "Kysytään, kun navigoit ensimmäisen kerran"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Asked {date}"
+msgstr "Pyysi {date}"
 
 #: priv/static/app.js
 msgid "At least {min} characters"
@@ -109,9 +213,41 @@ msgstr "Vähintään {min} merkkiä"
 msgid "Back"
 msgstr "Takaisin"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Back to the default"
+msgstr "Palauta oletus"
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Back to the request"
 msgstr "Takaisin pyyntöön"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Ban"
+msgstr "Anna käyttökielto"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Ban kept."
+msgstr "Käyttökielto pysyy."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Ban lifted"
+msgstr "Käyttökielto poistettu"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Ban lifted."
+msgstr "Käyttökielto poistettu."
+
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Banned"
+msgstr "Käyttökielto"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Banned {date}"
+msgstr "Käyttökielto {date}"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Banned."
+msgstr "Käyttökielto annettu."
 
 #: priv/static/index.html
 msgid "Before you start"
@@ -178,16 +314,20 @@ msgid "By continuing, you agree to our {terms} and {privacy}."
 msgstr "Jatkamalla hyväksyt seuraavat: {terms} ja {privacy}."
 
 #: priv/static/app.js
-msgid "Can't reach Hood Ride — retrying…"
-msgstr "Hood Rideen ei saada yhteyttä. Yritetään uudelleen…"
+msgid "Can't reach {brand} — retrying…"
+msgstr "{brand}en ei saada yhteyttä. Yritetään uudelleen…"
 
 #: priv/static/app.js
-msgid "Can't reach Hood Ride — try again"
-msgstr "Hood Rideen ei saada yhteyttä. Yritä uudelleen"
+msgid "Can't reach {brand} — try again"
+msgstr "{brand}en ei saada yhteyttä. Yritä uudelleen"
 
 #: priv/static/app.js
 msgid "Can't remove it on this phone"
 msgstr "Tätä ei voi poistaa tästä puhelimesta"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Can't report"
+msgstr "Ei voi ilmoittaa"
 
 #: priv/static/app.js
 msgid "Can't save changes on this phone"
@@ -285,13 +425,25 @@ msgstr "Sulje"
 msgid "Close settings"
 msgstr "Sulje asetukset"
 
-#: priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/index.html
 msgid "Color"
 msgstr "Väri"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Community links"
+msgstr "Yhteisön linkit"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Confirm it's you with Google to open the admin panel."
 msgstr "Vahvista Googlella, että se olet sinä, avataksesi ylläpitäjän paneelin."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Confirm it's you with Google, then tap Remove again."
+msgstr "Vahvista Googlella, että se olet sinä, ja napauta sitten Poista uudelleen."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Confirmed — tap Remove again."
+msgstr "Vahvistettu – napauta Poista uudelleen."
 
 #: priv/static/index.html
 msgid "Connecting…"
@@ -301,11 +453,15 @@ msgstr "Yhdistetään…"
 msgid "Connection problem — retrying"
 msgstr "Yhteysongelma. Yritetään uudelleen"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Contact email"
+msgstr "Yhteydenottosähköposti"
+
 #: priv/static/index.html
 msgid "Continue with Facebook"
 msgstr "Jatka Facebookilla"
 
-#: priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/index.html
 msgid "Continue with Google"
 msgstr "Jatka Googlella"
 
@@ -353,10 +509,6 @@ msgstr "Tilin poistaminen epäonnistui. Sinut on kirjattu ulos – kirjaudu uude
 msgid "Couldn't end the chat — try again"
 msgstr "Chatin lopettaminen ei onnistunut. Yritä uudelleen"
 
-#: lib/hoodride_web/controllers/page_controller.ex
-msgid "Couldn't load Hood Ride — check your connection"
-msgstr "Hood Ridea ei voitu ladata. Tarkista yhteytesi"
-
 #: priv/static/app.js
 msgid "Couldn't load messages — try again"
 msgstr "Viestejä ei voitu ladata. Yritä uudelleen."
@@ -365,21 +517,29 @@ msgstr "Viestejä ei voitu ladata. Yritä uudelleen."
 msgid "Couldn't load older chats — tap to try again"
 msgstr "Vanhempien chattien lataaminen ei onnistunut. Yritä uudelleen napauttamalla"
 
+#: lib/hoodride_web/admin_page.ex
+msgid "Couldn't load this page right now — try again in a moment."
+msgstr "Sivun lataaminen ei onnistu juuri nyt. Yritä hetken päästä uudelleen."
+
+#: lib/hoodride_web/controllers/page_controller.ex
+msgid "Couldn't load {brand} — check your connection"
+msgstr "{brand}a ei voitu ladata. Tarkista yhteytesi"
+
 #: priv/static/app.js
 msgid "Couldn't load — tap to try again"
 msgstr "Lataaminen ei onnistunut. Yritä uudelleen napauttamalla"
 
 #: priv/static/app.js
-msgid "Couldn't reach Hood Ride — check your connection and try again."
-msgstr "Hood Rideen ei saatu yhteyttä. Tarkista yhteytesi ja yritä uudelleen."
-
-#: priv/static/app.js
-msgid "Couldn't reach Hood Ride — try again"
-msgstr "Hood Rideen ei saatu yhteyttä. Yritä uudelleen"
-
-#: priv/static/app.js
 msgid "Couldn't reach the server — try again"
 msgstr "Palvelimeen ei saatu yhteyttä. Yritä uudelleen"
+
+#: priv/static/app.js
+msgid "Couldn't reach {brand} — check your connection and try again."
+msgstr "{brand}en ei saatu yhteyttä. Tarkista yhteytesi ja yritä uudelleen."
+
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
+msgid "Couldn't reach {brand} — try again"
+msgstr "{brand}en ei saatu yhteyttä. Yritä uudelleen"
 
 #: priv/static/googlerefresh.js
 msgid "Couldn't refresh automatically — tap your profile picture at the top left, then Change, then Refresh from Google"
@@ -393,17 +553,21 @@ msgstr "Päivittäminen ei onnistu juuri nyt. Yritä myöhemmin uudelleen"
 msgid "Couldn't save it on this phone"
 msgstr "Tallennus tähän puhelimeen ei onnistunut"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/app.js
 msgid "Couldn't save right now — try again in a moment."
 msgstr "Tallentaminen ei onnistu juuri nyt. Yritä hetken päästä uudelleen."
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't save that — try again"
 msgstr "Tallentaminen epäonnistui. Yritä uudelleen"
 
 #: priv/static/app.js
 msgid "Couldn't send the request"
 msgstr "Pyynnön lähettäminen epäonnistui"
+
+#: priv/static/app.js
+msgid "Couldn't send — try again"
+msgstr "Lähettäminen ei onnistunut – yritä uudelleen"
 
 #: priv/static/app.js
 msgid "Couldn't sign in — try again"
@@ -416,6 +580,14 @@ msgstr "Uloskirjautuminen epäonnistui. Yritä uudelleen"
 #: priv/static/app.js
 msgid "Couldn't unblock — try again"
 msgstr "Eston poistaminen ei onnistunut. Yritä uudelleen"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Couldn't use that picture — try another."
+msgstr "Kuvaa ei voitu käyttää – kokeile toista."
+
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Couldn't use that text — check it and save again."
+msgstr "Tekstiä ei voitu käyttää – tarkista se ja tallenna uudelleen."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Currency"
@@ -454,6 +626,22 @@ msgstr "Määränpää"
 msgid "Destination: too long — at most {n}"
 msgstr "Määränpää: liian pitkä — enintään {n}"
 
+#: priv/static/index.html
+msgid "Details (optional)"
+msgstr "Lisätiedot (vapaaehtoinen)"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Dismiss"
+msgstr "Hylkää"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Dismissed."
+msgstr "Hylätty."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Don't name who reported them."
+msgstr "Älä kerro, kuka ilmoitti."
+
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Download"
 msgstr "Lataa"
@@ -473,6 +661,18 @@ msgstr "Kuljettaja"
 #: priv/static/app.js
 msgid "Driver can't take this one — try another"
 msgstr "Kuljettaja ei voi ottaa tätä kyytiä. Kokeile toista"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Drivers online now"
+msgstr "Kuljettajia verkossa nyt"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Drivers only"
+msgstr "Vain kuljettajat"
+
+#: priv/static/app.js
+msgid "Driving needs an admin's approval"
+msgstr "Ajaminen vaatii ylläpitäjän hyväksynnän"
 
 #: priv/static/app.js
 msgid "Edit"
@@ -497,6 +697,14 @@ msgstr "Lopeta ensin kyytisi."
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Error log"
 msgstr "Virheloki"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Everyone"
+msgstr "Kaikki"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
+msgid "Fake profile"
+msgstr "Väärennetty profiili"
 
 #: priv/static/app.js
 msgid "Finish your current ride first"
@@ -527,8 +735,8 @@ msgid "Give this driver a minute before asking again"
 msgstr "Anna kuljettajalle hetki aikaa ennen kuin pyydät uudelleen"
 
 #: priv/static/notfound.html
-msgid "Go to Hood Ride"
-msgstr "Siirry Hood Rideen"
+msgid "Go to {brand}"
+msgstr "Siirry {brand}en"
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -568,25 +776,13 @@ msgctxt "car color, describing a car"
 msgid "Green"
 msgstr "vihreä"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
+msgid "Harassment"
+msgstr "Häirintä"
+
+#: lib/hoodride_web/admin_page.ex, priv/static/app.js
 msgid "Home"
 msgstr "Koti"
-
-#: priv/static/app.js
-msgid "Hood Ride is busy — trying again…"
-msgstr "Hood Ride on ruuhkautunut. Yritetään uudelleen…"
-
-#: priv/static/index.html
-msgid "Hood Ride on Discord"
-msgstr "Hood Ride Discordissa"
-
-#: priv/static/app.js
-msgid "Hood Ride was opened on another device"
-msgstr "Hood Ride avattiin toisella laitteella"
-
-#: priv/static/index.html
-msgid "Hood Ride works on your phone"
-msgstr "Hood Ride toimii puhelimessasi"
 
 #: priv/static/app.js
 msgid "How riders can pay"
@@ -600,13 +796,25 @@ msgstr "Hyväksyn"
 msgid "I'm here"
 msgstr "Olen täällä"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "In a ride now — banning ends it."
+msgstr "Kyydissä juuri nyt – käyttökielto päättää kyydin."
+
 #: priv/static/app.js
 msgid "In the demo: on this page only"
 msgstr "Esittelyssä: vain tällä sivulla"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Joined {date}"
+msgstr "Liittynyt {date}"
+
 #: priv/static/app.js
 msgid "Just the name — share links, handles and numbers in chat"
 msgstr "Vain nimi – jaa linkit, käyttäjänimet ja numerot chatissa"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Keep ban"
+msgstr "Pidä käyttökielto"
 
 #: priv/static/app.js, priv/static/index.html
 msgid "Kept on this phone until you sign out"
@@ -624,6 +832,22 @@ msgstr "Pesula 3. kadulla"
 msgid "Leave demo"
 msgstr "Poistu demosta"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Legal pages"
+msgstr "Lakisivut"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Lift ban"
+msgstr "Poista käyttökielto"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Link preview line"
+msgstr "Linkin esikatselun teksti"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Link preview picture (cut to {w} × {h})"
+msgstr "Linkin esikatselun kuva (rajattu kokoon {w} × {h})"
+
 #: priv/static/app.js
 msgid "Loading older chats…"
 msgstr "Ladataan vanhempia chatteja…"
@@ -631,6 +855,18 @@ msgstr "Ladataan vanhempia chatteja…"
 #: priv/static/app.js
 msgid "Loading…"
 msgstr "Ladataan…"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Logo (a square picture works best)"
+msgstr "Logo (mieluiten neliön muotoinen kuva)"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Look"
+msgstr "Ulkoasu"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Made admin"
+msgstr "Lisätty ylläpitäjiin"
 
 #: priv/static/index.html
 msgid "Make"
@@ -696,7 +932,7 @@ msgstr "Malli"
 msgid "My phone number"
 msgstr "Puhelinnumeroni"
 
-#: priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/index.html
 msgid "Name"
 msgstr "Nimi"
 
@@ -728,9 +964,25 @@ msgstr "Ei koskaan näy kortillasi. Säilytetään tässä puhelimessa, kunnes k
 msgid "New messages"
 msgstr "Uudet viestit"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "No account"
+msgstr "Ei tiliä"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "No appeals waiting."
+msgstr "Ei odottavia valituksia."
+
 #: priv/static/index.html
 msgid "No languages found"
 msgstr "Kieliä ei löytynyt"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "No one by that name."
+msgstr "Ei ketään sillä nimellä."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "No one is waiting."
+msgstr "Kukaan ei odota."
 
 #: priv/static/app.js
 msgid "No phone number"
@@ -739,6 +991,10 @@ msgstr "Ei puhelinnumeroa"
 #: priv/static/app.js
 msgid "No places yet"
 msgstr "Ei vielä paikkoja"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "No reports waiting."
+msgstr "Ei odottavia ilmoituksia."
 
 #: priv/static/app.js
 msgid "No ride requests waiting"
@@ -753,12 +1009,28 @@ msgid "None yet"
 msgstr "Ei vielä"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Not a color — pick one."
+msgstr "Ei väri – valitse yksi."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Not a currency code — pick one from the list."
 msgstr "Ei valuuttakoodi — valitse yksi listasta."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Not a name we can use — at most {n} characters, without < > & ` { }, quote marks or backslashes."
+msgstr "Tätä nimeä ei voi käyttää – enintään {n} merkkiä, ilman merkkejä < > & ` { }, lainausmerkkejä tai kenoviivoja."
 
 #: priv/static/app.js
 msgid "Not added"
 msgstr "Ei lisätty"
+
+#: priv/static/app.js
+msgid "Not approved"
+msgstr "Ei hyväksytty"
+
+#: priv/static/app.js
+msgid "Not approved to drive"
+msgstr "Ei hyväksytty kuljettajaksi"
 
 #: priv/static/app.js
 msgid "Not available"
@@ -771,6 +1043,18 @@ msgstr "Huomautus (valinnainen)"
 #: priv/static/app.js
 msgid "Note: too long — at most {n}"
 msgstr "Huomautus: liian pitkä — enintään {n}"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Nothing yet."
+msgstr "Ei vielä mitään."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Off — no approval needed"
+msgstr "Pois – hyväksyntää ei tarvita"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "One of these isn't right — check it and save again."
+msgstr "Jokin näistä ei ole oikein – tarkista ja tallenna uudelleen."
 
 #: priv/static/index.html
 msgid "Open directions in"
@@ -804,12 +1088,20 @@ msgid "Page not found"
 msgstr "Sivua ei löytynyt"
 
 #: priv/static/notfound.html
-msgid "Page not found — Hood Ride"
-msgstr "Sivua ei löytynyt — Hood Ride"
+msgid "Page not found — {brand}"
+msgstr "Sivua ei löytynyt — {brand}"
 
 #: priv/static/app.js, priv/static/index.html
 msgid "Payment I accept"
 msgstr "Hyväksymäni maksutavat"
+
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "People"
+msgstr "Ihmiset"
+
+#: priv/static/app.js
+msgid "Pick a reason"
+msgstr "Valitse syy"
 
 #: priv/static/app.js
 msgid "Picking up {name} · tap 🧭 to navigate"
@@ -849,9 +1141,21 @@ msgctxt "car color, describing a car"
 msgid "Purple"
 msgstr "violetti"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
+msgid "Reason"
+msgstr "Syy"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reason (optional) — they'll see it"
+msgstr "Syy (vapaaehtoinen) – henkilö näkee sen"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reason — they'll see it"
+msgstr "Syy – henkilö näkee sen"
+
 #: priv/static/app.js
-msgid "Reconnecting to Hood Ride…"
-msgstr "Yhdistetään uudelleen Hood Rideen…"
+msgid "Reconnecting to {brand}…"
+msgstr "Yhdistetään uudelleen {brand}en…"
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -863,13 +1167,33 @@ msgctxt "car color, describing a car"
 msgid "Red"
 msgstr "punainen"
 
+#: lib/hoodride_web/admin_lists.ex, lib/hoodride_web/controllers/admin_controller.ex
+msgid "Refresh"
+msgstr "Päivitä"
+
 #: priv/static/index.html
 msgid "Refresh from Google"
 msgstr "Päivitä Googlesta"
 
-#: priv/static/index.html
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reject"
+msgstr "Hylkää"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Rejected"
+msgstr "Hylätty"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Rejected."
+msgstr "Hylätty."
+
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/index.html
 msgid "Remove"
 msgstr "Poista"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Remove as admin"
+msgstr "Poista ylläpitäjistä"
 
 #: priv/static/index.html
 msgid "Remove my number"
@@ -879,9 +1203,63 @@ msgstr "Poista numeroni"
 msgid "Remove the pin"
 msgstr "Poista merkki"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Removed as admin"
+msgstr "Poistettu ylläpitäjistä"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Removed."
+msgstr "Poistettu."
+
 #: priv/static/index.html
 msgid "Removing it later stops it being sent on new rides; people you've already ridden with keep it."
 msgstr "Jos poistat sen myöhemmin, sitä ei enää lähetetä uusilla kyydeillä; ne, joiden kanssa olet jo matkustanut, säilyttävät sen."
+
+#: priv/static/index.html
+msgid "Report"
+msgstr "Ilmoita"
+
+#: priv/static/app.js
+msgid "Report sent."
+msgstr "Ilmoitus lähetetty."
+
+#: priv/static/app.js
+msgid "Report {name}"
+msgstr "Ilmoita {name}"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reported by {count} person"
+msgid_plural "Reported by {count} people"
+msgstr[0] "Ilmoittanut {count} henkilö"
+msgstr[1] "Ilmoittaneita {count} henkilöä"
+
+#: priv/static/app.js
+msgid "Reporting is turned off for your account"
+msgstr "Ilmoittaminen on poistettu käytöstä tililtäsi"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Reporting turned back on"
+msgstr "Ilmoittaminen otettu taas käyttöön"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reporting turned back on."
+msgstr "Ilmoittaminen otettu taas käyttöön."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Reporting turned off"
+msgstr "Ilmoittaminen poistettu käytöstä"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reporting turned off."
+msgstr "Ilmoittaminen poistettu käytöstä."
+
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reports"
+msgstr "Ilmoitukset"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Reports dismissed"
+msgstr "Ilmoitukset hylätty"
 
 #: priv/static/app.js
 msgid "Request cancelled"
@@ -923,6 +1301,10 @@ msgstr "Kyyti päättyi"
 msgid "Ride requests"
 msgstr "Kyytipyynnöt"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Ride requests waiting"
+msgstr "Odottavat kyytipyynnöt"
+
 #: priv/static/app.js
 msgid "Ride with {name}"
 msgstr "Kyyti: {name}"
@@ -955,9 +1337,25 @@ msgstr "Matkustajat, jotka unohtavat jotain autoosi, voivat soittaa sinulle. Se 
 msgid "Rides from your neighborhood"
 msgstr "Kyytejä naapureilta"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Rides in the last 7 days"
+msgstr "Kyydit viimeisten 7 päivän aikana"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Rides today"
+msgstr "Kyydit tänään"
+
 #: priv/static/app.js
 msgid "Riverside Mall"
 msgstr "Jokirannan ostoskeskus"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Roughly how a shared link looks"
+msgstr "Suunnilleen tältä jaettu linkki näyttää"
+
+#: lib/hoodride/legal.ex
+msgid "Run by: {operator} ({country})."
+msgstr "Ylläpitää: {operator} ({country})."
 
 #: priv/static/sendfilter.js
 msgid "Safari Websites (or your browser's name, if you don't use Safari)"
@@ -983,13 +1381,21 @@ msgstr "Tallennetut paikat"
 msgid "Saved."
 msgstr "Tallennettu."
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
+msgid "Scam or spam"
+msgstr "Huijaus tai roskaposti"
+
 #: priv/static/index.html
 msgid "Scan this with your phone's camera to open it."
 msgstr "Avaa se skannaamalla tämä puhelimesi kameralla."
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Search"
 msgstr "Hae"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Search by name"
+msgstr "Hae nimellä"
 
 #: priv/static/index.html
 msgid "Search languages"
@@ -1000,8 +1406,20 @@ msgid "Send"
 msgstr "Lähetä"
 
 #: priv/static/index.html
+msgid "Send appeal"
+msgstr "Lähetä valitus"
+
+#: priv/static/index.html
+msgid "Send report"
+msgstr "Lähetä ilmoitus"
+
+#: priv/static/index.html
 msgid "Send request"
 msgstr "Lähetä pyyntö"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Server"
+msgstr "Palvelin"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Server dashboard"
@@ -1010,6 +1428,10 @@ msgstr "Palvelimen kojelauta"
 #: priv/static/app.js
 msgid "Set where to pick you up — tap 📍 and pick it on the map"
 msgstr "Kerro, mistä sinut noudetaan — napauta 📍 ja valitse kartalta"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Setting changed"
+msgstr "Asetus muutettu"
 
 #: priv/static/index.html
 msgid "Settings"
@@ -1047,7 +1469,7 @@ msgstr "Kirjaudu Googlella, niin sinusta tulee tämän asennuksen ylläpitäjä.
 msgid "Sign out"
 msgstr "Kirjaudu ulos"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/admin_page.ex
 msgid "Sign out of admin"
 msgstr "Kirjaudu ulos ylläpidosta"
 
@@ -1059,7 +1481,7 @@ msgstr "Kirjaudutaanko ulos kaikilla laitteillasi?"
 msgid "Sign-in didn't work — try again."
 msgstr "Kirjautuminen ei onnistunut — yritä uudelleen."
 
-#: lib/hoodride_web/controllers/auth_controller.ex
+#: lib/hoodride_web/admin_auth.ex, lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/auth_controller.ex
 msgid "Sign-in is busy right now — try again in a moment."
 msgstr "Kirjautuminen on juuri nyt ruuhkautunut. Yritä hetken päästä uudelleen."
 
@@ -1081,6 +1503,10 @@ msgstr "hopeanvärinen"
 msgid "Skip"
 msgstr "Ohita"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
+msgid "Something else"
+msgstr "Jokin muu"
+
 #: priv/static/index.html
 msgid "Source code on GitHub"
 msgstr "Lähdekoodi GitHubissa"
@@ -1088,6 +1514,10 @@ msgstr "Lähdekoodi GitHubissa"
 #: priv/static/app.js
 msgid "Still finding where you are — try again in a moment, or tap 📍 and pick it on the map"
 msgstr "Sijaintiasi etsitään vielä — yritä hetken päästä uudelleen tai napauta 📍 ja valitse paikka kartalta"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Stop their reports"
+msgstr "Pysäytä hänen ilmoituksensa"
 
 #: priv/static/app.js
 msgid "Tap again to end"
@@ -1098,8 +1528,16 @@ msgid "Tap to remove"
 msgstr "Poista napauttamalla"
 
 #: priv/static/index.html
+msgid "Tell us why this decision should be reviewed"
+msgstr "Kerro, miksi tämä päätös pitäisi käsitellä uudelleen"
+
+#: priv/static/index.html
 msgid "Terms"
 msgstr "Käyttöehdot"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "That account is gone."
+msgstr "Sitä tiliä ei ole enää."
 
 #: priv/static/app.js
 msgid "That doesn't look like a phone number"
@@ -1108,6 +1546,14 @@ msgstr "Tuo ei näytä puhelinnumerolta"
 #: priv/static/app.js
 msgid "That driver isn't around anymore"
 msgstr "Kuljettaja ei ole enää lähellä"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "That line is too long."
+msgstr "Teksti on liian pitkä."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "That reason is too long."
+msgstr "Syy on liian pitkä."
 
 #: priv/static/app.js
 msgid "That rider isn't looking anymore"
@@ -1130,6 +1576,30 @@ msgid "The driver sees this before accepting. Put addresses in Pickup and Destin
 msgstr "Kuljettaja näkee tämän ennen hyväksymistä. Kirjoita osoitteet Noutoon ja Määränpäähän."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
+msgid "The last admin can't be removed."
+msgstr "Viimeistä ylläpitäjää ei voi poistaa."
+
+#: lib/hoodride/legal.ex
+msgid "The servers are in: {country}."
+msgstr "Palvelimet sijaitsevat: {country}."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Their appeal"
+msgstr "Hänen valituksensa"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Their country"
+msgstr "Maa"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "These pages are a template. You're responsible for them — check them with a lawyer where you are."
+msgstr "Nämä sivut ovat malli. Olet itse vastuussa niistä – tarkistuta ne oman maasi lakimiehellä."
+
+#: priv/static/index.html
+msgid "This account can't use {brand}"
+msgstr "Tämä tili ei voi käyttää palvelua {brand}"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "This account isn't the admin."
 msgstr "Tämä tili ei ole ylläpitäjä."
 
@@ -1145,9 +1615,25 @@ msgstr "Tämä selain ei pysty näyttämään karttaa. Ota laitteistokiihdytys k
 msgid "This can't be undone. Your account is removed, you're taken off the map, your conversations are closed, and you're signed out on every device. Signing in again later starts a new account."
 msgstr "Tätä ei voi kumota. Tilisi poistetaan, sinut poistetaan kartalta, keskustelusi suljetaan ja sinut kirjataan ulos kaikilla laitteilla. Jos kirjaudut myöhemmin uudelleen, aloitat uudella tilillä."
 
+#: lib/hoodride_web/admin_lists.ex
+msgid "This list has changed."
+msgstr "Tämä luettelo on muuttunut."
+
 #: priv/static/notfound.html
 msgid "This page doesn't exist."
 msgstr "Tätä sivua ei ole olemassa."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "To add an admin, run hoodride-admin-link on the server."
+msgstr "Lisää ylläpitäjä ajamalla hoodride-admin-link palvelimella."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Today (UTC)"
+msgstr "Tänään (UTC)"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Too dark to read on the app — pick a lighter color."
+msgstr "Liian tumma luettavaksi sovelluksessa – valitse vaaleampi väri."
 
 #: priv/static/app.js, priv/static/chatlist.js
 msgid "Too long — shorten your message to send"
@@ -1201,6 +1687,10 @@ msgstr "Poista esto"
 msgid "Unblock {name}?"
 msgstr "Poistetaanko käyttäjän {name} esto?"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
+msgid "Unsafe driving"
+msgstr "Vaarallinen ajotapa"
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Up to 10 places — remove one to add another"
 msgstr "Enintään 10 paikkaa — poista yksi lisätäksesi toisen"
@@ -1209,13 +1699,29 @@ msgstr "Enintään 10 paikkaa — poista yksi lisätäksesi toisen"
 msgid "Update available — tap to reload"
 msgstr "Päivitys saatavilla. Lataa uudelleen napauttamalla"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Updated {time}"
+msgstr "Päivitetty {time}"
+
 #: priv/static/app.js
 msgid "Use here"
 msgstr "Käytä tässä"
 
+#: priv/static/app.js
+msgid "Waiting for approval"
+msgstr "Odottaa hyväksyntää"
+
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Warnings and errors from the last few days, as a text file — to send to whoever fixes the app."
 msgstr "Varoitukset ja virheet viime päiviltä tekstitiedostona — lähetettäväksi sille, joka korjaa sovelluksen."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Website"
+msgstr "Verkkosivusto"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Where the servers are"
+msgstr "Missä palvelimet sijaitsevat"
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -1227,6 +1733,14 @@ msgctxt "car color, describing a car"
 msgid "White"
 msgstr "valkoinen"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Who needs an admin's OK first. Turned on, accounts made before need it too; admins never do."
+msgstr "Kuka tarvitsee ensin ylläpitäjän luvan. Kun tämä on päällä, myös aiemmat tilit tarvitsevat sen; ylläpitäjät eivät koskaan."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Who runs it (a person or a company)"
+msgstr "Kuka sitä ylläpitää (henkilö tai yritys)"
+
 #: priv/static/index.html
 msgid "Without an address, this place can only be a pickup."
 msgstr "Ilman osoitetta tämä paikka voi olla vain noutopaikka."
@@ -1234,6 +1748,10 @@ msgstr "Ilman osoitetta tämä paikka voi olla vain noutopaikka."
 #: priv/static/app.js
 msgid "Work"
 msgstr "Työ"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Write the reason — they'll see it."
+msgstr "Kirjoita syy – henkilö näkee sen."
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -1290,6 +1808,10 @@ msgid "You're no longer online — tap GO ONLINE to drive again"
 msgstr "Et ole enää linjoilla. Napauta LINJOILLE, niin voit ajaa taas"
 
 #: priv/static/app.js
+msgid "You've already reported {name} — an admin will look at it."
+msgstr "Olet jo ilmoittanut käyttäjästä {name} – ylläpitäjä katsoo asian."
+
+#: priv/static/app.js
 msgid "You've arrived · picking up {name}"
 msgstr "Olet perillä · noudetaan: {name}"
 
@@ -1310,6 +1832,10 @@ msgid "You've refreshed a lot — try again in a few minutes"
 msgstr "Olet päivittänyt monta kertaa. Yritä uudelleen muutaman minuutin päästä"
 
 #: priv/static/app.js
+msgid "You've sent too many reports today — try again tomorrow"
+msgstr "Olet lähettänyt tänään liian monta ilmoitusta – yritä huomenna uudelleen"
+
+#: priv/static/app.js
 msgid "You've started a lot of new chats — try again later"
 msgstr "Olet aloittanut monta uutta chatia. Yritä myöhemmin uudelleen"
 
@@ -1317,17 +1843,41 @@ msgstr "Olet aloittanut monta uutta chatia. Yritä myöhemmin uudelleen"
 msgid "You've started too many chats — end one of them first"
 msgstr "Olet aloittanut liian monta chattia. Lopeta ensin yksi niistä"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Your app's name, color and logo, and what a shared link shows."
+msgstr "Sovelluksesi nimi, väri ja logo sekä se, mitä jaettu linkki näyttää."
+
+#: priv/static/app.js
+msgid "Your appeal was reviewed. The decision stands."
+msgstr "Valituksesi on käsitelty. Päätös pysyy."
+
+#: priv/static/app.js
+msgid "Your application is waiting for an admin."
+msgstr "Hakemuksesi odottaa ylläpitäjää."
+
 #: lib/hoodride_web/controllers/page_controller.ex
-msgid "Your browser is too old for Hood Ride — update it to continue"
-msgstr "Selaimesi on liian vanha Hood Ridelle. Päivitä se jatkaaksesi"
+msgid "Your browser is too old for {brand} — update it to continue"
+msgstr "Selaimesi on liian vanha {brand}lle. Päivitä se jatkaaksesi"
 
 #: priv/static/app.js, priv/static/index.html
 msgid "Your car"
 msgstr "Autosi"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Your community's pages, shown under the sign-in buttons and in the app's menu. Leave a box empty to hide it."
+msgstr "Yhteisösi sivut, kirjautumispainikkeiden alla ja sovelluksen valikossa. Jätä kenttä tyhjäksi piilottaaksesi sen."
+
 #: priv/static/app.js
 msgid "Your name and photo come from {provider}"
 msgstr "Nimesi ja kuvasi tulevat palvelusta {provider}"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Your own Privacy Policy page (optional)"
+msgstr "Oma tietosuojaselostesivusi (vapaaehtoinen)"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Your own Terms of Use page (optional)"
+msgstr "Oma käyttöehtosivusi (vapaaehtoinen)"
 
 #: priv/static/rehydrate.js
 msgid "Your ride ended"
@@ -1385,6 +1935,10 @@ msgstr "väri"
 msgid "cool, I'll watch for you"
 msgstr "Hyvä, pidän silmät auki"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "driver"
+msgstr "kuljettaja"
+
 #: priv/static/app.js
 msgid "e.g. {example}"
 msgstr "esim. {example}"
@@ -1434,24 +1988,28 @@ msgid "omw in a sec 🚗"
 msgstr "Lähden ihan kohta 🚗"
 
 #: priv/static/sendfilter.js
-msgid "open the menu › Settings › Sites and downloads › Site permissions › Location › allow Hood Ride"
-msgstr "avaa valikko › Asetukset › Sivustot ja lataukset › Sivuston käyttöoikeudet › Sijainti › salli Hood Ride"
+msgid "open the menu › Settings › Sites and downloads › Site permissions › Location › allow {brand}"
+msgstr "avaa valikko › Asetukset › Sivustot ja lataukset › Sivuston käyttöoikeudet › Sijainti › salli {brand}"
 
 #: priv/static/sendfilter.js
-msgid "open your browser's Settings › Privacy and security › Site settings › Location › allow Hood Ride"
-msgstr "avaa selaimesi Asetukset › Yksityisyys ja turvallisuus › Sivustoasetukset › Sijainti › salli Hood Ride"
+msgid "open your browser's Settings › Privacy and security › Site settings › Location › allow {brand}"
+msgstr "avaa selaimesi Asetukset › Yksityisyys ja turvallisuus › Sivustoasetukset › Sijainti › salli {brand}"
 
 #: priv/static/sendfilter.js
-msgid "open {app} › ⋮ › Settings › Site settings › Location › allow Hood Ride"
-msgstr "avaa {app} › ⋮ › Asetukset › Sivustoasetukset › Sijainti › salli Hood Ride"
+msgid "open {app} › ⋮ › Settings › Site settings › Location › allow {brand}"
+msgstr "avaa {app} › ⋮ › Asetukset › Sivustoasetukset › Sijainti › salli {brand}"
 
 #: priv/static/sendfilter.js
 msgid "open ⋮ › Settings › Site settings › Exceptions › this site › Location › Allowed"
 msgstr "avaa ⋮ › Asetukset › Sivuston asetukset › Poikkeukset › tämä sivusto › Sijainti › Sallittu"
 
 #: priv/static/index.html
-msgid "or go to hoodride.app on your phone"
-msgstr "tai mene puhelimellasi osoitteeseen hoodride.app"
+msgid "or go to {site} on your phone"
+msgstr "tai mene puhelimellasi osoitteeseen {site}"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "rider"
+msgstr "matkustaja"
 
 #: priv/static/sendfilter.js
 msgctxt "why location is needed"
@@ -1525,6 +2083,18 @@ msgstr "Ootko varma? Oon yhä täällä odottamassa 🙏"
 #: priv/static/sendfilter.js
 msgid "your browser"
 msgstr "selaimesi"
+
+#: priv/static/app.js
+msgid "{brand} is busy — trying again…"
+msgstr "{brand} on ruuhkautunut. Yritetään uudelleen…"
+
+#: priv/static/app.js
+msgid "{brand} was opened on another device"
+msgstr "{brand} avattiin toisella laitteella"
+
+#: priv/static/index.html
+msgid "{brand} works on your phone"
+msgstr "{brand} toimii puhelimessasi"
 
 #: priv/static/app.js
 msgid "{car} · your driver"
@@ -1634,6 +2204,10 @@ msgstr "{name} haluaa kyydin"
 msgid "{name}'s gone offline — try another driver"
 msgstr "{name} poistui linjoilta. Kokeile toista kuljettajaa"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "{network}: not a link to that site (https only)."
+msgstr "{network}: ei linkki kyseiselle sivustolle (vain https)."
+
 #: priv/static/distance.js
 msgid "{n} h ago"
 msgstr "{n} t sitten"
@@ -1662,6 +2236,10 @@ msgstr "{n} t"
 msgid "{n}m"
 msgstr "{n} min"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "{reporter} ({reporter_role}) reported {name} ({target_role})"
+msgstr "{reporter} ({reporter_role}) ilmoitti käyttäjästä {name} ({target_role})"
+
 #: priv/static/sendfilter.js
 msgid "{site} — and in your phone's {steps} › Allow, with Use precise location on"
 msgstr "{site}, ja puhelimessasi: {steps} › Salli, ja Käytä tarkkaa sijaintia päällä"
@@ -1671,16 +2249,16 @@ msgid "{status} · Reconnecting…"
 msgstr "{status} · Yhdistetään uudelleen…"
 
 #: priv/static/sendfilter.js
-msgid "{steps} — or, if you chose Approximate for Hood Ride: tap the icon at the left of the web address › Permissions › Reset permissions, then try again and choose Precise"
-msgstr "{steps}. Tai jos valitsit Hood Ridelle Likimääräinen: napauta verkko-osoitteen vasemmalla puolella olevaa kuvaketta › Luvat › Nollaa luvat, yritä sitten uudelleen ja valitse Tarkka"
+msgid "{steps} — or, if you chose Approximate for {brand}: tap the icon at the left of the web address › Permissions › Reset permissions, then try again and choose Precise"
+msgstr "{steps}. Tai jos valitsit {brand}lle Likimääräinen: napauta verkko-osoitteen vasemmalla puolella olevaa kuvaketta › Luvat › Nollaa luvat, yritä sitten uudelleen ja valitse Tarkka"
 
 #: priv/static/sendfilter.js
 msgid "{steps} › Use precise location"
 msgstr "{steps} › Käytä tarkkaa sijaintia"
 
 #: priv/static/sendfilter.js
-msgid "{steps}. Hood Ride reloads when you come back."
-msgstr "{steps}. Hood Ride latautuu uudelleen, kun palaat."
+msgid "{steps}. {brand} reloads when you come back."
+msgstr "{steps}. {brand} latautuu uudelleen, kun palaat."
 
 #: priv/static/app.js
 msgid "⏳ Slow down a sec"
@@ -1774,17 +2352,9 @@ msgstr "📍 Haetaan sijaintiasi…"
 msgid "📍 Finding your location… If your browser asks, allow it"
 msgstr "📍 Haetaan sijaintiasi… Jos selain kysyy, salli se"
 
-#: priv/static/app.js
-msgid "📍 Hood Ride can't get your location — allow it or turn it on, or tap 📍 and pick your pickup on the map"
-msgstr "📍 Hood Ride ei saa sijaintiasi — salli se tai laita se päälle, tai napauta 📍 ja valitse noutopaikka kartalta"
-
 #: priv/static/sendfilter.js
-msgid "📍 Hood Ride can't get your location — {why}: {device}. Still not working? Allow Hood Ride: {steps}"
-msgstr "📍 Hood Ride ei saa sijaintiasi — {why}: {device}. Eikö vieläkään toimi? Salli Hood Ride: {steps}"
-
-#: priv/static/sendfilter.js
-msgid "📍 Location is blocked for Hood Ride — allow it {why}: {steps}"
-msgstr "📍 Sijainti on estetty Hood Ridelta. Salli se {why}: {steps}"
+msgid "📍 Location is blocked for {brand} — allow it {why}: {steps}"
+msgstr "📍 Sijainti on estetty {brand}lta. Salli se {why}: {steps}"
 
 #: priv/static/sendfilter.js
 msgid "📍 Location is off on this device — {steps} {why}"
@@ -1857,6 +2427,14 @@ msgstr "📍 Odotetaan sijaintiasi. Matkustajat eivät vielä näe sinua"
 #: priv/static/sendfilter.js
 msgid "📍 Your location is only approximate. If you're indoors, step outside — or check that Precise Location is on {why}: {steps}"
 msgstr "📍 Sijaintisi on vain likimääräinen. Jos olet sisällä, mene ulos – tai tarkista, että tarkka sijainti on päällä {why}: {steps}"
+
+#: priv/static/app.js
+msgid "📍 {brand} can't get your location — allow it or turn it on, or tap 📍 and pick your pickup on the map"
+msgstr "📍 {brand} ei saa sijaintiasi — salli se tai laita se päälle, tai napauta 📍 ja valitse noutopaikka kartalta"
+
+#: priv/static/sendfilter.js
+msgid "📍 {brand} can't get your location — {why}: {device}. Still not working? Allow {brand}: {steps}"
+msgstr "📍 {brand} ei saa sijaintiasi — {why}: {device}. Eikö vieläkään toimi? Salli {brand}: {steps}"
 
 #: priv/static/app.js
 msgid "📩 requested a ride"

@@ -57,7 +57,8 @@ defmodule Hoodride.SudoRulesTest do
           {"db_copy.sh", "hoodride-db-copy"},
           {"socket_get.sh", "hoodride-socket-get"},
           {"host.sh", "hoodride-host"},
-          {"admin_link.sh", "hoodride-admin-link"}
+          {"admin_link.sh", "hoodride-admin-link"},
+          {"admin_remove.sh", "hoodride-admin-remove"}
         ] do
       assert @rules =~ ~s(install -o root -g root -m 0755 "$HERE/#{from}" /usr/local/sbin/#{to}),
              "#{from} isn't installed root-owned"
@@ -108,6 +109,36 @@ defmodule Hoodride.SudoRulesTest do
     [before_build, _] = String.split(d, "mix release", parts: 2)
     assert before_build =~ "cmp -s"
     assert before_build =~ "sudo_rules.sh"
+
+    # (round 39) EVERY helper sudo_rules.sh installs is in the loop it checks
+    # — one left out (admin_remove.sh) went unchecked, and the test above
+    # still passed
+    installed =
+      Regex.scan(
+        ~r{install -o root -g root -m 0755 "\$HERE/([\w.]+)" /usr/local/sbin/([\w-]+)},
+        File.read!("deploy/sudo_rules.sh"),
+        capture: :all_but_first
+      )
+
+    assert length(installed) >= 5
+    [loop] = Regex.run(~r/for pair in ([^;]+);/, before_build, capture: :all_but_first)
+    pairs = String.split(loop)
+
+    for [file, name] <- installed,
+        do: assert("#{file}:#{name}" in pairs, "deploy.sh doesn't check #{name} (#{file})")
+  end
+
+  # (review round 21) the journal's keep time (the privacy page's 14 days)
+  # changed: a server set up before has the old file — only setup.sh puts
+  # it in place, and a deploy never asked for it
+  test "a deploy stops if the installed journal settings aren't this version's — before building" do
+    d = File.read!("deploy/deploy.sh")
+    [before_build, _] = String.split(d, "mix release", parts: 2)
+
+    assert before_build =~
+             ~s(cmp -s deploy/journald-hoodride.conf /etc/systemd/journald.conf.d/hoodride.conf)
+
+    assert before_build =~ "deploy/setup.sh"
   end
 
   test "the log is read as a member of the log readers, not with sudo — and a missing membership is a FAIL, not 'nothing went wrong'" do

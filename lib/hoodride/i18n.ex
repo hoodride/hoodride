@@ -342,6 +342,123 @@ defmodule Hoodride.I18n do
   end
 
   @doc """
+  A counted message in `lang` — `tn(lang, "{count} person", "{count}
+  people", n)`, as the app's HoodI18n.tn: the language's form for `n`
+  (plural_category/2), `{count}` filled; English's by the number if none.
+  """
+  def tn(lang, one, many, n) when is_integer(n) and n >= 0 do
+    text =
+      case messages(lang) do
+        %{(^one <> "\u0000" <> ^many) => forms} when is_map(forms) ->
+          forms[plural_category(lang, n)] || forms["other"]
+
+        _ ->
+          nil
+      end
+
+    text = if is_binary(text) and text != "", do: text, else: if(n == 1, do: one, else: many)
+    String.replace(text, "{count}", Integer.to_string(n))
+  end
+
+  @doc """
+  Unicode CLDR's plural category for a whole number `n` in `lang` — the
+  rules the browser's Intl.PluralRules applies (i18n.js), written out for
+  whole numbers (checked against it: I18nPluralTest).
+  """
+  def plural_category(lang, n) when is_integer(n) and n >= 0 do
+    m10 = rem(n, 10)
+    m100 = rem(n, 100)
+
+    case lang do
+      l when l in ~w(zh-Hans zh-Hant ja ko vi th id ms ht hmn) ->
+        "other"
+
+      l when l in ~w(es it ca) ->
+        cond do
+          n == 1 -> "one"
+          n != 0 and rem(n, 1_000_000) == 0 -> "many"
+          true -> "other"
+        end
+
+      l when l in ~w(fr pt-BR) ->
+        cond do
+          n in [0, 1] -> "one"
+          rem(n, 1_000_000) == 0 -> "many"
+          true -> "other"
+        end
+
+      l when l in ~w(hi bn gu kn am fa pa) ->
+        if n in [0, 1], do: "one", else: "other"
+
+      "fil" ->
+        if n in [1, 2, 3] or m10 not in [4, 6, 9], do: "one", else: "other"
+
+      l when l in ~w(ru uk) ->
+        cond do
+          m10 == 1 and m100 != 11 -> "one"
+          m10 in 2..4 and m100 not in 12..14 -> "few"
+          true -> "many"
+        end
+
+      "pl" ->
+        cond do
+          n == 1 -> "one"
+          m10 in 2..4 and m100 not in 12..14 -> "few"
+          true -> "many"
+        end
+
+      l when l in ~w(cs sk) ->
+        cond do
+          n == 1 -> "one"
+          n in 2..4 -> "few"
+          true -> "other"
+        end
+
+      "hr" ->
+        cond do
+          m10 == 1 and m100 != 11 -> "one"
+          m10 in 2..4 and m100 not in 12..14 -> "few"
+          true -> "other"
+        end
+
+      "sl" ->
+        case m100 do
+          1 -> "one"
+          2 -> "two"
+          x when x in 3..4 -> "few"
+          _ -> "other"
+        end
+
+      "ro" ->
+        cond do
+          n == 1 -> "one"
+          n == 0 or m100 in 1..19 -> "few"
+          true -> "other"
+        end
+
+      "ar" ->
+        cond do
+          n == 0 -> "zero"
+          n == 1 -> "one"
+          n == 2 -> "two"
+          m100 in 3..10 -> "few"
+          m100 in 11..99 -> "many"
+          true -> "other"
+        end
+
+      "he" ->
+        case n do
+          1 -> "one"
+          2 -> "two"
+          _ -> "other"
+        end
+
+      _ ->
+        if n == 1, do: "one", else: "other"
+    end
+  end
+
+  @doc """
   The server's own message in `lang` (`t(lang, "…")`, collected like the
   app's): from that language's script, read once; English if none.
   """

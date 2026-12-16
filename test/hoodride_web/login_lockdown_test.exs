@@ -753,6 +753,26 @@ defmodule HoodrideWeb.LoginLockdownTest do
 
       assert filtered["to"] == 5, "only those: other params stay readable"
     end
+
+    # (review round 22) moderation's free text — a report's details, an
+    # appeal, a ban's or turn-down's reason — and the People search (a
+    # name): never in a log, as chat text
+    test "the filter covers moderation's free text and the People search" do
+      params = %{
+        "details" => "he shouted",
+        "message" => "sorry",
+        "reason" => "spam",
+        "q" => "Ann",
+        "peer" => 5
+      }
+
+      filtered = Phoenix.Logger.filter_values(params)
+
+      for k <- ~w(details message reason q),
+          do: assert(filtered[k] == "[FILTERED]", "#{k} must be filtered")
+
+      assert filtered["peer"] == 5
+    end
   end
 
   # ---------- config ----------

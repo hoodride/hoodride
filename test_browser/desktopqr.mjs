@@ -25,12 +25,28 @@ await journey("desktopqr: a desktop gets the QR code, a phone or tablet the app"
     await dee.waitFor(`document.documentElement.classList.contains("desktop")`, "the desktop screen");
     check(await shown(dee, "desktop-box"), "the QR box shows");
     check(!(await shown(dee, "auth-buttons")), "no sign-in buttons");
-    check(await dee.eval(`document.querySelector(".desktop-qr").complete && document.querySelector(".desktop-qr").naturalWidth > 0`), "the QR code drawn");
+    // (round 40: the QR code is hoodride.app's own picture — on any other
+    // address, these tests' localhost included, hidden with its "scan this"
+    // line: it would send a phone to hoodride.app. The address line stays)
+    check(await dee.eval(`document.querySelector(".desktop-qr").offsetParent === null && document.querySelector(".desktop-scan").hidden`), "no QR code here (not hoodride.app)");
+    const goTo = await dee.eval(`[...document.querySelectorAll(".desktop-line")].filter((p) => p.offsetParent !== null).map((p) => p.textContent)`);
+    check(goTo.length === 1 && goTo[0] === `or go to ${new URL(BASE).hostname} on your phone`, "'or go to' this address, shown", goTo);
     check(
       (await dee.eval(`document.querySelector(".desktop-title").textContent`)) === "Hood Ride works on your phone",
       "says so"
     );
     check(await dee.eval(`!!document.querySelector(".brand .about") && document.querySelector(".brand .about").offsetParent !== null`), "what Hood Ride is, still there (Google's home page)");
+    // (round 43) the footer: no agreement line (nothing to agree to here),
+    // the marks still at the bottom, on the screen
+    const foot = await dee.eval(`(() => { const f = document.querySelector(".fineprint"), m = document.querySelector(".source-login").getBoundingClientRect(); return { fine: f.offsetParent === null, marks: m.height > 0 && m.bottom <= innerHeight && m.top >= 0 }; })()`);
+    check(foot.fine && foot.marks, "the footer: the marks, no agreement line", foot);
+    // (round 46) a laptop's window (1366 × 657): the box's Terms · Privacy
+    // Policy on screen — the room kept at the top for the language button
+    // (a phone's) pushed them below
+    await dee.desktop(1366, 657);
+    const links = await dee.eval(`(() => { window.scrollTo(0, 0); const r = document.querySelector(".desktop-links").getBoundingClientRect(); return { bottom: Math.round(r.bottom), h: innerHeight }; })()`);
+    check(links.bottom <= links.h, "1366×657: Terms · Privacy Policy on screen", links);
+    await dee.normalView();
     // give the app a moment — it would have asked by now
     await new Promise((r) => setTimeout(r, 1500));
     const paths = await asked(dee);

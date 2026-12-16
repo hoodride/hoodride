@@ -66,6 +66,8 @@ if config_env() in [:prod, :loadtest] do
   # /var/lib/hoodride/avatars, inside systemd's StateDirectory (writable
   # under ProtectSystem=strict, private to the hoodride user)
   config :hoodride, :avatar_dir, Path.join(Path.dirname(database_path), "avatars")
+  # the admin's logo and link-preview picture (Hoodride.BrandFiles), beside them
+  config :hoodride, :brand_dir, Path.join(Path.dirname(database_path), "brand")
 
   # The secret key base is used to sign/encrypt cookies and other secrets.
   # A default value is used in config/dev.exs and config/test.exs but you

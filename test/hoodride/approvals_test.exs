@@ -1,0 +1,461 @@
+defmodule Hoodride.ApprovalsTest do
+  @moduledoc """
+  Approvals (admin batch 2, part 3 — owner, 2026-12-11; Hoodride.Approvals):
+  the admin's setting — Off, Drivers only, Everyone (Mastodon's "approval
+  required" mode). On: every account needs an admin's OK — those made
+  before too — admins always count as approved. Approve, turn down (a
+  reason optional); the queue; going online as a driver.
+  """
+  use Hoodride.DataCase, async: false
+
+  alias Hoodride.{Accounts, Admin, Approvals, Repo}
+
+  setup do
+    Hoodride.TestHelpers.scrub_live_state()
+    Repo.delete_all("admins")
+    Repo.delete_all("settings")
+    Admin.forget_settings()
+    on_exit(&Admin.forget_settings/0)
+    :ok
+  end
+
+  defp user(sub, name \\ "Bo") do
+    {:ok, u} = Accounts.upsert_oauth_user(%{provider: "google", provider_id: sub, name: name})
+    Accounts.get_user(u.id)
+  end
+
+  test "off by default: everyone may" do
+    assert Approvals.mode() == "off"
+    u = user("g-bo")
+    assert Approvals.may_use?(u)
+    assert Approvals.may_drive?(u)
+  end
+
+  describe "the setting" do
+    test "saved, recorded; anything else refused" do
+      assert Approvals.set_mode("drivers", "google:a") == :ok
+      assert Approvals.mode() == "drivers"
+      assert [%{action: "approval_mode", note: "drivers"} | _] = Admin.actions()
+      assert Approvals.set_mode("sometimes", "google:a") == {:error, :mode}
+      assert Approvals.mode() == "drivers"
+    end
+
+    test "how many accounts would need approval — admins and the approved not counted" do
+      _ = user("g-1")
+      _ = user("g-2")
+      a = user("g-adm")
+      Repo.insert_all("admins", [%{identity: "google:g-adm", inserted_at: 1}])
+      ok = user("g-ok")
+      :ok = Approvals.approve(ok.id, "google:adm")
+      assert a
+      assert Approvals.needing_count() == 2
+    end
+  end
+
+  describe "Drivers only" do
+    setup do
+      :ok = Approvals.set_mode("drivers", "google:a")
+      :ok
+    end
+
+    test "riders unaffected; driving needs approval" do
+      u = user("g-bo")
+      assert Approvals.may_use?(u)
+      refute Approvals.may_drive?(u)
+      :ok = Approvals.approve(u.id, "google:a")
+      assert Approvals.may_drive?(Accounts.get_user(u.id))
+    end
+
+    test "an admin always may" do
+      u = user("g-adm")
+      Repo.insert_all("admins", [%{identity: "google:g-adm", inserted_at: 1}])
+      assert Approvals.may_drive?(u)
+    end
+
+    test "going online: refused until approved (Accounts.ready_to_drive?)" do
+      u = user("g-bo")
+      Hoodride.TestHelpers.give_car(u.id)
+      assert Accounts.ready_to_drive?(u.id) == :not_approved
+      :ok = Approvals.approve(u.id, "google:a")
+      assert Accounts.ready_to_drive?(u.id) == true
+    end
+  end
+
+  describe "Everyone" do
+    setup do
+      :ok = Approvals.set_mode("everyone", "google:a")
+      :ok
+    end
+
+    test "nobody may use the app until approved — accounts made before too" do
+      u = user("g-bo")
+      refute Approvals.may_use?(u)
+      refute Approvals.may_drive?(u)
+      :ok = Approvals.approve(u.id, "google:a")
+      assert Approvals.may_use?(Accounts.get_user(u.id))
+    end
+
+    test "turned off again: everyone may, as before" do
+      u = user("g-bo")
+      refute Approvals.may_use?(u)
+      :ok = Approvals.set_mode("off", "google:a")
+      assert Approvals.may_use?(u)
+    end
+  end
+
+  describe "asking, approving, turning down" do
+    test "asking puts them in the queue once; status waiting" do
+      u = user("g-bo")
+      assert Approvals.apply(u.id) == :ok
+      assert Approvals.apply(u.id) == :ok
+      assert [%{id: id, name: "Bo"}] = Approvals.waiting()
+      assert id == u.id
+      assert Approvals.status(Accounts.get_user(u.id)) == {:waiting, nil}
+    end
+
+    # (round 16) asked, then made an admin: approved as one — out of the
+    # queue and its count (Turning them down disconnected an admin)
+    test "asked, then made an admin: not in the queue, not counted" do
+      u = user("g-bo")
+      :ok = Approvals.apply(u.id)
+      id = u.id
+      assert [%{id: ^id}] = Approvals.waiting()
+      assert Approvals.waiting_count() == 1
+      Repo.insert_all("admins", [%{identity: "google:g-bo", inserted_at: 1}])
+      assert Approvals.waiting() == []
+      assert Approvals.waiting_count() == 0
+    end
+
+    test "approved: out of the queue, recorded" do
+      u = user("g-bo")
+      :ok = Approvals.apply(u.id)
+      assert [_] = Approvals.waiting()
+      assert Approvals.approve(u.id, "google:a") == :ok
+      assert Approvals.waiting() == []
+      assert Approvals.status(Accounts.get_user(u.id)) == {:approved, nil}
+      assert [%{action: "approve", by: "google:a"} | _] = Admin.actions()
+    end
+
+    test "turned down, with a reason or without; out of the queue; asking again doesn't put them back" do
+      u = user("g-bo")
+      :ok = Approvals.apply(u.id)
+      assert [_] = Approvals.waiting()
+      assert Approvals.reject(u.id, " Not from our area ", "google:a") == :ok
+      assert Approvals.status(Accounts.get_user(u.id)) == {:rejected, "Not from our area"}
+      :ok = Approvals.apply(u.id)
+      assert Approvals.waiting() == []
+
+      v = user("g-cy", "Cy")
+      :ok = Approvals.apply(v.id)
+      assert Approvals.reject(v.id, "", "google:a") == :ok
+      assert Approvals.status(Accounts.get_user(v.id)) == {:rejected, nil}
+    end
+
+    # approved, connected, then turned down with Everyone or Drivers only
+    # on: told to reconnect at once, as turning the setting on does —
+    # their next pass is checked (review round 1)
+    test "an approved person turned down: their connections told to reconnect; with Off, not" do
+      for {mode, told?} <- [{"everyone", true}, {"drivers", true}, {"off", false}] do
+        :ok = Approvals.set_mode(mode, "google:a")
+        u = user("g-#{mode}")
+        :ok = Approvals.approve(u.id, "google:a")
+        HoodrideWeb.Endpoint.subscribe("user_socket:#{u.id}")
+        :ok = Approvals.reject(u.id, nil, "google:a")
+
+        if told?,
+          do: assert_receive(%Phoenix.Socket.Broadcast{event: "disconnect"}),
+          else: refute_receive(%Phoenix.Socket.Broadcast{event: "disconnect"}, 100)
+      end
+    end
+
+    # (review round 2) a ride's end checks its people again — under Drivers
+    # only, the DRIVER: a rider may ride unapproved, never stopped
+    test "a ride's end, Drivers only: the unapproved driver stopped, never the rider" do
+      :ok = Approvals.set_mode("drivers", "google:a")
+      rider = user("g-rider", "Ri")
+      driver = user("g-driver", "Dr")
+      HoodrideWeb.Endpoint.subscribe("user_socket:#{rider.id}")
+      HoodrideWeb.Endpoint.subscribe("user_socket:#{driver.id}")
+      # (back on the map after the ride)
+      Hoodride.Geo.user_connected(driver.id)
+      Hoodride.Geo.driver_update(%{id: driver.id, name: "Dr", photo: nil}, "apD", "apD-s", [])
+
+      _ =
+        :sys.get_state(
+          GenServer.whereis({:via, PartitionSupervisor, {Hoodride.GeoWriters, driver.id}})
+        )
+
+      :ok = Approvals.after_ride(rider.id, driver.id)
+
+      assert_receive %Phoenix.Socket.Broadcast{event: "disconnect", topic: "user_socket:" <> d},
+                     1_000
+
+      assert d == "#{driver.id}"
+      refute_receive %Phoenix.Socket.Broadcast{event: "disconnect"}, 200
+    end
+
+    # (review round 2) stopped by Everyone: the ✋ down at once — it stayed
+    # for drivers to see until the sweeper's grace ran out
+    test "Everyone turned on: an unapproved rider's ✋ comes down at once" do
+      u = user("g-hand")
+      Hoodride.Geo.hand_up(u.id, "apC", "apC-h", [])
+      assert Hoodride.Geo.hand_cell(u.id)
+      # (connected: the setting stops those connected)
+      Registry.register(Hoodride.UserChannels, u.id, nil)
+      :ok = Approvals.set_mode("everyone", "google:a")
+
+      _ =
+        :sys.get_state(
+          GenServer.whereis({:via, PartitionSupervisor, {Hoodride.GeoWriters, u.id}})
+        )
+
+      refute Hoodride.Geo.hand_cell(u.id)
+    end
+
+    # (round 54) a phone locked a moment ago — the connection gone, its car
+    # and ✋ kept through the grace (5 min): the setting stopped only those
+    # connected, so theirs stayed — the ✋ a driver could still take, the car
+    # still asked. Everyone on the map or in the grace: checked too
+    test "turned on: an unapproved person in the grace (not connected) — the ✋ and the car off at once" do
+      rider = user("g-grace-rider", "Gr")
+      driver = user("g-grace-driver", "Gd")
+
+      for u <- [rider, driver] do
+        Hoodride.Geo.user_connected(u.id)
+        Hoodride.Geo.user_disconnected(u.id)
+      end
+
+      Hoodride.Geo.hand_up(rider.id, "apG", "apG-h", [])
+      Hoodride.Geo.driver_update(%{id: driver.id, name: "Gd", photo: nil}, "apG", "apG-s", [])
+
+      settle = fn id ->
+        :sys.get_state(GenServer.whereis({:via, PartitionSupervisor, {Hoodride.GeoWriters, id}}))
+      end
+
+      settle.(rider.id)
+      settle.(driver.id)
+      assert Hoodride.Geo.hand_cell(rider.id) && Hoodride.Geo.driver_on_map?(driver.id)
+      assert Registry.lookup(Hoodride.UserChannels, rider.id) == []
+
+      :ok = Approvals.set_mode("everyone", "google:a")
+      settle.(rider.id)
+      settle.(driver.id)
+      refute Hoodride.Geo.hand_cell(rider.id)
+      refute Hoodride.Geo.driver_on_map?(driver.id)
+    end
+
+    # (round 55) …and only them: an APPROVED driver and an ADMIN in the
+    # grace keep their car and ✋ (owner: admins count as approved) — the
+    # round-54 sweep reaches the grace, so stopping everyone would take
+    # theirs too. An unapproved rider's open request withdrawn (Everyone);
+    # under Drivers only, a rider's ✋ and request stay (riders may ride
+    # unapproved), the unapproved driver's car comes off
+    test "turned on: approved people and admins in the grace left alone; requests withdrawn as the setting says" do
+      ok_driver = user("g-ok-driver", "Ok")
+      :ok = Approvals.approve(ok_driver.id, "google:a")
+      admin = user("g-adm-hand", "Ad")
+      Repo.insert_all("admins", [%{identity: "google:g-adm-hand", inserted_at: 1}])
+      asker = user("g-asker", "As")
+      bare = user("g-bare-driver", "Ba")
+
+      settle = fn id ->
+        :sys.get_state(GenServer.whereis({:via, PartitionSupervisor, {Hoodride.GeoWriters, id}}))
+      end
+
+      for u <- [ok_driver, admin, asker, bare] do
+        Hoodride.Geo.user_connected(u.id)
+        Hoodride.Geo.user_disconnected(u.id)
+      end
+
+      Hoodride.Geo.driver_update(%{id: ok_driver.id, name: "Ok", photo: nil}, "apK", "apK-s", [])
+      Hoodride.Geo.driver_update(%{id: bare.id, name: "Ba", photo: nil}, "apK", "apK-t", [])
+      Hoodride.Geo.hand_up(admin.id, "apK", "apK-h", [])
+      Hoodride.Geo.hand_up(asker.id, "apK", "apK-i", [])
+      for u <- [ok_driver, admin, asker, bare], do: settle.(u.id)
+      :ok = Hoodride.Requests.create(%{id: asker.id, name: "As", photo: nil}, ok_driver.id)
+
+      # Drivers only: the unapproved driver's car off; the rest stay
+      :ok = Approvals.set_mode("drivers", "google:a")
+      for u <- [ok_driver, admin, asker, bare], do: settle.(u.id)
+      refute Hoodride.Geo.driver_on_map?(bare.id)
+      assert Hoodride.Geo.driver_on_map?(ok_driver.id)
+      assert Hoodride.Geo.hand_cell(admin.id)
+      assert Hoodride.Geo.hand_cell(asker.id)
+      assert Hoodride.Requests.open_request_of(asker.id)
+
+      # Everyone: the unapproved rider's ✋ and request off; the approved
+      # driver's car and the admin's ✋ stay
+      :ok = Approvals.set_mode("everyone", "google:a")
+      for u <- [ok_driver, admin, asker], do: settle.(u.id)
+      refute Hoodride.Geo.hand_cell(asker.id)
+      refute Hoodride.Requests.open_request_of(asker.id)
+      assert Hoodride.Geo.driver_on_map?(ok_driver.id)
+      assert Hoodride.Geo.hand_cell(admin.id)
+    end
+
+    # (round 55) a connection holding only the map (its own channel left —
+    # a modified app; its grace then over): in no list the setting looked
+    # at — the live map and drivers' names kept. The map's channels looked
+    # at too, as a ban's close_connections does
+    test "turned on: someone on the map channel alone told to reconnect" do
+      u = user("g-map-only", "Mo")
+      Registry.register(Hoodride.WorldChannels, u.id, self())
+      HoodrideWeb.Endpoint.subscribe("user_socket:#{u.id}")
+      :ok = Approvals.set_mode("everyone", "google:a")
+
+      assert_receive %Phoenix.Socket.Broadcast{event: "disconnect", topic: "user_socket:" <> id},
+                     1_000
+
+      assert id == "#{u.id}"
+    end
+
+    # (round 56) a connection holding NO channel (all left — a modified app;
+    # its grace over): in no list — and free to join again later. Every
+    # open connection looked at (SocketStamps: one per admitted socket, as
+    # long as it lives)
+    test "turned on: a connection holding no channel told to reconnect" do
+      u = user("g-bare-socket", "Bs")
+      Registry.register(Hoodride.SocketStamps, u.id, 1)
+      HoodrideWeb.Endpoint.subscribe("user_socket:#{u.id}")
+      :ok = Approvals.set_mode("everyone", "google:a")
+
+      assert_receive %Phoenix.Socket.Broadcast{event: "disconnect", topic: "user_socket:" <> id},
+                     1_000
+
+      assert id == "#{u.id}"
+    end
+
+    # (review round 3) the checks' generation never repeats after a
+    # restart (a counter from boot did: an old session's note matched again)
+    test "the checks' generation: a time, not a count from start-up" do
+      :ok = Approvals.set_mode("everyone", "google:a")
+      [t, _] = String.split(Approvals.epoch(), "-")
+      assert String.to_integer(t) > System.os_time(:nanosecond) - 60_000_000_000
+      # (and two changes in one clock step: two generations — round 4)
+      e1 = Approvals.epoch()
+      :ok = Approvals.set_mode("everyone", "google:a")
+      refute Approvals.epoch() == e1
+    end
+
+    test "turned down with a reason on two lines (a form's CRLF): kept" do
+      u = user("g-crlf")
+      assert Approvals.reject(u.id, "line one\r\nline two", "google:a") == :ok
+      assert Approvals.status(Accounts.get_user(u.id)) == {:rejected, "line one\nline two"}
+    end
+
+    test "turned down with a tab in the reason: kept, the tab a space" do
+      u = user("g-tab")
+      assert Approvals.reject(u.id, "one\ttwo", "google:a") == :ok
+      assert Approvals.status(Accounts.get_user(u.id)) == {:rejected, "one two"}
+    end
+
+    # (round 11) saved, then taking people off failing (the database not
+    # answering a read): the setting stands, said so — never "failed"
+    test "the setting saved, taking people off fails: still :ok, the setting in force" do
+      Registry.register(Hoodride.UserChannels, 424_242, nil)
+      Repo.query!("ALTER TABLE users RENAME TO users_away")
+      assert Approvals.set_mode("everyone", "google:a") == :ok
+      assert Approvals.mode() == "everyone"
+    end
+
+    test "turned down, approved later by an admin" do
+      u = user("g-bo")
+      :ok = Approvals.reject(u.id, nil, "google:a")
+      :ok = Approvals.approve(u.id, "google:a")
+      assert Approvals.status(Accounts.get_user(u.id)) == {:approved, nil}
+    end
+
+    test "a reason too long: refused" do
+      u = user("g-bo")
+      long = String.duplicate("x", Hoodride.Limits.reject_reason_chars() + 1)
+      assert Approvals.reject(u.id, long, "google:a") == {:error, :reason}
+    end
+
+    test "banned accounts aren't in the queue" do
+      u = user("g-bo")
+      :ok = Approvals.apply(u.id)
+      id = u.id
+      assert [%{id: ^id}] = Approvals.waiting()
+      :ok = Hoodride.Moderation.ban(u.id, "x", "google:a")
+      assert Approvals.waiting() == []
+      assert Approvals.waiting_count() == 0
+    end
+
+    test "the queue's count (the menu's badge)" do
+      for i <- 1..3, do: :ok = Approvals.apply(user("g-#{i}").id)
+      assert Approvals.waiting_count() == 3
+    end
+  end
+
+  # (round 40: the branches no test reached)
+  describe "who is stopped — the other ways" do
+    test "approving someone who isn't there: :none, nothing recorded" do
+      assert Approvals.approve(987_654, "google:a") == :none
+      assert Admin.actions() == []
+    end
+
+    test "turning down with a control character: refused as such, still waiting" do
+      :ok = Approvals.set_mode("drivers", "google:a")
+      u = user("g-cc")
+      :ok = Approvals.apply(u.id)
+      assert Approvals.reject(u.id, "bell " <> <<7>>, "google:a") == {:error, :text}
+      assert Approvals.status(Accounts.get_user(u.id)) == {:waiting, nil}
+    end
+
+    test "a ride's end with approvals off: nobody stopped" do
+      rider = user("g-off-r", "Ri")
+      driver = user("g-off-d", "Dr")
+      HoodrideWeb.Endpoint.subscribe("user_socket:#{rider.id}")
+      HoodrideWeb.Endpoint.subscribe("user_socket:#{driver.id}")
+      assert Approvals.after_ride(rider.id, driver.id) == :ok
+      refute_receive %Phoenix.Socket.Broadcast{event: "disconnect"}, 200
+    end
+
+    test "a ride's end, Everyone: an approved driver kept, the unapproved rider stopped" do
+      :ok = Approvals.set_mode("everyone", "google:a")
+      rider = user("g-ev-r", "Ri")
+      driver = user("g-ev-d", "Dr")
+      :ok = Approvals.approve(driver.id, "google:a")
+      HoodrideWeb.Endpoint.subscribe("user_socket:#{rider.id}")
+      HoodrideWeb.Endpoint.subscribe("user_socket:#{driver.id}")
+      :ok = Approvals.after_ride(rider.id, driver.id)
+
+      assert_receive %Phoenix.Socket.Broadcast{event: "disconnect", topic: "user_socket:" <> r},
+                     1_000
+
+      assert r == "#{rider.id}"
+      refute_receive %Phoenix.Socket.Broadcast{event: "disconnect"}, 200
+    end
+
+    test "turned down mid-ride: not stopped (the owner's 'never cut a ride')" do
+      :ok = Approvals.set_mode("drivers", "google:a")
+      rider = user("g-mid-r", "Ri")
+      driver = user("g-mid-d", "Dr")
+      :ok = Approvals.approve(driver.id, "google:a")
+      {:ok, ride} = Hoodride.Rides.start_ride(rider.id, driver.id)
+      HoodrideWeb.Endpoint.subscribe("user_socket:#{driver.id}")
+      :ok = Approvals.reject(driver.id, nil, "google:a")
+      refute_receive %Phoenix.Socket.Broadcast{event: "disconnect"}, 200
+      # (its end checks again: stopped then)
+      :ok = Hoodride.Rides.end_ride(ride, rider.id)
+      assert_receive %Phoenix.Socket.Broadcast{event: "disconnect"}, 1_000
+    end
+
+    test "an admin removed: off — not stopped; no account — nothing; approved on the account — kept" do
+      off = user("g-rm-off")
+      HoodrideWeb.Endpoint.subscribe("user_socket:#{off.id}")
+      assert Approvals.after_admin_removed("google:g-rm-off") == :ok
+      refute_receive %Phoenix.Socket.Broadcast{event: "disconnect"}, 100
+
+      :ok = Approvals.set_mode("everyone", "google:a")
+      assert Approvals.after_admin_removed("google:g-nobody") == :ok
+      assert Approvals.after_admin_removed("not-an-identity") == :ok
+
+      kept = user("g-rm-kept")
+      :ok = Approvals.approve(kept.id, "google:a")
+      HoodrideWeb.Endpoint.subscribe("user_socket:#{kept.id}")
+      assert Approvals.after_admin_removed("google:g-rm-kept") == :ok
+      refute_receive %Phoenix.Socket.Broadcast{event: "disconnect"}, 100
+    end
+  end
+end

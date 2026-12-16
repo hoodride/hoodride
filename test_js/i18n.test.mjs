@@ -171,6 +171,41 @@ test("translatePage: words, a context, slots moved as the language orders them (
   }
 });
 
+// (round 39) {brand} and {site} as the PAGE's slots: the server's own name
+// and address, kept — not the text's own filling (the browser's address,
+// another host than the server's: www., a preview host), which dropped the
+// slot's element in every language but English
+test("translatePage: the page's {brand} and {site} slots stay the page's elements", () => {
+  const hadLocation = "location" in globalThis;
+  const before = globalThis.location;
+  globalThis.location = { host: "www.elsewhere.example" };
+  const site = el("span", { "data-t-slot": "site" }, "hoodride.app");
+  const brand = el("span", { "data-t-slot": "brand" }, "Southside Rides");
+  const line = el("p", { "data-t": "" }, "or go to ", site, " on your phone");
+  const title = el("p", { "data-t": "" }, brand, " works on your phone");
+  const page = el("body", {}, line, title);
+  I.load({
+    lang: "es",
+    messages: {
+      "or go to {site} on your phone": "o ve a {site} en tu teléfono",
+      "{brand} works on your phone": "{brand} funciona en tu teléfono",
+    },
+  });
+  try {
+    I.translatePage(page);
+    assert.equal(line.text, "o ve a <span>hoodride.app</span> en tu teléfono");
+    assert.equal(line.childNodes[1], site, "the same element");
+    assert.equal(title.text, "<span>Southside Rides</span> funciona en tu teléfono");
+    assert.equal(title.childNodes[0], brand, "the same element");
+    // (the text's own filling still there for code: t() with no page slot)
+    assert.equal(I.t("or go to {site} on your phone"), "o ve a www.elsewhere.example en tu teléfono");
+  } finally {
+    I.load(null);
+    if (hadLocation) globalThis.location = before;
+    else delete globalThis.location;
+  }
+});
+
 test("translatePage: an icon before and a field after stay; labels; untranslated stays English; twice is the same", () => {
   const icon = el("img", { src: "car.png" });
   const drive = el("button", { "data-t": "" }, icon, "Drive");
@@ -249,4 +284,25 @@ test("replaceChildren, where the browser lacks it: added — and it does the sam
   ctx1.self = ctx1;
   vm.runInNewContext(readFileSync(new URL("../priv/static/i18n.js", import.meta.url), "utf8"), vm.createContext(ctx1));
   assert.equal(Node1.prototype.replaceChildren, own);
+});
+
+// (round 64) the app's name in a right-to-left page: isolated (W3C's
+// inline bidi: inserted text in U+2068/U+2069) — "Go!" read "!Go" there;
+// left-to-right pages untouched
+test("{brand} in a right-to-left page: isolated; left to right: as it is", () => {
+  const page = (dir) => ({ documentElement: { dir }, querySelector: () => ({ content: "Go!" }) });
+  try {
+    globalThis.document = page("rtl");
+    assert.equal(I.t("Welcome to {brand}"), "Welcome to \u2068Go!\u2069");
+    globalThis.document = page("ltr");
+    assert.equal(I.t("Welcome to {brand}"), "Welcome to Go!");
+    globalThis.document = page("");
+    assert.equal(I.t("Welcome to {brand}"), "Welcome to Go!");
+    // (round 65) the mirror: right-to-left letters in the name, a
+    // left-to-right page — isolated too
+    globalThis.document = { documentElement: { dir: "ltr" }, querySelector: () => ({ content: "רכב!" }) };
+    assert.equal(I.t("Welcome to {brand}"), "Welcome to \u2068רכב!\u2069");
+  } finally {
+    delete globalThis.document;
+  }
 });

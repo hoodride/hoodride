@@ -109,14 +109,19 @@ in `deploy/`, tested under systemd on Ubuntu 24.04.
 | Tunnel | `journalctl -u cloudflared`, `systemctl status cloudflared` |
 
 **Backups:** accounts live in one SQLite file, `/var/lib/hoodride/hoodride.db`,
-with profile photos beside it in `avatars/`. Back up with SQLite's own backup
+with profile photos beside it in `avatars/` and the admin's logo and
+link-preview picture in `brand/` (copy that folder with the database: it
+doesn't come back by itself). Back up with SQLite's own backup
 command, never a plain file copy while the app runs:
 `sudo sqlite3 /var/lib/hoodride/hoodride.db ".backup '/path/to/backup.db'"`
 (`sudo apt install sqlite3` first). Delete such a backup within 14 days:
 the privacy page tells people a copy of the database (it names the ones
 each update makes) is kept up to 14 days, deleted accounts included; a
 backup kept longer would hold them longer (each deploy's own copy is removed
-by itself — `hoodride-copies-prune.timer`).
+by itself — `hoodride-copies-prune.timer`). Keep `SECRET_KEY_BASE`
+(in `/etc/hoodride/env`) safe and backed up too, and never change it: a
+banned account is recognized again, after being deleted and made anew, by
+a code made with it — a new one and old bans stop matching.
 Photos come back by themselves the next
 time each person signs in. Everything else (who's on the map, rides,
 messages) lives in memory and is never written down, by design.
@@ -129,70 +134,69 @@ different servers never see each other.
 
 The code is yours to use (MIT), but the **Hood Ride name and logo are not**,
 and the privacy policy and terms were written for hoodride.app. Before
-inviting anyone, change:
+inviting anyone, set these in the admin panel (below), on its Home page:
 
-**The legal pages**, written for hoodride.app, with its contact address:
-- `priv/static/privacy.html`: your own privacy policy
-- `priv/static/terms.html`: your own terms. When you change them, also
-  change the version in `lib/hoodride/terms.ex`, so everyone is asked to
-  agree again.
-- `priv/static/privacy.<lang>.html` and `priv/static/terms.<lang>.html`
-  (one pair per language): translations of the two pages. Each names the
-  English page it was translated from, so once you change the English,
-  `test_js/legal.test.mjs` fails until each is translated again from
-  yours (the new fingerprint is in its message). Or delete them all, and
-  that test with them: every language then gets the English pages.
+- **Look:** the app's name (everywhere it shows: the app's texts in all
+  50 languages, the page title, the home-screen name, the link preview),
+  its color (the buttons and highlights; one too dark to read on the
+  app's dark cards is refused), its logo (one square picture, made into
+  the app icons in your browser before it's sent), and the link preview
+  (the line of text and the 1200 × 630 picture shown when someone shares
+  your link — without one, your logo is shared, or the car alone on a
+  renamed app without a logo). "Back to the default" puts Hood Ride's
+  back — on a renamed app, the car without the "Hood Ride" lettering. The
+  car and ✋ on the map, and the car on the app's buttons, stay as they
+  are. The admin panel uses your color too (on a
+  light-mode computer, its buttons; its links stay a readable dark gold).
+  Hood Ride's QR code for computers is a picture of hoodride.app, so on
+  your address a computer shows only "or go to {your address} on your
+  phone".
+- **Legal pages:** who runs it (a person or a company), your contact
+  email, your country, and where the servers are. The privacy policy and
+  terms then name you instead of Hood Ride, in every language. They are a
+  template written for a small US-run neighborhood app: **you are
+  responsible for them — have a lawyer in your country check them.** Or
+  give the addresses of your own Privacy Policy and Terms of Use pages, and
+  `/privacy` and `/terms` send people there. (Changing the terms
+  themselves: also change the version in `lib/hoodride/terms.ex`, so
+  everyone is asked to agree again. Editing `priv/static/privacy.html` or
+  `terms.html`: each `privacy.<lang>.html` / `terms.<lang>.html` names the
+  English page it was translated from, so `test_js/legal.test.mjs` fails
+  until each is translated again — or deleted, so that language shows the
+  English.)
+- **Community links:** your Discord, Facebook, Instagram and other pages,
+  shown under the sign-in buttons and in the app's menu. A box left empty
+  hides that one. (Before you save any, the links in
+  `config :hoodride, :community_links` in `config/config.exs` show:
+  Hood Ride's Discord.)
+- **Currency:** amounts on ride requests show in US dollars until you pick
+  another. (Before the panel's choice, a `config :hoodride, currency: "EUR"`
+  line in `config/config.exs` still sets the starting one.)
 
-**The name**, everywhere people see it:
-- `priv/static/index.html`: the page title, the sign-in screen and the top bar
-- `priv/static/manifest.json`: the name on the phone's home screen
-- `priv/static/notfound.html`: the "page not found" page
-- `lib/hoodride_web/controllers/page_controller.ex`: the link preview
-  (`og:` tags) shown when the link is shared
-- `priv/static/app.js` and `priv/static/sendfilter.js`: a few messages
-  ("Can't reach Hood Ride…", the location-permission steps)
-- `lib/hoodride_web/controllers/admin_controller.ex`: the admin panel's
-  page title and a few of its lines ("Open Hood Ride")
-- `lib/hoodride/error_log.ex`: the error log file's first line
-- the translations, `priv/gettext/<lang>/LC_MESSAGES/default.po` (one
-  per language): the name in their English lines (`msgid`) and their
-  translated ones (`msgstr`)
-- `priv/static/i18n-<lang>.js` (one per language): made from the
-  translations, never edited by hand
+The settings are kept in the database; the logo and preview picture in a
+`brand` folder beside it.
 
-  In that order: change the name in the files above, **then** in every
-  `default.po`, and only then run `mix hoodride.i18n.extract`, then
-  `mix hoodride.i18n.build`. (A message whose English changed is a new
-  message to the translations: changed in the `.po` first, it keeps its
-  translation; otherwise it comes back blank, to translate again.)
-
-**The pictures:**
-- `priv/static/car.png`, `car-avatar.png`, `icon-180.png`, `icon-192.png`,
-  `icon-512.png`, `favicon.ico`: the logo and app icons
-  (`brand/car-source.png` is the original)
-- `priv/static/og.png`: the link-preview picture, made from
-  `assets/og/og.html` (instructions inside)
-
-**Your contact email:** both legal pages give one. A free way to have an
-address at your own domain: Cloudflare **Email Routing** (Email → Email
-Routing) forwards it to an inbox you already have.
-
-**Your currency:** amounts on ride requests show in US dollars until you
-pick another in the admin panel (below). (Before the panel's choice, a
-`config :hoodride, currency: "EUR"` line in `config/config.exs` still sets
-the starting one.)
+**Your contact email:** a free way to have an address at your own domain:
+Cloudflare **Email Routing** (Email → Email Routing) forwards it to an
+inbox you already have.
 
 ## The admin panel
 
-`https://YOUR-DOMAIN/admin` — the currency, the error log to download, and
-the server's dashboard (Phoenix's LiveDashboard: memory, connections, what
-the server is doing).
+`https://YOUR-DOMAIN/admin`. **Home:** today's numbers, the server's
+dashboard (Phoenix's LiveDashboard: memory, connections, what the server
+is doing), and the settings above plus approvals and the error log.
+**People:** find anyone by name and ban them, with a reason they see;
+turn off someone's reporting if they misuse it (and back on); and, with
+approvals on, the accounts waiting for one. **Reports:** who's been
+reported, why, by whom, and whether each was riding or driving; and
+banned people's appeals. **Admins:** who the
+admins are, and the activity log (what each admin did, kept a year).
 
 **Becoming the admin** (once): sign into your app with Google as usual,
 then on the server, from your own account:
 
 ```
-sudo bash ~/hoodride/deploy/sudo_rules.sh     # once: installs the helper
+sudo bash ~/hoodride/deploy/sudo_rules.sh     # once: installs the helpers
 sudo /usr/local/sbin/hoodride-admin-link
 ```
 
@@ -207,6 +211,36 @@ admin without a link from the server.
 to the admin panel for 15 minutes without using it, 8 hours at most;
 "Sign out of admin" ends it at once. A restart of the app signs the admin
 out too.
+
+**Removing an admin:** on the Admins page (if you last signed in with
+Google more than 10 minutes ago, it asks you to confirm with Google first;
+the last admin can't be removed there). If an admin's Google
+account is taken over, or you're locked out, do it on the server:
+
+```
+sudo /usr/local/sbin/hoodride-admin-remove            # the admins, each with a code
+sudo /usr/local/sbin/hoodride-admin-remove 1a2b3c4d   # remove the admin with that code
+```
+
+(The command can't reach the running app: an app of theirs already open
+stays connected until it reconnects — every request and reconnect after
+is checked again, so they can't do anything as an admin. With approvals
+on, removing them on the Admins page also disconnects them at once if they
+aren't approved otherwise — after their ride, if they're in one.)
+
+**Approvals** (Home → Approvals): Off (anyone may ride and drive), Drivers
+only (driving needs an admin's OK: people apply from the app), or
+Everyone (each new account waits on a screen of its own until an admin
+approves it). Turning it on applies to accounts that already exist too;
+admins never need it. It never cuts a ride in progress (that person is
+stopped when the ride ends); a ban does end it.
+
+**Bans:** a banned person sees the reason, can send an appeal, sign out or
+delete their account; nothing else. A one-way hash of their Google or
+Facebook account is kept with the ban (even if they delete it), so the ban
+holds if it signs up again. Appeals are
+deleted 30 days after you decide, reports 90 days after you deal with
+them (the daily cleanup).
 
 ## Moving to another Cloudflare account
 

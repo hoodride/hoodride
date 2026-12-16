@@ -108,6 +108,21 @@ defmodule HoodrideWeb.AvatarServingTest do
       assert get_resp_header(res, "content-security-policy") == ["default-src 'none'; sandbox"]
     end
 
+    # a banned session (or one waiting for approval) reaches only its own
+    # screen — its own photo there, no one else's (HoodrideWeb.BannedGate;
+    # review round 1)
+    test "banned: their own photo only", %{conn: conn, dir: dir} do
+      own = stored(dir, @jpeg)
+      other = stored(dir, @jpeg)
+      u = user("av-banned", "/avatars/" <> own)
+      Repo.delete_all("bans")
+      :ok = Hoodride.Moderation.ban(u.id, "Spam", "google:a")
+      session = Hoodride.TestHelpers.session_for(u.id)
+      assert session["banned"] == true
+      assert get(init_test_session(conn, session), "/avatars/#{own}").status == 200
+      assert get(init_test_session(build_conn(), session), "/avatars/#{other}").status == 403
+    end
+
     test "signed out: nothing", %{conn: conn, dir: dir} do
       name = stored(dir, @jpeg)
       assert get(conn, "/avatars/#{name}").status == 401

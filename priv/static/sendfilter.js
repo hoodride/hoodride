@@ -201,7 +201,7 @@
       const phone = t("{steps} › Use precise location", { steps: androidAppSteps(app) });
       return chromeLike(app) && !standalone
         ? t(
-            "{steps} — or, if you chose Approximate for Hood Ride: tap the icon at the left of the web address › Permissions › Reset permissions, then try again and choose Precise",
+            "{steps} — or, if you chose Approximate for {brand}: tap the icon at the left of the web address › Permissions › Reset permissions, then try again and choose Precise",
             { steps: phone }
           )
         : phone;
@@ -224,7 +224,7 @@
     if (p === "android") {
       const site =
         app === "Samsung Internet"
-          ? t("open the menu › Settings › Sites and downloads › Site permissions › Location › allow Hood Ride")
+          ? t("open the menu › Settings › Sites and downloads › Site permissions › Location › allow {brand}")
           : app === "Firefox"
             ? // (one site's own setting, under Exceptions — "Location › Ask to
             // allow" was the default for every site: a blocked one stayed
@@ -232,12 +232,12 @@
             // preference_option_phone_feature_allowed — round BA, 2026-12-07)
               t("open ⋮ › Settings › Site settings › Exceptions › this site › Location › Allowed")
             : standalone
-              ? t("open {app} › ⋮ › Settings › Site settings › Location › allow Hood Ride", { app: app || t("your browser") })
+              ? t("open {app} › ⋮ › Settings › Site settings › Location › allow {brand}", { app: app || t("your browser") })
               : t("tap the icon at the left of the web address bar (top of the screen) › Permissions › Location › Allow (choose Precise if asked)");
       return t("{site} — and in your phone's {steps} › Allow, with Use precise location on", { site, steps: androidAppSteps(app) });
     }
     return standalone
-      ? t("open your browser's Settings › Privacy and security › Site settings › Location › allow Hood Ride")
+      ? t("open your browser's Settings › Privacy and security › Site settings › Location › allow {brand}")
       : t("click the icon at the left of the web address bar (top of the browser) › Location › Allow");
   }
   const DEVICE_STEPS = {
@@ -263,13 +263,13 @@
       // told, so both, the phone's switch first (round AV, 2026-12-07)
       const steps =
         p === "android"
-          ? t("📍 Hood Ride can't get your location — {why}: {device}. Still not working? Allow Hood Ride: {steps}", {
+          ? t("📍 {brand} can't get your location — {why}: {device}. Still not working? Allow {brand}: {steps}", {
               why,
               device: DEVICE_STEPS.android(),
               steps: allowSteps(p, app, standalone),
             })
-          : t("📍 Location is blocked for Hood Ride — allow it {why}: {steps}", { why, steps: allowSteps(p, app, standalone) });
-      return p === "other" ? steps : t("{steps}. Hood Ride reloads when you come back.", { steps });
+          : t("📍 Location is blocked for {brand} — allow it {why}: {steps}", { why, steps: allowSteps(p, app, standalone) });
+      return p === "other" ? steps : t("{steps}. {brand} reloads when you come back.", { steps });
     }
     if (status === "unavailable") return t("📍 Location is off on this device — {steps} {why}", { steps: DEVICE_STEPS[p](), why });
     // (readings come, none good for 15 s: it's the setting or the walls —

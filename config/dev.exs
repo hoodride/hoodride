@@ -73,6 +73,7 @@ config :hoodride, :sign_in_failures, nil
 
 # profile photos (Hoodride.Avatars), next to the dev database
 config :hoodride, :avatar_dir, Path.expand("../avatars_dev", __DIR__)
+config :hoodride, :brand_dir, Path.expand("../brand_dev", __DIR__)
 config :hoodride, :ws_budget, nil
 
 # phone-on-LAN testing: Google's redirect URI from the request's own host

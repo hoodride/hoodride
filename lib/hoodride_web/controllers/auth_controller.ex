@@ -259,6 +259,7 @@ defmodule HoodrideWeb.AuthController do
         :admin_sign_in,
         get_session(conn, :oauth_refresh) == "admin" or get_session(conn, :oauth_admin) == true
       )
+
     expected = get_session(conn, :oauth_state)
     verifier = get_session(conn, :oauth_verifier)
     refreshing = get_session(conn, :oauth_refresh) != nil
@@ -724,6 +725,217 @@ defmodule HoodrideWeb.AuthController do
     # Never stored by a browser or a proxy (chats, a ride, who you are).
     conn = conn |> Auth.keep_signed_in() |> put_resp_header("cache-control", "no-store")
 
+    with {:ok, conn} <- banned_state(conn),
+         {:ok, conn, extra} <- approval_state(conn) do
+      full_state(conn, params, extra)
+    else
+      {:banned, conn, body} -> json(conn, body)
+      {:waiting, conn, body} -> json(conn, body)
+    end
+  end
+
+  # Approvals (Hoodride.Approvals — admin batch 2). Off: nothing. Drivers
+  # only: the app as usual, plus where driving stands (`drive`). Everyone:
+  # not approved — opening the app asks, and its waiting screen only
+  # (`approval`; the session told, HoodrideWeb.BannedGate); approved — the
+  # app. The account read only when approvals are on.
+  defp approval_state(conn) do
+    case {Hoodride.Approvals.mode(), conn.assigns.current_user} do
+      {"off", _} ->
+        {:ok, delete_session(conn, :approval_pending), %{}}
+
+      {_, nil} ->
+        {:ok, conn, %{}}
+
+      {mode, %{id: id} = u} ->
+        case account_now(id) do
+          :unavailable -> {:waiting, busy(conn), %{error: "busy"}}
+          nil -> {:ok, conn, %{}}
+          acct -> busy_if_down(conn, fn -> approval_answer(conn, mode, u, acct) end)
+        end
+    end
+  end
+
+  defp approval_answer(conn, "everyone", u, acct) do
+    cond do
+      Hoodride.Approvals.approved?(acct) ->
+        {:ok, approved_here(conn, acct), %{}}
+
+      # in a ride: the app until it ends — never cut (no "approved" note:
+      # checked again after; review round 1)
+      Hoodride.Rides.ride_id_of_user(acct.id) != nil ->
+        {:ok, delete_session(conn, :approval_pending), %{}}
+
+      true ->
+        waiting_answer(conn, u, acct)
+    end
+  end
+
+  defp approval_answer(conn, "drivers", _u, acct) do
+    {status, reason} = Hoodride.Approvals.status(acct)
+
+    {:ok, delete_session(conn, :approval_pending),
+     %{drive: %{status: Atom.to_string(status), reason: reason}}}
+  end
+
+  defp waiting_answer(conn, u, acct) do
+    :ok = Hoodride.Approvals.apply(acct.id)
+    # (a ride request still open — Everyone turned on while away: withdrawn,
+    # the driver told; it held sign-out and delete back: round 12)
+    _ = Hoodride.Requests.cancel(acct.id)
+    {status, reason} = Hoodride.Approvals.status(Accounts.get_user(acct.id) || acct)
+
+    {:waiting, put_session(conn, :approval_pending, true),
+     %{
+       user: %{id: u.id, name: u.name, photo: u.photo, provider: u.provider},
+       approval: %{status: Atom.to_string(status), reason: reason},
+       now: System.system_time(:millisecond)
+     }}
+  end
+
+  # the database refusing a step after the account's read (asking, the
+  # admins list): "busy" — never a crash page (round 12)
+  defp busy_if_down(conn, fun) do
+    fun.()
+  rescue
+    e ->
+      if Hoodride.Repo.down?(e),
+        do: {:waiting, busy(conn), %{error: "busy"}},
+        else: reraise(e, __STACKTRACE__)
+  end
+
+  # this session's account checked approved, for this generation of checks
+  # (Hoodride.Approvals.epoch/0)
+  # (an admin only as an admin: never noted — a removed admin is checked
+  # again at the next request: round 3)
+  defp approved_here(conn, acct) do
+    conn = delete_session(conn, :approval_pending)
+
+    if Hoodride.Approvals.approved_on_account?(acct),
+      do: put_session(conn, :approval_ok, Hoodride.Approvals.epoch()),
+      else: conn
+  end
+
+  # The connection pass with approvals "Everyone" on: an account not
+  # approved gets none. A session checked approved for this generation
+  # (approved_here/1) isn't read again — no database read per connect;
+  # after a change (a new setting, someone turned down) once more. Not
+  # approved but in a ride: `{:ride, conn}` — a pass that connects only
+  # while the ride lasts (HoodrideWeb.Auth.token_user/1).
+  # → {:ok, conn} | {:admin, conn} | {:ride, conn} | {:no, conn} | :unavailable
+  defp approved_to_connect(conn, user) do
+    cond do
+      Hoodride.Approvals.mode() != "everyone" ->
+        {:ok, conn}
+
+      get_session(conn, :approval_ok) == Hoodride.Approvals.epoch() ->
+        {:ok, conn}
+
+      # (the gate's own reading this request — never asked again: a busy
+      # moment between the two reads was a crash page, rounds 48, 49)
+      conn.assigns[:gate_standing] == :admin ->
+        {:admin, conn}
+
+      conn.assigns[:gate_standing] == :ride ->
+        {:ride, conn}
+
+      true ->
+        case account_now(user.id) do
+          :unavailable ->
+            :unavailable
+
+          nil ->
+            {:no, conn}
+
+          acct ->
+            cond do
+              Hoodride.Approvals.approved_on_account?(acct) -> {:ok, approved_here(conn, acct)}
+              # an admin (approved as one): a pass checked again at connect
+              Hoodride.Approvals.approved?(acct) -> {:admin, approved_here(conn, acct)}
+              Hoodride.Rides.ride_id_of_user(acct.id) != nil -> {:ride, conn}
+              true -> {:no, conn}
+            end
+        end
+    end
+  end
+
+  # POST /api/apply — "Apply to be a driver" (or asking, with Everyone on):
+  # → {"status": "waiting" | "approved" | "rejected"}
+  # Off: "approved" at once, nobody queued (a sheet left open while the
+  # admin turned approvals off — review round 1)
+  def apply(conn, params),
+    do: busy_if_down(conn, fn -> do_apply(conn, params) end) |> applied(conn)
+
+  # (busy_if_down's answer for a refusal: the conn it gives)
+  defp applied({:waiting, conn, body}, _), do: json(conn, body)
+  defp applied(conn, _), do: conn
+
+  defp do_apply(conn, _params) do
+    with %{id: id} <- conn.assigns.current_user,
+         :ok <- if(Hoodride.Approvals.mode() == "off", do: :off, else: :ok),
+         :ok <- Hoodride.Approvals.apply(id),
+         %Accounts.User{} = acct <- Accounts.get_user(id) do
+      # (with the admin's reason when turned down — round 2)
+      {status, reason} = Hoodride.Approvals.status(acct)
+      json(conn, %{status: Atom.to_string(status), reason: reason})
+    else
+      nil -> conn |> put_status(401) |> json(%{error: "signed_out"})
+      :off -> json(conn, %{status: "approved", reason: nil})
+    end
+  end
+
+  # A session marked banned (HoodrideWeb.BannedGate): the account read — still
+  # banned: its banned screen only (the reason, its appeal); lifted since:
+  # the mark off, the app as usual. The database busy: "try again".
+  defp banned_state(conn) do
+    with %{id: id} = u <- conn.assigns.current_user,
+         true <- get_session(conn, :banned) == true do
+      case account_now(id) do
+        :unavailable ->
+          {:banned, busy(conn), %{error: "busy"}}
+
+        %Accounts.User{banned_at: at} = acct when is_integer(at) ->
+          appeal = Hoodride.Moderation.appeal_of(acct)
+
+          {:banned, conn,
+           %{
+             user: %{id: u.id, name: u.name, photo: u.photo, provider: u.provider},
+             banned: %{reason: acct.ban_reason, appeal: appeal && appeal.status},
+             now: System.system_time(:millisecond)
+           }}
+
+        _ ->
+          {:ok, delete_session(conn, :banned)}
+      end
+    else
+      _ -> {:ok, conn}
+    end
+  end
+
+  # (Accounts.profile/1: the database not answering said, never a crash —
+  # and its `:user_lookup` seam lets the tests make it so: round 40)
+  defp account_now(id) do
+    case Accounts.profile(id) do
+      {:error, :unavailable} -> :unavailable
+      acct -> acct
+    end
+  end
+
+  # POST /api/appeal {"message": …} — a banned account's one appeal
+  # (Hoodride.Moderation): 200 ok; 409 exists / not_banned; 422 message
+  def appeal(conn, params) do
+    with %{id: id} <- conn.assigns.current_user do
+      case Hoodride.Moderation.appeal(id, params["message"]) do
+        :ok -> json(conn, %{ok: true})
+        {:error, :message} -> conn |> put_status(422) |> json(%{error: "message"})
+        {:error, why} -> conn |> put_status(409) |> json(%{error: Atom.to_string(why)})
+      end
+    else
+      _ -> conn |> put_status(401) |> json(%{error: "signed_out"})
+    end
+  end
+
+  defp full_state(conn, params, extra) do
     with %{} = u <- conn.assigns.current_user,
          # a ride too busy to answer: retried like a busy database, never
          # "no ride" (the app would close it: Hoodride.RideBusyTest)
@@ -743,29 +955,36 @@ defmodule HoodrideWeb.AuthController do
 
       case Accounts.profiles(ids) do
         {:ok, people} ->
-          json(conn, %{
-            user: %{id: u.id, name: u.name, photo: u.photo, provider: u.provider},
-            # not yet agreed to the current Terms of Use: the app asks first
-            # (and gets no connection token until then)
-            terms_agreed: terms_agreed,
-            ride: ride_state(ride, u.id, people),
-            conversations: conversation_state(convos, people),
-            # the chat list in pages (owner, 2026-11-14): where the next
-            # starts (GET /api/chats?before=), and the unread in the rest
-            more: cursor_text(page.more),
-            unread_more: page.unread_rest |> Map.values() |> Enum.sum(),
-            unread_rest: page.unread_rest,
-            rest: page.rest,
-            open_request: open_request_state(open, people),
-            pending_requests: pending_request_state(pending, people, u.id),
-            # live map presence, so a reload RESUMES a raised hand or an
-            # on-duty shift instead of orphaning the row as a ghost
-            hand: Hoodride.Geo.hand_of(u.id),
-            on_map: Hoodride.Geo.driver_on_map?(u.id),
-            # the server's clock (ms): message times are on it, and a phone's
-            # clock can be off — the chat list's "2m ago" corrects for it
-            now: System.system_time(:millisecond)
-          })
+          json(
+            conn,
+            Map.merge(extra, %{
+              user: %{id: u.id, name: u.name, photo: u.photo, provider: u.provider},
+              # not yet agreed to the current Terms of Use: the app asks first
+              # (and gets no connection token until then)
+              terms_agreed: terms_agreed,
+              ride: ride_state(ride, u.id, people),
+              conversations: conversation_state(convos, people),
+              # the chat list in pages (owner, 2026-11-14): where the next
+              # starts (GET /api/chats?before=), and the unread in the rest
+              more: cursor_text(page.more),
+              unread_more: page.unread_rest |> Map.values() |> Enum.sum(),
+              unread_rest: page.unread_rest,
+              rest: page.rest,
+              open_request: open_request_state(open, people),
+              pending_requests: pending_request_state(pending, people, u.id),
+              # live map presence, so a reload RESUMES a raised hand or an
+              # on-duty shift instead of orphaning the row as a ghost
+              hand: Hoodride.Geo.hand_of(u.id),
+              on_map: Hoodride.Geo.driver_on_map?(u.id),
+              # an admin turned their reporting off: the app says so when
+              # Report is tapped — a temporary limit explained where it's
+              # tried (owner, 2026-12-12; the server still refuses on Send)
+              reports_off: Hoodride.Reports.reports_off_now?(u.id),
+              # the server's clock (ms): message times are on it, and a phone's
+              # clock can be off — the chat list's "2m ago" corrects for it
+              now: System.system_time(:millisecond)
+            })
+          )
 
         {:error, :unavailable} ->
           conn |> put_status(503) |> json(%{error: "busy"})
@@ -1061,11 +1280,36 @@ defmodule HoodrideWeb.AuthController do
       # the Terms of Use first (Hoodride.Terms): no map, rides or chats
       # before. (Read from the session: no database read here.)
       user ->
-        if Hoodride.Terms.agreed?(user),
-          # the build too: a tab whose socket can't connect (it fetches a
-          # fresh token after a failed connect) still learns a new version
-          do: json(conn, %{token: Auth.socket_token(user), build: HoodrideWeb.Build.current()}),
-          else: conn |> put_status(403) |> json(%{error: "terms"})
+        if Hoodride.Terms.agreed?(user) do
+          # approvals "Everyone": not approved, no connection
+          # (approved_to_connect/2 — Hoodride.Approvals)
+          case approved_to_connect(conn, user) do
+            # the build too: a tab whose socket can't connect (it fetches a
+            # fresh token after a failed connect) still learns a new version
+            {:ok, conn} ->
+              json(conn, %{token: Auth.socket_token(user), build: HoodrideWeb.Build.current()})
+
+            {kind, conn} when kind in [:ride, :admin] ->
+              json(conn, %{
+                token: Auth.socket_token(user, kind),
+                build: HoodrideWeb.Build.current()
+              })
+
+            {:no, conn} ->
+              conn
+              |> put_session(:approval_pending, true)
+              |> put_status(403)
+              |> json(%{error: "approval"})
+
+            :unavailable ->
+              conn
+              |> put_resp_header("retry-after", HoodrideWeb.CurrentUser.retry_after())
+              |> put_status(503)
+              |> json(%{error: "busy"})
+          end
+        else
+          conn |> put_status(403) |> json(%{error: "terms"})
+        end
     end
   end
 
@@ -1214,5 +1458,14 @@ defmodule HoodrideWeb.AuthController do
     if Application.get_env(:hoodride, :oauth_redirect_from_request, false),
       do: "#{conn.scheme}://#{conn.host}:#{conn.port}/auth/#{p}/callback",
       else: HoodrideWeb.Endpoint.url() <> "/auth/#{p}/callback"
+  end
+
+  # a "busy" (503) for the approval and ban reads (admin batch 2): when to
+  # try again, 2 or 3 s — as every "busy", never everyone on one beat
+  # (owner, 2026-11-20; round 43)
+  defp busy(conn) do
+    conn
+    |> put_resp_header("retry-after", HoodrideWeb.CurrentUser.retry_after())
+    |> put_status(503)
   end
 end

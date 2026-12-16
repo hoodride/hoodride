@@ -11,31 +11,66 @@ defmodule HoodrideWeb.AdminController do
   """
   use HoodrideWeb, :controller
 
+  # a save the database refuses: "try again" on Home — never a crash page
+  # (round 9); a page it can't build: said so, 503 (round 42 — the Today
+  # card's numbers were a crash page). Any other error is a bug: raised
+  def action(conn, _opts) do
+    apply(__MODULE__, action_name(conn), [conn, conn.params])
+  rescue
+    e ->
+      cond do
+        not Hoodride.Repo.down?(e) -> reraise(e, __STACKTRACE__)
+        conn.method == "POST" -> redirect(conn, to: "/admin?error=failed")
+        true -> HoodrideWeb.AdminPage.unavailable(conn)
+      end
+  end
+
   alias Hoodride.{Admin, I18n}
-  alias HoodrideWeb.{AdminAuth, StaticVersions}
+  alias HoodrideWeb.AdminAuth
+
+  import HoodrideWeb.AdminPage,
+    only: [
+      name_html: 1,
+      send_page: 3,
+      send_admin: 4,
+      warn: 1,
+      ok: 1,
+      avatar: 2,
+      date: 1,
+      fill: 2,
+      csrf: 0,
+      e: 1
+    ]
 
   # GET /admin — what to do next, or the panel
   def index(conn, params) do
     lang = HoodrideWeb.Lang.pick(conn)
     user = conn.assigns[:current_user]
+    status = AdminAuth.status(get_session(conn), user)
 
-    # (the bar's actions: Sign out of admin, once the panel's open)
-    {conn, body, actions} =
-      cond do
-        # (a computer, say — the app itself is phone-only: the sign-in
-        # starts here, the bot check included; owner, 2026-12-11)
-        is_nil(user) ->
-          {conn, solo(sign_in(conn, lang, params["signin"], true)), ""}
+    cond do
+      # (a computer, say — the app itself is phone-only: the sign-in
+      # starts here, the bot check included; owner, 2026-12-11)
+      is_nil(user) ->
+        send_page(conn, lang, solo(sign_in(conn, lang, params["signin"], true)))
 
-        AdminAuth.fresh?(get_session(conn), user) ->
-          AdminAuth.touch(conn)
-          {conn, panel(lang, params), sign_out_button(lang)}
+      # (back from a Google confirmation that didn't work — Remove, after
+      # 10 minutes — the panel still open: told so, as the sign-in page
+      # would; it landed here saying nothing: round 39)
+      status == :open ->
+        AdminAuth.touch(conn)
+        send_admin(conn, lang, "/admin", note(lang, params["signin"]) <> panel(lang, params))
 
-        true ->
-          {AdminAuth.sign_out(conn), solo(sign_in(conn, lang, params["signin"], false)), ""}
-      end
+      # (the database busy for the check: said so — the admin time kept,
+      # never signed out for it: round 41)
+      status == :busy ->
+        AdminAuth.busy(conn)
 
-    page(conn, lang, body, actions)
+      true ->
+        conn
+        |> AdminAuth.sign_out()
+        |> send_page(lang, solo(sign_in(conn, lang, params["signin"], false)))
+    end
   end
 
   # GET /admin/claim?code=… — a one-time admin link: the code goes into the
@@ -51,6 +86,72 @@ defmodule HoodrideWeb.AdminController do
 
   def claim(conn, _params), do: redirect(conn, to: "/admin?signin=link")
 
+  # GET /admin/admins (admins only — the router): who the admins are, each
+  # with Remove (admin batch 2 — owner, 2026-12-11)
+  def admins(conn, params) do
+    lang = HoodrideWeb.Lang.pick(conn)
+
+    send_admin(conn, lang, "/admin/admins", admins_page(lang, params))
+  end
+
+  # POST /admin/admins/remove (admins only) — Phoenix's "sudo mode": a
+  # Google confirmation within 10 minutes, else this page asking for one
+  # (a link to Google, back here after: `:admin_return`), nothing removed
+  # yet; never the last admin. Not a redirect straight on to Google: the
+  # pages' CSP `form-action 'self'` covers a form's redirects too, and
+  # Chrome and Safari refuse the submit (MDN form-action; round 38)
+  def remove_admin(conn, %{"identity" => identity}) when is_binary(identity) do
+    cond do
+      not AdminAuth.sudo?(conn) ->
+        conn
+        |> put_session(:admin_return, "/admin/admins?confirmed=1")
+        |> put_session(:admin_return_at, System.os_time(:second))
+        |> redirect(to: "/admin/admins?confirm=1")
+
+      true ->
+        case Admin.remove_admin(identity, AdminAuth.admin_identity(conn)) do
+          :ok ->
+            # (approvals on: they counted as approved as an admin — stopped
+            # now if they aren't otherwise: round 3)
+            Hoodride.Approvals.after_admin_removed(identity)
+            redirect(conn, to: "/admin/admins?removed=1")
+
+          :last ->
+            redirect(conn, to: "/admin/admins?error=last")
+
+          :none ->
+            redirect(conn, to: "/admin/admins")
+        end
+    end
+  end
+
+  def remove_admin(conn, _params), do: redirect(conn, to: "/admin/admins")
+
+  # POST /admin/approval — mode ("off" | "drivers" | "everyone"; admins
+  # only): Hoodride.Approvals
+  def approval(conn, %{"mode" => mode}) when is_binary(mode) do
+    case Hoodride.Approvals.set_mode(mode, AdminAuth.admin_identity(conn)) do
+      :ok -> redirect(conn, to: "/admin?saved=approval")
+      _ -> redirect(conn, to: "/admin")
+    end
+  end
+
+  def approval(conn, _params), do: redirect(conn, to: "/admin")
+
+  # POST /admin/links — the community's links (Hoodride.Links): one per
+  # network, empty for none; one refused: nothing saved, told which
+  def links(conn, params) do
+    fields = Map.new(Hoodride.Links.networks(), &{&1.key, params[&1.key]})
+
+    case Hoodride.Links.save(fields, AdminAuth.admin_identity(conn)) do
+      :ok ->
+        redirect(conn, to: "/admin?saved=links")
+
+      {:error, key} ->
+        redirect(conn, to: "/admin?" <> URI.encode_query(%{"error" => "links", "which" => key}))
+    end
+  end
+
   # POST /admin/currency (admins only — the router)
   # (text only: a crafted `currency[x]=1` came as a map and crashed — review
   # round 9; anything else falls to the refusal below)
@@ -58,7 +159,8 @@ defmodule HoodrideWeb.AdminController do
     code = code |> String.trim() |> String.upcase()
 
     if Admin.currency_code?(code) do
-      :ok = Admin.put_setting("currency", code)
+      # (recorded, as every setting — round 9; both or neither — round 10)
+      :ok = Admin.save_setting("currency", code, AdminAuth.admin_identity(conn), "currency")
       redirect(conn, to: "/admin?saved=currency")
     else
       redirect(conn, to: "/admin?error=currency")
@@ -66,6 +168,15 @@ defmodule HoodrideWeb.AdminController do
   end
 
   def currency(conn, _params), do: redirect(conn, to: "/admin?error=currency")
+
+  # GET /admin/stats — the Today card's numbers, for its own refresh
+  # (admin.js; owner, 2026-12-12: every Limits.admin_stats_refresh_ms while
+  # the tab is seen) — counts only, nobody named
+  def stats(conn, _params), do: json(conn, Hoodride.Stats.summary())
+
+  # GET /admin/waiting — the menu's badges and the lists' markers, asked
+  # now and then by every admin page (HoodrideWeb.AdminLists)
+  def waiting(conn, _params), do: json(conn, HoodrideWeb.AdminLists.state())
 
   # GET /admin/log (admins only) — the warnings and errors file, straight
   # (owner, 2026-12-05: no filter; our log lines carry no personal data)
@@ -85,52 +196,6 @@ defmodule HoodrideWeb.AdminController do
     conn |> AdminAuth.sign_out() |> redirect(to: "/admin")
   end
 
-  # ===== The page =====
-
-  # The layout (owner, 2026-12-11: one narrow column left a desktop's width
-  # unused): a top bar — the title, and Sign out of admin on the right
-  # (wrapping under it when narrow) — then the content. The panel's
-  # sections are cards in one grid: Google's "feed" canonical layout ("the
-  # grid can adapt from a single, scrolling column to a multi-column
-  # scrolling feed", developer.android.com/develop/ui/compose/layouts/
-  # adaptive/canonical-layouts) in web.dev's CSS (repeat(auto-fit,
-  # minmax(…, 1fr)) — "RAM"), cards as PatternFly's dashboard guidelines
-  # (one topic each, a title, actions at the bottom; 16 px gaps; most
-  # important first — the order a phone shows them in). Plain CSS
-  # (admin.css), no framework.
-  defp page(conn, lang, body, actions) do
-    dir = if I18n.rtl?(lang), do: ~s( dir="rtl"), else: ""
-    title = e(I18n.t(lang, "Admin"))
-
-    html =
-      StaticVersions.stamp("""
-      <!doctype html>
-      <html lang="#{lang}"#{dir}>
-      <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="robots" content="noindex, nofollow">
-        <title>#{title} · Hood Ride</title>
-        <link rel="stylesheet" href="/admin.css">
-      </head>
-      <body>
-      <main class="admin">
-      <header class="admin-bar"><h1>#{title}</h1>#{actions}</header>
-      #{body}
-      </main>
-      <script src="/turnstile.js"></script>
-      <script src="/admin.js"></script>
-      </body>
-      </html>
-      """)
-
-    conn
-    |> HoodrideWeb.Lang.vary()
-    |> put_resp_header("cache-control", "no-store")
-    |> put_resp_content_type("text/html")
-    |> send_resp(200, html)
-  end
-
   # Sign in with Google. Signed out: a whole sign-in from here — with
   # Cloudflare's check first when it's on, as the app's own sign-in
   # (turnstile.js → POST /auth/start → /auth/google?admin=1; admin.js).
@@ -146,8 +211,11 @@ defmodule HoodrideWeb.AdminController do
 
     check =
       case signed_out && HoodrideWeb.Turnstile.on?() && HoodrideWeb.Turnstile.site_key() do
-        key when is_binary(key) -> ~s( data-turnstile="#{e(key)}")
-        _ -> ""
+        key when is_binary(key) ->
+          ~s( data-turnstile="#{e(key)}" data-wait-ms="#{Hoodride.Limits.admin_start_wait_ms()}")
+
+        _ ->
+          ""
       end
 
     """
@@ -188,29 +256,37 @@ defmodule HoodrideWeb.AdminController do
   defp note(lang, "limit"),
     do: warn(I18n.t(lang, "Too many tries — wait a few minutes, then try again."))
 
+  # (the admin step refused by the database — AdminAuth.after_sign_in:
+  # round 43)
+  defp note(lang, "busy"),
+    do: warn(I18n.t(lang, "Sign-in is busy right now — try again in a moment."))
+
   defp note(lang, why) when why in ["failed", "blocked"],
     do: warn(I18n.t(lang, "Sign-in didn't work — try again."))
 
   defp note(_lang, _), do: ""
 
-  defp warn(text), do: ~s(<p class="admin-note" role="alert">#{e(text)}</p>)
-
   defp panel(lang, params) do
-    token = Plug.CSRFProtection.get_csrf_token()
     code = Admin.currency()
 
-    saved =
-      if params["saved"] == "currency",
-        do: ~s(<p class="admin-ok" role="status">#{e(I18n.t(lang, "Saved."))}</p>),
-        else: ""
+    saved = if params["saved"] == "currency", do: ok(I18n.t(lang, "Saved.")), else: ""
 
     error =
-      if params["error"] == "currency",
-        do: warn(I18n.t(lang, "Not a currency code — pick one from the list.")),
+      case params["error"] do
+        "currency" -> warn(I18n.t(lang, "Not a currency code — pick one from the list."))
+        _ -> ""
+      end
+
+    # (the database refusing a save — from any card: at the top, as a flash,
+    # not in the Currency card far from the one used: rounds 9, 39)
+    failed =
+      if params["error"] == "failed",
+        do: warn(I18n.t(lang, "Couldn't save right now — try again in a moment.")),
         else: ""
 
     """
-    <div class="admin-grid">
+    #{failed}<div class="admin-grid">
+    #{today_card(lang)}
     <section class="admin-card">
       <h2>#{e(I18n.t(lang, "Server dashboard"))}</h2>
       <p>#{e(I18n.t(lang, "Memory, connections and what the server is doing, live."))}</p>
@@ -221,12 +297,16 @@ defmodule HoodrideWeb.AdminController do
       <p>#{e(I18n.t(lang, "Amounts in ride requests and Trips are shown in it."))}</p>
       #{saved}#{error}
       <form method="post" action="/admin/currency" class="admin-currency">
-        <input type="hidden" name="_csrf_token" value="#{e(token)}">
+        #{csrf()}
         <input type="search" id="currency-search" class="admin-input" hidden placeholder="#{e(I18n.t(lang, "Search"))}" aria-label="#{e(I18n.t(lang, "Search"))}" autocomplete="off">
         <input id="currency-code" name="currency" class="admin-input" value="#{e(code)}" maxlength="3" pattern="[A-Za-z]{3}" required aria-label="#{e(I18n.t(lang, "Currency"))}" data-lang="#{lang}">
         <button type="submit" class="admin-button">#{e(I18n.t(lang, "Save"))}</button>
       </form>
     </section>
+    #{approval_card(lang, params)}
+    #{look_card(lang, params)}
+    #{links_card(lang, params)}
+    #{legal_card(lang, params)}
     <section class="admin-card">
       <h2>#{e(I18n.t(lang, "Error log"))}</h2>
       <p>#{e(I18n.t(lang, "Warnings and errors from the last few days, as a text file — to send to whoever fixes the app."))}</p>
@@ -236,17 +316,431 @@ defmodule HoodrideWeb.AdminController do
     """
   end
 
-  defp sign_out_button(lang) do
+  # The app's look (Hoodride.Brand, Hoodride.BrandFiles — admin batch 2):
+  # its name, its color, its logo, the link preview's picture and line —
+  # each with "back to the app's own". The pictures are drawn at each size
+  # in this browser (admin.js) and sent by script; without one, a note.
+  defp look_card(lang, params) do
+    note =
+      case params do
+        %{"saved" => "look"} ->
+          ok(I18n.t(lang, "Saved."))
+
+        %{"error" => "name"} ->
+          # (warn escapes it: the number filled plainly, never escaped twice)
+          warn(
+            String.replace(
+              I18n.t(
+                lang,
+                "Not a name we can use — at most {n} characters, without < > & ` { }, quote marks or backslashes."
+              ),
+              "{n}",
+              Integer.to_string(Hoodride.Limits.brand_chars())
+            )
+          )
+
+        %{"error" => "dark"} ->
+          warn(I18n.t(lang, "Too dark to read on the app — pick a lighter color."))
+
+        %{"error" => "color"} ->
+          warn(I18n.t(lang, "Not a color — pick one."))
+
+        %{"error" => "line"} ->
+          warn(I18n.t(lang, "That line is too long."))
+
+        %{"error" => "text"} ->
+          warn(I18n.t(lang, "Couldn't use that text — check it and save again."))
+
+        _ ->
+          ""
+      end
+
+    preview = HoodrideWeb.PageController.preview_image()
+
+    reset = fn what ->
+      """
+      <form method="post" action="/admin/look/reset" class="admin-inline">
+        #{csrf()}<input type="hidden" name="what" value="#{what}">
+        <button type="submit" class="admin-link">#{e(I18n.t(lang, "Back to the default"))}</button>
+      </form>
+      """
+    end
+
+    # (no maxlength on the name below: the browser counts UTF-16 units, the
+    # server what's seen — an emoji 2, a flag 4 — and at 30 that halves a
+    # name the server takes; its own message says the limit. The longer
+    # boxes keep theirs: stricter, never wrong, and far from it in use —
+    # rounds 42-44; a comment here, never one sent in the page)
     """
-    <form method="post" action="/admin/sign-out">
-      <input type="hidden" name="_csrf_token" value="#{e(Plug.CSRFProtection.get_csrf_token())}">
-      <button type="submit" class="admin-link">#{e(I18n.t(lang, "Sign out of admin"))}</button>
-    </form>
+    <section class="admin-card">
+      <h2>#{e(I18n.t(lang, "Look"))}</h2>
+      <p>#{e(I18n.t(lang, "Your app's name, color and logo, and what a shared link shows."))}</p>
+      #{note}
+      <form method="post" action="/admin/look/name" class="admin-form">
+        #{csrf()}
+        <label>#{e(I18n.t(lang, "Name"))}<input name="name" class="admin-input" value="#{e(Hoodride.Brand.name())}" required></label>
+        <button type="submit" class="admin-button">#{e(I18n.t(lang, "Save"))}</button>
+      </form>
+      #{reset.("name")}
+      <form method="post" action="/admin/look/accent" class="admin-form">
+        #{csrf()}
+        <label>#{e(I18n.t(lang, "Color"))}<input type="color" name="accent" class="admin-color" value="#{e(Hoodride.Brand.accent())}"></label>
+        <button type="submit" class="admin-button">#{e(I18n.t(lang, "Save"))}</button>
+      </form>
+      #{reset.("accent")}
+      <div class="admin-form" id="logo-box" data-csrf="#{e(Plug.CSRFProtection.get_csrf_token())}" data-upload-ms="#{Hoodride.Limits.admin_upload_ms()}" data-sizes="#{Enum.join(Hoodride.BrandFiles.sizes(), " ")}" data-opaque="#{Hoodride.BrandFiles.opaque_size()}">
+        <img id="logo-current" src="#{e(HoodrideWeb.PageController.logo_image())}" alt="" class="admin-logo-current" width="64" height="64">
+        <label>#{e(I18n.t(lang, "Logo (a square picture works best)"))}<input type="file" id="logo-file" accept="image/png,image/jpeg,image/webp"></label>
+        <p class="admin-note" id="logo-error" role="alert" hidden data-picture="#{e(I18n.t(lang, "Couldn't use that picture — try another."))}" data-save="#{e(I18n.t(lang, "Couldn't save that — try again"))}" data-reach="#{e(Hoodride.Brand.fill(I18n.t(lang, "Couldn't reach {brand} — try again"), lang))}">#{e(I18n.t(lang, "Couldn't use that picture — try another."))}</p>
+      </div>
+      #{reset.("logo")}
+      <div class="admin-form" id="preview-box" data-w="#{Hoodride.Limits.preview_width()}" data-h="#{Hoodride.Limits.preview_height()}" data-quality="#{Hoodride.Limits.preview_jpeg_quality()}">
+        <img id="preview-current" src="#{e(preview)}" alt="" class="admin-preview-current" width="#{Hoodride.Limits.preview_width()}" height="#{Hoodride.Limits.preview_height()}">
+        <label>#{fill(I18n.t(lang, "Link preview picture (cut to {w} × {h})"), w: Integer.to_string(Hoodride.Limits.preview_width()), h: Integer.to_string(Hoodride.Limits.preview_height()))}<input type="file" id="preview-file" accept="image/png,image/jpeg,image/webp"></label>
+        <p class="admin-note" id="preview-error" role="alert" hidden data-picture="#{e(I18n.t(lang, "Couldn't use that picture — try another."))}" data-save="#{e(I18n.t(lang, "Couldn't save that — try again"))}" data-reach="#{e(Hoodride.Brand.fill(I18n.t(lang, "Couldn't reach {brand} — try again"), lang))}">#{e(I18n.t(lang, "Couldn't use that picture — try another."))}</p>
+      </div>
+      #{reset.("preview")}
+      <form method="post" action="/admin/look/preview-line" class="admin-form">
+        #{csrf()}
+        <label>#{e(I18n.t(lang, "Link preview line"))}<input name="line" class="admin-input" value="#{e(Hoodride.Brand.preview_line())}" maxlength="#{Hoodride.Limits.preview_chars()}"></label>
+        <button type="submit" class="admin-button">#{e(I18n.t(lang, "Save"))}</button>
+      </form>
+      <h3>#{e(I18n.t(lang, "Roughly how a shared link looks"))}</h3>
+      <div class="admin-share">
+        <img id="share-image" src="#{e(preview)}" alt="" width="#{Hoodride.Limits.preview_width()}" height="#{Hoodride.Limits.preview_height()}">
+        <div class="admin-share-text">
+          <span class="admin-share-host">#{e(HoodrideWeb.Endpoint.host())}</span>
+          <strong id="share-title" data-saved="#{e(Hoodride.Brand.name())}">#{name_html(Hoodride.Brand.name())}</strong>
+          <span id="share-line" data-default="#{e(Hoodride.Brand.default_preview_line())}">#{e(Hoodride.Brand.preview_line())}</span>
+        </div>
+      </div>
+      <p class="admin-muted">#{e(I18n.t(lang, "Apps keep old previews for a while: Facebook for days, X up to a week. Links shared before a change keep the old one."))} <a href="https://developers.facebook.com/tools/debug/" target="_blank" rel="noopener noreferrer">#{e(I18n.t(lang, "Ask Facebook to look again"))}</a></p>
+    </section>
+    """
+  end
+
+  # Legal pages (Hoodride.Legal): who runs this install, for its Privacy
+  # Policy and Terms — the template's filled-in parts (Discourse's model) —
+  # or links to pages of their own. The countries named in the admin's
+  # language (CLDR — priv/countries.json), in its own alphabetical order.
+  defp legal_card(lang, params) do
+    alias Hoodride.Legal
+
+    note =
+      case params do
+        %{"saved" => "legal"} ->
+          ok(I18n.t(lang, "Saved."))
+
+        %{"error" => "legal"} ->
+          warn(I18n.t(lang, "One of these isn't right — check it and save again."))
+
+        _ ->
+          ""
+      end
+
+    options = fn chosen ->
+      lang
+      |> Legal.codes_in_order()
+      |> Enum.map(&{&1, Legal.country_name(&1, lang)})
+      |> Enum.map_join(fn {c, name} ->
+        sel = if c == chosen, do: " selected", else: ""
+        ~s(<option value="#{c}"#{sel}>#{e(name)}</option>)
+      end)
+    end
+
+    url_value = fn v -> e(v || "") end
+    # (who runs it, the email — unset: empty, the default as a placeholder;
+    # saved as shown it stays the default and follows a rename: review
+    # round 2)
+
+    """
+    <section class="admin-card">
+      <h2>#{e(I18n.t(lang, "Legal pages"))}</h2>
+      <p class="admin-note">#{e(I18n.t(lang, "These pages are a template. You're responsible for them — check them with a lawyer where you are."))}</p>
+      #{note}
+      <form method="post" action="/admin/legal" class="admin-form">
+        #{csrf()}
+        <label>#{e(I18n.t(lang, "Who runs it (a person or a company)"))}<input name="operator" class="admin-input" value="#{e(Hoodride.Admin.setting("operator") || "")}" placeholder="#{e(Legal.operator())}" maxlength="#{Hoodride.Limits.operator_chars()}"></label>
+        <label>#{e(I18n.t(lang, "Contact email"))}<input type="email" name="email" class="admin-input" value="#{e(Hoodride.Admin.setting("operator_email") || "")}" placeholder="#{e(Legal.email())}" maxlength="#{Hoodride.Limits.email_chars()}"></label>
+        <label>#{e(I18n.t(lang, "Their country"))}<select name="country" class="admin-input">#{options.(Legal.country())}</select></label>
+        <label>#{e(I18n.t(lang, "Where the servers are"))}<select name="server_country" class="admin-input">#{options.(Legal.server_country())}</select></label>
+        <label>#{e(I18n.t(lang, "Your own Privacy Policy page (optional)"))}<input type="url" name="privacy_url" class="admin-input" value="#{url_value.(Legal.own_page("privacy"))}" maxlength="#{Hoodride.Limits.legal_url_chars()}" placeholder="https://"></label>
+        <label>#{e(I18n.t(lang, "Your own Terms of Use page (optional)"))}<input type="url" name="terms_url" class="admin-input" value="#{url_value.(Legal.own_page("terms"))}" maxlength="#{Hoodride.Limits.legal_url_chars()}" placeholder="https://"></label>
+        <button type="submit" class="admin-button">#{e(I18n.t(lang, "Save"))}</button>
+      </form>
+    </section>
+    """
+  end
+
+  # The community's links (Hoodride.Links): a box per network, https only,
+  # each optional — shown under the app's sign-in buttons and in its menu
+  defp links_card(lang, params) do
+    now = Map.new(Hoodride.Links.current())
+
+    note =
+      case params do
+        %{"saved" => "links"} ->
+          ok(I18n.t(lang, "Saved."))
+
+        %{"error" => "links", "which" => key} ->
+          name = Enum.find_value(Hoodride.Links.networks(), "", &(&1.key == key && &1.name))
+          # (in the admin's language, as its box's label: round 40)
+          name = if key == "website", do: I18n.t(lang, "Website"), else: name
+
+          warn(
+            String.replace(
+              I18n.t(lang, "{network}: not a link to that site (https only)."),
+              "{network}",
+              name
+            )
+          )
+
+        _ ->
+          ""
+      end
+
+    boxes =
+      for net <- Hoodride.Links.networks() do
+        label = if net.key == "website", do: I18n.t(lang, "Website"), else: net.name
+
+        ~s(<label>#{e(label)}<input type="url" name="#{net.key}" class="admin-input" value="#{e(Map.get(now, net.key, ""))}" maxlength="#{Hoodride.Limits.link_chars()}" placeholder="https://" autocomplete="off"></label>)
+      end
+
+    """
+    <section class="admin-card">
+      <h2>#{e(I18n.t(lang, "Community links"))}</h2>
+      <p>#{e(I18n.t(lang, "Your community's pages, shown under the sign-in buttons and in the app's menu. Leave a box empty to hide it."))}</p>
+      #{note}
+      <form method="post" action="/admin/links" class="admin-form">
+        #{csrf()}
+        #{Enum.join(boxes)}
+        <button type="submit" class="admin-button">#{e(I18n.t(lang, "Save"))}</button>
+      </form>
+    </section>
+    """
+  end
+
+  # "Today" (Hoodride.Stats): counts only, nobody named — first, the most
+  # looked at (PatternFly: the most important card first)
+  defp today_card(lang) do
+    s = Hoodride.Stats.summary()
+
+    stats =
+      for {key, n, label} <- [
+            {"accounts", s.accounts, I18n.t(lang, "Accounts")},
+            {"drivers_online", s.drivers_online, I18n.t(lang, "Drivers online now")},
+            {"rides_today", s.rides_today, I18n.t(lang, "Rides today")},
+            {"rides_week", s.rides_week, I18n.t(lang, "Rides in the last 7 days")},
+            {"requests_waiting", s.requests_waiting, I18n.t(lang, "Ride requests waiting")}
+          ] do
+        ~s(<div class="admin-stat"><span class="admin-stat-n" data-stat="#{key}">#{n}</span>
+<span class="admin-muted">#{e(label)}</span></div>)
+      end
+
+    """
+    <section class="admin-card" id="today-card" data-refresh-ms="#{Hoodride.Limits.admin_stats_refresh_ms()}" data-wait-ms="#{Hoodride.Limits.admin_stats_wait_ms()}" data-spread="#{Hoodride.Limits.admin_stats_spread()}">
+      <h2>#{e(I18n.t(lang, "Today (UTC)"))}</h2>
+      <div class="admin-stats">#{Enum.join(stats)}</div>
+      <p class="admin-stats-foot">
+        <span class="admin-muted" id="stats-updated" data-template="#{e(I18n.t(lang, "Updated {time}"))}"></span>
+        <button type="button" class="admin-link" id="stats-refresh" hidden>#{e(I18n.t(lang, "Refresh"))}</button>
+      </p>
+    </section>
+    """
+  end
+
+  # GET /admin/activity — what admins did (Hoodride.Admin.actions/1),
+  # newest first (OWASP: administrative actions are logged)
+  def activity(conn, _params) do
+    lang = HoodrideWeb.Lang.pick(conn)
+    send_admin(conn, lang, "/admin/activity", activity_page(lang))
+  end
+
+  defp activity_page(lang) do
+    actions = Admin.actions()
+    names = names_of(Enum.flat_map(actions, &[&1.by, &1.target]))
+
+    rows =
+      case actions do
+        [] ->
+          ~s(<p class="admin-muted">#{e(I18n.t(lang, "Nothing yet."))}</p>)
+
+        _ ->
+          items =
+            Enum.map_join(actions, fn a ->
+              who =
+                if a.by == "server",
+                  do: I18n.t(lang, "Server"),
+                  else: Map.get(names, a.by) || I18n.t(lang, "No account")
+
+              whom =
+                if a.target, do: Map.get(names, a.target) || I18n.t(lang, "No account"), else: nil
+
+              """
+              <li>#{date(a.at)} · <strong>#{name_html(who)}</strong> · #{e(action_label(lang, a.action))}#{if whom, do: " · " <> name_html(whom), else: ""}#{if a.note, do: ~s( · <q><bdi>#{e(note_label(lang, a.action, a.note))}</bdi></q>), else: ""}</li>
+              """
+            end)
+
+          ~s(<ul class="admin-activity">#{items}</ul>)
+      end
+
+    """
+    <section class="admin-card admin-wide">
+      <h2>#{e(I18n.t(lang, "Activity"))}</h2>
+      #{rows}
+    </section>
+    """
+  end
+
+  # a setting's key or an approvals mode: said in the admin's language,
+  # never the code's English word (round 8); an admin's own words (a ban's
+  # reason) as written
+  defp note_label(lang, "setting", "brand"), do: I18n.t(lang, "Name")
+  defp note_label(lang, "setting", "accent"), do: I18n.t(lang, "Color")
+
+  defp note_label(lang, "setting", note) when note in ["logo", "preview_image", "preview_line"],
+    do: I18n.t(lang, "Look")
+
+  defp note_label(lang, "setting", "legal"), do: I18n.t(lang, "Legal pages")
+  defp note_label(lang, "setting", "currency"), do: I18n.t(lang, "Currency")
+  defp note_label(lang, "setting", "links"), do: I18n.t(lang, "Community links")
+  defp note_label(lang, "approval_mode", "off"), do: I18n.t(lang, "Off — no approval needed")
+  defp note_label(lang, "approval_mode", "drivers"), do: I18n.t(lang, "Drivers only")
+  defp note_label(lang, "approval_mode", "everyone"), do: I18n.t(lang, "Everyone")
+  defp note_label(_lang, _action, note), do: note
+
+  defp action_label(lang, "add_admin"), do: I18n.t(lang, "Made admin")
+  defp action_label(lang, "remove_admin"), do: I18n.t(lang, "Removed as admin")
+  defp action_label(lang, "ban"), do: I18n.t(lang, "Banned")
+  defp action_label(lang, "unban"), do: I18n.t(lang, "Ban lifted")
+  defp action_label(lang, "appeal_lifted"), do: I18n.t(lang, "Appeal: ban lifted")
+  defp action_label(lang, "appeal_kept"), do: I18n.t(lang, "Appeal: ban kept")
+  defp action_label(lang, "approve"), do: I18n.t(lang, "Approved")
+  defp action_label(lang, "reject"), do: I18n.t(lang, "Rejected")
+  defp action_label(lang, "approval_mode"), do: I18n.t(lang, "Approvals set")
+  defp action_label(lang, "dismiss_reports"), do: I18n.t(lang, "Reports dismissed")
+  defp action_label(lang, "reports_off"), do: I18n.t(lang, "Reporting turned off")
+  defp action_label(lang, "reports_on"), do: I18n.t(lang, "Reporting turned back on")
+  defp action_label(lang, "setting"), do: I18n.t(lang, "Setting changed")
+  defp action_label(_lang, other), do: other
+
+  # identities ("google:<sub>") → the accounts' names, in one query each
+  # kind of sign-in
+  defp names_of(identities) do
+    identities
+    |> Enum.filter(&is_binary/1)
+    |> Enum.uniq()
+    |> Enum.flat_map(fn id ->
+      case String.split(id, ":", parts: 2) do
+        [p, sub] -> [{p, sub}]
+        _ -> []
+      end
+    end)
+    |> Enum.group_by(&elem(&1, 0), &elem(&1, 1))
+    |> Enum.flat_map(fn {p, subs} ->
+      import Ecto.Query
+
+      Hoodride.Repo.all(
+        from(u in "users",
+          where: u.provider == ^p and u.provider_id in ^subs,
+          select: {u.provider_id, u.name}
+        )
+      )
+      |> Enum.map(fn {sub, name} -> {p <> ":" <> sub, name} end)
+    end)
+    |> Map.new()
+  end
+
+  # Approvals (Hoodride.Approvals): Off / Drivers only / Everyone, the one
+  # in force checked; how many accounts it would stop, said before saving
+  # (owner, 2026-12-11)
+  defp approval_card(lang, params) do
+    mode = Hoodride.Approvals.mode()
+
+    choices =
+      for {v, label} <- [
+            {"off", I18n.t(lang, "Off — no approval needed")},
+            {"drivers", I18n.t(lang, "Drivers only")},
+            {"everyone", I18n.t(lang, "Everyone")}
+          ] do
+        checked = if v == mode, do: " checked", else: ""
+
+        ~s(<label class="admin-choice"><input type="radio" name="mode" value="#{v}"#{checked}> #{e(label)}</label>)
+      end
+
+    count =
+      fill(I18n.t(lang, "Accounts that would need approval now: {n}"),
+        n: Integer.to_string(Hoodride.Approvals.needing_count())
+      )
+
+    saved = if params["saved"] == "approval", do: ok(I18n.t(lang, "Saved.")), else: ""
+
+    """
+    <section class="admin-card">
+      <h2>#{e(I18n.t(lang, "Approvals"))}</h2>
+      <p>#{e(I18n.t(lang, "Who needs an admin's OK first. Turned on, accounts made before need it too; admins never do."))}</p>
+      #{saved}
+      <form method="post" action="/admin/approval" class="admin-form">
+        #{csrf()}
+        #{Enum.join(choices)}
+        <p class="admin-muted">#{count}</p>
+        <button type="submit" class="admin-button">#{e(I18n.t(lang, "Save"))}</button>
+      </form>
+    </section>
+    """
+  end
+
+  # The Admins page: each admin (photo, name, since when) with Remove — two
+  # steps (Remove, then "Remove as admin" — no script needed: <details>)
+  defp admins_page(lang, params) do
+    note =
+      case params do
+        %{"removed" => "1"} -> ok(I18n.t(lang, "Removed."))
+        %{"error" => "last"} -> warn(I18n.t(lang, "The last admin can't be removed."))
+        %{"confirmed" => "1"} -> ok(I18n.t(lang, "Confirmed — tap Remove again."))
+        %{"confirm" => "1"} -> confirm_first(lang)
+        _ -> ""
+      end
+
+    rows =
+      for a <- Admin.admins() do
+        name = a.name || I18n.t(lang, "No account")
+
+        """
+        <li class="admin-person">
+          #{avatar(a.photo, name)}
+          <div class="admin-person-text"><strong>#{name_html(name)}</strong><span>#{fill(I18n.t(lang, "Admin since {date}"), date: date(a.since))}</span></div>
+          <details class="admin-confirm">
+            <summary class="admin-link">#{e(I18n.t(lang, "Remove"))}</summary>
+            <form method="post" action="/admin/admins/remove">
+              #{csrf()}
+              <input type="hidden" name="identity" value="#{e(a.identity)}">
+              <button type="submit" class="admin-button">#{e(I18n.t(lang, "Remove as admin"))}</button>
+            </form>
+          </details>
+        </li>
+        """
+      end
+
+    """
+    <section class="admin-card admin-wide">
+      <h2>#{e(I18n.t(lang, "Admins"))}</h2>
+      #{note}
+      <ul class="admin-people">#{Enum.join(rows)}</ul>
+      <p class="admin-muted">#{e(I18n.t(lang, "To add an admin, run hoodride-admin-link on the server."))}</p>
+    </section>
+    """
+  end
+
+  # Remove without a recent Google confirmation: asked for one — Google a
+  # plain link (a link isn't a form: `form-action` doesn't apply; remove_admin)
+  defp confirm_first(lang) do
+    """
+    #{warn(I18n.t(lang, "Confirm it's you with Google, then tap Remove again."))}
+    <p><a class="admin-button" href="/auth/google?admin=1">#{e(I18n.t(lang, "Continue with Google"))}</a></p>
     """
   end
 
   # a page of one thing (signing in, a link's answer): one readable column
   defp solo(body), do: ~s(<div class="admin-solo">#{body}</div>)
-
-  defp e(text), do: text |> Plug.HTML.html_escape() |> IO.iodata_to_binary()
 end

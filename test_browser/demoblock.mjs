@@ -125,6 +125,13 @@ await journey("demoblock: in the demo, End chat closes the chat; Block hides the
   await dee.eval(`(showEndChat(state.chatPeer), true)`);
   // block your ride partner: the ride ends, as the server does in the real app
   await dee.waitFor(`state.ride && state.ride.status === "connected"`, "accepted", 8000);
+  // (round 4) reporting your ride partner: "Also block" not ticked — it
+  // would end the ride, and that sheet doesn't say so
+  await dee.eval(`(openReportSheet(drivers[3], document.getElementById("btn-mode")), true)`);
+  await dee.waitFor(shown("report-sheet"), "the report sheet");
+  check(!(await dee.eval(`document.getElementById("report-also-block").checked`)), "your ride partner: Also block not ticked");
+  await dee.click("report-cancel");
+  await dee.waitFor(`!document.querySelector(".closing")`, "faded", 5000);
   await dee.click("chat-block");
   await dee.waitFor(shown("block-sheet"), "the Block sheet");
   await dee.click("block-yes");
@@ -162,5 +169,37 @@ await journey("demoblock: in the demo, End chat closes the chat; Block hides the
   await dee.waitFor(`!${shown("block-sheet")}`, "unblocked");
   await dee.eval(`(closeBlockedSheet(), closeSettings(), true)`);
   await dee.waitFor(`!!mockHand && mockHand.visible`, "their ✋ back at once", 3000);
+
+  // (review round 1: the demo's Report ignored "Also block" — the real app
+  // blocks them too)
+  step("Report the ✋ rider from their card, Also block ticked: Report sent — and blocked, their ✋ gone");
+  await dee.eval(`(mockHand.marker.getElement().click(), true)`);
+  await dee.waitFor(`${shown("peer-card")} && state.cardPeer === mockHand`, "their card");
+  await dee.click("peer-report");
+  await dee.waitFor(shown("report-sheet"), "the report sheet");
+  check(await dee.eval(`document.getElementById("report-also-block").checked`), "Also block: ticked");
+  await dee.eval(`(document.getElementById("toast").textContent = "", document.querySelector('input[name="report-reason"][value="harassment"]').checked = true, true)`);
+  await dee.click("report-send");
+  await dee.waitFor(`!${shown("report-sheet")} && document.getElementById("toast").textContent === "Report sent."`, "Report sent.", 5000);
+  await dee.waitFor(`demoBlocked.some((p) => p.name === HAND_RIDER.name) && !(mockHand && mockHand.visible)`, "blocked: the ✋ gone", 5000);
+
+  // (review round 2: the demo took a second report of the same person —
+  // the real app says it's already reported)
+  step("a second report of the same person: already reported, as the real app");
+  const reportFirst = async () => {
+    await dee.eval(`(openReportSheet(drivers[0], document.getElementById("btn-mode")), true)`);
+    await dee.waitFor(shown("report-sheet"), "the report sheet");
+    await dee.eval(`(document.getElementById("toast").textContent = "", document.getElementById("report-also-block").checked = false, document.querySelector('input[name="report-reason"][value="other"]').checked = true, true)`);
+    await dee.click("report-send");
+  };
+  await reportFirst();
+  await dee.waitFor(`!${shown("report-sheet")} && document.getElementById("toast").textContent === "Report sent."`, "the first: Report sent.", 5000);
+  await dee.waitFor(`!document.querySelector(".closing")`, "faded", 5000);
+  await reportFirst();
+  await dee.waitFor(`document.getElementById("report-error").textContent.startsWith("You've already reported")`, "the second: already reported", 5000);
+  // (round 3) "Also block" ticked: said — and blocked, as the real app
+  await dee.eval(`(document.getElementById("report-also-block").checked = true, true)`);
+  await dee.click("report-send");
+  await dee.waitFor(`!${shown("report-sheet")} && document.getElementById("toast").textContent.startsWith("You've already reported") && drivers[0].blocked`, "already reported — and blocked", 5000);
   check(dee.errors.length === 0, "no page errors", dee.errors);
 });

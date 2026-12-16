@@ -77,6 +77,10 @@ defmodule HoodrideWeb.NearCoversTest do
     "block-sheet" => "block / unblock, asked first: a dialog (mapOutOfSight)",
     "blocked-backdrop" => "the Blocked people list: a dialog with its own backdrop",
     "blocked-sheet" => "the Blocked people list: a dialog (mapOutOfSight)",
+    "drive-backdrop" => "asking to drive (approvals): a dialog with its own backdrop",
+    "drive-sheet" => "asking to drive (approvals): a dialog (mapOutOfSight)",
+    "report-backdrop" => "reporting someone: a dialog with its own backdrop",
+    "report-sheet" => "reporting someone: a dialog (mapOutOfSight)",
     # straight in <body>
     "load-fail" =>
       "the \"couldn't load\" message: over the whole screen, shown only when the app itself didn't load (no map, no search)",
@@ -237,7 +241,8 @@ defmodule HoodrideWeb.NearCoversTest do
 
   # the page's own top level, besides its three screens: anything placed
   # straight in <body> sits over the map too
-  @body_ok ~w(screen-login screen-terms screen-map tag:script tag:noscript)
+  # (screen-banned: a ban or an approval wait — a screen of its own, no map)
+  @body_ok ~w(screen-login screen-terms screen-banned screen-map tag:script tag:noscript)
   test "every element straight in <body> (outside the three screens): covering, or not counted for a reason" do
     kids = children("<body", "</body>")
     assert "screen-map" in kids and "lang-sheet" in kids, inspect(kids)
@@ -303,6 +308,17 @@ defmodule HoodrideWeb.NearCoversTest do
 
     for [id] <- Regex.scan(~r/"([^"]+)"/, ids, capture: :all_but_first) ++ [["settings-sheet"]] do
       assert @html =~ ~s(id="#{id}"), "mapOutOfSight reads #{id}, which no longer exists"
+    end
+
+    # …and every dialog named here as out of sight is one it reads (the
+    # report and ask-to-drive dialogs were not — admin batch 2)
+    read = Regex.scan(~r/"([^"]+)"/, ids, capture: :all_but_first) |> List.flatten()
+
+    for {id, why} <- @not_counted,
+        String.ends_with?(id, "-sheet"),
+        why =~ "(mapOutOfSight)",
+        id not in ["settings-sheet"] do
+      assert id in read, "#{id}: said to be out of sight, but mapOutOfSight doesn't read it"
     end
   end
 
@@ -668,7 +684,7 @@ defmodule HoodrideWeb.NearCoversTest do
 
     # (the block dialogs too, 2026-11-15)
     assert o =~
-             ~s{return ["car-sheet", "pay-sheet", "phone-sheet", "phoneask-sheet", "req-sheet", "requests-sheet", "trips-sheet", "places-sheet", "place-sheet", "nav-sheet", "lang-sheet", "block-sheet", "blocked-sheet"].some((id) => shown(id, false));}
+             ~s{return ["car-sheet", "pay-sheet", "phone-sheet", "phoneask-sheet", "req-sheet", "requests-sheet", "trips-sheet", "places-sheet", "place-sheet", "nav-sheet", "lang-sheet", "block-sheet", "blocked-sheet", "drive-sheet", "report-sheet"].some((id) => shown(id, false));}
   end
 
   test "the old strip model (and the watch's old fixed wait) is gone everywhere — the app, the tests, the journeys" do

@@ -141,7 +141,9 @@ defmodule HoodrideWeb.TermsTest do
         )
 
       # the car above it, smaller than on the sign-in screen (owner, 2026-10-31)
-      assert screen =~ ~s(<img class="terms-car" src="car.png" alt="" />
+      # — the install's own logo, as the sign-in screen's: an admin's logo
+      # there and Hood Ride's car here, the next screen (round 57)
+      assert screen =~ ~s(<img class="terms-car" src="__HOODRIDE_LOGO__" alt="" />
       <h1 data-t>Before you start</h1>)
       css = File.read!("priv/static/styles.css")
       assert css =~ ~r/\.terms-car \{[^}]*width: 120px;/

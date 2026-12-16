@@ -20,6 +20,26 @@ defmodule HoodrideWeb.LoadFailTest do
 
   @english "Couldn't load Hood Ride — check your connection"
   @old "Your browser is too old for Hood Ride — update it to continue"
+  # the catalog's words: the app's name filled in (the admin's —
+  # Hoodride.Brand, admin batch 2)
+  @english_id "Couldn't load {brand} — check your connection"
+  @old_id "Your browser is too old for {brand} — update it to continue"
+
+  defp tr(lang, id), do: Hoodride.Brand.fill(I18n.t(lang, id))
+
+  # the server's own: escaped, the name in <bdi> where directions may clash
+  defp html_tr(lang, id) do
+    name =
+      Hoodride.Brand.name()
+      |> Plug.HTML.html_escape()
+      |> IO.iodata_to_binary()
+      |> Hoodride.Brand.bdi(lang)
+
+    I18n.t(lang, id)
+    |> Plug.HTML.html_escape()
+    |> IO.iodata_to_binary()
+    |> String.replace("{brand}", name)
+  end
 
   test "English: the message as written, hidden, with a link back to this page", %{conn: conn} do
     body = get(conn, "/").resp_body
@@ -33,28 +53,29 @@ defmodule HoodrideWeb.LoadFailTest do
   test "another language: both words in it, from the server — no script needed" do
     for lang <- I18n.known() -- ["en"] do
       body = PageController.with_load_fail(page(), lang)
-      text = Plug.HTML.html_escape(I18n.t(lang, @english))
+      # (the name in <bdi> where directions may clash — round 65)
+      text = html_tr(lang, @english_id)
       again = Plug.HTML.html_escape(I18n.t(lang, "Try again"))
       assert body =~ ~s(<p class="load-fail-text">#{text}</p>), lang
       assert body =~ ~s(href="">#{again}</a>), lang
-      old = Plug.HTML.html_escape(I18n.t(lang, @old))
+      old = html_tr(lang, @old_id)
       assert body =~ ~s(<p class="load-fail-old" hidden>#{old}</p>), lang
     end
   end
 
   test "the page itself, opened in Japanese, carries them", %{conn: conn} do
     body = get(conn, "/ja").resp_body
-    text = Plug.HTML.html_escape(I18n.t("ja", @english))
+    text = Plug.HTML.html_escape(tr("ja", @english_id))
     assert text != @english
     assert body =~ ~s(<p class="load-fail-text">#{text}</p>)
     assert body =~ ~s(href="">#{Plug.HTML.html_escape(I18n.t("ja", "Try again"))}</a>)
-    assert body =~ ~s(>#{Plug.HTML.html_escape(I18n.t("ja", @old))}</p>)
+    assert body =~ ~s(>#{Plug.HTML.html_escape(tr("ja", @old_id))}</p>)
   end
 
   test "every language has the message translated (none falls back to English)" do
     for lang <- I18n.known() -- ["en", "en-XA"] do
-      refute I18n.t(lang, @english) == @english, "#{lang}: not translated"
-      refute I18n.t(lang, @old) == @old, "#{lang}: 'too old' not translated"
+      refute I18n.t(lang, @english_id) == @english_id, "#{lang}: not translated"
+      refute I18n.t(lang, @old_id) == @old_id, "#{lang}: 'too old' not translated"
     end
   end
 

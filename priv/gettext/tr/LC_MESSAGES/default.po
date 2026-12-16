@@ -29,6 +29,18 @@ msgstr "{name} adlı kişinin yolculuğu kabul ediliyor…"
 msgid "Accepting…"
 msgstr "Kabul ediliyor…"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Accounts"
+msgstr "Hesaplar"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Accounts that would need approval now: {n}"
+msgstr "Şu anda onay gerektirecek hesaplar: {n}"
+
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex
+msgid "Activity"
+msgstr "Etkinlik"
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Add"
 msgstr "Ekle"
@@ -69,13 +81,37 @@ msgstr "Adres (isteğe bağlı)"
 msgid "Address: too long — at most {n}"
 msgstr "Adres: çok uzun — en fazla {n}"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/admin_page.ex
 msgid "Admin"
 msgstr "Yönetici"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Admin since {date}"
+msgstr "{date} tarihinden beri yönetici"
+
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex
+msgid "Admins"
+msgstr "Yöneticiler"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Admins can't be banned — remove them as admin first."
+msgstr "Yöneticiler yasaklanamaz — önce yöneticilikten çıkarın."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Allow reports again"
+msgstr "Yeniden şikayet etmesine izin ver"
 
 #: priv/static/app.js
 msgid "Already added"
 msgstr "Zaten eklendi"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Already banned — their ban stays as it is."
+msgstr "Zaten yasaklı — yasak olduğu gibi kalır."
+
+#: priv/static/app.js
+msgid "Also block {name}"
+msgstr "{name} kişisini de engelle"
 
 #: priv/static/index.html
 msgid "Amount (optional)"
@@ -94,12 +130,80 @@ msgid "Amounts in ride requests and Trips are shown in it."
 msgstr "Yolculuk isteklerindeki ve Yolculuklardaki tutarlar bu para biriminde gösterilir."
 
 #: priv/static/app.js
+msgid "An admin sees your name and photo, and approves or turns it down."
+msgstr "Bir yönetici adını ve fotoğrafını görür, onaylar ya da reddeder."
+
+#: priv/static/app.js
+msgid "An admin will look at your account. This screen updates by itself."
+msgstr "Bir yönetici hesabına bakacak. Bu ekran kendiliğinden güncellenir."
+
+#: priv/static/index.html
+msgid "Appeal"
+msgstr "İtiraz et"
+
+#: priv/static/app.js
+msgid "Appeal sent — waiting for review."
+msgstr "İtiraz gönderildi — inceleme bekleniyor."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Appeal: ban kept"
+msgstr "İtiraz: yasak sürüyor"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Appeal: ban lifted"
+msgstr "İtiraz: yasak kaldırıldı"
+
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Appeals"
+msgstr "İtirazlar"
+
+#: priv/static/index.html
+msgid "Apply to be a driver"
+msgstr "Sürücü olmak için başvur"
+
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Approvals"
+msgstr "Onaylar"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Approvals are off — turn them on at Home."
+msgstr "Onaylar kapalı — Ana Sayfa'dan açın."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Approvals set"
+msgstr "Onay ayarı değişti"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Approve"
+msgstr "Onayla"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Approved"
+msgstr "Onaylandı"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Approved."
+msgstr "Onaylandı."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Apps keep old previews for a while: Facebook for days, X up to a week. Links shared before a change keep the old one."
+msgstr "Uygulamalar eski önizlemeleri bir süre saklar: Facebook günlerce, X bir haftaya kadar. Bir değişiklikten önce paylaşılan bağlantılar eskisini korur."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Ask Facebook to look again"
+msgstr "Facebook'tan yeniden okumasını iste"
+
+#: priv/static/app.js
 msgid "Ask {name} for a ride"
 msgstr "{name} kişisinden yolculuk iste"
 
 #: priv/static/app.js
 msgid "Asked the first time you navigate"
 msgstr "İlk kez yol tarifi aldığında sorulur"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Asked {date}"
+msgstr "{date} tarihinde istedi"
 
 #: priv/static/app.js
 msgid "At least {min} characters"
@@ -109,9 +213,41 @@ msgstr "En az {min} karakter"
 msgid "Back"
 msgstr "Geri"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Back to the default"
+msgstr "Varsayılana dön"
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Back to the request"
 msgstr "İsteğe dön"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Ban"
+msgstr "Yasakla"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Ban kept."
+msgstr "Yasak sürüyor."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Ban lifted"
+msgstr "Yasak kaldırıldı"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Ban lifted."
+msgstr "Yasak kaldırıldı."
+
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Banned"
+msgstr "Yasaklı"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Banned {date}"
+msgstr "{date} tarihinde yasaklandı"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Banned."
+msgstr "Yasaklandı."
 
 #: priv/static/index.html
 msgid "Before you start"
@@ -178,16 +314,20 @@ msgid "By continuing, you agree to our {terms} and {privacy}."
 msgstr "Devam ederek {terms} ve {privacy} metinlerimizi kabul etmiş olursun."
 
 #: priv/static/app.js
-msgid "Can't reach Hood Ride — retrying…"
-msgstr "Hood Ride'a bağlanılamıyor. Yeniden deneniyor…"
+msgid "Can't reach {brand} — retrying…"
+msgstr "{brand}'a bağlanılamıyor. Yeniden deneniyor…"
 
 #: priv/static/app.js
-msgid "Can't reach Hood Ride — try again"
-msgstr "Hood Ride'a bağlanılamıyor. Tekrar dene"
+msgid "Can't reach {brand} — try again"
+msgstr "{brand}'a bağlanılamıyor. Tekrar dene"
 
 #: priv/static/app.js
 msgid "Can't remove it on this phone"
 msgstr "Bu telefondan kaldırılamıyor"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Can't report"
+msgstr "Şikayet edemez"
 
 #: priv/static/app.js
 msgid "Can't save changes on this phone"
@@ -285,13 +425,25 @@ msgstr "Kapat"
 msgid "Close settings"
 msgstr "Ayarları kapat"
 
-#: priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/index.html
 msgid "Color"
 msgstr "Renk"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Community links"
+msgstr "Topluluk bağlantıları"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Confirm it's you with Google to open the admin panel."
 msgstr "Yönetici panelini açmak için Google ile siz olduğunuzu doğrulayın."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Confirm it's you with Google, then tap Remove again."
+msgstr "Google ile siz olduğunuzu doğrulayın, ardından Kaldır'a bir kez daha dokunun."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Confirmed — tap Remove again."
+msgstr "Onaylandı — Kaldır'a bir kez daha dokunun."
 
 #: priv/static/index.html
 msgid "Connecting…"
@@ -301,11 +453,15 @@ msgstr "Bağlanılıyor…"
 msgid "Connection problem — retrying"
 msgstr "Bağlantı sorunu. Yeniden deneniyor"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Contact email"
+msgstr "İletişim e-postası"
+
 #: priv/static/index.html
 msgid "Continue with Facebook"
 msgstr "Facebook ile devam et"
 
-#: priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/index.html
 msgid "Continue with Google"
 msgstr "Google ile devam et"
 
@@ -353,10 +509,6 @@ msgstr "Hesabın silinemedi. Oturumun kapatıldı — tekrar denemek için yenid
 msgid "Couldn't end the chat — try again"
 msgstr "Sohbet bitirilemedi. Tekrar dene"
 
-#: lib/hoodride_web/controllers/page_controller.ex
-msgid "Couldn't load Hood Ride — check your connection"
-msgstr "Hood Ride yüklenemedi. Bağlantını kontrol et"
-
 #: priv/static/app.js
 msgid "Couldn't load messages — try again"
 msgstr "Mesajlar yüklenemedi. Tekrar dene."
@@ -365,21 +517,29 @@ msgstr "Mesajlar yüklenemedi. Tekrar dene."
 msgid "Couldn't load older chats — tap to try again"
 msgstr "Eski sohbetler yüklenemedi. Tekrar denemek için dokun"
 
+#: lib/hoodride_web/admin_page.ex
+msgid "Couldn't load this page right now — try again in a moment."
+msgstr "Bu sayfa şu anda yüklenemedi. Birazdan tekrar dene."
+
+#: lib/hoodride_web/controllers/page_controller.ex
+msgid "Couldn't load {brand} — check your connection"
+msgstr "{brand} yüklenemedi. Bağlantını kontrol et"
+
 #: priv/static/app.js
 msgid "Couldn't load — tap to try again"
 msgstr "Yüklenemedi. Tekrar denemek için dokun"
 
 #: priv/static/app.js
-msgid "Couldn't reach Hood Ride — check your connection and try again."
-msgstr "Hood Ride'a bağlanılamadı. Bağlantını kontrol edip tekrar dene."
-
-#: priv/static/app.js
-msgid "Couldn't reach Hood Ride — try again"
-msgstr "Hood Ride'a bağlanılamadı. Tekrar dene"
-
-#: priv/static/app.js
 msgid "Couldn't reach the server — try again"
 msgstr "Sunucuya ulaşılamadı. Tekrar dene"
+
+#: priv/static/app.js
+msgid "Couldn't reach {brand} — check your connection and try again."
+msgstr "{brand}'a bağlanılamadı. Bağlantını kontrol edip tekrar dene."
+
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
+msgid "Couldn't reach {brand} — try again"
+msgstr "{brand}'a bağlanılamadı. Tekrar dene"
 
 #: priv/static/googlerefresh.js
 msgid "Couldn't refresh automatically — tap your profile picture at the top left, then Change, then Refresh from Google"
@@ -393,17 +553,21 @@ msgstr "Şu anda yenilenemedi. Daha sonra tekrar dene"
 msgid "Couldn't save it on this phone"
 msgstr "Bu telefona kaydedilemedi"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/app.js
 msgid "Couldn't save right now — try again in a moment."
 msgstr "Şu anda kaydedilemedi. Birazdan tekrar dene."
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't save that — try again"
 msgstr "Kaydedilemedi. Tekrar dene"
 
 #: priv/static/app.js
 msgid "Couldn't send the request"
 msgstr "İstek gönderilemedi"
+
+#: priv/static/app.js
+msgid "Couldn't send — try again"
+msgstr "Gönderilemedi — tekrar deneyin"
 
 #: priv/static/app.js
 msgid "Couldn't sign in — try again"
@@ -416,6 +580,14 @@ msgstr "Çıkış yapılamadı. Tekrar dene"
 #: priv/static/app.js
 msgid "Couldn't unblock — try again"
 msgstr "Engel kaldırılamadı. Tekrar dene"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Couldn't use that picture — try another."
+msgstr "Bu görsel kullanılamadı — başka bir tane deneyin."
+
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Couldn't use that text — check it and save again."
+msgstr "Bu metin kullanılamadı — kontrol edip yeniden kaydedin."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Currency"
@@ -454,6 +626,22 @@ msgstr "Varış yeri"
 msgid "Destination: too long — at most {n}"
 msgstr "Varış yeri: çok uzun — en fazla {n}"
 
+#: priv/static/index.html
+msgid "Details (optional)"
+msgstr "Ayrıntılar (isteğe bağlı)"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Dismiss"
+msgstr "Yoksay"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Dismissed."
+msgstr "Yoksayıldı."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Don't name who reported them."
+msgstr "Kimin şikayet ettiğini yazmayın."
+
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Download"
 msgstr "İndir"
@@ -473,6 +661,18 @@ msgstr "Sürücü"
 #: priv/static/app.js
 msgid "Driver can't take this one — try another"
 msgstr "Sürücü bu yolculuğu alamıyor. Başka birini dene"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Drivers online now"
+msgstr "Şu anda çevrimiçi sürücüler"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Drivers only"
+msgstr "Yalnızca sürücüler"
+
+#: priv/static/app.js
+msgid "Driving needs an admin's approval"
+msgstr "Araç kullanmak için yönetici onayı gerekir"
 
 #: priv/static/app.js
 msgid "Edit"
@@ -497,6 +697,14 @@ msgstr "Önce yolculuğunu bitir."
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Error log"
 msgstr "Hata kaydı"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Everyone"
+msgstr "Herkes"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
+msgid "Fake profile"
+msgstr "Sahte profil"
 
 #: priv/static/app.js
 msgid "Finish your current ride first"
@@ -527,8 +735,8 @@ msgid "Give this driver a minute before asking again"
 msgstr "Tekrar istemeden önce bu sürücüye bir dakika ver"
 
 #: priv/static/notfound.html
-msgid "Go to Hood Ride"
-msgstr "Hood Ride'a git"
+msgid "Go to {brand}"
+msgstr "{brand}'a git"
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -568,25 +776,13 @@ msgctxt "car color, describing a car"
 msgid "Green"
 msgstr "yeşil"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
+msgid "Harassment"
+msgstr "Taciz"
+
+#: lib/hoodride_web/admin_page.ex, priv/static/app.js
 msgid "Home"
 msgstr "Ev"
-
-#: priv/static/app.js
-msgid "Hood Ride is busy — trying again…"
-msgstr "Hood Ride şu an yoğun. Yeniden deneniyor…"
-
-#: priv/static/index.html
-msgid "Hood Ride on Discord"
-msgstr "Discord'da Hood Ride"
-
-#: priv/static/app.js
-msgid "Hood Ride was opened on another device"
-msgstr "Hood Ride başka bir cihazda açıldı"
-
-#: priv/static/index.html
-msgid "Hood Ride works on your phone"
-msgstr "Hood Ride telefonunda çalışır"
 
 #: priv/static/app.js
 msgid "How riders can pay"
@@ -600,13 +796,25 @@ msgstr "Kabul ediyorum"
 msgid "I'm here"
 msgstr "Geldim"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "In a ride now — banning ends it."
+msgstr "Şu anda bir yolculukta — yasaklamak yolculuğu bitirir."
+
 #: priv/static/app.js
 msgid "In the demo: on this page only"
 msgstr "Demoda: yalnızca bu sayfada"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Joined {date}"
+msgstr "{date} tarihinde katıldı"
+
 #: priv/static/app.js
 msgid "Just the name — share links, handles and numbers in chat"
 msgstr "Yalnızca adı — bağlantıları, kullanıcı adlarını ve numaraları sohbette paylaşın"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Keep ban"
+msgstr "Yasağı sürdür"
 
 #: priv/static/app.js, priv/static/index.html
 msgid "Kept on this phone until you sign out"
@@ -624,6 +832,22 @@ msgstr "3. sokaktaki çamaşırhane"
 msgid "Leave demo"
 msgstr "Demodan çık"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Legal pages"
+msgstr "Yasal sayfalar"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Lift ban"
+msgstr "Yasağı kaldır"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Link preview line"
+msgstr "Bağlantı önizleme metni"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Link preview picture (cut to {w} × {h})"
+msgstr "Bağlantı önizleme görseli ({w} × {h} boyutuna kırpılır)"
+
 #: priv/static/app.js
 msgid "Loading older chats…"
 msgstr "Eski sohbetler yükleniyor…"
@@ -631,6 +855,18 @@ msgstr "Eski sohbetler yükleniyor…"
 #: priv/static/app.js
 msgid "Loading…"
 msgstr "Yükleniyor…"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Logo (a square picture works best)"
+msgstr "Logo (en iyisi kare bir görsel)"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Look"
+msgstr "Görünüm"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Made admin"
+msgstr "Yönetici yapıldı"
 
 #: priv/static/index.html
 msgid "Make"
@@ -696,7 +932,7 @@ msgstr "Model"
 msgid "My phone number"
 msgstr "Telefon numaram"
 
-#: priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/index.html
 msgid "Name"
 msgstr "Ad"
 
@@ -728,9 +964,25 @@ msgstr "Kartında asla görünmez. Çıkış yapana kadar bu telefonda saklanır
 msgid "New messages"
 msgstr "Yeni mesajlar"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "No account"
+msgstr "Hesap yok"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "No appeals waiting."
+msgstr "Bekleyen itiraz yok."
+
 #: priv/static/index.html
 msgid "No languages found"
 msgstr "Dil bulunamadı"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "No one by that name."
+msgstr "Bu adda kimse yok."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "No one is waiting."
+msgstr "Bekleyen kimse yok."
 
 #: priv/static/app.js
 msgid "No phone number"
@@ -739,6 +991,10 @@ msgstr "Telefon numarası yok"
 #: priv/static/app.js
 msgid "No places yet"
 msgstr "Henüz yer yok"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "No reports waiting."
+msgstr "Bekleyen şikayet yok."
 
 #: priv/static/app.js
 msgid "No ride requests waiting"
@@ -753,12 +1009,28 @@ msgid "None yet"
 msgstr "Henüz yok"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Not a color — pick one."
+msgstr "Bu bir renk değil — bir tane seçin."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Not a currency code — pick one from the list."
 msgstr "Bu bir para birimi kodu değil — listeden birini seçin."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Not a name we can use — at most {n} characters, without < > & ` { }, quote marks or backslashes."
+msgstr "Bu ad kullanılamaz — en fazla {n} karakter, < > & ` { }, tırnak işareti veya ters eğik çizgi olmadan."
 
 #: priv/static/app.js
 msgid "Not added"
 msgstr "Eklenmedi"
+
+#: priv/static/app.js
+msgid "Not approved"
+msgstr "Onaylanmadı"
+
+#: priv/static/app.js
+msgid "Not approved to drive"
+msgstr "Araç kullanmak için onaylanmadı"
 
 #: priv/static/app.js
 msgid "Not available"
@@ -771,6 +1043,18 @@ msgstr "Not (isteğe bağlı)"
 #: priv/static/app.js
 msgid "Note: too long — at most {n}"
 msgstr "Not: çok uzun — en fazla {n}"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Nothing yet."
+msgstr "Henüz bir şey yok."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Off — no approval needed"
+msgstr "Kapalı — onay gerekmez"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "One of these isn't right — check it and save again."
+msgstr "Bunlardan biri doğru değil — kontrol edip yeniden kaydedin."
 
 #: priv/static/index.html
 msgid "Open directions in"
@@ -804,12 +1088,20 @@ msgid "Page not found"
 msgstr "Sayfa bulunamadı"
 
 #: priv/static/notfound.html
-msgid "Page not found — Hood Ride"
-msgstr "Sayfa bulunamadı — Hood Ride"
+msgid "Page not found — {brand}"
+msgstr "Sayfa bulunamadı — {brand}"
 
 #: priv/static/app.js, priv/static/index.html
 msgid "Payment I accept"
 msgstr "Kabul ettiğim ödemeler"
+
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "People"
+msgstr "Kişiler"
+
+#: priv/static/app.js
+msgid "Pick a reason"
+msgstr "Bir neden seçin"
 
 #: priv/static/app.js
 msgid "Picking up {name} · tap 🧭 to navigate"
@@ -849,9 +1141,21 @@ msgctxt "car color, describing a car"
 msgid "Purple"
 msgstr "mor"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
+msgid "Reason"
+msgstr "Neden"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reason (optional) — they'll see it"
+msgstr "Neden (isteğe bağlı) — kişi bunu görür"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reason — they'll see it"
+msgstr "Neden — kişi bunu görür"
+
 #: priv/static/app.js
-msgid "Reconnecting to Hood Ride…"
-msgstr "Hood Ride'a yeniden bağlanılıyor…"
+msgid "Reconnecting to {brand}…"
+msgstr "{brand}'a yeniden bağlanılıyor…"
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -863,13 +1167,33 @@ msgctxt "car color, describing a car"
 msgid "Red"
 msgstr "kırmızı"
 
+#: lib/hoodride_web/admin_lists.ex, lib/hoodride_web/controllers/admin_controller.ex
+msgid "Refresh"
+msgstr "Yenile"
+
 #: priv/static/index.html
 msgid "Refresh from Google"
 msgstr "Google'dan yenile"
 
-#: priv/static/index.html
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reject"
+msgstr "Reddet"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Rejected"
+msgstr "Reddedildi"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Rejected."
+msgstr "Reddedildi."
+
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/index.html
 msgid "Remove"
 msgstr "Kaldır"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Remove as admin"
+msgstr "Yöneticilikten çıkar"
 
 #: priv/static/index.html
 msgid "Remove my number"
@@ -879,9 +1203,63 @@ msgstr "Numaramı kaldır"
 msgid "Remove the pin"
 msgstr "İşareti kaldır"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Removed as admin"
+msgstr "Yöneticilikten çıkarıldı"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Removed."
+msgstr "Kaldırıldı."
+
 #: priv/static/index.html
 msgid "Removing it later stops it being sent on new rides; people you've already ridden with keep it."
 msgstr "Sonra kaldırırsan yeni yolculuklarda gönderilmez; daha önce birlikte yolculuk ettiğin kişiler onu saklar."
+
+#: priv/static/index.html
+msgid "Report"
+msgstr "Şikayet et"
+
+#: priv/static/app.js
+msgid "Report sent."
+msgstr "Şikayet gönderildi."
+
+#: priv/static/app.js
+msgid "Report {name}"
+msgstr "{name} kişisini şikayet et"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reported by {count} person"
+msgid_plural "Reported by {count} people"
+msgstr[0] "{count} kişi şikayet etti"
+msgstr[1] "{count} kişi şikayet etti"
+
+#: priv/static/app.js
+msgid "Reporting is turned off for your account"
+msgstr "Hesabın için şikayet etme kapalı"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Reporting turned back on"
+msgstr "Şikayet etme yeniden açıldı"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reporting turned back on."
+msgstr "Şikayet etme yeniden açıldı."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Reporting turned off"
+msgstr "Şikayet etme kapatıldı"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reporting turned off."
+msgstr "Şikayet etme kapatıldı."
+
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reports"
+msgstr "Şikayetler"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Reports dismissed"
+msgstr "Şikayetler yoksayıldı"
 
 #: priv/static/app.js
 msgid "Request cancelled"
@@ -923,6 +1301,10 @@ msgstr "Yolculuk bitti"
 msgid "Ride requests"
 msgstr "Yolculuk istekleri"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Ride requests waiting"
+msgstr "Bekleyen yolculuk istekleri"
+
 #: priv/static/app.js
 msgid "Ride with {name}"
 msgstr "{name} ile yolculuk"
@@ -955,9 +1337,25 @@ msgstr "Arabanda bir şey unutan yolcular seni arayabilir. Yalnızca birlikte yo
 msgid "Rides from your neighborhood"
 msgstr "Mahallenden yolculuklar"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Rides in the last 7 days"
+msgstr "Son 7 günün yolculukları"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Rides today"
+msgstr "Bugünkü yolculuklar"
+
 #: priv/static/app.js
 msgid "Riverside Mall"
 msgstr "Nehir kenarı AVM"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Roughly how a shared link looks"
+msgstr "Paylaşılan bir bağlantı kabaca böyle görünür"
+
+#: lib/hoodride/legal.ex
+msgid "Run by: {operator} ({country})."
+msgstr "İşleten: {operator} ({country})."
 
 #: priv/static/sendfilter.js
 msgid "Safari Websites (or your browser's name, if you don't use Safari)"
@@ -983,13 +1381,21 @@ msgstr "Kayıtlı yerler"
 msgid "Saved."
 msgstr "Kaydedildi."
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
+msgid "Scam or spam"
+msgstr "Dolandırıcılık veya spam"
+
 #: priv/static/index.html
 msgid "Scan this with your phone's camera to open it."
 msgstr "Açmak için bunu telefonunun kamerasıyla tara."
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Search"
 msgstr "Ara"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Search by name"
+msgstr "Ada göre ara"
 
 #: priv/static/index.html
 msgid "Search languages"
@@ -1000,8 +1406,20 @@ msgid "Send"
 msgstr "Gönder"
 
 #: priv/static/index.html
+msgid "Send appeal"
+msgstr "İtirazı gönder"
+
+#: priv/static/index.html
+msgid "Send report"
+msgstr "Şikayeti gönder"
+
+#: priv/static/index.html
 msgid "Send request"
 msgstr "İsteği gönder"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Server"
+msgstr "Sunucu"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Server dashboard"
@@ -1010,6 +1428,10 @@ msgstr "Sunucu paneli"
 #: priv/static/app.js
 msgid "Set where to pick you up — tap 📍 and pick it on the map"
 msgstr "Nereden alınacağını belirle — 📍'ya dokun ve haritada seç"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Setting changed"
+msgstr "Ayar değişti"
 
 #: priv/static/index.html
 msgid "Settings"
@@ -1047,7 +1469,7 @@ msgstr "Bu kurulumun yöneticisi olmak için Google ile giriş yapın."
 msgid "Sign out"
 msgstr "Çıkış yap"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/admin_page.ex
 msgid "Sign out of admin"
 msgstr "Yönetici panelinden çıkış yap"
 
@@ -1059,7 +1481,7 @@ msgstr "Tüm cihazlarında çıkış yapılsın mı?"
 msgid "Sign-in didn't work — try again."
 msgstr "Giriş yapılamadı — tekrar deneyin."
 
-#: lib/hoodride_web/controllers/auth_controller.ex
+#: lib/hoodride_web/admin_auth.ex, lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/auth_controller.ex
 msgid "Sign-in is busy right now — try again in a moment."
 msgstr "Giriş şu anda çok yoğun. Biraz sonra tekrar dene."
 
@@ -1081,6 +1503,10 @@ msgstr "gümüş"
 msgid "Skip"
 msgstr "Atla"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
+msgid "Something else"
+msgstr "Başka bir şey"
+
 #: priv/static/index.html
 msgid "Source code on GitHub"
 msgstr "GitHub'da kaynak kodu"
@@ -1088,6 +1514,10 @@ msgstr "GitHub'da kaynak kodu"
 #: priv/static/app.js
 msgid "Still finding where you are — try again in a moment, or tap 📍 and pick it on the map"
 msgstr "Hâlâ nerede olduğun bulunuyor — biraz sonra tekrar dene ya da 📍'ye dokunup haritada seç"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Stop their reports"
+msgstr "Şikayetlerini durdur"
 
 #: priv/static/app.js
 msgid "Tap again to end"
@@ -1098,8 +1528,16 @@ msgid "Tap to remove"
 msgstr "Kaldırmak için dokun"
 
 #: priv/static/index.html
+msgid "Tell us why this decision should be reviewed"
+msgstr "Bu kararın neden yeniden incelenmesi gerektiğini anlatın"
+
+#: priv/static/index.html
 msgid "Terms"
 msgstr "Kullanım Koşulları"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "That account is gone."
+msgstr "Bu hesap artık yok."
 
 #: priv/static/app.js
 msgid "That doesn't look like a phone number"
@@ -1108,6 +1546,14 @@ msgstr "Bu bir telefon numarasına benzemiyor"
 #: priv/static/app.js
 msgid "That driver isn't around anymore"
 msgstr "Bu sürücü artık yakında değil"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "That line is too long."
+msgstr "Bu metin çok uzun."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "That reason is too long."
+msgstr "Bu neden çok uzun."
 
 #: priv/static/app.js
 msgid "That rider isn't looking anymore"
@@ -1130,6 +1576,30 @@ msgid "The driver sees this before accepting. Put addresses in Pickup and Destin
 msgstr "Sürücü bunu kabul etmeden önce görür. Adresleri Alınma yeri ve Varış yeri'ne yaz."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
+msgid "The last admin can't be removed."
+msgstr "Son yönetici kaldırılamaz."
+
+#: lib/hoodride/legal.ex
+msgid "The servers are in: {country}."
+msgstr "Sunucuların bulunduğu yer: {country}."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Their appeal"
+msgstr "Kişinin itirazı"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Their country"
+msgstr "İşletenin ülkesi"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "These pages are a template. You're responsible for them — check them with a lawyer where you are."
+msgstr "Bu sayfalar bir şablondur. Sorumluluk sizdedir — ülkenizdeki bir avukata kontrol ettirin."
+
+#: priv/static/index.html
+msgid "This account can't use {brand}"
+msgstr "Bu hesap {brand} kullanamaz"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "This account isn't the admin."
 msgstr "Bu hesap yönetici değil."
 
@@ -1145,9 +1615,25 @@ msgstr "Bu tarayıcı haritayı gösteremiyor. Ayarlarından donanım hızlandı
 msgid "This can't be undone. Your account is removed, you're taken off the map, your conversations are closed, and you're signed out on every device. Signing in again later starts a new account."
 msgstr "Bu işlem geri alınamaz. Hesabın silinir, haritadan kaldırılırsın, sohbetlerin kapatılır ve tüm cihazlarda oturumun kapatılır. Daha sonra tekrar giriş yaparsan yeni bir hesap açılır."
 
+#: lib/hoodride_web/admin_lists.ex
+msgid "This list has changed."
+msgstr "Bu liste değişti."
+
 #: priv/static/notfound.html
 msgid "This page doesn't exist."
 msgstr "Bu sayfa mevcut değil."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "To add an admin, run hoodride-admin-link on the server."
+msgstr "Yönetici eklemek için sunucuda hoodride-admin-link komutunu çalıştırın."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Today (UTC)"
+msgstr "Bugün (UTC)"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Too dark to read on the app — pick a lighter color."
+msgstr "Uygulamada okunamayacak kadar koyu — daha açık bir renk seçin."
 
 #: priv/static/app.js, priv/static/chatlist.js
 msgid "Too long — shorten your message to send"
@@ -1201,6 +1687,10 @@ msgstr "Engeli kaldır"
 msgid "Unblock {name}?"
 msgstr "{name} kişisinin engeli kaldırılsın mı?"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
+msgid "Unsafe driving"
+msgstr "Tehlikeli sürüş"
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Up to 10 places — remove one to add another"
 msgstr "En fazla 10 yer — başka bir yer eklemek için birini kaldır"
@@ -1209,13 +1699,29 @@ msgstr "En fazla 10 yer — başka bir yer eklemek için birini kaldır"
 msgid "Update available — tap to reload"
 msgstr "Güncelleme var. Yeniden yüklemek için dokun"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Updated {time}"
+msgstr "Güncellendi {time}"
+
 #: priv/static/app.js
 msgid "Use here"
 msgstr "Burada kullan"
 
+#: priv/static/app.js
+msgid "Waiting for approval"
+msgstr "Onay bekleniyor"
+
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Warnings and errors from the last few days, as a text file — to send to whoever fixes the app."
 msgstr "Son birkaç günün uyarıları ve hataları, metin dosyası olarak — uygulamayı düzelten kişiye göndermek için."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Website"
+msgstr "Web sitesi"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Where the servers are"
+msgstr "Sunucuların bulunduğu yer"
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -1227,6 +1733,14 @@ msgctxt "car color, describing a car"
 msgid "White"
 msgstr "beyaz"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Who needs an admin's OK first. Turned on, accounts made before need it too; admins never do."
+msgstr "Kimin önce bir yöneticinin onayına ihtiyacı olduğu. Açıldığında eski hesapların da ihtiyacı olur; yöneticilerin asla."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Who runs it (a person or a company)"
+msgstr "İşleten (bir kişi veya bir şirket)"
+
 #: priv/static/index.html
 msgid "Without an address, this place can only be a pickup."
 msgstr "Adres olmadan bu yer yalnızca alınma yeri olabilir."
@@ -1234,6 +1748,10 @@ msgstr "Adres olmadan bu yer yalnızca alınma yeri olabilir."
 #: priv/static/app.js
 msgid "Work"
 msgstr "İş"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Write the reason — they'll see it."
+msgstr "Nedeni yazın — kişi bunu görür."
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -1290,6 +1808,10 @@ msgid "You're no longer online — tap GO ONLINE to drive again"
 msgstr "Artık çevrimiçi değilsin. Yeniden sürüşe başlamak için ÇEVRİMİÇİ OL'a dokun"
 
 #: priv/static/app.js
+msgid "You've already reported {name} — an admin will look at it."
+msgstr "{name} kişisini zaten şikayet ettiniz — bir yönetici bakacak."
+
+#: priv/static/app.js
 msgid "You've arrived · picking up {name}"
 msgstr "Vardın · yolcu alınıyor: {name}"
 
@@ -1310,6 +1832,10 @@ msgid "You've refreshed a lot — try again in a few minutes"
 msgstr "Çok fazla yeniledin. Birkaç dakika sonra tekrar dene"
 
 #: priv/static/app.js
+msgid "You've sent too many reports today — try again tomorrow"
+msgstr "Bugün çok fazla şikayet gönderdiniz — yarın tekrar deneyin"
+
+#: priv/static/app.js
 msgid "You've started a lot of new chats — try again later"
 msgstr "Çok fazla yeni sohbet başlattın. Daha sonra tekrar dene"
 
@@ -1317,17 +1843,41 @@ msgstr "Çok fazla yeni sohbet başlattın. Daha sonra tekrar dene"
 msgid "You've started too many chats — end one of them first"
 msgstr "Çok fazla sohbet başlattın. Önce birini bitir"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Your app's name, color and logo, and what a shared link shows."
+msgstr "Uygulamanızın adı, rengi ve logosu, ve paylaşılan bir bağlantının gösterdiği."
+
+#: priv/static/app.js
+msgid "Your appeal was reviewed. The decision stands."
+msgstr "İtirazınız incelendi. Karar geçerli."
+
+#: priv/static/app.js
+msgid "Your application is waiting for an admin."
+msgstr "Başvurunuz bir yöneticiyi bekliyor."
+
 #: lib/hoodride_web/controllers/page_controller.ex
-msgid "Your browser is too old for Hood Ride — update it to continue"
-msgstr "Tarayıcın Hood Ride için çok eski. Devam etmek için güncelle"
+msgid "Your browser is too old for {brand} — update it to continue"
+msgstr "Tarayıcın {brand} için çok eski. Devam etmek için güncelle"
 
 #: priv/static/app.js, priv/static/index.html
 msgid "Your car"
 msgstr "Aracın"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Your community's pages, shown under the sign-in buttons and in the app's menu. Leave a box empty to hide it."
+msgstr "Topluluğunuzun sayfaları, giriş düğmelerinin altında ve uygulamanın menüsünde. Gizlemek için bir kutuyu boş bırakın."
+
 #: priv/static/app.js
 msgid "Your name and photo come from {provider}"
 msgstr "Adın ve fotoğrafın {provider} hesabından geliyor"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Your own Privacy Policy page (optional)"
+msgstr "Kendi Gizlilik Politikası sayfanız (isteğe bağlı)"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Your own Terms of Use page (optional)"
+msgstr "Kendi Kullanım Koşulları sayfanız (isteğe bağlı)"
 
 #: priv/static/rehydrate.js
 msgid "Your ride ended"
@@ -1385,6 +1935,10 @@ msgstr "renk"
 msgid "cool, I'll watch for you"
 msgstr "Süper, gözüm yolda"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "driver"
+msgstr "sürücü"
+
 #: priv/static/app.js
 msgid "e.g. {example}"
 msgstr "ör. {example}"
@@ -1434,24 +1988,28 @@ msgid "omw in a sec 🚗"
 msgstr "Birazdan çıkıyorum 🚗"
 
 #: priv/static/sendfilter.js
-msgid "open the menu › Settings › Sites and downloads › Site permissions › Location › allow Hood Ride"
-msgstr "menüyü aç › Ayarlar › Siteler ve indirmeler › Site izinleri › Konum › Hood Ride'a izin ver"
+msgid "open the menu › Settings › Sites and downloads › Site permissions › Location › allow {brand}"
+msgstr "menüyü aç › Ayarlar › Siteler ve indirmeler › Site izinleri › Konum › {brand}'a izin ver"
 
 #: priv/static/sendfilter.js
-msgid "open your browser's Settings › Privacy and security › Site settings › Location › allow Hood Ride"
-msgstr "tarayıcının Ayarlar menüsünü aç › Gizlilik ve güvenlik › Site ayarları › Konum › Hood Ride'a izin ver"
+msgid "open your browser's Settings › Privacy and security › Site settings › Location › allow {brand}"
+msgstr "tarayıcının Ayarlar menüsünü aç › Gizlilik ve güvenlik › Site ayarları › Konum › {brand}'a izin ver"
 
 #: priv/static/sendfilter.js
-msgid "open {app} › ⋮ › Settings › Site settings › Location › allow Hood Ride"
-msgstr "{app} uygulamasını aç › ⋮ › Ayarlar › Site ayarları › Konum › Hood Ride'a izin ver"
+msgid "open {app} › ⋮ › Settings › Site settings › Location › allow {brand}"
+msgstr "{app} uygulamasını aç › ⋮ › Ayarlar › Site ayarları › Konum › {brand}'a izin ver"
 
 #: priv/static/sendfilter.js
 msgid "open ⋮ › Settings › Site settings › Exceptions › this site › Location › Allowed"
 msgstr "⋮ menüsünü aç › Ayarlar › Site ayarları › İstisnalar › bu site › Konum › İzin verildi"
 
 #: priv/static/index.html
-msgid "or go to hoodride.app on your phone"
-msgstr "ya da telefonunda hoodride.app adresine git"
+msgid "or go to {site} on your phone"
+msgstr "ya da telefonunda {site} adresine git"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "rider"
+msgstr "yolcu"
 
 #: priv/static/sendfilter.js
 msgctxt "why location is needed"
@@ -1525,6 +2083,18 @@ msgstr "Emin misin? Hâlâ burada bekliyorum 🙏"
 #: priv/static/sendfilter.js
 msgid "your browser"
 msgstr "tarayıcın"
+
+#: priv/static/app.js
+msgid "{brand} is busy — trying again…"
+msgstr "{brand} şu an yoğun. Yeniden deneniyor…"
+
+#: priv/static/app.js
+msgid "{brand} was opened on another device"
+msgstr "{brand} başka bir cihazda açıldı"
+
+#: priv/static/index.html
+msgid "{brand} works on your phone"
+msgstr "{brand} telefonunda çalışır"
 
 #: priv/static/app.js
 msgid "{car} · your driver"
@@ -1634,6 +2204,10 @@ msgstr "{name} yolculuk istiyor"
 msgid "{name}'s gone offline — try another driver"
 msgstr "{name} çevrimdışı oldu. Başka bir sürücü dene"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "{network}: not a link to that site (https only)."
+msgstr "{network}: o siteye bir bağlantı değil (yalnızca https)."
+
 #: priv/static/distance.js
 msgid "{n} h ago"
 msgstr "{n} sa önce"
@@ -1662,6 +2236,10 @@ msgstr "{n} sa"
 msgid "{n}m"
 msgstr "{n} dk"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "{reporter} ({reporter_role}) reported {name} ({target_role})"
+msgstr "{reporter} ({reporter_role}), {name} ({target_role}) hakkında şikayette bulundu"
+
 #: priv/static/sendfilter.js
 msgid "{site} — and in your phone's {steps} › Allow, with Use precise location on"
 msgstr "{site}; telefonunda da {steps} › İzin ver ve Tam konumu kullan seçeneğini aç"
@@ -1671,16 +2249,16 @@ msgid "{status} · Reconnecting…"
 msgstr "{status} · Yeniden bağlanılıyor…"
 
 #: priv/static/sendfilter.js
-msgid "{steps} — or, if you chose Approximate for Hood Ride: tap the icon at the left of the web address › Permissions › Reset permissions, then try again and choose Precise"
-msgstr "{steps}. Hood Ride için Yaklaşık'ı seçtiysen: web adresinin solundaki simgeye dokun › İzinler › İzinleri sıfırla, sonra tekrar dene ve Tam'ı seç"
+msgid "{steps} — or, if you chose Approximate for {brand}: tap the icon at the left of the web address › Permissions › Reset permissions, then try again and choose Precise"
+msgstr "{steps}. {brand} için Yaklaşık'ı seçtiysen: web adresinin solundaki simgeye dokun › İzinler › İzinleri sıfırla, sonra tekrar dene ve Tam'ı seç"
 
 #: priv/static/sendfilter.js
 msgid "{steps} › Use precise location"
 msgstr "{steps} › Tam konumu kullan"
 
 #: priv/static/sendfilter.js
-msgid "{steps}. Hood Ride reloads when you come back."
-msgstr "{steps}. Geri döndüğünde Hood Ride yeniden yüklenir."
+msgid "{steps}. {brand} reloads when you come back."
+msgstr "{steps}. Geri döndüğünde {brand} yeniden yüklenir."
 
 #: priv/static/app.js
 msgid "⏳ Slow down a sec"
@@ -1774,17 +2352,9 @@ msgstr "📍 Konumun bulunuyor…"
 msgid "📍 Finding your location… If your browser asks, allow it"
 msgstr "📍 Konumun bulunuyor… Tarayıcın sorarsa izin ver"
 
-#: priv/static/app.js
-msgid "📍 Hood Ride can't get your location — allow it or turn it on, or tap 📍 and pick your pickup on the map"
-msgstr "📍 Hood Ride konumunu alamıyor — izin ver ya da konumu aç ya da 📍'ya dokunup alınma yerini haritada seç"
-
 #: priv/static/sendfilter.js
-msgid "📍 Hood Ride can't get your location — {why}: {device}. Still not working? Allow Hood Ride: {steps}"
-msgstr "📍 Hood Ride konumunu alamıyor — {why} {device}. Hâlâ çalışmıyor mu? Hood Ride'a izin ver: {steps}"
-
-#: priv/static/sendfilter.js
-msgid "📍 Location is blocked for Hood Ride — allow it {why}: {steps}"
-msgstr "📍 Hood Ride için konum engellendi — {why} izin ver: {steps}"
+msgid "📍 Location is blocked for {brand} — allow it {why}: {steps}"
+msgstr "📍 {brand} için konum engellendi — {why} izin ver: {steps}"
 
 #: priv/static/sendfilter.js
 msgid "📍 Location is off on this device — {steps} {why}"
@@ -1857,6 +2427,14 @@ msgstr "📍 Konumun bekleniyor. Yolcular seni henüz göremiyor"
 #: priv/static/sendfilter.js
 msgid "📍 Your location is only approximate. If you're indoors, step outside — or check that Precise Location is on {why}: {steps}"
 msgstr "📍 Konumun yalnızca yaklaşık. İçerideysen dışarı çık — ya da {why} Tam Konum'un açık olduğundan emin ol: {steps}"
+
+#: priv/static/app.js
+msgid "📍 {brand} can't get your location — allow it or turn it on, or tap 📍 and pick your pickup on the map"
+msgstr "📍 {brand} konumunu alamıyor — izin ver ya da konumu aç ya da 📍'ya dokunup alınma yerini haritada seç"
+
+#: priv/static/sendfilter.js
+msgid "📍 {brand} can't get your location — {why}: {device}. Still not working? Allow {brand}: {steps}"
+msgstr "📍 {brand} konumunu alamıyor — {why} {device}. Hâlâ çalışmıyor mu? {brand}'a izin ver: {steps}"
 
 #: priv/static/app.js
 msgid "📩 requested a ride"

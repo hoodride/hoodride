@@ -18,7 +18,8 @@ defmodule HoodrideWeb.LightReloadSourceTest do
 
   test "every /api/state ask is for the chat list; only a reload names the chat on screen" do
     asks = Regex.scan(~r/apiFetch\("\/api\/state[^)]*\)/, @app) |> Enum.map(&hd/1)
-    assert length(asks) == 3
+    # (4: + the approval wait's check — admin batch 2)
+    assert length(asks) == 4
     assert Enum.all?(asks, &String.contains?(&1, "/api/state?chats=list")), inspect(asks)
     # (two: a reload's chat on screen, and the page's first load naming the
     # chat that was on screen before the app's own reload — later list

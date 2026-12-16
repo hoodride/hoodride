@@ -55,11 +55,29 @@
 
   // {name} → vars.name; a placeholder with no value stays as written (a
   // visible mistake beats a silent "undefined")
+  // The app's name (the admin's — Hoodride.Brand; the page's
+  // hoodride-brand meta) and this site's address: every text's {brand} and
+  // {site}, unless the caller gives its own (admin batch 2 — the 50
+  // languages keep the name in Latin letters, so each has the same slot)
+  // (no page — Node's tests: the default name, as a page without the meta)
+  const own = (key) => {
+    if (key === "site") return typeof location !== "undefined" ? location.host : null;
+    if (key !== "brand") return null;
+    if (typeof document === "undefined") return "Hood Ride";
+    const m = document.querySelector('meta[name="hoodride-brand"]');
+    return (m && m.content) || "Hood Ride";
+  };
   function fill(text, vars) {
-    if (!vars) return text;
-    return text.replace(/\{(\w+)\}/g, (whole, key) =>
-      Object.prototype.hasOwnProperty.call(vars, key) && vars[key] != null ? String(vars[key]) : whole
-    );
+    return text.replace(/\{(\w+)\}/g, (whole, key) => {
+      if (vars && Object.prototype.hasOwnProperty.call(vars, key) && vars[key] != null) return String(vars[key]);
+      const mine = key === "brand" || key === "site" ? own(key) : null;
+      // (a right-to-left page: the app's name isolated — W3C inline bidi,
+      // U+2068/U+2069 around inserted text; "Go!" read "!Go": round 64)
+      // (…or a name with right-to-left letters on a left-to-right page — the
+      // mirror case: round 65)
+      if (mine != null && key === "brand" && ((typeof document !== "undefined" && document.documentElement && document.documentElement.dir === "rtl") || /[\u0590-\u08FF\uFB1D-\uFDFF\uFE70-\uFEFF]/.test(mine))) return "\u2068" + mine + "\u2069";
+      return mine != null ? mine : whole;
+    });
   }
 
   // a catalog (see above), or null for English
@@ -149,7 +167,12 @@
       if (!marked.has(el)) marked.set(el, readMarked(el));
       const m = marked.get(el);
       if (!m) return;
-      const text = m.ctx ? tc(m.ctx, m.msgid) : t(m.msgid);
+      // (the page's slots stay slots: {brand} and {site} are the page's own
+      // elements there — the server's name and address — never the text's
+      // own filling, the browser's address: round 39)
+      const keep = {};
+      Object.keys(m.slots).forEach((name) => (keep[name] = "{" + name + "}"));
+      const text = m.ctx ? tc(m.ctx, m.msgid, keep) : t(m.msgid, keep);
       const doc = el.ownerDocument;
       const words = [];
       text.split(/(\{\w+\})/).forEach((part) => {

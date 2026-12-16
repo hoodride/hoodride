@@ -29,6 +29,18 @@ msgstr "Waxaa la aqbalayaa safarka {name}…"
 msgid "Accepting…"
 msgstr "Aqbalaya…"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Accounts"
+msgstr "Akoonno"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Accounts that would need approval now: {n}"
+msgstr "Akoonno hadda u baahan doona ansixin: {n}"
+
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex
+msgid "Activity"
+msgstr "Dhaqdhaqaaq"
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Add"
 msgstr "Ku dar"
@@ -69,13 +81,37 @@ msgstr "Cinwaan (ikhtiyaari)"
 msgid "Address: too long — at most {n}"
 msgstr "Cinwaan: aad u dheer — ugu badnaan {n}"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/admin_page.ex
 msgid "Admin"
 msgstr "Maamule"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Admin since {date}"
+msgstr "Maamule tan iyo {date}"
+
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex
+msgid "Admins"
+msgstr "Maamulayaasha"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Admins can't be banned — remove them as admin first."
+msgstr "Maamule lama mamnuuci karo — marka hore ka saar maamulka."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Allow reports again"
+msgstr "U oggolow warbixinta mar kale"
 
 #: priv/static/app.js
 msgid "Already added"
 msgstr "Horey ayaa loo daray"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Already banned — their ban stays as it is."
+msgstr "Horay ayaa loo mamnuucay — mamnuucoodu sidiisa ayuu ahaanayaa."
+
+#: priv/static/app.js
+msgid "Also block {name}"
+msgstr "Sidoo kale xannib {name}"
 
 #: priv/static/index.html
 msgid "Amount (optional)"
@@ -94,12 +130,80 @@ msgid "Amounts in ride requests and Trips are shown in it."
 msgstr "Lacagaha ku jira codsiyada safarka iyo Safarrada ayaa lagu muujiyaa."
 
 #: priv/static/app.js
+msgid "An admin sees your name and photo, and approves or turns it down."
+msgstr "Maamule ayaa arka magacaaga iyo sawirkaaga, kadibna ansixiya ama diida."
+
+#: priv/static/app.js
+msgid "An admin will look at your account. This screen updates by itself."
+msgstr "Maamule ayaa eegi doona akoonkaaga. Shaashaddani way is-cusboonaysiisaa."
+
+#: priv/static/index.html
+msgid "Appeal"
+msgstr "Racfaan qaado"
+
+#: priv/static/app.js
+msgid "Appeal sent — waiting for review."
+msgstr "Racfaanka waa la diray — wuxuu sugayaa dib-u-eegis."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Appeal: ban kept"
+msgstr "Racfaan: mamnuucu wuu sii jiraa"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Appeal: ban lifted"
+msgstr "Racfaan: mamnuuca waa la qaaday"
+
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Appeals"
+msgstr "Racfaannada"
+
+#: priv/static/index.html
+msgid "Apply to be a driver"
+msgstr "Codso inaad noqoto darawal"
+
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Approvals"
+msgstr "Ansixinnada"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Approvals are off — turn them on at Home."
+msgstr "Ansixinnadu way dansan yihiin — ka shid Bogga Hore."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Approvals set"
+msgstr "Dejinta ansixinta waa la beddelay"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Approve"
+msgstr "Ansixi"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Approved"
+msgstr "La ansixiyay"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Approved."
+msgstr "Waa la ansixiyay."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Apps keep old previews for a while: Facebook for days, X up to a week. Links shared before a change keep the old one."
+msgstr "Abuabyadu waxay muddo hayaan horudhacyadii hore: Facebook maalmo, X ilaa toddobaad. Xiriirada la wadaagay isbeddelka ka hor waxay hayaan kii hore."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Ask Facebook to look again"
+msgstr "Weydii Facebook inuu mar kale eego"
+
+#: priv/static/app.js
 msgid "Ask {name} for a ride"
 msgstr "Safar ka codso {name}"
 
 #: priv/static/app.js
 msgid "Asked the first time you navigate"
 msgstr "Waa lagu weydiin doonaa marka ugu horreysa ee aad jihayso"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Asked {date}"
+msgstr "Codsaday {date}"
 
 #: priv/static/app.js
 msgid "At least {min} characters"
@@ -109,9 +213,41 @@ msgstr "Ugu yaraan {min} xaraf"
 msgid "Back"
 msgstr "Dib"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Back to the default"
+msgstr "Ku noqo kii caadiga ahaa"
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Back to the request"
 msgstr "Ku noqo codsiga"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Ban"
+msgstr "Mamnuuc"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Ban kept."
+msgstr "Mamnuucu wuu sii jiraa."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Ban lifted"
+msgstr "Mamnuuca waa la qaaday"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Ban lifted."
+msgstr "Mamnuuca waa la qaaday."
+
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Banned"
+msgstr "La mamnuucay"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Banned {date}"
+msgstr "La mamnuucay {date}"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Banned."
+msgstr "Waa la mamnuucay."
 
 #: priv/static/index.html
 msgid "Before you start"
@@ -178,16 +314,20 @@ msgid "By continuing, you agree to our {terms} and {privacy}."
 msgstr "Haddii aad sii wadato, waxaad ogolaanaysaa {terms} iyo {privacy}."
 
 #: priv/static/app.js
-msgid "Can't reach Hood Ride — retrying…"
-msgstr "Hood Ride lama gaari karo — mar kale ayaa la isku dayayaa…"
+msgid "Can't reach {brand} — retrying…"
+msgstr "{brand} lama gaari karo — mar kale ayaa la isku dayayaa…"
 
 #: priv/static/app.js
-msgid "Can't reach Hood Ride — try again"
-msgstr "Hood Ride lama gaari karo — isku day mar kale"
+msgid "Can't reach {brand} — try again"
+msgstr "{brand} lama gaari karo — isku day mar kale"
 
 #: priv/static/app.js
 msgid "Can't remove it on this phone"
 msgstr "Lagama saari karo taleefankan"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Can't report"
+msgstr "Warbixin ma soo gudbin karo"
 
 #: priv/static/app.js
 msgid "Can't save changes on this phone"
@@ -285,13 +425,25 @@ msgstr "Xir"
 msgid "Close settings"
 msgstr "Xir dejinta"
 
-#: priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/index.html
 msgid "Color"
 msgstr "Midab"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Community links"
+msgstr "Xiriirada bulshada"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Confirm it's you with Google to open the admin panel."
 msgstr "Ku xaqiiji Google inay adiga tahay si aad u furto guddiga maamulaha."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Confirm it's you with Google, then tap Remove again."
+msgstr "Ku xaqiiji Google inay adiga tahay, kadibna mar kale taabo Ka saar."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Confirmed — tap Remove again."
+msgstr "Waa la xaqiijiyay — mar kale taabo Ka saar."
 
 #: priv/static/index.html
 msgid "Connecting…"
@@ -301,11 +453,15 @@ msgstr "Ku xirmaya…"
 msgid "Connection problem — retrying"
 msgstr "Cillad xiriir — mar kale ayaa la isku dayayaa"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Contact email"
+msgstr "Iimaylka xiriirka"
+
 #: priv/static/index.html
 msgid "Continue with Facebook"
 msgstr "Ku sii wad Facebook"
 
-#: priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/index.html
 msgid "Continue with Google"
 msgstr "Ku sii wad Google"
 
@@ -353,10 +509,6 @@ msgstr "Akoonkaaga lama tirtiri karin. Waa lagaa saaray — mar kale gal si aad 
 msgid "Couldn't end the chat — try again"
 msgstr "Lama dhammayn karin sheekeysiga — isku day mar kale"
 
-#: lib/hoodride_web/controllers/page_controller.ex
-msgid "Couldn't load Hood Ride — check your connection"
-msgstr "Hood Ride lama soo dejin karin — hubi xiriirkaaga"
-
 #: priv/static/app.js
 msgid "Couldn't load messages — try again"
 msgstr "Fariimaha lama soo rari karin. Isku day mar kale."
@@ -365,21 +517,29 @@ msgstr "Fariimaha lama soo rari karin. Isku day mar kale."
 msgid "Couldn't load older chats — tap to try again"
 msgstr "Lama soo rari karin sheekeysiyadii hore — taabo si aad isku dayto mar kale"
 
+#: lib/hoodride_web/admin_page.ex
+msgid "Couldn't load this page right now — try again in a moment."
+msgstr "Hadda boggan lama soo rari karin — isku day wax yar kadib."
+
+#: lib/hoodride_web/controllers/page_controller.ex
+msgid "Couldn't load {brand} — check your connection"
+msgstr "{brand} lama soo dejin karin — hubi xiriirkaaga"
+
 #: priv/static/app.js
 msgid "Couldn't load — tap to try again"
 msgstr "Lama soo rari karin — taabo si aad isku dayto mar kale"
 
 #: priv/static/app.js
-msgid "Couldn't reach Hood Ride — check your connection and try again."
-msgstr "Hood Ride lama gaari karin — hubi xiriirkaaga oo isku day mar kale."
-
-#: priv/static/app.js
-msgid "Couldn't reach Hood Ride — try again"
-msgstr "Hood Ride lama gaari karin — isku day mar kale"
-
-#: priv/static/app.js
 msgid "Couldn't reach the server — try again"
 msgstr "Server-ka lama gaari karin — isku day mar kale"
+
+#: priv/static/app.js
+msgid "Couldn't reach {brand} — check your connection and try again."
+msgstr "{brand} lama gaari karin — hubi xiriirkaaga oo isku day mar kale."
+
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
+msgid "Couldn't reach {brand} — try again"
+msgstr "{brand} lama gaari karin — isku day mar kale"
 
 #: priv/static/googlerefresh.js
 msgid "Couldn't refresh automatically — tap your profile picture at the top left, then Change, then Refresh from Google"
@@ -393,17 +553,21 @@ msgstr "Hadda lama cusboonaysiin karin — mar dambe isku day"
 msgid "Couldn't save it on this phone"
 msgstr "Lagama kaydin karin taleefankan"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/app.js
 msgid "Couldn't save right now — try again in a moment."
 msgstr "Hadda lama kaydin karin — isku day wax yar kadib."
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't save that — try again"
 msgstr "Taas lama kaydin karin — isku day mar kale"
 
 #: priv/static/app.js
 msgid "Couldn't send the request"
 msgstr "Codsiga lama diri karin"
+
+#: priv/static/app.js
+msgid "Couldn't send — try again"
+msgstr "Lama dirin karin — isku day mar kale"
 
 #: priv/static/app.js
 msgid "Couldn't sign in — try again"
@@ -416,6 +580,14 @@ msgstr "Lagama bixi karin — isku day mar kale"
 #: priv/static/app.js
 msgid "Couldn't unblock — try again"
 msgstr "Xannibaadda lama qaadi karin — isku day mar kale"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Couldn't use that picture — try another."
+msgstr "Sawirkaas lama isticmaali karin — isku day mid kale."
+
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Couldn't use that text — check it and save again."
+msgstr "Qoraalkaas lama isticmaali karin — hubi oo mar kale kaydi."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Currency"
@@ -454,6 +626,22 @@ msgstr "Meesha loo socdo"
 msgid "Destination: too long — at most {n}"
 msgstr "Meesha loo socdo: aad u dheer — ugu badnaan {n}"
 
+#: priv/static/index.html
+msgid "Details (optional)"
+msgstr "Faahfaahin (ikhtiyaari)"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Dismiss"
+msgstr "Iska dhaaf"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Dismissed."
+msgstr "Waa laga dhaafay."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Don't name who reported them."
+msgstr "Ha sheegin cidda warbixinta soo gudbisay."
+
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Download"
 msgstr "Soo deji"
@@ -473,6 +661,18 @@ msgstr "Darawal"
 #: priv/static/app.js
 msgid "Driver can't take this one — try another"
 msgstr "Darawalku ma qaadi karo kan — isku day mid kale"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Drivers online now"
+msgstr "Darawallada hadda khadka ku jira"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Drivers only"
+msgstr "Darawallada oo keliya"
+
+#: priv/static/app.js
+msgid "Driving needs an admin's approval"
+msgstr "Wadista waxay u baahan tahay ansixinta maamule"
 
 #: priv/static/app.js
 msgid "Edit"
@@ -497,6 +697,14 @@ msgstr "Marka hore dhammee safarkaaga."
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Error log"
 msgstr "Diiwaanka khaladaadka"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Everyone"
+msgstr "Qof walba"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
+msgid "Fake profile"
+msgstr "Profayl been ah"
 
 #: priv/static/app.js
 msgid "Finish your current ride first"
@@ -527,8 +735,8 @@ msgid "Give this driver a minute before asking again"
 msgstr "Darawalkan sii daqiiqad ka hor intaadan mar kale codsan"
 
 #: priv/static/notfound.html
-msgid "Go to Hood Ride"
-msgstr "U gudub Hood Ride"
+msgid "Go to {brand}"
+msgstr "U gudub {brand}"
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -568,25 +776,13 @@ msgctxt "car color, describing a car"
 msgid "Green"
 msgstr "cagaaran"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
+msgid "Harassment"
+msgstr "Dhibaateyn"
+
+#: lib/hoodride_web/admin_page.ex, priv/static/app.js
 msgid "Home"
 msgstr "Guri"
-
-#: priv/static/app.js
-msgid "Hood Ride is busy — trying again…"
-msgstr "Hood Ride waa mashquul — mar kale ayaa la isku dayayaa…"
-
-#: priv/static/index.html
-msgid "Hood Ride on Discord"
-msgstr "Hood Ride ee Discord"
-
-#: priv/static/app.js
-msgid "Hood Ride was opened on another device"
-msgstr "Hood Ride waxaa laga furay qalab kale"
-
-#: priv/static/index.html
-msgid "Hood Ride works on your phone"
-msgstr "Hood Ride wuxuu ku shaqeeyaa taleefankaaga"
 
 #: priv/static/app.js
 msgid "How riders can pay"
@@ -600,13 +796,25 @@ msgstr "Waan ogolahay"
 msgid "I'm here"
 msgstr "Waan joogaa"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "In a ride now — banning ends it."
+msgstr "Hadda safar ayuu ku jiraa — mamnuucu wuxuu dhammaynayaa safarka."
+
 #: priv/static/app.js
 msgid "In the demo: on this page only"
 msgstr "Bandhigga: boggan oo keliya"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Joined {date}"
+msgstr "Ku biiray {date}"
+
 #: priv/static/app.js
 msgid "Just the name — share links, handles and numbers in chat"
 msgstr "Magaca oo keliya — xiriirada, magacyada isticmaalaha iyo lambarrada ku wadaag sheekeysiga"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Keep ban"
+msgstr "Sii hay mamnuuca"
 
 #: priv/static/app.js, priv/static/index.html
 msgid "Kept on this phone until you sign out"
@@ -624,6 +832,22 @@ msgstr "Dhar-dhaqa waddada 3aad"
 msgid "Leave demo"
 msgstr "Ka bax tijaabada"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Legal pages"
+msgstr "Bogagga sharciga"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Lift ban"
+msgstr "Qaad mamnuuca"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Link preview line"
+msgstr "Qoraalka horudhaca xiriirka"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Link preview picture (cut to {w} × {h})"
+msgstr "Sawirka horudhaca xiriirka (waxaa loo jarayaa {w} × {h})"
+
 #: priv/static/app.js
 msgid "Loading older chats…"
 msgstr "Sheekeysiyadii hore waa la soo raraa…"
@@ -631,6 +855,18 @@ msgstr "Sheekeysiyadii hore waa la soo raraa…"
 #: priv/static/app.js
 msgid "Loading…"
 msgstr "Waa la soo raraa…"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Logo (a square picture works best)"
+msgstr "Astaan (sawir labajibbaaran ayaa ugu fiican)"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Look"
+msgstr "Muuqaal"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Made admin"
+msgstr "Laga dhigay maamule"
 
 #: priv/static/index.html
 msgid "Make"
@@ -696,7 +932,7 @@ msgstr "Moodeel"
 msgid "My phone number"
 msgstr "Lambarka taleefankayga"
 
-#: priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/index.html
 msgid "Name"
 msgstr "Magac"
 
@@ -728,9 +964,25 @@ msgstr "Weligeed kaarkaaga kuma muuqato. Taleefankan ayaa lagu hayaa ilaa aad ka
 msgid "New messages"
 msgstr "Fariimo cusub"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "No account"
+msgstr "Akoon ma jiro"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "No appeals waiting."
+msgstr "Ma jiraan racfaanno sugaya."
+
 #: priv/static/index.html
 msgid "No languages found"
 msgstr "Luuqad lama helin"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "No one by that name."
+msgstr "Qof magacaas leh ma jiro."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "No one is waiting."
+msgstr "Qofna ma sugayo."
 
 #: priv/static/app.js
 msgid "No phone number"
@@ -739,6 +991,10 @@ msgstr "Lambar taleefan ma jiro"
 #: priv/static/app.js
 msgid "No places yet"
 msgstr "Weli meel ma jirto"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "No reports waiting."
+msgstr "Ma jiraan warbixinno sugaya."
 
 #: priv/static/app.js
 msgid "No ride requests waiting"
@@ -753,12 +1009,28 @@ msgid "None yet"
 msgstr "Weli ma jiro"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Not a color — pick one."
+msgstr "Kani midab maaha — mid dooro."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Not a currency code — pick one from the list."
 msgstr "Ma aha koodh lacageed — mid ka dooro liiska."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Not a name we can use — at most {n} characters, without < > & ` { }, quote marks or backslashes."
+msgstr "Magacaas lama isticmaali karo — ugu badnaan {n} xaraf, la'aan < > & ` { }, calaamadaha xigashada ama xariiqda dib u jeedda."
 
 #: priv/static/app.js
 msgid "Not added"
 msgstr "Lama darin"
+
+#: priv/static/app.js
+msgid "Not approved"
+msgstr "Lama ansixin"
+
+#: priv/static/app.js
+msgid "Not approved to drive"
+msgstr "Looma ansixin wadista"
 
 #: priv/static/app.js
 msgid "Not available"
@@ -771,6 +1043,18 @@ msgstr "Qoraal (ikhtiyaari)"
 #: priv/static/app.js
 msgid "Note: too long — at most {n}"
 msgstr "Qoraal: aad u dheer — ugu badnaan {n}"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Nothing yet."
+msgstr "Weli waxba ma jiraan."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Off — no approval needed"
+msgstr "Dansan — ansixin looma baahna"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "One of these isn't right — check it and save again."
+msgstr "Mid ka mid ah kuwan sax maaha — hubi oo mar kale kaydi."
 
 #: priv/static/index.html
 msgid "Open directions in"
@@ -804,12 +1088,20 @@ msgid "Page not found"
 msgstr "Bogga lama helin"
 
 #: priv/static/notfound.html
-msgid "Page not found — Hood Ride"
-msgstr "Bogga lama helin — Hood Ride"
+msgid "Page not found — {brand}"
+msgstr "Bogga lama helin — {brand}"
 
 #: priv/static/app.js, priv/static/index.html
 msgid "Payment I accept"
 msgstr "Lacag-bixinta aan aqbalo"
+
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "People"
+msgstr "Dadka"
+
+#: priv/static/app.js
+msgid "Pick a reason"
+msgstr "Dooro sabab"
 
 #: priv/static/app.js
 msgid "Picking up {name} · tap 🧭 to navigate"
@@ -849,9 +1141,21 @@ msgctxt "car color, describing a car"
 msgid "Purple"
 msgstr "buluug-casaan ah"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
+msgid "Reason"
+msgstr "Sabab"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reason (optional) — they'll see it"
+msgstr "Sabab (ikhtiyaari) — way arki doonaan"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reason — they'll see it"
+msgstr "Sabab — way arki doonaan"
+
 #: priv/static/app.js
-msgid "Reconnecting to Hood Ride…"
-msgstr "Dib ugu xirmaya Hood Ride…"
+msgid "Reconnecting to {brand}…"
+msgstr "Dib ugu xirmaya {brand}…"
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -863,13 +1167,33 @@ msgctxt "car color, describing a car"
 msgid "Red"
 msgstr "cas"
 
+#: lib/hoodride_web/admin_lists.ex, lib/hoodride_web/controllers/admin_controller.ex
+msgid "Refresh"
+msgstr "Cusboonaysii"
+
 #: priv/static/index.html
 msgid "Refresh from Google"
 msgstr "Ka cusboonaysii Google"
 
-#: priv/static/index.html
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reject"
+msgstr "Diid"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Rejected"
+msgstr "La diiday"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Rejected."
+msgstr "La diiday."
+
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/index.html
 msgid "Remove"
 msgstr "Ka saar"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Remove as admin"
+msgstr "Ka saar maamulka"
 
 #: priv/static/index.html
 msgid "Remove my number"
@@ -879,9 +1203,63 @@ msgstr "Ka saar lambarkayga"
 msgid "Remove the pin"
 msgstr "Ka saar calaamadda"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Removed as admin"
+msgstr "Laga saaray maamulka"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Removed."
+msgstr "Waa la saaray."
+
 #: priv/static/index.html
 msgid "Removing it later stops it being sent on new rides; people you've already ridden with keep it."
 msgstr "Haddii aad goor dambe ka saarto, safarrada cusub looma diri doono; dadka aad hore ula safartay way haysanayaan."
+
+#: priv/static/index.html
+msgid "Report"
+msgstr "Warbixi"
+
+#: priv/static/app.js
+msgid "Report sent."
+msgstr "Warbixinta waa la diray."
+
+#: priv/static/app.js
+msgid "Report {name}"
+msgstr "Ka warbixi {name}"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reported by {count} person"
+msgid_plural "Reported by {count} people"
+msgstr[0] "Warbixin {count} qof"
+msgstr[1] "Warbixin {count} qof"
+
+#: priv/static/app.js
+msgid "Reporting is turned off for your account"
+msgstr "Warbixin bixinta waa laga xiray akoonkaaga"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Reporting turned back on"
+msgstr "Warbixin bixinta dib ayaa loo furay"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reporting turned back on."
+msgstr "Warbixin bixinta dib ayaa loo furay."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Reporting turned off"
+msgstr "Warbixin bixinta waa la xiray"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reporting turned off."
+msgstr "Warbixin bixinta waa la xiray."
+
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reports"
+msgstr "Warbixinnada"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Reports dismissed"
+msgstr "Warbixinnadii waa laga dhaafay"
 
 #: priv/static/app.js
 msgid "Request cancelled"
@@ -923,6 +1301,10 @@ msgstr "Safarku wuu dhammaaday"
 msgid "Ride requests"
 msgstr "Codsiyada safarka"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Ride requests waiting"
+msgstr "Codsiyada safarka ee sugaya"
+
 #: priv/static/app.js
 msgid "Ride with {name}"
 msgstr "Safar: {name}"
@@ -955,9 +1337,25 @@ msgstr "Rakaabka wax ku illoobay gaarigaaga ayaa ku soo wici kara. Waxaa loo dir
 msgid "Rides from your neighborhood"
 msgstr "Safarro xaafaddaada ah"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Rides in the last 7 days"
+msgstr "Safarrada 7-dii maalmood ee la soo dhaafay"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Rides today"
+msgstr "Safarrada maanta"
+
 #: priv/static/app.js
 msgid "Riverside Mall"
 msgstr "Suuqa weyn ee wabiga agtiisa"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Roughly how a shared link looks"
+msgstr "Qiyaas ahaan sidan ayuu u muuqdaa xiriir la wadaagay"
+
+#: lib/hoodride/legal.ex
+msgid "Run by: {operator} ({country})."
+msgstr "Waxaa maamula: {operator} ({country})."
 
 #: priv/static/sendfilter.js
 msgid "Safari Websites (or your browser's name, if you don't use Safari)"
@@ -983,13 +1381,21 @@ msgstr "Meelaha la keydiyay"
 msgid "Saved."
 msgstr "Waa la kaydiyay."
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
+msgid "Scam or spam"
+msgstr "Khiyaano ama spam"
+
 #: priv/static/index.html
 msgid "Scan this with your phone's camera to open it."
 msgstr "Ku iskaan garee tan kamaradda taleefankaaga si aad u furto."
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Search"
 msgstr "Raadi"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Search by name"
+msgstr "Ku raadi magac"
 
 #: priv/static/index.html
 msgid "Search languages"
@@ -1000,8 +1406,20 @@ msgid "Send"
 msgstr "Dir"
 
 #: priv/static/index.html
+msgid "Send appeal"
+msgstr "Dir racfaanka"
+
+#: priv/static/index.html
+msgid "Send report"
+msgstr "Dir warbixinta"
+
+#: priv/static/index.html
 msgid "Send request"
 msgstr "Dir codsiga"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Server"
+msgstr "Server"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Server dashboard"
@@ -1010,6 +1428,10 @@ msgstr "Dashboard-ka server-ka"
 #: priv/static/app.js
 msgid "Set where to pick you up — tap 📍 and pick it on the map"
 msgstr "Deji meesha lagaa qaadayo — taabo 📍 oo ka dooro khariidadda"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Setting changed"
+msgstr "Dejinta waa la beddelay"
 
 #: priv/static/index.html
 msgid "Settings"
@@ -1047,7 +1469,7 @@ msgstr "Ku gal Google si aad u noqoto maamulaha rakibaaddan."
 msgid "Sign out"
 msgstr "Ka bax"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/admin_page.ex
 msgid "Sign out of admin"
 msgstr "Ka bax maamulaha"
 
@@ -1059,7 +1481,7 @@ msgstr "Ka bax dhammaan qalabkaaga?"
 msgid "Sign-in didn't work — try again."
 msgstr "Galitaanku ma shaqayn — isku day mar kale."
 
-#: lib/hoodride_web/controllers/auth_controller.ex
+#: lib/hoodride_web/admin_auth.ex, lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/auth_controller.ex
 msgid "Sign-in is busy right now — try again in a moment."
 msgstr "Gelitaanku hadda waa mashquul — isku day mar kale wax yar kadib."
 
@@ -1081,6 +1503,10 @@ msgstr "qalin ah"
 msgid "Skip"
 msgstr "Ka bood"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
+msgid "Something else"
+msgstr "Wax kale"
+
 #: priv/static/index.html
 msgid "Source code on GitHub"
 msgstr "Koodhka asalka ah ee GitHub"
@@ -1088,6 +1514,10 @@ msgstr "Koodhka asalka ah ee GitHub"
 #: priv/static/app.js
 msgid "Still finding where you are — try again in a moment, or tap 📍 and pick it on the map"
 msgstr "Weli waxaan raadinaynaa meesha aad joogto — mar kale isku day wax yar kadib, ama taabo 📍 oo ka dooro khariidadda"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Stop their reports"
+msgstr "Jooji warbixinnadiisa"
 
 #: priv/static/app.js
 msgid "Tap again to end"
@@ -1098,8 +1528,16 @@ msgid "Tap to remove"
 msgstr "Taabo si aad u saarto"
 
 #: priv/static/index.html
+msgid "Tell us why this decision should be reviewed"
+msgstr "Noo sheeg sababta go'aankan dib loogu eegayo"
+
+#: priv/static/index.html
 msgid "Terms"
 msgstr "Shuruudaha"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "That account is gone."
+msgstr "Akoonkaas mar dambe ma jiro."
 
 #: priv/static/app.js
 msgid "That doesn't look like a phone number"
@@ -1108,6 +1546,14 @@ msgstr "Taasi uma eka lambar taleefan"
 #: priv/static/app.js
 msgid "That driver isn't around anymore"
 msgstr "Darawalkaas hadda ma joogo"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "That line is too long."
+msgstr "Qoraalkaas aad buu u dheer yahay."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "That reason is too long."
+msgstr "Sababtaas aad bay u dheer tahay."
 
 #: priv/static/app.js
 msgid "That rider isn't looking anymore"
@@ -1130,6 +1576,30 @@ msgid "The driver sees this before accepting. Put addresses in Pickup and Destin
 msgstr "Darawalku wuxuu arkaa tan ka hor inta uusan aqbalin. Cinwaannada ku qor Meesha laga qaado iyo Meesha loo socdo."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
+msgid "The last admin can't be removed."
+msgstr "Maamulaha ugu dambeeya lama saari karo."
+
+#: lib/hoodride/legal.ex
+msgid "The servers are in: {country}."
+msgstr "Serverradu waxay ku yaallaan: {country}."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Their appeal"
+msgstr "Racfaankooda"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Their country"
+msgstr "Dalka maamulaha"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "These pages are a template. You're responsible for them — check them with a lawyer where you are."
+msgstr "Boggagani waa qaab diyaarsan. Mas'uuliyaddoodu adiga ayay kuu taal — ha eego qareen dalkaaga jooga."
+
+#: priv/static/index.html
+msgid "This account can't use {brand}"
+msgstr "Akoonkani ma isticmaali karo {brand}"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "This account isn't the admin."
 msgstr "Akoonkani ma aha maamulaha."
 
@@ -1145,9 +1615,25 @@ msgstr "Browser-kan ma muujin karo khariidadda — dejimihiisa ka shid hardware 
 msgid "This can't be undone. Your account is removed, you're taken off the map, your conversations are closed, and you're signed out on every device. Signing in again later starts a new account."
 msgstr "Tan dib looma celin karo. Akoonkaaga waa la tirtirayaa, khariidadda waa lagaa saarayaa, sheekeysiyadaada waa la xirayaa, qalab kastana waa lagaa saarayaa. Haddii aad mar dambe gasho, akoon cusub ayaa bilaabmaya."
 
+#: lib/hoodride_web/admin_lists.ex
+msgid "This list has changed."
+msgstr "Liiskan wuu isbeddelay."
+
 #: priv/static/notfound.html
 msgid "This page doesn't exist."
 msgstr "Boggan ma jiro."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "To add an admin, run hoodride-admin-link on the server."
+msgstr "Si aad maamule ugu darto, ka socodsii hoodride-admin-link server-ka."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Today (UTC)"
+msgstr "Maanta (UTC)"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Too dark to read on the app — pick a lighter color."
+msgstr "Aad buu ugu madow yahay in app-ka lagu akhriyo — dooro midab ka khafiifsan."
 
 #: priv/static/app.js, priv/static/chatlist.js
 msgid "Too long — shorten your message to send"
@@ -1201,6 +1687,10 @@ msgstr "Ka qaad xannibaadda"
 msgid "Unblock {name}?"
 msgstr "Ma ka qaadaysaa xannibaadda {name}?"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
+msgid "Unsafe driving"
+msgstr "Wadis khatar ah"
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Up to 10 places — remove one to add another"
 msgstr "Ilaa 10 meelood — mid ka saar si aad mid kale ugu darto"
@@ -1209,13 +1699,29 @@ msgstr "Ilaa 10 meelood — mid ka saar si aad mid kale ugu darto"
 msgid "Update available — tap to reload"
 msgstr "Cusboonaysiin ayaa diyaar ah — taabo si dib loogu furo"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Updated {time}"
+msgstr "La cusboonaysiiyay {time}"
+
 #: priv/static/app.js
 msgid "Use here"
 msgstr "Halkan ku isticmaal"
 
+#: priv/static/app.js
+msgid "Waiting for approval"
+msgstr "Sugaya ansixin"
+
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Warnings and errors from the last few days, as a text file — to send to whoever fixes the app."
 msgstr "Digniinaha iyo khaladaadka dhowrkii maalmood ee la soo dhaafay, fayl qoraal ah ahaan — si loogu diro qofka hagaajinaya app-ka."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Website"
+msgstr "Website"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Where the servers are"
+msgstr "Halka serverradu ku yaallaan"
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -1227,6 +1733,14 @@ msgctxt "car color, describing a car"
 msgid "White"
 msgstr "cad"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Who needs an admin's OK first. Turned on, accounts made before need it too; admins never do."
+msgstr "Cidda marka hore u baahan oggolaanshaha maamule. Marka la shito, akoonnada hore ayaa sidoo kale u baahan; maamulayaasha weligood."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Who runs it (a person or a company)"
+msgstr "Cidda maamusha (qof ama shirkad)"
+
 #: priv/static/index.html
 msgid "Without an address, this place can only be a pickup."
 msgstr "Cinwaan la'aan, meeshan waxay noqon kartaa oo kaliya meesha laga qaado."
@@ -1234,6 +1748,10 @@ msgstr "Cinwaan la'aan, meeshan waxay noqon kartaa oo kaliya meesha laga qaado."
 #: priv/static/app.js
 msgid "Work"
 msgstr "Shaqo"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Write the reason — they'll see it."
+msgstr "Qor sababta — way arki doonaan."
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -1290,6 +1808,10 @@ msgid "You're no longer online — tap GO ONLINE to drive again"
 msgstr "Mar dambe kuma jirtid khadka — taabo KHADKA GAL si aad mar kale u waddo"
 
 #: priv/static/app.js
+msgid "You've already reported {name} — an admin will look at it."
+msgstr "Hore ayaad uga warbixisay {name} — maamule ayaa eegi doona."
+
+#: priv/static/app.js
 msgid "You've arrived · picking up {name}"
 msgstr "Waad timid · waxaad soo qaadaysaa {name}"
 
@@ -1310,6 +1832,10 @@ msgid "You've refreshed a lot — try again in a few minutes"
 msgstr "Marar badan ayaad cusboonaysiisay — isku day dhowr daqiiqo kadib"
 
 #: priv/static/app.js
+msgid "You've sent too many reports today — try again tomorrow"
+msgstr "Maanta warbixinno aad u badan ayaad dirtay — berri isku day"
+
+#: priv/static/app.js
 msgid "You've started a lot of new chats — try again later"
 msgstr "Sheekeysiyo badan oo cusub ayaad bilowday — mar dambe isku day"
 
@@ -1317,17 +1843,41 @@ msgstr "Sheekeysiyo badan oo cusub ayaad bilowday — mar dambe isku day"
 msgid "You've started too many chats — end one of them first"
 msgstr "Waxaad bilowday sheekeysiyo aad u badan — marka hore mid ka mid ah dhammee"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Your app's name, color and logo, and what a shared link shows."
+msgstr "Magaca app-kaaga, midabka iyo astaanta, iyo waxa xiriir la wadaagay muujiyo."
+
+#: priv/static/app.js
+msgid "Your appeal was reviewed. The decision stands."
+msgstr "Racfaankaaga waa la eegay. Go'aanku wuu sii jiraa."
+
+#: priv/static/app.js
+msgid "Your application is waiting for an admin."
+msgstr "Codsigaagu wuxuu sugayaa maamule."
+
 #: lib/hoodride_web/controllers/page_controller.ex
-msgid "Your browser is too old for Hood Ride — update it to continue"
-msgstr "Browser-kaagu aad buu ugu duug yahay Hood Ride — cusbooneysii si aad u sii wadato"
+msgid "Your browser is too old for {brand} — update it to continue"
+msgstr "Browser-kaagu aad buu ugu duug yahay {brand} — cusbooneysii si aad u sii wadato"
 
 #: priv/static/app.js, priv/static/index.html
 msgid "Your car"
 msgstr "Baabuurkaaga"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Your community's pages, shown under the sign-in buttons and in the app's menu. Leave a box empty to hide it."
+msgstr "Bogagga bulshadaada, waxay ka muuqdaan hoosta badhamada gelitaanka iyo liiska app-ka. Sanduuq bannaan u dhaaf si aad u qariso."
+
 #: priv/static/app.js
 msgid "Your name and photo come from {provider}"
 msgstr "Magacaaga iyo sawirkaaga waxay ka yimaadaan {provider}"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Your own Privacy Policy page (optional)"
+msgstr "Bogga siyaasadda arrimaha gaarka ah ee adiga kuu gaar ah (ikhtiyaari)"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Your own Terms of Use page (optional)"
+msgstr "Bogga shuruudaha isticmaalka ee adiga kuu gaar ah (ikhtiyaari)"
 
 #: priv/static/rehydrate.js
 msgid "Your ride ended"
@@ -1385,6 +1935,10 @@ msgstr "midab"
 msgid "cool, I'll watch for you"
 msgstr "fiican, waan ku eegayaa"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "driver"
+msgstr "darawal"
+
 #: priv/static/app.js
 msgid "e.g. {example}"
 msgstr "tusaale {example}"
@@ -1434,24 +1988,28 @@ msgid "omw in a sec 🚗"
 msgstr "hadda ayaan soo baxayaa 🚗"
 
 #: priv/static/sendfilter.js
-msgid "open the menu › Settings › Sites and downloads › Site permissions › Location › allow Hood Ride"
-msgstr "fur liiska › Settings › Sites and downloads › Site permissions › Location › oggolow Hood Ride"
+msgid "open the menu › Settings › Sites and downloads › Site permissions › Location › allow {brand}"
+msgstr "fur liiska › Settings › Sites and downloads › Site permissions › Location › oggolow {brand}"
 
 #: priv/static/sendfilter.js
-msgid "open your browser's Settings › Privacy and security › Site settings › Location › allow Hood Ride"
-msgstr "fur Settings-ka browser-kaaga › Privacy and security › Site settings › Location › oggolow Hood Ride"
+msgid "open your browser's Settings › Privacy and security › Site settings › Location › allow {brand}"
+msgstr "fur Settings-ka browser-kaaga › Privacy and security › Site settings › Location › oggolow {brand}"
 
 #: priv/static/sendfilter.js
-msgid "open {app} › ⋮ › Settings › Site settings › Location › allow Hood Ride"
-msgstr "fur {app} › ⋮ › Settings › Site settings › Location › oggolow Hood Ride"
+msgid "open {app} › ⋮ › Settings › Site settings › Location › allow {brand}"
+msgstr "fur {app} › ⋮ › Settings › Site settings › Location › oggolow {brand}"
 
 #: priv/static/sendfilter.js
 msgid "open ⋮ › Settings › Site settings › Exceptions › this site › Location › Allowed"
 msgstr "fur ⋮ › Settings › Site settings › Exceptions › boggan › Location › Allowed"
 
 #: priv/static/index.html
-msgid "or go to hoodride.app on your phone"
-msgstr "ama taleefankaaga ka tag hoodride.app"
+msgid "or go to {site} on your phone"
+msgstr "ama taleefankaaga ka tag {site}"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "rider"
+msgstr "rakaab"
 
 #: priv/static/sendfilter.js
 msgctxt "why location is needed"
@@ -1525,6 +2083,18 @@ msgstr "ma hubtaa? weli halkan ayaan ku xayiran ahay 🙏"
 #: priv/static/sendfilter.js
 msgid "your browser"
 msgstr "browser-kaaga"
+
+#: priv/static/app.js
+msgid "{brand} is busy — trying again…"
+msgstr "{brand} waa mashquul — mar kale ayaa la isku dayayaa…"
+
+#: priv/static/app.js
+msgid "{brand} was opened on another device"
+msgstr "{brand} waxaa laga furay qalab kale"
+
+#: priv/static/index.html
+msgid "{brand} works on your phone"
+msgstr "{brand} wuxuu ku shaqeeyaa taleefankaaga"
 
 #: priv/static/app.js
 msgid "{car} · your driver"
@@ -1634,6 +2204,10 @@ msgstr "{name} wuxuu rabaa safar"
 msgid "{name}'s gone offline — try another driver"
 msgstr "{name} khadka wuu ka baxay — isku day darawal kale"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "{network}: not a link to that site (https only)."
+msgstr "{network}: kani ma aha xiriir boggaas (https oo keliya)."
+
 #: priv/static/distance.js
 msgid "{n} h ago"
 msgstr "{n} saac ka hor"
@@ -1662,6 +2236,10 @@ msgstr "{n} saac"
 msgid "{n}m"
 msgstr "{n} daq"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "{reporter} ({reporter_role}) reported {name} ({target_role})"
+msgstr "{reporter} ({reporter_role}) ayaa warbixin ka gudbiyay {name} ({target_role})"
+
 #: priv/static/sendfilter.js
 msgid "{site} — and in your phone's {steps} › Allow, with Use precise location on"
 msgstr "{site} — iyo taleefankaaga: {steps} › Allow, adigoo shidaya Use precise location"
@@ -1671,16 +2249,16 @@ msgid "{status} · Reconnecting…"
 msgstr "{status} · Dib u xirmaya…"
 
 #: priv/static/sendfilter.js
-msgid "{steps} — or, if you chose Approximate for Hood Ride: tap the icon at the left of the web address › Permissions › Reset permissions, then try again and choose Precise"
-msgstr "{steps} — ama, haddii aad Hood Ride u dooratay Approximate: taabo astaanta bidixda ee cinwaanka › Permissions › Reset permissions, kadib mar kale isku day oo dooro Precise"
+msgid "{steps} — or, if you chose Approximate for {brand}: tap the icon at the left of the web address › Permissions › Reset permissions, then try again and choose Precise"
+msgstr "{steps} — ama, haddii aad {brand} u dooratay Approximate: taabo astaanta bidixda ee cinwaanka › Permissions › Reset permissions, kadib mar kale isku day oo dooro Precise"
 
 #: priv/static/sendfilter.js
 msgid "{steps} › Use precise location"
 msgstr "{steps} › Use precise location"
 
 #: priv/static/sendfilter.js
-msgid "{steps}. Hood Ride reloads when you come back."
-msgstr "{steps}. Hood Ride dib ayuu u furmayaa markaad soo noqoto."
+msgid "{steps}. {brand} reloads when you come back."
+msgstr "{steps}. {brand} dib ayuu u furmayaa markaad soo noqoto."
 
 #: priv/static/app.js
 msgid "⏳ Slow down a sec"
@@ -1774,17 +2352,9 @@ msgstr "📍 Raadinaya goobtaada…"
 msgid "📍 Finding your location… If your browser asks, allow it"
 msgstr "📍 Raadinaya goobtaada… Haddii browser-kaagu ku weydiiyo, oggolow"
 
-#: priv/static/app.js
-msgid "📍 Hood Ride can't get your location — allow it or turn it on, or tap 📍 and pick your pickup on the map"
-msgstr "📍 Hood Ride ma heli karo goobtaada — u oggolow ama shid, ama taabo 📍 oo khariidadda ka dooro meesha lagaa qaadayo"
-
 #: priv/static/sendfilter.js
-msgid "📍 Hood Ride can't get your location — {why}: {device}. Still not working? Allow Hood Ride: {steps}"
-msgstr "📍 Hood Ride ma heli karo goobtaada — {why}: {device}. Weli ma shaqaynayo? Oggolow Hood Ride: {steps}"
-
-#: priv/static/sendfilter.js
-msgid "📍 Location is blocked for Hood Ride — allow it {why}: {steps}"
-msgstr "📍 Goobta waa u xiran tahay Hood Ride — oggolow {why}: {steps}"
+msgid "📍 Location is blocked for {brand} — allow it {why}: {steps}"
+msgstr "📍 Goobta waa u xiran tahay {brand} — oggolow {why}: {steps}"
 
 #: priv/static/sendfilter.js
 msgid "📍 Location is off on this device — {steps} {why}"
@@ -1857,6 +2427,14 @@ msgstr "📍 Sugaya goobtaada — rakaabku weli kuma arki karaan"
 #: priv/static/sendfilter.js
 msgid "📍 Your location is only approximate. If you're indoors, step outside — or check that Precise Location is on {why}: {steps}"
 msgstr "📍 Goobtaadu waa qiyaas keliya. Haddii aad gudaha joogto, bannaanka u bax — ama hubi in Precise Location uu shidan yahay {why}: {steps}"
+
+#: priv/static/app.js
+msgid "📍 {brand} can't get your location — allow it or turn it on, or tap 📍 and pick your pickup on the map"
+msgstr "📍 {brand} ma heli karo goobtaada — u oggolow ama shid, ama taabo 📍 oo khariidadda ka dooro meesha lagaa qaadayo"
+
+#: priv/static/sendfilter.js
+msgid "📍 {brand} can't get your location — {why}: {device}. Still not working? Allow {brand}: {steps}"
+msgstr "📍 {brand} ma heli karo goobtaada — {why}: {device}. Weli ma shaqaynayo? Oggolow {brand}: {steps}"
 
 #: priv/static/app.js
 msgid "📩 requested a ride"

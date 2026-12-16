@@ -104,7 +104,18 @@ defmodule HoodrideWeb.BuildTest do
         "index.html" -> page
         "sw.js" -> sw
         "notfound.html" -> notfound
+        "manifest.json" -> ~s({"display": "standalone", "prepared": "PREPARED-MANIFEST"})
       end
+    end
+
+    # (round 46) the manifest (admin batch 2: the admin's name and icons in
+    # it) — an open, unbudgeted address — read from disk and decoded at
+    # every request: its base too, prepared once
+    test "the manifest's base comes from the prepared copy, the admin's name in it", %{conn: conn} do
+      HoodrideWeb.PageController.prepare(files("<html></html>", ~s(const CACHE = "x";)))
+      body = conn |> get("/manifest.json") |> response(200) |> Jason.decode!()
+      assert body["prepared"] == "PREPARED-MANIFEST"
+      assert body["name"] == Hoodride.Brand.name()
     end
 
     # the 404 page too (bug list, 2026-11-13; 2026-11-22): it had no budget

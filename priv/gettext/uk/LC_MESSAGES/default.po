@@ -29,6 +29,18 @@ msgstr "Приймаємо поїздку: {name}…"
 msgid "Accepting…"
 msgstr "Приймаємо…"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Accounts"
+msgstr "Акаунти"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Accounts that would need approval now: {n}"
+msgstr "Акаунти, яким зараз знадобиться схвалення: {n}"
+
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex
+msgid "Activity"
+msgstr "Дії"
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Add"
 msgstr "Додати"
@@ -69,13 +81,37 @@ msgstr "Адреса (необов'язково)"
 msgid "Address: too long — at most {n}"
 msgstr "Адреса: задовга — не більше {n}"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/admin_page.ex
 msgid "Admin"
 msgstr "Адміністрування"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Admin since {date}"
+msgstr "Адміністратор з {date}"
+
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex
+msgid "Admins"
+msgstr "Адміністратори"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Admins can't be banned — remove them as admin first."
+msgstr "Адміністраторові не можна закрити доступ — спершу приберіть його з адміністраторів."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Allow reports again"
+msgstr "Знову дозволити скарги"
 
 #: priv/static/app.js
 msgid "Already added"
 msgstr "Уже додано"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Already banned — their ban stays as it is."
+msgstr "Доступ уже закрито — усе лишається як є."
+
+#: priv/static/app.js
+msgid "Also block {name}"
+msgstr "Також заблокувати {name}"
 
 #: priv/static/index.html
 msgid "Amount (optional)"
@@ -94,12 +130,80 @@ msgid "Amounts in ride requests and Trips are shown in it."
 msgstr "У ній показуються суми в запитах на поїздку та в Поїздках."
 
 #: priv/static/app.js
+msgid "An admin sees your name and photo, and approves or turns it down."
+msgstr "Адміністратор бачить ваше ім'я та фото і схвалює або відхиляє."
+
+#: priv/static/app.js
+msgid "An admin will look at your account. This screen updates by itself."
+msgstr "Адміністратор перевірить ваш акаунт. Цей екран оновлюється сам."
+
+#: priv/static/index.html
+msgid "Appeal"
+msgstr "Оскаржити"
+
+#: priv/static/app.js
+msgid "Appeal sent — waiting for review."
+msgstr "Оскарження надіслано — чекає на розгляд."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Appeal: ban kept"
+msgstr "Оскарження: доступ залишається закритим"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Appeal: ban lifted"
+msgstr "Оскарження: доступ повернено"
+
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Appeals"
+msgstr "Оскарження"
+
+#: priv/static/index.html
+msgid "Apply to be a driver"
+msgstr "Подати заявку, щоб стати водієм"
+
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Approvals"
+msgstr "Схвалення"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Approvals are off — turn them on at Home."
+msgstr "Схвалення вимкнено — увімкніть їх на Головній."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Approvals set"
+msgstr "Схвалення змінено"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Approve"
+msgstr "Схвалити"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Approved"
+msgstr "Схвалено"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Approved."
+msgstr "Схвалено."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Apps keep old previews for a while: Facebook for days, X up to a week. Links shared before a change keep the old one."
+msgstr "Застосунки якийсь час зберігають старі попередні перегляди: Facebook кілька днів, X до тижня. Посилання, надіслані до зміни, зберігають старий."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Ask Facebook to look again"
+msgstr "Попросити Facebook перечитати"
+
+#: priv/static/app.js
 msgid "Ask {name} for a ride"
 msgstr "Попросити {name} про поїздку"
 
 #: priv/static/app.js
 msgid "Asked the first time you navigate"
 msgstr "Запитаємо, коли ви вперше прокладатимете маршрут"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Asked {date}"
+msgstr "Попросив {date}"
 
 #: priv/static/app.js
 msgid "At least {min} characters"
@@ -109,9 +213,41 @@ msgstr "Щонайменше {min} символи"
 msgid "Back"
 msgstr "Назад"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Back to the default"
+msgstr "Повернути за замовчуванням"
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Back to the request"
 msgstr "Повернутися до запиту"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Ban"
+msgstr "Закрити доступ"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Ban kept."
+msgstr "Доступ залишається закритим."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Ban lifted"
+msgstr "Доступ повернено"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Ban lifted."
+msgstr "Доступ повернено."
+
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Banned"
+msgstr "Доступ закрито"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Banned {date}"
+msgstr "Доступ закрито {date}"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Banned."
+msgstr "Доступ закрито."
 
 #: priv/static/index.html
 msgid "Before you start"
@@ -178,16 +314,20 @@ msgid "By continuing, you agree to our {terms} and {privacy}."
 msgstr "Продовжуючи, ви погоджуєтеся з документами «{terms}» і «{privacy}»."
 
 #: priv/static/app.js
-msgid "Can't reach Hood Ride — retrying…"
-msgstr "Не вдається підключитися до Hood Ride. Пробуємо знову…"
+msgid "Can't reach {brand} — retrying…"
+msgstr "Не вдається підключитися до {brand}. Пробуємо знову…"
 
 #: priv/static/app.js
-msgid "Can't reach Hood Ride — try again"
-msgstr "Не вдається підключитися до Hood Ride. Спробуйте ще раз"
+msgid "Can't reach {brand} — try again"
+msgstr "Не вдається підключитися до {brand}. Спробуйте ще раз"
 
 #: priv/static/app.js
 msgid "Can't remove it on this phone"
 msgstr "Прибрати з цього телефона не можна"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Can't report"
+msgstr "Не може поскаржитися"
 
 #: priv/static/app.js
 msgid "Can't save changes on this phone"
@@ -285,13 +425,25 @@ msgstr "Закрити"
 msgid "Close settings"
 msgstr "Закрити налаштування"
 
-#: priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/index.html
 msgid "Color"
 msgstr "Колір"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Community links"
+msgstr "Посилання спільноти"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Confirm it's you with Google to open the admin panel."
 msgstr "Підтвердьте через Google, що це ви, щоб відкрити панель адміністратора."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Confirm it's you with Google, then tap Remove again."
+msgstr "Підтвердьте через Google, що це ви, потім натисніть «Прибрати» ще раз."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Confirmed — tap Remove again."
+msgstr "Підтверджено — натисніть «Прибрати» ще раз."
 
 #: priv/static/index.html
 msgid "Connecting…"
@@ -301,11 +453,15 @@ msgstr "Підключення…"
 msgid "Connection problem — retrying"
 msgstr "Проблема зі з’єднанням. Пробуємо знову"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Contact email"
+msgstr "Контактний e-mail"
+
 #: priv/static/index.html
 msgid "Continue with Facebook"
 msgstr "Продовжити з Facebook"
 
-#: priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/index.html
 msgid "Continue with Google"
 msgstr "Продовжити з Google"
 
@@ -353,10 +509,6 @@ msgstr "Не вдалося видалити обліковий запис. Ви
 msgid "Couldn't end the chat — try again"
 msgstr "Не вдалося завершити чат. Спробуйте ще раз"
 
-#: lib/hoodride_web/controllers/page_controller.ex
-msgid "Couldn't load Hood Ride — check your connection"
-msgstr "Не вдалося завантажити Hood Ride. Перевірте інтернет"
-
 #: priv/static/app.js
 msgid "Couldn't load messages — try again"
 msgstr "Не вдалося завантажити повідомлення. Спробуй ще раз."
@@ -365,21 +517,29 @@ msgstr "Не вдалося завантажити повідомлення. С�
 msgid "Couldn't load older chats — tap to try again"
 msgstr "Не вдалося завантажити старіші чати. Торкніться, щоб спробувати ще раз"
 
+#: lib/hoodride_web/admin_page.ex
+msgid "Couldn't load this page right now — try again in a moment."
+msgstr "Зараз не вдалося завантажити цю сторінку. Спробуйте трохи згодом."
+
+#: lib/hoodride_web/controllers/page_controller.ex
+msgid "Couldn't load {brand} — check your connection"
+msgstr "Не вдалося завантажити {brand}. Перевірте інтернет"
+
 #: priv/static/app.js
 msgid "Couldn't load — tap to try again"
 msgstr "Не вдалося завантажити. Торкніться, щоб спробувати ще раз"
 
 #: priv/static/app.js
-msgid "Couldn't reach Hood Ride — check your connection and try again."
-msgstr "Не вдалося підключитися до Hood Ride. Перевірте інтернет і спробуйте ще раз."
-
-#: priv/static/app.js
-msgid "Couldn't reach Hood Ride — try again"
-msgstr "Не вдалося підключитися до Hood Ride. Спробуйте ще раз"
-
-#: priv/static/app.js
 msgid "Couldn't reach the server — try again"
 msgstr "Не вдалося зв’язатися із сервером. Спробуйте ще раз"
+
+#: priv/static/app.js
+msgid "Couldn't reach {brand} — check your connection and try again."
+msgstr "Не вдалося підключитися до {brand}. Перевірте інтернет і спробуйте ще раз."
+
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
+msgid "Couldn't reach {brand} — try again"
+msgstr "Не вдалося підключитися до {brand}. Спробуйте ще раз"
 
 #: priv/static/googlerefresh.js
 msgid "Couldn't refresh automatically — tap your profile picture at the top left, then Change, then Refresh from Google"
@@ -393,17 +553,21 @@ msgstr "Зараз не вдалося оновити. Спробуйте піз
 msgid "Couldn't save it on this phone"
 msgstr "Не вдалося зберегти на цьому телефоні"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/app.js
 msgid "Couldn't save right now — try again in a moment."
 msgstr "Зараз не вдалося зберегти. Спробуйте трохи згодом."
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't save that — try again"
 msgstr "Не вдалося зберегти. Спробуйте ще раз"
 
 #: priv/static/app.js
 msgid "Couldn't send the request"
 msgstr "Не вдалося надіслати запит"
+
+#: priv/static/app.js
+msgid "Couldn't send — try again"
+msgstr "Не вдалося надіслати — спробуйте ще раз"
 
 #: priv/static/app.js
 msgid "Couldn't sign in — try again"
@@ -416,6 +580,14 @@ msgstr "Не вдалося вийти. Спробуйте ще раз"
 #: priv/static/app.js
 msgid "Couldn't unblock — try again"
 msgstr "Не вдалося розблокувати. Спробуйте ще раз"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Couldn't use that picture — try another."
+msgstr "Не вдалося використати це зображення — спробуйте інше."
+
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Couldn't use that text — check it and save again."
+msgstr "Не вдалося використати цей текст — перевірте його й збережіть ще раз."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Currency"
@@ -454,6 +626,22 @@ msgstr "Пункт призначення"
 msgid "Destination: too long — at most {n}"
 msgstr "Пункт призначення: задовгий — не більше {n}"
 
+#: priv/static/index.html
+msgid "Details (optional)"
+msgstr "Подробиці (необов'язково)"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Dismiss"
+msgstr "Відхилити"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Dismissed."
+msgstr "Відхилено."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Don't name who reported them."
+msgstr "Не називайте, хто поскаржився."
+
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Download"
 msgstr "Завантажити"
@@ -473,6 +661,18 @@ msgstr "Водій"
 #: priv/static/app.js
 msgid "Driver can't take this one — try another"
 msgstr "Водій не може взяти цю поїздку. Спробуйте іншого"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Drivers online now"
+msgstr "Водії онлайн зараз"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Drivers only"
+msgstr "Лише водії"
+
+#: priv/static/app.js
+msgid "Driving needs an admin's approval"
+msgstr "Щоб кермувати, потрібне схвалення адміністратора"
 
 #: priv/static/app.js
 msgid "Edit"
@@ -497,6 +697,14 @@ msgstr "Спершу завершіть поїздку."
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Error log"
 msgstr "Журнал помилок"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Everyone"
+msgstr "Усі"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
+msgid "Fake profile"
+msgstr "Підроблений профіль"
 
 #: priv/static/app.js
 msgid "Finish your current ride first"
@@ -527,8 +735,8 @@ msgid "Give this driver a minute before asking again"
 msgstr "Зачекайте хвилину, перш ніж знову писати цьому водієві"
 
 #: priv/static/notfound.html
-msgid "Go to Hood Ride"
-msgstr "Перейти в Hood Ride"
+msgid "Go to {brand}"
+msgstr "Перейти в {brand}"
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -568,25 +776,13 @@ msgctxt "car color, describing a car"
 msgid "Green"
 msgstr "зелений"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
+msgid "Harassment"
+msgstr "Переслідування"
+
+#: lib/hoodride_web/admin_page.ex, priv/static/app.js
 msgid "Home"
 msgstr "Дім"
-
-#: priv/static/app.js
-msgid "Hood Ride is busy — trying again…"
-msgstr "Hood Ride перевантажений. Пробуємо знову…"
-
-#: priv/static/index.html
-msgid "Hood Ride on Discord"
-msgstr "Hood Ride у Discord"
-
-#: priv/static/app.js
-msgid "Hood Ride was opened on another device"
-msgstr "Hood Ride відкрито на іншому пристрої"
-
-#: priv/static/index.html
-msgid "Hood Ride works on your phone"
-msgstr "Hood Ride працює на телефоні"
 
 #: priv/static/app.js
 msgid "How riders can pay"
@@ -600,13 +796,25 @@ msgstr "Погоджуюся"
 msgid "I'm here"
 msgstr "Я на місці"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "In a ride now — banning ends it."
+msgstr "Зараз у поїздці — якщо закрити доступ, поїздка завершиться."
+
 #: priv/static/app.js
 msgid "In the demo: on this page only"
 msgstr "У демо: лише на цій сторінці"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Joined {date}"
+msgstr "Приєднався {date}"
+
 #: priv/static/app.js
 msgid "Just the name — share links, handles and numbers in chat"
 msgstr "Лише назву — посилання, імена користувачів і номери надсилайте в чаті"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Keep ban"
+msgstr "Залишити доступ закритим"
 
 #: priv/static/app.js, priv/static/index.html
 msgid "Kept on this phone until you sign out"
@@ -624,6 +832,22 @@ msgstr "Пральня на 3-й вулиці"
 msgid "Leave demo"
 msgstr "Вийти з демо"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Legal pages"
+msgstr "Юридичні сторінки"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Lift ban"
+msgstr "Повернути доступ"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Link preview line"
+msgstr "Текст попереднього перегляду посилання"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Link preview picture (cut to {w} × {h})"
+msgstr "Зображення попереднього перегляду посилання (обрізається до {w} × {h})"
+
 #: priv/static/app.js
 msgid "Loading older chats…"
 msgstr "Завантаження старіших чатів…"
@@ -631,6 +855,18 @@ msgstr "Завантаження старіших чатів…"
 #: priv/static/app.js
 msgid "Loading…"
 msgstr "Завантаження…"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Logo (a square picture works best)"
+msgstr "Логотип (краще квадратне зображення)"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Look"
+msgstr "Вигляд"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Made admin"
+msgstr "Додано до адміністраторів"
 
 #: priv/static/index.html
 msgid "Make"
@@ -696,7 +932,7 @@ msgstr "Модель"
 msgid "My phone number"
 msgstr "Мій номер телефону"
 
-#: priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/index.html
 msgid "Name"
 msgstr "Назва"
 
@@ -728,9 +964,25 @@ msgstr "Ніколи не показується у вашій картці. З�
 msgid "New messages"
 msgstr "Нові повідомлення"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "No account"
+msgstr "Немає акаунта"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "No appeals waiting."
+msgstr "Немає оскаржень, що чекають на рішення."
+
 #: priv/static/index.html
 msgid "No languages found"
 msgstr "Мов не знайдено"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "No one by that name."
+msgstr "Нікого з таким іменем."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "No one is waiting."
+msgstr "Ніхто не чекає."
 
 #: priv/static/app.js
 msgid "No phone number"
@@ -739,6 +991,10 @@ msgstr "Немає номера телефону"
 #: priv/static/app.js
 msgid "No places yet"
 msgstr "Поки немає місць"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "No reports waiting."
+msgstr "Немає скарг, що чекають на рішення."
 
 #: priv/static/app.js
 msgid "No ride requests waiting"
@@ -753,12 +1009,28 @@ msgid "None yet"
 msgstr "Поки немає"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Not a color — pick one."
+msgstr "Це не колір — виберіть колір."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Not a currency code — pick one from the list."
 msgstr "Це не код валюти — виберіть її зі списку."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Not a name we can use — at most {n} characters, without < > & ` { }, quote marks or backslashes."
+msgstr "Таке ім'я не підходить — не більше {n} символів, без < > & ` { }, лапок і зворотних скісних рисок."
 
 #: priv/static/app.js
 msgid "Not added"
 msgstr "Не додано"
+
+#: priv/static/app.js
+msgid "Not approved"
+msgstr "Не схвалено"
+
+#: priv/static/app.js
+msgid "Not approved to drive"
+msgstr "Не схвалено кермувати"
 
 #: priv/static/app.js
 msgid "Not available"
@@ -771,6 +1043,18 @@ msgstr "Примітка (необов'язково)"
 #: priv/static/app.js
 msgid "Note: too long — at most {n}"
 msgstr "Примітка: задовга — не більше {n}"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Nothing yet."
+msgstr "Поки нічого."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Off — no approval needed"
+msgstr "Вимкнено — схвалення не потрібне"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "One of these isn't right — check it and save again."
+msgstr "Щось із цього неправильне — перевірте й збережіть ще раз."
 
 #: priv/static/index.html
 msgid "Open directions in"
@@ -804,12 +1088,20 @@ msgid "Page not found"
 msgstr "Сторінку не знайдено"
 
 #: priv/static/notfound.html
-msgid "Page not found — Hood Ride"
-msgstr "Сторінку не знайдено — Hood Ride"
+msgid "Page not found — {brand}"
+msgstr "Сторінку не знайдено — {brand}"
 
 #: priv/static/app.js, priv/static/index.html
 msgid "Payment I accept"
 msgstr "Оплата, яку я приймаю"
+
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "People"
+msgstr "Люди"
+
+#: priv/static/app.js
+msgid "Pick a reason"
+msgstr "Виберіть причину"
 
 #: priv/static/app.js
 msgid "Picking up {name} · tap 🧭 to navigate"
@@ -849,9 +1141,21 @@ msgctxt "car color, describing a car"
 msgid "Purple"
 msgstr "фіолетовий"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
+msgid "Reason"
+msgstr "Причина"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reason (optional) — they'll see it"
+msgstr "Причина (необов'язково) — людина її побачить"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reason — they'll see it"
+msgstr "Причина — людина її побачить"
+
 #: priv/static/app.js
-msgid "Reconnecting to Hood Ride…"
-msgstr "Повторне підключення до Hood Ride…"
+msgid "Reconnecting to {brand}…"
+msgstr "Повторне підключення до {brand}…"
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -863,13 +1167,33 @@ msgctxt "car color, describing a car"
 msgid "Red"
 msgstr "червоний"
 
+#: lib/hoodride_web/admin_lists.ex, lib/hoodride_web/controllers/admin_controller.ex
+msgid "Refresh"
+msgstr "Оновити"
+
 #: priv/static/index.html
 msgid "Refresh from Google"
 msgstr "Оновити з Google"
 
-#: priv/static/index.html
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reject"
+msgstr "Відхилити"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Rejected"
+msgstr "Відхилено"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Rejected."
+msgstr "Відхилено."
+
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/index.html
 msgid "Remove"
 msgstr "Видалити"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Remove as admin"
+msgstr "Прибрати з адміністраторів"
 
 #: priv/static/index.html
 msgid "Remove my number"
@@ -879,9 +1203,64 @@ msgstr "Видалити мій номер"
 msgid "Remove the pin"
 msgstr "Прибрати мітку"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Removed as admin"
+msgstr "Прибрано з адміністраторів"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Removed."
+msgstr "Прибрано."
+
 #: priv/static/index.html
 msgid "Removing it later stops it being sent on new rides; people you've already ridden with keep it."
 msgstr "Якщо видалити його пізніше, він більше не надсилатиметься в нових поїздках; ті, з ким ви вже їздили, його збережуть."
+
+#: priv/static/index.html
+msgid "Report"
+msgstr "Поскаржитися"
+
+#: priv/static/app.js
+msgid "Report sent."
+msgstr "Скаргу надіслано."
+
+#: priv/static/app.js
+msgid "Report {name}"
+msgstr "Поскаржитися на {name}"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reported by {count} person"
+msgid_plural "Reported by {count} people"
+msgstr[0] "Поскаржилася {count} людина"
+msgstr[1] "Поскаржилися {count} людини"
+msgstr[2] "Поскаржилися {count} людей"
+
+#: priv/static/app.js
+msgid "Reporting is turned off for your account"
+msgstr "Скарги для вашого облікового запису вимкнено"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Reporting turned back on"
+msgstr "Скарги знову ввімкнено"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reporting turned back on."
+msgstr "Скарги знову ввімкнено."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Reporting turned off"
+msgstr "Скарги вимкнено"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reporting turned off."
+msgstr "Скарги вимкнено."
+
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reports"
+msgstr "Скарги"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Reports dismissed"
+msgstr "Скарги відхилено"
 
 #: priv/static/app.js
 msgid "Request cancelled"
@@ -923,6 +1302,10 @@ msgstr "Поїздку завершено"
 msgid "Ride requests"
 msgstr "Запити на поїздку"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Ride requests waiting"
+msgstr "Запити на поїздку, що чекають"
+
 #: priv/static/app.js
 msgid "Ride with {name}"
 msgstr "Поїздка · {name}"
@@ -955,9 +1338,25 @@ msgstr "Пасажири, які щось забудуть у вашому ав�
 msgid "Rides from your neighborhood"
 msgstr "Поїздки з сусідами"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Rides in the last 7 days"
+msgstr "Поїздки за останні 7 днів"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Rides today"
+msgstr "Поїздки сьогодні"
+
 #: priv/static/app.js
 msgid "Riverside Mall"
 msgstr "Торговий центр біля річки"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Roughly how a shared link looks"
+msgstr "Приблизно так виглядає надіслане посилання"
+
+#: lib/hoodride/legal.ex
+msgid "Run by: {operator} ({country})."
+msgstr "Керує: {operator} ({country})."
 
 #: priv/static/sendfilter.js
 msgid "Safari Websites (or your browser's name, if you don't use Safari)"
@@ -983,13 +1382,21 @@ msgstr "Збережені місця"
 msgid "Saved."
 msgstr "Збережено."
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
+msgid "Scam or spam"
+msgstr "Шахрайство або спам"
+
 #: priv/static/index.html
 msgid "Scan this with your phone's camera to open it."
 msgstr "Відскануйте цей код камерою телефона, щоб відкрити застосунок."
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Search"
 msgstr "Пошук"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Search by name"
+msgstr "Шукати за іменем"
 
 #: priv/static/index.html
 msgid "Search languages"
@@ -1000,8 +1407,20 @@ msgid "Send"
 msgstr "Надіслати"
 
 #: priv/static/index.html
+msgid "Send appeal"
+msgstr "Надіслати оскарження"
+
+#: priv/static/index.html
+msgid "Send report"
+msgstr "Надіслати скаргу"
+
+#: priv/static/index.html
 msgid "Send request"
 msgstr "Надіслати запит"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Server"
+msgstr "Сервер"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Server dashboard"
@@ -1010,6 +1429,10 @@ msgstr "Панель сервера"
 #: priv/static/app.js
 msgid "Set where to pick you up — tap 📍 and pick it on the map"
 msgstr "Вкажіть, де вас забрати — натисніть 📍 і виберіть на карті"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Setting changed"
+msgstr "Налаштування змінено"
 
 #: priv/static/index.html
 msgid "Settings"
@@ -1047,7 +1470,7 @@ msgstr "Увійдіть через Google, щоб стати адміністр
 msgid "Sign out"
 msgstr "Вийти"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/admin_page.ex
 msgid "Sign out of admin"
 msgstr "Вийти з адміністрування"
 
@@ -1059,7 +1482,7 @@ msgstr "Вийти на всіх ваших пристроях?"
 msgid "Sign-in didn't work — try again."
 msgstr "Увійти не вдалося — спробуйте ще раз."
 
-#: lib/hoodride_web/controllers/auth_controller.ex
+#: lib/hoodride_web/admin_auth.ex, lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/auth_controller.ex
 msgid "Sign-in is busy right now — try again in a moment."
 msgstr "Вхід зараз перевантажений. Спробуйте ще раз трохи згодом."
 
@@ -1081,6 +1504,10 @@ msgstr "сріблястий"
 msgid "Skip"
 msgstr "Пропустити"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
+msgid "Something else"
+msgstr "Інше"
+
 #: priv/static/index.html
 msgid "Source code on GitHub"
 msgstr "Вихідний код на GitHub"
@@ -1088,6 +1515,10 @@ msgstr "Вихідний код на GitHub"
 #: priv/static/app.js
 msgid "Still finding where you are — try again in a moment, or tap 📍 and pick it on the map"
 msgstr "Ще визначаємо, де ви — спробуйте за мить або натисніть 📍 і виберіть на карті"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Stop their reports"
+msgstr "Заборонити йому скарги"
 
 #: priv/static/app.js
 msgid "Tap again to end"
@@ -1098,8 +1529,16 @@ msgid "Tap to remove"
 msgstr "Торкніться, щоб прибрати"
 
 #: priv/static/index.html
+msgid "Tell us why this decision should be reviewed"
+msgstr "Розкажіть, чому це рішення варто переглянути"
+
+#: priv/static/index.html
 msgid "Terms"
 msgstr "Умови використання"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "That account is gone."
+msgstr "Цього акаунта більше немає."
 
 #: priv/static/app.js
 msgid "That doesn't look like a phone number"
@@ -1108,6 +1547,14 @@ msgstr "Це не схоже на номер телефону"
 #: priv/static/app.js
 msgid "That driver isn't around anymore"
 msgstr "Цього водія вже немає поруч"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "That line is too long."
+msgstr "Цей текст задовгий."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "That reason is too long."
+msgstr "Ця причина задовга."
 
 #: priv/static/app.js
 msgid "That rider isn't looking anymore"
@@ -1130,6 +1577,30 @@ msgid "The driver sees this before accepting. Put addresses in Pickup and Destin
 msgstr "Водій бачить це до прийняття. Адреси пишіть у «Посадка» та «Пункт призначення»."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
+msgid "The last admin can't be removed."
+msgstr "Останнього адміністратора прибрати не можна."
+
+#: lib/hoodride/legal.ex
+msgid "The servers are in: {country}."
+msgstr "Сервери розташовані: {country}."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Their appeal"
+msgstr "Оскарження людини"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Their country"
+msgstr "Країна оператора"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "These pages are a template. You're responsible for them — check them with a lawyer where you are."
+msgstr "Ці сторінки — шаблон. Ви відповідаєте за них самі — попросіть юриста у вашій країні їх перевірити."
+
+#: priv/static/index.html
+msgid "This account can't use {brand}"
+msgstr "Цей акаунт не може користуватися {brand}"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "This account isn't the admin."
 msgstr "Цей обліковий запис — не адміністратор."
 
@@ -1145,9 +1616,25 @@ msgstr "Цей браузер не може показати карту. Уві�
 msgid "This can't be undone. Your account is removed, you're taken off the map, your conversations are closed, and you're signed out on every device. Signing in again later starts a new account."
 msgstr "Цю дію не можна скасувати. Ваш обліковий запис буде видалено, ви зникнете з карти, ваші чати буде закрито, а вхід буде завершено на всіх пристроях. Якщо згодом ви ввійдете знову, буде створено новий обліковий запис."
 
+#: lib/hoodride_web/admin_lists.ex
+msgid "This list has changed."
+msgstr "Цей список змінився."
+
 #: priv/static/notfound.html
 msgid "This page doesn't exist."
 msgstr "Такої сторінки немає."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "To add an admin, run hoodride-admin-link on the server."
+msgstr "Щоб додати адміністратора, запустіть hoodride-admin-link на сервері."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Today (UTC)"
+msgstr "Сьогодні (UTC)"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Too dark to read on the app — pick a lighter color."
+msgstr "Надто темний, у застосунку не прочитати — виберіть світліший колір."
 
 #: priv/static/app.js, priv/static/chatlist.js
 msgid "Too long — shorten your message to send"
@@ -1201,6 +1688,10 @@ msgstr "Розблокувати"
 msgid "Unblock {name}?"
 msgstr "Розблокувати користувача {name}?"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
+msgid "Unsafe driving"
+msgstr "Небезпечне водіння"
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Up to 10 places — remove one to add another"
 msgstr "Не більше 10 місць — видаліть одне, щоб додати інше"
@@ -1209,13 +1700,29 @@ msgstr "Не більше 10 місць — видаліть одне, щоб д
 msgid "Update available — tap to reload"
 msgstr "Доступне оновлення. Торкніться, щоб перезавантажити"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Updated {time}"
+msgstr "Оновлено о {time}"
+
 #: priv/static/app.js
 msgid "Use here"
 msgstr "Використовувати тут"
 
+#: priv/static/app.js
+msgid "Waiting for approval"
+msgstr "Чекає на схвалення"
+
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Warnings and errors from the last few days, as a text file — to send to whoever fixes the app."
 msgstr "Попередження та помилки за останні дні, текстовим файлом — щоб надіслати тому, хто лагодить застосунок."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Website"
+msgstr "Сайт"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Where the servers are"
+msgstr "Де розташовані сервери"
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -1227,6 +1734,14 @@ msgctxt "car color, describing a car"
 msgid "White"
 msgstr "білий"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Who needs an admin's OK first. Turned on, accounts made before need it too; admins never do."
+msgstr "Кому спершу потрібна згода адміністратора. Якщо ввімкнути, вона знадобиться й акаунтам, створеним раніше; адміністраторам — ніколи."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Who runs it (a person or a company)"
+msgstr "Хто керує (людина чи компанія)"
+
 #: priv/static/index.html
 msgid "Without an address, this place can only be a pickup."
 msgstr "Без адреси це місце може бути лише місцем посадки."
@@ -1234,6 +1749,10 @@ msgstr "Без адреси це місце може бути лише місц�
 #: priv/static/app.js
 msgid "Work"
 msgstr "Робота"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Write the reason — they'll see it."
+msgstr "Напишіть причину — людина її побачить."
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -1290,6 +1809,10 @@ msgid "You're no longer online — tap GO ONLINE to drive again"
 msgstr "Ви більше не на лінії. Торкніться «ВИЙТИ НА ЛІНІЮ», щоб знову підвозити"
 
 #: priv/static/app.js
+msgid "You've already reported {name} — an admin will look at it."
+msgstr "Ви вже поскаржилися на {name} — адміністратор перевірить."
+
+#: priv/static/app.js
 msgid "You've arrived · picking up {name}"
 msgstr "Ви на місці · забираєте пасажира: {name}"
 
@@ -1310,6 +1833,10 @@ msgid "You've refreshed a lot — try again in a few minutes"
 msgstr "Забагато оновлень. Спробуйте за кілька хвилин"
 
 #: priv/static/app.js
+msgid "You've sent too many reports today — try again tomorrow"
+msgstr "Сьогодні ви надіслали забагато скарг — спробуйте завтра"
+
+#: priv/static/app.js
 msgid "You've started a lot of new chats — try again later"
 msgstr "Ви почали забагато нових чатів. Спробуйте пізніше"
 
@@ -1317,17 +1844,41 @@ msgstr "Ви почали забагато нових чатів. Спробуй
 msgid "You've started too many chats — end one of them first"
 msgstr "Ви почали забагато чатів. Спершу завершіть один із них"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Your app's name, color and logo, and what a shared link shows."
+msgstr "Назва, колір і логотип вашого застосунку та те, що показує посилання, коли ним діляться."
+
+#: priv/static/app.js
+msgid "Your appeal was reviewed. The decision stands."
+msgstr "Ваше оскарження розглянуто. Рішення залишається в силі."
+
+#: priv/static/app.js
+msgid "Your application is waiting for an admin."
+msgstr "Ваша заявка чекає на адміністратора."
+
 #: lib/hoodride_web/controllers/page_controller.ex
-msgid "Your browser is too old for Hood Ride — update it to continue"
-msgstr "Ваш браузер застарий для Hood Ride. Оновіть його, щоб продовжити"
+msgid "Your browser is too old for {brand} — update it to continue"
+msgstr "Ваш браузер застарий для {brand}. Оновіть його, щоб продовжити"
 
 #: priv/static/app.js, priv/static/index.html
 msgid "Your car"
 msgstr "Ваша машина"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Your community's pages, shown under the sign-in buttons and in the app's menu. Leave a box empty to hide it."
+msgstr "Сторінки вашої спільноти — під кнопками входу та в меню застосунку. Залиште поле порожнім, щоб сховати його."
+
 #: priv/static/app.js
 msgid "Your name and photo come from {provider}"
 msgstr "Ім’я та фото взято з {provider}"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Your own Privacy Policy page (optional)"
+msgstr "Ваша власна сторінка Політики конфіденційності (необов'язково)"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Your own Terms of Use page (optional)"
+msgstr "Ваша власна сторінка Умов використання (необов'язково)"
 
 #: priv/static/rehydrate.js
 msgid "Your ride ended"
@@ -1385,6 +1936,10 @@ msgstr "колір"
 msgid "cool, I'll watch for you"
 msgstr "Чудово, виглядатиму тебе"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "driver"
+msgstr "водій"
+
 #: priv/static/app.js
 msgid "e.g. {example}"
 msgstr "наприклад, {example}"
@@ -1434,24 +1989,28 @@ msgid "omw in a sec 🚗"
 msgstr "Виїжджаю за хвилинку 🚗"
 
 #: priv/static/sendfilter.js
-msgid "open the menu › Settings › Sites and downloads › Site permissions › Location › allow Hood Ride"
-msgstr "відкрийте меню › Налаштування › Сайти та завантаження › Дозволи сайтів › Місцезнаходження › дозвольте доступ для Hood Ride"
+msgid "open the menu › Settings › Sites and downloads › Site permissions › Location › allow {brand}"
+msgstr "відкрийте меню › Налаштування › Сайти та завантаження › Дозволи сайтів › Місцезнаходження › дозвольте доступ для {brand}"
 
 #: priv/static/sendfilter.js
-msgid "open your browser's Settings › Privacy and security › Site settings › Location › allow Hood Ride"
-msgstr "відкрийте Налаштування браузера › Конфіденційність і безпека › Налаштування сайтів › Місцезнаходження › дозвольте доступ для Hood Ride"
+msgid "open your browser's Settings › Privacy and security › Site settings › Location › allow {brand}"
+msgstr "відкрийте Налаштування браузера › Конфіденційність і безпека › Налаштування сайтів › Місцезнаходження › дозвольте доступ для {brand}"
 
 #: priv/static/sendfilter.js
-msgid "open {app} › ⋮ › Settings › Site settings › Location › allow Hood Ride"
-msgstr "відкрийте {app} › ⋮ › Налаштування › Налаштування сайтів › Місцезнаходження › дозвольте доступ для Hood Ride"
+msgid "open {app} › ⋮ › Settings › Site settings › Location › allow {brand}"
+msgstr "відкрийте {app} › ⋮ › Налаштування › Налаштування сайтів › Місцезнаходження › дозвольте доступ для {brand}"
 
 #: priv/static/sendfilter.js
 msgid "open ⋮ › Settings › Site settings › Exceptions › this site › Location › Allowed"
 msgstr "відкрийте ⋮ › Налаштування › Налаштування сайтів › Винятки › цей сайт › Розташування › Дозволено"
 
 #: priv/static/index.html
-msgid "or go to hoodride.app on your phone"
-msgstr "або відкрийте hoodride.app на телефоні"
+msgid "or go to {site} on your phone"
+msgstr "або відкрийте {site} на телефоні"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "rider"
+msgstr "пасажир"
 
 #: priv/static/sendfilter.js
 msgctxt "why location is needed"
@@ -1525,6 +2084,18 @@ msgstr "Точно? Я досі тут чекаю 🙏"
 #: priv/static/sendfilter.js
 msgid "your browser"
 msgstr "ваш браузер"
+
+#: priv/static/app.js
+msgid "{brand} is busy — trying again…"
+msgstr "{brand} перевантажений. Пробуємо знову…"
+
+#: priv/static/app.js
+msgid "{brand} was opened on another device"
+msgstr "{brand} відкрито на іншому пристрої"
+
+#: priv/static/index.html
+msgid "{brand} works on your phone"
+msgstr "{brand} працює на телефоні"
 
 #: priv/static/app.js
 msgid "{car} · your driver"
@@ -1641,6 +2212,10 @@ msgstr "{name} шукає поїздку"
 msgid "{name}'s gone offline — try another driver"
 msgstr "{name} більше не на лінії. Спробуйте іншого водія"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "{network}: not a link to that site (https only)."
+msgstr "{network}: це не посилання на цей сайт (лише https)."
+
 #: priv/static/distance.js
 msgid "{n} h ago"
 msgstr "{n} год тому"
@@ -1669,6 +2244,10 @@ msgstr "{n} год"
 msgid "{n}m"
 msgstr "{n} хв"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "{reporter} ({reporter_role}) reported {name} ({target_role})"
+msgstr "{reporter} ({reporter_role}) поскаржився на {name} ({target_role})"
+
 #: priv/static/sendfilter.js
 msgid "{site} — and in your phone's {steps} › Allow, with Use precise location on"
 msgstr "{site}, а на телефоні: {steps} › Дозволити, з увімкненим параметром «Використовувати точне місцезнаходження»"
@@ -1678,16 +2257,16 @@ msgid "{status} · Reconnecting…"
 msgstr "{status} · Повторне підключення…"
 
 #: priv/static/sendfilter.js
-msgid "{steps} — or, if you chose Approximate for Hood Ride: tap the icon at the left of the web address › Permissions › Reset permissions, then try again and choose Precise"
-msgstr "{steps}. Якщо для Hood Ride ви вибрали «Приблизне»: торкніться значка ліворуч від адреси сайту › Дозволи › Скинути дозволи, потім спробуйте знову й виберіть «Точне»"
+msgid "{steps} — or, if you chose Approximate for {brand}: tap the icon at the left of the web address › Permissions › Reset permissions, then try again and choose Precise"
+msgstr "{steps}. Якщо для {brand} ви вибрали «Приблизне»: торкніться значка ліворуч від адреси сайту › Дозволи › Скинути дозволи, потім спробуйте знову й виберіть «Точне»"
 
 #: priv/static/sendfilter.js
 msgid "{steps} › Use precise location"
 msgstr "{steps} › Використовувати точне місцезнаходження"
 
 #: priv/static/sendfilter.js
-msgid "{steps}. Hood Ride reloads when you come back."
-msgstr "{steps}. Коли ви повернетеся, Hood Ride перезавантажиться."
+msgid "{steps}. {brand} reloads when you come back."
+msgstr "{steps}. Коли ви повернетеся, {brand} перезавантажиться."
 
 #: priv/static/app.js
 msgid "⏳ Slow down a sec"
@@ -1781,17 +2360,9 @@ msgstr "📍 Визначаємо ваше місцезнаходження…"
 msgid "📍 Finding your location… If your browser asks, allow it"
 msgstr "📍 Визначаємо ваше місцезнаходження… Якщо браузер запитає, дозвольте"
 
-#: priv/static/app.js
-msgid "📍 Hood Ride can't get your location — allow it or turn it on, or tap 📍 and pick your pickup on the map"
-msgstr "📍 Hood Ride не може отримати ваше місцезнаходження — дозвольте доступ або увімкніть геолокацію, або натисніть 📍 і виберіть місце посадки на карті"
-
 #: priv/static/sendfilter.js
-msgid "📍 Hood Ride can't get your location — {why}: {device}. Still not working? Allow Hood Ride: {steps}"
-msgstr "📍 Hood Ride не може отримати ваше місцезнаходження — {why}, {device}. Досі не працює? Дозвольте доступ Hood Ride: {steps}"
-
-#: priv/static/sendfilter.js
-msgid "📍 Location is blocked for Hood Ride — allow it {why}: {steps}"
-msgstr "📍 Доступ до місцезнаходження для Hood Ride заблоковано. Дозвольте його, {why}: {steps}"
+msgid "📍 Location is blocked for {brand} — allow it {why}: {steps}"
+msgstr "📍 Доступ до місцезнаходження для {brand} заблоковано. Дозвольте його, {why}: {steps}"
 
 #: priv/static/sendfilter.js
 msgid "📍 Location is off on this device — {steps} {why}"
@@ -1864,6 +2435,14 @@ msgstr "📍 Чекаємо на ваше місцезнаходження. Па
 #: priv/static/sendfilter.js
 msgid "📍 Your location is only approximate. If you're indoors, step outside — or check that Precise Location is on {why}: {steps}"
 msgstr "📍 Ваше місцезнаходження визначено лише приблизно. Якщо ви в приміщенні, вийдіть надвір — або перевірте, що точну геопозицію увімкнено, {why}: {steps}"
+
+#: priv/static/app.js
+msgid "📍 {brand} can't get your location — allow it or turn it on, or tap 📍 and pick your pickup on the map"
+msgstr "📍 {brand} не може отримати ваше місцезнаходження — дозвольте доступ або увімкніть геолокацію, або натисніть 📍 і виберіть місце посадки на карті"
+
+#: priv/static/sendfilter.js
+msgid "📍 {brand} can't get your location — {why}: {device}. Still not working? Allow {brand}: {steps}"
+msgstr "📍 {brand} не може отримати ваше місцезнаходження — {why}, {device}. Досі не працює? Дозвольте доступ {brand}: {steps}"
 
 #: priv/static/app.js
 msgid "📩 requested a ride"

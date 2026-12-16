@@ -19,6 +19,20 @@ defmodule Hoodride.Accounts.User do
     # the Terms of Use agreed to (Hoodride.Terms): when (ms) and which version
     field :terms_accepted_at, :integer
     field :terms_version, :string
+    # banned (admin batch 2 — Hoodride.Moderation): when (seconds), why
+    # (shown to them), by which admin. Never cast from anyone's input
+    field :banned_at, :integer
+    # (an admin turned their reporting off — Hoodride.Reports.stop_reports)
+    field :reports_off_at, :integer
+    field :ban_reason, :string
+    field :banned_by, :string
+    # approvals (admin batch 2 — Hoodride.Approvals): asked, approved (by),
+    # turned down (why, if written). Never cast from anyone's input
+    field :applied_at, :integer
+    field :approved_at, :integer
+    field :approved_by, :string
+    field :rejected_at, :integer
+    field :reject_reason, :string
 
     timestamps()
   end

@@ -34,6 +34,8 @@ const TIMERS = [
   ["app.js", "setTimeout(r, 2000)", "}", "local", "sign-in's message stays a moment"],
   ["app.js", "setTimeout(() => {", "img.isConnected && img.src === fallback", "jittered", "HoodAvatarRetry.retryDelay"],
   ["app.js", "setTimeout(() => stop.abort(), DELETE_TIMEOUT_MS);", "try {", "local", "gives up waiting (no retry)"],
+  // the same on the banned / waiting screen's own Delete account
+  ["app.js", "setTimeout(() => stop.abort(), DELETE_TIMEOUT_MS);", "let res = null;", "local", "gives up waiting (no retry)"],
   ["app.js", "setTimeout(() => stop.abort(), API_TIMEOUT_MS);", "signal = stop.signal;", "local", "gives up waiting (no retry)"],
   ["app.js", "setTimeout: (fn, ms) => setTimeout(fn, ms),", "clearTimeout", "plumbing", "the map sync's timers (sync.js)"],
   ["app.js", "reloadRetry = setTimeout(softReload, HoodSync.reconnectBackoff", "return;", "jittered", "reconnectBackoff"],
@@ -71,10 +73,20 @@ const TIMERS = [
   ["app.js", "setTimeout(() => {", "if (chats.has(rider) && rider.pending && !(state.ride && state.ride.peer === rider)) receiveMsg(rider, text);", "demo", "a pretend rider's message after her request's banner, while it still waits (rounds U4/W2/X2)"],
   ["app.js", "setInterval(() => forgetUnusedPeers(), PEER_QUIET_MS / 2);", "", "local", "forgets people no longer in use"],
   ["app.js", "return void setTimeout(() => settle(i + 1)", "", "jittered", "HoodSync.jittered"],
+  // a report's resend: its answer lost, or refused for now (round 16)
+  ["app.js", "setTimeout(() => sendReport(peer, payload, tries + 1)", "", "jittered", "HoodSync.jittered"],
+  // the waiting-for-approval screen asks again every minute (Hoodride.Approvals)
+  ["app.js", "gateTimer = setTimeout(", "", "jittered", "HoodSync.jittered"],
   ["loadcheck.js", "wait: (ms) => new Promise((r) => setTimeout(r, ms)),", "", "plumbing", "the page's reloads (at most 2, counted)"],
   ["locator.js", "setTimer = (fn, ms) => setTimeout(fn, ms),", "", "plumbing", "GPS: the phone only"],
   ["reveal_queue.js", "setTimer = setTimer || ((f, ms) => setTimeout(f, ms));", "", "plumbing", "its own wait: jittered below"],
   ["sw.js", "timer = setTimeout(r, NETWORK_WAIT_MS)", "", "local", "gives up waiting for the network (no retry)"],
+  // an admin picture's upload: given up after the page's limit (round 25)
+  ["admin.js", "var timer = setTimeout(function () {", "stop.abort();", "local", "gives up waiting (no retry)"],
+  // the Today card's own refresh: every 60 s ±20%, only while seen (round 37)
+  ["admin.js", "timer = setTimeout(function () {", "ask().then(schedule);", "jittered", "Math.random"],
+  // the Today card's ask given up after Limits.admin_stats_wait_ms (round 37)
+  ["admin.js", "var giveUp = setTimeout(function () {", "stop.abort();", "local", "gives up waiting (no retry)"],
   ["sync.js", "settleTimer = deps.setTimeout(flush, SETTLE_MS);", "", "own", "the map settling after the person's own pan or zoom"],
   ["sync.js", "retryTimer = deps.setTimeout(flush, ms);", "", "jittered", "retryIn"],
   ["sync.js", "deps.setTimeout(() => {", "if (joined && !inFlight && !retryPending) flush();", "jittered", "jittered(SAFETY_RESYNC_MS"],

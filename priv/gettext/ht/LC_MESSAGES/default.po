@@ -29,6 +29,18 @@ msgstr "N ap aksepte woulib {name}…"
 msgid "Accepting…"
 msgstr "N ap aksepte…"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Accounts"
+msgstr "Kont"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Accounts that would need approval now: {n}"
+msgstr "Kont ki ta bezwen apwobasyon kounye a: {n}"
+
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex
+msgid "Activity"
+msgstr "Aktivite"
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Add"
 msgstr "Ajoute"
@@ -69,13 +81,37 @@ msgstr "Adrès (si ou vle)"
 msgid "Address: too long — at most {n}"
 msgstr "Adrès: twò long — pou pi plis {n}"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/admin_page.ex
 msgid "Admin"
 msgstr "Administratè"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Admin since {date}"
+msgstr "Administratè depi {date}"
+
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex
+msgid "Admins"
+msgstr "Administratè yo"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Admins can't be banned — remove them as admin first."
+msgstr "Ou pa ka entèdi yon administratè — retire l nan administratè anvan."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Allow reports again"
+msgstr "Kite l siyale ankò"
 
 #: priv/static/app.js
 msgid "Already added"
 msgstr "Li deja ajoute"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Already banned — their ban stays as it is."
+msgstr "Deja entèdi — entèdiksyon an rete jan l ye a."
+
+#: priv/static/app.js
+msgid "Also block {name}"
+msgstr "Bloke {name} tou"
 
 #: priv/static/index.html
 msgid "Amount (optional)"
@@ -94,12 +130,80 @@ msgid "Amounts in ride requests and Trips are shown in it."
 msgstr "Montan nan demann woulib yo ak nan Vwayaj yo parèt nan li."
 
 #: priv/static/app.js
+msgid "An admin sees your name and photo, and approves or turns it down."
+msgstr "Yon administratè wè non ou ak foto ou, epi li apwouve oswa li refize."
+
+#: priv/static/app.js
+msgid "An admin will look at your account. This screen updates by itself."
+msgstr "Yon administratè ap gade kont ou. Ekran sa a mete l ajou poukont li."
+
+#: priv/static/index.html
+msgid "Appeal"
+msgstr "Fè apèl"
+
+#: priv/static/app.js
+msgid "Appeal sent — waiting for review."
+msgstr "Apèl la voye — l ap tann yon revizyon."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Appeal: ban kept"
+msgstr "Apèl: entèdiksyon an rete"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Appeal: ban lifted"
+msgstr "Apèl: entèdiksyon an leve"
+
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Appeals"
+msgstr "Apèl yo"
+
+#: priv/static/index.html
+msgid "Apply to be a driver"
+msgstr "Mande pou w vin chofè"
+
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Approvals"
+msgstr "Apwobasyon"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Approvals are off — turn them on at Home."
+msgstr "Apwobasyon yo etenn — limen yo nan Akèy."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Approvals set"
+msgstr "Paramèt apwobasyon an chanje"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Approve"
+msgstr "Apwouve"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Approved"
+msgstr "Apwouve"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Approved."
+msgstr "Apwouve."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Apps keep old previews for a while: Facebook for days, X up to a week. Links shared before a change keep the old one."
+msgstr "Aplikasyon yo kenbe ansyen apèsi yo pou yon ti tan: Facebook kèk jou, X jiska yon semèn. Lyen yo te pataje anvan yon chanjman kenbe ansyen an."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Ask Facebook to look again"
+msgstr "Mande Facebook gade ankò"
+
+#: priv/static/app.js
 msgid "Ask {name} for a ride"
 msgstr "Mande {name} yon woulib"
 
 #: priv/static/app.js
 msgid "Asked the first time you navigate"
 msgstr "Y ap mande ou premye fwa ou navige"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Asked {date}"
+msgstr "Te mande {date}"
 
 #: priv/static/app.js
 msgid "At least {min} characters"
@@ -109,9 +213,41 @@ msgstr "Omwen {min} karaktè"
 msgid "Back"
 msgstr "Retounen"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Back to the default"
+msgstr "Retounen nan sa ki pa defo a"
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Back to the request"
 msgstr "Retounen nan demann lan"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Ban"
+msgstr "Entèdi"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Ban kept."
+msgstr "Entèdiksyon an rete."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Ban lifted"
+msgstr "Entèdiksyon an leve"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Ban lifted."
+msgstr "Entèdiksyon an leve."
+
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Banned"
+msgstr "Entèdi"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Banned {date}"
+msgstr "Entèdi depi {date}"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Banned."
+msgstr "Entèdi."
 
 #: priv/static/index.html
 msgid "Before you start"
@@ -178,16 +314,20 @@ msgid "By continuing, you agree to our {terms} and {privacy}."
 msgstr "Si ou kontinye, ou dakò ak {terms} ak {privacy} nou yo."
 
 #: priv/static/app.js
-msgid "Can't reach Hood Ride — retrying…"
-msgstr "Pa ka jwenn Hood Ride — n ap eseye ankò…"
+msgid "Can't reach {brand} — retrying…"
+msgstr "Pa ka jwenn {brand} — n ap eseye ankò…"
 
 #: priv/static/app.js
-msgid "Can't reach Hood Ride — try again"
-msgstr "Pa ka jwenn Hood Ride — eseye ankò"
+msgid "Can't reach {brand} — try again"
+msgstr "Pa ka jwenn {brand} — eseye ankò"
 
 #: priv/static/app.js
 msgid "Can't remove it on this phone"
 msgstr "Pa ka retire l sou telefòn sa a"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Can't report"
+msgstr "Pa ka siyale"
 
 #: priv/static/app.js
 msgid "Can't save changes on this phone"
@@ -285,13 +425,25 @@ msgstr "Fèmen"
 msgid "Close settings"
 msgstr "Fèmen paramèt yo"
 
-#: priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/index.html
 msgid "Color"
 msgstr "Koulè"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Community links"
+msgstr "Lyen kominote a"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Confirm it's you with Google to open the admin panel."
 msgstr "Konfime ak Google se ou menm pou w ouvri panèl administratè a."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Confirm it's you with Google, then tap Remove again."
+msgstr "Konfime ak Google se ou menm, epi tape Retire ankò."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Confirmed — tap Remove again."
+msgstr "Konfime — tape Retire ankò."
 
 #: priv/static/index.html
 msgid "Connecting…"
@@ -301,11 +453,15 @@ msgstr "N ap konekte…"
 msgid "Connection problem — retrying"
 msgstr "Pwoblèm koneksyon — n ap eseye ankò"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Contact email"
+msgstr "Imèl pou kontak"
+
 #: priv/static/index.html
 msgid "Continue with Facebook"
 msgstr "Kontinye ak Facebook"
 
-#: priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/index.html
 msgid "Continue with Google"
 msgstr "Kontinye ak Google"
 
@@ -353,10 +509,6 @@ msgstr "Pa t ka efase kont ou. Ou dekonekte — konekte ankò pou eseye ankò."
 msgid "Couldn't end the chat — try again"
 msgstr "Pa ka fini chat la — eseye ankò"
 
-#: lib/hoodride_web/controllers/page_controller.ex
-msgid "Couldn't load Hood Ride — check your connection"
-msgstr "Pa t ka chaje Hood Ride — verifye koneksyon ou"
-
 #: priv/static/app.js
 msgid "Couldn't load messages — try again"
 msgstr "Nou pa t ka chaje mesaj yo. Eseye ankò."
@@ -365,21 +517,29 @@ msgstr "Nou pa t ka chaje mesaj yo. Eseye ankò."
 msgid "Couldn't load older chats — tap to try again"
 msgstr "Pa ka chaje ansyen chat yo — tape pou eseye ankò"
 
+#: lib/hoodride_web/admin_page.ex
+msgid "Couldn't load this page right now — try again in a moment."
+msgstr "Pa t ka chaje paj sa a kounye a — eseye ankò nan yon ti moman."
+
+#: lib/hoodride_web/controllers/page_controller.ex
+msgid "Couldn't load {brand} — check your connection"
+msgstr "Pa t ka chaje {brand} — verifye koneksyon ou"
+
 #: priv/static/app.js
 msgid "Couldn't load — tap to try again"
 msgstr "Pa t ka chaje — tape pou eseye ankò"
 
 #: priv/static/app.js
-msgid "Couldn't reach Hood Ride — check your connection and try again."
-msgstr "Pa t ka jwenn Hood Ride — verifye koneksyon ou epi eseye ankò."
-
-#: priv/static/app.js
-msgid "Couldn't reach Hood Ride — try again"
-msgstr "Pa t ka jwenn Hood Ride — eseye ankò"
-
-#: priv/static/app.js
 msgid "Couldn't reach the server — try again"
 msgstr "Pa t ka jwenn sèvè a — eseye ankò"
+
+#: priv/static/app.js
+msgid "Couldn't reach {brand} — check your connection and try again."
+msgstr "Pa t ka jwenn {brand} — verifye koneksyon ou epi eseye ankò."
+
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
+msgid "Couldn't reach {brand} — try again"
+msgstr "Pa t ka jwenn {brand} — eseye ankò"
 
 #: priv/static/googlerefresh.js
 msgid "Couldn't refresh automatically — tap your profile picture at the top left, then Change, then Refresh from Google"
@@ -393,17 +553,21 @@ msgstr "Pa ka mete ajou kounye a — eseye ankò pita"
 msgid "Couldn't save it on this phone"
 msgstr "Nou pa t ka anrejistre l sou telefòn sa a"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/app.js
 msgid "Couldn't save right now — try again in a moment."
 msgstr "Pa ka anrejistre kounye a — eseye ankò nan yon ti moman."
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't save that — try again"
 msgstr "Pa t ka anrejistre sa — eseye ankò"
 
 #: priv/static/app.js
 msgid "Couldn't send the request"
 msgstr "Pa t ka voye demann lan"
+
+#: priv/static/app.js
+msgid "Couldn't send — try again"
+msgstr "Nou pa t ka voye l — eseye ankò"
 
 #: priv/static/app.js
 msgid "Couldn't sign in — try again"
@@ -416,6 +580,14 @@ msgstr "Pa t ka dekonekte — eseye ankò"
 #: priv/static/app.js
 msgid "Couldn't unblock — try again"
 msgstr "Pa t ka debloke — eseye ankò"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Couldn't use that picture — try another."
+msgstr "Nou pa t ka itilize imaj sa a — eseye yon lòt."
+
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Couldn't use that text — check it and save again."
+msgstr "Nou pa t ka itilize tèks sa a — tcheke l epi anrejistre ankò."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Currency"
@@ -454,6 +626,22 @@ msgstr "Destinasyon"
 msgid "Destination: too long — at most {n}"
 msgstr "Destinasyon: twò long — pou pi plis {n}"
 
+#: priv/static/index.html
+msgid "Details (optional)"
+msgstr "Detay (si ou vle)"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Dismiss"
+msgstr "Mete sou kote"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Dismissed."
+msgstr "Mete sou kote."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Don't name who reported them."
+msgstr "Pa di kiyès ki siyale."
+
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Download"
 msgstr "Telechaje"
@@ -473,6 +661,18 @@ msgstr "Chofè"
 #: priv/static/app.js
 msgid "Driver can't take this one — try another"
 msgstr "Chofè a pa ka pran sa a — eseye yon lòt"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Drivers online now"
+msgstr "Chofè ki sou entènèt kounye a"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Drivers only"
+msgstr "Chofè sèlman"
+
+#: priv/static/app.js
+msgid "Driving needs an admin's approval"
+msgstr "Pou kondui, fòk yon administratè apwouve"
 
 #: priv/static/app.js
 msgid "Edit"
@@ -497,6 +697,14 @@ msgstr "Fini woulib ou a anvan."
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Error log"
 msgstr "Jounal erè"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Everyone"
+msgstr "Tout moun"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
+msgid "Fake profile"
+msgstr "Fo pwofil"
 
 #: priv/static/app.js
 msgid "Finish your current ride first"
@@ -527,8 +735,8 @@ msgid "Give this driver a minute before asking again"
 msgstr "Bay chofè sa a yon minit anvan ou mande ankò"
 
 #: priv/static/notfound.html
-msgid "Go to Hood Ride"
-msgstr "Ale sou Hood Ride"
+msgid "Go to {brand}"
+msgstr "Ale sou {brand}"
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -568,25 +776,13 @@ msgctxt "car color, describing a car"
 msgid "Green"
 msgstr "vèt"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
+msgid "Harassment"
+msgstr "Asèlman"
+
+#: lib/hoodride_web/admin_page.ex, priv/static/app.js
 msgid "Home"
 msgstr "Lakay"
-
-#: priv/static/app.js
-msgid "Hood Ride is busy — trying again…"
-msgstr "Hood Ride okipe — n ap eseye ankò…"
-
-#: priv/static/index.html
-msgid "Hood Ride on Discord"
-msgstr "Hood Ride sou Discord"
-
-#: priv/static/app.js
-msgid "Hood Ride was opened on another device"
-msgstr "Hood Ride louvri sou yon lòt aparèy"
-
-#: priv/static/index.html
-msgid "Hood Ride works on your phone"
-msgstr "Hood Ride mache sou telefòn ou"
 
 #: priv/static/app.js
 msgid "How riders can pay"
@@ -600,13 +796,25 @@ msgstr "Mwen dakò"
 msgid "I'm here"
 msgstr "Mwen la"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "In a ride now — banning ends it."
+msgstr "Nan yon woulib kounye a — entèdi l ap fini woulib la."
+
 #: priv/static/app.js
 msgid "In the demo: on this page only"
 msgstr "Nan demo a: sou paj sa a sèlman"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Joined {date}"
+msgstr "Antre {date}"
+
 #: priv/static/app.js
 msgid "Just the name — share links, handles and numbers in chat"
 msgstr "Jis non an — pataje lyen, non itilizatè ak nimewo nan chat la"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Keep ban"
+msgstr "Kenbe entèdiksyon an"
 
 #: priv/static/app.js, priv/static/index.html
 msgid "Kept on this phone until you sign out"
@@ -624,6 +832,22 @@ msgstr "Lavomatik sou 3yèm ri"
 msgid "Leave demo"
 msgstr "Kite demo a"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Legal pages"
+msgstr "Paj legal"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Lift ban"
+msgstr "Leve entèdiksyon an"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Link preview line"
+msgstr "Tèks apèsi lyen an"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Link preview picture (cut to {w} × {h})"
+msgstr "Imaj apèsi lyen an (koupe an {w} × {h})"
+
 #: priv/static/app.js
 msgid "Loading older chats…"
 msgstr "Ap chaje ansyen chat yo…"
@@ -631,6 +855,18 @@ msgstr "Ap chaje ansyen chat yo…"
 #: priv/static/app.js
 msgid "Loading…"
 msgstr "Ap chaje…"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Logo (a square picture works best)"
+msgstr "Logo (yon imaj kare pi bon)"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Look"
+msgstr "Aparans"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Made admin"
+msgstr "Fè administratè"
 
 #: priv/static/index.html
 msgid "Make"
@@ -696,7 +932,7 @@ msgstr "Modèl"
 msgid "My phone number"
 msgstr "Nimewo telefòn mwen"
 
-#: priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/index.html
 msgid "Name"
 msgstr "Non"
 
@@ -728,9 +964,25 @@ msgstr "Li pa janm parèt sou kat ou. Li rete sou telefòn sa a jiskaske ou deko
 msgid "New messages"
 msgstr "Nouvo mesaj"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "No account"
+msgstr "Pa gen kont"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "No appeals waiting."
+msgstr "Pa gen apèl k ap tann."
+
 #: priv/static/index.html
 msgid "No languages found"
 msgstr "Pa jwenn okenn lang"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "No one by that name."
+msgstr "Pa gen moun ki gen non sa a."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "No one is waiting."
+msgstr "Pa gen moun k ap tann."
 
 #: priv/static/app.js
 msgid "No phone number"
@@ -739,6 +991,10 @@ msgstr "Pa gen nimewo telefòn"
 #: priv/static/app.js
 msgid "No places yet"
 msgstr "Poko gen kote"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "No reports waiting."
+msgstr "Pa gen siyalman k ap tann."
 
 #: priv/static/app.js
 msgid "No ride requests waiting"
@@ -753,12 +1009,28 @@ msgid "None yet"
 msgstr "Poko genyen"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Not a color — pick one."
+msgstr "Sa a se pa yon koulè — chwazi youn."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Not a currency code — pick one from the list."
 msgstr "Sa a pa yon kòd deviz — chwazi youn nan lis la."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Not a name we can use — at most {n} characters, without < > & ` { }, quote marks or backslashes."
+msgstr "Ou pa ka itilize non sa a — {n} karaktè pi plis, san < > & ` { }, gimè oswa ba lanvè."
 
 #: priv/static/app.js
 msgid "Not added"
 msgstr "Pa ajoute"
+
+#: priv/static/app.js
+msgid "Not approved"
+msgstr "Pa apwouve"
+
+#: priv/static/app.js
+msgid "Not approved to drive"
+msgstr "Pa apwouve pou kondui"
 
 #: priv/static/app.js
 msgid "Not available"
@@ -771,6 +1043,18 @@ msgstr "Nòt (opsyonèl)"
 #: priv/static/app.js
 msgid "Note: too long — at most {n}"
 msgstr "Nòt: twò long — pou pi plis {n}"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Nothing yet."
+msgstr "Poko gen anyen."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Off — no approval needed"
+msgstr "Etenn — pa bezwen apwobasyon"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "One of these isn't right — check it and save again."
+msgstr "Youn nan sa yo pa bon — tcheke epi anrejistre ankò."
 
 #: priv/static/index.html
 msgid "Open directions in"
@@ -804,12 +1088,20 @@ msgid "Page not found"
 msgstr "Paj la pa egziste"
 
 #: priv/static/notfound.html
-msgid "Page not found — Hood Ride"
-msgstr "Paj la pa egziste — Hood Ride"
+msgid "Page not found — {brand}"
+msgstr "Paj la pa egziste — {brand}"
 
 #: priv/static/app.js, priv/static/index.html
 msgid "Payment I accept"
 msgstr "Peman mwen aksepte"
+
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "People"
+msgstr "Moun"
+
+#: priv/static/app.js
+msgid "Pick a reason"
+msgstr "Chwazi yon rezon"
 
 #: priv/static/app.js
 msgid "Picking up {name} · tap 🧭 to navigate"
@@ -849,9 +1141,21 @@ msgctxt "car color, describing a car"
 msgid "Purple"
 msgstr "vyolèt"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
+msgid "Reason"
+msgstr "Rezon"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reason (optional) — they'll see it"
+msgstr "Rezon (si ou vle) — moun nan ap wè l"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reason — they'll see it"
+msgstr "Rezon — moun nan ap wè l"
+
 #: priv/static/app.js
-msgid "Reconnecting to Hood Ride…"
-msgstr "N ap rekonekte ak Hood Ride…"
+msgid "Reconnecting to {brand}…"
+msgstr "N ap rekonekte ak {brand}…"
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -863,13 +1167,33 @@ msgctxt "car color, describing a car"
 msgid "Red"
 msgstr "wouj"
 
+#: lib/hoodride_web/admin_lists.ex, lib/hoodride_web/controllers/admin_controller.ex
+msgid "Refresh"
+msgstr "Rafrechi"
+
 #: priv/static/index.html
 msgid "Refresh from Google"
 msgstr "Mete ajou ak Google"
 
-#: priv/static/index.html
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reject"
+msgstr "Refize"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Rejected"
+msgstr "Refize"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Rejected."
+msgstr "Refize."
+
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/index.html
 msgid "Remove"
 msgstr "Retire"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Remove as admin"
+msgstr "Retire nan administratè"
 
 #: priv/static/index.html
 msgid "Remove my number"
@@ -879,9 +1203,62 @@ msgstr "Retire nimewo mwen"
 msgid "Remove the pin"
 msgstr "Retire pwen an"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Removed as admin"
+msgstr "Retire nan administratè"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Removed."
+msgstr "Retire."
+
 #: priv/static/index.html
 msgid "Removing it later stops it being sent on new rides; people you've already ridden with keep it."
 msgstr "Si ou retire l pita, yo p ap voye l ankò nan nouvo woulib; moun ou te deja vwayaje avè yo kenbe l."
+
+#: priv/static/index.html
+msgid "Report"
+msgstr "Siyale"
+
+#: priv/static/app.js
+msgid "Report sent."
+msgstr "Siyalman an voye."
+
+#: priv/static/app.js
+msgid "Report {name}"
+msgstr "Siyale {name}"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reported by {count} person"
+msgid_plural "Reported by {count} people"
+msgstr[0] "{count} moun siyale"
+
+#: priv/static/app.js
+msgid "Reporting is turned off for your account"
+msgstr "Siyale fèmen pou kont ou"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Reporting turned back on"
+msgstr "Siyale louvri ankò"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reporting turned back on."
+msgstr "Siyale louvri ankò."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Reporting turned off"
+msgstr "Siyale fèmen"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reporting turned off."
+msgstr "Siyale fèmen."
+
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reports"
+msgstr "Siyalman"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Reports dismissed"
+msgstr "Siyalman yo mete sou kote"
 
 #: priv/static/app.js
 msgid "Request cancelled"
@@ -923,6 +1300,10 @@ msgstr "Woulib la fini"
 msgid "Ride requests"
 msgstr "Demann woulib"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Ride requests waiting"
+msgstr "Demann woulib k ap tann"
+
 #: priv/static/app.js
 msgid "Ride with {name}"
 msgstr "Woulib ak {name}"
@@ -955,9 +1336,25 @@ msgstr "Pasaje ki bliye yon bagay nan machin ou ap ka rele w. Yo voye l sèlman 
 msgid "Rides from your neighborhood"
 msgstr "Woulib nan katye ou"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Rides in the last 7 days"
+msgstr "Woulib nan 7 dènye jou yo"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Rides today"
+msgstr "Woulib jodi a"
+
 #: priv/static/app.js
 msgid "Riverside Mall"
 msgstr "Sant komèsyal bò larivyè a"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Roughly how a shared link looks"
+msgstr "Konsa yon lyen pataje parèt apeprè"
+
+#: lib/hoodride/legal.ex
+msgid "Run by: {operator} ({country})."
+msgstr "Jere pa: {operator} ({country})."
 
 #: priv/static/sendfilter.js
 msgid "Safari Websites (or your browser's name, if you don't use Safari)"
@@ -983,13 +1380,21 @@ msgstr "Kote ki anrejistre"
 msgid "Saved."
 msgstr "Anrejistre."
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
+msgid "Scam or spam"
+msgstr "Twonpri oswa espam"
+
 #: priv/static/index.html
 msgid "Scan this with your phone's camera to open it."
 msgstr "Eskane sa a ak kamera telefòn ou pou louvri l."
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Search"
 msgstr "Chèche"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Search by name"
+msgstr "Chèche pa non"
 
 #: priv/static/index.html
 msgid "Search languages"
@@ -1000,8 +1405,20 @@ msgid "Send"
 msgstr "Voye"
 
 #: priv/static/index.html
+msgid "Send appeal"
+msgstr "Voye apèl la"
+
+#: priv/static/index.html
+msgid "Send report"
+msgstr "Voye siyalman an"
+
+#: priv/static/index.html
 msgid "Send request"
 msgstr "Voye demann lan"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Server"
+msgstr "Sèvè"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Server dashboard"
@@ -1010,6 +1427,10 @@ msgstr "Tablo sèvè a"
 #: priv/static/app.js
 msgid "Set where to pick you up — tap 📍 and pick it on the map"
 msgstr "Di ki kote pou vin pran w — tape 📍 epi chwazi l sou kat la"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Setting changed"
+msgstr "Paramèt la chanje"
 
 #: priv/static/index.html
 msgid "Settings"
@@ -1047,7 +1468,7 @@ msgstr "Konekte ak Google pou w vin administratè enstalasyon sa a."
 msgid "Sign out"
 msgstr "Dekonekte"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/admin_page.ex
 msgid "Sign out of admin"
 msgstr "Dekonekte kòm administratè"
 
@@ -1059,7 +1480,7 @@ msgstr "Dekonekte sou tout aparèy ou yo?"
 msgid "Sign-in didn't work — try again."
 msgstr "Koneksyon an pa mache — eseye ankò."
 
-#: lib/hoodride_web/controllers/auth_controller.ex
+#: lib/hoodride_web/admin_auth.ex, lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/auth_controller.ex
 msgid "Sign-in is busy right now — try again in a moment."
 msgstr "Koneksyon an chaje kounye a — eseye ankò nan yon ti moman."
 
@@ -1081,6 +1502,10 @@ msgstr "ajan"
 msgid "Skip"
 msgstr "Sote"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
+msgid "Something else"
+msgstr "Yon lòt bagay"
+
 #: priv/static/index.html
 msgid "Source code on GitHub"
 msgstr "Kòd sous la sou GitHub"
@@ -1088,6 +1513,10 @@ msgstr "Kòd sous la sou GitHub"
 #: priv/static/app.js
 msgid "Still finding where you are — try again in a moment, or tap 📍 and pick it on the map"
 msgstr "N ap chèche kote w ye toujou — eseye ankò nan yon ti moman, oswa peze 📍 epi chwazi l sou kat la"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Stop their reports"
+msgstr "Kanpe siyalman l yo"
 
 #: priv/static/app.js
 msgid "Tap again to end"
@@ -1098,8 +1527,16 @@ msgid "Tap to remove"
 msgstr "Peze pou retire"
 
 #: priv/static/index.html
+msgid "Tell us why this decision should be reviewed"
+msgstr "Di nou poukisa yo ta dwe egzamine desizyon sa a ankò"
+
+#: priv/static/index.html
 msgid "Terms"
 msgstr "Kondisyon"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "That account is gone."
+msgstr "Kont sa a pa egziste ankò."
 
 #: priv/static/app.js
 msgid "That doesn't look like a phone number"
@@ -1108,6 +1545,14 @@ msgstr "Sa pa sanble yon nimewo telefòn"
 #: priv/static/app.js
 msgid "That driver isn't around anymore"
 msgstr "Chofè sa a pa la ankò"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "That line is too long."
+msgstr "Tèks sa a twò long."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "That reason is too long."
+msgstr "Rezon sa a twò long."
 
 #: priv/static/app.js
 msgid "That rider isn't looking anymore"
@@ -1130,6 +1575,30 @@ msgid "The driver sees this before accepting. Put addresses in Pickup and Destin
 msgstr "Chofè a wè sa anvan li aksepte. Mete adrès yo nan Kote pou vin pran w ak Destinasyon."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
+msgid "The last admin can't be removed."
+msgstr "Ou pa ka retire dènye administratè a."
+
+#: lib/hoodride/legal.ex
+msgid "The servers are in: {country}."
+msgstr "Sèvè yo nan: {country}."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Their appeal"
+msgstr "Apèl moun nan"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Their country"
+msgstr "Peyi moun ki jere l la"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "These pages are a template. You're responsible for them — check them with a lawyer where you are."
+msgstr "Paj sa yo se yon modèl. Se ou ki responsab yo — fè yon avoka nan peyi w tcheke yo."
+
+#: priv/static/index.html
+msgid "This account can't use {brand}"
+msgstr "Kont sa a pa ka itilize {brand}"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "This account isn't the admin."
 msgstr "Kont sa a se pa administratè a."
 
@@ -1145,9 +1614,25 @@ msgstr "Navigatè sa a pa ka montre kat la — limen akselerasyon materyèl nan 
 msgid "This can't be undone. Your account is removed, you're taken off the map, your conversations are closed, and you're signed out on every device. Signing in again later starts a new account."
 msgstr "Ou p ap ka defèt sa. Kont ou ap efase, ou ap soti sou kat la, konvèsasyon ou yo ap fèmen, epi ou ap dekonekte sou tout aparèy ou. Si ou konekte ankò pita, se yon kont tou nèf."
 
+#: lib/hoodride_web/admin_lists.ex
+msgid "This list has changed."
+msgstr "Lis sa a chanje."
+
 #: priv/static/notfound.html
 msgid "This page doesn't exist."
 msgstr "Paj sa a pa egziste."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "To add an admin, run hoodride-admin-link on the server."
+msgstr "Pou ajoute yon administratè, lanse hoodride-admin-link sou sèvè a."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Today (UTC)"
+msgstr "Jodi a (UTC)"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Too dark to read on the app — pick a lighter color."
+msgstr "Twò fonse pou li nan aplikasyon an — chwazi yon koulè pi klè."
 
 #: priv/static/app.js, priv/static/chatlist.js
 msgid "Too long — shorten your message to send"
@@ -1201,6 +1686,10 @@ msgstr "Debloke"
 msgid "Unblock {name}?"
 msgstr "Debloke {name}?"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
+msgid "Unsafe driving"
+msgstr "Kondui danjere"
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Up to 10 places — remove one to add another"
 msgstr "Jiska 10 kote — retire youn pou ajoute yon lòt"
@@ -1209,13 +1698,29 @@ msgstr "Jiska 10 kote — retire youn pou ajoute yon lòt"
 msgid "Update available — tap to reload"
 msgstr "Gen yon mizajou — peze pou rechaje"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Updated {time}"
+msgstr "Mete ajou {time}"
+
 #: priv/static/app.js
 msgid "Use here"
 msgstr "Sèvi isit"
 
+#: priv/static/app.js
+msgid "Waiting for approval"
+msgstr "Ap tann apwobasyon"
+
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Warnings and errors from the last few days, as a text file — to send to whoever fixes the app."
 msgstr "Avètisman ak erè kèk dènye jou yo, kòm yon fichye tèks — pou voye bay moun k ap ranje aplikasyon an."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Website"
+msgstr "Sit entènèt"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Where the servers are"
+msgstr "Ki kote sèvè yo ye"
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -1227,6 +1732,14 @@ msgctxt "car color, describing a car"
 msgid "White"
 msgstr "blan"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Who needs an admin's OK first. Turned on, accounts made before need it too; admins never do."
+msgstr "Kiyès ki bezwen yon administratè dakò anvan. Lè l limen, kont ki te la deja bezwen sa tou; administratè yo, jamè."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Who runs it (a person or a company)"
+msgstr "Kiyès ki jere l (yon moun oswa yon konpayi)"
+
 #: priv/static/index.html
 msgid "Without an address, this place can only be a pickup."
 msgstr "San adrès, kote sa a ka sèvi sèlman kòm kote pou vin pran w."
@@ -1234,6 +1747,10 @@ msgstr "San adrès, kote sa a ka sèvi sèlman kòm kote pou vin pran w."
 #: priv/static/app.js
 msgid "Work"
 msgstr "Travay"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Write the reason — they'll see it."
+msgstr "Ekri rezon an — moun nan ap wè l."
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -1290,6 +1807,10 @@ msgid "You're no longer online — tap GO ONLINE to drive again"
 msgstr "Ou pa an liy ankò — peze ANTRE AN LIY pou kondui ankò"
 
 #: priv/static/app.js
+msgid "You've already reported {name} — an admin will look at it."
+msgstr "Ou deja siyale {name} — yon administratè ap gade."
+
+#: priv/static/app.js
 msgid "You've arrived · picking up {name}"
 msgstr "Ou rive · w ap pran {name}"
 
@@ -1310,6 +1831,10 @@ msgid "You've refreshed a lot — try again in a few minutes"
 msgstr "Ou mete ajou twòp — eseye ankò nan kèk minit"
 
 #: priv/static/app.js
+msgid "You've sent too many reports today — try again tomorrow"
+msgstr "Ou voye twòp siyalman jodi a — eseye ankò demen"
+
+#: priv/static/app.js
 msgid "You've started a lot of new chats — try again later"
 msgstr "Ou kòmanse anpil nouvo chat — eseye ankò pita"
 
@@ -1317,17 +1842,41 @@ msgstr "Ou kòmanse anpil nouvo chat — eseye ankò pita"
 msgid "You've started too many chats — end one of them first"
 msgstr "Ou kòmanse twòp chat — fini youn ladan yo anvan"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Your app's name, color and logo, and what a shared link shows."
+msgstr "Non aplikasyon w lan, koulè l, logo l, ak sa yon lyen pataje montre."
+
+#: priv/static/app.js
+msgid "Your appeal was reviewed. The decision stands."
+msgstr "Yo egzamine apèl ou a. Desizyon an rete."
+
+#: priv/static/app.js
+msgid "Your application is waiting for an admin."
+msgstr "Demann ou an ap tann yon administratè."
+
 #: lib/hoodride_web/controllers/page_controller.ex
-msgid "Your browser is too old for Hood Ride — update it to continue"
-msgstr "Navigatè ou twò vye pou Hood Ride — mete l ajou pou w kontinye"
+msgid "Your browser is too old for {brand} — update it to continue"
+msgstr "Navigatè ou twò vye pou {brand} — mete l ajou pou w kontinye"
 
 #: priv/static/app.js, priv/static/index.html
 msgid "Your car"
 msgstr "Machin ou"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Your community's pages, shown under the sign-in buttons and in the app's menu. Leave a box empty to hide it."
+msgstr "Paj kominote w la, anba bouton koneksyon yo ak nan meni aplikasyon an. Kite yon bwat vid pou kache l."
+
 #: priv/static/app.js
 msgid "Your name and photo come from {provider}"
 msgstr "Non ak foto ou soti nan {provider}"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Your own Privacy Policy page (optional)"
+msgstr "Pwòp paj politik konfidansyalite w (si ou vle)"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Your own Terms of Use page (optional)"
+msgstr "Pwòp paj kondisyon itilizasyon w (si ou vle)"
 
 #: priv/static/rehydrate.js
 msgid "Your ride ended"
@@ -1385,6 +1934,10 @@ msgstr "koulè"
 msgid "cool, I'll watch for you"
 msgstr "anfòm, m ap veye ou"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "driver"
+msgstr "chofè"
+
 #: priv/static/app.js
 msgid "e.g. {example}"
 msgstr "egz. {example}"
@@ -1434,24 +1987,28 @@ msgid "omw in a sec 🚗"
 msgstr "m ap vini touswit 🚗"
 
 #: priv/static/sendfilter.js
-msgid "open the menu › Settings › Sites and downloads › Site permissions › Location › allow Hood Ride"
-msgstr "louvri meni an › Settings › Sites and downloads › Site permissions › Location › pèmèt Hood Ride"
+msgid "open the menu › Settings › Sites and downloads › Site permissions › Location › allow {brand}"
+msgstr "louvri meni an › Settings › Sites and downloads › Site permissions › Location › pèmèt {brand}"
 
 #: priv/static/sendfilter.js
-msgid "open your browser's Settings › Privacy and security › Site settings › Location › allow Hood Ride"
-msgstr "louvri Settings navigatè ou › Privacy and security › Site settings › Location › pèmèt Hood Ride"
+msgid "open your browser's Settings › Privacy and security › Site settings › Location › allow {brand}"
+msgstr "louvri Settings navigatè ou › Privacy and security › Site settings › Location › pèmèt {brand}"
 
 #: priv/static/sendfilter.js
-msgid "open {app} › ⋮ › Settings › Site settings › Location › allow Hood Ride"
-msgstr "louvri {app} › ⋮ › Settings › Site settings › Location › pèmèt Hood Ride"
+msgid "open {app} › ⋮ › Settings › Site settings › Location › allow {brand}"
+msgstr "louvri {app} › ⋮ › Settings › Site settings › Location › pèmèt {brand}"
 
 #: priv/static/sendfilter.js
 msgid "open ⋮ › Settings › Site settings › Exceptions › this site › Location › Allowed"
 msgstr "louvri ⋮ › Settings › Site settings › Exceptions › sit sa a › Location › Allowed"
 
 #: priv/static/index.html
-msgid "or go to hoodride.app on your phone"
-msgstr "oswa ale sou hoodride.app nan telefòn ou"
+msgid "or go to {site} on your phone"
+msgstr "oswa ale sou {site} nan telefòn ou"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "rider"
+msgstr "pasaje"
 
 #: priv/static/sendfilter.js
 msgctxt "why location is needed"
@@ -1525,6 +2082,18 @@ msgstr "ou sèten? m toujou bloke la a 🙏"
 #: priv/static/sendfilter.js
 msgid "your browser"
 msgstr "navigatè ou"
+
+#: priv/static/app.js
+msgid "{brand} is busy — trying again…"
+msgstr "{brand} okipe — n ap eseye ankò…"
+
+#: priv/static/app.js
+msgid "{brand} was opened on another device"
+msgstr "{brand} louvri sou yon lòt aparèy"
+
+#: priv/static/index.html
+msgid "{brand} works on your phone"
+msgstr "{brand} mache sou telefòn ou"
 
 #: priv/static/app.js
 msgid "{car} · your driver"
@@ -1627,6 +2196,10 @@ msgstr "{name} vle yon woulib"
 msgid "{name}'s gone offline — try another driver"
 msgstr "{name} soti an liy — eseye yon lòt chofè"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "{network}: not a link to that site (https only)."
+msgstr "{network}: sa a se pa yon lyen pou sit sa a (https sèlman)."
+
 #: priv/static/distance.js
 msgid "{n} h ago"
 msgstr "gen {n} è"
@@ -1655,6 +2228,10 @@ msgstr "{n}è"
 msgid "{n}m"
 msgstr "{n}m"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "{reporter} ({reporter_role}) reported {name} ({target_role})"
+msgstr "{reporter} ({reporter_role}) te siyale {name} ({target_role})"
+
 #: priv/static/sendfilter.js
 msgid "{site} — and in your phone's {steps} › Allow, with Use precise location on"
 msgstr "{site} — epi sou telefòn ou: {steps} › Allow, ak Use precise location limen"
@@ -1664,16 +2241,16 @@ msgid "{status} · Reconnecting…"
 msgstr "{status} · N ap rekonekte…"
 
 #: priv/static/sendfilter.js
-msgid "{steps} — or, if you chose Approximate for Hood Ride: tap the icon at the left of the web address › Permissions › Reset permissions, then try again and choose Precise"
-msgstr "{steps} — oswa, si ou te chwazi Approximate pou Hood Ride: peze ikòn ki agoch adrès la › Permissions › Reset permissions, epi eseye ankò e chwazi Precise"
+msgid "{steps} — or, if you chose Approximate for {brand}: tap the icon at the left of the web address › Permissions › Reset permissions, then try again and choose Precise"
+msgstr "{steps} — oswa, si ou te chwazi Approximate pou {brand}: peze ikòn ki agoch adrès la › Permissions › Reset permissions, epi eseye ankò e chwazi Precise"
 
 #: priv/static/sendfilter.js
 msgid "{steps} › Use precise location"
 msgstr "{steps} › Use precise location"
 
 #: priv/static/sendfilter.js
-msgid "{steps}. Hood Ride reloads when you come back."
-msgstr "{steps}. Hood Ride ap rechaje lè ou tounen."
+msgid "{steps}. {brand} reloads when you come back."
+msgstr "{steps}. {brand} ap rechaje lè ou tounen."
 
 #: priv/static/app.js
 msgid "⏳ Slow down a sec"
@@ -1767,17 +2344,9 @@ msgstr "📍 N ap chèche pozisyon ou…"
 msgid "📍 Finding your location… If your browser asks, allow it"
 msgstr "📍 N ap chèche pozisyon ou… Si navigatè ou mande, pèmèt li"
 
-#: priv/static/app.js
-msgid "📍 Hood Ride can't get your location — allow it or turn it on, or tap 📍 and pick your pickup on the map"
-msgstr "📍 Hood Ride pa ka jwenn pozisyon ou — pèmèt li oswa limen l, oswa tape 📍 epi chwazi kote pou vin pran w sou kat la"
-
 #: priv/static/sendfilter.js
-msgid "📍 Hood Ride can't get your location — {why}: {device}. Still not working? Allow Hood Ride: {steps}"
-msgstr "📍 Hood Ride pa ka jwenn pozisyon ou — {why}: {device}. Li toujou pa mache? Pèmèt Hood Ride: {steps}"
-
-#: priv/static/sendfilter.js
-msgid "📍 Location is blocked for Hood Ride — allow it {why}: {steps}"
-msgstr "📍 Pozisyon bloke pou Hood Ride — pèmèt li {why}: {steps}"
+msgid "📍 Location is blocked for {brand} — allow it {why}: {steps}"
+msgstr "📍 Pozisyon bloke pou {brand} — pèmèt li {why}: {steps}"
 
 #: priv/static/sendfilter.js
 msgid "📍 Location is off on this device — {steps} {why}"
@@ -1850,6 +2419,14 @@ msgstr "📍 N ap tann pozisyon ou — pasaje yo poko ka wè ou"
 #: priv/static/sendfilter.js
 msgid "📍 Your location is only approximate. If you're indoors, step outside — or check that Precise Location is on {why}: {steps}"
 msgstr "📍 Pozisyon ou pa egzak. Si w anndan, soti deyò — oswa verifye Precise Location limen {why}: {steps}"
+
+#: priv/static/app.js
+msgid "📍 {brand} can't get your location — allow it or turn it on, or tap 📍 and pick your pickup on the map"
+msgstr "📍 {brand} pa ka jwenn pozisyon ou — pèmèt li oswa limen l, oswa tape 📍 epi chwazi kote pou vin pran w sou kat la"
+
+#: priv/static/sendfilter.js
+msgid "📍 {brand} can't get your location — {why}: {device}. Still not working? Allow {brand}: {steps}"
+msgstr "📍 {brand} pa ka jwenn pozisyon ou — {why}: {device}. Li toujou pa mache? Pèmèt {brand}: {steps}"
 
 #: priv/static/app.js
 msgid "📩 requested a ride"

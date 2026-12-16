@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#111111" />
-  <title>Hood Ride</title>
+  <title>__HOODRIDE_BRAND__</title>
   <link rel="manifest" href="manifest.json" />
-  <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48" />
-  <link rel="apple-touch-icon" href="icon-180.png" />
+  <link rel="icon" href="__HOODRIDE_FAVICON__" />
+  <link rel="apple-touch-icon" href="__HOODRIDE_ICON180__" />
   <!-- MapLibre GL 4.7.1, vendored (npm sha512 verified; license in maplibre-gl.LICENSE.txt): no CDN at runtime, and the offline shell is complete -->
   <link rel="stylesheet" href="maplibre-gl.css" />
   <link rel="stylesheet" href="styles.css" />
@@ -20,8 +20,8 @@
          only when more than one is on (HoodLang, app.js) -->
     <button id="btn-lang-login" class="lang-button hidden" type="button" aria-label="Language" data-t-attr="aria-label"><span class="lang-icon" aria-hidden="true"></span><span class="lang-current"></span></button>
     <div class="brand">
-      <img class="brand-car" src="car.png" alt="" />
-      <h1>Hood Ride</h1>
+      <img class="brand-car" src="__HOODRIDE_LOGO__" alt="" />
+      <h1>__HOODRIDE_BRAND__</h1>
       <p class="tagline" data-t>Rides from your neighborhood</p>
       <!-- what the app is: this page is also Google's required public "home
            page" (it must describe the app and link the privacy policy) -->
@@ -60,29 +60,74 @@
          this instead of the sign-in; the app never starts there. The privacy
          policy and Terms stay open on any device (Google's review reads them) -->
     <div id="desktop-box" class="desktop-box hidden">
-      <p class="desktop-title" data-t>Hood Ride works on your phone</p>
-      <img class="desktop-qr" src="qr-hoodride.svg" width="200" height="200" alt="" />
-      <p class="desktop-line" data-t>Scan this with your phone's camera to open it.</p>
-      <p class="desktop-line" data-t>or go to hoodride.app on your phone</p>
+      <p class="desktop-title" data-t><span data-t-slot="brand">__HOODRIDE_BRAND__</span> works on your phone</p>
+      <!-- the QR code: a picture made once, for hoodride.app — hidden on any
+           other address (PageController.qr_shown?/1: round 40) -->
+      <div class="desktop-scan">
+        <img class="desktop-qr" src="qr-hoodride.svg" width="200" height="200" alt="" />
+        <p class="desktop-line" data-t>Scan this with your phone's camera to open it.</p>
+      </div>
+      <p class="desktop-line" data-t>or go to <span data-t-slot="site">__HOODRIDE_SITE__</span> on your phone</p>
       <p class="desktop-links"><a href="/terms" data-t>Terms</a> · <a href="/privacy" data-t>Privacy Policy</a></p>
     </div>
 
+    <!-- the agreement line, then the marks under it: one footer, stacked —
+         two lines of marks push the line up, never lie over it (round 42) -->
+    <div class="login-foot">
     <p class="fineprint" data-t>By continuing, you agree to our <a href="/terms" data-t data-t-slot="terms">Terms</a> and <a href="/privacy" data-t data-t-slot="privacy">Privacy Policy</a>.</p>
     <!-- the code is public, and the community (owner, 2026-11-04): GitHub's
          and Discord's own white marks, unchanged and small, as their brand
-         rules ask -->
-    <p class="source-login"><a class="source-link" href="https://github.com/hoodride/hoodride" target="_blank" rel="noopener" title="Source code on GitHub" aria-label="Source code on GitHub" data-t-attr="title aria-label"><img src="github-invertocat-white.svg" alt="" width="20" height="20" /></a><a class="source-link" href="https://discord.gg/ehce7eGQFt" target="_blank" rel="noopener" title="Hood Ride on Discord" aria-label="Hood Ride on Discord" data-t-attr="title aria-label"><img src="discord-symbol-white.svg" alt="" width="26" height="20" /></a></p>
+         rules ask. The community's marks: the admin's links, filled in by
+         the server at each request (Hoodride.Links — admin batch 2) -->
+    <p class="source-login"><a class="source-link" href="https://github.com/hoodride/hoodride" target="_blank" rel="noopener" title="Source code on GitHub" aria-label="Source code on GitHub" data-t-attr="title aria-label"><img src="github-invertocat-white.svg" alt="" width="20" height="20" /></a><!--hoodride-links:20--></p>
+    </div>
   </section>
 
   <!-- ===== Terms: once per account, before the map (Hoodride.Terms) ===== -->
   <!-- the server gives no connection token until this is agreed to -->
   <section id="screen-terms" class="screen">
     <div class="terms-card">
-      <img class="terms-car" src="car.png" alt="" />
+      <img class="terms-car" src="__HOODRIDE_LOGO__" alt="" />
       <h1 data-t>Before you start</h1>
       <p class="terms-line" data-t>Please read and agree to our <a href="/terms" data-t data-t-slot="terms">Terms</a> and <a href="/privacy" data-t data-t-slot="privacy">Privacy&nbsp;Policy</a>.</p>
       <button id="btn-agree" class="btn btn-primary" data-t>I agree</button>
       <p id="terms-error" class="terms-error hidden" role="alert"></p>
+    </div>
+  </section>
+
+  <!-- ===== Banned (admin batch 2 — Hoodride.Moderation): this screen only;
+       the server refuses the rest (HoodrideWeb.BannedGate). The reason as
+       the admin wrote it (the EU's DSA: a statement of reasons), one
+       appeal, delete the account, sign out ===== -->
+  <section id="screen-banned" class="screen">
+    <div class="terms-card banned-card">
+      <!-- (the same screen, with approvals "Everyone" on: "Waiting for
+           approval" / "Not approved" — app.js showGate) -->
+      <h1 id="gate-title" data-t>This account can't use <span data-t-slot="brand">__HOODRIDE_BRAND__</span></h1>
+      <p id="gate-lead" class="muted hidden"></p>
+      <p id="banned-label" class="banned-label muted" data-t>Reason</p>
+      <p id="banned-reason" class="banned-reason" dir="auto"></p>
+      <!-- the appeal: none yet (the button), being written, sent, decided -->
+      <button id="appeal-open" class="btn btn-primary hidden" data-t>Appeal</button>
+      <div id="appeal-form" class="appeal-form hidden">
+        <label class="car-field"><span data-t>Tell us why this decision should be reviewed</span>
+          <textarea id="appeal-text" rows="5" maxlength="500" dir="auto"></textarea>
+        </label>
+        <p id="appeal-error" class="terms-error hidden" role="alert"></p>
+        <button id="appeal-send" class="btn btn-primary" data-t>Send appeal</button>
+        <button id="appeal-cancel" class="btn btn-small" data-t>Cancel</button>
+      </div>
+      <p id="appeal-status" class="banned-status hidden" role="status"></p>
+      <!-- leaving: the account deleted (typed, as in Settings), or signed out -->
+      <div id="banned-delete" class="appeal-form hidden">
+        <label class="car-field" data-t>Type <span data-t="the word typed to delete the account" data-t-slot="word">DELETE</span> to confirm
+          <input id="banned-delete-typed" type="text" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="done" maxlength="20" />
+        </label>
+        <button id="banned-delete-yes" class="btn btn-danger" disabled data-t>Delete my account</button>
+        <button id="banned-delete-cancel" class="btn btn-small" data-t>Cancel</button>
+      </div>
+      <p id="banned-error" class="terms-error hidden" role="alert"></p>
+      <p class="banned-leave"><button id="banned-delete-open" class="link-button" data-t>Delete account</button> · <button id="banned-signout" class="link-button" data-t>Sign out</button></p>
     </div>
   </section>
 
@@ -97,7 +142,7 @@
         <button id="btn-account" class="btn-account" aria-label="Settings" data-t-attr="aria-label" aria-haspopup="dialog" aria-expanded="false" autocomplete="off">
           <img id="account-photo" class="account-photo" src="" alt="" />
         </button>
-        <span class="topbar-title"><img class="car-icon" src="car.png" alt="" />Hood Ride</span>
+        <span class="topbar-title"><img class="car-icon" src="__HOODRIDE_LOGO__" alt="" />__HOODRIDE_BRAND__</span>
       </div>
       <div class="topbar-right">
         <button id="btn-mode" class="btn btn-small" autocomplete="off" data-t><img class="car-icon" src="car.png" alt="" />Drive</button>
@@ -152,6 +197,8 @@
         <div id="peer-phone" class="peer-phone hidden"></div>
         <!-- block (owner, 2026-11-15 — HoodBlocks in app.js): asks first -->
         <button id="peer-block" type="button" class="peer-block hidden" data-t>Block</button>
+        <!-- report (admin batch 2 — Hoodride.Reports): to the admins -->
+        <button id="peer-report" type="button" class="peer-block hidden" data-t>Report</button>
       </div>
       <button id="btn-msg" class="btn btn-primary btn-compact" data-t>Message</button>
       <button id="peer-close" class="card-close" aria-label="Close" data-t-attr="aria-label">✕</button>
@@ -233,7 +280,7 @@
       <div class="drawer-bottom">
         <!-- the code (GitHub) and the community (Discord, Discord's own white
              symbol), with room on all sides -->
-        <p class="drawer-source"><a class="source-link" href="https://github.com/hoodride/hoodride" target="_blank" rel="noopener" title="Source code on GitHub" aria-label="Source code on GitHub" data-t-attr="title aria-label"><img src="github-invertocat-white.svg" alt="" width="16" height="16" /></a><a class="source-link" href="https://discord.gg/ehce7eGQFt" target="_blank" rel="noopener" title="Hood Ride on Discord" aria-label="Hood Ride on Discord" data-t-attr="title aria-label"><img src="discord-symbol-white.svg" alt="" width="21" height="16" /></a></p>
+        <p class="drawer-source"><a class="source-link" href="https://github.com/hoodride/hoodride" target="_blank" rel="noopener" title="Source code on GitHub" aria-label="Source code on GitHub" data-t-attr="title aria-label"><img src="github-invertocat-white.svg" alt="" width="16" height="16" /></a><!--hoodride-links:16--></p>
         <!-- the people you blocked: always here (owner, 2026-11-18), on a line
              of its own — beside the legal links it didn't fit one line on a
              360 px phone (test_browser/settings.mjs) -->
@@ -270,6 +317,41 @@
         <button id="signout-cancel" class="btn btn-small" data-t>Cancel</button>
       </div>
     </aside>
+
+    <!-- driving with approvals "Drivers only" on (admin batch 2 —
+         Hoodride.Approvals): Drive doesn't switch until an admin approves;
+         this says why, and applying is one tap (the application is the
+         account's name and photo) -->
+    <div id="drive-backdrop" class="car-backdrop hidden"></div>
+    <div id="drive-sheet" class="car-sheet hidden" role="dialog" aria-modal="true" aria-labelledby="drive-title" aria-describedby="drive-desc">
+      <h2 id="drive-title" tabindex="-1"></h2>
+      <p id="drive-desc" class="muted" dir="auto"></p>
+      <p id="drive-error" class="delete-error hidden" role="alert"></p>
+      <button id="drive-apply" class="btn btn-primary hidden" data-t>Apply to be a driver</button>
+      <button id="drive-close" class="btn btn-small" data-t>Close</button>
+    </div>
+
+    <!-- report someone to the admins (admin batch 2 — Hoodride.Reports): a
+         reason, details optional, "Also block them" ticked (Instagram's
+         way); they're never told who reported them -->
+    <div id="report-backdrop" class="car-backdrop hidden"></div>
+    <div id="report-sheet" class="car-sheet hidden" role="dialog" aria-modal="true" aria-labelledby="report-title">
+      <h2 id="report-title" tabindex="-1"></h2>
+      <div class="report-reasons" role="radiogroup" aria-labelledby="report-title">
+        <label><input type="radio" name="report-reason" value="harassment" /> <span data-t>Harassment</span></label>
+        <label><input type="radio" name="report-reason" value="unsafe_driving" /> <span data-t>Unsafe driving</span></label>
+        <label><input type="radio" name="report-reason" value="scam" /> <span data-t>Scam or spam</span></label>
+        <label><input type="radio" name="report-reason" value="fake_profile" /> <span data-t>Fake profile</span></label>
+        <label><input type="radio" name="report-reason" value="other" /> <span data-t>Something else</span></label>
+      </div>
+      <label class="car-field"><span data-t>Details (optional)</span>
+        <textarea id="report-details" rows="3" maxlength="500" dir="auto"></textarea>
+      </label>
+      <label class="report-block"><input type="checkbox" id="report-also-block" checked /> <span id="report-block-label"></span></label>
+      <p id="report-error" class="delete-error hidden" role="alert"></p>
+      <button id="report-send" class="btn btn-danger" data-t>Send report</button>
+      <button id="report-cancel" class="btn btn-small" data-t>Cancel</button>
+    </div>
 
     <!-- block / unblock: asked first (owner, 2026-11-15). The same sheet for
          both; "Blocked people" shows here when the limit is reached -->
@@ -512,6 +594,7 @@
             <!-- block (owner, 2026-11-15): with anyone, your ride partner too
                  (it ends the ride); asks first -->
             <button id="chat-block" type="button" class="chat-end chat-block hidden" data-t>Block</button>
+            <button id="chat-report" type="button" class="chat-end chat-block hidden" data-t>Report</button>
           </span>
         </div>
         <!-- the ride's buttons, together: beside the name while there's room,
@@ -556,10 +639,10 @@
        files that translate may be the missing ones. Try again: a plain link
        to this same page, working with no script at all -->
   <div id="load-fail" class="load-fail" role="alert" hidden>
-    <div class="brand"><img class="brand-car" src="car.png" alt="" /><h1>Hood Ride</h1></div>
-    <p class="load-fail-text">Couldn't load Hood Ride — check your connection</p>
+    <div class="brand"><img class="brand-car" src="__HOODRIDE_LOGO__" alt="" /><h1>__HOODRIDE_BRAND__</h1></div>
+    <p class="load-fail-text">Couldn't load {brand} — check your connection</p>
     <!-- a browser too old for our code (HoodLoadCheck): this instead, no Try again -->
-    <p class="load-fail-old" hidden>Your browser is too old for Hood Ride — update it to continue</p>
+    <p class="load-fail-old" hidden>Your browser is too old for {brand} — update it to continue</p>
     <a id="load-fail-retry" class="btn btn-primary" href="">Try again</a>
   </div>
 

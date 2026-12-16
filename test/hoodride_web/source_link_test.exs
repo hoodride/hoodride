@@ -32,7 +32,14 @@ defmodule HoodrideWeb.SourceLinkTest do
   end
 
   test "the sign-in page and the menu link to the code, in a new tab" do
-    html = File.read!(Path.join(@static, "index.html"))
+    # (the page as served: the community's links filled in — Hoodride.Links;
+    # never set, Hood Ride's Discord as before)
+    html =
+      Phoenix.ConnTest.build_conn()
+      |> Phoenix.ConnTest.dispatch(HoodrideWeb.Endpoint, :get, "/", nil)
+      |> Phoenix.ConnTest.html_response(200)
+      # (each file's version stamp, as served — not what's checked here)
+      |> String.replace(~r/\?vsn=[0-9a-f]+/, "")
 
     link =
       ~s(<a class="source-link" href="#{@repo}" target="_blank" rel="noopener" title="Source code on GitHub" aria-label="Source code on GitHub" data-t-attr="title aria-label">)
@@ -55,14 +62,14 @@ defmodule HoodrideWeb.SourceLinkTest do
              ~s(<p class="drawer-source">) <>
                link <>
                ~s(<img src="github-invertocat-white.svg" alt="" width="16" height="16" /></a>) <>
-               ~s(<a class="source-link" href="#{@discord}" target="_blank" rel="noopener" title="Hood Ride on Discord" aria-label="Hood Ride on Discord" data-t-attr="title aria-label">) <>
+               ~s(<a class="source-link" href="#{@discord}" target="_blank" rel="noopener" title="Discord" aria-label="Discord">) <>
                ~s(<img src="discord-symbol-white.svg" alt="" width="21" height="16" /></a></p>)
 
     # Discord on the sign-in page too, right after GitHub (owner,
     # 2026-11-04), sized to it; the same invite as the README
     assert login =~
              ~s(<img src="github-invertocat-white.svg" alt="" width="20" height="20" /></a>) <>
-               ~s(<a class="source-link" href="#{@discord}" target="_blank" rel="noopener" title="Hood Ride on Discord" aria-label="Hood Ride on Discord" data-t-attr="title aria-label">) <>
+               ~s(<a class="source-link" href="#{@discord}" target="_blank" rel="noopener" title="Discord" aria-label="Discord">) <>
                ~s(<img src="discord-symbol-white.svg" alt="" width="26" height="20" /></a></p>)
 
     assert File.read!("README.md") =~ "(#{@discord})"

@@ -106,6 +106,10 @@ const auth = {
           ).json(),
       });
       if (go.url) {
+        // (said, before it goes: back from the provider, the page kept by
+        // the back/forward cache, its button is ready again — handleLogin;
+        // never back from another page mid-check: round 48)
+        auth.leaving = true;
         location.href = go.url;
         return new Promise(() => {}); // leaving the page
       }
@@ -300,7 +304,12 @@ const connWatch = HoodSync.createConnWatch({
 const liveNow = () => !!userChannel && userChannel.state === "joined";
 // anything that needs the server, tapped while not live: refused, and
 // nothing changes on screen
-const CANT_REACH = () => t("Can't reach Hood Ride — try again");
+const CANT_REACH = () => t("Can't reach {brand} — try again");
+// the app's color and the text on it (the admin's — Hoodride.Brand, the
+// page's brand.css): for what CSS can't reach, the map's own layers
+const cssVar = (name, fallback) => getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
+const accent = () => cssVar("--accent", "#ffc107");
+const accentText = () => cssVar("--accent-text", "#111111");
 // Option B: ONE world channel multiplexes every map subscription — the
 // server holds our watched cells as ~100-byte registry entries instead of
 // one process per cell. These sets mirror what the server holds for us.
@@ -630,12 +639,12 @@ function contextBanner() {
   // anyone in a ride; or the sign-in couldn't be checked just now): said
   // until a join gets in, so the tries in between
   // don't flash the usual line (owner, 2026-11-30)
-  if (!DEMO && serverBusy) return t("Hood Ride is busy — trying again…");
+  if (!DEMO && serverBusy) return t("{brand} is busy — trying again…");
   // the connection is down: say so first (the reconnect then re-reads
   // everything) — in a ride after the ride's own line, so who's coming
   // and which car stay on screen
   const lost = !DEMO && connWatch.lost();
-  if (lost && !state.ride) return t("Reconnecting to Hood Ride…");
+  if (lost && !state.ride) return t("Reconnecting to {brand}…");
   const text = situationBanner();
   return lost ? t("{status} · Reconnecting…", { status: text }) : text;
 }
@@ -742,17 +751,50 @@ function locTap(which) {
 }
 
 // ===== Login wiring =====
+// One sign-in at a time: every sign-in button off while one runs —
+// Tailscale's and the double-submit guides' way (round 49: a per-tap
+// counter left Google's button grayed for good when Facebook was tapped
+// meanwhile). Back from the provider, the page kept by the back/forward
+// cache: all ready again (web.dev: pageshow, persisted) — only once it has
+// left (auth.leaving): back from the Terms page mid-check, it still runs
+let signingIn = false;
 async function handleLogin(provider, button) {
+  if (signingIn) return;
+  signingIn = true;
+  const buttons = [...document.querySelectorAll("#auth-buttons .btn")];
   const label = button.querySelector("span");
   const original = label.textContent;
-  button.disabled = true;
+  for (const b of buttons) b.disabled = true;
   label.textContent = t("Signing in…");
+  const done = () => {
+    window.removeEventListener("pageshow", restore);
+    if (window.navigation) navigation.removeEventListener("navigateerror", stopped);
+    signingIn = false;
+    for (const b of buttons) b.disabled = false;
+    label.textContent = original;
+  };
+  const restore = (e) => {
+    if (!e.persisted || !auth.leaving) return;
+    auth.leaving = false;
+    done();
+  };
+  window.addEventListener("pageshow", restore);
+  // (on its way to the provider, the trip stopped — the browser's Stop, a
+  // dead link: the page stays and nothing returns. The Navigation API says
+  // so — navigateerror, MDN: Stop aborts the navigation — ready again.
+  // Without it, older browsers: a reload, as before: round 50)
+  const stopped = () => {
+    if (!auth.leaving) return;
+    auth.leaving = false;
+    done();
+  };
+  if (window.navigation) navigation.addEventListener("navigateerror", stopped);
   try {
     const result = await auth.signIn(provider);
     if (result.real) {
       await startSignedIn(result.state);
     } else if (result.reason === "blocked") {
-      // the check couldn't run here (a blocker, a strict privacy setting)
+      // Cloudflare's script couldn't load here (a blocker, a strict privacy setting)
       label.textContent = t("Couldn't check your browser — allow challenges.cloudflare.com, or try another browser");
       await new Promise((r) => setTimeout(r, 5000));
     } else {
@@ -760,8 +802,8 @@ async function handleLogin(provider, button) {
       await new Promise((r) => setTimeout(r, 2000));
     }
   } finally {
-    button.disabled = false;
-    label.textContent = original;
+    // (gone for the provider and back already: done by then)
+    if (signingIn) done();
   }
 }
 
@@ -935,6 +977,9 @@ function tryGoogleRefresh() {
   if (DEMO || !state.realUser || googleRefreshing) return;
   // stepped aside: Google's answer would come back as a new page load
   if (steppedAside()) return;
+  // (the banned or waiting screen: never from there — it left mid-appeal or
+  // mid-delete, the typing lost: round 24)
+  if ($("screen-banned").classList.contains("active")) return;
   const go = HoodGoogleRefresh.shouldRefresh({
     due: HoodGoogleRefresh.isDue(storageOrNull()),
     google: state.realUser.provider === "google",
@@ -1084,7 +1129,7 @@ async function deleteAccount() {
   } catch (_) {
     deleteInFlight = false;
     if (refusedMeanwhile()) return;
-    return fail(t("Couldn't reach Hood Ride — check your connection and try again."));
+    return fail(t("Couldn't reach {brand} — check your connection and try again."));
   }
   if (res.ok) {
     // the same clean-up as signing out, and the remembered mode too: this
@@ -1368,7 +1413,7 @@ async function saveCar(e) {
     res = await apiFetch("/api/car", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(car) });
   } catch (_) {
     $("car-save").disabled = false;
-    return carError(t("Couldn't reach Hood Ride — check your connection and try again."));
+    return carError(t("Couldn't reach {brand} — check your connection and try again."));
   }
   $("car-save").disabled = false;
   if (res.status === 401) return location.reload(); // signed out meanwhile
@@ -1566,7 +1611,7 @@ async function savePayments(e) {
     });
   } catch (_) {
     $("pay-save").disabled = false;
-    return payError(t("Couldn't reach Hood Ride — check your connection and try again."));
+    return payError(t("Couldn't reach {brand} — check your connection and try again."));
   }
   $("pay-save").disabled = false;
   if (res.status === 401) return location.reload(); // signed out meanwhile
@@ -2343,7 +2388,7 @@ function reqWaitBlocked() {
 // advice there — rounds DC/DD review, owner (a), 2026-12-08)
 function blockedPickupText() {
   return $("req-pickup-text").value.trim()
-    ? t("📍 Hood Ride can't get your location — allow it or turn it on, or tap 📍 and pick your pickup on the map")
+    ? t("📍 {brand} can't get your location — allow it or turn it on, or tap 📍 and pick your pickup on the map")
     : t("Set where to pick you up — tap 📍 and pick it on the map");
 }
 // GPS while the form is open with "Current location" (gpsNeeded: form) —
@@ -2444,7 +2489,7 @@ function clearLocationError() {
     msg === t("Still finding where you are — try again in a moment, or tap 📍 and pick it on the map") ||
     (reqApproxText !== null && msg === reqApproxText) ||
     msg === t("Set where to pick you up — tap 📍 and pick it on the map") ||
-    msg === t("📍 Hood Ride can't get your location — allow it or turn it on, or tap 📍 and pick your pickup on the map")
+    msg === t("📍 {brand} can't get your location — allow it or turn it on, or tap 📍 and pick your pickup on the map")
   )
     e.classList.add("hidden");
 }
@@ -3578,7 +3623,7 @@ async function signOutEverywhere() {
     res = await apiFetch("/api/logout", { method: "POST", headers: { "content-type": "application/json" }, body: "{}" });
   } catch (_) {
     signOutInFlight = false;
-    return fail(t("Couldn't reach Hood Ride — try again"));
+    return fail(t("Couldn't reach {brand} — try again"));
   }
   signOutInFlight = false;
   if (!res.ok && res.status !== 401) {
@@ -3621,11 +3666,418 @@ function agreeToTerms() {
         return resolve();
       }
       btn.disabled = false;
-      err.textContent = res ? t("Couldn't save that — try again") : t("Couldn't reach Hood Ride — try again");
+      err.textContent = res ? t("Couldn't save that — try again") : t("Couldn't reach {brand} — try again");
       err.classList.remove("hidden");
     };
   });
 }
+
+// ===== Banned (admin batch 2 — Hoodride.Moderation) =====
+// A banned account's /api/state is `banned: {reason, appeal}` and nothing
+// else; the server refuses the rest (HoodrideWeb.BannedGate). This screen
+// only: the admin's reason (as written, set as text — never as markup),
+// one appeal (none yet → the button; "waiting"; "kept": the decision
+// stands), delete the account (typed, as in Settings), sign out. Never
+// the map, never a connection. (Limits: LimitsTest keeps APPEAL_MAX equal
+// to Hoodride.Limits.appeal_chars.)
+const APPEAL_MAX = 500;
+
+// Looked at again when the app comes back to the front (no timer: a ban
+// lasts): lifted — the app; the appeal decided — said here (never while
+// one is being written). (Review round 1: it never looked again.)
+// an appeal or the delete form being typed in, on the banned or waiting
+// screen: a decision meanwhile (lifted, approved) holds its reload until
+// she's done — it wiped what she typed (round 25); the minute's check and
+// Cancel look again
+// …looked at again (Cancel) only as the timer does: never over a delete or
+// sign-out under way, nor over "signed out" said (round 26)
+function gateLookAgain() {
+  if (gateCheck && !bannedLeaving && !bannedSignedOut && !gateReloading) gateCheck();
+}
+// The screen's actions locked while one is being sent — a delete, a sign-out,
+// an appeal: nothing else starts meanwhile (the standard: WHATWG `inert`,
+// web.dev "disable the whole UI while a form is submitting"; overlaps kept
+// turning up one by one — rounds 24–29). The texts stay readable; the
+// flags (bannedLeaving…) stay as a second guard.
+function gateLock(on) {
+  for (const el of [$("appeal-open"), $("appeal-form"), $("banned-delete"), document.querySelector(".banned-leave")]) {
+    el.inert = on;
+    el.classList.toggle("gate-locked", on);
+  }
+}
+function gateTyping() {
+  return !$("appeal-form").classList.contains("hidden") || !$("banned-delete").classList.contains("hidden");
+}
+
+// the banned screen's appeal as the server last said ("waiting", "kept", null)
+let bannedKnownAppeal = null;
+function showBanned(data) {
+  clearTimeout(gateTimer);
+  show("screen-banned");
+  $("banned-reason").textContent = data.banned.reason || "";
+  $("appeal-text").maxLength = APPEAL_MAX;
+  bannedAppeal(data.banned.appeal);
+  bannedKnownAppeal = data.banned.appeal || null;
+  gateCheck = async () => {
+    // (what was known BEFORE asking: a Send settling it meanwhile wins over
+    // this older answer — round 12)
+    const was = bannedKnownAppeal;
+    const body = await gateState();
+    // (a delete or sign-out begun meanwhile, or "signed out" said: dropped —
+    // round 30)
+    if (bannedLeaving || bannedSignedOut) return;
+    if (body && !body.banned) return gateTyping() ? undefined : location.reload();
+    if (!body || bannedKnownAppeal !== was) return;
+    // (known even while an appeal is being written: Cancel shows it — round 11)
+    bannedKnownAppeal = body.banned.appeal || null;
+    if (bannedKnownAppeal !== was && $("appeal-form").classList.contains("hidden")) bannedAppeal(bannedKnownAppeal);
+  };
+  document.addEventListener("visibilitychange", gateVisible);
+}
+
+// the account's state for these screens: null when it couldn't be read;
+// signed out meanwhile — the reload (the sign-in screen)
+async function gateState() {
+  try {
+    const res = await apiFetch("/api/state?chats=list");
+    if (res.status === 401) {
+      // (a delete or sign-out under way, or "signed out" said: its own answer
+      // decides — never a reload over it: round 29)
+      if (bannedLeaving || bannedSignedOut) return null;
+      answerReload();
+      return null;
+    }
+    return res.ok ? await res.json() : null;
+  } catch (_) {
+    return null;
+  }
+}
+
+// The same screen with approvals "Everyone" on (Hoodride.Approvals): not
+// approved yet — "Waiting for approval", looked at again every minute (and
+// when the app comes back to the front) until an admin decides; turned
+// down — "Not approved", the reason if they wrote one, looked at again when
+// the app comes back to the front (an admin may approve them later from
+// People: review round 1). No appeal (as Mastodon servers); delete the
+// account or sign out.
+// (jittered: every waiting phone of a server asked at once — round of
+// timers.test.mjs; one listener however often the screen is shown)
+const GATE_POLL_MS = 60_000;
+let gateTimer = null;
+let gateCheck = null;
+function gateTick() {
+  gateTimer = setTimeout(() => (gateCheck && !bannedLeaving && !bannedSignedOut && gateCheck(), gateTick()), HoodSync.jittered(GATE_POLL_MS, 0.2, Math.random));
+}
+function gateVisible() {
+  // (and "you've been signed out" stays to be read — no reload under it, as
+  // Settings: round 8)
+  if (document.visibilityState === "visible" && gateCheck && !bannedLeaving && !bannedSignedOut) gateCheck();
+}
+// gateState started a reload (signed out): nothing after it acts (round 8)
+let gateReloading = false;
+// a delete or sign-out under way on these screens: one at a time, and the
+// screen's own look (timer, coming back to the front) waits — its reload cut
+// the answer off, the phone kept the account's data (round 6)
+let bannedLeaving = false;
+// signed out by a delete whose erase failed: Delete stays off (round 7)
+let bannedSignedOut = false;
+function showWaiting(data) {
+  clearTimeout(gateTimer);
+  gateCheck = null;
+  show("screen-banned");
+  const { status, reason } = data.approval;
+  const rejected = status === "rejected";
+  $("gate-title").textContent = rejected ? t("Not approved") : t("Waiting for approval");
+  $("gate-lead").textContent = rejected ? "" : t("An admin will look at your account. This screen updates by itself.");
+  $("gate-lead").classList.toggle("hidden", rejected);
+  $("banned-label").classList.toggle("hidden", !(rejected && reason));
+  $("banned-reason").classList.toggle("hidden", !(rejected && reason));
+  $("banned-reason").textContent = (rejected && reason) || "";
+  $("appeal-open").classList.add("hidden");
+  $("appeal-status").classList.add("hidden");
+  // decided meanwhile (approved: the app; turned down: said here)
+  gateCheck = async () => {
+    const body = await gateState();
+    // (a delete or sign-out begun meanwhile, or "signed out" said: this
+    // answer is older than that — dropped: round 30)
+    if (bannedLeaving || bannedSignedOut) return;
+    if (body && !body.approval) return gateTyping() ? undefined : location.reload();
+    if (body && body.approval.status !== status) return showWaiting(body);
+  };
+  if (!rejected) gateTick();
+  document.addEventListener("visibilitychange", gateVisible);
+}
+
+// ===== Driving with approvals "Drivers only" (Hoodride.Approvals) =====
+// /api/state's `drive` ({status, reason}) where it stands — absent: no
+// approvals. Drive doesn't switch until "approved"; the server refuses
+// going online too ("not_approved").
+const driveApproved = () => !state.drive || state.drive.status === "approved";
+// Drive's ask in flight (the btn-mode handler)
+let driveAsking = false;
+function openDriveSheet() {
+  const st = (state.drive && state.drive.status) || "none";
+  $("drive-error").classList.add("hidden");
+  $("drive-title").textContent =
+    st === "rejected" ? t("Not approved to drive") : st === "waiting" ? t("Waiting for approval") : t("Driving needs an admin's approval");
+  $("drive-desc").textContent =
+    st === "rejected"
+      ? (state.drive && state.drive.reason) || ""
+      : st === "waiting"
+        ? t("Your application is waiting for an admin.")
+        : t("An admin sees your name and photo, and approves or turns it down.");
+  $("drive-desc").classList.toggle("hidden", !$("drive-desc").textContent);
+  $("drive-apply").classList.toggle("hidden", st !== "none");
+  $("drive-apply").disabled = false;
+  $("drive-backdrop").classList.remove("hidden");
+  $("drive-sheet").classList.remove("hidden");
+  $("drive-title").focus({ preventScroll: true });
+}
+// (fading as every sheet does — review round 1)
+function closeDriveSheet() {
+  hideSheet($("drive-sheet"), $("drive-backdrop"));
+}
+// approved: the sheet goes and Drive switches, as a tap on it would
+function driveNow() {
+  closeDriveSheet();
+  if (state.mode === "rider") $("btn-mode").click();
+}
+$("drive-close").addEventListener("click", closeDriveSheet);
+$("drive-backdrop").addEventListener("click", closeDriveSheet);
+$("drive-apply").addEventListener("click", async () => {
+  $("drive-apply").disabled = true;
+  // (a new try: the last one's message gone while it runs — round 36)
+  $("drive-error").classList.add("hidden");
+  let res = null;
+  try {
+    res = await apiFetch("/api/apply", { method: "POST", headers: { "content-type": "application/json" }, body: "{}" });
+  } catch (_) {}
+  // signed out meanwhile: the sign-in screen (round 3) — as every such answer
+  // (round 31)
+  if (res && res.status === 401) return answerReload();
+  // (the app's own refusal — banned, waiting for approval now: the page
+  // again, to that screen; never "try again" — round 19)
+  if (res && refusedReload(await ownRefusal(res))) return;
+  const body = res && res.ok ? await res.json().catch(() => null) : null;
+  if (body && body.status) {
+    // (with the admin's reason when turned down — round 2)
+    state.drive = { status: body.status, reason: body.reason || null };
+    // the sheet closed meanwhile: noted, nothing reopened or switched
+    // (round 4)
+    if ($("drive-sheet").classList.contains("hidden")) return;
+    // approved meanwhile (or approvals turned off): drive — never a sheet
+    // with nothing left to tap (review round 1)
+    if (driveApproved()) return driveNow();
+    return openDriveSheet();
+  }
+  $("drive-apply").disabled = false;
+  $("drive-error").textContent = res ? t("Couldn't save that — try again") : t("Couldn't reach {brand} — try again");
+  $("drive-error").classList.remove("hidden");
+});
+
+function bannedAppeal(status) {
+  const status_el = $("appeal-status");
+  $("appeal-form").classList.add("hidden");
+  $("appeal-open").classList.toggle("hidden", status != null);
+  status_el.classList.toggle("hidden", status == null);
+  status_el.textContent =
+    status === "kept"
+      ? t("Your appeal was reviewed. The decision stands.")
+      : status === "waiting"
+        ? t("Appeal sent — waiting for review.")
+        : "";
+}
+
+$("appeal-open").addEventListener("click", () => {
+  $("appeal-open").classList.add("hidden");
+  $("appeal-error").classList.add("hidden");
+  $("appeal-form").classList.remove("hidden");
+  $("appeal-text").focus({ preventScroll: true });
+});
+// (Cancel: the appeal as last known — one sent meanwhile from another
+// device shows, not the button again: round 11)
+$("appeal-cancel").addEventListener("click", () => {
+  bannedAppeal(bannedKnownAppeal);
+  // (a change held while she typed: looked at now — round 25)
+  gateLookAgain();
+});
+$("appeal-send").addEventListener("click", async () => {
+  const text = $("appeal-text").value.trim();
+  const err = $("appeal-error");
+  // (a delete or sign-out under way, or signed out: not sent — round 29)
+  if (bannedLeaving || bannedSignedOut) return;
+  if (!text) return $("appeal-text").focus();
+  $("appeal-send").disabled = true;
+  err.classList.add("hidden");
+  // (Send back only once the whole answer is in — "already one" asks the
+  // server again first: a second tap meanwhile sent it again — round 13)
+  gateLock(true);
+  try {
+    await sendAppeal(text, err);
+  } finally {
+    gateLock(false);
+    $("appeal-send").disabled = false;
+  }
+});
+async function sendAppeal(text, err) {
+  let res = null;
+  try {
+    res = await apiFetch("/api/appeal", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ message: text }),
+    });
+  } catch (_) {}
+  // signed out meanwhile — but a delete or sign-out under way (or "signed
+  // out" said) decides itself: no reload over it (round 29)
+  if (res && res.status === 401) return bannedLeaving || bannedSignedOut ? undefined : location.reload();
+  const body = res ? await res.json().catch(() => ({})) : {};
+  if (res && res.ok) return bannedAppeal((bannedKnownAppeal = "waiting"));
+  // one was already (another device) — waiting, or decided: what the server
+  // says now, never a guess (review round 2: "waiting" for a kept one)
+  if (res && body.error === "exists") {
+    const now = await gateState();
+    if (now && !now.banned) return location.reload();
+    // (what the server said — none: the button again; nothing read: try
+    // again, never a guess — round 3)
+    if (now) return bannedAppeal((bannedKnownAppeal = now.banned.appeal || null));
+    // (signed out — reloading: nothing said over it, round 10)
+    if (gateReloading) return;
+    // (the server has one; only now couldn't be read: said as that — round 5)
+    err.textContent = t("Couldn't reach {brand} — try again");
+    return err.classList.remove("hidden");
+  }
+  // lifted meanwhile: the app again
+  if (res && body.error === "not_banned") return location.reload();
+  err.textContent = res ? t("Couldn't save that — try again") : t("Couldn't reach {brand} — try again");
+  err.classList.remove("hidden");
+}
+
+// the page on its way elsewhere (a reload, the provider) — and the trip
+// stopped: the browser's Stop, a weak signal. The page stays and nothing
+// returns; what was locked for the trip stayed locked for good. The
+// Navigation API says so — navigateerror (MDN; Stop aborts the
+// navigation): `restore` runs, once. Older browsers without it: a reload by
+// hand, as before (rounds 50–52; the one place for it — round 52)
+function whenLeavingStopped(restore) {
+  if (!window.navigation) return;
+  const stopped = () => {
+    navigation.removeEventListener("navigateerror", stopped);
+    restore();
+  };
+  navigation.addEventListener("navigateerror", stopped);
+}
+
+// leaving: delete (typed, as in Settings) or sign out — the server first,
+// then this phone forgets the account (as signOutEverywhere)
+function bannedLeft() {
+  const id = state.realUser && state.realUser.id;
+  if (id != null) {
+    forgetStoredSpot();
+    HoodModeStore.forget(storageOrNull(), id);
+    HoodViewStore.forget(storageOrNull(), id);
+    HoodReadStore.forget(storageOrNull(), id);
+    HoodChatStore.forgetAccount(storageOrNull(), id);
+    HoodTripStore.forgetAccount(storageOrNull(), id);
+    forgetSeenReqs(storageOrNull(), id);
+  }
+  HoodGoogleRefresh.forget(storageOrNull());
+  auth.signOut();
+  location.reload();
+}
+function bannedFail(msg) {
+  $("banned-error").textContent = msg;
+  $("banned-error").classList.remove("hidden");
+}
+$("banned-delete-open").addEventListener("click", () => {
+  // (signed out, the erase failed: why Delete stays off stays said — round 28)
+  if (!bannedSignedOut) $("banned-error").classList.add("hidden");
+  $("banned-delete-typed").value = "";
+  $("banned-delete-yes").disabled = true;
+  $("banned-delete").classList.remove("hidden");
+  $("banned-delete-typed").focus({ preventScroll: true });
+});
+$("banned-delete-cancel").addEventListener("click", () => {
+  $("banned-delete").classList.add("hidden");
+  // (a change held while she typed: looked at now — round 25)
+  gateLookAgain();
+});
+$("banned-delete-typed").addEventListener("input", () => {
+  const typed = plainWord($("banned-delete-typed").value);
+  $("banned-delete-yes").disabled = bannedLeaving || bannedSignedOut || !(typed === "delete" || typed === plainWord(deleteWord()));
+});
+$("banned-delete-yes").addEventListener("click", async () => {
+  if (bannedLeaving) return;
+  bannedLeaving = true;
+  gateLock(true);
+  $("banned-delete-yes").disabled = true;
+  // (a new try: the last one's message gone while it runs — round 36)
+  $("banned-error").classList.add("hidden");
+  const stop = new AbortController();
+  setTimeout(() => stop.abort(), DELETE_TIMEOUT_MS);
+  let res = null;
+  try {
+    res = await apiFetch("/api/account/delete", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ confirm: $("banned-delete-typed").value }),
+      signal: stop.signal,
+    });
+  } catch (_) {}
+  if (res && (res.ok || res.status === 401)) {
+    // (the reload stopped: unlocked, Delete on again for the word still
+    // typed — a second tap's 401 reloads again: round 52)
+    whenLeavingStopped(() => {
+      bannedLeaving = false;
+      gateLock(false);
+      $("banned-delete-typed").dispatchEvent(new Event("input"));
+    });
+    return bannedLeft();
+  }
+  // (its reason read BEFORE unlocking — unlocked first, a check or a second
+  // tap slipped in while the body was read: round 30)
+  const why = res ? (await res.json().catch(() => ({}))).error : null;
+  bannedLeaving = false;
+  gateLock(false);
+  // (signed out first, then the erase failed: said as Settings says it —
+  // "try again" was untrue, and the next try's 401 read as done: round 5)
+  if (why === "failed_signed_out") {
+    // (off for good here: a next try's 401 read as done — round 7)
+    bannedSignedOut = true;
+    // (nothing offered that can't work now: no Appeal, no "updates by
+    // itself" — its checks stop: round 29)
+    // (…nor Delete account: it can't work from here — Delete stayed off, a
+    // dead control: round 33)
+    for (const id of ["appeal-open", "appeal-form", "gate-lead", "banned-delete-open", "banned-delete"]) $(id).classList.add("hidden");
+    return bannedFail(t("Couldn't delete your account. You've been signed out — sign in again to try again."));
+  }
+  // (back on only for the word still typed — round 7)
+  $("banned-delete-typed").dispatchEvent(new Event("input"));
+  bannedFail(res ? t("Couldn't delete your account — please try again.") : t("Couldn't reach {brand} — check your connection and try again."));
+});
+$("banned-signout").addEventListener("click", async () => {
+  if (bannedLeaving) return;
+  // (signed out already — the delete did it: nothing to ask the server; the
+  // phone cleared, the sign-in screen. Asking, offline, put "Couldn't reach"
+  // over the reason: round 33)
+  if (bannedSignedOut) return bannedLeft();
+  bannedLeaving = true;
+  gateLock(true);
+  // (a new try: the last one's message gone while it runs — round 36)
+  $("banned-error").classList.add("hidden");
+  $("banned-signout").disabled = true;
+  let res = null;
+  try {
+    res = await apiFetch("/api/logout", { method: "POST", headers: { "content-type": "application/json" }, body: "{}" });
+  } catch (_) {}
+  bannedLeaving = false;
+  gateLock(false);
+  $("banned-signout").disabled = false;
+  if (res && (res.ok || res.status === 401)) return bannedLeft();
+  // (the delete word typed meanwhile: Delete on again — round 28)
+  $("banned-delete-typed").dispatchEvent(new Event("input"));
+  bannedFail(res ? t("Couldn't sign out — try again") : t("Couldn't reach {brand} — try again"));
+});
 
 // ===== App entry =====
 // signed in — the ONE way in, for a page load and for the test login's
@@ -3636,6 +4088,17 @@ function agreeToTerms() {
 async function startSignedIn(data) {
   state.realUser = data.user;
   keepHandoversFor(data.user.id);
+  // banned: its screen only — no map, no connection ("banned": the callers
+  // start nothing more)
+  if (data.banned) {
+    showBanned(data);
+    return "banned";
+  }
+  // approvals "Everyone", not approved: its waiting screen only
+  if (data.approval) {
+    showWaiting(data);
+    return "banned";
+  }
   if (data.terms_agreed === false) await agreeToTerms();
   // (no map possible here: said so, nothing more — enterApp)
   if (!(await enterApp())) return;
@@ -3806,14 +4269,18 @@ function onJoinSignedOut() {
   })();
 }
 
-// Hood Ride's OWN "not signed in" / "Terms first" answer — never just any
-// 401/403 (a proxy's challenge page must not reload the app). → which
-// ("unauthenticated" | "terms"), or false
+// Hood Ride's OWN "not signed in" / "Terms first" / "banned" / "waiting for
+// approval" answer — never just any 401/403 (a proxy's challenge page must
+// not reload the app). The reload shows the right screen (approvals
+// "Everyone" turned on while connected: the connection pass refused
+// "approval" — the waiting screen, never "Reconnecting…" for ever: review
+// round 1). → which, or false
+const OWN_REFUSALS = ["unauthenticated", "terms", "banned", "approval"];
 async function ownRefusal(res) {
   if (res.status !== 401 && res.status !== 403) return false;
   try {
     const body = await res.json();
-    return !!body && (body.error === "unauthenticated" || body.error === "terms") ? body.error : false;
+    return !!body && OWN_REFUSALS.includes(body.error) ? body.error : false;
   } catch (_) {
     return false;
   }
@@ -3832,6 +4299,19 @@ let reloadAfterCarForm = false;
 function termsReloadHeld() {
   return carSheetOpen() || paySheetOpen() || phoneSheetOpen() || placeSheetOpen() || state.pickArmed === "place";
 }
+// A reload the server's answer calls for (signed out, banned, waiting for
+// approval) — by the same rules as refusedReload: a tab stepped aside reloads
+// nothing; a delete under way decides (its answer reloads after); else now.
+// One way for every such answer: they kept turning up one by one, each its
+// own check (review rounds 30–31). (gateReloading: leaving — nothing more
+// drawn over it)
+function answerReload() {
+  gateReloading = true;
+  if (steppedAside()) return;
+  if (deleteInFlight || deleteSignedOut) return void (refusedWhileDeleting = true);
+  location.reload();
+}
+
 function refusedReload(why) {
   if (!why) return false;
   // (this tab stepped aside — "Opened on another device": nothing reloads
@@ -3974,6 +4454,12 @@ async function connectSocket() {
   // the server is about to restart (a deploy): reconnect inside its window
   userChannel.on("restarting", ({ min_ms, max_ms }) => {
     restartNotice = { min: min_ms, max: max_ms };
+  });
+
+  // (an admin turned her reporting off, or on again: told at once — "off"
+  // said on tap after it was turned back on, until a reload: round 63)
+  userChannel.on("reports_off", ({ off }) => {
+    state.reportsOff = off === true;
   });
 
   // ended_by: someone tapped End chat (the chat fix, 2026-11-12) — else the
@@ -4243,7 +4729,7 @@ function showUpdateAvailable() {
   btn.style.cssText =
     "position:fixed;left:50%;transform:translateX(-50%);" +
     "top:calc(12px + env(safe-area-inset-top));z-index:9998;padding:12px 22px;border:0;" +
-    "border-radius:999px;background:#ffc107;color:#111;font:700 15px system-ui,sans-serif;" +
+    "border-radius:999px;background:var(--accent);color:var(--accent-text);font:700 15px system-ui,sans-serif;" +
     "box-shadow:0 4px 16px rgba(0,0,0,.4);cursor:pointer;max-width:calc(100% - 32px)";
   // (offered because something was in progress — her kept trip among them:
   // it, and unsent chat text, cross her tap's reload — round AK4 review)
@@ -4272,13 +4758,13 @@ function showSessionMoved() {
     "align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center;" +
     "background:rgba(17,17,17,.94);color:#fff;font:16px system-ui,sans-serif";
   const msg = document.createElement("div");
-  msg.textContent = t("Hood Ride was opened on another device");
+  msg.textContent = t("{brand} was opened on another device");
   const btn = document.createElement("button");
   btn.id = "btn-use-here";
   btn.textContent = t("Use here");
   btn.style.cssText =
-    "padding:12px 28px;border:0;border-radius:999px;background:#ffc107;" +
-    "color:#111;font-weight:700;font-size:16px;cursor:pointer";
+    "padding:12px 28px;border:0;border-radius:999px;background:var(--accent);" +
+    "color:var(--accent-text);font-weight:700;font-size:16px;cursor:pointer";
   // a fresh page reconnects on purpose and becomes the newest session
   btn.addEventListener("click", () => location.reload());
   el.append(msg, btn);
@@ -4682,7 +5168,12 @@ async function loadOlderChats() {
 }
 
 let rideKnown = null;
+// this load switched a driver to rider for approvals (hydrate): the reload
+// then never says "tap GO ONLINE" — only that line dropped; the rest of
+// what was lost said ("Your ride ended" was wiped with it: round 55)
+let switchedForApprovals = false;
 function hydrate(st) {
+  switchedForApprovals = false;
   // (the ride this phone already knew — round SF review; cleared by a soft
   // reload's resetMirror just before: what it noted — round SG)
   const rideBefore = state.ride ? (state.ride.status !== "requested" ? state.ride.id : null) : rideKnown;
@@ -4694,6 +5185,30 @@ function hydrate(st) {
   // they're on the map.
   const savedMode = HoodModeStore.read(storageOrNull(), state.realUser.id);
   if (savedMode && !state.ride) state.mode = savedMode;
+  // where driving stands with approvals on (absent: none) — a saved driver
+  // mode not approved (yet, or any more) comes back as a rider
+  state.drive = st.drive || null;
+  state.reportsOff = st.reports_off === true;
+  // (never mid-ride: a ride goes on as it is — the owner's "never cut a
+  // ride"; the server checks again when it ends. Review round 1: a driver
+  // reloading mid-ride was made a rider, the sheet over the ride)
+  // (…nor while the server still has her on the map: its state stands —
+  // her next update's "not_approved" switches her, the sheet then; never
+  // the sheet over an online driver: round 19)
+  if (state.mode === "driver" && !driveApproved() && !st.ride && !st.on_map) {
+    // (approvals turned on while she drove — the server took her off the
+    // map: a rider now, told why, never "tap GO ONLINE" — journey
+    // adminapprove; the save follows the switch, as a tap's does)
+    state.mode = "rider";
+    HoodModeStore.save(storageOrNull(), state.realUser.id, "rider");
+    switchedForApprovals = true;
+    // (the line redrawn as a rider's — a message up keeps its time: never
+    // a blank over "Your ride ended" or her ✋'s line: round 55)
+    queueMicrotask(() => {
+      refreshSituation();
+      openDriveSheet();
+    });
+  }
   if (state.mode === "driver" && state.myCar === undefined) loadMyCar();
   // message times are the server's; this phone's clock may be off
   chatSkew = HoodChatList.skew(st.now, Date.now());
@@ -5127,6 +5642,11 @@ async function softReload() {
   }
   reloadFailures = 0;
   if (!st.user) return; // logged out meanwhile: the socket's refusal handles it
+  // banned or waiting for approval meanwhile: the page again, to its screen —
+  // that answer holds no app to draw (round 13)
+  // (as refusedReload: a tab stepped aside reloads nothing; a delete under
+  // way decides — its answer reloads after: rounds 30–31)
+  if (st.banned || st.approval) return answerReload();
 
   const before = HoodRehydrate.summarize(state);
   // the driver this phone had asked (or was asking: its answer may be lost)
@@ -5207,7 +5727,9 @@ async function softReload() {
   // ride ended": never WHY (a decline, her own cancel or block, a ride, a
   // restart — a snapshot can't tell, and the guesses kept being wrong:
   // owner, 2026-11-26)
-  const msg = HoodRehydrate.lostBanner(HoodRehydrate.lost(before, HoodRehydrate.summarize(state)));
+  let lostKinds = HoodRehydrate.lost(before, HoodRehydrate.summarize(state));
+  if (switchedForApprovals) lostKinds = lostKinds.filter((k) => k !== "shift");
+  const msg = HoodRehydrate.lostBanner(lostKinds);
   // a message on screen keeps it (it restores the banner itself when it
   // ends): this runs right after start-up connects, and wiped e.g. the
   // "Couldn't refresh automatically" note (Chrome check, 2026-10-29)
@@ -5382,7 +5904,7 @@ function ensureAggLayers() {
     type: "fill",
     source: "agg-src",
     paint: {
-      "fill-color": "#ffc107",
+      "fill-color": accent(),
       "fill-opacity": ["interpolate", ["linear"], ["get", "total"], 1, 0.15, 8, 0.45],
     },
   });
@@ -5390,7 +5912,7 @@ function ensureAggLayers() {
     id: "agg-line",
     type: "line",
     source: "agg-src",
-    paint: { "line-color": "#ffc107", "line-width": 1.5, "line-opacity": 0.8 },
+    paint: { "line-color": accent(), "line-width": 1.5, "line-opacity": 0.8 },
   });
   // labels go on a POINT source — polygons get tile-clipped and would render
   // one label per fragment (duplicate numbers, worst on the biggest hexes)
@@ -5409,8 +5931,8 @@ function ensureAggLayers() {
       "text-allow-overlap": true,
     },
     paint: {
-      "text-color": "#111111",
-      "text-halo-color": "#ffc107",
+      "text-color": accentText(),
+      "text-halo-color": accent(),
       "text-halo-width": 2,
     },
   });
@@ -6022,6 +6544,17 @@ function pushDriverUpdate() {
     .receive("error", (e) => {
       const reason = e && e.reason;
       if (reason === "no_car") return;
+      // approvals on and not approved (turned on while driving, say): off
+      // the map, a rider again, told why — Apply there
+      if (reason === "not_approved") {
+        // (where it stands, as the server says — turned down: why; round 2)
+        if (e.drive && e.drive.status) state.drive = { status: e.drive.status, reason: e.drive.reason || null };
+        else if (!state.drive || state.drive.status === "approved") state.drive = { status: "none", reason: null };
+        if (state.online) setOnline(false);
+        if (state.mode === "driver" && !state.ride) $("btn-mode").click();
+        openDriveSheet();
+        return;
+      }
       // the server has no payment methods for us though this page thought
       // so: never "online" with no car on the map — offline, and asked
       // (review 2026-12-02)
@@ -7240,8 +7773,12 @@ function closePeerCard() {
 }
 // (each time the card shows: Block only for a real person)
 new MutationObserver(() => {
-  if (!$("peer-card").classList.contains("hidden")) $("peer-block").classList.toggle("hidden", !canBlock(state.cardPeer));
+  if ($("peer-card").classList.contains("hidden")) return;
+  $("peer-block").classList.toggle("hidden", !canBlock(state.cardPeer));
+  // (Report beside it: the same people — admin batch 2)
+  $("peer-report").classList.toggle("hidden", !canBlock(state.cardPeer));
 }).observe($("peer-card"), { attributes: true, attributeFilter: ["class"] });
+$("peer-report").addEventListener("click", () => openReportSheet(state.cardPeer, $("peer-report")));
 $("peer-block").addEventListener("click", () => openBlockSheet(state.cardPeer, "block", $("peer-block")));
 $("peer-close").addEventListener("click", closePeerCard);
 $("btn-msg").addEventListener("click", () => {
@@ -7327,8 +7864,10 @@ function showEndChat(peer) {
   if (endArmed && endArmed !== peer) disarmEndChat();
   $("chat-end").classList.toggle("hidden", !canEndChat(peer));
   $("chat-block").classList.toggle("hidden", !canBlock(peer));
+  $("chat-report").classList.toggle("hidden", !canBlock(peer));
 }
 $("chat-block").addEventListener("click", () => openBlockSheet(state.chatPeer, "block", $("chat-block")));
+$("chat-report").addEventListener("click", () => openReportSheet(state.chatPeer, $("chat-report")));
 $("chat-end").addEventListener("click", () => {
   const peer = state.chatPeer;
   if (!canEndChat(peer)) return showEndChat(peer);
@@ -9680,7 +10219,7 @@ function mapOutOfSight() {
   // isn't back until it's gone
   if (shown("settings-sheet", true) || onScreen("settings-sheet") || document.getElementById("session-moved")) return true;
   // (the block dialogs too — asked first, the list: owner, 2026-11-15)
-  return ["car-sheet", "pay-sheet", "phone-sheet", "phoneask-sheet", "req-sheet", "requests-sheet", "trips-sheet", "places-sheet", "place-sheet", "nav-sheet", "lang-sheet", "block-sheet", "blocked-sheet"].some((id) => shown(id, false));
+  return ["car-sheet", "pay-sheet", "phone-sheet", "phoneask-sheet", "req-sheet", "requests-sheet", "trips-sheet", "places-sheet", "place-sheet", "nav-sheet", "lang-sheet", "block-sheet", "blocked-sheet", "drive-sheet", "report-sheet"].some((id) => shown(id, false));
 }
 const NEAR_STEP = 0.5; // each step: half a zoom level wider (twice the ground)
 const NEAR_STEP_MS = 300; // each step's zoom: quick, the steps read as one move
@@ -10125,7 +10664,7 @@ async function goOnlineWithCar() {
     if (state.myCar === undefined) state.myCar = null;
     if (state.myPayments === undefined) state.myPayments = [];
   } else if ((state.myCar === undefined || state.myPayments === undefined) && !(await loadMyCar()))
-    return transientBanner(t("Couldn't reach Hood Ride — try again"));
+    return transientBanner(t("Couldn't reach {brand} — try again"));
   if (!state.myCar) return openCarSheet({ goOnline: true });
   // …and how riders can pay (owner, 2026-12-02: as the car), after it
   if (!(state.myPayments && state.myPayments.length)) return openPaySheet({ goOnline: true });
@@ -10497,6 +11036,8 @@ function renderLangSwitch() {
   const many = LANGS.length > 1;
   const own = HoodLang.name(LANG_NOW);
   $("btn-lang-login").classList.toggle("hidden", !many);
+  // (its room at the top of a narrow sign-in screen — styles.css: round 46)
+  $("screen-login").classList.toggle("has-lang", many);
   $("btn-lang").classList.toggle("hidden", !many);
   $("btn-lang-login").querySelector(".lang-current").textContent = own;
   $("lang-note").textContent = own;
@@ -10631,6 +11172,55 @@ $("btn-chat").addEventListener("click", () => {
 // ===== Mode toggle =====
 $("btn-mode").addEventListener("click", () => {
   if (state.ride || state.pickArmed) return;
+  // approvals "Drivers only": not approved — why, and Apply (no switch).
+  // Waiting: asked again first (approved meanwhile: the switch goes on —
+  // asking again changes nothing, it's already applied)
+  // (turned down: asked again too — an admin may have approved since, or
+  // turned approvals off: review round 1)
+  // (one ask at a time — a double tap asked twice, the second answer
+  // switching her back: round 2; the reason kept with the answer)
+  if (!DEMO && state.mode === "rider" && !driveApproved()) {
+    // not asked yet: where it stands now, as the server says (approved from
+    // People meanwhile, or approvals off: the sheet said "needs approval" —
+    // round 4). Asking is Apply's own tap
+    if (state.drive.status === "none") {
+      if (driveAsking) return;
+      driveAsking = true;
+      return void gateState().then((b) => {
+        driveAsking = false;
+        // (reloading — signed out: no sheet over it, round 8)
+        if (gateReloading) return;
+        // (waiting for approval, or banned, meanwhile: that screen — never
+        // read as "approvals off": round 5)
+        // (signed out elsewhere: {user: null} — the sign-in screen; round 6)
+        if (b && (b.approval || b.banned || !b.user)) return answerReload();
+        if (b && !b.drive) state.drive = null;
+        else if (b && b.drive.status) state.drive = { status: b.drive.status, reason: b.drive.reason || null };
+        if (!driveApproved()) openDriveSheet();
+        else if (state.mode === "rider") $("btn-mode").click();
+      });
+    }
+    if (driveAsking) return;
+    driveAsking = true;
+    return void apiFetch("/api/apply", { method: "POST", headers: { "content-type": "application/json" }, body: "{}" })
+      // (signed out meanwhile: the sign-in screen — round 3)
+      .then(async (r) => {
+        if (r.status === 401) return answerReload(), null;
+        // (the app's own refusal — banned, waiting for approval now: the
+        // page again, no sheet over it — round 19)
+        if (refusedReload(await ownRefusal(r))) return (gateReloading = true), null;
+        return r.ok ? r.json() : null;
+      })
+      .catch(() => null)
+      .then((b) => {
+        driveAsking = false;
+        // (reloading — signed out: no sheet over it, round 9)
+        if (gateReloading) return;
+        if (b && b.status) state.drive = { status: b.status, reason: b.reason || null };
+        if (!driveApproved()) openDriveSheet();
+        else if (state.mode === "rider") $("btn-mode").click();
+      });
+  }
   // ✋ up or online: switching takes you off the map, which needs the server
   if (!DEMO && (state.handRaised || state.online) && !liveNow()) return transientBanner(CANT_REACH());
   endRequestForm();
@@ -10886,7 +11476,13 @@ const booting = HoodBoot.create({
     return { status: res.status, body, retryAfter: res.headers.get("Retry-After") };
   },
   onSignedIn: async (data) => {
-    await startSignedIn(data);
+    if ((await startSignedIn(data)) === "banned") {
+      // (back from a refresh onto the banned or waiting screen: its answer
+      // taken out of the address all the same — round 24)
+      if (HoodGoogleRefresh.outcome(location.search))
+        history.replaceState(null, "", location.pathname + HoodGoogleRefresh.withoutOutcome(location.search));
+      return;
+    }
     // a page load mid-shift or mid-ride: GPS starts at once (locator.js)
     if (!DEMO) loc.resumeAtLoad();
     // back from a refresh the server couldn't do (or refused): say so once
@@ -10924,7 +11520,7 @@ const booting = HoodBoot.create({
     // (?demo=1 never gets here: it starts the pretend world without asking
     // the server — see the end of this file)
   },
-  onWaiting: () => ($("boot-status").textContent = t("Can't reach Hood Ride — retrying…")),
+  onWaiting: () => ($("boot-status").textContent = t("Can't reach {brand} — retrying…")),
   backoff: (attempt) => HoodSync.reconnectBackoff(attempt),
   setTimer: (f, ms) => setTimeout(f, ms),
   clearTimer: (timer) => clearTimeout(timer),
@@ -10982,6 +11578,9 @@ function peerInUse(p) {
     (!!state.ride && state.ride.peer === p) ||
     bannerPeer === p ||
     (!!blockAsk && blockAsk.peer === p) ||
+    (!!reportAsk && reportAsk.peer === p) ||
+    // (a report still being sent: its "Also block" needs them — round 17)
+    reportSending.has(p) ||
     endArmed === p ||
     askingPeer === p ||
     (!!cancelIntent && cancelIntent.peer === p) ||
@@ -11002,6 +11601,189 @@ function forgetUnusedPeers(now = performance.now()) {
   });
 }
 setInterval(() => forgetUnusedPeers(), PEER_QUIET_MS / 2);
+// ===== Report (admin batch 2 — Hoodride.Reports) =====
+// To the admins: a reason, details optional, "Also block them" ticked. The
+// report goes first ("report" on your channel); then, if ticked, Block
+// itself (sendBlockAction — its own answers and safety nets). Refusals said
+// by name. (LimitsTest keeps REPORT_DETAILS_MAX the server's.)
+const REPORT_DETAILS_MAX = 500;
+let reportAsk = null;
+// the reports being sent, by person → { block } (one at a time each)
+const reportSending = new Map();
+// (the demo: whom it reported — one open report per person, as the server)
+const demoReported = new Set();
+function openReportSheet(peer, opener) {
+  if (!canBlock(peer)) return;
+  // (an admin turned her reporting off — the server's word, from the last
+  // state: said on tap, not after the form; Block stays on the card for
+  // her own safety. A temporary limit explained where it's tried — UX
+  // guidance, Smashing/Nielsen; owner, 2026-12-12)
+  if (state.reportsOff) return showToast(t("Reporting is turned off for your account"));
+  reportAsk = { peer, opener };
+  const name = peer.name || "";
+  $("report-title").textContent = t("Report {name}", { name });
+  $("report-block-label").textContent = t("Also block {name}", { name });
+  document.querySelectorAll('input[name="report-reason"]').forEach((r) => (r.checked = false));
+  $("report-details").value = "";
+  $("report-details").maxLength = REPORT_DETAILS_MAX;
+  // (your ride partner: not ticked — blocking ends the ride, and this sheet
+  // doesn't say so; Block's own sheet does — round 4)
+  $("report-also-block").checked = !(state.ride && state.ride.peer === peer);
+  $("report-error").classList.add("hidden");
+  $("report-send").disabled = false;
+  $("report-backdrop").classList.remove("hidden");
+  $("report-sheet").classList.remove("hidden");
+  $("report-title").focus();
+}
+function closeReportSheet(e) {
+  const opener = reportAsk && reportAsk.opener;
+  reportAsk = null;
+  hideSheet($("report-sheet"), $("report-backdrop"));
+  returnFocus(opener, e);
+}
+function reportSheetError(text) {
+  $("report-error").textContent = text;
+  $("report-error").classList.remove("hidden");
+  $("report-send").disabled = false;
+}
+$("report-cancel").addEventListener("click", closeReportSheet);
+$("report-backdrop").addEventListener("click", closeReportSheet);
+$("report-send").addEventListener("click", () => {
+  const ask = reportAsk;
+  if (!ask) return;
+  const picked = document.querySelector('input[name="report-reason"]:checked');
+  if (!picked) return reportSheetError(t("Pick a reason"));
+  // (the demo: "Also block" too, as the real app — review round 1)
+  if (DEMO) {
+    const block = $("report-also-block").checked;
+    // (one open report per person, as the real app — round 2)
+    if (demoReported.has(ask.peer)) {
+      const already = t("You've already reported {name} — an admin will look at it.", { name: ask.peer.name || "" });
+      // (and "Also block" ticked: done, as the real app — round 3)
+      if (!block || !canBlock(ask.peer)) return reportSheetError(already);
+      closeReportSheet();
+      showToast(already);
+      return demoBlockAnswer({ peer: ask.peer, mode: "block", row: null });
+    }
+    demoReported.add(ask.peer);
+    closeReportSheet();
+    showToast(t("Report sent."));
+    if (block && canBlock(ask.peer)) demoBlockAnswer({ peer: ask.peer, mode: "block", row: null });
+    return;
+  }
+  if (!liveNow() || !userChannel) return reportSheetError(CANT_REACH());
+  $("report-send").disabled = true;
+  // (a new try: the last one's message gone while it runs — round 36)
+  $("report-error").classList.add("hidden");
+  const block = $("report-also-block").checked;
+  // (one report to this person still being sent — a sheet closed and
+  // opened again meanwhile: this Send joins it, its "Also block" too;
+  // never a second one, answered twice — round 17)
+  const running = reportSending.get(ask.peer);
+  if (running) {
+    running.block = running.block || block;
+    $("report-error").textContent = t("Checking…");
+    $("report-error").classList.remove("hidden");
+    return;
+  }
+  reportSending.set(ask.peer, { block });
+  sendReport(ask.peer, { peer: ask.peer.id, reason: picked.value, details: $("report-details").value, block: false }, 0);
+});
+
+// a report sent; its answer lost (a timeout): "Checking…" and the SAME
+// report sent once more — the server keeps one open report per person (a
+// second is "already reported", never counted again), so what it answers
+// is true either way; "Couldn't send" only when that's lost too (owner OK
+// 2026-12-11: it said so for reports that had gone through). A resend
+// refused for now (the minute's budget, the sign-in check busy: the first
+// may have gone through) or lost: again after 5 s, then 20 s — then said
+// (round 16)
+const REPORT_AGAIN_AT = [5_000, 20_000];
+function sendReport(peer, payload, tries) {
+  const name = peer.name || "";
+  // (its answer to the sheet open for this person now — this one, or one
+  // opened again since: round 17)
+  const sheetHere = () => !!reportAsk && reportAsk.peer === peer;
+  const say = (text) => (sheetHere() ? reportSheetError(text) : transientBanner(text));
+  // (done: the "Also block" asked for, read at the end — a Send joined it)
+  const finish = () => {
+    const entry = reportSending.get(peer);
+    reportSending.delete(peer);
+    return !!entry && entry.block && canBlock(peer);
+  };
+  const checking = () => {
+    if (!sheetHere()) return;
+    $("report-error").textContent = t("Checking…");
+    $("report-error").classList.remove("hidden");
+  };
+  // (a resend's next try: false when none is left)
+  const again = () => {
+    if (tries >= 1 + REPORT_AGAIN_AT.length) return false;
+    checking();
+    // (each wait ±20%, as every timer that asks the server — test_js/timers.test.mjs)
+    setTimeout(() => sendReport(peer, payload, tries + 1), tries === 0 ? 0 : HoodSync.jittered(REPORT_AGAIN_AT[tries - 1], 0.2, Math.random));
+    return true;
+  };
+  if (!userChannel) {
+    finish();
+    return say(CANT_REACH());
+  }
+  userChannel
+    .push("report", payload)
+    .receive("ok", () => {
+      // (sent — even with the sheet closed meanwhile: said, and the block
+      // she asked for done all the same — review round 1)
+      const block = finish();
+      if (sheetHere()) closeReportSheet();
+      // (the toast: the block, if asked, says its own in the banner — the
+      // banner alone lost "Report sent." to it: journey adminreport)
+      showToast(t("Report sent."));
+      if (block) sendBlockAction({ peer, mode: "block", opener: null, row: null });
+    })
+    .receive("error", (e) => {
+      const why = e && e.reason;
+      // (…or "busy" — the database refusing for now: the first may have
+      // been kept all the same — round 28)
+      if (tries > 0 && (why === "rate_limited" || why === "try_again" || why === "busy") && again()) return;
+      const block = finish();
+      const already = t("You've already reported {name} — an admin will look at it.", { name });
+      // reported already (an earlier Send whose answer was lost, say) and
+      // "Also block" ticked: the report stands — the block she asked for
+      // done (review round 2: never sent)
+      // (the day's limit reached: the report isn't kept — said; the block,
+      // which she asked for either way, done all the same — round 18)
+      const limit = t("You've sent too many reports today — try again tomorrow");
+      // (an admin turned her reporting off — the server's word, said as it
+      // is; Also block done all the same: a block is her own safety, never
+      // taken away — owner, 2026-12-12)
+      const off = t("Reporting is turned off for your account");
+      // (learned on Send: said on tap from now on, until a state says otherwise)
+      if (why === "reports_off") state.reportsOff = true;
+      const said = why === "exists" ? already : why === "reports_today" ? limit : off;
+      if ((why === "exists" || why === "reports_today" || why === "reports_off") && block) {
+        if (sheetHere()) closeReportSheet();
+        showToast(said);
+        return sendBlockAction({ peer, mode: "block", opener: null, row: null });
+      }
+      // (the day's limit by its own word — "rate_limited" is the channel's
+      // per-minute one: "today" was untrue for it; round 7)
+      // (their account gone: said as that — "try again" can't work: round 20)
+      const gone = t("{name} isn't available right now", { name });
+      // (reporting off: as on tap — the form closed, said; Send again could
+      // only be refused: round 63)
+      if (why === "reports_off") {
+        if (sheetHere()) closeReportSheet();
+        return showToast(off);
+      }
+      say(why === "exists" ? already : why === "reports_today" ? limit : why === "none" ? gone : t("Couldn't send — try again"));
+    })
+    .receive("timeout", () => {
+      if (again()) return;
+      finish();
+      say(t("Couldn't send — try again"));
+    });
+}
+
 function openBlockSheet(peer, mode, opener, row = null) {
   if (mode === "block" && !canBlock(peer)) return;
   blockAsk = { peer, mode, opener, row };
@@ -11035,10 +11817,16 @@ function blockError(text, withList = false) {
   $("block-yes").disabled = false;
 }
 
+// a refusal's words: the server's reason when it gave one (a banner too —
+// "Also block" from a report has no Block sheet: round 13)
+function blockRefusalText(reason, mode) {
+  if (reason === "full") return t("You've blocked the most people you can — unblock someone first");
+  if (reason === "rate_limited") return t("You've blocked or unblocked too many people today — try again tomorrow");
+  return mode === "block" ? t("Couldn't block — try again") : t("Couldn't unblock — try again");
+}
+
 function blockRefusal(reason, mode) {
-  if (reason === "full") return blockError(t("You've blocked the most people you can — unblock someone first"), true);
-  if (reason === "rate_limited") return blockError(t("You've blocked or unblocked too many people today — try again tomorrow"));
-  blockError(mode === "block" ? t("Couldn't block — try again") : t("Couldn't unblock — try again"));
+  blockError(blockRefusalText(reason, mode), reason === "full");
 }
 
 $("block-yes").addEventListener("click", () => {
@@ -11083,7 +11871,7 @@ function sendBlockAction(ask) {
   const refused = (reason) => {
     unmark();
     if (sheetFor()) blockRefusal(reason, mode);
-    else transientBanner(mode === "block" ? t("Couldn't block — try again") : t("Couldn't unblock — try again"));
+    else transientBanner(blockRefusalText(reason, mode));
   };
   const done = () => {
     if (mode === "block") {
@@ -11164,7 +11952,8 @@ function demoBlockAnswer({ peer, mode, row }) {
     demoBlocked.push(peer);
     afterBlocked(peer);
     refreshWorldMarkers();
-    closeBlockSheet();
+    // (no sheet: "Also block" from a report)
+    if (blockAsk) closeBlockSheet();
     transientBanner(t("Blocked. To undo it, tap your profile picture at the top left, then Blocked people at the bottom."));
   } else {
     peer.blocked = false;

@@ -1,0 +1,696 @@
+defmodule HoodrideWeb.AdminPeopleController do
+  @moduledoc """
+  The admin's People and Appeals pages (admin batch 2 — owner, 2026-12-11;
+  Hoodride.Moderation): find someone by name, ban them — a reason always
+  (shown to them: the EU's DSA art. 17, a statement of reasons), warned
+  first when it ends a ride — or lift a ban; decide appeals (lift or keep).
+  Admins only (the router's :admin_only); every form with its forgery
+  token; every value escaped; anything crafted (not text, not a number)
+  refused without a change.
+  """
+  use HoodrideWeb, :controller
+
+  alias Hoodride.{I18n, Limits, Moderation}
+  alias HoodrideWeb.AdminAuth
+
+  import HoodrideWeb.AdminPage,
+    only: [
+      send_admin: 4,
+      warn: 1,
+      ok: 1,
+      avatar: 2,
+      date: 1,
+      fill: 2,
+      csrf: 0,
+      e: 1,
+      int: 1,
+      name_html: 1
+    ]
+
+  # GET /admin/people?q=…
+  # a page the database can't build just now: said so, 503 — never a
+  # crash page (round 42; a save it refuses: `guarded/3`'s "try again")
+  def action(conn, _opts) do
+    apply(__MODULE__, action_name(conn), [conn, conn.params])
+  rescue
+    e ->
+      if conn.method == "GET" and Hoodride.Repo.down?(e),
+        do: HoodrideWeb.AdminPage.unavailable(conn),
+        else: reraise(e, __STACKTRACE__)
+  end
+
+  def people(conn, params) do
+    lang = HoodrideWeb.Lang.pick(conn)
+    q = text(params["q"])
+    send_admin(conn, lang, "/admin/people", people_page(lang, q, params))
+  end
+
+  # POST /admin/people/ban — user_id, reason, q (the search, to go back to)
+  def ban(conn, params) do
+    back = back_to(params)
+
+    with id when is_integer(id) <- int(params["user_id"]),
+         reason when is_binary(reason) <- params["reason"],
+         # (round 66: the in-ride warning is drawn with the page — a ride
+         # started since isn't ended from a form that never warned; back to
+         # the page, now warning. A page from before has no "ride": as then)
+         :ok <- if(params["ride"] == "0" and Moderation.in_ride?(id), do: :ride, else: :ok) do
+      case Moderation.ban(id, reason, AdminAuth.admin_identity(conn)) do
+        :ok -> redirect(conn, to: back <> "done=banned")
+        {:error, why} -> redirect(conn, to: back <> "error=" <> Atom.to_string(why))
+      end
+    else
+      :ride -> redirect(conn, to: back <> "error=ride")
+      _ -> redirect(conn, to: back <> "error=reason")
+    end
+  end
+
+  # POST /admin/people/unban — user_id, q
+  def unban(conn, params), do: guarded(conn, back_to(params), fn -> do_unban(conn, params) end)
+
+  defp do_unban(conn, params) do
+    back = back_to(params)
+
+    case int(params["user_id"]) do
+      id when is_integer(id) ->
+        # (the ban the page showed — an old page never lifts a newer one;
+        # nothing lifted: the page as it is now, no "lifted")
+        case Moderation.unban(id, AdminAuth.admin_identity(conn), int(params["ban_at"])) do
+          :ok -> redirect(conn, to: back <> "done=unbanned")
+          :none -> redirect(conn, to: plain(back))
+        end
+
+      _ ->
+        redirect(conn, to: "/admin/people")
+    end
+  end
+
+  # POST /admin/people/reports — user_id, what ("off" | "on"), q: their
+  # reporting turned off, or on again (owner, 2026-12-12; Hoodride.Reports)
+  def reports_switch(conn, params),
+    do: guarded(conn, back_to(params), fn -> do_reports_switch(conn, params) end)
+
+  defp do_reports_switch(conn, params) do
+    back = back_to(params)
+    by = AdminAuth.admin_identity(conn)
+
+    case {int(params["user_id"]), params["what"]} do
+      {id, "off"} when is_integer(id) ->
+        if Hoodride.Reports.stop_reports(id, by) == :ok,
+          do: redirect(conn, to: back <> "done=reports_off"),
+          else: redirect(conn, to: plain(back))
+
+      {id, "on"} when is_integer(id) ->
+        if Hoodride.Reports.allow_reports(id, by) == :ok,
+          do: redirect(conn, to: back <> "done=reports_on"),
+          else: redirect(conn, to: plain(back))
+
+      _ ->
+        redirect(conn, to: "/admin/people")
+    end
+  end
+
+  # who reported whom, as rider or driver when it was sent (owner,
+  # 2026-12-12): "Cy (rider) reported Bo (driver)"; a role not known — a
+  # report from before roles were noted, or a ride that couldn't say
+  # (Reports.role): the reporter's name alone
+  defp who_reported(lang, r, name) do
+    roles = %{"rider" => I18n.t(lang, "rider"), "driver" => I18n.t(lang, "driver")}
+
+    case {roles[r[:reporter_role]], roles[r[:target_role]]} do
+      {by_role, of_role} when is_binary(by_role) and is_binary(of_role) ->
+        fill(I18n.t(lang, "{reporter} ({reporter_role}) reported {name} ({target_role})"),
+          # (names isolated — a right-to-left page drew a name's own "!" on the
+          # wrong side: W3C's <bdi> for user names, round 63)
+          reporter: "<bdi>" <> e(r.reporter) <> "</bdi>",
+          reporter_role: e(by_role),
+          name: "<bdi>" <> e(name) <> "</bdi>",
+          target_role: e(of_role)
+        )
+
+      _ ->
+        "<bdi>" <> e(r.reporter) <> "</bdi>"
+    end
+  end
+
+  # the database refusing: "try again" on the page it came from — never a
+  # crash page (as Ban's own: round 8)
+  defp guarded(conn, back, fun) do
+    fun.()
+  rescue
+    e ->
+      if Hoodride.Repo.down?(e),
+        do: redirect(conn, to: back <> "error=failed"),
+        else: reraise(e, __STACKTRACE__)
+  end
+
+  # the page the form came from again: Reports, or People on the same
+  # search — "/admin/people?q=…&"
+  # (nothing to say: the page's own address, no trailing "?" or "&" —
+  # "/admin/people?q=Bo&" left the separator hanging: round 63)
+  defp plain(back), do: String.trim_trailing(back, "&") |> String.trim_trailing("?")
+
+  defp back_to(%{"from" => "reports"}), do: "/admin/reports?"
+
+  defp back_to(params) do
+    case text(params["q"]) do
+      "" -> "/admin/people?"
+      q -> "/admin/people?" <> URI.encode_query(%{"q" => q}) <> "&"
+    end
+  end
+
+  # GET /admin/appeals
+  def appeals(conn, params) do
+    lang = HoodrideWeb.Lang.pick(conn)
+    send_admin(conn, lang, "/admin/appeals", appeals_page(lang, params))
+  end
+
+  # POST /admin/appeals/decide — id, decision ("lift" | "keep")
+  def decide(conn, params),
+    do: guarded(conn, "/admin/appeals?", fn -> do_decide(conn, params) end)
+
+  defp do_decide(conn, params) do
+    with id when is_integer(id) <- int(params["id"]),
+         decision when decision in ["lift", "keep"] <- params["decision"] do
+      what = if decision == "lift", do: :lift, else: :keep
+
+      # (decided already — another admin, an old page: nothing said done;
+      # review round 2)
+      case Moderation.decide(id, what, AdminAuth.admin_identity(conn)) do
+        :ok ->
+          redirect(conn,
+            to: "/admin/appeals?done=" <> if(what == :lift, do: "lifted", else: "kept")
+          )
+
+        :none ->
+          redirect(conn, to: "/admin/appeals")
+      end
+    else
+      _ -> redirect(conn, to: "/admin/appeals")
+    end
+  end
+
+  # GET /admin/approvals — who asked (Hoodride.Approvals)
+  def approvals(conn, params) do
+    lang = HoodrideWeb.Lang.pick(conn)
+    send_admin(conn, lang, "/admin/approvals", approvals_page(lang, params))
+  end
+
+  # POST /admin/approvals/approve — user_id (also from People)
+  def approve(conn, params),
+    do: guarded(conn, "/admin/approvals?", fn -> do_approve(conn, params) end)
+
+  defp do_approve(conn, params) do
+    case int(params["user_id"]) do
+      id when is_integer(id) ->
+        case Hoodride.Approvals.approve(id, AdminAuth.admin_identity(conn)) do
+          :ok -> redirect(conn, to: "/admin/approvals?done=approved")
+          :none -> redirect(conn, to: "/admin/approvals")
+        end
+
+      _ ->
+        redirect(conn, to: "/admin/approvals")
+    end
+  end
+
+  # POST /admin/approvals/reject — user_id, reason (optional)
+  def reject(conn, params),
+    do: guarded(conn, "/admin/approvals?", fn -> do_reject(conn, params) end)
+
+  defp do_reject(conn, params) do
+    reason = if is_binary(params["reason"]), do: params["reason"], else: nil
+
+    with id when is_integer(id) <- int(params["user_id"]),
+         :ok <- Hoodride.Approvals.reject(id, reason, AdminAuth.admin_identity(conn)) do
+      redirect(conn, to: "/admin/approvals?done=rejected")
+    else
+      {:error, :reason} -> redirect(conn, to: "/admin/approvals?error=reason")
+      {:error, :text} -> redirect(conn, to: "/admin/approvals?error=text")
+      _ -> redirect(conn, to: "/admin/approvals")
+    end
+  end
+
+  # GET /admin/reports
+  def reports(conn, params) do
+    lang = HoodrideWeb.Lang.pick(conn)
+    send_admin(conn, lang, "/admin/reports", reports_page(lang, params))
+  end
+
+  # POST /admin/reports/dismiss — user_id (the person reported)
+  def dismiss(conn, params),
+    do: guarded(conn, "/admin/reports?", fn -> do_dismiss(conn, params) end)
+
+  defp do_dismiss(conn, params) do
+    case int(params["user_id"]) do
+      id when is_integer(id) ->
+        case Hoodride.Reports.dismiss(id, AdminAuth.admin_identity(conn), int(params["upto"])) do
+          :ok -> redirect(conn, to: "/admin/reports?done=dismissed")
+          :none -> redirect(conn, to: "/admin/reports")
+        end
+
+      _ ->
+        redirect(conn, to: "/admin/reports")
+    end
+  end
+
+  # ===== The pages =====
+
+  defp people_page(lang, q, params) do
+    note =
+      case params do
+        %{"done" => "banned"} ->
+          ok(I18n.t(lang, "Banned."))
+
+        %{"done" => "unbanned"} ->
+          ok(I18n.t(lang, "Ban lifted."))
+
+        %{"done" => "reports_off"} ->
+          ok(I18n.t(lang, "Reporting turned off."))
+
+        %{"done" => "reports_on"} ->
+          ok(I18n.t(lang, "Reporting turned back on."))
+
+        %{"error" => "reason"} ->
+          warn(I18n.t(lang, "Write the reason — they'll see it."))
+
+        # (a reason over the limit: round 47)
+        %{"error" => "long"} ->
+          warn(I18n.t(lang, "That reason is too long."))
+
+        # (a reason written, with a control character in it: round 41)
+        %{"error" => "text"} ->
+          warn(I18n.t(lang, "Couldn't use that text — check it and save again."))
+
+        %{"error" => "admin"} ->
+          warn(I18n.t(lang, "Admins can't be banned — remove them as admin first."))
+
+        %{"error" => "not_found"} ->
+          warn(I18n.t(lang, "That account is gone."))
+
+        %{"error" => "failed"} ->
+          warn(I18n.t(lang, "Couldn't save right now — try again in a moment."))
+
+        # (banned meanwhile by another admin: the click did nothing — round 7)
+        %{"error" => "banned"} ->
+          warn(I18n.t(lang, "Already banned — their ban stays as it is."))
+
+        # (in a ride since the page was drawn: not banned — round 66)
+        %{"error" => "ride"} ->
+          warn(I18n.t(lang, "In a ride now — banning ends it."))
+
+        _ ->
+          ""
+      end
+
+    results =
+      case if(q == "", do: nil, else: Moderation.search(q)) do
+        nil ->
+          ""
+
+        [] ->
+          ~s(<p class="admin-muted">#{e(I18n.t(lang, "No one by that name."))}</p>)
+
+        found ->
+          ~s(<ul class="admin-people">#{Enum.map_join(found, &person(lang, &1, q))}</ul>)
+      end
+
+    """
+    <section class="admin-card admin-wide">
+      <h2>#{e(I18n.t(lang, "People"))}</h2>
+      #{note}
+      <form method="get" action="/admin/people" class="admin-search">
+        <input type="search" name="q" class="admin-input" value="#{e(q)}" maxlength="#{Hoodride.Limits.people_search_chars()}" placeholder="#{e(I18n.t(lang, "Search by name"))}" aria-label="#{e(I18n.t(lang, "Search by name"))}" autocomplete="off">
+        <button type="submit" class="admin-button">#{e(I18n.t(lang, "Search"))}</button>
+      </form>
+      #{results}
+    </section>
+    """
+  end
+
+  defp person(lang, p, q) do
+    status =
+      if(p.banned, do: ~s(<span class="admin-tag">#{e(I18n.t(lang, "Banned"))}</span>), else: "") <>
+        if(p.reports_off and not p.banned,
+          do: ~s( <span class="admin-tag">#{e(I18n.t(lang, "Can't report"))}</span>),
+          else: ""
+        )
+
+    # (their reporting off, or on again — someone who misuses it: owner,
+    # 2026-12-12; not for a banned account, which can't report at all)
+    reports_switch =
+      if p.banned do
+        ""
+      else
+        {what, label} =
+          if p.reports_off,
+            do: {"on", I18n.t(lang, "Allow reports again")},
+            else: {"off", I18n.t(lang, "Stop their reports")}
+
+        """
+        <form method="post" action="/admin/people/reports">
+          #{csrf()}
+          <input type="hidden" name="user_id" value="#{p.id}">
+          <input type="hidden" name="what" value="#{what}">
+          <input type="hidden" name="q" value="#{e(q)}">
+          <button type="submit" class="admin-link">#{e(label)}</button>
+        </form>
+        """
+      end
+
+    action =
+      if p.banned do
+        """
+        <p class="admin-muted admin-reason">#{e(I18n.t(lang, "Reason"))}: <bdi>#{e(p.reason)}</bdi></p>
+        <form method="post" action="/admin/people/unban">
+          #{csrf()}
+          <input type="hidden" name="user_id" value="#{p.id}">
+          <input type="hidden" name="ban_at" value="#{p.banned_at}">
+          <input type="hidden" name="q" value="#{e(q)}">
+          <button type="submit" class="admin-link">#{e(I18n.t(lang, "Lift ban"))}</button>
+        </form>
+        """
+      else
+        ride =
+          if Moderation.in_ride?(p.id),
+            do: warn(I18n.t(lang, "In a ride now — banning ends it.")),
+            else: ""
+
+        """
+        <details class="admin-confirm admin-ban">
+          <summary class="admin-link">#{e(I18n.t(lang, "Ban"))}</summary>
+          <form method="post" action="/admin/people/ban" class="admin-form">
+            #{csrf()}
+            <input type="hidden" name="user_id" value="#{p.id}">
+            <input type="hidden" name="q" value="#{e(q)}">
+            <input type="hidden" name="ride" value="#{if ride == "", do: 0, else: 1}">
+            #{ride}
+            <label>#{e(I18n.t(lang, "Reason — they'll see it"))}
+              <textarea name="reason" class="admin-input" rows="3" required maxlength="#{Limits.ban_reason_chars()}"></textarea>
+            </label>
+            <p class="admin-muted">#{e(I18n.t(lang, "Don't name who reported them."))}</p>
+            <button type="submit" class="admin-button admin-danger">#{e(I18n.t(lang, "Ban"))}</button>
+          </form>
+        </details>
+        """
+      end
+
+    approve =
+      if not p.banned and Hoodride.Approvals.mode() != "off" and not p.approved and
+           not Hoodride.Admin.admin?("#{p.provider}:#{p.provider_id}") do
+        """
+        <form method="post" action="/admin/approvals/approve">
+          #{csrf()}
+          <input type="hidden" name="user_id" value="#{p.id}">
+          <button type="submit" class="admin-link">#{e(I18n.t(lang, "Approve"))}</button>
+        </form>
+        """
+      else
+        ""
+      end
+
+    action = approve <> action <> reports_switch
+
+    """
+    <li class="admin-person">
+      #{avatar(p.photo, p.name)}
+      <div class="admin-person-text"><strong>#{name_html(p.name)}</strong> #{status}<span>#{fill(I18n.t(lang, "Joined {date}"), date: date(p.joined))}</span></div>
+      <div class="admin-person-action">#{action}</div>
+    </li>
+    """
+  end
+
+  defp approvals_page(lang, params) do
+    note =
+      case params do
+        %{"done" => "approved"} ->
+          ok(I18n.t(lang, "Approved."))
+
+        %{"done" => "rejected"} ->
+          ok(I18n.t(lang, "Rejected."))
+
+        %{"error" => "reason"} ->
+          warn(I18n.t(lang, "That reason is too long."))
+
+        %{"error" => "text"} ->
+          warn(I18n.t(lang, "Couldn't use that text — check it and save again."))
+
+        %{"error" => "failed"} ->
+          warn(I18n.t(lang, "Couldn't save right now — try again in a moment."))
+
+        _ ->
+          ""
+      end
+
+    # (the marker before what it covers — the "off" note and the list:
+    # round 66; AdminLists.marker/1)
+    bar = HoodrideWeb.AdminLists.bar(lang, "approvals")
+
+    off =
+      if Hoodride.Approvals.mode() == "off",
+        do:
+          ~s(<p class="admin-muted">#{e(I18n.t(lang, "Approvals are off — turn them on at Home."))}</p>),
+        else: ""
+
+    rows =
+      case Hoodride.Approvals.waiting() do
+        [] ->
+          ~s(<p class="admin-muted">#{e(I18n.t(lang, "No one is waiting."))}</p>)
+
+        list ->
+          items =
+            Enum.map_join(list, fn p ->
+              """
+              <li class="admin-person">
+                #{avatar(p.photo, p.name)}
+                <div class="admin-person-text"><strong>#{name_html(p.name)}</strong><span>#{fill(I18n.t(lang, "Joined {date}"), date: date(p.joined))}</span><span>#{fill(I18n.t(lang, "Asked {date}"), date: date(p.applied_at))}</span></div>
+                <div class="admin-person-action admin-decide">
+                  <form method="post" action="/admin/approvals/approve">
+                    #{csrf()}
+                    <input type="hidden" name="user_id" value="#{p.id}">
+                    <button type="submit" class="admin-button">#{e(I18n.t(lang, "Approve"))}</button>
+                  </form>
+                  <details class="admin-confirm">
+                    <summary class="admin-link">#{e(I18n.t(lang, "Reject"))}</summary>
+                    <form method="post" action="/admin/approvals/reject" class="admin-form">
+                      #{csrf()}
+                      <input type="hidden" name="user_id" value="#{p.id}">
+                      <label>#{e(I18n.t(lang, "Reason (optional) — they'll see it"))}
+                        <textarea name="reason" class="admin-input" rows="2" maxlength="#{Limits.reject_reason_chars()}"></textarea>
+                      </label>
+                      <button type="submit" class="admin-button admin-danger">#{e(I18n.t(lang, "Reject"))}</button>
+                    </form>
+                  </details>
+                </div>
+              </li>
+              """
+            end)
+
+          ~s(<ul class="admin-people">#{items}</ul>)
+      end
+
+    """
+    <section class="admin-card admin-wide">
+      <h2>#{e(I18n.t(lang, "Approvals"))}</h2>
+      #{bar}#{note}#{off}
+      #{rows}
+    </section>
+    """
+  end
+
+  defp reason_label(lang, "harassment"), do: I18n.t(lang, "Harassment")
+  defp reason_label(lang, "unsafe_driving"), do: I18n.t(lang, "Unsafe driving")
+  defp reason_label(lang, "scam"), do: I18n.t(lang, "Scam or spam")
+  defp reason_label(lang, "fake_profile"), do: I18n.t(lang, "Fake profile")
+  defp reason_label(lang, _), do: I18n.t(lang, "Something else")
+
+  defp reports_page(lang, params) do
+    note =
+      case params do
+        %{"done" => "dismissed"} ->
+          ok(I18n.t(lang, "Dismissed."))
+
+        %{"done" => "banned"} ->
+          ok(I18n.t(lang, "Banned."))
+
+        %{"error" => "reason"} ->
+          warn(I18n.t(lang, "Write the reason — they'll see it."))
+
+        # (a reason over the limit: round 47)
+        %{"error" => "long"} ->
+          warn(I18n.t(lang, "That reason is too long."))
+
+        # (a reason written, with a control character in it: round 41)
+        %{"error" => "text"} ->
+          warn(I18n.t(lang, "Couldn't use that text — check it and save again."))
+
+        %{"error" => "not_found"} ->
+          warn(I18n.t(lang, "That account is gone."))
+
+        %{"error" => "admin"} ->
+          warn(I18n.t(lang, "Admins can't be banned — remove them as admin first."))
+
+        %{"error" => "failed"} ->
+          warn(I18n.t(lang, "Couldn't save right now — try again in a moment."))
+
+        # (banned meanwhile by another admin: the click did nothing — round 7)
+        %{"error" => "banned"} ->
+          warn(I18n.t(lang, "Already banned — their ban stays as it is."))
+
+        # (in a ride since the page was drawn: not banned — round 66)
+        %{"error" => "ride"} ->
+          warn(I18n.t(lang, "In a ride now — banning ends it."))
+
+        _ ->
+          ""
+      end
+
+    # (the marker before the list — round 66; AdminLists.marker/1)
+    bar = HoodrideWeb.AdminLists.bar(lang, "reports")
+
+    rows =
+      case Hoodride.Reports.open() do
+        [] ->
+          ~s(<p class="admin-muted">#{e(I18n.t(lang, "No reports waiting."))}</p>)
+
+        list ->
+          items =
+            Enum.map_join(list, fn t ->
+              reports =
+                Enum.map_join(t.reports, fn r ->
+                  """
+                  <li><strong>#{e(reason_label(lang, r.reason))}</strong> · #{who_reported(lang, r, t.name)} · #{date(r.at)}#{if r.details, do: ~s(<p dir="auto">#{e(r.details)}</p>), else: ""}</li>
+                  """
+                end)
+
+              ride =
+                if Moderation.in_ride?(t.target_id),
+                  do: warn(I18n.t(lang, "In a ride now — banning ends it.")),
+                  else: ""
+
+              # (banned already: said, no Ban form — banning again replaced
+              # the reason and closed a waiting appeal unseen: round 6)
+              ban_or_banned =
+                if t.banned,
+                  do: ~s(<span class="admin-tag">#{e(I18n.t(lang, "Banned"))}</span>),
+                  else: """
+                  <details class="admin-confirm admin-ban">
+                    <summary class="admin-link">#{e(I18n.t(lang, "Ban"))}</summary>
+                    <form method="post" action="/admin/people/ban" class="admin-form">
+                      #{csrf()}
+                      <input type="hidden" name="user_id" value="#{t.target_id}">
+                      <input type="hidden" name="from" value="reports">
+                      <input type="hidden" name="ride" value="#{if ride == "", do: 0, else: 1}">
+                      #{ride}
+                      <label>#{e(I18n.t(lang, "Reason — they'll see it"))}
+                        <textarea name="reason" class="admin-input" rows="3" required maxlength="#{Limits.ban_reason_chars()}"></textarea>
+                      </label>
+                      <p class="admin-muted">#{e(I18n.t(lang, "Don't name who reported them."))}</p>
+                      <button type="submit" class="admin-button admin-danger">#{e(I18n.t(lang, "Ban"))}</button>
+                    </form>
+                  </details>
+                  """
+
+              """
+              <li class="admin-person admin-appeal">
+                #{avatar(t.photo, t.name)}
+                <div class="admin-person-text">
+                  <strong>#{name_html(t.name)}</strong>
+                  <span>#{reported_by(lang, t.reporters)}</span>
+                  <ul class="admin-reports">#{reports}</ul>
+                </div>
+                <div class="admin-person-action admin-decide">
+                  #{ban_or_banned}
+                  <form method="post" action="/admin/reports/dismiss">
+                    #{csrf()}
+                    <input type="hidden" name="user_id" value="#{t.target_id}">
+                    <input type="hidden" name="upto" value="#{t.upto}">
+                    <button type="submit" class="admin-link">#{e(I18n.t(lang, "Dismiss"))}</button>
+                  </form>
+                </div>
+              </li>
+              """
+            end)
+
+          ~s(<ul class="admin-people">#{items}</ul>)
+      end
+
+    """
+    <section class="admin-card admin-wide">
+      <h2>#{e(I18n.t(lang, "Reports"))}</h2>
+      #{bar}#{note}
+      #{rows}
+    </section>
+    """
+  end
+
+  defp appeals_page(lang, params) do
+    note =
+      case params do
+        %{"done" => "lifted"} ->
+          ok(I18n.t(lang, "Ban lifted."))
+
+        %{"done" => "kept"} ->
+          ok(I18n.t(lang, "Ban kept."))
+
+        %{"error" => "failed"} ->
+          warn(I18n.t(lang, "Couldn't save right now — try again in a moment."))
+
+        _ ->
+          ""
+      end
+
+    # (the marker before the list — round 66; AdminLists.marker/1)
+    bar = HoodrideWeb.AdminLists.bar(lang, "appeals")
+
+    rows =
+      case Moderation.waiting_appeals() do
+        [] ->
+          ~s(<p class="admin-muted">#{e(I18n.t(lang, "No appeals waiting."))}</p>)
+
+        list ->
+          items =
+            Enum.map_join(list, fn a ->
+              """
+              <li class="admin-person admin-appeal">
+                #{avatar(a.photo, a.name)}
+                <div class="admin-person-text">
+                  <strong>#{name_html(a.name)}</strong>
+                  <span>#{fill(I18n.t(lang, "Banned {date}"), date: date(a.banned_at))}</span>
+                  <p><span class="admin-muted">#{e(I18n.t(lang, "Reason"))}:</span> <bdi>#{e(a.reason)}</bdi></p>
+                  <p><span class="admin-muted">#{e(I18n.t(lang, "Their appeal"))}:</span> <bdi>#{e(a.message)}</bdi></p>
+                </div>
+                <form method="post" action="/admin/appeals/decide" class="admin-person-action admin-decide">
+                  #{csrf()}
+                  <input type="hidden" name="id" value="#{a.id}">
+                  <button type="submit" name="decision" value="lift" class="admin-button">#{e(I18n.t(lang, "Lift ban"))}</button>
+                  <button type="submit" name="decision" value="keep" class="admin-link">#{e(I18n.t(lang, "Keep ban"))}</button>
+                </form>
+              </li>
+              """
+            end)
+
+          ~s(<ul class="admin-people">#{items}</ul>)
+      end
+
+    """
+    <section class="admin-card admin-wide">
+      <h2>#{e(I18n.t(lang, "Appeals"))}</h2>
+      #{bar}#{note}
+      #{rows}
+    </section>
+    """
+  end
+
+  # a form's text field: trimmed text, or "" (anything else: crafted)
+  defp text(v) when is_binary(v),
+    do: v |> String.trim() |> String.slice(0, Hoodride.Limits.people_search_chars())
+
+  defp text(_), do: ""
+
+  # "Reported by 1 person" / "Reported by 3 people" — never "Reported by: 1",
+  # which read as a name or a code (owner, 2026-12-12)
+  # (each language's forms for the number — CLDR's, as the app's: Russian
+  # has three, Arabic six: round 37)
+  defp reported_by(lang, n),
+    do: e(I18n.tn(lang, "Reported by {count} person", "Reported by {count} people", n))
+end

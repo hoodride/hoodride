@@ -193,8 +193,9 @@ defmodule HoodrideWeb.BrowserJourneysTest do
         try do
           run_journey(unquote(journey))
         after
-          if unquote(journey) == "admin", do: server("admin_reset")
+          if String.starts_with?(unquote(journey), "admin"), do: server("admin_reset")
         end
+
       # BROWSER_VERBOSE=1: the steps of a passing journey too
       if System.get_env("BROWSER_VERBOSE"), do: IO.puts(out)
       assert code == 0, out <> "\n" <> server_log(log)
@@ -783,12 +784,85 @@ defmodule HoodrideWeb.BrowserJourneysTest do
     Hoodride.Admin.new_claim_code()
   end
 
+  # an admin's decision on someone's approval, as the Approvals tab or
+  # People makes it (Hoodride.Approvals)
+  defp server("approve " <> id) do
+    :ok = Hoodride.Approvals.approve(String.to_integer(id), "journey")
+    "ok"
+  end
+
+  defp server("reject_why " <> id) do
+    :ok = Hoodride.Approvals.reject(String.to_integer(id), "Not from our area", "journey")
+    "ok"
+  end
+
+  # a report filed, as the app's Report does (adminreport: the admin's
+  # list changed while its page is open — round 65)
+  defp server("report " <> ids) do
+    [by, about] = ids |> String.split(" ") |> Enum.map(&String.to_integer/1)
+    :ok = Hoodride.Reports.report(by, about, "other", "while the page was open")
+    "ok"
+  end
+
+  # an account's reporting turned off / on again, as an admin does from
+  # People (adminreport: owner, 2026-12-12)
+  defp server("reports_off " <> id) do
+    :ok = Hoodride.Reports.stop_reports(String.to_integer(id), "journey")
+    "ok"
+  end
+
+  defp server("reports_on " <> id) do
+    :ok = Hoodride.Reports.allow_reports(String.to_integer(id), "journey")
+    "ok"
+  end
+
+  defp server("reject " <> id) do
+    :ok = Hoodride.Approvals.reject(String.to_integer(id), nil, "journey")
+    "ok"
+  end
+
+  # the newest Activity entry at a fixed moment: 2026-12-12 02:30 UTC — the
+  # evening of Dec 11 in Los Angeles, whatever the clock now (adminadmins:
+  # the dates where the reader is — round 62)
+  defp server("admin_fixed_moment") do
+    import Ecto.Query
+    newest = Hoodride.Repo.one(from(a in "admin_actions", select: max(a.id)))
+    at = DateTime.to_unix(~U[2026-12-12 02:30:00Z])
+
+    {1, _} =
+      Hoodride.Repo.update_all(from(a in "admin_actions", where: a.id == ^newest), set: [at: at])
+
+    "ok"
+  end
+
+  # every open admin session's Google confirmation made older than the
+  # sudo window (adminadmins.mjs: Remove after 10 minutes)
+  defp server("admin_stale") do
+    old = System.os_time(:second) - div(Hoodride.Limits.admin_sudo_ms(), 1000) - 60
+
+    for {h, identity, _at, seen} <- :ets.tab2list(:admin_sessions),
+        do: :ets.insert(:admin_sessions, {h, identity, old, seen})
+
+    "ok"
+  end
+
   # …and a clean start: no admins, no links, the settings as installed
   defp server("admin_reset") do
     Hoodride.Repo.query!("DELETE FROM admins")
     Hoodride.Repo.query!("DELETE FROM admin_claims")
+    Hoodride.Repo.query!("DELETE FROM admin_actions")
+    Hoodride.Repo.query!("DELETE FROM bans")
+    Hoodride.Repo.query!("DELETE FROM reports")
+    Hoodride.Repo.query!("DELETE FROM appeals")
+
+    Hoodride.Repo.query!(
+      "UPDATE users SET banned_at = NULL, ban_reason = NULL, banned_by = NULL, " <>
+        "applied_at = NULL, approved_at = NULL, approved_by = NULL, rejected_at = NULL, reject_reason = NULL"
+    )
+
     Hoodride.Repo.query!("DELETE FROM settings")
     Hoodride.Admin.forget_settings()
+    File.rm_rf!(Hoodride.BrandFiles.dir())
     "ok"
   end
 

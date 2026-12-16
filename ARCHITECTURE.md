@@ -28,7 +28,10 @@
     from the login screen — Google's "home page" — and the drawer; CalOPPA's
     Do Not Track + no third-party tracking; effective date). COLLECT LESS: no
     email (Google `openid profile`; column dropped); prod logs no request
-    lines (`:request_log false`); journald 14 days in daily files
+    lines (`:request_log false`); journald 14 days at most, in daily files
+    (MaxRetentionSec=13day: a daily file goes once its oldest line is over
+    13 days old, and the cleanup runs at least daily, at each rotation — no
+    line stays much past 14 days: review rounds 20/22)
     (deploy/journald-hoodride.conf — MaxRetentionSec is off by default and
     files span a month). **Delete account** (`Hoodride.AccountDeletion`,
     `POST /api/account/delete {confirm}`; a small link under Sign out, beside
@@ -339,7 +342,15 @@ only what its **server-derived role** (`Hoodride.Roles`) allows:
 - **The service worker caches only our own files**, never `/api/` or
   `/auth/` (`/api/state` held every message text and the email — now
   previews, with the texts in `/api/chat`; cached, it
-  outlived logout). Other sites (map tiles, style) are left to the browser's
+  outlived logout). The address is read as the server reads it — each part
+  percent-decoded, doubled slashes squashed — so `/%61pi/state` or
+  `//api/state` is `/api/` too (round 40). And whatever the address, an
+  answer marked `no-store` is never saved (RFC 9111 §5.2.2.5): every `/api`
+  answer is (the Router's `:no_store`, first in `:api` and `:chat_api`, so
+  a refusal carries it too — OWASP REST Security cheat sheet). `private`
+  is NOT skipped: it keeps an answer out of shared caches only (§5.2.2.7)
+  — this copy is the person's own — and every page carries it (Plug's
+  default), so skipping it kept the app from opening offline (round 41). Other sites (map tiles, style) are left to the browser's
   HTTP cache. MapLibre is vendored (npm sha512 verified) so the offline
   shell is complete without a CDN.
 - **Versioned file addresses (2026-10-28, deploy day).** Behind Cloudflare,
@@ -409,7 +420,8 @@ only what its **server-derived role** (`Hoodride.Roles`) allows:
   mutant). Chrome: a tab whose socket could never connect showed "Update
   available" within 35 s of a build change; the tap reloaded it onto it.
   Tabs from before this change still need one manual reload.
-  **Prod prepares the stamped page and sw.js once, at start-up**
+  **Prod prepares the stamped page, sw.js, the not-found page and the
+  manifest's base (round 46) once, at start-up**
   (`config :hoodride, :prepare_pages_at_boot` in prod.exs →
   `PageController.prepare/1` from `Application.start`, kept in
   `persistent_term` beside the build): the running server serves exactly the
@@ -817,7 +829,26 @@ Design notes:
     nothing). The `crosssite` journey: a hidden form on another page.
   - **Only small JSON is read** (`Plug.Parsers [:json]`, 64 KB, counted as it
     arrives — 413 past it): forms and file uploads up to 8 MB used to be read
-    on any address before any limit. Delete account and save car take JSON
+    on any address before any limit. Any body nothing reads is never read by
+    the server either (`HoodrideWeb.BodyGate`): declared over the limit, 413
+    at once; otherwise answered and the connection closed, so Bandit doesn't
+    read the rest after (up to 8 MB, chunked). Kept open only for a body that
+    will be read: JSON on POST/PUT/PATCH/DELETE (the parser's methods) with
+    its size declared, never at the sockets' addresses (they answer before
+    any parser; read as Phoenix does, `//socket` too — rounds 44, 45), and
+    the browser's CSP reports at `POST /api/csp-report` with a declared size
+    while reporting is on. A Content-Length is read as Bandit reads it (an
+    agreeing list is its number); one it can't read: 413 (round 42: JSON on a GET, or a "CSP report"
+    anywhere, kept it open). It runs first of all in the endpoint, before
+    the sockets' and the static files' answers, which came before it (round
+    43: a POST to `/socket/websocket` with a body). The admin panel's forms:
+    read by its own pipeline, up to `Limits.admin_form_bytes`, and closed
+    after like any other non-JSON body; its two picture uploads (`/admin/look/logo`,
+    `/admin/look/preview` — matched by their path segments, as the router
+    reads them: a trailing or doubled slash too, round 46) up to
+    `Limits.brand_upload_bytes`, read only after
+    the admin check, and always closed after (round 41: refused at 64 KB, a
+    real photo never saved). Delete account and save car take JSON
     only (415) and their fields from the BODY only (`HoodrideWeb.JsonBody` —
     `?confirm=DELETE` used to count whatever the body said).
   - **Socket tokens in the WebSocket protocol header** (Phoenix `auth_token`),
@@ -3001,8 +3032,10 @@ standard (the owner's rule: no wheels reinvented):
   (Admin.warm_settings): the app's page doesn't wait on the database (if
   that first read fails, the next ones try until one works).
 - **Error log:** Erlang's own file handler (`logger_std_h`), warning and
-  up, 1 MB files — the current one and 4 older (Hoodride.ErrorLog; by size,
-  so "the last few days" is a usual server's, not a promise) — beside the database
+  up, 1 MB files — the current one and 4 older (Hoodride.ErrorLog) — and,
+  as the privacy policy says of error logs, no line kept past 14 days
+  (Limits.error_log_keep_days: the daily pass, TokenPrune, drops older
+  lines with the handler paused a moment; review round 19) — beside the database
   (/var/lib/hoodride/errors.log, ERROR_LOG_PATH). The app's user can't read
   the journal and shouldn't. "Download" gives it straight (owner,
   2026-12-05: our log lines carry no personal data); a file the rotation
@@ -3016,8 +3049,30 @@ standard (the owner's rule: no wheels reinvented):
   that page could read the admin's tokens — the strict CSP with a nonce is
   what stands in front of that. `errors.sh` reports "error log: can't
   write" (the Download would be empty). A database hiccup while an admin
-  opens a page signs the admin session out (Google again — never lets
-  anyone in; review round 6, reported, not reproduced).
+  opens a page: "Sign-in is busy right now — try again in a moment." (503,
+  `AdminAuth.status/3` `:busy` — the check couldn't be made), or "Couldn't
+  load this page right now — try again in a moment." (503 — the page's own
+  reads refused, `AdminPage.unavailable/1`); the admin time kept — never
+  signed out for it — the dashboard's minute check carrying on. (Its idle
+  clock: not restarted by "Sign-in is busy", when the check itself
+  couldn't be made; "Couldn't load" comes after the check passed, which
+  restarted it as any page does) (rounds 41, 42: the Today card's numbers ask
+  every minute, and one busy moment cost a Google sign-in).
+- **Lists that change while open** (`HoodrideWeb.AdminLists`, owner
+  2026-12-13, as the app's update bar): every admin page asks
+  `GET /admin/waiting` on the Today card's timing (the menu's
+  `data-refresh-ms`, paused while the tab is hidden, the idle clock not
+  restarted) for the menu's badges and a marker per list (a fingerprint
+  of the ids on Reports, Appeals, Approvals — and approvals on or off).
+  The badges follow at once; a list whose marker differs from the one its
+  page was drawn with shows "This list has changed." and Refresh (the list
+  as it is now, without the last action's note). Never reloaded by
+  itself. The page reads its marker before its list (round 66): an item
+  arriving in between brings the bar on the next ask, never lost. Stale
+  actions are guarded by the server, not the bar: Dismiss decides only up
+  to the newest report shown (`upto`), Lift ban only the ban shown
+  (`ban_at`), and Ban from a form drawn without "In a ride now" is sent
+  back, now warning, if a ride started since (`ride`, round 66).
 - **os_mon, system memory only** (`config :os_mon, memsup_system_only:
   true`): by default its memsup walks every process each minute for the
   biggest — one per connected person here — whether or not anyone looks
@@ -3033,7 +3088,8 @@ standard (the owner's rule: no wheels reinvented):
   leaves /admin and everything under it alone (sw.js — it saved the panel
   and the error log past "Sign out of admin": review round 3).
 - **Languages:** all 50, the same pipeline (server text via `I18n.t`); the
-  glossary has `admin` and `currency` (app-only terms: `appOnly`).
+  glossary has `admin` and `currency` (`currency` app-only — `appOnly`;
+  `admin` on the privacy page since batch 2).
 - Tests: AdminTest (the link: once, hash only, 15 min, replaced, made-up,
   one winner of eight), AdminWebTest (who gets in; 15 min / 8 h; another
   account; no longer admin; a real encoded form with its token; one
@@ -3044,6 +3100,185 @@ standard (the owner's rule: no wheels reinvented):
 - Next (owner's order): driver approvals and bans/appeals (sensitive
   actions: Phoenix's "sudo mode" — signed in within 10 minutes), then
   the app's name, logo and link preview, then the installer wizard.
+
+## Admin batch 2 (owner 2026-12-11, BUILT)
+
+The owner's eight parts (the sections below: Menu and Admins, Bans and
+appeals, Approvals, Reports, Today and Activity, Community links, Look and
+Legal), one batch ("your call, go until all this is done"), committed part
+by part. All numbers in Hoodride.Limits; all text in the 50 languages;
+journeys adminadmins, adminban, adminapprove (+ adminapprove2), adminreport, adminlinks,
+adminlook (Today and Activity: page tests).
+
+- **Menu** (HoodrideWeb.AdminPage `@places`): Home · People (+ Approvals)
+  · Reports (+ Appeals) · Admins (+ Activity), each with a badge of what
+  waits. A rail on wide screens, a bar on phones.
+- **Admins** (Hoodride.Admin): the list; Remove needs "sudo mode"
+  (Phoenix's pattern: signed in with Google within `admin_sudo_ms`,
+  else confirm again — `:admin_return` brings you back, restricted by
+  `AdminAuth.return_to/1`); never the last admin from the panel. The
+  emergency way: `hoodride-admin-remove` on the server (same eval-VM
+  recipe as `hoodride-admin-link`), which may remove the last. It names
+  each admin by a code made from their sign-in identity
+  (`Release.admin_code/1`), never a place in the list: the list can
+  change between reading it and removing (review round 1).
+- **Bans and appeals** (Hoodride.Moderation): on the user row
+  (`banned_at`, `ban_reason`, `banned_by`) — the DSA Art. 17 statement of
+  reasons, shown to the person. Banning: `SessionTokens.sign_out_with/2`
+  (every sign-in revoked in the ban's own transaction), then
+  `AccountDeletion.shut_down_signed_out/1` (sockets closed — a ride ends), their
+  conversations deleted. Sign-in tokens live in memory, so the next
+  sign-in hits the database, and the session gets a `:banned` mark;
+  HoodrideWeb.BannedGate lets that session reach only the banned screen's
+  endpoints (state, appeal, sign out, delete account, its own photo).
+  Deleting a banned account leaves HMAC-SHA256("provider:id") in `bans` —
+  a keyed hash under a key from `secret_key_base` (owner, 2026-12-12;
+  ENISA's pseudonymization guidance: without the key nobody can match the
+  row — kept with no end date — to a person; the activity log below still
+  names the account for its year; lose or change SECRET_KEY_BASE and old
+  bans stop matching) — with
+  the ban's time and reason and `appeal_kept_at` (its appeal turned
+  down), checked in Accounts.create — and the admins' activity log keeps
+  its entry ("provider:id" and the reason) for `admin_log_keep_ms`, a
+  year; nothing else kept; the privacy page says so. One appeal per ban — across an account deleted and made again
+  too (`appeal_kept_at`); deleted `appeal_keep_ms` after the decision; a
+  ban lifted from People decides its waiting appeal; an old appeal's
+  button never lifts a newer ban (`ban_at` must match). The ban and the
+  deletion of its sign-ins are ONE transaction (a session's banned mark
+  comes only at sign-in; the mark is read again after the token is made,
+  so a ban racing a sign-in still marks it). Admins can't be banned.
+  The banned/waiting screen (app.js showBanned/showWaiting): while a
+  delete, a sign-out or an appeal is being sent, its other actions are
+  locked — the HTML `inert` attribute plus `.gate-locked` (gateLock), the
+  standard (WHATWG inert; web.dev "disable the whole UI while a form is
+  submitting"); unlocked on a failure once its reason is read, a success
+  leaves the screen. Flags (`bannedLeaving`, `bannedSignedOut`) stay as a
+  second guard; background checks never reload over a request under way,
+  "signed out" said, or a form being typed in (review rounds 24–30).
+  Every reload a server's answer calls for elsewhere (signed out, banned,
+  waiting for approval: Drive's look, Apply, the background refresh) goes
+  through one function, `answerReload` — by refusedReload's rules: a tab
+  stepped aside reloads nothing; a delete under way holds it for its own
+  answer (round 31).
+- **Approvals** (Hoodride.Approvals): Off / Drivers only / Everyone, a
+  setting with an epoch so `socket_token` re-checks only after a change
+  (`:approval_ok`). Drivers only: `Accounts.ready_to_drive?` says
+  `:not_approved`; the app's drive sheet applies. Everyone: the session's
+  `:approval_pending` mark and a waiting screen polling (jittered) until
+  decided. Turning it on stops the unapproved — never mid-ride; a ride's
+  end checks its two people again (`Approvals.after_ride/2`), and turning
+  someone down stops them at once. The connection pass carries the epoch
+  (`a`): with Everyone on, a pass from before a change connects no more
+  (`:stale` — refused, not counted), so a stopped person can't reconnect
+  on the day-long pass they held; someone unapproved mid-ride gets a
+  ride pass (`r`) that connects only while the ride lasts. Admins never
+  need it.
+- **Reports** (Hoodride.Reports): from a card or a chat; reasons a fixed
+  list, optional details; a partial unique index keeps one OPEN report per
+  reporter and person; `reports_per_day` (Throttle.take_report); "Also
+  block" reuses the block action. Admins see the reporter's name; the
+  reported person never does — unless they're an admin: admins see and
+  dismiss every report, ones about themselves included (owner,
+  2026-12-12). Each report notes whether each side was riding or driving
+  when it was sent (`reporter_role`, `target_role` — Reports.role: in a
+  ride, its roles — unknown, never guessed, when the ride can't answer;
+  else a car on the map drives, anyone else rides): "Cy (rider) reported
+  Bo (driver)"; a role unknown: the reporter's name alone. An admin can
+  turn an account's reporting off from People and on again
+  (`users.reports_off_at`, recorded; the EU DSA's article 23 — suspending
+  the notices of someone who often sends unfounded ones): its next report
+  is refused as "reports_off" — said to it as such — while "Also block"
+  is still done; reports it already sent stay for an admin. The app says
+  so on tap: /api/state's `reports_off`, read from memory (the
+  `:reports_off` set — /api/state's budget is one query for everyone it
+  names): filled from the database at the first look after a start, set
+  from the database after each switch, both under one lock (cache-aside's
+  stale fill — Facebook's memcache, NSDI 2013); the database busy then:
+  "not off" for now, read again next time — a report itself is always
+  checked in the database. Each switch is pushed to the account's own
+  channel ("reports_off" %{off}) so an open app knows at once — the
+  database busy at that moment: the committed value pushed all the same. Dealt with (dismissed, or the person banned) → deleted `report_keep_ms` later.
+- **Today** (Hoodride.Stats): counts only — drivers online, ride requests
+  waiting, rides today and in 7 days (`ride_counts`, one row a day,
+  counted at Rides.start_ride); the day is UTC's ("Today (UTC)" — the
+  wizard's site time zone later). Accounts in constant time: `row_counts`,
+  one row kept by two triggers on `users` (+1 insert, −1 delete, in the
+  change's own transaction — sqlite-utils' enable_counts pattern; seeded
+  by its migration, which runs at deploy); `recursive_triggers` on for
+  every connection (config.exs custom_pragmas) so an INSERT OR REPLACE's
+  delete counts too. The card refreshes itself from GET /admin/stats every
+  `admin_stats_refresh_ms` (60 s ±20%), only while its tab is seen, at once
+  when seen again (admin.js; Shopify's reports refresh every 60 s); a
+  failed or signed-out answer leaves the numbers as they were.
+- **The shared link's picture** (PageController.preview/0; owner,
+  2026-12-12): the admin's own preview (1200×630, X's large card); else
+  Hood Ride's banner (og.png) only while the app keeps its own name and has
+  no logo; else the 512 px app icon — the admin's logo, or the car alone
+  (icon-plain-*: the app's icons letter "HOOD RIDE" under the car) —
+  512×512, X's "summary" card (square; Discourse falls back to its icon the
+  same way). A preview whose file is gone counts as none (BrandFiles.preview).
+  A renamed app without a logo gets the car-alone icons on the home screen
+  too.
+- **Look previews**: the logo and link picture in use beside their pickers
+  (Shopify, WordPress Site Icon), and "Roughly how a shared link looks" —
+  one generic card (the picture shared — 1.91:1, or square when it's the
+  app icon — site address, name, line), following
+  the name and line as typed (X dropped its own preview as inaccurate, so
+  no per-network mockups); a note that apps keep old previews (Facebook
+  days, X up to a week) with Facebook's Sharing Debugger.
+- **Activity** (Admin.record!/4 — OWASP's Logging Cheat Sheet; an admin
+  added by a one-time link too: "Made admin", by "Server" — the owner's
+  grant — in the claim's own transaction, rounds 47/48): when, by
+  whom, what, to whom (`provider:id`), a note. Deleted
+  `admin_log_keep_ms` (a year) after — it names accounts (GDPR storage
+  limitation; the privacy page says so).
+- **Community links** (Hoodride.Links): 10 networks, each with its own
+  host allowlist (https only; Website any host); a JSON setting; until
+  saved, `config :community_links` (Hood Ride's Discord). Icons
+  `social-*.svg`: Simple Icons (CC0) and Fluent's globe (MIT),
+  `social-icons.LICENSE.txt`.
+- **Look** (Hoodride.Brand, BrandFiles): the name fills `{brand}` in
+  every text (1071 catalog entries renamed; i18n.js fills `{brand}` from
+  the `hoodride-brand` meta and `{site}` from the address; the server
+  fills English), the page's `__HOODRIDE_BRAND__`-style marks, the
+  manifest (now a route) and the link preview. The color: `/brand.css?c=`
+  sets `--accent` and `--accent-text`; a color under WCAG's 4.5:1 against
+  the cards (#1d1d1f — the app is dark only) is refused. The logo and
+  preview picture are drawn by the admin's browser (canvas: 512/192/180/32
+  and a 1200 × 630 JPEG — the server takes a PNG preview too); the server
+  checks the bytes (PNG IHDR, JPEG SOF) and size, keeps them in
+  `:brand_dir` under their VERSION's own names (icon-192-<12 hex>.png —
+  BrandFiles.stored_name/2), the current and the one before (prune), and
+  serves `/brand/:name?v=`: that version's own file kept a year; any other
+  address the current one, "no-cache"; a file gone (a database restored
+  without the folder) the app's own picture, "no-cache". Each picture's
+  bytes are read from disk once and then served from memory (an ETS table,
+  `BrandController`: an open address, no disk read per request — round
+  45): at most a few files of `Limits.brand_file_bytes` each. Saves and resets
+  one at a time (a :global lock — two admins' prunes deleted each other's
+  files); a reset deletes the files (review rounds 2–3).
+  The car and ✋ markers stay the same on every install.
+- **Legal pages** (Hoodride.Legal): the 102 pages are templates —
+  `{operator}`, `{email}`, `{brand}` and `<!--op-run-->`,
+  `<!--op-servers-->`, `<!--op-country-->` marks. With Hood Ride's own
+  values every left-to-right page is byte-for-byte what it was (on the
+  right-to-left pages — ar, fa, he, ur — the name is isolated: U+2068/
+  U+2069 in `<title>`, `<bdi>` in the body, W3C inline bidi); otherwise the marked
+  sentences become "Run by: {operator} ({country})." and "The servers
+  are in: {country}." in the page's language (country names from CLDR,
+  `priv/countries.json`, made by `assets/countries/make.mjs`). Or the
+  admin's own pages: `/privacy` and `/terms` redirect there.
+- **The server's marks outlive the deploy's minify:** the pages lose
+  their comments at deploy (Mix.Tasks.Hoodride.Minify), but
+  `<!--hoodride-links:N-->` and `<!--op-…-->` are kept — the server fills
+  them in and takes them out at each request (stripped, prod would have
+  had no links and always Hood Ride as the operator; NoCommentsTest).
+- **One name, one function:** the page's scripts share one scope; a
+  second top-level `function reportError` (the report dialog's) silently
+  replaced the crash reporter — AppNamesTest refuses a name declared twice.
+- **Privacy page:** a "Reports, bans and approvals" section
+  (`#moderation`), the admins' row in "Who sees what", and five rows in
+  "How long we keep it" — all 51 pages, effective 2026-12-11.
 
 ## Chat list
 
@@ -3773,7 +4008,10 @@ here say the rest.
   there is signed out, with no read (a sign-out bites at once). The cookie
   and the connection pass both name the account, so the read is that
   account's (`lookup_as`, `lookup_hash_as`). The database unable to answer
-  for someone not in memory: "try again" (503, `retry-after: 2`; the app
+  for someone not in memory: "try again" (503, `retry-after` 2 or 3 s at
+  random — never every phone on one beat; the same on the admin batch's
+  "busy" answers: the panel's busy pages, BannedGate, the uploads, the
+  approval and ban reads — round 43; the app
   retries) — NEVER "signed out" (the sign-in screen); a refused connection
   isn't counted against the address. Start-up loads only the people
   around at the last polite stop (`Hoodride.WarmStart`; no one after a
@@ -3781,7 +4019,11 @@ here say the rest.
   person's — 2026-11-19), and so does `Hoodride.TokenPrune` once a day
   (owner, 2026-12-06 — the privacy page promises "expired records are
   deleted within a day"; before, someone who never came back kept a
-  useless row until the next deploy). Its own process, never the Sweeper
+  useless row until the next deploy). Its first pass comes 5 minutes
+  after start, then daily (`Limits.token_prune_first_ms` — admin batch 2:
+  the pass also deletes old appeals, reports and admin-log lines, which
+  start-up doesn't, and a server restarted at every deploy never reached
+  a day's wait). Its own process, never the Sweeper
   (which stays memory-only and must never wait on the database); a refusal
   is tried again an hour later; a jumped clock skips a pass. The delete
   finds expired rows through an index on each date (SQLite's MULTI-INDEX
@@ -4206,7 +4448,10 @@ here say the rest.
 ### Phones and tablets only (2026-11-14)
 - A desktop gets "Hood Ride works on your phone" and a QR code
   (`qr-hoodride.svg`, made once with eqrcode — not shipped — as one path, no
-  inline style: the site's CSP) instead of the sign-in; the app never starts
+  inline style: the site's CSP) instead of the sign-in. The code is a fixed
+  picture of `https://hoodride.app`, so it's shown only there
+  (`Brand.qr_host/0`, `PageController.qr_shown?/1` — round 40): any other
+  install's desktop gets only the "or go to {address}" line. The app never starts
   there — no map, no `/api/state`, no connection. The privacy policy and
   Terms open on any device (Google's review reads them), and the screen
   keeps what Hood Ride is (Google's home-page rule).
@@ -4230,9 +4475,10 @@ here say the rest.
   :any_device` (dev, test — never production or the load test, which
   runs production's settings; DeviceGateTest).
 - Tests: device.test.mjs (real user agents with their touch values; 7
-  breaks), DeviceGateTest, journey `desktopqr` (Windows → QR and no
-  request at all, privacy and Terms open; iPhone and an iPad-as-Mac → the
-  app; a real Mac → QR).
+  breaks), DeviceGateTest, BrandPageTest (the QR at hoodride.app only),
+  journey `desktopqr` (Windows → the phone screen and no request at all —
+  at localhost no QR, the address line; privacy and Terms open; iPhone and
+  an iPad-as-Mac → the app; a real Mac → the phone screen).
 
 ## Translations: one word per term (glossary, 2026-12-09, owner)
 

@@ -11,28 +11,48 @@
   else root.HoodTurnstile = factory();
 })(typeof self !== "undefined" ? self : this, function () {
   const SCRIPT = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
-  // the check's own wait at most (then: couldn't check — the person is told)
+  // the check's own wait at most (then: couldn't check — the person is
+  // told); Cloudflare's script gets the same, before it (start)
   const WAIT_MS = 30000;
 
   // Cloudflare's script, once — fetched when the sign-in screen shows
   // (preload), so a tap doesn't wait for it (owner, 2026-11-14: sign-in got
   // slower). A failed fetch is tried again on the tap.
   let loading = null;
+  let loadingScript = null;
   function load(doc, win) {
     if (win.turnstile) return Promise.resolve(win.turnstile);
     if (loading) return loading;
-    loading = new Promise((ok, fail) => {
+    // (a given-up load — abandonLoad — answering late: ignored, and never
+    // the undoing of the newer one in flight: round 48. A removed script
+    // still runs once fetched — the HTML spec — Cloudflare's then only warns)
+    const mine = new Promise((ok, fail) => {
       const s = doc.createElement("script");
+      loadingScript = s;
       s.src = SCRIPT;
       s.async = true;
-      s.onload = () => (win.turnstile ? ok(win.turnstile) : fail(new Error("no turnstile")));
-      s.onerror = () => fail(new Error("blocked"));
+      s.onload = () => (s.abandoned ? null : win.turnstile ? ok(win.turnstile) : fail(new Error("no turnstile")));
+      s.onerror = () => (s.abandoned ? null : fail(new Error("blocked")));
       doc.head.appendChild(s);
     }).catch((e) => {
-      loading = null;
+      if (loading === mine) loading = null;
       throw e;
     });
-    return loading;
+    loading = mine;
+    return mine;
+  }
+
+  // a load given up (start: no answer within WAIT_MS — a stalled proxy, no
+  // error ever fired): forgotten, its <script> taken out, so the next tap
+  // fetches afresh — the dead one was handed to every tap (round 47)
+  function abandonLoad() {
+    loading = null;
+    const s = loadingScript;
+    loadingScript = null;
+    if (s) {
+      s.abandoned = true;
+      if (s.parentNode) s.parentNode.removeChild(s);
+    }
   }
 
   // ahead of the tap, quietly: a blocker is only said on the tap. Only once
@@ -101,13 +121,14 @@
     return me;
   }
 
-  // the pass for this tap: the ready one, or the next one (at most WAIT_MS)
+  // the pass for this tap: the ready one, or the next one (at most WAIT_MS —
+  // after the script's own wait, if it was still loading: start)
   function take(me, setTimer) {
     const use = () => {
-      const t = me.token;
+      const tok = me.token;
       me.token = null;
       me.state = "used";
-      return t;
+      return tok;
     };
     if (me.state === "ready") return Promise.resolve(use());
     if (me.state === "error" || me.state === "used") {
@@ -141,16 +162,43 @@
       .then((turnstile) => (turnstile && siteKey ? (warmWith({ turnstile, siteKey, container, lang }), turnstile) : null))
       .catch(() => null);
 
-  // → { url } where to go, or { error: "blocked" | "failed" }
+  // → { url } where to go, or { error: "blocked" | "failed" } — "blocked":
+  // Cloudflare's script couldn't load; "failed": anything after that
   async function start(provider, { siteKey, getTurnstile, container, lang, post, setTimer = setTimeout }) {
     const fallback = `/auth/${provider === "facebook" ? "facebook" : "google"}`;
     if (!siteKey) return { url: fallback };
-    let token;
+    let turnstile, token;
     try {
-      token = await take(warmWith({ turnstile: await getTurnstile(), siteKey, container, lang }), setTimer);
+      // (Cloudflare's script given the check's own wait: one that never
+      // finished loading — a stalled proxy — held the tap for good: round 46.
+      // Given up, forgotten: the next tap fetches it again — round 47. A tap
+      // waits at most WAIT_MS for the script, then WAIT_MS for the check)
+      turnstile = await new Promise((ok, fail) => {
+        let done = false;
+        setTimer(() => {
+          if (done) return;
+          done = true;
+          abandonLoad();
+          fail(new Error("load"));
+        }, WAIT_MS);
+        Promise.resolve()
+          .then(getTurnstile)
+          .then(
+            (ts) => ((done = true), ok(ts)),
+            (e) => ((done = true), fail(e))
+          );
+      });
     } catch (_) {
-      // the check couldn't run here (a blocker, a privacy setting) — said so
+      // Cloudflare's script couldn't load here (a blocker, a privacy
+      // setting, no answer) — that much is known, and said so
       return { error: "blocked" };
+    }
+    try {
+      token = await take(warmWith({ turnstile, siteKey, container, lang }), setTimer);
+    } catch (_) {
+      // the check ran but didn't pass, or timed out: "didn't work" — never a
+      // cause nobody knows (owner, 2026-12-12: facts, not reasons)
+      return { error: "failed" };
     }
     try {
       const r = await post({ provider, token });
@@ -159,5 +207,5 @@
     return { error: "failed" };
   }
 
-  return { start, warm, load, preload, SCRIPT };
+  return { start, warm, load, preload, SCRIPT, WAIT_MS };
 });

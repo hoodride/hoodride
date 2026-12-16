@@ -63,6 +63,11 @@ config :esbuild,
 # Phoenix logs every socket connect WITH its params at :info, prod's level);
 # chat text. Phoenix logs every channel message with its params at :debug —
 # on in dev, and one level change away in prod.
+# Every connection: delete triggers fire for rows an INSERT OR REPLACE
+# removes too — the account counter's triggers (row_counts) stay exact
+# whatever writes a row (sqlite.org/lang_conflict.html: off by default).
+config :hoodride, Hoodride.Repo, custom_pragmas: [recursive_triggers: true]
+
 config :phoenix, :filter_parameters, [
   "password",
   "secret",
@@ -77,7 +82,14 @@ config :phoenix, :filter_parameters, [
   # N3 review, 2026-12-05)
   "spot",
   # the amount a request offers (round Q3 review, 2026-12-05)
-  "amount"
+  "amount",
+  # moderation's free text — a report's details, an appeal, a ban's or a
+  # turn-down's reason — and the admin's People search (a name): admin
+  # batch 2, review round 22
+  "details",
+  "message",
+  "reason",
+  "q"
 ]
 
 # The rate budgets (requests, photos, chats, live-connection handshakes,
@@ -101,6 +113,11 @@ config :hoodride, :warm_start, path: :next_to_database, max_age_ms: 600_000, max
 # half the server work of off at 4,000 people; longer windows saved no more
 # CPU but cost memory and delay.
 config :hoodride, :map_batch_ms, 500
+
+# the community links shown before the admin sets any (Hoodride.Links —
+# admin batch 2): Hood Ride's own Discord, as before. An install of its own
+# changes or clears them in its admin panel.
+config :hoodride, :community_links, [{"discord", "https://discord.gg/ehce7eGQFt"}]
 
 # Database changes the version before can't run on fail the precommit
 # (mix excellent_migrations.check_safety — owner, 2026-11-11): a deploy that

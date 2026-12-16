@@ -528,6 +528,10 @@ defmodule Hoodride.SessionTokens do
             new_raw = successor(raw, salt)
             h = hash(new_raw)
             dropped = over_cap(user_id, 1, [old])
+            # (tests: a pause here, checked but not written — the moment a
+            # ban's sign-out must not slip into: review round 2)
+            if hook = Application.get_env(:hoodride, :session_tokens_hook),
+              do: hook.(:rotate_checked)
 
             Repo.transaction(fn ->
               delete_rows!(dropped)
@@ -596,6 +600,28 @@ defmodule Hoodride.SessionTokens do
     end)
   rescue
     e -> if Hoodride.Repo.down?(e), do: {:error, :failed}, else: reraise(e, __STACKTRACE__)
+  end
+
+  @doc """
+  `fun` (a database step — a ban's, Hoodride.Moderation) and the deletion
+  of every sign-in of `user_id`, in ONE transaction under the account's
+  lock — a renewal or sign-in under way can't write a token in between
+  (review round 2) — then memory. → `{:ok, fun's result}`; the database
+  refusing raises (nothing changed).
+  """
+  def sign_out_with(user_id, fun) do
+    locked(user_id, fn ->
+      {:ok, result} =
+        Repo.transaction(fn ->
+          result = fun.()
+          from(t in "user_tokens", where: t.user_id == ^user_id) |> Repo.delete_all()
+          result
+        end)
+
+      forget_now(user_id)
+      :ets.insert(@loaded, new_mark(user_id))
+      {:ok, result}
+    end)
   end
 
   @doc """

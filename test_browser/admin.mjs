@@ -44,16 +44,172 @@ await journey("admin: a one-time link makes an admin; currency, log, the live da
   })()`;
   await ann.desktop(1280, 800);
   let L = await ann.eval(layout);
-  check(L.cards.length === 3 && new Set(L.cards.map((c) => c.top)).size === 1, "desktop: the three cards in one row", L);
+  // (eight cards since Today, approvals, look, links and legal: three fit beside the menu's rail
+  // at 1280)
+  check(L.cards.length === 8 && L.cards.filter((c) => c.top === L.cards[0].top).length >= 3, "desktop: three cards side by side in a row", L);
   check(L.cards.every((c) => c.width >= 300), "desktop: each card at least 300 px", L);
   check(L.out && L.h1 && L.out.left > L.h1.right && L.out.top < L.cards[0].top, "desktop: Sign out of admin at the top, right of the title", L);
   check(!L.sideways, "desktop: nothing sideways", L);
+  // (owner's screenshots, 2026-12-12) a card's content from its top — the
+  // Today numbers were pushed to the bottom, an empty space above them; and
+  // each approvals choice a radio BESIDE its words, one line, from the left
+  const T = await ann.eval(`(() => {
+    const card = document.querySelector(".admin-card");
+    const h2 = card.querySelector("h2").getBoundingClientRect();
+    const stats = card.querySelector(".admin-stats").getBoundingClientRect();
+    const choices = [...document.querySelectorAll(".admin-choice")].map((c) => {
+      const box = c.getBoundingClientRect();
+      const radio = c.querySelector("input").getBoundingClientRect();
+      return { h: Math.round(box.height), radioLeft: Math.round(radio.left - box.left), sameLine: Math.abs((radio.top + radio.bottom) / 2 - (box.top + box.bottom) / 2) < 6 };
+    });
+    // (each card's last part too — it was pushed to the card's bottom: the
+    // Today card's "Updated" line, the Approvals card's choices)
+    const foot = card.querySelector(".admin-stats-foot").getBoundingClientRect();
+    const appr = document.querySelector('form[action="/admin/approval"]').closest(".admin-card");
+    const apprText = appr.querySelector("p").getBoundingClientRect();
+    const firstChoice = appr.querySelector(".admin-choice").getBoundingClientRect();
+    return { gap: Math.round(stats.top - h2.bottom), footGap: Math.round(foot.top - stats.bottom), choicesGap: Math.round(firstChoice.top - apprText.bottom), choices };
+  })()`);
+  check(T.gap < 40 && T.footGap < 40, "desktop: the Today numbers and their 'Updated' line right under the title", T);
+  check(T.choicesGap < 40, "desktop: the approvals choices right under their words", T);
+  check(T.choices.length === 3 && T.choices.every((c) => c.h < 40 && c.radioLeft < 8 && c.sameLine), "desktop: each choice one line, its radio on the left", T);
   await ann.desktop(390, 844);
   L = await ann.eval(layout);
-  check(L.cards.length === 3 && L.cards[0].top < L.cards[1].top && L.cards[1].top < L.cards[2].top && new Set(L.cards.map((c) => c.left)).size === 1, "phone: one column, in order", L);
+  check(L.cards.length === 8 && L.cards.every((c, i) => i === 0 || L.cards[i - 1].top < c.top) && new Set(L.cards.map((c) => c.left)).size === 1, "phone: one column, in order", L);
   check(L.out && L.out.top < L.cards[0].top, "phone: Sign out of admin still at the top", L);
   check(!L.sideways, "phone: nothing sideways", L);
   await ann.normalView();
+
+  // (owner, 2026-12-12; Shopify's reports: every 60 s) the Today card
+  // refreshes itself: Refresh asks now; a failed or signed-out answer keeps
+  // the numbers; the next ask in 60 s ±20%; a hidden tab stops it, seen again
+  // asks at once. (Spies set up first; each check after its call settled)
+  step("Today card: Refresh, failures keep the numbers, every 60 s only while seen");
+  await ann.eval(`(() => {
+    const T = (window.__today = { timers: [], cleared: [], asks: 0, mode: "real", last: null });
+    const st = window.setTimeout, ct = window.clearTimeout, f = window.fetch;
+    window.setTimeout = function (fn, ms) { const id = st.apply(window, arguments); if (ms > 30000) T.timers.push({ id, ms, fn }); return id; };
+    window.clearTimeout = function (id) { T.cleared.push(id); return ct.apply(window, arguments); };
+    window.fetch = function (url) {
+      if (String(url).indexOf("/admin/stats") === -1) return f.apply(window, arguments);
+      T.asks++;
+      let p;
+      if (T.mode === "fail") p = Promise.reject(new TypeError("offline"));
+      else if (T.mode === "500") p = Promise.resolve(new Response("{}", { status: 500 }));
+      // (a connection that never answers: only its signal ends it)
+      else if (T.mode === "hang") { const sig = arguments[1] && arguments[1].signal; p = new Promise((_, no) => sig && sig.addEventListener("abort", () => no(new DOMException("gave up", "AbortError")))); }
+      // (round 38: the answer's head came, its body never — only the
+      // signal ends it, as a real body's read: MDN AbortSignal, WPT)
+      else if (T.mode === "stall") { const sig = arguments[1] && arguments[1].signal; p = Promise.resolve(new Response(new ReadableStream({ start(c) { sig && sig.addEventListener("abort", () => c.error(new DOMException("gave up", "AbortError"))); } }), { status: 200, headers: { "content-type": "application/json" } })); }
+      // (signed out meanwhile: sent elsewhere — its body numbers, so only
+      // the "redirected" rule can keep them off the card)
+      else if (T.mode === "away") { const r = new Response('{"accounts":5,"drivers_online":5,"rides_today":5,"rides_week":5,"requests_waiting":5}', { status: 200, headers: { "content-type": "application/json" } }); Object.defineProperty(r, "redirected", { value: true }); p = Promise.resolve(r); }
+      else p = f.apply(window, arguments);
+      T.last = p.then(() => {}, () => {}).then(() => new Promise((ok) => setTimeout(ok, 0)));
+      return p;
+    };
+    return true;
+  })()`);
+  // (an ask's whole answer handled — shown or not: the next ask only goes
+  // out once it is; so asked again until one goes out, then waited for)
+  await ann.eval(`(window.__settle = async () => {
+    const T = window.__today, a = T.asks, m = T.mode;
+    T.mode = "fail";
+    // (bounded: a Refresh that never sends fails here, said — not the
+    // runner's whole budget: round 44)
+    for (let i = 0; T.asks === a; i++) { if (i > 200) throw new Error("__settle: Refresh sent nothing in 10 s"); document.getElementById("stats-refresh").click(); await new Promise((r) => setTimeout(r, 50)); }
+    await T.last;
+    T.mode = m;
+  }, true)`);
+  // (the page's own timer, set before the spies: replaced — hidden, then
+  // seen: it asks and sets its next under the spies)
+  await ann.eval(`(document.getElementById("stats-updated").textContent = "old", Object.defineProperty(document, "hidden", { configurable: true, get: () => true }), document.dispatchEvent(new Event("visibilitychange")), Object.defineProperty(document, "hidden", { configurable: true, get: () => false }), document.dispatchEvent(new Event("visibilitychange")), true)`);
+  await ann.waitFor(`document.getElementById("stats-updated").textContent !== "old" && window.__today.timers.length > 0`, "the card's own timer under the spies");
+  check(await ann.eval(`!document.getElementById("stats-refresh").hidden && document.getElementById("stats-refresh").getBoundingClientRect().width > 0`), "Refresh shown");
+  // (round 38) "Updated … · Refresh" right under the numbers, on one line —
+  // the button's own link margin pushed the line ~36 px down
+  const foot = await ann.eval(`(() => { const s = document.querySelector(".admin-stats").getBoundingClientRect(), u = document.getElementById("stats-updated").getBoundingClientRect(), r = document.getElementById("stats-refresh").getBoundingClientRect(); return { gap: Math.round(Math.min(u.top, r.top) - s.bottom), oneLine: Math.abs(u.top + u.height / 2 - (r.top + r.height / 2)) < 8 }; })()`);
+  check(foot.gap <= 16 && foot.oneLine, "'Updated' and Refresh: one line, right under the numbers", foot);
+  const num = `document.querySelector('[data-stat="accounts"]').textContent`;
+  const realAccounts = await ann.eval(num);
+  check(/^\d+$/.test(realAccounts), "the Accounts number shown", realAccounts);
+  check(/\d/.test(await ann.eval(`document.getElementById("stats-updated").textContent`)), "'Updated' with a time");
+  for (const mode of ["fail", "500", "away"]) {
+    const asked = await ann.eval(`window.__today.asks`);
+    await ann.eval(`(window.__today.mode = ${JSON.stringify(mode)}, document.querySelector('[data-stat="accounts"]').textContent = "999", document.getElementById("stats-updated").textContent = "old", document.getElementById("stats-refresh").click(), true)`);
+    check((await ann.eval(`window.__today.asks`)) === asked + 1, `${mode}: Refresh asked`);
+    await ann.eval(`window.__settle()`);
+    const after = await ann.eval(`[${num}, document.getElementById("stats-updated").textContent]`);
+    check(after[0] === "999" && after[1] === "old", `${mode}: the numbers and their time kept`, after);
+  }
+  await ann.eval(`(window.__today.mode = "real", document.getElementById("stats-refresh").click(), true)`);
+  // (the answer's body read after the call settles: waited for as shown)
+  await ann.waitFor(`document.getElementById("stats-updated").textContent !== "old"`, "the numbers refreshed");
+  const fresh = await ann.eval(`[${num}, document.getElementById("stats-updated").textContent]`);
+  check(fresh[0] === realAccounts && fresh[1] !== "old" && /\d/.test(fresh[1]), "Refresh: the real numbers, 'Updated' now", fresh);
+  // (round 37) its time says its zone — the card's day is UTC's, the time
+  // the computer's own: never a bare 20:05 under "Today (UTC)"
+  const zone = await ann.eval(`(() => { const t = document.getElementById("stats-updated").textContent; const z = new Intl.DateTimeFormat(document.documentElement.lang, { hour: "numeric", minute: "2-digit", timeZoneName: "short" }).formatToParts(new Date()).find((p) => p.type === "timeZoneName").value; return { t, z, ok: t.includes(z) }; })()`);
+  check(zone.ok, "'Updated' says its time zone", zone);
+  // (round 37) an ask that never answers is given up (a limit, as uploads'):
+  // the card asks again — never stuck with Refresh doing nothing
+  const beforeHang = await ann.eval(`window.__today.asks`);
+  // (the limit shortened for the hung and stalled asks only — put back for
+  // the real ones: a real answer slower than 500 ms under load was given up
+  // and the step failed for nothing: round 40)
+  const waitMs = await ann.eval(`document.getElementById("today-card").getAttribute("data-wait-ms")`);
+  const shortWait = (on) => ann.eval(`(document.getElementById("today-card").setAttribute("data-wait-ms", ${JSON.stringify(on ? "500" : null)} || ${JSON.stringify(waitMs)}), true)`);
+  await ann.eval(`(document.getElementById("today-card").setAttribute("data-wait-ms", "500"), window.__today.mode = "hang", document.querySelector('[data-stat="accounts"]').textContent = "999", document.getElementById("stats-updated").textContent = "old", document.getElementById("stats-refresh").click(), document.getElementById("stats-refresh").click(), true)`);
+  check((await ann.eval(`window.__today.asks`)) === beforeHang + 1, "one ask at a time: a second tap while asking sends nothing");
+  await ann.eval(`window.__today.last`);
+  check((await ann.eval(num)) === "999", "a hung ask given up: the numbers kept");
+  await shortWait(false);
+  await ann.eval(`(window.__today.mode = "real", document.getElementById("stats-refresh").click(), true)`);
+  await ann.waitFor(`document.getElementById("stats-updated").textContent !== "old"`, "Refresh works again after a hung ask");
+  check((await ann.eval(num)) === realAccounts, "…the real numbers");
+  // (round 38) an answer whose body stalls after its head: given up too —
+  // the limit covers the body's read, not only the head's
+  const beforeStall = await ann.eval(`window.__today.asks`);
+  await shortWait(true);
+  await ann.eval(`(window.__today.mode = "stall", document.querySelector('[data-stat="accounts"]').textContent = "999", document.getElementById("stats-updated").textContent = "old", document.getElementById("stats-refresh").click(), true)`);
+  check((await ann.eval(`window.__today.asks`)) === beforeStall + 1, "stalled body: asked");
+  // (the stalled ask keeps its short limit, read as it went out; the
+  // retries below are real asks, at the page's own)
+  await shortWait(false);
+  await ann.eval(`(window.__today.mode = "real", true)`);
+  await ann.waitFor(`(document.getElementById("stats-refresh").click(), document.getElementById("stats-updated").textContent !== "old")`, "Refresh works again after a body that stalled", 5000);
+  check((await ann.eval(num)) === realAccounts, "…the real numbers");
+  const next = await ann.eval(`window.__today.timers[window.__today.timers.length - 1]`);
+  // (the page's numbers — Limits.admin_stats_refresh_ms and its spread)
+  const [every, spread] = await ann.eval(`["data-refresh-ms", "data-spread"].map((a) => Number(document.getElementById("today-card").getAttribute(a)))`);
+  // (the numbers themselves: Limits' — AdminPolishTest checks the page
+  // carries them; here, that they're there and sane)
+  check(every >= 10000 && spread > 0 && spread < 1, "the page's refresh and spread", { every, spread });
+  check(next && next.ms >= every * (1 - spread) && next.ms <= every * (1 + spread), "the next ask in 60 s ±20%", next);
+  // (its time come: it asks — the timer itself, run now. Round 42: the
+  // wait above clicked Refresh at each look, its last ask maybe still out —
+  // one at a time, the timer's ask was rightly skipped: settled first)
+  await ann.eval(`window.__settle()`);
+  // (round 43: the timer run is the one set last — settling set a new one —
+  // and "sets the next" means one after IT; its ask finished before the
+  // tab is hidden and seen again, so "asked at once" isn't skipped)
+  const fired = await ann.eval(`window.__today.timers[window.__today.timers.length - 1]`);
+  const beforeTick = await ann.eval(`window.__today.asks`);
+  await ann.eval(`(window.__today.timers[window.__today.timers.length - 1].fn(), true)`);
+  check((await ann.eval(`window.__today.asks`)) === beforeTick + 1, "its time come: it asks");
+  await ann.eval(`window.__today.last`);
+  await ann.waitFor(`window.__today.timers[window.__today.timers.length - 1].id !== ${fired.id}`, "…and sets the next");
+  const next2 = await ann.eval(`window.__today.timers[window.__today.timers.length - 1]`);
+  const asksBefore = await ann.eval(`window.__today.asks`);
+  await ann.eval(`(Object.defineProperty(document, "hidden", { configurable: true, get: () => true }), document.dispatchEvent(new Event("visibilitychange")), true)`);
+  check(await ann.eval(`window.__today.cleared.includes(${next2.id}) && window.__today.asks === ${asksBefore}`), "hidden: the timer stopped, nothing asked");
+  await ann.eval(`(Object.defineProperty(document, "hidden", { configurable: true, get: () => false }), document.dispatchEvent(new Event("visibilitychange")), true)`);
+  check(await ann.eval(`window.__today.asks === ${asksBefore + 1}`), "seen again: asked at once");
+  await ann.waitFor(`window.__today.timers.length > 0 && window.__today.timers[window.__today.timers.length - 1].id !== ${next2.id}`, "the next ask set again");
+  const again = await ann.eval(`window.__today.timers[window.__today.timers.length - 1]`);
+  check(again.id !== next2.id && again.ms >= every * (1 - spread) && again.ms <= every * (1 + spread), "…and the next ask set again", again);
+  // (the page reloaded: every spy and the hidden override gone)
+  await ann.goto(`${BASE}/admin`);
 
   step("the link again: used — nobody else made admin with it");
   const bob = await browser.person("BT-AdminBob");

@@ -50,4 +50,21 @@ await journey("blocklist: Blocked people in pages; at the limit, 'unblock someon
   check(!(await ann.eval(`document.getElementById("block-list-open").classList.contains("hidden")`)), "with 'Blocked people' right there");
   await ann.click("block-list-open");
   await ann.waitFor(`!document.getElementById("blocked-sheet").classList.contains("hidden") && document.querySelectorAll("#blocked-list .blocked-row").length >= ${PAGE}`, "the list opened");
+
+  // (round 13) the same refusal through a report's "Also block": the banner
+  // says the server's reason — never "try again"
+  step("at the limit, a report with Also block: reported, and the banner says 'unblock someone first'");
+  await ann.eval(`(document.getElementById("blocked-sheet").classList.add("hidden"), document.getElementById("block-sheet").classList.add("hidden"), blockAsk = null, true)`);
+  await ann.eval(`(openMarkerCard(realPeersById.get(${bobId}), "driver"), true)`);
+  await ann.waitFor(`!document.getElementById("peer-report").classList.contains("hidden")`, "Report on his card");
+  await ann.click("peer-report");
+  await ann.waitFor(`!document.getElementById("report-sheet").classList.contains("hidden") && document.getElementById("report-also-block").checked`, "the report sheet, Also block ticked");
+  await ann.eval(`(document.querySelector('input[name="report-reason"][value="scam"]').checked = true, true)`);
+  await ann.click("report-send");
+  await ann.waitFor(`document.getElementById("report-sheet").classList.contains("hidden")`, "reported", 10000);
+  await ann.waitFor(`document.getElementById("banner").textContent.length > 0`, "a banner", 10000);
+  check(
+    (await ann.eval(`document.getElementById("banner").textContent`)).startsWith("You've blocked the most people you can"),
+    "the banner gives the server's reason"
+  );
 });

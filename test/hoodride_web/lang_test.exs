@@ -254,7 +254,14 @@ defmodule HoodrideWeb.LangTest do
 
       for f <- files do
         assert String.starts_with?(f, "/"), "#{f}: from the root"
-        if f != "/", do: assert(f =~ ~r/\?vsn=\w+$/, "#{f}: versioned")
+        # (brand.css: versioned by the color it sets — a new color, a new
+        # address: PageController.brand_css, admin batch 2)
+        if f != "/",
+          do:
+            assert(
+              f =~ ~r/\?vsn=\w+$/ or f =~ ~r|^/brand\.css\?c=[0-9a-f]{6}$|,
+              "#{f}: versioned"
+            )
       end
     end
 
@@ -460,7 +467,7 @@ defmodule HoodrideWeb.LangTest do
 
         assert row =~ "<summary>#{I18n.t(lang, "Language")}: #{I18n.name(lang)}</summary>"
         # right under the back link
-        assert html =~ ~r{<a class="back" href="[^"]*">[^<]*</a>\n  <details class="lang-row">}
+        assert html =~ ~r{<a class="back" href="[^"]*">.*?</a>\n  <details class="lang-row">}
       end
     end
   end

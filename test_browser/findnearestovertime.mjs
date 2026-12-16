@@ -116,6 +116,10 @@ await journey("findnearestovertime: the found car gone (not a blip, not under a 
   await p.waitFor(`document.getElementById("btn-ride-action").textContent === "Request ride"`, "Request ride");
   await p.click("btn-ride-action");
   await p.waitFor(`!!state.ride`, "requested");
+  // (the request form fades out 0.2 s, its backdrop taking taps meanwhile
+  // — the sheets' rule, styles.css .closing: the locate tap below came
+  // inside it and landed on the backdrop)
+  await p.waitFor(`!document.querySelector(".closing")`, "the request form faded out");
   await p.eval(`(closeChat(), true)`);
   // (in a ride you look for nobody: the locate button centres on you, close
   // up, as before — no search)

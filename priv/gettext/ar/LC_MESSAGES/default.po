@@ -29,6 +29,18 @@ msgstr "جارٍ قبول توصيلة {name}…"
 msgid "Accepting…"
 msgstr "جارٍ القبول…"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Accounts"
+msgstr "الحسابات"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Accounts that would need approval now: {n}"
+msgstr "حسابات ستحتاج إلى موافقة الآن: {n}"
+
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex
+msgid "Activity"
+msgstr "النشاط"
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Add"
 msgstr "إضافة"
@@ -69,13 +81,37 @@ msgstr "العنوان (اختياري)"
 msgid "Address: too long — at most {n}"
 msgstr "العنوان: طويل جدًا — بحد أقصى {n}"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/admin_page.ex
 msgid "Admin"
 msgstr "المشرف"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Admin since {date}"
+msgstr "مشرف منذ {date}"
+
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex
+msgid "Admins"
+msgstr "المشرفون"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Admins can't be banned — remove them as admin first."
+msgstr "لا يمكن تعليق حساب مشرف — أزِله من المشرفين أولًا."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Allow reports again"
+msgstr "السماح بالبلاغات مجددًا"
 
 #: priv/static/app.js
 msgid "Already added"
 msgstr "مضافة بالفعل"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Already banned — their ban stays as it is."
+msgstr "معلق بالفعل — يبقى تعليقه كما هو."
+
+#: priv/static/app.js
+msgid "Also block {name}"
+msgstr "حظر {name} أيضًا"
 
 #: priv/static/index.html
 msgid "Amount (optional)"
@@ -94,12 +130,80 @@ msgid "Amounts in ride requests and Trips are shown in it."
 msgstr "تظهر المبالغ في طلبات التوصيل وفي الرحلات بهذه العملة."
 
 #: priv/static/app.js
+msgid "An admin sees your name and photo, and approves or turns it down."
+msgstr "يرى المشرف اسمك وصورتك، ثم يوافق أو يرفض."
+
+#: priv/static/app.js
+msgid "An admin will look at your account. This screen updates by itself."
+msgstr "سيراجع أحد المشرفين حسابك. تتحدّث هذه الشاشة تلقائيًا."
+
+#: priv/static/index.html
+msgid "Appeal"
+msgstr "قدّم اعتراضًا"
+
+#: priv/static/app.js
+msgid "Appeal sent — waiting for review."
+msgstr "أُرسل الاعتراض — بانتظار المراجعة."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Appeal: ban kept"
+msgstr "اعتراض: التعليق مستمر"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Appeal: ban lifted"
+msgstr "اعتراض: رُفع التعليق"
+
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Appeals"
+msgstr "الاعتراضات"
+
+#: priv/static/index.html
+msgid "Apply to be a driver"
+msgstr "تقدّم لتصبح سائقًا"
+
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Approvals"
+msgstr "الموافقات"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Approvals are off — turn them on at Home."
+msgstr "الموافقات متوقفة — شغّلها من الرئيسية."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Approvals set"
+msgstr "تغيّر إعداد الموافقات"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Approve"
+msgstr "وافق"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Approved"
+msgstr "تمت الموافقة"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Approved."
+msgstr "تمت الموافقة."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Apps keep old previews for a while: Facebook for days, X up to a week. Links shared before a change keep the old one."
+msgstr "تحتفظ التطبيقات بالمعاينات القديمة لبعض الوقت: Facebook لأيام، وX حتى أسبوع. الروابط التي شوركت قبل التغيير تبقى بالمعاينة القديمة."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Ask Facebook to look again"
+msgstr "اطلب من Facebook إعادة القراءة"
+
+#: priv/static/app.js
 msgid "Ask {name} for a ride"
 msgstr "اطلب من {name} توصيلة"
 
 #: priv/static/app.js
 msgid "Asked the first time you navigate"
 msgstr "يُطلب منك ذلك في أول مرة تستخدم فيها التنقّل"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Asked {date}"
+msgstr "طلب في {date}"
 
 #: priv/static/app.js
 msgid "At least {min} characters"
@@ -109,9 +213,41 @@ msgstr "{min} أحرف على الأقل"
 msgid "Back"
 msgstr "رجوع"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Back to the default"
+msgstr "العودة إلى الافتراضي"
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Back to the request"
 msgstr "العودة إلى الطلب"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Ban"
+msgstr "علق الحساب"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Ban kept."
+msgstr "التعليق مستمر."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Ban lifted"
+msgstr "رُفع التعليق"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Ban lifted."
+msgstr "رُفع التعليق."
+
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Banned"
+msgstr "معلق"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Banned {date}"
+msgstr "معلق منذ {date}"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Banned."
+msgstr "تم التعليق."
 
 #: priv/static/index.html
 msgid "Before you start"
@@ -178,16 +314,20 @@ msgid "By continuing, you agree to our {terms} and {privacy}."
 msgstr "بالمتابعة، أنت توافق على {terms} و{privacy}."
 
 #: priv/static/app.js
-msgid "Can't reach Hood Ride — retrying…"
-msgstr "تعذّر الوصول إلى Hood Ride. جارٍ إعادة المحاولة…"
+msgid "Can't reach {brand} — retrying…"
+msgstr "تعذّر الوصول إلى {brand}. جارٍ إعادة المحاولة…"
 
 #: priv/static/app.js
-msgid "Can't reach Hood Ride — try again"
-msgstr "تعذّر الوصول إلى Hood Ride. حاول مرة أخرى"
+msgid "Can't reach {brand} — try again"
+msgstr "تعذّر الوصول إلى {brand}. حاول مرة أخرى"
 
 #: priv/static/app.js
 msgid "Can't remove it on this phone"
 msgstr "لا يمكن إزالته من هذا الهاتف"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Can't report"
+msgstr "لا يمكنه الإبلاغ"
 
 #: priv/static/app.js
 msgid "Can't save changes on this phone"
@@ -285,13 +425,25 @@ msgstr "إغلاق"
 msgid "Close settings"
 msgstr "إغلاق الإعدادات"
 
-#: priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/index.html
 msgid "Color"
 msgstr "اللون"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Community links"
+msgstr "روابط المجتمع"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Confirm it's you with Google to open the admin panel."
 msgstr "أكّد هويتك باستخدام Google لفتح لوحة المشرف."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Confirm it's you with Google, then tap Remove again."
+msgstr "أكّد هويتك باستخدام Google، ثم اضغط «إزالة» مرة أخرى."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Confirmed — tap Remove again."
+msgstr "تم التأكيد — اضغط «إزالة» مرة أخرى."
 
 #: priv/static/index.html
 msgid "Connecting…"
@@ -301,11 +453,15 @@ msgstr "جارٍ الاتصال…"
 msgid "Connection problem — retrying"
 msgstr "مشكلة في الاتصال. جارٍ إعادة المحاولة"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Contact email"
+msgstr "بريد التواصل"
+
 #: priv/static/index.html
 msgid "Continue with Facebook"
 msgstr "المتابعة باستخدام Facebook"
 
-#: priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/index.html
 msgid "Continue with Google"
 msgstr "المتابعة باستخدام Google"
 
@@ -353,10 +509,6 @@ msgstr "تعذّر حذف حسابك. تم تسجيل خروجك — سجّل ا
 msgid "Couldn't end the chat — try again"
 msgstr "تعذّر إنهاء الدردشة. حاول مرة أخرى"
 
-#: lib/hoodride_web/controllers/page_controller.ex
-msgid "Couldn't load Hood Ride — check your connection"
-msgstr "تعذّر تحميل Hood Ride. تحقّق من اتصالك"
-
 #: priv/static/app.js
 msgid "Couldn't load messages — try again"
 msgstr "تعذّر تحميل الرسائل. حاول مرة أخرى."
@@ -365,21 +517,29 @@ msgstr "تعذّر تحميل الرسائل. حاول مرة أخرى."
 msgid "Couldn't load older chats — tap to try again"
 msgstr "تعذّر تحميل الدردشات الأقدم. اضغط للمحاولة مرة أخرى"
 
+#: lib/hoodride_web/admin_page.ex
+msgid "Couldn't load this page right now — try again in a moment."
+msgstr "تعذّر تحميل هذه الصفحة الآن. حاول مرة أخرى بعد قليل."
+
+#: lib/hoodride_web/controllers/page_controller.ex
+msgid "Couldn't load {brand} — check your connection"
+msgstr "تعذّر تحميل {brand}. تحقّق من اتصالك"
+
 #: priv/static/app.js
 msgid "Couldn't load — tap to try again"
 msgstr "تعذّر التحميل. انقر للمحاولة مرة أخرى"
 
 #: priv/static/app.js
-msgid "Couldn't reach Hood Ride — check your connection and try again."
-msgstr "تعذّر الوصول إلى Hood Ride. تحقّق من اتصالك وحاول مرة أخرى."
-
-#: priv/static/app.js
-msgid "Couldn't reach Hood Ride — try again"
-msgstr "تعذّر الوصول إلى Hood Ride. حاول مرة أخرى"
-
-#: priv/static/app.js
 msgid "Couldn't reach the server — try again"
 msgstr "تعذّر الوصول إلى الخادم. حاول مرة أخرى"
+
+#: priv/static/app.js
+msgid "Couldn't reach {brand} — check your connection and try again."
+msgstr "تعذّر الوصول إلى {brand}. تحقّق من اتصالك وحاول مرة أخرى."
+
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
+msgid "Couldn't reach {brand} — try again"
+msgstr "تعذّر الوصول إلى {brand}. حاول مرة أخرى"
 
 #: priv/static/googlerefresh.js
 msgid "Couldn't refresh automatically — tap your profile picture at the top left, then Change, then Refresh from Google"
@@ -393,17 +553,21 @@ msgstr "تعذّر التحديث الآن. حاول مرة أخرى لاحقً�
 msgid "Couldn't save it on this phone"
 msgstr "تعذّر حفظه على هذا الهاتف"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/app.js
 msgid "Couldn't save right now — try again in a moment."
 msgstr "تعذّر الحفظ الآن. حاول مرة أخرى بعد قليل."
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't save that — try again"
 msgstr "تعذّر الحفظ. حاول مرة أخرى"
 
 #: priv/static/app.js
 msgid "Couldn't send the request"
 msgstr "تعذّر إرسال الطلب"
+
+#: priv/static/app.js
+msgid "Couldn't send — try again"
+msgstr "تعذّر الإرسال — حاول مرة أخرى"
 
 #: priv/static/app.js
 msgid "Couldn't sign in — try again"
@@ -416,6 +580,14 @@ msgstr "تعذّر تسجيل الخروج. حاول مرة أخرى"
 #: priv/static/app.js
 msgid "Couldn't unblock — try again"
 msgstr "تعذّر إلغاء الحظر. حاول مرة أخرى"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Couldn't use that picture — try another."
+msgstr "تعذّر استخدام هذه الصورة — جرّب صورة أخرى."
+
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Couldn't use that text — check it and save again."
+msgstr "تعذّر استخدام هذا النص — راجعه واحفظ مرة أخرى."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Currency"
@@ -454,6 +626,22 @@ msgstr "الوجهة"
 msgid "Destination: too long — at most {n}"
 msgstr "الوجهة: طويلة جدًا — بحد أقصى {n}"
 
+#: priv/static/index.html
+msgid "Details (optional)"
+msgstr "التفاصيل (اختياري)"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Dismiss"
+msgstr "تجاهل"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Dismissed."
+msgstr "تم التجاهل."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Don't name who reported them."
+msgstr "لا تذكر من أبلغ."
+
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Download"
 msgstr "تنزيل"
@@ -473,6 +661,18 @@ msgstr "السائق"
 #: priv/static/app.js
 msgid "Driver can't take this one — try another"
 msgstr "لا يستطيع السائق قبول هذه التوصيلة. جرّب سائقًا آخر"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Drivers online now"
+msgstr "السائقون المتصلون الآن"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Drivers only"
+msgstr "السائقون فقط"
+
+#: priv/static/app.js
+msgid "Driving needs an admin's approval"
+msgstr "القيادة تحتاج إلى موافقة مشرف"
 
 #: priv/static/app.js
 msgid "Edit"
@@ -497,6 +697,14 @@ msgstr "أنهِ توصيلتك أولًا."
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Error log"
 msgstr "سجل الأخطاء"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Everyone"
+msgstr "الجميع"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
+msgid "Fake profile"
+msgstr "ملف شخصي مزيّف"
 
 #: priv/static/app.js
 msgid "Finish your current ride first"
@@ -527,8 +735,8 @@ msgid "Give this driver a minute before asking again"
 msgstr "امنح هذا السائق دقيقة قبل أن تطلب مرة أخرى"
 
 #: priv/static/notfound.html
-msgid "Go to Hood Ride"
-msgstr "الانتقال إلى Hood Ride"
+msgid "Go to {brand}"
+msgstr "الانتقال إلى {brand}"
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -568,25 +776,13 @@ msgctxt "car color, describing a car"
 msgid "Green"
 msgstr "خضراء"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
+msgid "Harassment"
+msgstr "تحرّش"
+
+#: lib/hoodride_web/admin_page.ex, priv/static/app.js
 msgid "Home"
 msgstr "المنزل"
-
-#: priv/static/app.js
-msgid "Hood Ride is busy — trying again…"
-msgstr "Hood Ride مشغول الآن. جارٍ إعادة المحاولة…"
-
-#: priv/static/index.html
-msgid "Hood Ride on Discord"
-msgstr "Hood Ride على Discord"
-
-#: priv/static/app.js
-msgid "Hood Ride was opened on another device"
-msgstr "تم فتح Hood Ride على جهاز آخر"
-
-#: priv/static/index.html
-msgid "Hood Ride works on your phone"
-msgstr "يعمل Hood Ride على هاتفك"
 
 #: priv/static/app.js
 msgid "How riders can pay"
@@ -600,13 +796,25 @@ msgstr "أوافق"
 msgid "I'm here"
 msgstr "وصلت"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "In a ride now — banning ends it."
+msgstr "في توصيلة الآن — التعليق ينهي التوصيلة."
+
 #: priv/static/app.js
 msgid "In the demo: on this page only"
 msgstr "في العرض التجريبي: في هذه الصفحة فقط"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Joined {date}"
+msgstr "انضم في {date}"
+
 #: priv/static/app.js
 msgid "Just the name — share links, handles and numbers in chat"
 msgstr "الاسم فقط — شارك الروابط والمعرّفات والأرقام في الدردشة"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Keep ban"
+msgstr "أبقِ التعليق"
 
 #: priv/static/app.js, priv/static/index.html
 msgid "Kept on this phone until you sign out"
@@ -624,6 +832,22 @@ msgstr "المغسلة في الشارع الثالث"
 msgid "Leave demo"
 msgstr "الخروج من العرض التجريبي"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Legal pages"
+msgstr "الصفحات القانونية"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Lift ban"
+msgstr "ارفع التعليق"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Link preview line"
+msgstr "نص معاينة الرابط"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Link preview picture (cut to {w} × {h})"
+msgstr "صورة معاينة الرابط (تُقصّ إلى {w} × {h})"
+
 #: priv/static/app.js
 msgid "Loading older chats…"
 msgstr "جارٍ تحميل الدردشات الأقدم…"
@@ -631,6 +855,18 @@ msgstr "جارٍ تحميل الدردشات الأقدم…"
 #: priv/static/app.js
 msgid "Loading…"
 msgstr "جارٍ التحميل…"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Logo (a square picture works best)"
+msgstr "الشعار (يُفضّل صورة مربعة)"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Look"
+msgstr "المظهر"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Made admin"
+msgstr "أُضيف إلى المشرفين"
 
 #: priv/static/index.html
 msgid "Make"
@@ -696,7 +932,7 @@ msgstr "الطراز"
 msgid "My phone number"
 msgstr "رقم هاتفي"
 
-#: priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/index.html
 msgid "Name"
 msgstr "الاسم"
 
@@ -728,9 +964,25 @@ msgstr "لا يظهر أبدًا على بطاقتك. يُحفظ على هذا �
 msgid "New messages"
 msgstr "رسائل جديدة"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "No account"
+msgstr "لا يوجد حساب"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "No appeals waiting."
+msgstr "لا توجد اعتراضات بانتظار القرار."
+
 #: priv/static/index.html
 msgid "No languages found"
 msgstr "لم يتم العثور على لغات"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "No one by that name."
+msgstr "لا أحد بهذا الاسم."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "No one is waiting."
+msgstr "لا أحد بالانتظار."
 
 #: priv/static/app.js
 msgid "No phone number"
@@ -739,6 +991,10 @@ msgstr "لا يوجد رقم هاتف"
 #: priv/static/app.js
 msgid "No places yet"
 msgstr "لا أماكن بعد"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "No reports waiting."
+msgstr "لا توجد بلاغات بانتظار القرار."
 
 #: priv/static/app.js
 msgid "No ride requests waiting"
@@ -753,12 +1009,28 @@ msgid "None yet"
 msgstr "لا شيء بعد"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Not a color — pick one."
+msgstr "هذا ليس لونًا — اختر لونًا."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Not a currency code — pick one from the list."
 msgstr "ليس رمز عملة — اختر واحدًا من القائمة."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Not a name we can use — at most {n} characters, without < > & ` { }, quote marks or backslashes."
+msgstr "لا يمكن استخدام هذا الاسم — {n} حرفًا على الأكثر، بدون < > & ` { } أو علامات التنصيص أو الشرطات المائلة العكسية."
 
 #: priv/static/app.js
 msgid "Not added"
 msgstr "غير مضاف"
+
+#: priv/static/app.js
+msgid "Not approved"
+msgstr "لم تتم الموافقة"
+
+#: priv/static/app.js
+msgid "Not approved to drive"
+msgstr "لم تتم الموافقة على القيادة"
 
 #: priv/static/app.js
 msgid "Not available"
@@ -771,6 +1043,18 @@ msgstr "ملاحظة (اختياري)"
 #: priv/static/app.js
 msgid "Note: too long — at most {n}"
 msgstr "ملاحظة: طويلة جدًا — بحد أقصى {n}"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Nothing yet."
+msgstr "لا شيء بعد."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Off — no approval needed"
+msgstr "متوقف — لا حاجة إلى موافقة"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "One of these isn't right — check it and save again."
+msgstr "أحد هذه الحقول غير صحيح — راجعه واحفظ مرة أخرى."
 
 #: priv/static/index.html
 msgid "Open directions in"
@@ -804,12 +1088,20 @@ msgid "Page not found"
 msgstr "لم يتم العثور على الصفحة"
 
 #: priv/static/notfound.html
-msgid "Page not found — Hood Ride"
-msgstr "لم يتم العثور على الصفحة — Hood Ride"
+msgid "Page not found — {brand}"
+msgstr "لم يتم العثور على الصفحة — {brand}"
 
 #: priv/static/app.js, priv/static/index.html
 msgid "Payment I accept"
 msgstr "طرق الدفع التي أقبلها"
+
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "People"
+msgstr "الأشخاص"
+
+#: priv/static/app.js
+msgid "Pick a reason"
+msgstr "اختر سببًا"
 
 #: priv/static/app.js
 msgid "Picking up {name} · tap 🧭 to navigate"
@@ -849,9 +1141,21 @@ msgctxt "car color, describing a car"
 msgid "Purple"
 msgstr "بنفسجية"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
+msgid "Reason"
+msgstr "السبب"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reason (optional) — they'll see it"
+msgstr "السبب (اختياري) — سيراه صاحب الحساب"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reason — they'll see it"
+msgstr "السبب — سيراه صاحب الحساب"
+
 #: priv/static/app.js
-msgid "Reconnecting to Hood Ride…"
-msgstr "جارٍ إعادة الاتصال بـ Hood Ride…"
+msgid "Reconnecting to {brand}…"
+msgstr "جارٍ إعادة الاتصال بـ {brand}…"
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -863,13 +1167,33 @@ msgctxt "car color, describing a car"
 msgid "Red"
 msgstr "حمراء"
 
+#: lib/hoodride_web/admin_lists.ex, lib/hoodride_web/controllers/admin_controller.ex
+msgid "Refresh"
+msgstr "تحديث"
+
 #: priv/static/index.html
 msgid "Refresh from Google"
 msgstr "التحديث من Google"
 
-#: priv/static/index.html
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reject"
+msgstr "ارفض"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Rejected"
+msgstr "مرفوض"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Rejected."
+msgstr "تم الرفض."
+
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/index.html
 msgid "Remove"
 msgstr "إزالة"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Remove as admin"
+msgstr "أزِل من المشرفين"
 
 #: priv/static/index.html
 msgid "Remove my number"
@@ -879,9 +1203,67 @@ msgstr "إزالة رقمي"
 msgid "Remove the pin"
 msgstr "أزل العلامة"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Removed as admin"
+msgstr "أُزيل من المشرفين"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Removed."
+msgstr "أُزيل."
+
 #: priv/static/index.html
 msgid "Removing it later stops it being sent on new rides; people you've already ridden with keep it."
 msgstr "إزالته لاحقًا توقف إرساله في التوصيلات الجديدة؛ أما من ركبت معهم من قبل فيحتفظون به."
+
+#: priv/static/index.html
+msgid "Report"
+msgstr "أبلغ"
+
+#: priv/static/app.js
+msgid "Report sent."
+msgstr "أُرسل البلاغ."
+
+#: priv/static/app.js
+msgid "Report {name}"
+msgstr "أبلغ عن {name}"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reported by {count} person"
+msgid_plural "Reported by {count} people"
+msgstr[0] "بلاغ من {count} شخص"
+msgstr[1] "بلاغ من {count} شخص"
+msgstr[2] "بلاغ من {count} شخصين"
+msgstr[3] "بلاغ من {count} أشخاص"
+msgstr[4] "بلاغ من {count} شخصًا"
+msgstr[5] "بلاغ من {count} شخص"
+
+#: priv/static/app.js
+msgid "Reporting is turned off for your account"
+msgstr "الإبلاغ متوقف لحسابك"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Reporting turned back on"
+msgstr "أُعيد تشغيل الإبلاغ"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reporting turned back on."
+msgstr "أُعيد تشغيل الإبلاغ."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Reporting turned off"
+msgstr "أُوقف الإبلاغ"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reporting turned off."
+msgstr "أُوقف الإبلاغ."
+
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reports"
+msgstr "البلاغات"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Reports dismissed"
+msgstr "تم تجاهل البلاغات"
 
 #: priv/static/app.js
 msgid "Request cancelled"
@@ -923,6 +1305,10 @@ msgstr "انتهت التوصيلة"
 msgid "Ride requests"
 msgstr "طلبات التوصيل"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Ride requests waiting"
+msgstr "طلبات توصيل بانتظار الرد"
+
 #: priv/static/app.js
 msgid "Ride with {name}"
 msgstr "توصيلة مع {name}"
@@ -955,9 +1341,25 @@ msgstr "يستطيع الركاب الذين ينسون شيئًا في سيار
 msgid "Rides from your neighborhood"
 msgstr "توصيلات من حيّك"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Rides in the last 7 days"
+msgstr "التوصيلات في آخر 7 أيام"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Rides today"
+msgstr "توصيلات اليوم"
+
 #: priv/static/app.js
 msgid "Riverside Mall"
 msgstr "مول ريفرسايد"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Roughly how a shared link looks"
+msgstr "هكذا يبدو الرابط المشارك تقريبًا"
+
+#: lib/hoodride/legal.ex
+msgid "Run by: {operator} ({country})."
+msgstr "يديره: {operator} ({country})."
 
 #: priv/static/sendfilter.js
 msgid "Safari Websites (or your browser's name, if you don't use Safari)"
@@ -983,13 +1385,21 @@ msgstr "الأماكن المحفوظة"
 msgid "Saved."
 msgstr "تم الحفظ."
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
+msgid "Scam or spam"
+msgstr "احتيال أو رسائل مزعجة"
+
 #: priv/static/index.html
 msgid "Scan this with your phone's camera to open it."
 msgstr "امسح هذا الرمز بكاميرا هاتفك لفتحه."
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Search"
 msgstr "بحث"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Search by name"
+msgstr "ابحث بالاسم"
 
 #: priv/static/index.html
 msgid "Search languages"
@@ -1000,8 +1410,20 @@ msgid "Send"
 msgstr "إرسال"
 
 #: priv/static/index.html
+msgid "Send appeal"
+msgstr "أرسل الاعتراض"
+
+#: priv/static/index.html
+msgid "Send report"
+msgstr "أرسل البلاغ"
+
+#: priv/static/index.html
 msgid "Send request"
 msgstr "إرسال الطلب"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Server"
+msgstr "الخادم"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Server dashboard"
@@ -1010,6 +1432,10 @@ msgstr "لوحة معلومات الخادم"
 #: priv/static/app.js
 msgid "Set where to pick you up — tap 📍 and pick it on the map"
 msgstr "حدّد مكان اصطحابك — اضغط 📍 واختره على الخريطة"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Setting changed"
+msgstr "تغيّر الإعداد"
 
 #: priv/static/index.html
 msgid "Settings"
@@ -1047,7 +1473,7 @@ msgstr "سجّل الدخول باستخدام Google لتصبح المشرف ع
 msgid "Sign out"
 msgstr "تسجيل الخروج"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/admin_page.ex
 msgid "Sign out of admin"
 msgstr "الخروج من حساب المشرف"
 
@@ -1059,7 +1485,7 @@ msgstr "تسجيل الخروج على جميع أجهزتك؟"
 msgid "Sign-in didn't work — try again."
 msgstr "لم ينجح تسجيل الدخول — حاول مرة أخرى."
 
-#: lib/hoodride_web/controllers/auth_controller.ex
+#: lib/hoodride_web/admin_auth.ex, lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/auth_controller.ex
 msgid "Sign-in is busy right now — try again in a moment."
 msgstr "تسجيل الدخول مزدحم الآن. حاول مرة أخرى بعد قليل."
 
@@ -1081,6 +1507,10 @@ msgstr "فضية"
 msgid "Skip"
 msgstr "تخطٍّ"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
+msgid "Something else"
+msgstr "شيء آخر"
+
 #: priv/static/index.html
 msgid "Source code on GitHub"
 msgstr "الرمز المصدري على GitHub"
@@ -1088,6 +1518,10 @@ msgstr "الرمز المصدري على GitHub"
 #: priv/static/app.js
 msgid "Still finding where you are — try again in a moment, or tap 📍 and pick it on the map"
 msgstr "ما زلنا نحدد مكانك — حاول بعد لحظة، أو اضغط 📍 واختره على الخريطة"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Stop their reports"
+msgstr "إيقاف بلاغاته"
 
 #: priv/static/app.js
 msgid "Tap again to end"
@@ -1098,8 +1532,16 @@ msgid "Tap to remove"
 msgstr "انقر للإزالة"
 
 #: priv/static/index.html
+msgid "Tell us why this decision should be reviewed"
+msgstr "أخبرنا لماذا ينبغي إعادة النظر في هذا القرار"
+
+#: priv/static/index.html
 msgid "Terms"
 msgstr "البنود"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "That account is gone."
+msgstr "هذا الحساب لم يعد موجودًا."
 
 #: priv/static/app.js
 msgid "That doesn't look like a phone number"
@@ -1108,6 +1550,14 @@ msgstr "لا يبدو هذا رقم هاتف"
 #: priv/static/app.js
 msgid "That driver isn't around anymore"
 msgstr "لم يعد هذا السائق قريبًا"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "That line is too long."
+msgstr "هذا النص طويل جدًا."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "That reason is too long."
+msgstr "هذا السبب طويل جدًا."
 
 #: priv/static/app.js
 msgid "That rider isn't looking anymore"
@@ -1130,6 +1580,30 @@ msgid "The driver sees this before accepting. Put addresses in Pickup and Destin
 msgstr "يرى السائق هذا قبل القبول. ضع العناوين في مكان الركوب والوجهة."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
+msgid "The last admin can't be removed."
+msgstr "لا يمكن إزالة آخر مشرف."
+
+#: lib/hoodride/legal.ex
+msgid "The servers are in: {country}."
+msgstr "الخوادم موجودة في: {country}."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Their appeal"
+msgstr "اعتراض صاحب الحساب"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Their country"
+msgstr "بلد المشغّل"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "These pages are a template. You're responsible for them — check them with a lawyer where you are."
+msgstr "هذه الصفحات قالب. أنت المسؤول عنها — اطلب من محامٍ في بلدك مراجعتها."
+
+#: priv/static/index.html
+msgid "This account can't use {brand}"
+msgstr "لا يمكن لهذا الحساب استخدام {brand}"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "This account isn't the admin."
 msgstr "هذا الحساب ليس حساب المشرف."
 
@@ -1145,9 +1619,25 @@ msgstr "لا يمكن لهذا المتصفح عرض الخريطة. فعّل ت
 msgid "This can't be undone. Your account is removed, you're taken off the map, your conversations are closed, and you're signed out on every device. Signing in again later starts a new account."
 msgstr "لا يمكن التراجع عن هذا الإجراء. سيُحذف حسابك، وتختفي من الخريطة، وتُغلق محادثاتك، ويُسجَّل خروجك من جميع الأجهزة. إذا سجّلت الدخول لاحقًا، فسيبدأ حساب جديد."
 
+#: lib/hoodride_web/admin_lists.ex
+msgid "This list has changed."
+msgstr "تغيّرت هذه القائمة."
+
 #: priv/static/notfound.html
 msgid "This page doesn't exist."
 msgstr "هذه الصفحة غير موجودة."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "To add an admin, run hoodride-admin-link on the server."
+msgstr "لإضافة مشرف، شغّل hoodride-admin-link على الخادم."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Today (UTC)"
+msgstr "اليوم (UTC)"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Too dark to read on the app — pick a lighter color."
+msgstr "داكن جدًا بحيث لا يُقرأ في التطبيق — اختر لونًا أفتح."
 
 #: priv/static/app.js, priv/static/chatlist.js
 msgid "Too long — shorten your message to send"
@@ -1201,6 +1691,10 @@ msgstr "إلغاء الحظر"
 msgid "Unblock {name}?"
 msgstr "هل تريد إلغاء حظر {name}؟"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
+msgid "Unsafe driving"
+msgstr "قيادة خطرة"
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Up to 10 places — remove one to add another"
 msgstr "حتى 10 أماكن — أزل واحدًا لإضافة آخر"
@@ -1209,13 +1703,29 @@ msgstr "حتى 10 أماكن — أزل واحدًا لإضافة آخر"
 msgid "Update available — tap to reload"
 msgstr "يتوفر تحديث. انقر لإعادة التحميل"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Updated {time}"
+msgstr "آخر تحديث {time}"
+
 #: priv/static/app.js
 msgid "Use here"
 msgstr "استخدام هنا"
 
+#: priv/static/app.js
+msgid "Waiting for approval"
+msgstr "بانتظار الموافقة"
+
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Warnings and errors from the last few days, as a text file — to send to whoever fixes the app."
 msgstr "التحذيرات والأخطاء من الأيام القليلة الماضية، كملف نصي — لإرساله إلى من يُصلح التطبيق."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Website"
+msgstr "الموقع الإلكتروني"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Where the servers are"
+msgstr "أين توجد الخوادم"
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -1227,6 +1737,14 @@ msgctxt "car color, describing a car"
 msgid "White"
 msgstr "بيضاء"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Who needs an admin's OK first. Turned on, accounts made before need it too; admins never do."
+msgstr "من يحتاج أولًا إلى إذن مشرف. عند التشغيل، تحتاجه الحسابات السابقة أيضًا؛ أما المشرفون فلا يحتاجونه أبدًا."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Who runs it (a person or a company)"
+msgstr "من يديره (شخص أو شركة)"
+
 #: priv/static/index.html
 msgid "Without an address, this place can only be a pickup."
 msgstr "بدون عنوان، يمكن أن يكون هذا المكان مكان الركوب فقط."
@@ -1234,6 +1752,10 @@ msgstr "بدون عنوان، يمكن أن يكون هذا المكان مكا�
 #: priv/static/app.js
 msgid "Work"
 msgstr "العمل"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Write the reason — they'll see it."
+msgstr "اكتب السبب — سيراه صاحب الحساب."
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -1290,6 +1812,10 @@ msgid "You're no longer online — tap GO ONLINE to drive again"
 msgstr "لم تعد متصلاً. انقر على «اتصال» لتعود إلى القيادة"
 
 #: priv/static/app.js
+msgid "You've already reported {name} — an admin will look at it."
+msgstr "لقد أبلغت عن {name} من قبل — سيراجع أحد المشرفين الأمر."
+
+#: priv/static/app.js
 msgid "You've arrived · picking up {name}"
 msgstr "وصلت · اصطحاب {name}"
 
@@ -1310,6 +1836,10 @@ msgid "You've refreshed a lot — try again in a few minutes"
 msgstr "أجريت تحديثات كثيرة. حاول مرة أخرى بعد بضع دقائق"
 
 #: priv/static/app.js
+msgid "You've sent too many reports today — try again tomorrow"
+msgstr "أرسلت بلاغات كثيرة جدًا اليوم — حاول غدًا"
+
+#: priv/static/app.js
 msgid "You've started a lot of new chats — try again later"
 msgstr "بدأت دردشات جديدة كثيرة. حاول مرة أخرى لاحقًا"
 
@@ -1317,17 +1847,41 @@ msgstr "بدأت دردشات جديدة كثيرة. حاول مرة أخرى ل
 msgid "You've started too many chats — end one of them first"
 msgstr "بدأت دردشات كثيرة جدًا. أنهِ واحدة منها أولًا"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Your app's name, color and logo, and what a shared link shows."
+msgstr "اسم تطبيقك ولونه وشعاره، وما يعرضه الرابط عند مشاركته."
+
+#: priv/static/app.js
+msgid "Your appeal was reviewed. The decision stands."
+msgstr "تمت مراجعة اعتراضك. يبقى القرار كما هو."
+
+#: priv/static/app.js
+msgid "Your application is waiting for an admin."
+msgstr "طلبك بانتظار أحد المشرفين."
+
 #: lib/hoodride_web/controllers/page_controller.ex
-msgid "Your browser is too old for Hood Ride — update it to continue"
-msgstr "متصفحك قديم جدًا على Hood Ride. حدّثه للمتابعة"
+msgid "Your browser is too old for {brand} — update it to continue"
+msgstr "متصفحك قديم جدًا على {brand}. حدّثه للمتابعة"
 
 #: priv/static/app.js, priv/static/index.html
 msgid "Your car"
 msgstr "سيارتك"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Your community's pages, shown under the sign-in buttons and in the app's menu. Leave a box empty to hide it."
+msgstr "صفحات مجتمعك، تظهر أسفل أزرار تسجيل الدخول وفي قائمة التطبيق. اترك الخانة فارغة لإخفائها."
+
 #: priv/static/app.js
 msgid "Your name and photo come from {provider}"
 msgstr "يأتي اسمك وصورتك من {provider}"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Your own Privacy Policy page (optional)"
+msgstr "صفحة سياسة الخصوصية الخاصة بك (اختياري)"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Your own Terms of Use page (optional)"
+msgstr "صفحة شروط الاستخدام الخاصة بك (اختياري)"
 
 #: priv/static/rehydrate.js
 msgid "Your ride ended"
@@ -1385,6 +1939,10 @@ msgstr "اللون"
 msgid "cool, I'll watch for you"
 msgstr "رائع، سأنتظرك"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "driver"
+msgstr "سائق"
+
 #: priv/static/app.js
 msgid "e.g. {example}"
 msgstr "مثلًا {example}"
@@ -1434,24 +1992,28 @@ msgid "omw in a sec 🚗"
 msgstr "سأنطلق بعد لحظة 🚗"
 
 #: priv/static/sendfilter.js
-msgid "open the menu › Settings › Sites and downloads › Site permissions › Location › allow Hood Ride"
-msgstr "افتح القائمة › الإعدادات › المواقع والتنزيلات › أذونات المواقع › الموقع الجغرافي › اسمح لـ Hood Ride"
+msgid "open the menu › Settings › Sites and downloads › Site permissions › Location › allow {brand}"
+msgstr "افتح القائمة › الإعدادات › المواقع والتنزيلات › أذونات المواقع › الموقع الجغرافي › اسمح لـ {brand}"
 
 #: priv/static/sendfilter.js
-msgid "open your browser's Settings › Privacy and security › Site settings › Location › allow Hood Ride"
-msgstr "افتح إعدادات متصفحك › الخصوصية والأمان › إعدادات الموقع الإلكتروني › الموقع الجغرافي › اسمح لـ Hood Ride"
+msgid "open your browser's Settings › Privacy and security › Site settings › Location › allow {brand}"
+msgstr "افتح إعدادات متصفحك › الخصوصية والأمان › إعدادات الموقع الإلكتروني › الموقع الجغرافي › اسمح لـ {brand}"
 
 #: priv/static/sendfilter.js
-msgid "open {app} › ⋮ › Settings › Site settings › Location › allow Hood Ride"
-msgstr "افتح {app} › ⋮ › الإعدادات › إعدادات الموقع الإلكتروني › الموقع الجغرافي › اسمح لـ Hood Ride"
+msgid "open {app} › ⋮ › Settings › Site settings › Location › allow {brand}"
+msgstr "افتح {app} › ⋮ › الإعدادات › إعدادات الموقع الإلكتروني › الموقع الجغرافي › اسمح لـ {brand}"
 
 #: priv/static/sendfilter.js
 msgid "open ⋮ › Settings › Site settings › Exceptions › this site › Location › Allowed"
 msgstr "افتح ⋮ › الإعدادات › إعدادات الموقع › الاستثناءات › هذا الموقع › المكان › مسموح بها"
 
 #: priv/static/index.html
-msgid "or go to hoodride.app on your phone"
-msgstr "أو انتقل إلى hoodride.app على هاتفك"
+msgid "or go to {site} on your phone"
+msgstr "أو انتقل إلى {site} على هاتفك"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "rider"
+msgstr "راكب"
 
 #: priv/static/sendfilter.js
 msgctxt "why location is needed"
@@ -1525,6 +2087,18 @@ msgstr "متأكد؟ ما زلت أنتظر هنا 🙏"
 #: priv/static/sendfilter.js
 msgid "your browser"
 msgstr "متصفحك"
+
+#: priv/static/app.js
+msgid "{brand} is busy — trying again…"
+msgstr "{brand} مشغول الآن. جارٍ إعادة المحاولة…"
+
+#: priv/static/app.js
+msgid "{brand} was opened on another device"
+msgstr "تم فتح {brand} على جهاز آخر"
+
+#: priv/static/index.html
+msgid "{brand} works on your phone"
+msgstr "يعمل {brand} على هاتفك"
 
 #: priv/static/app.js
 msgid "{car} · your driver"
@@ -1662,6 +2236,10 @@ msgstr "{name} يريد توصيلة"
 msgid "{name}'s gone offline — try another driver"
 msgstr "انقطع اتصال {name}. جرّب سائقًا آخر"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "{network}: not a link to that site (https only)."
+msgstr "{network}: ليس رابطًا إلى ذلك الموقع (https فقط)."
+
 #: priv/static/distance.js
 msgid "{n} h ago"
 msgstr "منذ {n} س"
@@ -1690,6 +2268,10 @@ msgstr "{n} س"
 msgid "{n}m"
 msgstr "{n} د"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "{reporter} ({reporter_role}) reported {name} ({target_role})"
+msgstr "أبلغ {reporter} ({reporter_role}) عن {name} ({target_role})"
+
 #: priv/static/sendfilter.js
 msgid "{site} — and in your phone's {steps} › Allow, with Use precise location on"
 msgstr "{site}، وفي هاتفك: {steps} › السماح، مع تفعيل استخدام الموقع الجغرافي الدقيق"
@@ -1699,16 +2281,16 @@ msgid "{status} · Reconnecting…"
 msgstr "{status} · جارٍ إعادة الاتصال…"
 
 #: priv/static/sendfilter.js
-msgid "{steps} — or, if you chose Approximate for Hood Ride: tap the icon at the left of the web address › Permissions › Reset permissions, then try again and choose Precise"
-msgstr "{steps}، أو إذا اخترت «تقريبي» لـ Hood Ride: انقر على الرمز على يمين عنوان الويب › الأذونات › إعادة ضبط الأذونات، ثم أعد المحاولة واختر «دقيق»"
+msgid "{steps} — or, if you chose Approximate for {brand}: tap the icon at the left of the web address › Permissions › Reset permissions, then try again and choose Precise"
+msgstr "{steps}، أو إذا اخترت «تقريبي» لـ {brand}: انقر على الرمز على يمين عنوان الويب › الأذونات › إعادة ضبط الأذونات، ثم أعد المحاولة واختر «دقيق»"
 
 #: priv/static/sendfilter.js
 msgid "{steps} › Use precise location"
 msgstr "{steps} › استخدام الموقع الجغرافي الدقيق"
 
 #: priv/static/sendfilter.js
-msgid "{steps}. Hood Ride reloads when you come back."
-msgstr "{steps}. ستتم إعادة تحميل Hood Ride عند عودتك."
+msgid "{steps}. {brand} reloads when you come back."
+msgstr "{steps}. ستتم إعادة تحميل {brand} عند عودتك."
 
 #: priv/static/app.js
 msgid "⏳ Slow down a sec"
@@ -1802,17 +2384,9 @@ msgstr "📍 جارٍ تحديد موقعك…"
 msgid "📍 Finding your location… If your browser asks, allow it"
 msgstr "📍 جارٍ تحديد موقعك… إذا طلب متصفحك ذلك، فاسمح به"
 
-#: priv/static/app.js
-msgid "📍 Hood Ride can't get your location — allow it or turn it on, or tap 📍 and pick your pickup on the map"
-msgstr "📍 لا يستطيع Hood Ride الحصول على موقعك — اسمح به أو شغّله، أو اضغط 📍 واختر مكان ركوبك على الخريطة"
-
 #: priv/static/sendfilter.js
-msgid "📍 Hood Ride can't get your location — {why}: {device}. Still not working? Allow Hood Ride: {steps}"
-msgstr "📍 لا يستطيع Hood Ride الحصول على موقعك — {why}: {device}. ما زال لا يعمل؟ اسمح لـ Hood Ride: {steps}"
-
-#: priv/static/sendfilter.js
-msgid "📍 Location is blocked for Hood Ride — allow it {why}: {steps}"
-msgstr "📍 الموقع الجغرافي محظور على Hood Ride. اسمح به {why}: {steps}"
+msgid "📍 Location is blocked for {brand} — allow it {why}: {steps}"
+msgstr "📍 الموقع الجغرافي محظور على {brand}. اسمح به {why}: {steps}"
 
 #: priv/static/sendfilter.js
 msgid "📍 Location is off on this device — {steps} {why}"
@@ -1885,6 +2459,14 @@ msgstr "📍 في انتظار موقعك، ولا يستطيع الركاب ر�
 #: priv/static/sendfilter.js
 msgid "📍 Your location is only approximate. If you're indoors, step outside — or check that Precise Location is on {why}: {steps}"
 msgstr "📍 موقعك تقريبي فقط. إذا كنت في الداخل، فاخرج إلى الخارج — أو تأكد من تشغيل الموقع الدقيق {why}: {steps}"
+
+#: priv/static/app.js
+msgid "📍 {brand} can't get your location — allow it or turn it on, or tap 📍 and pick your pickup on the map"
+msgstr "📍 لا يستطيع {brand} الحصول على موقعك — اسمح به أو شغّله، أو اضغط 📍 واختر مكان ركوبك على الخريطة"
+
+#: priv/static/sendfilter.js
+msgid "📍 {brand} can't get your location — {why}: {device}. Still not working? Allow {brand}: {steps}"
+msgstr "📍 لا يستطيع {brand} الحصول على موقعك — {why}: {device}. ما زال لا يعمل؟ اسمح لـ {brand}: {steps}"
 
 #: priv/static/app.js
 msgid "📩 requested a ride"

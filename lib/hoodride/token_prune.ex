@@ -40,13 +40,19 @@ defmodule Hoodride.TokenPrune do
       )
 
     # (`prune`: the tests' stand-in for the delete — a refusal, say)
-    prune = Keyword.get(opts, :prune, &SessionTokens.prune_expired/0)
+    prune = Keyword.get(opts, :prune, &daily/0)
     GenServer.start_link(__MODULE__, {every, prune}, name: Keyword.get(opts, :name, __MODULE__))
   end
 
   @impl true
-  def init({every, prune}),
-    do: {:ok, %{every: every, prune: prune, clock: clock(), timer: schedule(every, every)}}
+  # the first pass soon after start (Limits.token_prune_first_ms), then
+  # daily: a server restarted at least once a day (each deploy) never
+  # reached a day's wait, so nothing was ever deleted (data review, admin
+  # batch 2)
+  def init({every, prune}) do
+    first = if is_integer(every), do: min(Limits.token_prune_first_ms(), every), else: every
+    {:ok, %{every: every, prune: prune, clock: clock(), timer: schedule(every, first)}}
+  end
 
   @impl true
   def handle_info(:prune, state) do
@@ -93,6 +99,39 @@ defmodule Hoodride.TokenPrune do
             {:retry, retry}
         end
     end
+  end
+
+  @doc """
+  The day's deletions: expired sign-ins, then appeals decided longer ago
+  than Limits.appeal_keep_ms and reports dealt with longer ago than
+  Limits.report_keep_ms, activity-log entries older than
+  Limits.admin_log_keep_ms, and the error log's lines older than
+  Limits.error_log_keep_days (admin batch 2 — the privacy policy's
+  promise) → `{:ok, deleted}`, or `{:error, why}` (the database refused:
+  the whole pass is tried again later; each deletion is safe to repeat).
+  """
+  def daily do
+    # (the error log's lines older than its keep time — the privacy
+    # policy's 14 days: review round 19; FIRST, needing no database — a
+    # database refusing (a full disk) held it back: round 21; a file it
+    # can't rewrite is said in the log, the rest of the pass goes on)
+    prune_error_log()
+
+    with {:ok, tokens} <- SessionTokens.prune_expired() do
+      {:ok,
+       tokens + Hoodride.Moderation.prune_appeals() + Hoodride.Reports.prune() +
+         Hoodride.Admin.prune_actions()}
+    end
+  rescue
+    e in [Exqlite.Error, DBConnection.ConnectionError] -> {:error, Exception.message(e)}
+  end
+
+  defp prune_error_log do
+    Hoodride.ErrorLog.prune()
+  rescue
+    e ->
+      Logger.warning("error log: old lines not dropped (#{Exception.message(e)})")
+      :ok
   end
 
   # (:manual in the tests: they send :prune on purpose)

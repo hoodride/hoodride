@@ -1,5 +1,8 @@
 defmodule HoodrideWeb.Endpoint do
   use Phoenix.Endpoint, otp_app: :hoodride
+  # the request bodies' gate FIRST, before everything — HoodrideWeb.BodyGate
+  # (its __before_compile__: after Phoenix's own, which defines call/2)
+  @before_compile HoodrideWeb.BodyGate
 
   # The session is stored in the cookie, signed AND encrypted (below): it
   # can't be read or tampered with.
@@ -111,10 +114,8 @@ defmodule HoodrideWeb.Endpoint do
     event_prefix: [:phoenix, :endpoint],
     log: Application.compile_env(:hoodride, :request_log, :info)
 
-  # bodies over the limit refused unread; any other non-JSON body: the
-  # connection closed after the answer, so Bandit never reads its rest
-  # (up to 8 MB in memory per request — HoodrideWeb.BodyGate)
-  plug HoodrideWeb.BodyGate
+  # (the request bodies' gate — HoodrideWeb.BodyGate — runs first of all,
+  # in call/2 below: not a plug here)
 
   # ONLY small JSON (server review, 2026-11-08): forms and file uploads up
   # to 8 MB used to be read — uploads written to disk — on any address,

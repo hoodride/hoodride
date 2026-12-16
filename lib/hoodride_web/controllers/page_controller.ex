@@ -42,12 +42,14 @@ defmodule HoodrideWeb.PageController do
     html =
       page()
       |> with_currency()
+      |> with_links()
       |> with_link_preview(address(lang, ""))
       |> with_languages()
       |> with_alternates("", lang, I18n.addressed())
       |> localize_links(lang)
       |> in_language(lang)
       |> with_load_fail(lang)
+      |> with_brand(lang)
       |> resuming(signed_in?(conn))
 
     conn
@@ -133,9 +135,49 @@ defmodule HoodrideWeb.PageController do
   def robots_txt(rules, base),
     do: String.trim_trailing(rules) <> "\n\nSitemap: #{base}/sitemap.xml\n"
 
-  @doc "The sitemap's addresses: each language's home page, privacy policy and terms."
-  def sitemap_paths(langs),
-    do: for(lang <- langs, rest <- ["", "/privacy", "/terms"], do: address(lang, rest))
+  @doc """
+  The sitemap's addresses: each language's home page, privacy policy and
+  terms — but not a legal page the operator keeps elsewhere (Legal's own
+  pages: ours then only redirects there, and a sitemap lists canonical
+  pages only — Google, "Build and submit a sitemap": round 40).
+  """
+  def sitemap_paths(langs) do
+    pages = for p <- ["privacy", "terms"], Hoodride.Legal.own_page(p) == nil, do: "/" <> p
+    for lang <- langs, rest <- ["" | pages], do: address(lang, rest)
+  end
+
+  @doc """
+  Is the desktop's QR code shown at `host`? Only at hoodride.app: the
+  picture (qr-hoodride.svg, ARCHITECTURE.md) was made once, for that
+  address — elsewhere it would send a phone to a different service.
+  """
+  def qr_shown?(host), do: host == Hoodride.Brand.qr_host()
+
+  @doc "The sign-in screen marked `has-lang` when its language button shows (more than one language on)."
+  def lang_room(html) do
+    if length(Hoodride.I18n.on()) > 1,
+      do:
+        String.replace(
+          html,
+          ~s(<section id="screen-login" class="screen active">),
+          ~s(<section id="screen-login" class="screen active has-lang">),
+          global: false
+        ),
+      else: html
+  end
+
+  @doc "The page with its QR code (and its \"scan this\" line) as shown at `host`."
+  def qr(html, host) do
+    if qr_shown?(host),
+      do: html,
+      else:
+        String.replace(
+          html,
+          ~s(<div class="desktop-scan">),
+          ~s(<div class="desktop-scan" hidden>),
+          global: false
+        )
+  end
 
   @doc "The sitemap itself (sitemaps.org 0.9) for the site at `base`."
   def sitemap_xml(base, langs) do
@@ -248,13 +290,26 @@ defmodule HoodrideWeb.PageController do
   def with_load_fail(html, "en"), do: html
 
   def with_load_fail(html, lang) do
-    text = Plug.HTML.html_escape(I18n.t(lang, "Couldn't load Hood Ride — check your connection"))
+    # (the name in <bdi> where directions may clash — round 65)
+    name =
+      Hoodride.Brand.name()
+      |> Plug.HTML.html_escape()
+      |> IO.iodata_to_binary()
+      |> Hoodride.Brand.bdi(lang)
+
+    text =
+      I18n.t(lang, "Couldn't load {brand} — check your connection")
+      |> Plug.HTML.html_escape()
+      |> IO.iodata_to_binary()
+      |> String.replace("{brand}", name)
+
     again = Plug.HTML.html_escape(I18n.t(lang, "Try again"))
 
     old =
-      Plug.HTML.html_escape(
-        I18n.t(lang, "Your browser is too old for Hood Ride — update it to continue")
-      )
+      I18n.t(lang, "Your browser is too old for {brand} — update it to continue")
+      |> Plug.HTML.html_escape()
+      |> IO.iodata_to_binary()
+      |> String.replace("{brand}", name)
 
     # (a function, not "\\1…": the words are never read as a pattern)
     html
@@ -311,8 +366,23 @@ defmodule HoodrideWeb.PageController do
     |> Lang.vary()
     |> Lang.renew()
     |> put_resp_content_type("text/html")
-    |> send_resp(404, in_language(not_found_page(), lang))
+    |> send_resp(404, not_found_page() |> in_language(lang) |> rooted_brand() |> with_brand(lang))
   end
+
+  # the logo and tab icon from the site's root on a page at any address
+  # (/no/such/page): the app's own files are named "car.png?vsn=…" — found
+  # beside the page, so in /no/such/ (owner OK 2026-12-11; as privacy.css,
+  # 2026-11-04)
+  defp rooted_brand(html) do
+    html
+    |> String.replace("__HOODRIDE_LOGO__", rooted(logo()))
+    |> String.replace("__HOODRIDE_FAVICON__", rooted(favicon()))
+  end
+
+  defp rooted("/" <> _ = path), do: path
+  defp rooted(path), do: "/" <> path
+
+  defp favicon, do: Hoodride.BrandFiles.favicon() || versioned("favicon.ico")
 
   # prepared at start-up in prod (prepare/1): no budget guards this page —
   # any address that doesn't exist reaches it, as fast as anyone sends them
@@ -321,6 +391,28 @@ defmodule HoodrideWeb.PageController do
     do: prepared(:notfound) || StaticVersions.stamp(static("notfound.html"))
 
   defp page, do: prepared(:index) || stamp_page(static("index.html"))
+
+  # The app's color (Hoodride.Brand — the admin's, admin batch 2): the
+  # page's --accent and the text on it, as a stylesheet — no inline style
+  # (the CSP), the page's own link naming the color (`?c=`), so a new
+  # color is a new address and this one can be kept a year — this one only:
+  # an old color's address (a page saved before a change) is asked for
+  # fresh each time, never kept a year with the new color under it (review
+  # round 1)
+  def brand_css(conn, params) do
+    accent = Hoodride.Brand.accent()
+
+    cache =
+      if params["c"] == String.trim_leading(accent, "#"),
+        do: "public, max-age=31536000, immutable",
+        else: "no-cache"
+
+    conn
+    |> put_resp_content_type("text/css")
+    |> put_resp_header("cache-control", cache)
+    |> send_resp(200, ":root{--accent:#{accent};--accent-text:#{Hoodride.Brand.on_accent(accent)}}
+")
+  end
 
   # The service worker, its cache named after the build: a new build is a
   # changed worker, which the browser installs and which wipes the old
@@ -362,8 +454,20 @@ defmodule HoodrideWeb.PageController do
   # (Our own files, by names fixed here and a language from the list.)
   # sobelow_skip ["XSS.SendResp"]
   defp legal(conn, name, lang) do
+    # the operator's own page instead (Hoodride.Legal — the admin's, admin
+    # batch 2: Discourse's privacy_policy_url / tos_url)
+    case Hoodride.Legal.own_page(name) do
+      url when is_binary(url) -> redirect(conn, external: url)
+      nil -> legal_page(conn, name, lang)
+    end
+  end
+
+  # sobelow_skip ["XSS.SendResp"]
+  defp legal_page(conn, name, lang) do
     html =
       static(legal_file(name, lang))
+      # who runs it, the app's name, the email: the admin's (Hoodride.Legal)
+      |> Hoodride.Legal.fill(lang)
       # the files ask for "privacy.css" (beside them): from /ja/privacy that
       # would be /ja/privacy.css — from the root instead, whatever the address
       |> String.replace(~s(href="privacy.css"), ~s(href="/privacy.css"))
@@ -371,6 +475,16 @@ defmodule HoodrideWeb.PageController do
       |> with_alternates("/" <> name, lang, I18n.addressed())
       |> localize_links(lang)
       |> with_language_row("/" <> name, lang, I18n.addressed())
+      # the tab icon: the admin's logo, else the app's (owner OK 2026-12-11 —
+      # browsers asked /favicon.ico, the car, on a renamed app); the links
+      # in the install's color (privacy.css --link: round 58)
+      |> String.replace(
+        "</head>",
+        ~s(  <link rel="icon" href="#{rooted(favicon())}" />
+  <link rel="stylesheet" href="/brand.css?c=#{String.trim_leading(Hoodride.Brand.accent(), "#")}">
+</head>),
+        global: false
+      )
 
     conn
     |> Lang.renew()
@@ -402,7 +516,8 @@ defmodule HoodrideWeb.PageController do
       ~s(\n  <details class="lang-row"><summary>#{label}: #{Plug.HTML.html_escape(I18n.name(lang))}</summary><p>) <>
         links <> "</p></details>"
 
-    Regex.replace(~r{(<a class="back" href="[^"]*">[^<]*</a>)}, html, "\\1" <> row, global: false)
+    # (markup inside it — the name in <bdi> where directions may clash: round 65)
+    Regex.replace(~r{(<a class="back" href="[^"]*">.*?</a>)}, html, "\\1" <> row, global: false)
   end
 
   @doc "The legal page's file for `lang`: its own if there is one, else English."
@@ -416,7 +531,8 @@ defmodule HoodrideWeb.PageController do
 
   @doc """
   PROD (`config :hoodride, :prepare_pages_at_boot`, called from Application):
-  stamp the page, sw.js and the not-found page ONCE, at start-up, and keep them — the running
+  stamp the page, sw.js and the not-found page, and decode the manifest's
+  base, ONCE, at start-up, and keep them — the running
   server then serves exactly the version it started with, even if files on
   disk change under it (a deploy copying files before the restart would
   otherwise send NEW code under the OLD build tag). Dev doesn't: there,
@@ -428,6 +544,8 @@ defmodule HoodrideWeb.PageController do
     :persistent_term.put({__MODULE__, :index}, stamp_page(read.("index.html")))
     :persistent_term.put({__MODULE__, :sw}, stamp_worker(read.("sw.js")))
     :persistent_term.put({__MODULE__, :notfound}, StaticVersions.stamp(read.("notfound.html")))
+    # (the manifest's base: decoded once — an open, unbudgeted address: round 46)
+    :persistent_term.put({__MODULE__, :manifest}, Jason.decode!(read.("manifest.json")))
     :ok
   end
 
@@ -437,6 +555,7 @@ defmodule HoodrideWeb.PageController do
     :persistent_term.erase({__MODULE__, :index})
     :persistent_term.erase({__MODULE__, :sw})
     :persistent_term.erase({__MODULE__, :notfound})
+    :persistent_term.erase({__MODULE__, :manifest})
     :ok
   end
 
@@ -488,6 +607,167 @@ defmodule HoodrideWeb.PageController do
   # from memory (Hoodride.Admin's settings), no database per request
   defp with_currency(html), do: String.replace(html, @currency_mark, currency(), global: false)
 
+  # The community's links (Hoodride.Links — the admin's, admin batch 2), at
+  # each request as the currency: from memory, every value escaped there
+  defp with_links(html) do
+    Regex.replace(~r/<!--hoodride-links:(\d+)-->/, html, fn _, size ->
+      Hoodride.Links.html(String.to_integer(size), &versioned/1)
+    end)
+  end
+
+  # the logo's picture: the admin's 192 px icon, else the app's car
+  defp logo do
+    if Hoodride.Admin.setting("logo"),
+      do: Hoodride.BrandFiles.icon(192),
+      else: versioned("car.png")
+  end
+
+  # an icon: the admin's (versioned already) or the app's own, versioned
+  defp icon(size) do
+    case Hoodride.BrandFiles.icon(size) do
+      "/" <> _ = path -> path
+      file -> versioned(file)
+    end
+  end
+
+  # GET /manifest.json — the home screen's name and icons (the admin's:
+  # Hoodride.Brand, Hoodride.BrandFiles; else the app's own)
+  def manifest(conn, _params) do
+    base = prepared(:manifest) || Jason.decode!(static("manifest.json"))
+    name = Hoodride.Brand.name()
+
+    body =
+      Map.merge(base, %{
+        "name" => name,
+        "short_name" => name,
+        "description" => Hoodride.Brand.preview_line(),
+        "icons" =>
+          for s <- [192, 512] do
+            %{"src" => icon(s), "sizes" => "#{s}x#{s}", "type" => "image/png", "purpose" => "any"}
+          end
+      })
+
+    conn
+    |> put_resp_content_type("application/manifest+json")
+    |> put_resp_header("cache-control", "no-cache")
+    |> send_resp(200, Jason.encode!(body))
+  end
+
+  # The link preview's picture (its path), as preview/0 picks it — what a
+  # shared link shows, and the admin's Look card shows
+  def preview_image, do: elem(preview(), 0)
+
+  # {path, width, height, X's card} of the shared link's picture: the
+  # admin's own; else Hood Ride's banner (og.png — the car and "Hood Ride"
+  # in big letters) only while the install is Hood Ride's own; renamed, or
+  # a logo of its own: the app's icon — its logo, else the plain car —
+  # square, X's square card (owner, 2026-12-12: "their logo" — round 58)
+  defp preview do
+    w = Hoodride.Limits.preview_width()
+    h = Hoodride.Limits.preview_height()
+    logo = Hoodride.BrandFiles.icon(512)
+
+    cond do
+      own = Hoodride.BrandFiles.preview() ->
+        {own, w, h, "summary_large_image"}
+
+      Hoodride.Brand.own_name?() and not String.starts_with?(logo, "/") ->
+        {"/og.png?vsn=" <> (StaticVersions.of("og.png") || ""), w, h, "summary_large_image"}
+
+      true ->
+        {rooted(if String.starts_with?(logo, "/"), do: logo, else: versioned(logo)), 512, 512,
+         "summary"}
+    end
+  end
+
+  # The logo's path at 192 px: the admin's, else the app's own icon — the
+  # admin's Look card shows it beside its picker
+  def logo_image do
+    case Hoodride.BrandFiles.icon(192) do
+      "/" <> _ = admins -> admins
+      own -> "/" <> versioned(own)
+    end
+  end
+
+  # an icon's address with its version (as the page's own: StaticVersions)
+  defp versioned(file) do
+    case StaticVersions.of(file) do
+      nil -> file
+      v -> file <> "?vsn=" <> v
+    end
+  end
+
+  # The app's name (Hoodride.Brand — the admin's, admin batch 2) and this
+  # site's address, at each request: in the page's marks
+  # (__HOODRIDE_BRAND__, __HOODRIDE_SITE__ — the title, headings, the top
+  # bar, the slots of its sentences) and its meta (i18n.js fills every
+  # text's {brand} from it). In English the page's own words aren't
+  # translated in the browser, so their {brand} and {site} are filled here
+  # too; in another language they stay for the browser — they're how its
+  # words are found in the catalog. Escaped.
+  defp with_brand(html, lang) do
+    name = Hoodride.Brand.name()
+    safe = Plug.HTML.html_escape(name) |> IO.iodata_to_binary()
+    site = HoodrideWeb.Endpoint.host() |> Plug.HTML.html_escape() |> IO.iodata_to_binary()
+
+    # (a right-to-left page: the name isolated — W3C's inline bidi, inserted
+    # text between U+2068 and U+2069: "Go!" read "!Go" there; the meta the
+    # app reads stays plain: round 64)
+    html =
+      html
+      |> String.replace(
+        "<title>__HOODRIDE_BRAND__</title>",
+        "<title>" <> Hoodride.Brand.isolate(safe, lang) <> "</title>"
+      )
+      |> String.replace("__HOODRIDE_BRAND__", Hoodride.Brand.bdi(safe, lang))
+      |> String.replace("__HOODRIDE_SITE__", site)
+      # (the desktop's QR code: hoodride.app's own picture — hidden on any
+      # other address, where it would send a phone elsewhere: round 40)
+      |> qr(HoodrideWeb.Endpoint.host())
+      # (the sign-in screen's room for its language button, marked here:
+      # added by app.js once it ran, the screen moved as it opened — round 47)
+      |> lang_room()
+      # the logo (Hoodride.BrandFiles — the admin's, else the app's car),
+      # the tab and home-screen icons
+      |> String.replace("__HOODRIDE_LOGO__", logo())
+      |> String.replace(
+        "__HOODRIDE_FAVICON__",
+        Hoodride.BrandFiles.favicon() || versioned("favicon.ico")
+      )
+      |> String.replace("__HOODRIDE_ICON180__", icon(Hoodride.BrandFiles.opaque_size()))
+      |> String.replace(
+        "</head>",
+        ~s(  <link rel="stylesheet" href="/brand.css?c=#{String.trim_leading(Hoodride.Brand.accent(), "#")}">
+) <>
+          ~s(  <meta name="hoodride-brand" content="#{safe}">
+</head>),
+        global: false
+      )
+
+    # (the page's own English sentences: the name as the page's slots have
+    # it — in <bdi> where directions may clash, a right-to-left name here:
+    # round 65)
+    # (round 66: in <head> — the 404's <title> — tags would show as text,
+    # WHATWG "escapable raw text": the isolate characters there instead)
+    if lang == "en",
+      do:
+        html
+        |> fill_brand(safe, lang)
+        |> String.replace("{site}", site),
+      else: html
+  end
+
+  defp fill_brand(html, safe, lang) do
+    case String.split(html, "</head>", parts: 2) do
+      [head, body] ->
+        String.replace(head, "{brand}", Hoodride.Brand.isolate(safe, lang)) <>
+          "</head>" <> String.replace(body, "{brand}", Hoodride.Brand.bdi(safe, lang))
+
+      [only] ->
+        String.replace(only, "{brand}", Hoodride.Brand.bdi(safe, lang))
+    end
+  end
+
   # (3 capital letters, or USD: nothing odd ever reaches the page)
   defp currency do
     c = Hoodride.Admin.currency()
@@ -495,27 +775,33 @@ defmodule HoodrideWeb.PageController do
   end
 
   # The link preview (owner, 2026-11-02): what Facebook, iMessage, WhatsApp,
-  # X… show for a shared address — Open Graph (ogp.me) and X's large card.
+  # X… show for a shared address — Open Graph (ogp.me) and X's card (large
+  # for a wide picture, "summary" for the square icon: preview/0).
   # Addresses in full (Facebook needs them), from the server's own (PHX_HOST),
   # the picture by versioned address so a saved preview refreshes when it
-  # changes (og.png; source assets/og/). The line is the sign-in screen's.
-  @preview_line "Rides from your neighborhood"
+  # changes. The picture: preview/0; the line: the admin's (the Look card),
+  # else Brand's default line.
   defp link_preview(path) do
     base = HoodrideWeb.Endpoint.url()
-    image = base <> "/og.png?vsn=" <> (StaticVersions.of("og.png") || "")
+    # (the admin's picture and line — Hoodride.BrandFiles, Hoodride.Brand —
+    # else the app's own)
+    {picture, width, height, card} = preview()
+    image = base <> picture
+
+    line = Hoodride.Brand.preview_line()
 
     [
-      {"name", "description", @preview_line},
+      {"name", "description", line},
       {"property", "og:type", "website"},
-      {"property", "og:site_name", "Hood Ride"},
-      {"property", "og:title", "Hood Ride"},
-      {"property", "og:description", @preview_line},
+      {"property", "og:site_name", Hoodride.Brand.name()},
+      {"property", "og:title", Hoodride.Brand.name()},
+      {"property", "og:description", line},
       {"property", "og:url", base <> path},
       {"property", "og:image", image},
-      {"property", "og:image:width", "1200"},
-      {"property", "og:image:height", "630"},
-      {"property", "og:image:alt", "Hood Ride: " <> @preview_line},
-      {"name", "twitter:card", "summary_large_image"}
+      {"property", "og:image:width", Integer.to_string(width)},
+      {"property", "og:image:height", Integer.to_string(height)},
+      {"property", "og:image:alt", Hoodride.Brand.name() <> ": " <> line},
+      {"name", "twitter:card", card}
     ]
     |> Enum.map_join(fn {attr, key, value} ->
       ~s(  <meta #{attr}="#{key}" content="#{Plug.HTML.html_escape(value)}">\n)

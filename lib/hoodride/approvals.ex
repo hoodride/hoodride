@@ -1,0 +1,387 @@
+defmodule Hoodride.Approvals do
+  @moduledoc """
+  Approvals (admin batch 2 — owner, 2026-12-11): the admin's setting —
+  "off" (anyone may ride and drive, as before), "drivers" (driving needs
+  an admin's OK), "everyone" (using the app at all does) — Mastodon's
+  "approval required" sign-up mode. Turned on, EVERY account needs it,
+  those made before too (owner: no grandfathering); admins always count as
+  approved (an admin can't lock themselves out).
+
+  On the account (users): `applied_at` (asked — opening the app with
+  Everyone on, or "Apply to be a driver"), `approved_at`/`approved_by`,
+  `rejected_at`/`reject_reason` (the reason optional, shown to them).
+  Turned down: no appeal (as Mastodon servers); an admin can still approve
+  them later from People. Every decision and setting change is recorded
+  (Hoodride.Admin.record!/4).
+
+  Where it's checked: going online as a driver (Accounts.ready_to_drive?,
+  the row it reads anyway); with Everyone, the app's state and its
+  connection pass (AuthController — HoodrideWeb.BannedGate keeps a session
+  told "waiting" to its screen). Changing the setting takes effect at once
+  for those it stops: their connections closed (a ride in progress
+  finishes first — the owner's "never cut a ride"); they come back to the
+  waiting screen or, as drivers, to "Apply to be a driver".
+  """
+  import Ecto.Query
+  alias Hoodride.{Accounts, Admin, Limits, Repo}
+  alias Hoodride.Accounts.User
+
+  @modes ~w(off drivers everyone)
+
+  @doc "The setting: \"off\" | \"drivers\" | \"everyone\"."
+  def mode do
+    case Admin.setting("approval") do
+      m when m in @modes -> m
+      _ -> "off"
+    end
+  end
+
+  @doc """
+  Sets it, `by` an admin → :ok | {:error, :mode}. Recorded; those it stops
+  are taken off at once (their connections closed — not mid-ride).
+  """
+  def set_mode(mode, by) when mode in @modes and is_binary(by) do
+    :ok = save_mode(mode, by)
+    # (saved: taking people off now is its own step — failing (the
+    # database not answering), the setting still stands and is said so;
+    # they're checked at their next reconnect: round 11)
+    if mode != "off", do: stop_now()
+    :ok
+  end
+
+  def set_mode(_mode, _by), do: {:error, :mode}
+
+  # (the setting, its generation and its record: all or none — round 10)
+  defp save_mode(mode, by) do
+    {:ok, _} =
+      Repo.transaction(fn ->
+        :ok = Admin.put_setting("approval", mode)
+        bump_epoch()
+        Admin.record!(by, "approval_mode", nil, mode)
+      end)
+
+    :ok
+  rescue
+    e ->
+      Admin.reload_settings()
+      reraise e, __STACKTRACE__
+  end
+
+  defp stop_now do
+    stop_unapproved()
+  rescue
+    e ->
+      if Repo.down?(e) do
+        require Logger
+        Logger.warning("approvals: not everyone stopped now (#{Exception.message(e)})")
+      else
+        reraise e, __STACKTRACE__
+      end
+  end
+
+  # everyone connected now that the new setting stops: told to reconnect —
+  # the connection pass (Everyone) or going online (Drivers only) checks
+  # them again. A ride in progress: left alone (its connection too).
+  # (…and everyone NOT connected who still has something out: a car, a ✋,
+  # a request, or the grace — a phone locked a moment ago keeps them 5 min,
+  # and the ✋ could still be taken: round 54; and a connection holding the
+  # map's channel alone — its own left: the live map and drivers' names
+  # kept. Both channels' lists, as a ban's close_connections: round 55;
+  # and EVERY open connection, a channel held or not — all left, it could
+  # join again later: SocketStamps, one per admitted socket for as long as
+  # it lives — the complete list of live connections: round 56)
+  defp stop_unapproved do
+    ids =
+      (Registry.select(Hoodride.SocketStamps, [{{:"$1", :_, :_}, [], [:"$1"]}]) ++
+         Registry.select(Hoodride.UserChannels, [{{:"$1", :_, :_}, [], [:"$1"]}]) ++
+         Registry.select(Hoodride.WorldChannels, [{{:"$1", :_, :_}, [], [:"$1"]}]) ++
+         Hoodride.Geo.out_ids() ++ Hoodride.Requests.rider_ids())
+      |> Enum.uniq()
+
+    unless ids == [] do
+      users = Repo.all(from(u in User, where: u.id in ^ids))
+
+      for u <- users, not approved?(u), do: stop(u.id)
+    end
+
+    :ok
+  end
+
+  @doc """
+  A ride over (Hoodride.Rides): its people stopped now if the setting
+  stops them — skipped while the ride went on (the owner's "never cut a
+  ride"; review round 1). Everyone: both; Drivers only: the driver alone —
+  a rider may ride unapproved (review round 2). Off its own process: the
+  ride's end never waits on the database.
+  """
+  def after_ride(rider_id, driver_id) do
+    ids =
+      case mode() do
+        "everyone" -> [rider_id, driver_id]
+        "drivers" -> [driver_id]
+        _ -> []
+      end
+
+    unless ids == [] do
+      Task.Supervisor.start_child(Hoodride.Rides.Lookups, fn ->
+        for u <- Repo.all(from(u in User, where: u.id in ^ids)), not approved?(u), do: stop(u.id)
+      end)
+    end
+
+    :ok
+  end
+
+  @doc """
+  An admin removed (the panel — Hoodride.Admin.remove_admin/2): approvals
+  on and not approved on the account — stopped now, as anyone the setting
+  stops (round 3). → :ok
+  """
+  def after_admin_removed(identity) when is_binary(identity) do
+    with mode when mode != "off" <- mode(),
+         [p, id] <- String.split(identity, ":", parts: 2),
+         %User{} = u <- Repo.get_by(User, provider: p, provider_id: id),
+         false <- approved?(u) do
+      stop(u.id)
+    end
+
+    :ok
+  end
+
+  # off the map and told to reconnect — not mid-ride (the owner's "never
+  # cut a ride")
+  # (Everyone: riding stops too — the ✋ down and a waiting request
+  # withdrawn at once, the driver told; they stayed until the sweeper's
+  # grace ran out: review round 2)
+  # (Drivers only too, riders included: the disconnect is how a connected
+  # app hears of the setting — it reloads where driving stands, so Drive
+  # offers "Apply" instead of switching; they reconnect at once. Kept on
+  # purpose — review round 3's "riders disconnected" is that.)
+  defp stop(user_id) do
+    if Hoodride.Rides.ride_id_of_user(user_id) == nil do
+      Hoodride.Geo.driver_offline(user_id)
+
+      if mode() == "everyone" do
+        Hoodride.Geo.hand_down(user_id)
+        Hoodride.Requests.cancel(user_id)
+      end
+
+      HoodrideWeb.Endpoint.broadcast("user_socket:#{user_id}", "disconnect", %{})
+    end
+  end
+
+  @doc """
+  The checks' generation: a connection pass's "approved" note in a session
+  holds for this one only — a new setting, or someone turned down, starts
+  the next (AuthController.socket_token: no database read per connect for
+  an approved account, read again once after a change).
+  """
+  def epoch, do: Admin.setting("approval_epoch", "0")
+
+  defp bump_epoch,
+    do:
+      Admin.put_setting(
+        "approval_epoch",
+        # (a time — a counter from start-up began again at each restart,
+        # and an old session's note matched again: round 3 — and a count,
+        # the clock's own steps being as coarse as a millisecond: two
+        # changes in one gave the same generation: round 4)
+        "#{System.os_time(:nanosecond)}-#{System.unique_integer([:positive, :monotonic])}"
+      )
+
+  @doc "How many accounts the setting would stop now (not approved, not admins)."
+  def needing_count do
+    # (one count: it read every account and asked about each — on Home, for
+    # every unapproved account: round 6)
+    %{rows: [[n]]} =
+      Repo.query!(
+        "SELECT count(*) FROM users u WHERE u.approved_at IS NULL AND NOT EXISTS " <>
+          "(SELECT 1 FROM admins a WHERE a.identity = u.provider || ':' || u.provider_id)"
+      )
+
+    n
+  end
+
+  @doc """
+  Approved by an admin (on the account) — not merely an admin: a session
+  notes only this, so a removed admin is checked again (round 3).
+  """
+  def approved_on_account?(%{approved_at: at}), do: is_integer(at)
+  def approved_on_account?(_), do: false
+
+  @doc "Approved — or an admin (always)."
+  def approved?(%{approved_at: at}) when is_integer(at), do: true
+  def approved?(%{provider: p, provider_id: id}), do: Admin.admin?("#{p}:#{id}")
+  def approved?(_), do: false
+
+  @doc "May this account use the app (not \"everyone\", or approved)?"
+  def may_use?(user), do: mode() != "everyone" or approved?(user)
+
+  @doc "May this account drive (\"off\", or approved)?"
+  def may_drive?(user), do: mode() == "off" or approved?(user)
+
+  @doc """
+  Where this account stands: `{:approved, nil}`, `{:waiting, nil}` (asked),
+  `{:rejected, reason | nil}`, `{:none, nil}` (not asked yet).
+  """
+  def status(user) do
+    cond do
+      approved?(user) -> {:approved, nil}
+      is_integer(user.rejected_at) -> {:rejected, user.reject_reason}
+      is_integer(user.applied_at) -> {:waiting, nil}
+      true -> {:none, nil}
+    end
+  end
+
+  @doc "Asks for approval (once — asking again changes nothing) → :ok."
+  def apply(user_id) do
+    from(u in User, where: u.id == ^user_id and is_nil(u.applied_at))
+    |> Repo.update_all(set: [applied_at: System.os_time(:second)])
+
+    :ok
+  end
+
+  @doc "Approves `user_id` (asked or not; turned down before too) → :ok | :none."
+  def approve(user_id, by) when is_binary(by) do
+    now = System.os_time(:second)
+
+    {:ok, result} =
+      Repo.transaction(fn ->
+        case from(u in User, where: u.id == ^user_id)
+             |> Repo.update_all(
+               set: [
+                 approved_at: now,
+                 approved_by: by,
+                 rejected_at: nil,
+                 reject_reason: nil,
+                 applied_at: now
+               ]
+             ) do
+          {1, _} ->
+            Admin.record!(by, "approve", target(user_id))
+            :ok
+
+          _ ->
+            :none
+        end
+      end)
+
+    result
+  end
+
+  @doc """
+  Turns `user_id` down, `reason` optional (nil or blank: none) → :ok |
+  :none | {:error, :reason} (too long) | {:error, :text} (a control
+  character). Recorded.
+  """
+  def reject(user_id, reason, by) when is_binary(by) do
+    # (a form's \r\n: one \n — round 5)
+    reason =
+      if is_binary(reason),
+        do:
+          reason
+          |> String.replace(~r/\r\n?/, "\n")
+          # (a pasted tab: a space — round 6)
+          |> String.replace("\t", " ")
+          # (format characters — Persian's joiners, emoji's, direction
+          # marks: dropped, as a name's are — round 19)
+          |> String.replace(~r/\p{Cf}/u, "")
+          |> String.trim(),
+        else: ""
+
+    cond do
+      String.length(reason) > Limits.reject_reason_chars() ->
+        {:error, :reason}
+
+      # (a control character: its own answer — "too long" for a short
+      # reason misled: round 40)
+      Regex.match?(~r/[^\P{Cc}\n]/u, reason) ->
+        {:error, :text}
+
+      true ->
+        reason = if reason == "", do: nil, else: reason
+        now = System.os_time(:second)
+
+        {:ok, result} =
+          Repo.transaction(fn ->
+            case from(u in User, where: u.id == ^user_id)
+                 |> Repo.update_all(
+                   set: [
+                     rejected_at: now,
+                     reject_reason: reason,
+                     approved_at: nil,
+                     approved_by: nil
+                   ]
+                 ) do
+              {1, _} ->
+                Admin.record!(by, "reject", target(user_id), reason)
+                bump_epoch()
+                :ok
+
+              _ ->
+                :none
+            end
+          end)
+
+        # approved before and connected: stopped at once, as turning the
+        # setting on does (review round 1)
+        if result == :ok and mode() != "off", do: stop(user_id)
+        result
+    end
+  end
+
+  defp target(user_id) do
+    case Accounts.get_user(user_id) do
+      %User{provider: p, provider_id: id} -> "#{p}:#{id}"
+      _ -> nil
+    end
+  end
+
+  @doc """
+  The queue: asked, not decided, not banned — oldest first:
+  `%{id, name, photo, joined, applied_at}`.
+  """
+  # (an admin who had asked: approved as one — left out, as needing_count
+  # does; turning them down disconnected an admin: round 16)
+  def waiting do
+    Repo.all(
+      from(u in User,
+        where:
+          not is_nil(u.applied_at) and is_nil(u.approved_at) and is_nil(u.rejected_at) and
+            is_nil(u.banned_at) and
+            fragment(
+              "NOT EXISTS (SELECT 1 FROM admins a WHERE a.identity = ? || ':' || ?)",
+              u.provider,
+              u.provider_id
+            ),
+        order_by: [asc: u.applied_at, asc: u.id],
+        select: %{
+          id: u.id,
+          name: u.name,
+          photo: u.photo,
+          joined: u.inserted_at,
+          applied_at: u.applied_at
+        }
+      )
+    )
+  end
+
+  @doc "The waiting accounts' ids, in order (HoodrideWeb.AdminLists' marker)."
+  def waiting_ids, do: Enum.map(waiting(), & &1.id)
+
+  @doc "How many wait (the admin menu's badge)."
+  def waiting_count do
+    Repo.one(
+      from(u in User,
+        where:
+          not is_nil(u.applied_at) and is_nil(u.approved_at) and is_nil(u.rejected_at) and
+            is_nil(u.banned_at) and
+            fragment(
+              "NOT EXISTS (SELECT 1 FROM admins a WHERE a.identity = ? || ':' || ?)",
+              u.provider,
+              u.provider_id
+            ),
+        select: count()
+      )
+    )
+  end
+end

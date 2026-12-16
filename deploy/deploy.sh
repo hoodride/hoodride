@@ -23,10 +23,19 @@ if ! systemctl is-enabled --quiet hoodride-copies-prune.timer 2>/dev/null; then
   exit 1
 fi
 
+# the journal's keep time (the privacy page: logs 14 days) must be THIS
+# version's — only setup.sh puts it in place; it changed in round 21 (13
+# days: a daily file's oldest line is then 14 at most)
+if ! cmp -s deploy/journald-hoodride.conf /etc/systemd/journald.conf.d/hoodride.conf; then
+  echo "deploy: the journal's settings aren't this version's — run first:"
+  echo "  sudo bash $PWD/deploy/setup.sh"
+  exit 1
+fi
+
 # the root-owned helpers (sudo_rules.sh) must be THIS version's — an old
 # database copy step with a new deploy could copy the wrong files. Stopped
 # before anything is built: reinstalling them asks for your password.
-for pair in db_copy.sh:hoodride-db-copy host.sh:hoodride-host socket_get.sh:hoodride-socket-get admin_link.sh:hoodride-admin-link; do
+for pair in db_copy.sh:hoodride-db-copy host.sh:hoodride-host socket_get.sh:hoodride-socket-get admin_link.sh:hoodride-admin-link admin_remove.sh:hoodride-admin-remove; do
   if ! cmp -s "deploy/${pair%%:*}" "/usr/local/sbin/${pair#*:}"; then
     echo "deploy: /usr/local/sbin/${pair#*:} isn't this version's deploy/${pair%%:*} — run first:"
     echo "  sudo bash $PWD/deploy/sudo_rules.sh"

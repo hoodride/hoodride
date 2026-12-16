@@ -43,23 +43,119 @@ await journey("admincomputer: signed out on /admin (a computer): Sign in with Go
 
   step("she taps it: straight on to Google with the ready pass — as the admin's sign-in");
   const t0 = Date.now();
+  // (round 49: as the page goes, what it marked itself — kept in the tab's
+  // sessionStorage, read once back on this address)
+  await cleo.eval(`(addEventListener("pagehide", () => sessionStorage.setItem("__leaving", document.getElementById("admin-google").dataset.leaving || "")), true)`);
   await cleo.click("admin-google");
   while (held.count("https://accounts.google.com/") < 1 && Date.now() - t0 < 10000) await new Promise((r) => setTimeout(r, 50));
   check(held.count("https://accounts.google.com/") >= 1, "on to Google (the server allowed the start)");
+  // (round 49: the page itself marks it's leaving — the reset after a
+  // back/forward-cache return depends on it; a test that set it proved nothing)
+  await cleo.goto(`${BASE}/privacy`);
+  check((await cleo.eval(`sessionStorage.getItem("__leaving")`)) === "1", "leaving for Google: marked by the page itself");
   // (any account — no login_hint: AdminWebTest)
   await cleo.close();
 
-  step("the check fails in his browser as the page opens: nothing said yet; on the tap it tries again, then he's told");
+  step("the check fails in his browser as the page opens: nothing said yet; on the tap it tries again, then he's told it didn't work");
   const dev = await browser.visitor("BT-AdminDev");
   const held2 = await dev.holdRequests(["https://accounts.google.com/*", "https://challenges.cloudflare.com/*"]);
   await dev.onEveryPage(STAND_IN("error"));
   await dev.goto(`${BASE}/admin`);
   await dev.waitFor(`window.__answered === true`, "the early check failed", 10000);
-  check(await dev.eval(`document.getElementById("admin-blocked").hidden`), "nothing said before the tap");
+  check(await dev.eval(`document.getElementById("admin-blocked").hidden && document.getElementById("admin-failed").hidden`), "nothing said before the tap");
+  await dev.click("admin-google");
+  // (owner, 2026-12-12: the check failing — "didn't work", no cause named)
+  await dev.waitFor(`!document.getElementById("admin-failed").hidden`, "told: Sign-in didn't work — try again");
+  check(await dev.eval(`document.getElementById("admin-blocked").hidden`), "no blocker named");
+  // (round 46: told — the button ready again, not grayed)
+  check((await dev.eval(`document.getElementById("admin-google").getAttribute("aria-disabled")`)) !== "true", "failed: the button ready again");
+  // (and Cloudflare's script not loading at all — a blocker: its advice)
+  await dev.eval(`(document.getElementById("admin-failed").hidden = true, delete window.turnstile, HoodTurnstile.load = () => Promise.reject(new Error("blocked")), true)`);
   await dev.click("admin-google");
   await dev.waitFor(`!document.getElementById("admin-blocked").hidden`, "told: allow challenges.cloudflare.com, or another browser");
+  check((await dev.eval(`document.getElementById("admin-google").getAttribute("aria-disabled")`)) !== "true", "blocked: the button ready again");
+  // (round 47) on to Google, the page kept by the back/forward cache: shown
+  // again, the button ready (its answer stood in by one that never comes)
+  const kept = await dev.eval(`(() => {
+    HoodTurnstile.start = () => new Promise(() => {});
+    const b = document.getElementById("admin-google");
+    b.click();
+    const busy = b.getAttribute("aria-disabled");
+    // (round 48: back from another page mid-check — not gone: still busy)
+    window.dispatchEvent(new PageTransitionEvent("pageshow", { persisted: true }));
+    const midway = b.getAttribute("aria-disabled");
+    // (gone to Google, then back — a pageshow not from the cache: nothing)
+    b.dataset.leaving = "1";
+    window.dispatchEvent(new PageTransitionEvent("pageshow", { persisted: false }));
+    const fresh = b.getAttribute("aria-disabled");
+    window.dispatchEvent(new PageTransitionEvent("pageshow", { persisted: true }));
+    const after = b.getAttribute("aria-disabled");
+    // (round 50: on its way to Google, the trip stopped — navigateerror:
+    // ready again; its event stood in for)
+    b.click();
+    b.dataset.leaving = "1";
+    const busy2 = b.getAttribute("aria-disabled");
+    navigation.dispatchEvent(new ErrorEvent("navigateerror", { message: "aborted" }));
+    return { busy, midway, fresh, after, busy2, stopped: b.getAttribute("aria-disabled") };
+  })()`);
+  check(kept.busy2 === "true" && kept.stopped !== "true", "the trip to Google stopped: the button ready again", kept);
+  check(kept.busy === "true" && kept.midway === "true" && kept.fresh === "true" && kept.after !== "true", "back mid-check: still busy; back from Google (the page kept): ready again", kept);
   check(held2.count("https://accounts.google.com/") === 0, "not sent to Google");
   check(dev.errors.length === 0, "no page errors", dev.errors);
   await dev.close();
+
+  // (round 40) a weak signal: the check passes, but its pass, POSTed to
+  // /auth/start, neither answers nor fails — the button stayed busy, every
+  // later tap doing nothing, till a reload. Given up after the page's own
+  // limit (data-wait-ms, from Limits — shortened here): "Sign-in didn't
+  // work — try again", and the button works again
+  step("the pass's POST never answers: given up after the page's limit — told, and the button works again");
+  const eve = await browser.visitor("BT-AdminEve");
+  const held3 = await eve.holdRequests(["https://accounts.google.com/*", "https://challenges.cloudflare.com/*", `${BASE}/auth/start`]);
+  await eve.onEveryPage(STAND_IN("pass"));
+  await eve.goto(`${BASE}/admin`);
+  const wait = await eve.eval(`Number(document.getElementById("admin-google").getAttribute("data-wait-ms"))`);
+  // (its number: Limits.admin_start_wait_ms — AdminWebTest checks it's that)
+  check(Number.isInteger(wait) && wait > 1500, "the page carries the limit", wait);
+  await eve.eval(`(document.getElementById("admin-google").setAttribute("data-wait-ms", "1500"), true)`);
+  await eve.waitFor(`window.__answered === true`, "the check done", 10000);
+  await eve.click("admin-google");
+  // (round 45) while it waits, it looks it — grayed, a wait cursor, as the
+  // app's own sign-in button; it looked ready, and taps did nothing
+  const waiting = await eve.eval(`(() => { const b = document.getElementById("admin-google"), s = getComputedStyle(b); return { aria: b.getAttribute("aria-disabled"), opacity: Number(s.opacity), cursor: s.cursor }; })()`);
+  check(waiting.aria === "true" && waiting.opacity < 1 && waiting.cursor === "wait", "while it waits: the button grayed, a wait cursor", waiting);
+  await eve.waitFor(`!document.getElementById("admin-failed").hidden`, "told: Sign-in didn't work — try again", 10000);
+  const ready = await eve.eval(`(() => { const b = document.getElementById("admin-google"); return { aria: b.getAttribute("aria-disabled"), opacity: Number(getComputedStyle(b).opacity) }; })()`);
+  check(ready.aria !== "true" && ready.opacity === 1, "told: the button ready again", ready);
+  check(held3.count(`${BASE}/auth/start`) === 1, "one POST, held", held3.count(`${BASE}/auth/start`));
+  await eve.eval(`(document.getElementById("admin-failed").hidden = true, true)`);
+  // (the stand-in's next check passes too: a fresh pass for the second tap)
+  await eve.eval(`(window.turnstile.reset = () => setTimeout(() => window.__ts.callback("XXXX.DUMMY.TOKEN.XXXX"), 100), true)`);
+  await eve.click("admin-google");
+  await eve.waitFor(`!document.getElementById("admin-failed").hidden`, "the second tap works again — told again", 10000);
+  check(held3.count(`${BASE}/auth/start`) === 2, "a second POST sent (not stuck busy)", held3.count(`${BASE}/auth/start`));
+
+  // (round 41) the answer's head came, its body never (the stats poller's
+  // own case, round 38): the same limit covers the body — given up, told
+  step("the pass's answer starts but its body never ends: given up too — told");
+  await eve.eval(`(() => {
+    window.__realFetch = window.__realFetch || fetch;
+    window.fetch = (url, opts) => {
+      if (String(url).includes("/auth/start")) {
+        const sig = opts && opts.signal;
+        return Promise.resolve(new Response(new ReadableStream({ start(c) { sig && sig.addEventListener("abort", () => c.error(new DOMException("gave up", "AbortError"))); } }), { status: 200, headers: { "content-type": "application/json" } }));
+      }
+      return window.__realFetch(url, opts);
+    };
+    document.getElementById("admin-failed").hidden = true;
+    return true;
+  })()`);
+  await eve.click("admin-google");
+  await eve.waitFor(`!document.getElementById("admin-failed").hidden`, "body never ended: told — try again", 10000);
+  check((await eve.eval(`document.getElementById("admin-google").getAttribute("aria-disabled")`)) !== "true", "body stalled, told: the button ready again");
+  await eve.eval(`(window.fetch = window.__realFetch, true)`);
+  await held3.release();
+  check(eve.errors.length === 0, "no page errors", eve.errors);
+  await eve.close();
   await server("turnstile_off");
 });

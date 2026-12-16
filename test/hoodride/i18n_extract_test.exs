@@ -245,6 +245,24 @@ defmodule Hoodride.I18n.ExtractTest do
     end
   end
 
+  # (round 37) counted words: I18n.tn(lang, "one", "many", n) — both forms
+  # collected as one message; a form built at run time refused
+  test "the server's counted messages: both forms, one message" do
+    src = """
+    I18n.tn(lang, "Reported by {count} person", "Reported by {count} people", n)
+    """
+
+    {:ok, [m]} = Extract.scan_ex(src, "s.ex")
+
+    assert {m.msgid, m.plural, m.line} ==
+             {"Reported by {count} person", "Reported by {count} people", 1}
+
+    for bad <- [~S|I18n.tn(lang, "a #{x}", "b", n)|, ~S|I18n.tn(lang, one, "b", n)|] do
+      assert {:error, [problem]} = Extract.scan_ex("\n" <> bad, "s.ex"), bad
+      assert problem =~ "s.ex:2:"
+    end
+  end
+
   # a translation kept in line with the list (gettext's msgmerge, no fuzzy)
   test "merge: translations kept, new messages blank, gone ones dropped, header kept" do
     alias Expo.Message.{Plural, Singular}

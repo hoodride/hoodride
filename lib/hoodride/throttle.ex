@@ -63,6 +63,13 @@ defmodule Hoodride.Throttle do
   def take_block_action(user_id),
     do: take_all([{{:block, user_id}, @day, @block_actions_per_day}])
 
+  @doc "Take one of the day's reports (Hoodride.Reports): `:ok`, or `{:deny, ms}`."
+  def take_report(user_id),
+    do: take_all([{{:report, user_id}, @day, Hoodride.Limits.reports_per_day()}])
+
+  @doc "The report didn't go through: its allowance back."
+  def give_back_report(user_id), do: RateLimit.give_back({:report, user_id})
+
   @doc "The block or unblock didn't change anything: its allowance back."
   def give_back_block_action(user_id), do: RateLimit.give_back({:block, user_id})
 

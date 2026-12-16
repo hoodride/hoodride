@@ -77,7 +77,9 @@ for (const page of ["privacy", "terms"]) {
   // the English phrases, to catch any left untranslated — a whole paragraph
   // or half of one: each run of text between tags, cut at punctuation;
   // those with English words in them beyond the names that stay as they are
-  const KEEP = /Hood Ride|Google Maps|Google|Cloudflare Web Analytics|Cloudflare|OpenFreeMap|Do Not Track|HTTPS|contact@hoodride\.app|\bIP\b/g;
+  // (a placeholder — {operator}, {email}, {brand} — stays as written in
+  // every language: admin batch 2's legal templates)
+  const KEEP = /\{\w+\}|Hood Ride|Google Maps|Google|Cloudflare Web Analytics|Cloudflare|OpenFreeMap|Do Not Track|HTTPS|contact@hoodride\.app|\bIP\b/g;
   const enTexts = [
     ...new Set(
       all(noComments(enBody.split("<body>")[1]), />([^<]+)</g)

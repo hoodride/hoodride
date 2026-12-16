@@ -13,7 +13,11 @@
     "block": "\\bblock(ed|s)?\\b",
     "location": "\\blocation\\b",
     "admin": "\\badmin\\b",
-    "currency": "\\bcurrenc(y|ies)\\b"
+    "currency": "\\bcurrenc(y|ies)\\b",
+    "ban": "\\bban(s|ned|ning)?\\b",
+    "appeal": "\\bappeal(s|ed)?\\b",
+    "approval": "\\bapprov(e|ed|es|al|als)\\b",
+    "report": "\\breport(s|ed)?\\b"
   },
   "exact": {
     "place": [
@@ -96,6 +100,22 @@
         "currency": {
           "stem": "ምንዛሬ",
           "word": "ምንዛሬ"
+        },
+        "ban": {
+          "stem": "ክልከ|ከልክ|ከለከ|ከልከ",
+          "word": "መከልከል"
+        },
+        "appeal": {
+          "stem": "ይግባ",
+          "word": "ይግባኝ"
+        },
+        "approval": {
+          "stem": "ጽድ|ጸድ|ጽደ|ጸደ",
+          "word": "ማጽደቅ"
+        },
+        "report": {
+          "stem": "ሪፖር",
+          "word": "ሪፖርት"
         }
       },
       "exempt": [
@@ -121,15 +141,15 @@
         },
         {
           "term": "location",
-          "msgid": "open the menu › Settings › Sites and downloads › Site permissions › Location › allow Hood Ride"
+          "msgid": "open the menu › Settings › Sites and downloads › Site permissions › Location › allow {brand}"
         },
         {
           "term": "location",
-          "msgid": "open your browser's Settings › Privacy and security › Site settings › Location › allow Hood Ride"
+          "msgid": "open your browser's Settings › Privacy and security › Site settings › Location › allow {brand}"
         },
         {
           "term": "location",
-          "msgid": "open {app} › ⋮ › Settings › Site settings › Location › allow Hood Ride"
+          "msgid": "open {app} › ⋮ › Settings › Site settings › Location › allow {brand}"
         },
         {
           "term": "location",
@@ -230,6 +250,22 @@
         "currency": {
           "stem": "عملة",
           "word": "العملة"
+        },
+        "ban": {
+          "stem": "تعليق|معلق|علق",
+          "word": "تعليق الحساب"
+        },
+        "appeal": {
+          "stem": "اعتراض",
+          "word": "اعتراض"
+        },
+        "approval": {
+          "stem": "موافق|وافق",
+          "word": "موافقة"
+        },
+        "report": {
+          "stem": "بلاغ|أبلغ",
+          "word": "بلاغ"
         }
       },
       "exempt": [
@@ -312,6 +348,22 @@
         "currency": {
           "stem": "মুদ্রা",
           "word": "মুদ্রা"
+        },
+        "ban": {
+          "stem": "ব্যান",
+          "word": "ব্যান"
+        },
+        "appeal": {
+          "stem": "আপিল",
+          "word": "আপিল"
+        },
+        "approval": {
+          "stem": "অনুমোদ",
+          "word": "অনুমোদন"
+        },
+        "report": {
+          "stem": "রিপোর্ট",
+          "word": "রিপোর্ট"
         }
       },
       "exempt": [
@@ -394,6 +446,22 @@
         "currency": {
           "stem": "moneda",
           "word": "moneda"
+        },
+        "ban": {
+          "stem": "susp",
+          "word": "suspendre"
+        },
+        "appeal": {
+          "stem": "recur|recórr",
+          "word": "recurs"
+        },
+        "approval": {
+          "stem": "aprov",
+          "word": "aprovar"
+        },
+        "report": {
+          "stem": "denunci|denúnci",
+          "word": "denunciar"
         }
       },
       "exempt": [
@@ -472,6 +540,22 @@
         "currency": {
           "stem": "měn",
           "word": "měna"
+        },
+        "ban": {
+          "stem": "pozastav",
+          "word": "pozastavit"
+        },
+        "appeal": {
+          "stem": "odvol",
+          "word": "odvolání"
+        },
+        "approval": {
+          "stem": "schv[aá]l",
+          "word": "schválit"
+        },
+        "report": {
+          "stem": "nahl",
+          "word": "nahlásit"
         }
       },
       "exempt": [
@@ -558,6 +642,22 @@
         "currency": {
           "stem": "valuta",
           "word": "valuta"
+        },
+        "ban": {
+          "stem": "udeluk",
+          "word": "udelukke"
+        },
+        "appeal": {
+          "stem": "klag",
+          "word": "klage"
+        },
+        "approval": {
+          "stem": "godkend",
+          "word": "godkende"
+        },
+        "report": {
+          "stem": "anmeld",
+          "word": "anmelde"
         }
       },
       "exempt": [
@@ -583,11 +683,11 @@
         },
         {
           "term": "location",
-          "msgid": "open your browser's Settings › Privacy and security › Site settings › Location › allow Hood Ride"
+          "msgid": "open your browser's Settings › Privacy and security › Site settings › Location › allow {brand}"
         },
         {
           "term": "location",
-          "msgid": "open {app} › ⋮ › Settings › Site settings › Location › allow Hood Ride"
+          "msgid": "open {app} › ⋮ › Settings › Site settings › Location › allow {brand}"
         },
         {
           "term": "location",
@@ -696,6 +796,22 @@
         "currency": {
           "stem": "währung",
           "word": "Währung"
+        },
+        "ban": {
+          "stem": "sperr",
+          "word": "sperren"
+        },
+        "appeal": {
+          "stem": "einspr",
+          "word": "Einspruch"
+        },
+        "approval": {
+          "stem": "genehmig",
+          "word": "genehmigen"
+        },
+        "report": {
+          "stem": "meld",
+          "word": "melden"
         }
       },
       "exempt": [
@@ -778,6 +894,22 @@
         "currency": {
           "stem": "ν[οό]μ[ιί]σμ",
           "word": "νόμισμα"
+        },
+        "ban": {
+          "stem": "αναστ",
+          "word": "αναστολή"
+        },
+        "appeal": {
+          "stem": "[εέ]νστ",
+          "word": "ένσταση"
+        },
+        "approval": {
+          "stem": "[εέ]γκρ",
+          "word": "έγκριση"
+        },
+        "report": {
+          "stem": "αναφ",
+          "word": "αναφορά"
         }
       },
       "exempt": [
@@ -868,6 +1000,22 @@
         "currency": {
           "stem": "moneda",
           "word": "moneda"
+        },
+        "ban": {
+          "stem": "suspen",
+          "word": "suspender"
+        },
+        "appeal": {
+          "stem": "apela",
+          "word": "apelación"
+        },
+        "approval": {
+          "stem": "aprob|aprue",
+          "word": "aprobar"
+        },
+        "report": {
+          "stem": "denunci",
+          "word": "denunciar"
         }
       },
       "exempt": [
@@ -954,6 +1102,22 @@
         "currency": {
           "stem": "واحد پول",
           "word": "واحد پول"
+        },
+        "ban": {
+          "stem": "تعلیق",
+          "word": "تعلیق"
+        },
+        "appeal": {
+          "stem": "اعتراض",
+          "word": "اعتراض"
+        },
+        "approval": {
+          "stem": "تأیید|تایید",
+          "word": "تأیید"
+        },
+        "report": {
+          "stem": "گزارش",
+          "word": "گزارش"
         }
       },
       "exempt": [
@@ -975,15 +1139,15 @@
         },
         {
           "term": "location",
-          "msgid": "open the menu › Settings › Sites and downloads › Site permissions › Location › allow Hood Ride"
+          "msgid": "open the menu › Settings › Sites and downloads › Site permissions › Location › allow {brand}"
         },
         {
           "term": "location",
-          "msgid": "open your browser's Settings › Privacy and security › Site settings › Location › allow Hood Ride"
+          "msgid": "open your browser's Settings › Privacy and security › Site settings › Location › allow {brand}"
         },
         {
           "term": "location",
-          "msgid": "open {app} › ⋮ › Settings › Site settings › Location › allow Hood Ride"
+          "msgid": "open {app} › ⋮ › Settings › Site settings › Location › allow {brand}"
         },
         {
           "term": "location",
@@ -1084,6 +1248,22 @@
         "currency": {
           "stem": "valuut",
           "word": "valuutta"
+        },
+        "ban": {
+          "stem": "kielto|kiello|kiellet",
+          "word": "kielto"
+        },
+        "appeal": {
+          "stem": "valit",
+          "word": "valitus"
+        },
+        "approval": {
+          "stem": "hyväksy",
+          "word": "hyväksyä"
+        },
+        "report": {
+          "stem": "ilmoit",
+          "word": "ilmoittaa"
         }
       },
       "exempt": [
@@ -1166,6 +1346,22 @@
         "currency": {
           "stem": "salapi",
           "word": "salapi"
+        },
+        "ban": {
+          "stem": "\\bban\\b",
+          "word": "i-ban"
+        },
+        "appeal": {
+          "stem": "apela",
+          "word": "apela"
+        },
+        "approval": {
+          "stem": "apruba",
+          "word": "aprubahan"
+        },
+        "report": {
+          "stem": "report",
+          "word": "i-report"
         }
       },
       "exempt": [
@@ -1183,7 +1379,7 @@
         },
         {
           "term": "location",
-          "msgid": "open the menu › Settings › Sites and downloads › Site permissions › Location › allow Hood Ride"
+          "msgid": "open the menu › Settings › Sites and downloads › Site permissions › Location › allow {brand}"
         },
         {
           "term": "location",
@@ -1260,6 +1456,22 @@
         "currency": {
           "stem": "devise",
           "word": "devise"
+        },
+        "ban": {
+          "stem": "suspen",
+          "word": "suspendre"
+        },
+        "appeal": {
+          "stem": "appel",
+          "word": "appel"
+        },
+        "approval": {
+          "stem": "approb|approuv",
+          "word": "approuver"
+        },
+        "report": {
+          "stem": "signal",
+          "word": "signaler"
         }
       },
       "exempt": [
@@ -1358,6 +1570,22 @@
         "currency": {
           "stem": "ચલણ",
           "word": "ચલણ"
+        },
+        "ban": {
+          "stem": "પ્રતિબંધ",
+          "word": "પ્રતિબંધ"
+        },
+        "appeal": {
+          "stem": "અપીલ",
+          "word": "અપીલ"
+        },
+        "approval": {
+          "stem": "મંજૂર",
+          "word": "મંજૂરી"
+        },
+        "report": {
+          "stem": "રિપોર્ટ",
+          "word": "રિપોર્ટ"
         }
       },
       "exempt": [
@@ -1472,6 +1700,22 @@
         "currency": {
           "stem": "מטבע",
           "word": "מטבע"
+        },
+        "ban": {
+          "stem": "השע|מושע|הושע",
+          "word": "השעיה"
+        },
+        "appeal": {
+          "stem": "ערעור",
+          "word": "ערעור"
+        },
+        "approval": {
+          "stem": "איש|אוש|לאשר|מאשר",
+          "word": "אישור"
+        },
+        "report": {
+          "stem": "דיווח|דווח",
+          "word": "דיווח"
         }
       },
       "exempt": [
@@ -1562,6 +1806,22 @@
         "currency": {
           "stem": "मुद्रा",
           "word": "मुद्रा"
+        },
+        "ban": {
+          "stem": "बैन",
+          "word": "बैन"
+        },
+        "appeal": {
+          "stem": "अपील",
+          "word": "अपील"
+        },
+        "approval": {
+          "stem": "मंज",
+          "word": "मंज़ूरी"
+        },
+        "report": {
+          "stem": "रिपोर्ट",
+          "word": "रिपोर्ट"
         }
       },
       "exempt": [
@@ -1599,15 +1859,15 @@
         },
         {
           "term": "location",
-          "msgid": "open the menu › Settings › Sites and downloads › Site permissions › Location › allow Hood Ride"
+          "msgid": "open the menu › Settings › Sites and downloads › Site permissions › Location › allow {brand}"
         },
         {
           "term": "location",
-          "msgid": "open your browser's Settings › Privacy and security › Site settings › Location › allow Hood Ride"
+          "msgid": "open your browser's Settings › Privacy and security › Site settings › Location › allow {brand}"
         },
         {
           "term": "location",
-          "msgid": "open {app} › ⋮ › Settings › Site settings › Location › allow Hood Ride"
+          "msgid": "open {app} › ⋮ › Settings › Site settings › Location › allow {brand}"
         },
         {
           "term": "location",
@@ -1696,6 +1956,22 @@
         "currency": {
           "stem": "nyiaj",
           "word": "nyiaj"
+        },
+        "ban": {
+          "stem": "txwv",
+          "word": "txwv"
+        },
+        "appeal": {
+          "stem": "foob",
+          "word": "foob rov qab"
+        },
+        "approval": {
+          "stem": "pom zoo",
+          "word": "pom zoo"
+        },
+        "report": {
+          "stem": "ceeb toom",
+          "word": "ceeb toom"
         }
       },
       "exempt": [
@@ -1733,15 +2009,15 @@
         },
         {
           "term": "location",
-          "msgid": "open the menu › Settings › Sites and downloads › Site permissions › Location › allow Hood Ride"
+          "msgid": "open the menu › Settings › Sites and downloads › Site permissions › Location › allow {brand}"
         },
         {
           "term": "location",
-          "msgid": "open your browser's Settings › Privacy and security › Site settings › Location › allow Hood Ride"
+          "msgid": "open your browser's Settings › Privacy and security › Site settings › Location › allow {brand}"
         },
         {
           "term": "location",
-          "msgid": "open {app} › ⋮ › Settings › Site settings › Location › allow Hood Ride"
+          "msgid": "open {app} › ⋮ › Settings › Site settings › Location › allow {brand}"
         },
         {
           "term": "location",
@@ -1830,6 +2106,22 @@
         "currency": {
           "stem": "valut",
           "word": "valuta"
+        },
+        "ban": {
+          "stem": "suspen",
+          "word": "suspendirati"
+        },
+        "appeal": {
+          "stem": "žalb|žali",
+          "word": "žalba"
+        },
+        "approval": {
+          "stem": "odobr",
+          "word": "odobriti"
+        },
+        "report": {
+          "stem": "prijav",
+          "word": "prijaviti"
         }
       },
       "exempt": [
@@ -1948,6 +2240,22 @@
         "currency": {
           "stem": "deviz",
           "word": "deviz"
+        },
+        "ban": {
+          "stem": "entèdi",
+          "word": "entèdi"
+        },
+        "appeal": {
+          "stem": "apèl",
+          "word": "apèl"
+        },
+        "approval": {
+          "stem": "apwo",
+          "word": "apwouve"
+        },
+        "report": {
+          "stem": "siyal",
+          "word": "siyale"
         }
       },
       "exempt": [
@@ -2009,15 +2317,15 @@
         },
         {
           "term": "location",
-          "msgid": "open the menu › Settings › Sites and downloads › Site permissions › Location › allow Hood Ride"
+          "msgid": "open the menu › Settings › Sites and downloads › Site permissions › Location › allow {brand}"
         },
         {
           "term": "location",
-          "msgid": "open your browser's Settings › Privacy and security › Site settings › Location › allow Hood Ride"
+          "msgid": "open your browser's Settings › Privacy and security › Site settings › Location › allow {brand}"
         },
         {
           "term": "location",
-          "msgid": "open {app} › ⋮ › Settings › Site settings › Location › allow Hood Ride"
+          "msgid": "open {app} › ⋮ › Settings › Site settings › Location › allow {brand}"
         },
         {
           "term": "location",
@@ -2110,6 +2418,22 @@
         "currency": {
           "stem": "pénznem",
           "word": "pénznem"
+        },
+        "ban": {
+          "stem": "felfüggeszt",
+          "word": "felfüggeszt"
+        },
+        "appeal": {
+          "stem": "fellebbez",
+          "word": "fellebbezés"
+        },
+        "approval": {
+          "stem": "jóváhagy",
+          "word": "jóváhagy"
+        },
+        "report": {
+          "stem": "jelent",
+          "word": "jelent"
         }
       },
       "exempt": [
@@ -2224,6 +2548,22 @@
         "currency": {
           "stem": "mata uang",
           "word": "mata uang"
+        },
+        "ban": {
+          "stem": "tangguh|nangguh",
+          "word": "menangguhkan"
+        },
+        "appeal": {
+          "stem": "banding",
+          "word": "banding"
+        },
+        "approval": {
+          "stem": "setuju|nyetuju",
+          "word": "menyetujui"
+        },
+        "report": {
+          "stem": "lapor",
+          "word": "melaporkan"
         }
       },
       "exempt": [
@@ -2338,6 +2678,22 @@
         "currency": {
           "stem": "valut",
           "word": "valuta"
+        },
+        "ban": {
+          "stem": "sosp",
+          "word": "sospendere"
+        },
+        "appeal": {
+          "stem": "ricors",
+          "word": "ricorso"
+        },
+        "approval": {
+          "stem": "approv",
+          "word": "approvare"
+        },
+        "report": {
+          "stem": "segnal",
+          "word": "segnalare"
         }
       },
       "exempt": [
@@ -2464,6 +2820,22 @@
         "currency": {
           "stem": "通貨",
           "word": "通貨"
+        },
+        "ban": {
+          "stem": "利用停止",
+          "word": "利用停止"
+        },
+        "appeal": {
+          "stem": "異議",
+          "word": "異議申し立て"
+        },
+        "approval": {
+          "stem": "承認",
+          "word": "承認"
+        },
+        "report": {
+          "stem": "通報",
+          "word": "通報"
         }
       },
       "exempt": [
@@ -2569,6 +2941,22 @@
         "currency": {
           "stem": "ಕರೆನ್ಸಿ",
           "word": "ಕರೆನ್ಸಿ"
+        },
+        "ban": {
+          "stem": "ನಿಷೇಧ",
+          "word": "ನಿಷೇಧ"
+        },
+        "appeal": {
+          "stem": "ಮೇಲ್ಮನವಿ",
+          "word": "ಮೇಲ್ಮನವಿ"
+        },
+        "approval": {
+          "stem": "ಅನುಮೋದ",
+          "word": "ಅನುಮೋದನೆ"
+        },
+        "report": {
+          "stem": "ವರದಿ",
+          "word": "ವರದಿ"
         }
       },
       "exempt": [
@@ -2663,6 +3051,22 @@
         "currency": {
           "stem": "통화",
           "word": "통화"
+        },
+        "ban": {
+          "stem": "정지",
+          "word": "정지"
+        },
+        "appeal": {
+          "stem": "이의",
+          "word": "이의 제기"
+        },
+        "approval": {
+          "stem": "승인",
+          "word": "승인"
+        },
+        "report": {
+          "stem": "신고",
+          "word": "신고"
         }
       },
       "exempt": [
@@ -2768,6 +3172,22 @@
         "currency": {
           "stem": "കറൻസി",
           "word": "കറൻസി"
+        },
+        "ban": {
+          "stem": "വിലക്ക",
+          "word": "വിലക്ക്"
+        },
+        "appeal": {
+          "stem": "അപ്പീ",
+          "word": "അപ്പീൽ"
+        },
+        "approval": {
+          "stem": "അംഗീക",
+          "word": "അംഗീകാരം"
+        },
+        "report": {
+          "stem": "റിപ്പോർട്ട",
+          "word": "റിപ്പോർട്ട്"
         }
       },
       "exempt": [
@@ -2797,7 +3217,7 @@
         },
         {
           "term": "location",
-          "msgid": "open your browser's Settings › Privacy and security › Site settings › Location › allow Hood Ride"
+          "msgid": "open your browser's Settings › Privacy and security › Site settings › Location › allow {brand}"
         },
         {
           "term": "location",
@@ -2870,6 +3290,22 @@
         "currency": {
           "stem": "चलन",
           "word": "चलन"
+        },
+        "ban": {
+          "stem": "बंदी",
+          "word": "बंदी"
+        },
+        "appeal": {
+          "stem": "अपील",
+          "word": "अपील"
+        },
+        "approval": {
+          "stem": "मंज",
+          "word": "मंजुरी"
+        },
+        "report": {
+          "stem": "तक्रार",
+          "word": "तक्रार"
         }
       },
       "exempt": [
@@ -2944,6 +3380,22 @@
         "currency": {
           "stem": "mata wang",
           "word": "mata wang"
+        },
+        "ban": {
+          "stem": "gantung",
+          "word": "gantung"
+        },
+        "appeal": {
+          "stem": "rayu",
+          "word": "rayuan"
+        },
+        "approval": {
+          "stem": "lulus",
+          "word": "luluskan"
+        },
+        "report": {
+          "stem": "lapor",
+          "word": "laporkan"
         }
       },
       "exempt": [
@@ -3030,6 +3482,22 @@
         "currency": {
           "stem": "valuta",
           "word": "valuta"
+        },
+        "ban": {
+          "stem": "utesteng",
+          "word": "utestenge"
+        },
+        "appeal": {
+          "stem": "klag",
+          "word": "klage"
+        },
+        "approval": {
+          "stem": "godkjen",
+          "word": "godkjenne"
+        },
+        "report": {
+          "stem": "rapport",
+          "word": "rapportere"
         }
       },
       "exempt": [
@@ -3132,6 +3600,22 @@
         "currency": {
           "stem": "valuta",
           "word": "valuta"
+        },
+        "ban": {
+          "stem": "schors",
+          "word": "schorsen"
+        },
+        "appeal": {
+          "stem": "bezwa",
+          "word": "bezwaar"
+        },
+        "approval": {
+          "stem": "goedke|goedgek",
+          "word": "goedkeuren"
+        },
+        "report": {
+          "stem": "meld|gemeld",
+          "word": "melden"
         }
       },
       "exempt": [
@@ -3234,6 +3718,22 @@
         "currency": {
           "stem": "ମୁଦ୍ରା",
           "word": "ମୁଦ୍ରା"
+        },
+        "ban": {
+          "stem": "ନିଷେଧ",
+          "word": "ନିଷେଧ"
+        },
+        "appeal": {
+          "stem": "ଅପିଲ",
+          "word": "ଅପିଲ"
+        },
+        "approval": {
+          "stem": "ଅନୁମୋଦ",
+          "word": "ଅନୁମୋଦନ"
+        },
+        "report": {
+          "stem": "ରିପୋର୍ଟ",
+          "word": "ରିପୋର୍ଟ"
         }
       },
       "exempt": [
@@ -3328,6 +3828,22 @@
         "currency": {
           "stem": "ਮੁਦਰਾ",
           "word": "ਮੁਦਰਾ"
+        },
+        "ban": {
+          "stem": "ਪਾਬੰਦੀ",
+          "word": "ਪਾਬੰਦੀ"
+        },
+        "appeal": {
+          "stem": "ਅਪੀਲ",
+          "word": "ਅਪੀਲ"
+        },
+        "approval": {
+          "stem": "ਮਨਜ",
+          "word": "ਮਨਜ਼ੂਰੀ"
+        },
+        "report": {
+          "stem": "ਰਿਪੋਰਟ",
+          "word": "ਰਿਪੋਰਟ"
         }
       },
       "exempt": [
@@ -3349,7 +3865,7 @@
         },
         {
           "term": "location",
-          "msgid": "open your browser's Settings › Privacy and security › Site settings › Location › allow Hood Ride"
+          "msgid": "open your browser's Settings › Privacy and security › Site settings › Location › allow {brand}"
         }
       ]
     },
@@ -3418,6 +3934,22 @@
         "currency": {
           "stem": "walut",
           "word": "waluta"
+        },
+        "ban": {
+          "stem": "zawie[sś]",
+          "word": "zawiesić"
+        },
+        "appeal": {
+          "stem": "odwoł",
+          "word": "odwołanie"
+        },
+        "approval": {
+          "stem": "zatwierd",
+          "word": "zatwierdzić"
+        },
+        "report": {
+          "stem": "zgł",
+          "word": "zgłosić"
         }
       },
       "exempt": [
@@ -3512,6 +4044,22 @@
         "currency": {
           "stem": "moeda",
           "word": "moeda"
+        },
+        "ban": {
+          "stem": "suspen|suspens",
+          "word": "suspender"
+        },
+        "appeal": {
+          "stem": "recur|recorr",
+          "word": "recurso"
+        },
+        "approval": {
+          "stem": "aprov",
+          "word": "aprovar"
+        },
+        "report": {
+          "stem": "denunc|denúnc",
+          "word": "denunciar"
         }
       },
       "exempt": [
@@ -3525,7 +4073,7 @@
         },
         {
           "term": "location",
-          "msgid": "open the menu › Settings › Sites and downloads › Site permissions › Location › allow Hood Ride"
+          "msgid": "open the menu › Settings › Sites and downloads › Site permissions › Location › allow {brand}"
         },
         {
           "term": "location",
@@ -3602,6 +4150,22 @@
         "currency": {
           "stem": "moned",
           "word": "monedă"
+        },
+        "ban": {
+          "stem": "suspend",
+          "word": "suspenda"
+        },
+        "appeal": {
+          "stem": "contest",
+          "word": "contestație"
+        },
+        "approval": {
+          "stem": "aprob",
+          "word": "aproba"
+        },
+        "report": {
+          "stem": "raport",
+          "word": "raporta"
         }
       },
       "exempt": [
@@ -3704,6 +4268,22 @@
         "currency": {
           "stem": "валют",
           "word": "валюта"
+        },
+        "ban": {
+          "stem": "доступ",
+          "word": "закрыть доступ"
+        },
+        "appeal": {
+          "stem": "обжал",
+          "word": "обжалование"
+        },
+        "approval": {
+          "stem": "одобр",
+          "word": "одобрить"
+        },
+        "report": {
+          "stem": "жалоб|пожалов",
+          "word": "пожаловаться"
         }
       },
       "exempt": [
@@ -3757,11 +4337,11 @@
         },
         {
           "term": "location",
-          "msgid": "open your browser's Settings › Privacy and security › Site settings › Location › allow Hood Ride"
+          "msgid": "open your browser's Settings › Privacy and security › Site settings › Location › allow {brand}"
         },
         {
           "term": "location",
-          "msgid": "open {app} › ⋮ › Settings › Site settings › Location › allow Hood Ride"
+          "msgid": "open {app} › ⋮ › Settings › Site settings › Location › allow {brand}"
         },
         {
           "term": "location",
@@ -3854,6 +4434,22 @@
         "currency": {
           "stem": "men",
           "word": "mena"
+        },
+        "ban": {
+          "stem": "pozastav",
+          "word": "pozastaviť"
+        },
+        "appeal": {
+          "stem": "odvol",
+          "word": "odvolanie"
+        },
+        "approval": {
+          "stem": "schv[aá][lľ]",
+          "word": "schváliť"
+        },
+        "report": {
+          "stem": "nahl",
+          "word": "nahlásiť"
         }
       },
       "exempt": [
@@ -3948,6 +4544,22 @@
         "currency": {
           "stem": "valut",
           "word": "valuta"
+        },
+        "ban": {
+          "stem": "suspen",
+          "word": "suspendirati"
+        },
+        "appeal": {
+          "stem": "pritož",
+          "word": "pritožba"
+        },
+        "approval": {
+          "stem": "odobr",
+          "word": "odobriti"
+        },
+        "report": {
+          "stem": "prijav",
+          "word": "prijaviti"
         }
       },
       "exempt": [
@@ -4038,6 +4650,22 @@
         "currency": {
           "stem": "lacag",
           "word": "lacag"
+        },
+        "ban": {
+          "stem": "mamnuu",
+          "word": "mamnuuc"
+        },
+        "appeal": {
+          "stem": "racfaan",
+          "word": "racfaan"
+        },
+        "approval": {
+          "stem": "ansix",
+          "word": "ansixin"
+        },
+        "report": {
+          "stem": "warbix",
+          "word": "warbixin"
         }
       },
       "exempt": [
@@ -4059,15 +4687,15 @@
         },
         {
           "term": "location",
-          "msgid": "open the menu › Settings › Sites and downloads › Site permissions › Location › allow Hood Ride"
+          "msgid": "open the menu › Settings › Sites and downloads › Site permissions › Location › allow {brand}"
         },
         {
           "term": "location",
-          "msgid": "open your browser's Settings › Privacy and security › Site settings › Location › allow Hood Ride"
+          "msgid": "open your browser's Settings › Privacy and security › Site settings › Location › allow {brand}"
         },
         {
           "term": "location",
-          "msgid": "open {app} › ⋮ › Settings › Site settings › Location › allow Hood Ride"
+          "msgid": "open {app} › ⋮ › Settings › Site settings › Location › allow {brand}"
         },
         {
           "term": "location",
@@ -4103,7 +4731,7 @@
         },
         {
           "term": "block",
-          "msgid": "📍 Location is blocked for Hood Ride — allow it {why}: {steps}"
+          "msgid": "📍 Location is blocked for {brand} — allow it {why}: {steps}"
         }
       ]
     },
@@ -4172,6 +4800,22 @@
         "currency": {
           "stem": "valuta",
           "word": "valuta"
+        },
+        "ban": {
+          "stem": "stäng",
+          "word": "stänga av"
+        },
+        "appeal": {
+          "stem": "överklag",
+          "word": "överklagande"
+        },
+        "approval": {
+          "stem": "godkän",
+          "word": "godkänna"
+        },
+        "report": {
+          "stem": "anmäl",
+          "word": "anmäla"
         }
       },
       "exempt": [
@@ -4274,6 +4918,22 @@
         "currency": {
           "stem": "sarafu",
           "word": "sarafu"
+        },
+        "ban": {
+          "stem": "marufuku",
+          "word": "marufuku"
+        },
+        "appeal": {
+          "stem": "rufaa",
+          "word": "rufaa"
+        },
+        "approval": {
+          "stem": "idhini",
+          "word": "idhini"
+        },
+        "report": {
+          "stem": "ripoti",
+          "word": "ripoti"
         }
       },
       "exempt": [
@@ -4368,6 +5028,22 @@
         "currency": {
           "stem": "நாணய",
           "word": "நாணயம்"
+        },
+        "ban": {
+          "stem": "இடைநீக்க",
+          "word": "இடைநீக்கம்"
+        },
+        "appeal": {
+          "stem": "மேல்முறையீ",
+          "word": "மேல்முறையீடு"
+        },
+        "approval": {
+          "stem": "ஒப்புத",
+          "word": "ஒப்புதல்"
+        },
+        "report": {
+          "stem": "புகார",
+          "word": "புகார்"
         }
       },
       "exempt": [
@@ -4442,6 +5118,22 @@
         "currency": {
           "stem": "కరెన్సీ",
           "word": "కరెన్సీ"
+        },
+        "ban": {
+          "stem": "బ్యాన్",
+          "word": "బ్యాన్"
+        },
+        "appeal": {
+          "stem": "అప్పీల్",
+          "word": "అప్పీల్"
+        },
+        "approval": {
+          "stem": "ఆమోద",
+          "word": "ఆమోదం"
+        },
+        "report": {
+          "stem": "రిపోర్ట్",
+          "word": "రిపోర్ట్"
         }
       },
       "exempt": [
@@ -4520,6 +5212,22 @@
         "currency": {
           "stem": "สกุลเงิน",
           "word": "สกุลเงิน"
+        },
+        "ban": {
+          "stem": "แบน",
+          "word": "แบน"
+        },
+        "appeal": {
+          "stem": "อุทธรณ์",
+          "word": "อุทธรณ์"
+        },
+        "approval": {
+          "stem": "อนุมัติ",
+          "word": "อนุมัติ"
+        },
+        "report": {
+          "stem": "รายงาน",
+          "word": "รายงาน"
         }
       },
       "exempt": [
@@ -4626,6 +5334,22 @@
         "currency": {
           "stem": "para birim",
           "word": "para birimi"
+        },
+        "ban": {
+          "stem": "yasa[kğ]",
+          "word": "yasaklamak"
+        },
+        "appeal": {
+          "stem": "[iİ]tiraz",
+          "word": "itiraz"
+        },
+        "approval": {
+          "stem": "onay",
+          "word": "onaylamak"
+        },
+        "report": {
+          "stem": "şikayet",
+          "word": "şikayet etmek"
         }
       },
       "exempt": [
@@ -4712,6 +5436,22 @@
         "currency": {
           "stem": "валют",
           "word": "валюта"
+        },
+        "ban": {
+          "stem": "доступ",
+          "word": "закрити доступ"
+        },
+        "appeal": {
+          "stem": "оскарж",
+          "word": "оскарження"
+        },
+        "approval": {
+          "stem": "схвал",
+          "word": "схвалити"
+        },
+        "report": {
+          "stem": "скарг|поскарж",
+          "word": "поскаржитися"
         }
       },
       "exempt": [
@@ -4830,6 +5570,22 @@
         "currency": {
           "stem": "کرنسی",
           "word": "کرنسی"
+        },
+        "ban": {
+          "stem": "پابندی",
+          "word": "پابندی"
+        },
+        "appeal": {
+          "stem": "اپیل",
+          "word": "اپیل"
+        },
+        "approval": {
+          "stem": "منظور",
+          "word": "منظوری"
+        },
+        "report": {
+          "stem": "رپورٹ",
+          "word": "رپورٹ"
         }
       },
       "exempt": [
@@ -4928,6 +5684,22 @@
         "currency": {
           "stem": "tiền tệ",
           "word": "tiền tệ"
+        },
+        "ban": {
+          "stem": "cấm",
+          "word": "cấm"
+        },
+        "appeal": {
+          "stem": "kháng nghị",
+          "word": "kháng nghị"
+        },
+        "approval": {
+          "stem": "duyệt",
+          "word": "duyệt"
+        },
+        "report": {
+          "stem": "báo cáo",
+          "word": "báo cáo"
         }
       },
       "exempt": [
@@ -5018,6 +5790,22 @@
         "currency": {
           "stem": "货币",
           "word": "货币"
+        },
+        "ban": {
+          "stem": "封禁",
+          "word": "封禁"
+        },
+        "appeal": {
+          "stem": "申诉",
+          "word": "申诉"
+        },
+        "approval": {
+          "stem": "批准",
+          "word": "批准"
+        },
+        "report": {
+          "stem": "举报",
+          "word": "举报"
         }
       },
       "exempt": [
@@ -5043,7 +5831,7 @@
         },
         {
           "term": "block",
-          "msgid": "📍 Location is blocked for Hood Ride — allow it {why}: {steps}"
+          "msgid": "📍 Location is blocked for {brand} — allow it {why}: {steps}"
         },
         {
           "term": "ride",
@@ -5116,6 +5904,22 @@
         "currency": {
           "stem": "貨幣",
           "word": "貨幣"
+        },
+        "ban": {
+          "stem": "停權",
+          "word": "停權"
+        },
+        "appeal": {
+          "stem": "申訴",
+          "word": "申訴"
+        },
+        "approval": {
+          "stem": "核准",
+          "word": "核准"
+        },
+        "report": {
+          "stem": "檢舉",
+          "word": "檢舉"
         }
       },
       "exempt": [
@@ -5189,7 +5993,6 @@
     }
   },
   "appOnly": {
-    "admin": "the admin panel's word: the privacy page has no admin (2026-12-10)",
     "currency": "the admin panel's word: the privacy page names no currency (2026-12-10)"
   }
 }

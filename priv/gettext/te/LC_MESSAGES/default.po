@@ -29,6 +29,18 @@ msgstr "{name} రైడ్‌ను అంగీకరిస్తున్న�
 msgid "Accepting…"
 msgstr "అంగీకరిస్తోంది…"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Accounts"
+msgstr "ఖాతాలు"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Accounts that would need approval now: {n}"
+msgstr "ఇప్పుడు ఆమోదం అవసరమయ్యే ఖాతాలు: {n}"
+
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex
+msgid "Activity"
+msgstr "కార్యకలాపం"
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Add"
 msgstr "జోడించు"
@@ -69,13 +81,37 @@ msgstr "చిరునామా (ఐచ్ఛికం)"
 msgid "Address: too long — at most {n}"
 msgstr "చిరునామా: చాలా పొడవు — గరిష్ఠంగా {n}"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/admin_page.ex
 msgid "Admin"
 msgstr "అడ్మిన్"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Admin since {date}"
+msgstr "{date} నుండి అడ్మిన్"
+
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex
+msgid "Admins"
+msgstr "అడ్మిన్‌లు"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Admins can't be banned — remove them as admin first."
+msgstr "అడ్మిన్‌ను బ్యాన్ చేయలేరు — ముందుగా వారిని అడ్మిన్ నుండి తీసేయండి."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Allow reports again"
+msgstr "మళ్లీ రిపోర్ట్ చేయనివ్వండి"
 
 #: priv/static/app.js
 msgid "Already added"
 msgstr "ఇప్పటికే జోడించారు"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Already banned — their ban stays as it is."
+msgstr "ఇప్పటికే బ్యాన్ అయ్యారు — వారి బ్యాన్ అలాగే ఉంటుంది."
+
+#: priv/static/app.js
+msgid "Also block {name}"
+msgstr "{name}‌ను కూడా బ్లాక్ చేయండి"
 
 #: priv/static/index.html
 msgid "Amount (optional)"
@@ -94,12 +130,80 @@ msgid "Amounts in ride requests and Trips are shown in it."
 msgstr "రైడ్ రిక్వెస్ట్‌లు, ప్రయాణాల్లోని మొత్తాలు దీనిలో చూపబడతాయి."
 
 #: priv/static/app.js
+msgid "An admin sees your name and photo, and approves or turns it down."
+msgstr "ఒక అడ్మిన్ మీ పేరు, ఫోటో చూసి ఆమోదిస్తారు లేదా తిరస్కరిస్తారు."
+
+#: priv/static/app.js
+msgid "An admin will look at your account. This screen updates by itself."
+msgstr "ఒక అడ్మిన్ మీ ఖాతాను పరిశీలిస్తారు. ఈ స్క్రీన్ దానంతటదే అప్‌డేట్ అవుతుంది."
+
+#: priv/static/index.html
+msgid "Appeal"
+msgstr "అప్పీల్ చేయండి"
+
+#: priv/static/app.js
+msgid "Appeal sent — waiting for review."
+msgstr "అప్పీల్ పంపబడింది — పరిశీలన కోసం వేచి ఉంది."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Appeal: ban kept"
+msgstr "అప్పీల్: బ్యాన్ కొనసాగుతుంది"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Appeal: ban lifted"
+msgstr "అప్పీల్: బ్యాన్ తొలగించబడింది"
+
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Appeals"
+msgstr "అప్పీల్‌లు"
+
+#: priv/static/index.html
+msgid "Apply to be a driver"
+msgstr "డ్రైవర్‌గా ఉండటానికి దరఖాస్తు చేయండి"
+
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Approvals"
+msgstr "ఆమోదాలు"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Approvals are off — turn them on at Home."
+msgstr "ఆమోదాలు ఆఫ్‌లో ఉన్నాయి — హోమ్‌లో ఆన్ చేయండి."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Approvals set"
+msgstr "ఆమోదాల సెట్టింగ్ మార్చబడింది"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Approve"
+msgstr "ఆమోదించండి"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Approved"
+msgstr "ఆమోదించబడింది"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Approved."
+msgstr "ఆమోదించబడింది."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Apps keep old previews for a while: Facebook for days, X up to a week. Links shared before a change keep the old one."
+msgstr "యాప్‌లు పాత ప్రివ్యూలను కొంతకాలం ఉంచుకుంటాయి: Facebook కొన్ని రోజులు, X ఒక వారం వరకు. మార్పుకు ముందు పంచుకున్న లింక్‌లు పాతదాన్నే ఉంచుతాయి."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Ask Facebook to look again"
+msgstr "Facebookను మళ్లీ చూడమని అడగండి"
+
+#: priv/static/app.js
 msgid "Ask {name} for a ride"
 msgstr "{name}ని రైడ్ అడగండి"
 
 #: priv/static/app.js
 msgid "Asked the first time you navigate"
 msgstr "మీరు మొదటిసారి నావిగేట్ చేసినప్పుడు అడుగుతుంది"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Asked {date}"
+msgstr "{date}న అడిగారు"
 
 #: priv/static/app.js
 msgid "At least {min} characters"
@@ -109,9 +213,41 @@ msgstr "కనీసం {min} అక్షరాలు"
 msgid "Back"
 msgstr "వెనుకకు"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Back to the default"
+msgstr "డిఫాల్ట్‌కు తిరిగి వెళ్లండి"
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Back to the request"
 msgstr "రిక్వెస్ట్‌కు తిరిగి వెళ్ళండి"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Ban"
+msgstr "బ్యాన్ చేయండి"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Ban kept."
+msgstr "బ్యాన్ కొనసాగుతుంది."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Ban lifted"
+msgstr "బ్యాన్ తొలగించబడింది"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Ban lifted."
+msgstr "బ్యాన్ తొలగించబడింది."
+
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Banned"
+msgstr "బ్యాన్ చేయబడింది"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Banned {date}"
+msgstr "{date}న బ్యాన్ చేయబడింది"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Banned."
+msgstr "బ్యాన్ చేయబడింది."
 
 #: priv/static/index.html
 msgid "Before you start"
@@ -178,16 +314,20 @@ msgid "By continuing, you agree to our {terms} and {privacy}."
 msgstr "కొనసాగించడం ద్వారా, మీరు మా {terms}, {privacy}కు అంగీకరిస్తున్నారు."
 
 #: priv/static/app.js
-msgid "Can't reach Hood Ride — retrying…"
-msgstr "Hood Rideకు కనెక్ట్ కాలేకపోతోంది. మళ్లీ ట్రై చేస్తోంది…"
+msgid "Can't reach {brand} — retrying…"
+msgstr "{brand}కు కనెక్ట్ కాలేకపోతోంది. మళ్లీ ట్రై చేస్తోంది…"
 
 #: priv/static/app.js
-msgid "Can't reach Hood Ride — try again"
-msgstr "Hood Rideకు కనెక్ట్ కాలేకపోతోంది. మళ్లీ ట్రై చేయండి"
+msgid "Can't reach {brand} — try again"
+msgstr "{brand}కు కనెక్ట్ కాలేకపోతోంది. మళ్లీ ట్రై చేయండి"
 
 #: priv/static/app.js
 msgid "Can't remove it on this phone"
 msgstr "ఈ ఫోన్ నుండి దీన్ని తీసివేయలేము"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Can't report"
+msgstr "రిపోర్ట్ చేయలేరు"
 
 #: priv/static/app.js
 msgid "Can't save changes on this phone"
@@ -285,13 +425,25 @@ msgstr "మూసివేయండి"
 msgid "Close settings"
 msgstr "సెట్టింగ్‌లను మూసివేయండి"
 
-#: priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/index.html
 msgid "Color"
 msgstr "రంగు"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Community links"
+msgstr "కమ్యూనిటీ లింక్‌లు"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Confirm it's you with Google to open the admin panel."
 msgstr "అడ్మిన్ ప్యానెల్ తెరవడానికి ఇది మీరేనని Googleతో నిర్ధారించండి."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Confirm it's you with Google, then tap Remove again."
+msgstr "ఇది మీరేనని Googleతో నిర్ధారించండి, ఆపై తీసివేయిపై మళ్లీ నొక్కండి."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Confirmed — tap Remove again."
+msgstr "నిర్ధారించబడింది — తీసివేయిపై మళ్లీ నొక్కండి."
 
 #: priv/static/index.html
 msgid "Connecting…"
@@ -301,11 +453,15 @@ msgstr "కనెక్ట్ చేస్తోంది…"
 msgid "Connection problem — retrying"
 msgstr "కనెక్షన్ సమస్య. మళ్లీ ట్రై చేస్తోంది"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Contact email"
+msgstr "సంప్రదింపు ఇమెయిల్"
+
 #: priv/static/index.html
 msgid "Continue with Facebook"
 msgstr "Facebookతో కొనసాగించండి"
 
-#: priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/index.html
 msgid "Continue with Google"
 msgstr "Googleతో కొనసాగించండి"
 
@@ -353,10 +509,6 @@ msgstr "మీ ఖాతాను తొలగించడం సాధ్యప
 msgid "Couldn't end the chat — try again"
 msgstr "చాట్‌ను ముగించడం సాధ్యపడలేదు. మళ్లీ ట్రై చేయండి"
 
-#: lib/hoodride_web/controllers/page_controller.ex
-msgid "Couldn't load Hood Ride — check your connection"
-msgstr "Hood Ride లోడ్ కాలేదు. మీ కనెక్షన్‌ను చెక్ చేయండి"
-
 #: priv/static/app.js
 msgid "Couldn't load messages — try again"
 msgstr "సందేశాలను లోడ్ చేయలేకపోయాం. మళ్లీ ప్రయత్నించండి."
@@ -365,21 +517,29 @@ msgstr "సందేశాలను లోడ్ చేయలేకపోయా�
 msgid "Couldn't load older chats — tap to try again"
 msgstr "పాత చాట్‌లను లోడ్ చేయడం సాధ్యపడలేదు. మళ్లీ ట్రై చేయడానికి ట్యాప్ చేయండి"
 
+#: lib/hoodride_web/admin_page.ex
+msgid "Couldn't load this page right now — try again in a moment."
+msgstr "ప్రస్తుతం ఈ పేజీని లోడ్ చేయడం సాధ్యపడలేదు. కాసేపటి తర్వాత మళ్లీ ట్రై చేయండి."
+
+#: lib/hoodride_web/controllers/page_controller.ex
+msgid "Couldn't load {brand} — check your connection"
+msgstr "{brand} లోడ్ కాలేదు. మీ కనెక్షన్‌ను చెక్ చేయండి"
+
 #: priv/static/app.js
 msgid "Couldn't load — tap to try again"
 msgstr "లోడ్ చేయడం సాధ్యపడలేదు. మళ్లీ ట్రై చేయడానికి ట్యాప్ చేయండి"
 
 #: priv/static/app.js
-msgid "Couldn't reach Hood Ride — check your connection and try again."
-msgstr "Hood Rideకు కనెక్ట్ కాలేకపోయింది. మీ కనెక్షన్‌ను చెక్ చేసి, మళ్లీ ట్రై చేయండి."
-
-#: priv/static/app.js
-msgid "Couldn't reach Hood Ride — try again"
-msgstr "Hood Rideకు కనెక్ట్ కాలేకపోయింది. మళ్లీ ట్రై చేయండి"
-
-#: priv/static/app.js
 msgid "Couldn't reach the server — try again"
 msgstr "సర్వర్‌కు కనెక్ట్ కాలేకపోయింది. మళ్లీ ట్రై చేయండి"
+
+#: priv/static/app.js
+msgid "Couldn't reach {brand} — check your connection and try again."
+msgstr "{brand}కు కనెక్ట్ కాలేకపోయింది. మీ కనెక్షన్‌ను చెక్ చేసి, మళ్లీ ట్రై చేయండి."
+
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
+msgid "Couldn't reach {brand} — try again"
+msgstr "{brand}కు కనెక్ట్ కాలేకపోయింది. మళ్లీ ట్రై చేయండి"
 
 #: priv/static/googlerefresh.js
 msgid "Couldn't refresh automatically — tap your profile picture at the top left, then Change, then Refresh from Google"
@@ -393,17 +553,21 @@ msgstr "ప్రస్తుతం రిఫ్రెష్ చేయడం స
 msgid "Couldn't save it on this phone"
 msgstr "ఈ ఫోన్‌లో సేవ్ చేయలేకపోయాము"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/app.js
 msgid "Couldn't save right now — try again in a moment."
 msgstr "ప్రస్తుతం సేవ్ చేయడం సాధ్యపడలేదు. కాసేపటి తర్వాత మళ్లీ ట్రై చేయండి."
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't save that — try again"
 msgstr "దాన్ని సేవ్ చేయడం సాధ్యపడలేదు. మళ్లీ ట్రై చేయండి"
 
 #: priv/static/app.js
 msgid "Couldn't send the request"
 msgstr "రిక్వెస్ట్‌ను పంపడం సాధ్యపడలేదు"
+
+#: priv/static/app.js
+msgid "Couldn't send — try again"
+msgstr "పంపలేకపోయాం — మళ్లీ ప్రయత్నించండి"
 
 #: priv/static/app.js
 msgid "Couldn't sign in — try again"
@@ -416,6 +580,14 @@ msgstr "సైన్ అవుట్ చేయడం సాధ్యపడలే
 #: priv/static/app.js
 msgid "Couldn't unblock — try again"
 msgstr "అన్‌బ్లాక్ చేయడం సాధ్యపడలేదు. మళ్లీ ట్రై చేయండి"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Couldn't use that picture — try another."
+msgstr "ఆ చిత్రాన్ని ఉపయోగించలేకపోయాం — వేరొకటి ప్రయత్నించండి."
+
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Couldn't use that text — check it and save again."
+msgstr "ఆ వచనాన్ని ఉపయోగించలేకపోయాం — చూసి మళ్లీ సేవ్ చేయండి."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Currency"
@@ -454,6 +626,22 @@ msgstr "గమ్యం"
 msgid "Destination: too long — at most {n}"
 msgstr "గమ్యం: చాలా పొడవు — గరిష్ఠంగా {n}"
 
+#: priv/static/index.html
+msgid "Details (optional)"
+msgstr "వివరాలు (ఐచ్ఛికం)"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Dismiss"
+msgstr "తోసిపుచ్చండి"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Dismissed."
+msgstr "తోసిపుచ్చబడింది."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Don't name who reported them."
+msgstr "ఎవరు రిపోర్ట్ చేశారో చెప్పకండి."
+
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Download"
 msgstr "డౌన్‌లోడ్ చేయండి"
@@ -473,6 +661,18 @@ msgstr "డ్రైవర్"
 #: priv/static/app.js
 msgid "Driver can't take this one — try another"
 msgstr "డ్రైవర్ ఈ రైడ్‌ను తీసుకోలేరు. వేరే డ్రైవర్‌ను ట్రై చేయండి"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Drivers online now"
+msgstr "ఇప్పుడు ఆన్‌లైన్‌లో ఉన్న డ్రైవర్లు"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Drivers only"
+msgstr "డ్రైవర్లు మాత్రమే"
+
+#: priv/static/app.js
+msgid "Driving needs an admin's approval"
+msgstr "డ్రైవ్ చేయడానికి అడ్మిన్ ఆమోదం అవసరం"
 
 #: priv/static/app.js
 msgid "Edit"
@@ -497,6 +697,14 @@ msgstr "ముందుగా మీ రైడ్‌ను ముగించం
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Error log"
 msgstr "ఎర్రర్ లాగ్"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Everyone"
+msgstr "అందరూ"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
+msgid "Fake profile"
+msgstr "నకిలీ ప్రొఫైల్"
 
 #: priv/static/app.js
 msgid "Finish your current ride first"
@@ -527,8 +735,8 @@ msgid "Give this driver a minute before asking again"
 msgstr "మళ్లీ అడిగే ముందు ఈ డ్రైవర్‌కు ఒక నిమిషం సమయం ఇవ్వండి"
 
 #: priv/static/notfound.html
-msgid "Go to Hood Ride"
-msgstr "Hood Rideకు వెళ్లండి"
+msgid "Go to {brand}"
+msgstr "{brand}కు వెళ్లండి"
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -568,25 +776,13 @@ msgctxt "car color, describing a car"
 msgid "Green"
 msgstr "ఆకుపచ్చ రంగు"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
+msgid "Harassment"
+msgstr "వేధింపు"
+
+#: lib/hoodride_web/admin_page.ex, priv/static/app.js
 msgid "Home"
 msgstr "ఇల్లు"
-
-#: priv/static/app.js
-msgid "Hood Ride is busy — trying again…"
-msgstr "Hood Ride బిజీగా ఉంది. మళ్లీ ట్రై చేస్తోంది…"
-
-#: priv/static/index.html
-msgid "Hood Ride on Discord"
-msgstr "Discordలో Hood Ride"
-
-#: priv/static/app.js
-msgid "Hood Ride was opened on another device"
-msgstr "Hood Ride మరో పరికరంలో తెరవబడింది"
-
-#: priv/static/index.html
-msgid "Hood Ride works on your phone"
-msgstr "Hood Ride మీ ఫోన్‌లో పనిచేస్తుంది"
 
 #: priv/static/app.js
 msgid "How riders can pay"
@@ -600,13 +796,25 @@ msgstr "నేను అంగీకరిస్తున్నాను"
 msgid "I'm here"
 msgstr "నేను ఇక్కడ ఉన్నాను"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "In a ride now — banning ends it."
+msgstr "ఇప్పుడు రైడ్‌లో ఉన్నారు — బ్యాన్ చేస్తే రైడ్ ముగుస్తుంది."
+
 #: priv/static/app.js
 msgid "In the demo: on this page only"
 msgstr "డెమోలో: ఈ పేజీలో మాత్రమే"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Joined {date}"
+msgstr "{date}న చేరారు"
+
 #: priv/static/app.js
 msgid "Just the name — share links, handles and numbers in chat"
 msgstr "పేరు మాత్రమే — లింక్‌లు, హ్యాండిల్‌లు, నంబర్‌లను చాట్‌లో పంచుకోండి"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Keep ban"
+msgstr "బ్యాన్ కొనసాగించండి"
 
 #: priv/static/app.js, priv/static/index.html
 msgid "Kept on this phone until you sign out"
@@ -624,6 +832,22 @@ msgstr "3వ వీధి లాండ్రీ"
 msgid "Leave demo"
 msgstr "డెమో నుండి నిష్క్రమించండి"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Legal pages"
+msgstr "చట్టపరమైన పేజీలు"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Lift ban"
+msgstr "బ్యాన్ తొలగించండి"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Link preview line"
+msgstr "లింక్ ప్రివ్యూ వచనం"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Link preview picture (cut to {w} × {h})"
+msgstr "లింక్ ప్రివ్యూ చిత్రం ({w} × {h}కి కత్తిరించబడుతుంది)"
+
 #: priv/static/app.js
 msgid "Loading older chats…"
 msgstr "పాత చాట్‌లు లోడ్ అవుతున్నాయి…"
@@ -631,6 +855,18 @@ msgstr "పాత చాట్‌లు లోడ్ అవుతున్నా
 #: priv/static/app.js
 msgid "Loading…"
 msgstr "లోడ్ అవుతోంది…"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Logo (a square picture works best)"
+msgstr "లోగో (చతురస్ర చిత్రం ఉత్తమం)"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Look"
+msgstr "రూపం"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Made admin"
+msgstr "అడ్మిన్ చేయబడ్డారు"
 
 #: priv/static/index.html
 msgid "Make"
@@ -696,7 +932,7 @@ msgstr "మోడల్"
 msgid "My phone number"
 msgstr "నా ఫోన్ నంబర్"
 
-#: priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/index.html
 msgid "Name"
 msgstr "పేరు"
 
@@ -728,9 +964,25 @@ msgstr "మీ కార్డ్‌పై ఎప్పుడూ చూపబడ
 msgid "New messages"
 msgstr "కొత్త మెసేజ్‌లు"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "No account"
+msgstr "ఖాతా లేదు"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "No appeals waiting."
+msgstr "వేచి ఉన్న అప్పీల్‌లు లేవు."
+
 #: priv/static/index.html
 msgid "No languages found"
 msgstr "భాషలు ఏవీ కనుగొనబడలేదు"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "No one by that name."
+msgstr "ఆ పేరుతో ఎవరూ లేరు."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "No one is waiting."
+msgstr "ఎవరూ వేచి లేరు."
 
 #: priv/static/app.js
 msgid "No phone number"
@@ -739,6 +991,10 @@ msgstr "ఫోన్ నంబర్ లేదు"
 #: priv/static/app.js
 msgid "No places yet"
 msgstr "ఇంకా స్థలాలు లేవు"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "No reports waiting."
+msgstr "వేచి ఉన్న రిపోర్ట్‌లు లేవు."
 
 #: priv/static/app.js
 msgid "No ride requests waiting"
@@ -753,12 +1009,28 @@ msgid "None yet"
 msgstr "ఇంకా ఏమీ లేదు"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Not a color — pick one."
+msgstr "ఇది రంగు కాదు — ఒకటి ఎంచుకోండి."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Not a currency code — pick one from the list."
 msgstr "ఇది కరెన్సీ కోడ్ కాదు — జాబితా నుండి ఒకదాన్ని ఎంచుకోండి."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Not a name we can use — at most {n} characters, without < > & ` { }, quote marks or backslashes."
+msgstr "ఆ పేరు ఉపయోగించలేరు — గరిష్ఠంగా {n} అక్షరాలు, < > & ` { }, కొటేషన్ గుర్తులు లేదా బ్యాక్‌స్లాష్‌లు లేకుండా."
 
 #: priv/static/app.js
 msgid "Not added"
 msgstr "జోడించలేదు"
+
+#: priv/static/app.js
+msgid "Not approved"
+msgstr "ఆమోదించబడలేదు"
+
+#: priv/static/app.js
+msgid "Not approved to drive"
+msgstr "డ్రైవ్ చేయడానికి ఆమోదించబడలేదు"
 
 #: priv/static/app.js
 msgid "Not available"
@@ -771,6 +1043,18 @@ msgstr "గమనిక (ఐచ్ఛికం)"
 #: priv/static/app.js
 msgid "Note: too long — at most {n}"
 msgstr "గమనిక: చాలా పొడవు — గరిష్ఠంగా {n}"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Nothing yet."
+msgstr "ఇంకా ఏమీ లేదు."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Off — no approval needed"
+msgstr "ఆఫ్ — ఆమోదం అవసరం లేదు"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "One of these isn't right — check it and save again."
+msgstr "వీటిలో ఒకటి సరిగ్గా లేదు — చూసి మళ్లీ సేవ్ చేయండి."
 
 #: priv/static/index.html
 msgid "Open directions in"
@@ -804,12 +1088,20 @@ msgid "Page not found"
 msgstr "పేజీ కనుగొనబడలేదు"
 
 #: priv/static/notfound.html
-msgid "Page not found — Hood Ride"
-msgstr "పేజీ కనుగొనబడలేదు — Hood Ride"
+msgid "Page not found — {brand}"
+msgstr "పేజీ కనుగొనబడలేదు — {brand}"
 
 #: priv/static/app.js, priv/static/index.html
 msgid "Payment I accept"
 msgstr "నేను స్వీకరించే చెల్లింపులు"
+
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "People"
+msgstr "వ్యక్తులు"
+
+#: priv/static/app.js
+msgid "Pick a reason"
+msgstr "కారణాన్ని ఎంచుకోండి"
 
 #: priv/static/app.js
 msgid "Picking up {name} · tap 🧭 to navigate"
@@ -849,9 +1141,21 @@ msgctxt "car color, describing a car"
 msgid "Purple"
 msgstr "ఊదా రంగు"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
+msgid "Reason"
+msgstr "కారణం"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reason (optional) — they'll see it"
+msgstr "కారణం (ఐచ్ఛికం) — వారికి కనిపిస్తుంది"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reason — they'll see it"
+msgstr "కారణం — వారికి కనిపిస్తుంది"
+
 #: priv/static/app.js
-msgid "Reconnecting to Hood Ride…"
-msgstr "Hood Rideకు మళ్లీ కనెక్ట్ చేస్తోంది…"
+msgid "Reconnecting to {brand}…"
+msgstr "{brand}కు మళ్లీ కనెక్ట్ చేస్తోంది…"
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -863,13 +1167,33 @@ msgctxt "car color, describing a car"
 msgid "Red"
 msgstr "ఎరుపు రంగు"
 
+#: lib/hoodride_web/admin_lists.ex, lib/hoodride_web/controllers/admin_controller.ex
+msgid "Refresh"
+msgstr "రిఫ్రెష్"
+
 #: priv/static/index.html
 msgid "Refresh from Google"
 msgstr "Google నుండి రిఫ్రెష్ చేయండి"
 
-#: priv/static/index.html
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reject"
+msgstr "తిరస్కరించండి"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Rejected"
+msgstr "తిరస్కరించబడింది"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Rejected."
+msgstr "తిరస్కరించబడింది."
+
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/index.html
 msgid "Remove"
 msgstr "తీసివేయి"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Remove as admin"
+msgstr "అడ్మిన్ నుండి తీసేయండి"
 
 #: priv/static/index.html
 msgid "Remove my number"
@@ -879,9 +1203,63 @@ msgstr "నా నంబర్‌ను తీసివేయి"
 msgid "Remove the pin"
 msgstr "పిన్ తీసేయండి"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Removed as admin"
+msgstr "అడ్మిన్ నుండి తీసేయబడ్డారు"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Removed."
+msgstr "తీసివేయబడింది."
+
 #: priv/static/index.html
 msgid "Removing it later stops it being sent on new rides; people you've already ridden with keep it."
 msgstr "తర్వాత తీసివేస్తే కొత్త రైడ్‌లలో పంపబడదు; మీతో ఇప్పటికే ప్రయాణించినవారి దగ్గర అది ఉంటుంది."
+
+#: priv/static/index.html
+msgid "Report"
+msgstr "రిపోర్ట్ చేయండి"
+
+#: priv/static/app.js
+msgid "Report sent."
+msgstr "రిపోర్ట్ పంపబడింది."
+
+#: priv/static/app.js
+msgid "Report {name}"
+msgstr "{name}‌పై రిపోర్ట్ చేయండి"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reported by {count} person"
+msgid_plural "Reported by {count} people"
+msgstr[0] "{count} వ్యక్తి రిపోర్ట్ చేశారు"
+msgstr[1] "{count} మంది రిపోర్ట్ చేశారు"
+
+#: priv/static/app.js
+msgid "Reporting is turned off for your account"
+msgstr "మీ ఖాతాకు రిపోర్ట్ చేయడం ఆఫ్‌లో ఉంది"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Reporting turned back on"
+msgstr "రిపోర్ట్ చేయడం మళ్లీ ఆన్ చేయబడింది"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reporting turned back on."
+msgstr "రిపోర్ట్ చేయడం మళ్లీ ఆన్ చేయబడింది."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Reporting turned off"
+msgstr "రిపోర్ట్ చేయడం ఆఫ్ చేయబడింది"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reporting turned off."
+msgstr "రిపోర్ట్ చేయడం ఆఫ్ చేయబడింది."
+
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reports"
+msgstr "రిపోర్ట్‌లు"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Reports dismissed"
+msgstr "రిపోర్ట్‌లు తోసిపుచ్చబడ్డాయి"
 
 #: priv/static/app.js
 msgid "Request cancelled"
@@ -923,6 +1301,10 @@ msgstr "రైడ్ ముగిసింది"
 msgid "Ride requests"
 msgstr "రైడ్ రిక్వెస్ట్‌లు"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Ride requests waiting"
+msgstr "వేచి ఉన్న రైడ్ రిక్వెస్ట్‌లు"
+
 #: priv/static/app.js
 msgid "Ride with {name}"
 msgstr "{name}తో రైడ్"
@@ -955,9 +1337,25 @@ msgstr "మీ కారులో ఏదైనా మర్చిపోయిన
 msgid "Rides from your neighborhood"
 msgstr "మీ ఇరుగుపొరుగు వారితో రైడ్‌లు"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Rides in the last 7 days"
+msgstr "గత 7 రోజుల రైడ్‌లు"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Rides today"
+msgstr "ఈరోజు రైడ్‌లు"
+
 #: priv/static/app.js
 msgid "Riverside Mall"
 msgstr "నదీతీర మాల్"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Roughly how a shared link looks"
+msgstr "పంచుకున్న లింక్ సుమారుగా ఇలా కనిపిస్తుంది"
+
+#: lib/hoodride/legal.ex
+msgid "Run by: {operator} ({country})."
+msgstr "నడిపేవారు: {operator} ({country})."
 
 #: priv/static/sendfilter.js
 msgid "Safari Websites (or your browser's name, if you don't use Safari)"
@@ -983,13 +1381,21 @@ msgstr "సేవ్ చేసిన స్థలాలు"
 msgid "Saved."
 msgstr "సేవ్ అయింది."
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
+msgid "Scam or spam"
+msgstr "మోసం లేదా స్పామ్"
+
 #: priv/static/index.html
 msgid "Scan this with your phone's camera to open it."
 msgstr "తెరవడానికి మీ ఫోన్ కెమెరాతో దీన్ని స్కాన్ చేయండి."
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Search"
 msgstr "వెతకండి"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Search by name"
+msgstr "పేరుతో వెతకండి"
 
 #: priv/static/index.html
 msgid "Search languages"
@@ -1000,8 +1406,20 @@ msgid "Send"
 msgstr "పంపండి"
 
 #: priv/static/index.html
+msgid "Send appeal"
+msgstr "అప్పీల్ పంపండి"
+
+#: priv/static/index.html
+msgid "Send report"
+msgstr "రిపోర్ట్ పంపండి"
+
+#: priv/static/index.html
 msgid "Send request"
 msgstr "రిక్వెస్ట్ పంపండి"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Server"
+msgstr "సర్వర్"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Server dashboard"
@@ -1010,6 +1428,10 @@ msgstr "సర్వర్ డాష్‌బోర్డ్"
 #: priv/static/app.js
 msgid "Set where to pick you up — tap 📍 and pick it on the map"
 msgstr "మిమ్మల్ని ఎక్కడ ఎక్కించుకోవాలో సెట్ చేయండి — 📍 నొక్కి మ్యాప్‌లో ఎంచుకోండి"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Setting changed"
+msgstr "సెట్టింగ్ మార్చబడింది"
 
 #: priv/static/index.html
 msgid "Settings"
@@ -1047,7 +1469,7 @@ msgstr "ఈ ఇన్‌స్టాల్‌కు అడ్మిన్ కా
 msgid "Sign out"
 msgstr "సైన్ అవుట్ చేయండి"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/admin_page.ex
 msgid "Sign out of admin"
 msgstr "అడ్మిన్ నుండి సైన్ అవుట్ చేయండి"
 
@@ -1059,7 +1481,7 @@ msgstr "మీ అన్ని పరికరాలలో సైన్ అవ�
 msgid "Sign-in didn't work — try again."
 msgstr "సైన్ ఇన్ కాలేదు — మళ్లీ ప్రయత్నించండి."
 
-#: lib/hoodride_web/controllers/auth_controller.ex
+#: lib/hoodride_web/admin_auth.ex, lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/auth_controller.ex
 msgid "Sign-in is busy right now — try again in a moment."
 msgstr "సైన్ ఇన్ ఇప్పుడు బిజీగా ఉంది. కాసేపటి తర్వాత మళ్లీ ట్రై చేయండి."
 
@@ -1081,6 +1503,10 @@ msgstr "వెండి రంగు"
 msgid "Skip"
 msgstr "దాటవేయి"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
+msgid "Something else"
+msgstr "మరేదైనా"
+
 #: priv/static/index.html
 msgid "Source code on GitHub"
 msgstr "GitHubలో సోర్స్ కోడ్"
@@ -1088,6 +1514,10 @@ msgstr "GitHubలో సోర్స్ కోడ్"
 #: priv/static/app.js
 msgid "Still finding where you are — try again in a moment, or tap 📍 and pick it on the map"
 msgstr "మీరు ఎక్కడ ఉన్నారో ఇంకా కనుగొంటున్నాం — కాసేపట్లో మళ్ళీ ప్రయత్నించండి, లేదా 📍 నొక్కి మ్యాప్‌లో ఎంచుకోండి"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Stop their reports"
+msgstr "వారి రిపోర్ట్‌లను ఆపండి"
 
 #: priv/static/app.js
 msgid "Tap again to end"
@@ -1098,8 +1528,16 @@ msgid "Tap to remove"
 msgstr "తీసివేయడానికి ట్యాప్ చేయండి"
 
 #: priv/static/index.html
+msgid "Tell us why this decision should be reviewed"
+msgstr "ఈ నిర్ణయాన్ని ఎందుకు మళ్లీ పరిశీలించాలో మాకు చెప్పండి"
+
+#: priv/static/index.html
 msgid "Terms"
 msgstr "నిబంధనలు"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "That account is gone."
+msgstr "ఆ ఖాతా ఇక లేదు."
 
 #: priv/static/app.js
 msgid "That doesn't look like a phone number"
@@ -1108,6 +1546,14 @@ msgstr "ఇది ఫోన్ నంబర్‌లా కనిపించడ
 #: priv/static/app.js
 msgid "That driver isn't around anymore"
 msgstr "ఆ డ్రైవర్ ఇప్పుడు సమీపంలో లేరు"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "That line is too long."
+msgstr "ఆ వచనం చాలా పొడవుగా ఉంది."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "That reason is too long."
+msgstr "ఆ కారణం చాలా పొడవుగా ఉంది."
 
 #: priv/static/app.js
 msgid "That rider isn't looking anymore"
@@ -1130,6 +1576,30 @@ msgid "The driver sees this before accepting. Put addresses in Pickup and Destin
 msgstr "అంగీకరించే ముందు డ్రైవర్ దీన్ని చూస్తారు. చిరునామాలను పికప్ మరియు గమ్యంలో రాయండి."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
+msgid "The last admin can't be removed."
+msgstr "చివరి అడ్మిన్‌ను తీసేయలేరు."
+
+#: lib/hoodride/legal.ex
+msgid "The servers are in: {country}."
+msgstr "సర్వర్లు ఉన్న చోటు: {country}."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Their appeal"
+msgstr "వారి అప్పీల్"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Their country"
+msgstr "నడిపేవారి దేశం"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "These pages are a template. You're responsible for them — check them with a lawyer where you are."
+msgstr "ఈ పేజీలు ఒక టెంప్లేట్. వీటి బాధ్యత మీదే — మీ దేశంలోని న్యాయవాదితో చూపించుకోండి."
+
+#: priv/static/index.html
+msgid "This account can't use {brand}"
+msgstr "ఈ ఖాతా {brand}‌ను ఉపయోగించలేదు"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "This account isn't the admin."
 msgstr "ఈ ఖాతా అడ్మిన్ కాదు."
 
@@ -1145,9 +1615,25 @@ msgstr "ఈ బ్రౌజర్ మ్యాప్‌ను చూపించ
 msgid "This can't be undone. Your account is removed, you're taken off the map, your conversations are closed, and you're signed out on every device. Signing in again later starts a new account."
 msgstr "దీన్ని రద్దు చేయలేరు. మీ ఖాతా తీసివేయబడుతుంది, మీరు మ్యాప్ నుండి తీసివేయబడతారు, మీ సంభాషణలు మూసివేయబడతాయి, అన్ని పరికరాలలో మీరు సైన్ అవుట్ చేయబడతారు. తర్వాత మళ్లీ సైన్ ఇన్ చేస్తే కొత్త ఖాతా ప్రారంభమవుతుంది."
 
+#: lib/hoodride_web/admin_lists.ex
+msgid "This list has changed."
+msgstr "ఈ జాబితా మారింది."
+
 #: priv/static/notfound.html
 msgid "This page doesn't exist."
 msgstr "ఈ పేజీ లేదు."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "To add an admin, run hoodride-admin-link on the server."
+msgstr "అడ్మిన్‌ను జోడించడానికి సర్వర్‌లో hoodride-admin-link నడపండి."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Today (UTC)"
+msgstr "ఈరోజు (UTC)"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Too dark to read on the app — pick a lighter color."
+msgstr "యాప్‌లో చదవడానికి చాలా ముదురుగా ఉంది — లేత రంగును ఎంచుకోండి."
 
 #: priv/static/app.js, priv/static/chatlist.js
 msgid "Too long — shorten your message to send"
@@ -1201,6 +1687,10 @@ msgstr "అన్‌బ్లాక్ చేయండి"
 msgid "Unblock {name}?"
 msgstr "{name}ని అన్‌బ్లాక్ చేయాలా?"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
+msgid "Unsafe driving"
+msgstr "ప్రమాదకర డ్రైవింగ్"
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Up to 10 places — remove one to add another"
 msgstr "గరిష్ఠంగా 10 స్థలాలు — మరొకటి జోడించడానికి ఒకదాన్ని తీసివేయండి"
@@ -1209,13 +1699,29 @@ msgstr "గరిష్ఠంగా 10 స్థలాలు — మరొకట
 msgid "Update available — tap to reload"
 msgstr "అప్‌డేట్ అందుబాటులో ఉంది. రీలోడ్ చేయడానికి ట్యాప్ చేయండి"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Updated {time}"
+msgstr "అప్‌డేట్ {time}"
+
 #: priv/static/app.js
 msgid "Use here"
 msgstr "ఇక్కడ ఉపయోగించండి"
 
+#: priv/static/app.js
+msgid "Waiting for approval"
+msgstr "ఆమోదం కోసం వేచి ఉంది"
+
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Warnings and errors from the last few days, as a text file — to send to whoever fixes the app."
 msgstr "గత కొన్ని రోజుల హెచ్చరికలు, ఎర్రర్‌లు, టెక్స్ట్ ఫైల్‌గా — యాప్‌ను సరిచేసే వారికి పంపడానికి."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Website"
+msgstr "వెబ్‌సైట్"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Where the servers are"
+msgstr "సర్వర్లు ఎక్కడ ఉన్నాయి"
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -1227,6 +1733,14 @@ msgctxt "car color, describing a car"
 msgid "White"
 msgstr "తెలుపు రంగు"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Who needs an admin's OK first. Turned on, accounts made before need it too; admins never do."
+msgstr "ఎవరికి ముందు అడ్మిన్ అంగీకారం కావాలి. ఆన్ చేస్తే, ముందే ఉన్న ఖాతాలకూ కావాలి; అడ్మిన్‌లకు ఎప్పుడూ కాదు."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Who runs it (a person or a company)"
+msgstr "ఎవరు నడుపుతున్నారు (వ్యక్తి లేదా కంపెనీ)"
+
 #: priv/static/index.html
 msgid "Without an address, this place can only be a pickup."
 msgstr "చిరునామా లేకుండా, ఈ స్థలం పికప్ స్థలంగా మాత్రమే ఉపయోగపడుతుంది."
@@ -1234,6 +1748,10 @@ msgstr "చిరునామా లేకుండా, ఈ స్థలం ప�
 #: priv/static/app.js
 msgid "Work"
 msgstr "ఆఫీసు"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Write the reason — they'll see it."
+msgstr "కారణం రాయండి — వారికి కనిపిస్తుంది."
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -1290,6 +1808,10 @@ msgid "You're no longer online — tap GO ONLINE to drive again"
 msgstr "మీరు ఇప్పుడు ఆన్‌లైన్‌లో లేరు. మళ్లీ డ్రైవ్ చేయడానికి ఆన్‌లైన్‌కు వెళ్లండి బటన్‌ను ట్యాప్ చేయండి"
 
 #: priv/static/app.js
+msgid "You've already reported {name} — an admin will look at it."
+msgstr "మీరు ఇప్పటికే {name}‌పై రిపోర్ట్ చేశారు — ఒక అడ్మిన్ పరిశీలిస్తారు."
+
+#: priv/static/app.js
 msgid "You've arrived · picking up {name}"
 msgstr "మీరు చేరుకున్నారు · {name}ను పికప్ చేస్తున్నారు"
 
@@ -1310,6 +1832,10 @@ msgid "You've refreshed a lot — try again in a few minutes"
 msgstr "మీరు చాలాసార్లు రిఫ్రెష్ చేశారు. కొన్ని నిమిషాల తర్వాత మళ్లీ ట్రై చేయండి"
 
 #: priv/static/app.js
+msgid "You've sent too many reports today — try again tomorrow"
+msgstr "ఈరోజు మీరు చాలా ఎక్కువ రిపోర్ట్‌లు పంపారు — రేపు మళ్లీ ప్రయత్నించండి"
+
+#: priv/static/app.js
 msgid "You've started a lot of new chats — try again later"
 msgstr "మీరు చాలా కొత్త చాట్‌లు ప్రారంభించారు. తర్వాత మళ్లీ ట్రై చేయండి"
 
@@ -1317,17 +1843,41 @@ msgstr "మీరు చాలా కొత్త చాట్‌లు ప్�
 msgid "You've started too many chats — end one of them first"
 msgstr "మీరు చాలా చాట్‌లు ప్రారంభించారు. ముందుగా వాటిలో ఒకటి ముగించండి"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Your app's name, color and logo, and what a shared link shows."
+msgstr "మీ యాప్ పేరు, రంగు, లోగో, మరియు షేర్ చేసిన లింక్ ఏం చూపిస్తుంది."
+
+#: priv/static/app.js
+msgid "Your appeal was reviewed. The decision stands."
+msgstr "మీ అప్పీల్ పరిశీలించబడింది. నిర్ణయం మారదు."
+
+#: priv/static/app.js
+msgid "Your application is waiting for an admin."
+msgstr "మీ దరఖాస్తు ఒక అడ్మిన్ కోసం వేచి ఉంది."
+
 #: lib/hoodride_web/controllers/page_controller.ex
-msgid "Your browser is too old for Hood Ride — update it to continue"
-msgstr "మీ బ్రౌజర్ Hood Rideకి చాలా పాతది. కొనసాగించడానికి దాన్ని అప్‌డేట్ చేయండి"
+msgid "Your browser is too old for {brand} — update it to continue"
+msgstr "మీ బ్రౌజర్ {brand}కి చాలా పాతది. కొనసాగించడానికి దాన్ని అప్‌డేట్ చేయండి"
 
 #: priv/static/app.js, priv/static/index.html
 msgid "Your car"
 msgstr "మీ కారు"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Your community's pages, shown under the sign-in buttons and in the app's menu. Leave a box empty to hide it."
+msgstr "మీ కమ్యూనిటీ పేజీలు, సైన్-ఇన్ బటన్‌ల కింద మరియు యాప్ మెనూలో కనిపిస్తాయి. దాచడానికి పెట్టెను ఖాళీగా ఉంచండి."
+
 #: priv/static/app.js
 msgid "Your name and photo come from {provider}"
 msgstr "మీ పేరు, ఫోటో {provider} నుండి వస్తాయి"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Your own Privacy Policy page (optional)"
+msgstr "మీ సొంత గోప్యతా విధానం పేజీ (ఐచ్ఛికం)"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Your own Terms of Use page (optional)"
+msgstr "మీ సొంత వినియోగ నిబంధనల పేజీ (ఐచ్ఛికం)"
 
 #: priv/static/rehydrate.js
 msgid "Your ride ended"
@@ -1385,6 +1935,10 @@ msgstr "రంగు"
 msgid "cool, I'll watch for you"
 msgstr "సరే, మీ కోసం చూస్తుంటాను"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "driver"
+msgstr "డ్రైవర్"
+
 #: priv/static/app.js
 msgid "e.g. {example}"
 msgstr "ఉదా. {example}"
@@ -1434,24 +1988,28 @@ msgid "omw in a sec 🚗"
 msgstr "ఒక్క నిమిషంలో బయలుదేరుతున్నాను 🚗"
 
 #: priv/static/sendfilter.js
-msgid "open the menu › Settings › Sites and downloads › Site permissions › Location › allow Hood Ride"
-msgstr "మెనూను తెరవండి › సెట్టింగ్‌లు › సైట్‌లు, డౌన్‌లోడ్‌లు › సైట్ అనుమతులు › లొకేషన్ › Hood Rideను అనుమతించండి"
+msgid "open the menu › Settings › Sites and downloads › Site permissions › Location › allow {brand}"
+msgstr "మెనూను తెరవండి › సెట్టింగ్‌లు › సైట్‌లు, డౌన్‌లోడ్‌లు › సైట్ అనుమతులు › లొకేషన్ › {brand}ను అనుమతించండి"
 
 #: priv/static/sendfilter.js
-msgid "open your browser's Settings › Privacy and security › Site settings › Location › allow Hood Ride"
-msgstr "మీ బ్రౌజర్ సెట్టింగ్‌లను తెరవండి › గోప్యత, సెక్యూరిటీ › సైట్ సెట్టింగ్‌లు › లొకేషన్ › Hood Rideను అనుమతించండి"
+msgid "open your browser's Settings › Privacy and security › Site settings › Location › allow {brand}"
+msgstr "మీ బ్రౌజర్ సెట్టింగ్‌లను తెరవండి › గోప్యత, సెక్యూరిటీ › సైట్ సెట్టింగ్‌లు › లొకేషన్ › {brand}ను అనుమతించండి"
 
 #: priv/static/sendfilter.js
-msgid "open {app} › ⋮ › Settings › Site settings › Location › allow Hood Ride"
-msgstr "{app}ను తెరవండి › ⋮ › సెట్టింగ్‌లు › సైట్ సెట్టింగ్‌లు › లొకేషన్ › Hood Rideను అనుమతించండి"
+msgid "open {app} › ⋮ › Settings › Site settings › Location › allow {brand}"
+msgstr "{app}ను తెరవండి › ⋮ › సెట్టింగ్‌లు › సైట్ సెట్టింగ్‌లు › లొకేషన్ › {brand}ను అనుమతించండి"
 
 #: priv/static/sendfilter.js
 msgid "open ⋮ › Settings › Site settings › Exceptions › this site › Location › Allowed"
 msgstr "⋮ను తెరవండి › అమరికలు › Site settings › మినహాయింపులు › ఈ సైట్ › స్థానం › అనుమతించబడినది"
 
 #: priv/static/index.html
-msgid "or go to hoodride.app on your phone"
-msgstr "లేదా మీ ఫోన్‌లో hoodride.app కి వెళ్లండి"
+msgid "or go to {site} on your phone"
+msgstr "లేదా మీ ఫోన్‌లో {site} కి వెళ్లండి"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "rider"
+msgstr "ప్రయాణికుడు"
 
 #: priv/static/sendfilter.js
 msgctxt "why location is needed"
@@ -1525,6 +2083,18 @@ msgstr "నిజంగానా? నేను ఇంకా ఇక్కడే �
 #: priv/static/sendfilter.js
 msgid "your browser"
 msgstr "మీ బ్రౌజర్"
+
+#: priv/static/app.js
+msgid "{brand} is busy — trying again…"
+msgstr "{brand} బిజీగా ఉంది. మళ్లీ ట్రై చేస్తోంది…"
+
+#: priv/static/app.js
+msgid "{brand} was opened on another device"
+msgstr "{brand} మరో పరికరంలో తెరవబడింది"
+
+#: priv/static/index.html
+msgid "{brand} works on your phone"
+msgstr "{brand} మీ ఫోన్‌లో పనిచేస్తుంది"
 
 #: priv/static/app.js
 msgid "{car} · your driver"
@@ -1634,6 +2204,10 @@ msgstr "{name} రైడ్ కోరుతున్నారు"
 msgid "{name}'s gone offline — try another driver"
 msgstr "{name} ఆఫ్‌లైన్‌కు వెళ్లారు. వేరే డ్రైవర్‌ను ట్రై చేయండి"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "{network}: not a link to that site (https only)."
+msgstr "{network}: ఇది ఆ సైట్‌కు లింక్ కాదు (https మాత్రమే)."
+
 #: priv/static/distance.js
 msgid "{n} h ago"
 msgstr "{n} గం. క్రితం"
@@ -1662,6 +2236,10 @@ msgstr "{n} గం"
 msgid "{n}m"
 msgstr "{n} నిమి"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "{reporter} ({reporter_role}) reported {name} ({target_role})"
+msgstr "{reporter} ({reporter_role}) {name} ({target_role})ని రిపోర్ట్ చేశారు"
+
 #: priv/static/sendfilter.js
 msgid "{site} — and in your phone's {steps} › Allow, with Use precise location on"
 msgstr "{site}. అలాగే మీ ఫోన్‌లో: {steps} › అనుమతించండి, ఖచ్చితమైన లొకేషన్‌ను ఉపయోగించండి ఆన్‌లో ఉండాలి"
@@ -1671,16 +2249,16 @@ msgid "{status} · Reconnecting…"
 msgstr "{status} · మళ్లీ కనెక్ట్ చేస్తోంది…"
 
 #: priv/static/sendfilter.js
-msgid "{steps} — or, if you chose Approximate for Hood Ride: tap the icon at the left of the web address › Permissions › Reset permissions, then try again and choose Precise"
-msgstr "{steps}. లేదా, మీరు Hood Ride కోసం రమారమి లొకేషన్ ఎంచుకుంటే: వెబ్ అడ్రస్‌కు ఎడమ వైపున ఉన్న చిహ్నాన్ని ట్యాప్ చేయండి › అనుమతులు › అనుమతులను రీసెట్ చేయండి, ఆపై మళ్లీ ట్రై చేసి, ఖచ్చితమైన లొకేషన్ ఎంచుకోండి"
+msgid "{steps} — or, if you chose Approximate for {brand}: tap the icon at the left of the web address › Permissions › Reset permissions, then try again and choose Precise"
+msgstr "{steps}. లేదా, మీరు {brand} కోసం రమారమి లొకేషన్ ఎంచుకుంటే: వెబ్ అడ్రస్‌కు ఎడమ వైపున ఉన్న చిహ్నాన్ని ట్యాప్ చేయండి › అనుమతులు › అనుమతులను రీసెట్ చేయండి, ఆపై మళ్లీ ట్రై చేసి, ఖచ్చితమైన లొకేషన్ ఎంచుకోండి"
 
 #: priv/static/sendfilter.js
 msgid "{steps} › Use precise location"
 msgstr "{steps} › ఖచ్చితమైన లొకేషన్‌ను ఉపయోగించండి"
 
 #: priv/static/sendfilter.js
-msgid "{steps}. Hood Ride reloads when you come back."
-msgstr "{steps}. మీరు తిరిగి వచ్చినప్పుడు Hood Ride రీలోడ్ అవుతుంది."
+msgid "{steps}. {brand} reloads when you come back."
+msgstr "{steps}. మీరు తిరిగి వచ్చినప్పుడు {brand} రీలోడ్ అవుతుంది."
 
 #: priv/static/app.js
 msgid "⏳ Slow down a sec"
@@ -1774,17 +2352,9 @@ msgstr "📍 మీ లొకేషన్‌ను కనుగొంటోం�
 msgid "📍 Finding your location… If your browser asks, allow it"
 msgstr "📍 మీ లొకేషన్‌ను కనుగొంటోంది… మీ బ్రౌజర్ అడిగితే, అనుమతించండి"
 
-#: priv/static/app.js
-msgid "📍 Hood Ride can't get your location — allow it or turn it on, or tap 📍 and pick your pickup on the map"
-msgstr "📍 Hood Ride మీ లొకేషన్‌ను పొందలేకపోతోంది — అనుమతించండి లేదా ఆన్ చేయండి, లేదా 📍 నొక్కి మ్యాప్‌లో మీ పికప్‌ను ఎంచుకోండి"
-
 #: priv/static/sendfilter.js
-msgid "📍 Hood Ride can't get your location — {why}: {device}. Still not working? Allow Hood Ride: {steps}"
-msgstr "📍 Hood Ride మీ లొకేషన్‌ను పొందలేకపోతోంది. {why}, {device}. ఇంకా పని చేయడం లేదా? Hood Rideను అనుమతించండి: {steps}"
-
-#: priv/static/sendfilter.js
-msgid "📍 Location is blocked for Hood Ride — allow it {why}: {steps}"
-msgstr "📍 Hood Ride కోసం లొకేషన్ బ్లాక్ చేయబడింది. {why} దాన్ని అనుమతించండి: {steps}"
+msgid "📍 Location is blocked for {brand} — allow it {why}: {steps}"
+msgstr "📍 {brand} కోసం లొకేషన్ బ్లాక్ చేయబడింది. {why} దాన్ని అనుమతించండి: {steps}"
 
 #: priv/static/sendfilter.js
 msgid "📍 Location is off on this device — {steps} {why}"
@@ -1857,6 +2427,14 @@ msgstr "📍 మీ లొకేషన్ కోసం వేచి ఉంది
 #: priv/static/sendfilter.js
 msgid "📍 Your location is only approximate. If you're indoors, step outside — or check that Precise Location is on {why}: {steps}"
 msgstr "📍 మీ లొకేషన్ సుమారుగా మాత్రమే ఉంది. మీరు లోపల ఉంటే బయటికి వెళ్లండి — లేదా {why} ఖచ్చితమైన లొకేషన్ ఆన్‌లో ఉందో లేదో చూడండి: {steps}"
+
+#: priv/static/app.js
+msgid "📍 {brand} can't get your location — allow it or turn it on, or tap 📍 and pick your pickup on the map"
+msgstr "📍 {brand} మీ లొకేషన్‌ను పొందలేకపోతోంది — అనుమతించండి లేదా ఆన్ చేయండి, లేదా 📍 నొక్కి మ్యాప్‌లో మీ పికప్‌ను ఎంచుకోండి"
+
+#: priv/static/sendfilter.js
+msgid "📍 {brand} can't get your location — {why}: {device}. Still not working? Allow {brand}: {steps}"
+msgstr "📍 {brand} మీ లొకేషన్‌ను పొందలేకపోతోంది. {why}, {device}. ఇంకా పని చేయడం లేదా? {brand}ను అనుమతించండి: {steps}"
 
 #: priv/static/app.js
 msgid "📩 requested a ride"

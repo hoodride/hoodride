@@ -471,9 +471,50 @@ defmodule HoodrideWeb.UserChannel do
     end
   end
 
+  # Report someone (admin batch 2 — Hoodride.Reports): a reason from the
+  # list, details optional, and "Also block them" — Block itself, its
+  # effects too. Refusals by name: "self", "reason", "details", "none",
+  # "exists" (one open report per person), "rate_limited" (the day's),
+  # "reports_off" (an admin turned their reporting off)
+  # (an id past 64 bits — SQLite's integers: the driver refused it with an
+  # error read as "busy"; someone nobody is: "none" — round 48)
+  defp event("report", %{"peer" => peer}, socket)
+       when is_integer(peer) and (peer <= 0 or peer >= 9_223_372_036_854_775_807),
+       do: {:reply, {:error, %{reason: "none"}}, socket}
+
+  defp event("report", %{"peer" => peer, "reason" => reason} = payload, socket)
+       when is_integer(peer) and is_binary(reason) do
+    me = socket.assigns.user_id
+    details = if is_binary(payload["details"]), do: payload["details"], else: nil
+
+    # (the database refusing: "busy" — never a crash taking the channel
+    # down, as Block's own: round 5)
+    case reported(me, peer, reason, details) do
+      :ok ->
+        if payload["block"] == true and Hoodride.Blocks.block(me, peer) == :ok,
+          do: Hoodride.BlockEffects.apply(me, peer)
+
+        {:reply, :ok, socket}
+
+      # (the day's limit by its own word: "rate_limited" is also the
+      # channel's per-minute one — round 7)
+      {:error, :rate_limited} ->
+        {:reply, {:error, %{reason: "reports_today"}}, socket}
+
+      {:error, why} ->
+        {:reply, {:error, %{reason: Atom.to_string(why)}}, socket}
+    end
+  end
+
   # malformed payloads get an error reply, never a channel crash
   defp event(_event, _payload, socket) do
     {:reply, {:error, %{reason: "bad_request"}}, socket}
+  end
+
+  defp reported(me, peer, reason, details) do
+    Hoodride.Reports.report(me, peer, reason, details)
+  rescue
+    e -> if Hoodride.Repo.down?(e), do: {:error, :busy}, else: reraise(e, __STACKTRACE__)
   end
 
   # An Accept that took the request BEFORE it was ended above may be
@@ -627,6 +668,21 @@ defmodule HoodrideWeb.UserChannel do
 
           :no_payment ->
             {:reply, {:error, %{reason: "no_payment"}}, socket}
+
+          # approvals on, and no admin's OK yet (Hoodride.Approvals): the app
+          # offers "Apply to be a driver" — or says it was turned down, and
+          # why: where driving stands goes with it (review round 2)
+          :not_approved ->
+            {status, why} =
+              case Hoodride.Accounts.get_user(me) do
+                nil -> {:none, nil}
+                u -> Hoodride.Approvals.status(u)
+              end
+
+            {:reply,
+             {:error,
+              %{reason: "not_approved", drive: %{status: Atom.to_string(status), reason: why}}},
+             socket}
 
           {:error, :unavailable} ->
             # (said in the log: a car not placed — the app tries again when

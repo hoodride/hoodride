@@ -62,7 +62,12 @@ defmodule HoodrideWeb.SignedOutWiringTest do
   test "only Hood Ride's own answer counts as 'not signed in' (or 'Terms first')" do
     [f] = Regex.run(~r/async function ownRefusal\(res\) \{.*?\n\}\n/s, @app)
     assert f =~ "if (res.status !== 401 && res.status !== 403) return false;"
-    assert f =~ ~s[body.error === "unauthenticated" || body.error === "terms"]
+    # (…or "banned", or "approval" — waiting for an admin's OK: the reload
+    # shows that screen — review round 1)
+    assert f =~ "OWN_REFUSALS.includes(body.error) ? body.error : false;"
+
+    assert @app =~
+             ~s(const OWN_REFUSALS = ["unauthenticated", "terms", "banned", "approval"];)
 
     [refresh] = Regex.run(~r/async function refreshSocketToken\(\) \{.*?\n\}\n/s, @app)
     assert refresh =~ "if (refusedReload(await ownRefusal(res))) return;"
@@ -132,7 +137,7 @@ defmodule HoodrideWeb.SignedOutWiringTest do
         @app
       )
 
-    assert o =~ ~s[body.error === "terms") ? body.error : false;]
+    assert o =~ "OWN_REFUSALS.includes(body.error) ? body.error : false;"
 
     [c] =
       Regex.run(
@@ -146,6 +151,9 @@ defmodule HoodrideWeb.SignedOutWiringTest do
     # every refusal goes through it: no reload straight off ownRefusal
     refute @app =~ "(await ownRefusal(res))) return location.reload()"
     refute @app =~ "if (await ownRefusal(res)) return location.reload()"
-    assert length(String.split(@app, "refusedReload(await ownRefusal(res))")) - 1 == 3
+    # (…the 4th: the drive sheet's Apply; Drive's own ask has it as `r` —
+    # round 19)
+    assert length(String.split(@app, "refusedReload(await ownRefusal(res))")) - 1 == 4
+    assert length(String.split(@app, "refusedReload(await ownRefusal(r))")) - 1 == 1
   end
 end

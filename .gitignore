@@ -35,5 +35,9 @@ hoodride-*.tar
 
 # real profile photos copied at sign-in (dev)
 /avatars_dev/
+/brand_dev/
 
 *.tgz
+
+# a local diff dump (never part of the project)
+/out.txt

@@ -88,12 +88,20 @@ defmodule Hoodride.Admin do
             )
 
           if n == 1 do
-            Repo.insert_all(
-              "admins",
-              [%{identity: identity, inserted_at: System.os_time(:second)}],
-              on_conflict: :nothing
-            )
+            {added, _} =
+              Repo.insert_all(
+                "admins",
+                [%{identity: identity, inserted_at: System.os_time(:second)}],
+                on_conflict: :nothing
+              )
 
+            # (recorded, in the same step: the removals were in Activity, an
+            # addition never — OWASP's logging cheat sheet, "changes to
+            # privileges": round 47. By "server": the one-time link is the
+            # owner's grant — as the server's own removal — never the new
+            # admin making themselves one: round 48. One already an admin:
+            # nothing added, nothing recorded)
+            if added == 1, do: record!("server", "add_admin", identity)
             :ok
           else
             :invalid
@@ -122,6 +130,157 @@ defmodule Hoodride.Admin do
 
   def claim_pending?(_), do: false
 
+  # ===== The admins (admin batch 2 — owner, 2026-12-11) =====
+
+  @doc """
+  Every admin, oldest first: `%{identity, since, name, photo}` — the
+  account's name and photo, or nil when the account is gone (still listed,
+  so it can still be removed).
+  """
+  def admins do
+    rows =
+      Repo.all(
+        from(a in "admins",
+          order_by: [asc: a.inserted_at, asc: a.identity],
+          select: {a.identity, a.inserted_at}
+        )
+      )
+
+    accounts =
+      rows
+      |> Enum.map(fn {identity, _} -> split(identity) end)
+      |> Enum.reject(&is_nil/1)
+      |> Enum.group_by(&elem(&1, 0), &elem(&1, 1))
+      |> Enum.flat_map(fn {provider, ids} ->
+        Repo.all(
+          from(u in "users",
+            where: u.provider == ^provider and u.provider_id in ^ids,
+            select: {u.provider, u.provider_id, u.name, u.photo}
+          )
+        )
+      end)
+      |> Map.new(fn {p, id, name, photo} -> {p <> ":" <> id, {name, photo}} end)
+
+    for {identity, since} <- rows do
+      {name, photo} = Map.get(accounts, identity, {nil, nil})
+      %{identity: identity, since: since, name: name, photo: photo}
+    end
+  end
+
+  # "google:<sub>" → {"google", "<sub>"}
+  defp split(identity) do
+    case String.split(identity, ":", parts: 2) do
+      [p, id] when p != "" and id != "" -> {p, id}
+      _ -> nil
+    end
+  end
+
+  @doc """
+  Removes the admin `identity`, `by` an admin (or "server") → :ok, :last
+  (never the last admin from the panel — nobody locks the site out by
+  accident) or :none (not an admin). One statement checks and deletes: two
+  admins removing each other at once leave one (SQLite runs one write at a
+  time). Recorded (`actions/0`).
+  """
+  def remove_admin(identity, by) when is_binary(identity) and is_binary(by) do
+    {:ok, result} =
+      Repo.transaction(fn ->
+        %{num_rows: n} =
+          Repo.query!(
+            "DELETE FROM admins WHERE identity = ?1 AND (SELECT count(*) FROM admins) > 1",
+            [identity]
+          )
+
+        cond do
+          n == 1 ->
+            record!(by, "remove_admin", identity)
+            :ok
+
+          admin?(identity) ->
+            :last
+
+          true ->
+            :none
+        end
+      end)
+
+    result
+  end
+
+  @doc """
+  The server's emergency removal (deploy/admin_remove.sh): any admin, the
+  last one too — the case it's for is a hacked or lost admin account; then
+  a new admin link. → :ok | :none.
+  """
+  def remove_admin_from_server(identity) when is_binary(identity) do
+    {:ok, result} =
+      Repo.transaction(fn ->
+        case Repo.delete_all(from(a in "admins", where: a.identity == ^identity)) do
+          {1, _} ->
+            record!("server", "remove_admin", identity)
+            :ok
+
+          _ ->
+            :none
+        end
+      end)
+
+    result
+  end
+
+  @doc """
+  A setting saved (`value`) or put back to its default (nil) AND recorded —
+  both or neither: the setting saved, its record refused, the admin was told
+  "couldn't save" (round 10). The database refusing raises; memory then
+  follows the database again.
+  """
+  def save_setting(key, value, by, note) do
+    {:ok, _} =
+      Repo.transaction(fn ->
+        if value, do: :ok = put_setting(key, value), else: delete_setting(key)
+        record!(by, "setting", nil, note)
+      end)
+
+    :ok
+  rescue
+    e ->
+      reload_settings()
+      reraise e, __STACKTRACE__
+  end
+
+  @doc """
+  Records what an admin did (OWASP's Logging Cheat Sheet: administrative
+  actions are logged) — when, by whom, what, to whom, a note.
+  """
+  def record!(by, action, target, note \\ nil) do
+    Repo.insert_all("admin_actions", [
+      %{at: System.os_time(:second), by: by, action: action, target: target, note: note}
+    ])
+
+    :ok
+  end
+
+  @doc """
+  Deletes log entries older than Limits.admin_log_keep_ms (they name
+  accounts: kept a set time — the daily pass, Hoodride.TokenPrune) → how many.
+  """
+  def prune_actions(now \\ System.os_time(:second)) do
+    before = now - div(Hoodride.Limits.admin_log_keep_ms(), 1000)
+    {n, _} = Repo.delete_all(from(a in "admin_actions", where: a.at < ^before))
+    n
+  end
+
+  @doc "The most recent admin actions (Limits.admin_activity_rows), newest first."
+  def actions(limit \\ Hoodride.Limits.admin_activity_rows()) do
+    Repo.all(
+      from(a in "admin_actions",
+        order_by: [desc: a.at, desc: a.id],
+        limit: ^limit,
+        select: %{at: a.at, by: a.by, action: a.action, target: a.target, note: a.note}
+      )
+    )
+  end
+
   # ===== Settings =====
 
   @doc "A setting's value, or `default` when it isn't set."
@@ -144,6 +303,13 @@ defmodule Hoodride.Admin do
       conflict_target: :key
     )
 
+    load_settings()
+    :ok
+  end
+
+  @doc "Removes a setting (back to the app's own default), then reads them again."
+  def delete_setting(key) when is_binary(key) do
+    Repo.delete_all(from(s in "settings", where: s.key == ^key))
     load_settings()
     :ok
   end

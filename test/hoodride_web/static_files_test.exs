@@ -17,6 +17,9 @@ defmodule HoodrideWeb.StaticFilesTest do
     Regex.scan(~r/(?:src|href)="([^"]+)"/, html, capture: :all_but_first)
     |> List.flatten()
     |> Enum.reject(&String.contains?(&1, ":"))
+    # the logo and icons: filled in by the server at each request (the
+    # admin's, else the app's own — PageController, admin batch 2)
+    |> Enum.reject(&String.starts_with?(&1, "__HOODRIDE_"))
   end
 
   defp cached_files do
@@ -50,8 +53,9 @@ defmodule HoodrideWeb.StaticFilesTest do
   # the page and the service worker come stamped from PageController; the
   # privacy policy and the terms are pages of their own there too (/privacy,
   # /terms); /auth/* is sign-in (AuthController) — the "Refresh from
-  # Google" link goes there
-  @pages ~w(index.html sw.js privacy terms auth)
+  # Google" link goes there; the manifest and brand.css are made at each
+  # request from the admin's name, icons and color (admin batch 2)
+  @pages ~w(index.html sw.js privacy terms auth manifest.json brand.css)
 
   defp served?(file) do
     [first | _] = String.split(file, "/", trim: true)

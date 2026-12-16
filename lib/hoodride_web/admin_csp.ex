@@ -26,7 +26,9 @@ defmodule HoodrideWeb.AdminCsp do
     |> assign(:csp_nonce, nonce)
     |> put_resp_header("cache-control", "no-store")
     |> then(fn conn ->
-      Enum.reduce(HoodrideWeb.CSP.headers(nonce), conn, fn {k, v}, c -> put_resp_header(c, k, v) end)
+      Enum.reduce(HoodrideWeb.CSP.headers(nonce), conn, fn {k, v}, c ->
+        put_resp_header(c, k, v)
+      end)
     end)
   end
 end

@@ -31,7 +31,7 @@ defmodule HoodrideWeb.OfflineTest do
   end
 
   test "one message for it" do
-    assert @app =~ ~s[const CANT_REACH = () => t("Can't reach Hood Ride — try again");]
+    assert @app =~ ~s[const CANT_REACH = () => t("Can't reach {brand} — try again");]
   end
 
   test "the socket tells the watch when it opens, closes or fails" do
@@ -50,7 +50,7 @@ defmodule HoodrideWeb.OfflineTest do
   test "lost: 'Reconnecting…' — in a ride after the ride's own banner (not in the demo)" do
     b = body("contextBanner")
     assert b =~ "const lost = !DEMO && connWatch.lost();"
-    assert b =~ ~s[if (lost && !state.ride) return t("Reconnecting to Hood Ride…");]
+    assert b =~ ~s[if (lost && !state.ride) return t("Reconnecting to {brand}…");]
     assert b =~ "const text = situationBanner();"
     assert b =~ ~s[return lost ? t("{status} · Reconnecting…", { status: text }) : text;]
     assert before?(b, "if (lost && !state.ride)", "situationBanner()")
@@ -153,13 +153,11 @@ defmodule HoodrideWeb.OfflineTest do
   end
 
   test "the offline copy keeps only good answers, never an error page" do
-    # (the save: only inside the ok branch — a redirect or an error never)
-    assert @sw =~ "if (res.ok) {
-        const copy = res.clone();"
-
+    # (the save: only inside the ok branch — a redirect or an error never;
+    # what else that branch checks — no-store — is sw.test.mjs's)
     [saving] =
       Regex.run(
-        ~r/if \(res\.ok\) \{.*?
+        ~r/if \(res\.ok\b[^\n]*\) \{.*?
       \}/s,
         @sw
       )

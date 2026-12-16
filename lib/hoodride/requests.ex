@@ -1156,6 +1156,9 @@ defmodule Hoodride.Requests do
     end)
   end
 
+  @doc "Every rider with an open request (Hoodride.Approvals: round 54)."
+  def rider_ids, do: :ets.select(@requests, [{:"$1", [], [{:element, 1, :"$1"}]}])
+
   @doc "Ends every request older than `seconds` (tests: a quick way to end them all)."
   def expire_older_than(seconds) do
     cutoff = steady_s() - seconds

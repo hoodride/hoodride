@@ -402,6 +402,12 @@ function page(cdp, sessionId, name, browserContextId) {
     async normalView() {
       await send("Emulation.clearDeviceMetricsOverride", {});
     },
+    // this page's time zone (IANA id, e.g. "America/Los_Angeles"; "" puts
+    // the machine's back) — dates shown in the reader's own zone (admin
+    // dates: owner, 2026-12-12)
+    async timeZone(id) {
+      await send("Emulation.setTimezoneOverride", { timezoneId: id });
+    },
     // this page as another device: what it says it is, and its touchscreen
     // (touch points; none = a desktop's) — for phones-and-tablets-only
     // (HoodDevice: journey `desktopqr`). Before goto: the next load sees it
@@ -445,6 +451,38 @@ function page(cdp, sessionId, name, browserContextId) {
           done = true;
           // (one the page gave up on is gone: continuing it fails, harmlessly)
           for (const id of paused.splice(0)) await send("Fetch.continueRequest", { requestId: id }).catch(() => {});
+          await send("Fetch.disable", {}).catch(() => {});
+        },
+      };
+    },
+    // answer requests in the browser itself, never reaching the network:
+    // `rules` = [{ urlPattern (Chrome's wildcards: *), status, headers:
+    // {name: value}, body }] — e.g. Google's sign-in as a redirect to its
+    // real address and that address as a plain page (no Google in tests).
+    // `seen(start)`: the requests answered whose address starts so;
+    // `stop()`: all go through again
+    async answerRequests(rules) {
+      let done = false;
+      const urls = [];
+      const match = (url, p) => new RegExp("^" + p.split("*").map((s) => s.replace(/[.?+^$()[\]{}|\\]/g, "\\$&")).join(".*") + "$").test(url);
+      await send("Fetch.enable", { patterns: rules.map((r) => ({ urlPattern: r.urlPattern })) });
+      cdp.on((msg) => {
+        if (done || msg.sessionId !== sessionId || msg.method !== "Fetch.requestPaused") return;
+        const { requestId, request } = msg.params;
+        const rule = rules.find((r) => match(request.url, r.urlPattern));
+        if (!rule) return send("Fetch.continueRequest", { requestId }).catch(() => {});
+        urls.push(request.url);
+        send("Fetch.fulfillRequest", {
+          requestId,
+          responseCode: rule.status,
+          responseHeaders: Object.entries(rule.headers || {}).map(([name, value]) => ({ name, value })),
+          body: Buffer.from(rule.body || "").toString("base64"),
+        }).catch(() => {});
+      });
+      return {
+        seen: (start = "") => urls.filter((u) => u.startsWith(start)).length,
+        async stop() {
+          done = true;
           await send("Fetch.disable", {}).catch(() => {});
         },
       };
@@ -687,6 +725,10 @@ function page(cdp, sessionId, name, browserContextId) {
     // the phone's "Reduce motion" setting on / off
     async reduceMotion(on) {
       await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: on ? "reduce" : "" }] });
+    },
+    // the device's dark or light appearance ("dark" | "light"; "" — as it was)
+    async colorScheme(scheme) {
+      await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-color-scheme", value: scheme }] });
     },
     // the dev sign-in (local only), then the app, connected
     async signIn() {

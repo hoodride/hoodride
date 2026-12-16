@@ -302,6 +302,34 @@ defmodule Hoodride.I18n.Extract do
         end
       end)
 
+    # counted ones: `I18n.tn(lang, "{count} person", "{count} people", n)`
+    # (round 37 — CLDR's forms per language, as the app's tn)
+    {found, problems} =
+      Regex.scan(~r/(?<![\w.])(?:Hoodride\.)?I18n\.tn\(\s*[\w.]+\s*,\s*/, source, return: :index)
+      |> Enum.reduce({found, problems}, fn [{start, len}], {found, problems} ->
+        line = line_of(source, start)
+        rest = binary_part(source, start + len, byte_size(source) - start - len)
+
+        case Regex.run(
+               ~r/^"((?:[^"\\#]|\\.|#(?!\{))*)"\s*,\s*"((?:[^"\\#]|\\.|#(?!\{))*)"\s*,/,
+               rest
+             ) do
+          [_, one, many] ->
+            un = &Regex.replace(~r/\\(.)/, &1, "\\1")
+
+            {[
+               %{context: nil, msgid: un.(one), plural: un.(many), file: file, line: line} | found
+             ], problems}
+
+          nil ->
+            {found,
+             [
+               "#{file}:#{line}: I18n.tn(…) needs plain \"text\" for both forms — a message must be written out to be translated"
+               | problems
+             ]}
+        end
+      end)
+
     if problems == [], do: {:ok, Enum.reverse(found)}, else: {:error, Enum.reverse(problems)}
   end
 

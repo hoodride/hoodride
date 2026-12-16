@@ -37,7 +37,7 @@ defmodule HoodrideWeb.BrandTest do
 
   # taxi yellow back, with a yellow car to match (owner, 2026-11-01: tried
   # green side by side, preferred the yellow) — dark text on it, 11.6:1
-  test "the colour is the car's yellow everywhere; none of the trial greens left" do
+  test "the color is the car's yellow everywhere; none of the trial greens left" do
     root = Path.expand("../..", __DIR__)
     ours = Path.wildcard(Path.join(root, "priv/static/*.{css,js,html,json}"))
     ours = Enum.reject(ours, &String.contains?(&1, ["maplibre", "h3-js", "phoenix.min"]))
@@ -66,13 +66,18 @@ defmodule HoodrideWeb.BrandTest do
     assert Enum.sort(ico_sizes(Path.join(s, "favicon.ico"))) == [{16, 16}, {32, 32}, {48, 48}]
     refute File.exists?(Path.join(s, "icon.svg"))
 
-    index = File.read!(Path.join(s, "index.html"))
-    assert index =~ ~s(<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48" />)
-    assert index =~ ~s(<link rel="apple-touch-icon" href="icon-180.png" />)
+    # (as served: the admin may set a logo of their own — Hoodride.BrandFiles,
+    # admin batch 2; never set, these; each by versioned address)
+    index = served("/")
+    assert index =~ ~r{<link rel="icon" href="favicon\.ico\?vsn=[0-9a-f]+" />}
+    assert index =~ ~r{<link rel="apple-touch-icon" href="icon-180\.png\?vsn=[0-9a-f]+" />}
 
-    icons = Jason.decode!(File.read!(Path.join(s, "manifest.json")))["icons"]
+    icons = Jason.decode!(served("/manifest.json"))["icons"]
 
-    assert Enum.map(icons, &{&1["src"], &1["sizes"], &1["type"]}) ==
+    assert Enum.map(
+             icons,
+             &{String.replace(&1["src"], ~r/\?vsn=.*/, ""), &1["sizes"], &1["type"]}
+           ) ==
              [{"icon-192.png", "192x192", "image/png"}, {"icon-512.png", "512x512", "image/png"}]
   end
 
@@ -93,12 +98,21 @@ defmodule HoodrideWeb.BrandTest do
   end
 
   test "what people see: the page, the install name" do
-    root = Path.expand("../..", __DIR__)
-    index = File.read!(Path.join(root, "priv/static/index.html"))
+    # (as served: never set, Hood Ride — Hoodride.Brand)
+    index = served("/")
     assert index =~ "<h1>Hood Ride</h1>"
     assert index =~ "<title>Hood Ride</title>"
-    assert index =~ ~s(<img class="brand-car" src="car.png" alt="" />)
-    manifest = Jason.decode!(File.read!(Path.join(root, "priv/static/manifest.json")))
-    assert manifest["name"] =~ "Hood Ride"
+    assert index =~ ~r{<img class="brand-car" src="car\.png\?vsn=[0-9a-f]+" alt="" />}
+    # (round 57) the Terms screen's picture: the same as the sign-in's
+    [_, sign_in] = Regex.run(~r{<img class="brand-car" src="([^"]+)"}, index)
+    [_, terms] = Regex.run(~r{<img class="terms-car" src="([^"]+)"}, index)
+    assert terms == sign_in
+    assert Jason.decode!(served("/manifest.json"))["name"] == "Hood Ride"
+  end
+
+  defp served(path) do
+    Phoenix.ConnTest.build_conn()
+    |> Phoenix.ConnTest.dispatch(HoodrideWeb.Endpoint, :get, path, nil)
+    |> Phoenix.ConnTest.response(200)
   end
 end

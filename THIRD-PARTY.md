@@ -12,6 +12,16 @@ files written by others, each under its own license:
 | `hand.svg`, `pin.svg`, `compass.svg`, `chat.svg`, `person.svg`, `hand-avatar.svg`, `memo.svg`, `requests.svg` (from `icons.js`; `flag.svg`, the 🏁 destination, is Hood Ride's own drawing) | [Microsoft Fluent Emoji](https://github.com/microsoft/fluentui-emoji) | MIT | `fluent-emoji.LICENSE.txt` |
 | `fonts/NotoSansEthiopic-Regular.ttf`, `fonts/NotoSansEthiopic-Bold.ttf` (Amharic's script, unchanged; fetched only for Ethiopic letters a phone lacks) | [Noto Sans Ethiopic](https://github.com/notofonts/ethiopic) (Google's Noto project) | SIL Open Font License 1.1 | `fonts/noto-sans-ethiopic.OFL.txt` |
 | `translate.svg` (the language switch's 文A, unchanged) | [Material Symbols](https://github.com/google/material-design-icons) (Google), "translate", outlined, 24 px | Apache-2.0 | `material-symbols.LICENSE.txt` |
+| `social-whatsapp.svg`, `social-telegram.svg`, `social-facebook.svg`, `social-instagram.svg`, `social-x.svg`, `social-tiktok.svg`, `social-youtube.svg`, `social-reddit.svg` (the community links' marks, drawn white) | [Simple Icons](https://simpleicons.org) 13.21.0 | CC0 1.0 | `social-icons.LICENSE.txt` |
+| `social-globe.svg` (the "Website" link) | [Fluent UI System Icons](https://github.com/microsoft/fluentui-system-icons) (Microsoft), globe_24_regular | MIT | `social-icons.LICENSE.txt` |
+
+`priv/countries.json` (the admin's country lists, the legal pages' country
+names: every country's name in each language, and each language's
+alphabetical order) is data from the [Unicode CLDR](https://cldr.unicode.org),
+read through Node's built-in `Intl` (`assets/countries/make.mjs`) — Unicode
+License v3, its notice in `priv/countries.LICENSE.txt`. The brands of the
+community links' marks are their owners' trademarks, used only to link to
+the community's own page on each.
 
 `github-invertocat-white.svg` is GitHub's own logo, unchanged, linking to
 this project's code as [GitHub's brand rules](https://brand.github.com/foundations/logo)

@@ -123,8 +123,11 @@ defmodule HoodrideWeb.StaticVersionsTest do
       assert "app.js?vsn=#{versions["app.js"]}" in assets
       assert "maplibre-gl.js?vsn=#{versions["maplibre-gl.js"]}" in assets
 
+      # (the manifest: made at each request from the admin's name and icons —
+      # no file to fingerprint; the worker fetches network first, so online
+      # it's always the current one, like index.html)
       for a <- assets,
-          a not in ["./", "index.html"],
+          a not in ["./", "index.html", "manifest.json"],
           do: assert(a =~ ~r/\?vsn=[0-9a-f]{12}\z/, "unversioned in the offline cache: #{a}")
 
       page_refs =

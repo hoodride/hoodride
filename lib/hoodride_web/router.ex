@@ -6,6 +6,7 @@ defmodule HoodrideWeb.Router do
   # (HoodrideWeb.Auth) — then its budget, per account or per address
   # (HoodrideWeb.HttpBudget)
   pipeline :api do
+    plug :no_store
     plug :accepts, ["json"]
     plug :fetch_session
     plug HoodrideWeb.CurrentUser
@@ -13,6 +14,8 @@ defmodule HoodrideWeb.Router do
     # the tab shows the account signed in (HoodrideWeb.SameUser) — after the
     # budget, so a refused request still spends it
     plug HoodrideWeb.SameUser
+    # a banned account: only its banned screen's requests (HoodrideWeb.BannedGate)
+    plug HoodrideWeb.BannedGate
   end
 
   # requests that change something: from Hood Ride's own pages only
@@ -34,19 +37,22 @@ defmodule HoodrideWeb.Router do
   # opening chats never uses up what /api/state needs; the tab's account
   # checked (HoodrideWeb.SameUser)
   pipeline :chat_api do
+    plug :no_store
     plug :accepts, ["json"]
     plug :fetch_session
     plug HoodrideWeb.CurrentUser
     plug HoodrideWeb.HttpBudget, config: :chat_budget, name: :chat
     plug HoodrideWeb.SameUser
+    plug HoodrideWeb.BannedGate
   end
 
   # profile photos (HoodrideWeb.AvatarController): signed-in only, with
-  # their own budget
+  # their own budget; a banned (or waiting) session its own photo only
   pipeline :avatar do
     plug :fetch_session
     plug HoodrideWeb.CurrentUser
     plug HoodrideWeb.HttpBudget, config: :avatar_budget, name: :avatar
+    plug HoodrideWeb.BannedGate
   end
 
   scope "/avatars", HoodrideWeb do
@@ -62,6 +68,10 @@ defmodule HoodrideWeb.Router do
     post "/logout", AuthController, :logout
     post "/terms/accept", AuthController, :accept_terms
     post "/account/delete", AuthController, :delete_account
+    # a banned account's one appeal (Hoodride.Moderation)
+    post "/appeal", AuthController, :appeal
+    # "Apply to be a driver" / asking with Everyone on (Hoodride.Approvals)
+    post "/apply", AuthController, :apply
     post "/car", CarController, :update
     post "/payments", CarController, :payments
     post "/dev_login", AuthController, :dev_login
@@ -116,7 +126,9 @@ defmodule HoodrideWeb.Router do
   # Phoenix's forgery token on every form (protect_from_forgery — the
   # session's token, checked on each POST); never kept by a browser
   pipeline :admin_page do
-    plug :accepts, ["html"]
+    # (json: the Today card's own refresh asks GET /admin/stats for it —
+    # HTML only, every refresh was refused, 406: round 37)
+    plug :accepts, ["html", "json"]
     # the admin's forms are plain HTML forms (an encoded body): read HERE
     # only, and small — the rest of the app stays JSON-only (Endpoint's
     # Plug.Parsers passes this body on unread)
@@ -124,8 +136,10 @@ defmodule HoodrideWeb.Router do
       parsers: [:urlencoded],
       pass: ["*/*"],
       length: Hoodride.Limits.admin_form_bytes()
+
     plug :fetch_session
-    plug HoodrideWeb.CurrentUser
+    # (busy: the panel's own busy page — round 42)
+    plug HoodrideWeb.CurrentUser, page: :admin
     plug HoodrideWeb.HttpBudget
     plug :protect_from_forgery
   end
@@ -135,6 +149,22 @@ defmodule HoodrideWeb.Router do
   pipeline :admin_only do
     plug HoodrideWeb.AdminAuth
     plug HoodrideWeb.AdminCsp
+  end
+
+  # (an admin page's own refresh — the Today card's numbers: checked as
+  # any admin request, but the idle clock not restarted: being watched
+  # isn't using it — round 37)
+  pipeline :admin_watch do
+    plug HoodrideWeb.AdminAuth, touch: false
+    plug HoodrideWeb.AdminCsp
+  end
+
+  scope "/admin", HoodrideWeb do
+    pipe_through [:admin_page, :admin_watch]
+
+    get "/stats", AdminController, :stats
+    # (the menu's badges and the lists' markers — HoodrideWeb.AdminLists)
+    get "/waiting", AdminController, :waiting
   end
 
   scope "/admin", HoodrideWeb do
@@ -150,6 +180,44 @@ defmodule HoodrideWeb.Router do
 
     post "/currency", AdminController, :currency
     get "/log", AdminController, :log
+    get "/admins", AdminController, :admins
+    get "/activity", AdminController, :activity
+    post "/admins/remove", AdminController, :remove_admin
+    get "/people", AdminPeopleController, :people
+    post "/people/ban", AdminPeopleController, :ban
+    post "/people/unban", AdminPeopleController, :unban
+    post "/people/reports", AdminPeopleController, :reports_switch
+    get "/approvals", AdminPeopleController, :approvals
+    post "/approvals/approve", AdminPeopleController, :approve
+    post "/approvals/reject", AdminPeopleController, :reject
+    post "/approval", AdminController, :approval
+    post "/links", AdminController, :links
+    post "/look/name", AdminBrandController, :name
+    post "/look/accent", AdminBrandController, :accent
+    post "/look/preview-line", AdminBrandController, :preview_line
+    post "/look/reset", AdminBrandController, :reset
+    post "/legal", AdminBrandController, :legal
+    get "/reports", AdminPeopleController, :reports
+    post "/reports/dismiss", AdminPeopleController, :dismiss
+    get "/appeals", AdminPeopleController, :appeals
+    post "/appeals/decide", AdminPeopleController, :decide
+  end
+
+  # the admin's pictures (Hoodride.BrandFiles): a multipart form, read only
+  # here and only this big (Limits.brand_upload_bytes) — the token in the
+  # x-csrf-token header, checked by :admin_page before this reads anything
+  pipeline :admin_upload do
+    plug Plug.Parsers,
+      parsers: [:multipart],
+      pass: ["*/*"],
+      length: Hoodride.Limits.brand_upload_bytes()
+  end
+
+  scope "/admin", HoodrideWeb do
+    pipe_through [:admin_page, :admin_only, :admin_upload]
+
+    post "/look/logo", AdminBrandController, :logo
+    post "/look/preview", AdminBrandController, :preview
   end
 
   # the server dashboard: the Phoenix team's LiveDashboard — its page behind
@@ -177,6 +245,12 @@ defmodule HoodrideWeb.Router do
     get "/", PageController, :index
     get "/index.html", PageController, :english_index
     get "/sw.js", PageController, :service_worker
+    # the app's color (Hoodride.Brand — the admin's), by versioned address
+    get "/brand.css", PageController, :brand_css
+    # the admin's logo and link-preview picture (Hoodride.BrandFiles)
+    get "/brand/:name", BrandController, :show
+    # the home screen's name and icons (Hoodride.Brand, the admin's)
+    get "/manifest.json", PageController, :manifest
     get "/privacy", PageController, :privacy
     get "/terms", PageController, :terms
     # every page's address, for search engines (robots.txt names it)
@@ -190,4 +264,11 @@ defmodule HoodrideWeb.Router do
     get "/:lang/terms", PageController, :lang_terms
     get "/*path", PageController, :not_found
   end
+
+  # The app's answers about the person (their account, chats, blocks…): never
+  # stored by any cache — the browser's, a proxy's, or the offline copy
+  # (sw.js passes by every no-store answer, whatever its address): OWASP REST
+  # Security cheat sheet, RFC 9111 §5.2.2.5. Set first, so a refusal (the
+  # budget's 429, the gates' 401/403) carries it too (round 41: /api/me didn't)
+  defp no_store(conn, _opts), do: put_resp_header(conn, "cache-control", "no-store")
 end

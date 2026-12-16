@@ -44,6 +44,7 @@ defmodule Hoodride.AdminTest do
       refute Admin.admin?("google:1")
       assert Admin.claim(code, "google:1") == :ok
       assert Admin.admin?("google:1")
+
       assert Repo.query!("SELECT count(*) FROM admin_claims WHERE hash = ?", [hash]).rows == [[0]],
              "used: gone"
 
@@ -61,13 +62,20 @@ defmodule Hoodride.AdminTest do
     test "15 minutes less half a minute: still works" do
       code = Admin.new_claim_code()
       # (30 s of margin: a busy full run can take seconds between the two)
-      Repo.query!("UPDATE admin_claims SET inserted_at = ?", [System.os_time(:second) - 15 * 60 + 30])
+      Repo.query!("UPDATE admin_claims SET inserted_at = ?", [
+        System.os_time(:second) - 15 * 60 + 30
+      ])
+
       assert Admin.claim(code, "google:1") == :ok
     end
 
     test "older than 15 minutes: no longer works" do
       code = Admin.new_claim_code()
-      Repo.query!("UPDATE admin_claims SET inserted_at = ?", [System.os_time(:second) - 15 * 60 - 1])
+
+      Repo.query!("UPDATE admin_claims SET inserted_at = ?", [
+        System.os_time(:second) - 15 * 60 - 1
+      ])
+
       assert Admin.claim(code, "google:1") == :invalid
       refute Admin.admin?("google:1")
     end
@@ -84,7 +92,10 @@ defmodule Hoodride.AdminTest do
 
     test "the claim checks and uses the code in ONE delete (the test database runs claims one at a time: read)" do
       src = File.read!("lib/hoodride/admin.ex")
-      assert src =~ ~r/Repo\.delete_all\(\s*from\(c in "admin_claims", where: c\.hash == \^hash and c\.inserted_at > \^since\)/
+
+      assert src =~
+               ~r/Repo\.delete_all\(\s*from\(c in "admin_claims", where: c\.hash == \^hash and c\.inserted_at > \^since\)/
+
       assert src =~ "if n == 1 do"
     end
 

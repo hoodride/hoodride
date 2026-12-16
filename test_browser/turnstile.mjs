@@ -64,6 +64,9 @@ await journey("turnstile: sign-in passes Cloudflare's check first; without it, n
   while (held.count("https://challenges.cloudflare.com/") < 1 && Date.now() - t1 < 5000) await new Promise((r) => setTimeout(r, 100));
   check(held.count("https://challenges.cloudflare.com/") >= 1, "Cloudflare's script fetched as the sign-in screen shows, before the tap");
   await tia.eval(REAL_SITE("pass"));
+  // (round 49: as the page goes, what the app itself said — kept in the
+  // tab's sessionStorage, read once back on this address)
+  await tia.eval(`(addEventListener("pagehide", () => sessionStorage.setItem("__leaving", String(auth.leaving === true))), true)`);
   await tia.click("btn-google");
   await tia.waitFor(`window.__ts && window.__ts.action === "signin"`, "the check ran, for sign-in");
   // nothing on the screen moves while it checks (owner, 2026-11-14: the
@@ -75,7 +78,52 @@ await journey("turnstile: sign-in passes Cloudflare's check first; without it, n
   const t0 = Date.now();
   while (google.count() < 1 && Date.now() - t0 < 10000) await new Promise((r) => setTimeout(r, 100));
   check(google.count() >= 1, "on to Google (the server allowed the start)");
+  // (round 49: the app itself says it's leaving — the step below stands
+  // in for the rest; a test that set it proved nothing)
+  await tia.goto(`${BASE}/privacy`);
+  check((await tia.eval(`sessionStorage.getItem("__leaving")`)) === "true", "leaving for Google: said so by the app itself");
   await tia.close();
+
+  // (round 47) back from Google — the back/forward cache brings the page
+  // back as it was when it left: "Signing in…", off for good. Ready again.
+  // (Leaving stood in for: the sign-in's answer never comes, as while the
+  // page goes; then the page shown again from the cache)
+  step("back from Google with the page kept (back/forward cache): the sign-in button ready again");
+  const ida = await browser.visitor("BT-Ida");
+  await ida.goto(`${BASE}/`);
+  await ida.waitFor(`!document.getElementById("btn-google").closest(".hidden")`, "the sign-in button", 15000);
+  const original = await ida.eval(`document.querySelector("#btn-google span").textContent`);
+  // (round 48) back from the Terms page while the check still runs — the
+  // page kept, the sign-in NOT gone: still busy (ready again, a second
+  // tap ran beside the first)
+  await ida.eval(`(window.__leave = null, auth.signIn = () => new Promise((ok) => (window.__leave = ok)), document.getElementById("btn-google").click(), true)`);
+  await ida.waitFor(`document.getElementById("btn-google").disabled`, "signing in");
+  // (round 49: one sign-in at a time — every sign-in button off while it
+  // runs, Tailscale's and the double-submit guides' way: Facebook tapped
+  // meanwhile left Google's greyed for good)
+  check(await ida.eval(`document.getElementById("btn-facebook").disabled`), "the other sign-in button off too while it runs");
+  const midway = await ida.eval(`(() => { window.dispatchEvent(new PageTransitionEvent("pageshow", { persisted: true })); return document.getElementById("btn-google").disabled; })()`);
+  check(midway === true, "back from the Terms page mid-check: still signing in", midway);
+  // …and once it has left for Google (auth.leaving), back: ready again
+  // (a page shown, not from the back/forward cache: nothing to undo)
+  const fresh = await ida.eval(`(() => { auth.leaving = true; window.dispatchEvent(new PageTransitionEvent("pageshow", { persisted: false })); return document.getElementById("btn-google").disabled; })()`);
+  check(fresh === true, "a pageshow not from the cache: still signing in", fresh);
+  const back = await ida.eval(`(() => { auth.leaving = true; window.dispatchEvent(new PageTransitionEvent("pageshow", { persisted: true })); const b = document.getElementById("btn-google"); return { disabled: b.disabled, label: b.querySelector("span").textContent }; })()`);
+  check(!back.disabled && back.label === original, "back from Google (the page kept): the button ready again, its own words", { back, original });
+  check(!(await ida.eval(`document.getElementById("btn-facebook").disabled`)), "…and the other sign-in button with it");
+  // (round 50) on its way to Google, the trip stopped (the browser's Stop,
+  // a dead link): the page stays, nothing returns — every button was off
+  // for good. The Navigation API's navigateerror (MDN; Stop aborts the
+  // navigation): ready again. (Its event stood in for, as Stop can't be
+  // pressed from here)
+  await ida.eval(`(auth.signIn = () => new Promise(() => {}), document.getElementById("btn-google").click(), true)`);
+  await ida.waitFor(`document.getElementById("btn-google").disabled`, "signing in again");
+  const stopped = await ida.eval(`(() => { auth.leaving = true; navigation.dispatchEvent(new ErrorEvent("navigateerror", { message: "aborted" })); return { google: document.getElementById("btn-google").disabled, facebook: document.getElementById("btn-facebook").disabled, label: document.querySelector("#btn-google span").textContent }; })()`);
+  check(!stopped.google && !stopped.facebook && stopped.label === original, "the trip to Google stopped: every sign-in button ready again", { stopped, original });
+  // (a sign-in that failed: every sign-in button back)
+  await ida.eval(`(auth.signIn = async () => ({ real: false, reason: "failed" }), document.getElementById("btn-google").click(), true)`);
+  await ida.waitFor(`!document.getElementById("btn-google").disabled && !document.getElementById("btn-facebook").disabled`, "failed: both buttons back", 10000);
+  await ida.close();
 
   // (owner, 2026-12-11: the tap waited for the check) Cloudflare's default:
   // the check runs as the sign-in screen shows — done before the tap
@@ -104,13 +152,41 @@ await journey("turnstile: sign-in passes Cloudflare's check first; without it, n
   const landed = await bot.eval(`fetch("/auth/google").then((r) => new URL(r.url).pathname, (e) => "error: " + e.message)`);
   check(landed === "/", "a start without a passed check goes back to /", landed);
 
-  step("Cloudflare's check can't run in her browser (a blocker): she's told what to do");
+  // (owner, 2026-12-12) said as what is known: Cloudflare's script not
+  // loading — a blocker's doing, its advice; the check itself failing —
+  // "didn't work", no cause named
+  step("Cloudflare's check ran and failed: told it didn't work — no cause named");
   await bot.eval(REAL_SITE("error"));
+  await bot.click("btn-google");
+  await bot.waitFor(`document.querySelector("#btn-google span").textContent === "Couldn't sign in — try again"`, "the message: couldn't sign in, try again");
+  check(!(await bot.eval(`document.querySelector("#btn-google span").textContent.includes("challenges.cloudflare.com")`)), "no blocker named");
+  await bot.waitFor(`!document.getElementById("btn-google").disabled`, "the button back", 10000);
+
+  step("Cloudflare's script can't load in her browser (a blocker): she's told what to do");
+  await bot.eval(`(delete window.turnstile, HoodTurnstile.load = () => Promise.reject(new Error("blocked")), true)`);
   await bot.click("btn-google");
   await bot.waitFor(
     `document.querySelector("#btn-google span").textContent.includes("challenges.cloudflare.com")`,
     "the message: allow challenges.cloudflare.com, or another browser"
   );
+
+  // (round 44) the check wanting a click (.shown: Cloudflare's box, 300 ×
+  // 65): on a phone on its side it lay over the agreement line's Terms and
+  // Privacy Policy — the footer in the page's flow under it, the box out of
+  // it. Shown, it takes its own room; the footer moves down, all tappable
+  step("the check wanting a click, a phone on its side: its box, the sign-in button and the footer's links all tappable");
+  for (const [w, h] of [[844, 390], [320, 568]]) {
+    await bot.phone(w, h);
+    const lay = await bot.eval(`(() => {
+      const box = document.getElementById("turnstile-box");
+      let fake = document.getElementById("__ts_fake");
+      if (!fake) { fake = document.createElement("div"); fake.id = "__ts_fake"; fake.style.cssText = "width:300px;height:65px;background:#888"; box.appendChild(fake); }
+      box.classList.add("shown");
+      const at = (e) => { e.scrollIntoView({ block: "center" }); const r = e.getClientRects()[0]; const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return !!hit && e.contains(hit); };
+      return { box: at(fake), google: at(document.getElementById("btn-google")), links: [...document.querySelectorAll(".fineprint a")].map(at) };
+    })()`);
+    check(lay.box && lay.google && lay.links.length === 2 && lay.links.every(Boolean), `${w}×${h}: the check's box, the button, Terms and Privacy — each tappable`, lay);
+  }
   await bot.close();
   await server("turnstile_off");
 });

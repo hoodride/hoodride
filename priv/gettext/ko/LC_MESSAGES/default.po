@@ -29,6 +29,18 @@ msgstr "{name}님의 탑승을 수락하는 중…"
 msgid "Accepting…"
 msgstr "수락 중…"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Accounts"
+msgstr "계정"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Accounts that would need approval now: {n}"
+msgstr "지금 승인이 필요해질 계정: {n}"
+
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex
+msgid "Activity"
+msgstr "활동"
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Add"
 msgstr "추가"
@@ -69,13 +81,37 @@ msgstr "주소(선택)"
 msgid "Address: too long — at most {n}"
 msgstr "주소: 너무 깁니다 — 최대 {n}"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/admin_page.ex
 msgid "Admin"
 msgstr "관리자"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Admin since {date}"
+msgstr "{date}부터 관리자"
+
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex
+msgid "Admins"
+msgstr "관리자"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Admins can't be banned — remove them as admin first."
+msgstr "관리자는 이용 정지할 수 없어요. 먼저 관리자에서 빼 주세요."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Allow reports again"
+msgstr "다시 신고 허용"
 
 #: priv/static/app.js
 msgid "Already added"
 msgstr "이미 추가했어요"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Already banned — their ban stays as it is."
+msgstr "이미 정지되었어요 — 정지는 그대로 유지돼요."
+
+#: priv/static/app.js
+msgid "Also block {name}"
+msgstr "{name}도 차단하기"
 
 #: priv/static/index.html
 msgid "Amount (optional)"
@@ -94,12 +130,80 @@ msgid "Amounts in ride requests and Trips are shown in it."
 msgstr "탑승 요청과 이용 기록의 금액이 이 통화로 표시돼요."
 
 #: priv/static/app.js
+msgid "An admin sees your name and photo, and approves or turns it down."
+msgstr "관리자가 이름과 사진을 보고 승인하거나 거절해요."
+
+#: priv/static/app.js
+msgid "An admin will look at your account. This screen updates by itself."
+msgstr "관리자가 계정을 확인할 거예요. 이 화면은 저절로 새로고침돼요."
+
+#: priv/static/index.html
+msgid "Appeal"
+msgstr "이의 신청"
+
+#: priv/static/app.js
+msgid "Appeal sent — waiting for review."
+msgstr "이의 신청을 보냈어요. 검토를 기다리는 중이에요."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Appeal: ban kept"
+msgstr "이의 신청: 이용 정지 유지"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Appeal: ban lifted"
+msgstr "이의 신청: 이용 정지 해제"
+
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Appeals"
+msgstr "이의 신청"
+
+#: priv/static/index.html
+msgid "Apply to be a driver"
+msgstr "운전자 지원하기"
+
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Approvals"
+msgstr "승인"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Approvals are off — turn them on at Home."
+msgstr "승인이 꺼져 있어요. 홈에서 켜 주세요."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Approvals set"
+msgstr "승인 설정 변경"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Approve"
+msgstr "승인하기"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Approved"
+msgstr "승인됨"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Approved."
+msgstr "승인했어요."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Apps keep old previews for a while: Facebook for days, X up to a week. Links shared before a change keep the old one."
+msgstr "앱은 이전 미리보기를 한동안 보관합니다. Facebook은 며칠, X는 최대 일주일입니다. 변경 전에 공유된 링크는 이전 미리보기를 유지합니다."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Ask Facebook to look again"
+msgstr "Facebook에 다시 읽기 요청"
+
+#: priv/static/app.js
 msgid "Ask {name} for a ride"
 msgstr "{name}님께 탑승 요청"
 
 #: priv/static/app.js
 msgid "Asked the first time you navigate"
 msgstr "처음 길 안내할 때 묻기"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Asked {date}"
+msgstr "{date} 신청"
 
 #: priv/static/app.js
 msgid "At least {min} characters"
@@ -109,9 +213,41 @@ msgstr "{min}자 이상"
 msgid "Back"
 msgstr "뒤로"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Back to the default"
+msgstr "기본값으로 되돌리기"
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Back to the request"
 msgstr "요청으로 돌아가기"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Ban"
+msgstr "이용 정지"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Ban kept."
+msgstr "이용 정지를 유지했어요."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Ban lifted"
+msgstr "이용 정지 해제"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Ban lifted."
+msgstr "이용 정지를 해제했어요."
+
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Banned"
+msgstr "이용 정지됨"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Banned {date}"
+msgstr "{date} 이용 정지"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Banned."
+msgstr "이용 정지했어요."
 
 #: priv/static/index.html
 msgid "Before you start"
@@ -178,16 +314,20 @@ msgid "By continuing, you agree to our {terms} and {privacy}."
 msgstr "계속하면 {terms} 및 {privacy}에 동의하게 됩니다."
 
 #: priv/static/app.js
-msgid "Can't reach Hood Ride — retrying…"
-msgstr "Hood Ride에 연결할 수 없어요. 다시 시도하는 중…"
+msgid "Can't reach {brand} — retrying…"
+msgstr "{brand}에 연결할 수 없어요. 다시 시도하는 중…"
 
 #: priv/static/app.js
-msgid "Can't reach Hood Ride — try again"
-msgstr "Hood Ride에 연결할 수 없어요. 다시 시도해 주세요"
+msgid "Can't reach {brand} — try again"
+msgstr "{brand}에 연결할 수 없어요. 다시 시도해 주세요"
 
 #: priv/static/app.js
 msgid "Can't remove it on this phone"
 msgstr "이 휴대폰에서 삭제할 수 없어요"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Can't report"
+msgstr "신고할 수 없음"
 
 #: priv/static/app.js
 msgid "Can't save changes on this phone"
@@ -285,13 +425,25 @@ msgstr "닫기"
 msgid "Close settings"
 msgstr "설정 닫기"
 
-#: priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/index.html
 msgid "Color"
 msgstr "색상"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Community links"
+msgstr "커뮤니티 링크"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Confirm it's you with Google to open the admin panel."
 msgstr "관리자 패널을 열려면 Google로 본인임을 확인하세요."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Confirm it's you with Google, then tap Remove again."
+msgstr "Google로 본인임을 확인한 다음 삭제를 한 번 더 눌러 주세요."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Confirmed — tap Remove again."
+msgstr "확인했어요. 삭제를 한 번 더 눌러 주세요."
 
 #: priv/static/index.html
 msgid "Connecting…"
@@ -301,11 +453,15 @@ msgstr "연결 중…"
 msgid "Connection problem — retrying"
 msgstr "연결에 문제가 있어요. 다시 시도하는 중"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Contact email"
+msgstr "연락처 이메일"
+
 #: priv/static/index.html
 msgid "Continue with Facebook"
 msgstr "Facebook으로 계속하기"
 
-#: priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/index.html
 msgid "Continue with Google"
 msgstr "Google로 계속하기"
 
@@ -353,10 +509,6 @@ msgstr "계정을 삭제하지 못했어요. 로그아웃되었어요. 다시 �
 msgid "Couldn't end the chat — try again"
 msgstr "채팅을 종료할 수 없어요. 다시 시도해 주세요"
 
-#: lib/hoodride_web/controllers/page_controller.ex
-msgid "Couldn't load Hood Ride — check your connection"
-msgstr "Hood Ride를 불러오지 못했어요. 인터넷 연결을 확인해 주세요"
-
 #: priv/static/app.js
 msgid "Couldn't load messages — try again"
 msgstr "메시지를 불러오지 못했어요. 다시 시도해 주세요."
@@ -365,21 +517,29 @@ msgstr "메시지를 불러오지 못했어요. 다시 시도해 주세요."
 msgid "Couldn't load older chats — tap to try again"
 msgstr "이전 채팅을 불러올 수 없어요. 탭해서 다시 시도해 주세요"
 
+#: lib/hoodride_web/admin_page.ex
+msgid "Couldn't load this page right now — try again in a moment."
+msgstr "지금은 이 페이지를 불러올 수 없어요. 잠시 후 다시 시도해 주세요."
+
+#: lib/hoodride_web/controllers/page_controller.ex
+msgid "Couldn't load {brand} — check your connection"
+msgstr "{brand}를 불러오지 못했어요. 인터넷 연결을 확인해 주세요"
+
 #: priv/static/app.js
 msgid "Couldn't load — tap to try again"
 msgstr "불러오지 못했어요. 탭해서 다시 시도해 주세요"
 
 #: priv/static/app.js
-msgid "Couldn't reach Hood Ride — check your connection and try again."
-msgstr "Hood Ride에 연결하지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요."
-
-#: priv/static/app.js
-msgid "Couldn't reach Hood Ride — try again"
-msgstr "Hood Ride에 연결하지 못했어요. 다시 시도해 주세요"
-
-#: priv/static/app.js
 msgid "Couldn't reach the server — try again"
 msgstr "서버에 연결하지 못했어요. 다시 시도해 주세요"
+
+#: priv/static/app.js
+msgid "Couldn't reach {brand} — check your connection and try again."
+msgstr "{brand}에 연결하지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요."
+
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
+msgid "Couldn't reach {brand} — try again"
+msgstr "{brand}에 연결하지 못했어요. 다시 시도해 주세요"
 
 #: priv/static/googlerefresh.js
 msgid "Couldn't refresh automatically — tap your profile picture at the top left, then Change, then Refresh from Google"
@@ -393,17 +553,21 @@ msgstr "지금은 새로고침할 수 없어요. 나중에 다시 시도해 주�
 msgid "Couldn't save it on this phone"
 msgstr "이 휴대폰에 저장하지 못했어요"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/app.js
 msgid "Couldn't save right now — try again in a moment."
 msgstr "지금은 저장할 수 없어요. 잠시 후 다시 시도해 주세요."
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't save that — try again"
 msgstr "저장하지 못했어요. 다시 시도해 주세요"
 
 #: priv/static/app.js
 msgid "Couldn't send the request"
 msgstr "요청을 보내지 못했어요"
+
+#: priv/static/app.js
+msgid "Couldn't send — try again"
+msgstr "보내지 못했어요. 다시 시도해 주세요"
 
 #: priv/static/app.js
 msgid "Couldn't sign in — try again"
@@ -416,6 +580,14 @@ msgstr "로그아웃하지 못했어요. 다시 시도해 주세요"
 #: priv/static/app.js
 msgid "Couldn't unblock — try again"
 msgstr "차단을 해제하지 못했어요. 다시 시도해 주세요"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Couldn't use that picture — try another."
+msgstr "그 사진은 쓸 수 없어요. 다른 사진을 골라 주세요."
+
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Couldn't use that text — check it and save again."
+msgstr "그 글은 쓸 수 없어요. 확인하고 다시 저장해 주세요."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Currency"
@@ -454,6 +626,22 @@ msgstr "목적지"
 msgid "Destination: too long — at most {n}"
 msgstr "목적지: 너무 깁니다 — 최대 {n}"
 
+#: priv/static/index.html
+msgid "Details (optional)"
+msgstr "자세한 내용(선택)"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Dismiss"
+msgstr "무시"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Dismissed."
+msgstr "무시했어요."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Don't name who reported them."
+msgstr "누가 신고했는지는 쓰지 마세요."
+
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Download"
 msgstr "다운로드"
@@ -473,6 +661,18 @@ msgstr "운전자"
 #: priv/static/app.js
 msgid "Driver can't take this one — try another"
 msgstr "운전자가 이 요청을 받을 수 없어요. 다른 운전자를 찾아보세요"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Drivers online now"
+msgstr "지금 온라인인 운전자"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Drivers only"
+msgstr "운전자만"
+
+#: priv/static/app.js
+msgid "Driving needs an admin's approval"
+msgstr "운전하려면 관리자 승인이 필요해요"
 
 #: priv/static/app.js
 msgid "Edit"
@@ -497,6 +697,14 @@ msgstr "먼저 탑승을 종료하세요."
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Error log"
 msgstr "오류 로그"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Everyone"
+msgstr "모두"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
+msgid "Fake profile"
+msgstr "가짜 프로필"
 
 #: priv/static/app.js
 msgid "Finish your current ride first"
@@ -527,8 +735,8 @@ msgid "Give this driver a minute before asking again"
 msgstr "이 운전자에게 다시 요청하기 전에 1분만 기다려 주세요"
 
 #: priv/static/notfound.html
-msgid "Go to Hood Ride"
-msgstr "Hood Ride로 이동"
+msgid "Go to {brand}"
+msgstr "{brand}로 이동"
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -568,25 +776,13 @@ msgctxt "car color, describing a car"
 msgid "Green"
 msgstr "초록색"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
+msgid "Harassment"
+msgstr "괴롭힘"
+
+#: lib/hoodride_web/admin_page.ex, priv/static/app.js
 msgid "Home"
 msgstr "집"
-
-#: priv/static/app.js
-msgid "Hood Ride is busy — trying again…"
-msgstr "Hood Ride가 혼잡해요. 다시 시도하는 중…"
-
-#: priv/static/index.html
-msgid "Hood Ride on Discord"
-msgstr "Discord의 Hood Ride"
-
-#: priv/static/app.js
-msgid "Hood Ride was opened on another device"
-msgstr "다른 기기에서 Hood Ride가 열렸어요"
-
-#: priv/static/index.html
-msgid "Hood Ride works on your phone"
-msgstr "Hood Ride는 휴대폰에서 이용할 수 있어요"
 
 #: priv/static/app.js
 msgid "How riders can pay"
@@ -600,13 +796,25 @@ msgstr "동의합니다"
 msgid "I'm here"
 msgstr "도착했어요"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "In a ride now — banning ends it."
+msgstr "지금 탑승 중이에요. 이용 정지하면 탑승이 끝나요."
+
 #: priv/static/app.js
 msgid "In the demo: on this page only"
 msgstr "데모에서는: 이 페이지에만"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Joined {date}"
+msgstr "{date} 가입"
+
 #: priv/static/app.js
 msgid "Just the name — share links, handles and numbers in chat"
 msgstr "이름만 적어 주세요. 링크·아이디·번호는 채팅으로 알려 주세요"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Keep ban"
+msgstr "이용 정지 유지"
 
 #: priv/static/app.js, priv/static/index.html
 msgid "Kept on this phone until you sign out"
@@ -624,6 +832,22 @@ msgstr "3번가 빨래방"
 msgid "Leave demo"
 msgstr "데모 나가기"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Legal pages"
+msgstr "법적 페이지"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Lift ban"
+msgstr "이용 정지 해제"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Link preview line"
+msgstr "링크 미리보기 문구"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Link preview picture (cut to {w} × {h})"
+msgstr "링크 미리보기 이미지({w} × {h}으로 잘림)"
+
 #: priv/static/app.js
 msgid "Loading older chats…"
 msgstr "이전 채팅 불러오는 중…"
@@ -631,6 +855,18 @@ msgstr "이전 채팅 불러오는 중…"
 #: priv/static/app.js
 msgid "Loading…"
 msgstr "불러오는 중…"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Logo (a square picture works best)"
+msgstr "로고(정사각형 이미지가 가장 좋아요)"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Look"
+msgstr "모양"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Made admin"
+msgstr "관리자로 넣었어요"
 
 #: priv/static/index.html
 msgid "Make"
@@ -696,7 +932,7 @@ msgstr "모델"
 msgid "My phone number"
 msgstr "내 전화번호"
 
-#: priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/index.html
 msgid "Name"
 msgstr "이름"
 
@@ -728,9 +964,25 @@ msgstr "카드에는 절대 표시되지 않아요. 로그아웃할 때까지 �
 msgid "New messages"
 msgstr "새 메시지"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "No account"
+msgstr "계정 없음"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "No appeals waiting."
+msgstr "대기 중인 이의 신청이 없어요."
+
 #: priv/static/index.html
 msgid "No languages found"
 msgstr "언어를 찾을 수 없음"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "No one by that name."
+msgstr "그 이름을 가진 사람이 없어요."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "No one is waiting."
+msgstr "기다리는 사람이 없어요."
 
 #: priv/static/app.js
 msgid "No phone number"
@@ -739,6 +991,10 @@ msgstr "전화번호 없음"
 #: priv/static/app.js
 msgid "No places yet"
 msgstr "아직 장소가 없어요"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "No reports waiting."
+msgstr "대기 중인 신고가 없어요."
 
 #: priv/static/app.js
 msgid "No ride requests waiting"
@@ -753,12 +1009,28 @@ msgid "None yet"
 msgstr "아직 없음"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Not a color — pick one."
+msgstr "색상이 아니에요. 하나 골라 주세요."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Not a currency code — pick one from the list."
 msgstr "통화 코드가 아니에요 — 목록에서 하나를 고르세요."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Not a name we can use — at most {n} characters, without < > & ` { }, quote marks or backslashes."
+msgstr "그 이름은 쓸 수 없어요. 최대 {n}자, < > & ` { }, 따옴표, 백슬래시 없이 써 주세요."
 
 #: priv/static/app.js
 msgid "Not added"
 msgstr "추가 안 됨"
+
+#: priv/static/app.js
+msgid "Not approved"
+msgstr "승인 안 됨"
+
+#: priv/static/app.js
+msgid "Not approved to drive"
+msgstr "운전 승인 안 됨"
 
 #: priv/static/app.js
 msgid "Not available"
@@ -771,6 +1043,18 @@ msgstr "메모(선택)"
 #: priv/static/app.js
 msgid "Note: too long — at most {n}"
 msgstr "메모: 너무 깁니다 — 최대 {n}"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Nothing yet."
+msgstr "아직 없어요."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Off — no approval needed"
+msgstr "끄기: 승인 필요 없음"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "One of these isn't right — check it and save again."
+msgstr "이 중 하나가 맞지 않아요. 확인하고 다시 저장해 주세요."
 
 #: priv/static/index.html
 msgid "Open directions in"
@@ -804,12 +1088,20 @@ msgid "Page not found"
 msgstr "페이지를 찾을 수 없어요"
 
 #: priv/static/notfound.html
-msgid "Page not found — Hood Ride"
-msgstr "페이지를 찾을 수 없어요 — Hood Ride"
+msgid "Page not found — {brand}"
+msgstr "페이지를 찾을 수 없어요 — {brand}"
 
 #: priv/static/app.js, priv/static/index.html
 msgid "Payment I accept"
 msgstr "받는 결제 방법"
+
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "People"
+msgstr "사람"
+
+#: priv/static/app.js
+msgid "Pick a reason"
+msgstr "이유를 골라 주세요"
 
 #: priv/static/app.js
 msgid "Picking up {name} · tap 🧭 to navigate"
@@ -849,9 +1141,21 @@ msgctxt "car color, describing a car"
 msgid "Purple"
 msgstr "보라색"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
+msgid "Reason"
+msgstr "이유"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reason (optional) — they'll see it"
+msgstr "이유(선택): 상대가 볼 수 있어요"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reason — they'll see it"
+msgstr "이유: 상대가 볼 수 있어요"
+
 #: priv/static/app.js
-msgid "Reconnecting to Hood Ride…"
-msgstr "Hood Ride에 다시 연결하는 중…"
+msgid "Reconnecting to {brand}…"
+msgstr "{brand}에 다시 연결하는 중…"
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -863,13 +1167,33 @@ msgctxt "car color, describing a car"
 msgid "Red"
 msgstr "빨간색"
 
+#: lib/hoodride_web/admin_lists.ex, lib/hoodride_web/controllers/admin_controller.ex
+msgid "Refresh"
+msgstr "새로고침"
+
 #: priv/static/index.html
 msgid "Refresh from Google"
 msgstr "Google에서 새로고침"
 
-#: priv/static/index.html
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reject"
+msgstr "거절하기"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Rejected"
+msgstr "거절됨"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Rejected."
+msgstr "거절했어요."
+
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/index.html
 msgid "Remove"
 msgstr "삭제"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Remove as admin"
+msgstr "관리자에서 빼기"
 
 #: priv/static/index.html
 msgid "Remove my number"
@@ -879,9 +1203,62 @@ msgstr "내 번호 삭제"
 msgid "Remove the pin"
 msgstr "핀 지우기"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Removed as admin"
+msgstr "관리자에서 뺐어요"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Removed."
+msgstr "삭제했어요."
+
 #: priv/static/index.html
 msgid "Removing it later stops it being sent on new rides; people you've already ridden with keep it."
 msgstr "나중에 삭제하면 새 탑승부터는 전송되지 않아요. 이미 함께 탄 사람들은 계속 가지고 있어요."
+
+#: priv/static/index.html
+msgid "Report"
+msgstr "신고"
+
+#: priv/static/app.js
+msgid "Report sent."
+msgstr "신고했어요."
+
+#: priv/static/app.js
+msgid "Report {name}"
+msgstr "{name} 신고하기"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reported by {count} person"
+msgid_plural "Reported by {count} people"
+msgstr[0] "{count}명이 신고함"
+
+#: priv/static/app.js
+msgid "Reporting is turned off for your account"
+msgstr "회원님의 계정은 신고가 꺼져 있어요"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Reporting turned back on"
+msgstr "신고를 다시 켰습니다"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reporting turned back on."
+msgstr "신고를 다시 켰어요."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Reporting turned off"
+msgstr "신고를 껐습니다"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reporting turned off."
+msgstr "신고를 껐어요."
+
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reports"
+msgstr "신고"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Reports dismissed"
+msgstr "무시한 신고"
 
 #: priv/static/app.js
 msgid "Request cancelled"
@@ -923,6 +1300,10 @@ msgstr "탑승 종료됨"
 msgid "Ride requests"
 msgstr "탑승 요청"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Ride requests waiting"
+msgstr "대기 중인 탑승 요청"
+
 #: priv/static/app.js
 msgid "Ride with {name}"
 msgstr "{name}님과의 탑승"
@@ -955,9 +1336,25 @@ msgstr "차에 물건을 두고 내린 탑승자가 전화할 수 있어요. 함
 msgid "Rides from your neighborhood"
 msgstr "우리 동네 이웃과 함께 타요"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Rides in the last 7 days"
+msgstr "최근 7일간 탑승"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Rides today"
+msgstr "오늘 탑승"
+
 #: priv/static/app.js
 msgid "Riverside Mall"
 msgstr "리버사이드 몰"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Roughly how a shared link looks"
+msgstr "공유된 링크의 대략적인 모습"
+
+#: lib/hoodride/legal.ex
+msgid "Run by: {operator} ({country})."
+msgstr "운영: {operator} ({country})."
 
 #: priv/static/sendfilter.js
 msgid "Safari Websites (or your browser's name, if you don't use Safari)"
@@ -983,13 +1380,21 @@ msgstr "저장한 장소"
 msgid "Saved."
 msgstr "저장했어요."
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
+msgid "Scam or spam"
+msgstr "사기 또는 스팸"
+
 #: priv/static/index.html
 msgid "Scan this with your phone's camera to open it."
 msgstr "휴대폰 카메라로 이 코드를 스캔해서 열어 보세요."
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Search"
 msgstr "검색"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Search by name"
+msgstr "이름으로 찾기"
 
 #: priv/static/index.html
 msgid "Search languages"
@@ -1000,8 +1405,20 @@ msgid "Send"
 msgstr "보내기"
 
 #: priv/static/index.html
+msgid "Send appeal"
+msgstr "이의 신청 보내기"
+
+#: priv/static/index.html
+msgid "Send report"
+msgstr "신고 보내기"
+
+#: priv/static/index.html
 msgid "Send request"
 msgstr "요청 보내기"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Server"
+msgstr "서버"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Server dashboard"
@@ -1010,6 +1427,10 @@ msgstr "서버 대시보드"
 #: priv/static/app.js
 msgid "Set where to pick you up — tap 📍 and pick it on the map"
 msgstr "탑승 위치를 정하세요 — 📍을 눌러 지도에서 선택"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Setting changed"
+msgstr "설정 변경"
 
 #: priv/static/index.html
 msgid "Settings"
@@ -1047,7 +1468,7 @@ msgstr "Google로 로그인하면 이 설치의 관리자가 돼요."
 msgid "Sign out"
 msgstr "로그아웃"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/admin_page.ex
 msgid "Sign out of admin"
 msgstr "관리자에서 로그아웃"
 
@@ -1059,7 +1480,7 @@ msgstr "모든 기기에서 로그아웃할까요?"
 msgid "Sign-in didn't work — try again."
 msgstr "로그인하지 못했어요 — 다시 시도하세요."
 
-#: lib/hoodride_web/controllers/auth_controller.ex
+#: lib/hoodride_web/admin_auth.ex, lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/auth_controller.ex
 msgid "Sign-in is busy right now — try again in a moment."
 msgstr "지금 로그인이 몰려 있어요. 잠시 후 다시 시도해 주세요."
 
@@ -1081,6 +1502,10 @@ msgstr "은색"
 msgid "Skip"
 msgstr "건너뛰기"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
+msgid "Something else"
+msgstr "기타"
+
 #: priv/static/index.html
 msgid "Source code on GitHub"
 msgstr "GitHub의 소스 코드"
@@ -1088,6 +1513,10 @@ msgstr "GitHub의 소스 코드"
 #: priv/static/app.js
 msgid "Still finding where you are — try again in a moment, or tap 📍 and pick it on the map"
 msgstr "아직 위치를 찾는 중이에요 — 잠시 후 다시 시도하거나 📍를 눌러 지도에서 고르세요"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Stop their reports"
+msgstr "이 사람의 신고 중지"
 
 #: priv/static/app.js
 msgid "Tap again to end"
@@ -1098,8 +1527,16 @@ msgid "Tap to remove"
 msgstr "탭하여 삭제"
 
 #: priv/static/index.html
+msgid "Tell us why this decision should be reviewed"
+msgstr "이 결정을 다시 검토해야 하는 이유를 알려 주세요"
+
+#: priv/static/index.html
 msgid "Terms"
 msgstr "이용약관"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "That account is gone."
+msgstr "그 계정은 더 이상 없어요."
 
 #: priv/static/app.js
 msgid "That doesn't look like a phone number"
@@ -1108,6 +1545,14 @@ msgstr "전화번호 형식이 아닌 것 같아요"
 #: priv/static/app.js
 msgid "That driver isn't around anymore"
 msgstr "그 운전자는 이제 근처에 없어요"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "That line is too long."
+msgstr "그 문구가 너무 길어요."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "That reason is too long."
+msgstr "그 이유가 너무 길어요."
 
 #: priv/static/app.js
 msgid "That rider isn't looking anymore"
@@ -1130,6 +1575,30 @@ msgid "The driver sees this before accepting. Put addresses in Pickup and Destin
 msgstr "운전자는 수락 전에 이것을 봅니다. 주소는 탑승 위치와 목적지에 적어 주세요."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
+msgid "The last admin can't be removed."
+msgstr "마지막 관리자는 뺄 수 없어요."
+
+#: lib/hoodride/legal.ex
+msgid "The servers are in: {country}."
+msgstr "서버 위치: {country}."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Their appeal"
+msgstr "본인의 이의 신청"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Their country"
+msgstr "운영자의 국가"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "These pages are a template. You're responsible for them — check them with a lawyer where you are."
+msgstr "이 페이지들은 템플릿이에요. 내용에 대한 책임은 직접 지셔야 해요. 거주하는 나라의 변호사에게 확인을 받으세요."
+
+#: priv/static/index.html
+msgid "This account can't use {brand}"
+msgstr "이 계정은 {brand}을(를) 이용할 수 없어요"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "This account isn't the admin."
 msgstr "이 계정은 관리자가 아니에요."
 
@@ -1145,9 +1614,25 @@ msgstr "이 브라우저에서는 지도를 표시할 수 없어요. 설정에�
 msgid "This can't be undone. Your account is removed, you're taken off the map, your conversations are closed, and you're signed out on every device. Signing in again later starts a new account."
 msgstr "이 작업은 취소할 수 없어요. 계정이 삭제되고, 지도에서 사라지고, 대화가 종료되며, 모든 기기에서 로그아웃돼요. 나중에 다시 로그인하면 새 계정으로 시작해요."
 
+#: lib/hoodride_web/admin_lists.ex
+msgid "This list has changed."
+msgstr "이 목록이 바뀌었어요."
+
 #: priv/static/notfound.html
 msgid "This page doesn't exist."
 msgstr "이 페이지는 존재하지 않아요."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "To add an admin, run hoodride-admin-link on the server."
+msgstr "관리자를 추가하려면 서버에서 hoodride-admin-link를 실행하세요."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Today (UTC)"
+msgstr "오늘 (UTC)"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Too dark to read on the app — pick a lighter color."
+msgstr "앱에서 읽기에 너무 어두워요. 더 밝은 색을 골라 주세요."
 
 #: priv/static/app.js, priv/static/chatlist.js
 msgid "Too long — shorten your message to send"
@@ -1201,6 +1686,10 @@ msgstr "차단 해제"
 msgid "Unblock {name}?"
 msgstr "{name}님의 차단을 해제할까요?"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
+msgid "Unsafe driving"
+msgstr "위험한 운전"
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Up to 10 places — remove one to add another"
 msgstr "장소는 최대 10곳 — 다른 장소를 추가하려면 하나를 삭제하세요"
@@ -1209,13 +1698,29 @@ msgstr "장소는 최대 10곳 — 다른 장소를 추가하려면 하나를 �
 msgid "Update available — tap to reload"
 msgstr "업데이트가 있어요. 탭하여 새로고침하세요"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Updated {time}"
+msgstr "{time} 업데이트"
+
 #: priv/static/app.js
 msgid "Use here"
 msgstr "여기서 사용"
 
+#: priv/static/app.js
+msgid "Waiting for approval"
+msgstr "승인 대기 중"
+
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Warnings and errors from the last few days, as a text file — to send to whoever fixes the app."
 msgstr "최근 며칠간의 경고와 오류를 텍스트 파일로 — 앱을 고치는 사람에게 보내기 위한 거예요."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Website"
+msgstr "웹사이트"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Where the servers are"
+msgstr "서버 위치"
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -1227,6 +1732,14 @@ msgctxt "car color, describing a car"
 msgid "White"
 msgstr "흰색"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Who needs an admin's OK first. Turned on, accounts made before need it too; admins never do."
+msgstr "누가 먼저 관리자의 허락을 받아야 하는지. 켜면 이전에 만든 계정도 필요하고, 관리자는 필요 없어요."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Who runs it (a person or a company)"
+msgstr "운영자(개인 또는 회사)"
+
 #: priv/static/index.html
 msgid "Without an address, this place can only be a pickup."
 msgstr "주소가 없으면 이 장소는 탑승 위치로만 쓸 수 있어요."
@@ -1234,6 +1747,10 @@ msgstr "주소가 없으면 이 장소는 탑승 위치로만 쓸 수 있어요.
 #: priv/static/app.js
 msgid "Work"
 msgstr "직장"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Write the reason — they'll see it."
+msgstr "이유를 적어 주세요. 상대가 볼 수 있어요."
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -1290,6 +1807,10 @@ msgid "You're no longer online — tap GO ONLINE to drive again"
 msgstr "이제 온라인 상태가 아니에요. 다시 운전하려면 온라인 전환을 탭하세요"
 
 #: priv/static/app.js
+msgid "You've already reported {name} — an admin will look at it."
+msgstr "이미 {name}을(를) 신고했어요. 관리자가 확인할 거예요."
+
+#: priv/static/app.js
 msgid "You've arrived · picking up {name}"
 msgstr "도착했어요 · {name}님 픽업 중"
 
@@ -1310,6 +1831,10 @@ msgid "You've refreshed a lot — try again in a few minutes"
 msgstr "새로고침을 너무 많이 했어요. 몇 분 후에 다시 시도해 주세요"
 
 #: priv/static/app.js
+msgid "You've sent too many reports today — try again tomorrow"
+msgstr "오늘 신고를 너무 많이 보냈어요. 내일 다시 시도해 주세요"
+
+#: priv/static/app.js
 msgid "You've started a lot of new chats — try again later"
 msgstr "새 채팅을 너무 많이 시작했어요. 나중에 다시 시도해 주세요"
 
@@ -1317,17 +1842,41 @@ msgstr "새 채팅을 너무 많이 시작했어요. 나중에 다시 시도해 
 msgid "You've started too many chats — end one of them first"
 msgstr "시작한 채팅이 너무 많아요. 먼저 그중 하나를 종료하세요"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Your app's name, color and logo, and what a shared link shows."
+msgstr "앱의 이름, 색상, 로고, 그리고 공유한 링크에 보이는 내용."
+
+#: priv/static/app.js
+msgid "Your appeal was reviewed. The decision stands."
+msgstr "이의 신청을 검토했어요. 결정은 그대로예요."
+
+#: priv/static/app.js
+msgid "Your application is waiting for an admin."
+msgstr "지원서가 관리자를 기다리고 있어요."
+
 #: lib/hoodride_web/controllers/page_controller.ex
-msgid "Your browser is too old for Hood Ride — update it to continue"
-msgstr "브라우저가 너무 오래되어 Hood Ride를 쓸 수 없어요. 계속하려면 브라우저를 업데이트해 주세요"
+msgid "Your browser is too old for {brand} — update it to continue"
+msgstr "브라우저가 너무 오래되어 {brand}를 쓸 수 없어요. 계속하려면 브라우저를 업데이트해 주세요"
 
 #: priv/static/app.js, priv/static/index.html
 msgid "Your car"
 msgstr "내 차량"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Your community's pages, shown under the sign-in buttons and in the app's menu. Leave a box empty to hide it."
+msgstr "커뮤니티 페이지. 로그인 버튼 아래와 앱 메뉴에 표시돼요. 칸을 비우면 숨겨져요."
+
 #: priv/static/app.js
 msgid "Your name and photo come from {provider}"
 msgstr "이름과 사진은 {provider}에서 가져와요"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Your own Privacy Policy page (optional)"
+msgstr "직접 만든 개인정보처리방침 페이지(선택)"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Your own Terms of Use page (optional)"
+msgstr "직접 만든 이용약관 페이지(선택)"
 
 #: priv/static/rehydrate.js
 msgid "Your ride ended"
@@ -1385,6 +1934,10 @@ msgstr "색상"
 msgid "cool, I'll watch for you"
 msgstr "좋아요, 잘 보고 있을게요"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "driver"
+msgstr "운전자"
+
 #: priv/static/app.js
 msgid "e.g. {example}"
 msgstr "예: {example}"
@@ -1434,24 +1987,28 @@ msgid "omw in a sec 🚗"
 msgstr "곧 출발해요 🚗"
 
 #: priv/static/sendfilter.js
-msgid "open the menu › Settings › Sites and downloads › Site permissions › Location › allow Hood Ride"
-msgstr "메뉴 열기 › 설정 › 사이트 및 다운로드 › 사이트 권한 › 위치 › Hood Ride 허용"
+msgid "open the menu › Settings › Sites and downloads › Site permissions › Location › allow {brand}"
+msgstr "메뉴 열기 › 설정 › 사이트 및 다운로드 › 사이트 권한 › 위치 › {brand} 허용"
 
 #: priv/static/sendfilter.js
-msgid "open your browser's Settings › Privacy and security › Site settings › Location › allow Hood Ride"
-msgstr "브라우저의 설정 열기 › 개인 정보 보호 및 보안 › 사이트 설정 › 위치 › Hood Ride 허용"
+msgid "open your browser's Settings › Privacy and security › Site settings › Location › allow {brand}"
+msgstr "브라우저의 설정 열기 › 개인 정보 보호 및 보안 › 사이트 설정 › 위치 › {brand} 허용"
 
 #: priv/static/sendfilter.js
-msgid "open {app} › ⋮ › Settings › Site settings › Location › allow Hood Ride"
-msgstr "{app} 열기 › ⋮ › 설정 › 사이트 설정 › 위치 › Hood Ride 허용"
+msgid "open {app} › ⋮ › Settings › Site settings › Location › allow {brand}"
+msgstr "{app} 열기 › ⋮ › 설정 › 사이트 설정 › 위치 › {brand} 허용"
 
 #: priv/static/sendfilter.js
 msgid "open ⋮ › Settings › Site settings › Exceptions › this site › Location › Allowed"
 msgstr "⋮ 열기 › 설정 › 사이트 설정 › 예외 목록 › 이 사이트 › 위치 › 허용됨"
 
 #: priv/static/index.html
-msgid "or go to hoodride.app on your phone"
-msgstr "또는 휴대폰에서 hoodride.app에 접속하세요"
+msgid "or go to {site} on your phone"
+msgstr "또는 휴대폰에서 {site}에 접속하세요"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "rider"
+msgstr "탑승자"
 
 #: priv/static/sendfilter.js
 msgctxt "why location is needed"
@@ -1525,6 +2082,18 @@ msgstr "정말요? 아직 여기서 기다리고 있어요 🙏"
 #: priv/static/sendfilter.js
 msgid "your browser"
 msgstr "사용 중인 브라우저"
+
+#: priv/static/app.js
+msgid "{brand} is busy — trying again…"
+msgstr "{brand}가 혼잡해요. 다시 시도하는 중…"
+
+#: priv/static/app.js
+msgid "{brand} was opened on another device"
+msgstr "다른 기기에서 {brand}가 열렸어요"
+
+#: priv/static/index.html
+msgid "{brand} works on your phone"
+msgstr "{brand}는 휴대폰에서 이용할 수 있어요"
 
 #: priv/static/app.js
 msgid "{car} · your driver"
@@ -1627,6 +2196,10 @@ msgstr "{name}님이 탑승을 원해요"
 msgid "{name}'s gone offline — try another driver"
 msgstr "{name}님이 오프라인이 됐어요. 다른 운전자를 찾아보세요"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "{network}: not a link to that site (https only)."
+msgstr "{network}: 그 사이트로 가는 링크가 아니에요(https만 가능)."
+
 #: priv/static/distance.js
 msgid "{n} h ago"
 msgstr "{n}시간 전"
@@ -1655,6 +2228,10 @@ msgstr "{n}시간"
 msgid "{n}m"
 msgstr "{n}분"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "{reporter} ({reporter_role}) reported {name} ({target_role})"
+msgstr "{reporter}({reporter_role}) 님이 {name}({target_role}) 님을 신고했습니다"
+
 #: priv/static/sendfilter.js
 msgid "{site} — and in your phone's {steps} › Allow, with Use precise location on"
 msgstr "{site}. 그리고 휴대폰의 {steps} › 허용에서 정확한 위치 사용을 켜세요"
@@ -1664,16 +2241,16 @@ msgid "{status} · Reconnecting…"
 msgstr "{status} · 다시 연결하는 중…"
 
 #: priv/static/sendfilter.js
-msgid "{steps} — or, if you chose Approximate for Hood Ride: tap the icon at the left of the web address › Permissions › Reset permissions, then try again and choose Precise"
-msgstr "{steps}. 또는 Hood Ride에 대략적인 위치를 선택했다면 웹 주소 왼쪽의 아이콘을 탭 › 권한 › 권한 재설정을 탭한 다음, 다시 시도해서 정확한 위치를 선택하세요"
+msgid "{steps} — or, if you chose Approximate for {brand}: tap the icon at the left of the web address › Permissions › Reset permissions, then try again and choose Precise"
+msgstr "{steps}. 또는 {brand}에 대략적인 위치를 선택했다면 웹 주소 왼쪽의 아이콘을 탭 › 권한 › 권한 재설정을 탭한 다음, 다시 시도해서 정확한 위치를 선택하세요"
 
 #: priv/static/sendfilter.js
 msgid "{steps} › Use precise location"
 msgstr "{steps} › 정확한 위치 사용"
 
 #: priv/static/sendfilter.js
-msgid "{steps}. Hood Ride reloads when you come back."
-msgstr "{steps}. 돌아오면 Hood Ride가 새로고침돼요."
+msgid "{steps}. {brand} reloads when you come back."
+msgstr "{steps}. 돌아오면 {brand}가 새로고침돼요."
 
 #: priv/static/app.js
 msgid "⏳ Slow down a sec"
@@ -1767,17 +2344,9 @@ msgstr "📍 내 위치를 찾는 중…"
 msgid "📍 Finding your location… If your browser asks, allow it"
 msgstr "📍 내 위치를 찾는 중… 브라우저에서 물어보면 허용하세요"
 
-#: priv/static/app.js
-msgid "📍 Hood Ride can't get your location — allow it or turn it on, or tap 📍 and pick your pickup on the map"
-msgstr "📍 Hood Ride가 위치를 가져올 수 없어요 — 허용하거나 켜세요. 또는 📍을 눌러 지도에서 탑승 위치를 선택하세요"
-
 #: priv/static/sendfilter.js
-msgid "📍 Hood Ride can't get your location — {why}: {device}. Still not working? Allow Hood Ride: {steps}"
-msgstr "📍 Hood Ride가 위치를 가져올 수 없어요. {why} {device}. 그래도 안 되면 Hood Ride를 허용하세요: {steps}"
-
-#: priv/static/sendfilter.js
-msgid "📍 Location is blocked for Hood Ride — allow it {why}: {steps}"
-msgstr "📍 Hood Ride의 위치 접근이 차단되어 있어요. {why} 허용하세요: {steps}"
+msgid "📍 Location is blocked for {brand} — allow it {why}: {steps}"
+msgstr "📍 {brand}의 위치 접근이 차단되어 있어요. {why} 허용하세요: {steps}"
 
 #: priv/static/sendfilter.js
 msgid "📍 Location is off on this device — {steps} {why}"
@@ -1850,6 +2419,14 @@ msgstr "📍 위치를 기다리는 중이에요. 아직 탑승자에게 보이�
 #: priv/static/sendfilter.js
 msgid "📍 Your location is only approximate. If you're indoors, step outside — or check that Precise Location is on {why}: {steps}"
 msgstr "📍 현재 위치가 대략적이에요. 실내라면 밖으로 나가거나, {why} 정확한 위치가 켜져 있는지 확인하세요: {steps}"
+
+#: priv/static/app.js
+msgid "📍 {brand} can't get your location — allow it or turn it on, or tap 📍 and pick your pickup on the map"
+msgstr "📍 {brand}가 위치를 가져올 수 없어요 — 허용하거나 켜세요. 또는 📍을 눌러 지도에서 탑승 위치를 선택하세요"
+
+#: priv/static/sendfilter.js
+msgid "📍 {brand} can't get your location — {why}: {device}. Still not working? Allow {brand}: {steps}"
+msgstr "📍 {brand}가 위치를 가져올 수 없어요. {why} {device}. 그래도 안 되면 {brand}를 허용하세요: {steps}"
 
 #: priv/static/app.js
 msgid "📩 requested a ride"

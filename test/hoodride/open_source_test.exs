@@ -21,19 +21,35 @@ defmodule Hoodride.OpenSourceTest do
   end
 
   test "every bundled file ships with its license, served beside it" do
-    for {file, license, must} <- [
-          {"maplibre-gl.js", "maplibre-gl.LICENSE.txt", "MapLibre contributors"},
-          {"h3-js.umd.js", "h3-js.LICENSE.txt",
-           "Apache License\n                           Version 2.0, January 2004"},
-          {"phoenix.min.js", "phoenix.LICENSE.txt", "Copyright (c) 2014 Chris McCord"},
-          {"bowser.js", "bowser.LICENSE.txt", "Copyright 2015, Dustin Diaz"},
-          {"icons.js", "fluent-emoji.LICENSE.txt", "Copyright (c) Microsoft Corporation."},
-          {"translate.svg", "material-symbols.LICENSE.txt", "Apache License"},
-          {"fonts/NotoSansEthiopic-Regular.ttf", "fonts/noto-sans-ethiopic.OFL.txt",
-           "SIL OPEN FONT LICENSE Version 1.1"},
-          {"fonts/NotoSansEthiopic-Bold.ttf", "fonts/noto-sans-ethiopic.OFL.txt",
-           "SIL OPEN FONT LICENSE Version 1.1"}
-        ] do
+    # (round 45: the wildcard below finds the marks — never none, passing)
+    assert length(Path.wildcard(Path.join(@static, "social-*.svg"))) >= 9
+
+    # (every social-*.svg there is — a new one checked too: round 44)
+    for {file, license, must} <-
+          [
+            {"maplibre-gl.js", "maplibre-gl.LICENSE.txt", "MapLibre contributors"},
+            {"h3-js.umd.js", "h3-js.LICENSE.txt",
+             "Apache License\n                           Version 2.0, January 2004"},
+            {"phoenix.min.js", "phoenix.LICENSE.txt", "Copyright (c) 2014 Chris McCord"},
+            {"bowser.js", "bowser.LICENSE.txt", "Copyright 2015, Dustin Diaz"},
+            {"icons.js", "fluent-emoji.LICENSE.txt", "Copyright (c) Microsoft Corporation."},
+            {"translate.svg", "material-symbols.LICENSE.txt", "Apache License"},
+            # (round 42: the community links' marks — admin batch 2; round 43:
+            # every one, each named in THIRD-PARTY.md too — below)
+            {"social-globe.svg", "social-icons.LICENSE.txt",
+             "Copyright (c) 2020 Microsoft Corporation"}
+          ] ++
+            for(
+              f <- Path.wildcard(Path.join(@static, "social-*.svg")),
+              (n = Path.basename(f)) != "social-globe.svg",
+              do: {n, "social-icons.LICENSE.txt", "CC0 1.0 Universal"}
+            ) ++
+            [
+              {"fonts/NotoSansEthiopic-Regular.ttf", "fonts/noto-sans-ethiopic.OFL.txt",
+               "SIL OPEN FONT LICENSE Version 1.1"},
+              {"fonts/NotoSansEthiopic-Bold.ttf", "fonts/noto-sans-ethiopic.OFL.txt",
+               "SIL OPEN FONT LICENSE Version 1.1"}
+            ] do
       assert File.read!(Path.join(@static, license)) =~ must, license
       assert File.regular?(Path.join(@static, file)), file
       # served: the file, or its folder (fonts/), among the static paths
@@ -42,7 +58,14 @@ defmodule Hoodride.OpenSourceTest do
 
       assert served.(file) and served.(license), license
       assert root("THIRD-PARTY.md") =~ "`#{license}`", license
+      assert root("THIRD-PARTY.md") =~ "`#{file}`", file
     end
+
+    # (round 42) the country names (Unicode CLDR, through Node's Intl —
+    # assets/countries/make.mjs): the Unicode License's notice beside them
+    assert File.read!("priv/countries.LICENSE.txt") =~ "UNICODE LICENSE V3"
+    assert File.read!("priv/countries.LICENSE.txt") =~ "Copyright © 1991-2026 Unicode, Inc."
+    assert root("THIRD-PARTY.md") =~ "`priv/countries.LICENSE.txt`"
 
     # the Apache text exactly as apache.org publishes it
     apache = File.read!(Path.join(@static, "h3-js.LICENSE.txt"))

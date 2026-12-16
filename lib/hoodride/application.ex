@@ -22,6 +22,7 @@ defmodule Hoodride.Application do
     # the admin's error log file, when one is configured (prod)
     Hoodride.ErrorLog.attach()
     Hoodride.Geo.init_tables()
+    Hoodride.Reports.init_table()
     Hoodride.Chat.init_tables()
     Hoodride.Requests.init_tables()
     Hoodride.Rides.init_tables()
@@ -33,10 +34,13 @@ defmodule Hoodride.Application do
     Hoodride.SessionTokens.init_table()
     Hoodride.Blocks.init_table()
     HoodrideWeb.AdminAuth.init_table()
+    # (the admin's pictures' bytes, read once — HoodrideWeb.BrandController)
+    HoodrideWeb.BrandController.init_table()
     Hoodride.Admission.init_table()
     # the build is fixed at boot: files edited later are the NEXT build
     HoodrideWeb.Build.current()
-    # prod: the stamped page and sw.js too, once (HoodrideWeb.PageController.prepare/1)
+    # prod: the stamped page, sw.js, the not-found page and the manifest's
+    # base too, once (HoodrideWeb.PageController.prepare/1)
     if Application.get_env(:hoodride, :prepare_pages_at_boot, false),
       do: HoodrideWeb.PageController.prepare()
 

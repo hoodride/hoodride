@@ -271,4 +271,18 @@ defmodule Hoodride.AccountDeletionOrderTest do
     assert Enum.all?(waits, &(&1 >= 5 and &1 <= 15)), inspect(Enum.min_max(waits))
     assert length(Enum.uniq(waits)) > 5, inspect(Enum.uniq(waits))
   end
+
+  # (round 61) the other person's chat ends with no reason given — it went
+  # as the sweeper's: "they've been away a while", untrue (the owner's
+  # facts-not-reasons rule); as a block or a ban ends it
+  test "a deleted account's chats end for the other person with no reason given" do
+    ann = user("del-ann")
+    bo = user("del-bo")
+    {:ok, _} = Hoodride.Chat.send_message(%{id: ann.id, name: "Ann", photo: nil}, bo.id, "hi")
+    HoodrideWeb.Endpoint.subscribe("user:#{ann.id}")
+    assert :ok = AccountDeletion.delete(bo.id)
+    assert_receive %Phoenix.Socket.Broadcast{event: "chat_closed", payload: payload}, 1_000
+    assert payload.reason == "ended"
+    refute Map.has_key?(payload, :ended_by)
+  end
 end

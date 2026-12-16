@@ -29,6 +29,18 @@ msgstr "{name}-ന്റെ റൈഡ് സ്വീകരിക്കുന്
 msgid "Accepting…"
 msgstr "സ്വീകരിക്കുന്നു…"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Accounts"
+msgstr "അക്കൗണ്ടുകൾ"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Accounts that would need approval now: {n}"
+msgstr "ഇപ്പോൾ അംഗീകാരം വേണ്ടിവരുന്ന അക്കൗണ്ടുകൾ: {n}"
+
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex
+msgid "Activity"
+msgstr "പ്രവർത്തനം"
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Add"
 msgstr "ചേർക്കുക"
@@ -69,13 +81,37 @@ msgstr "വിലാസം (ഐച്ഛികം)"
 msgid "Address: too long — at most {n}"
 msgstr "വിലാസം: വളരെ നീളം — പരമാവധി {n}"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/admin_page.ex
 msgid "Admin"
 msgstr "അഡ്മിൻ"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Admin since {date}"
+msgstr "{date} മുതൽ അഡ്മിൻ"
+
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex
+msgid "Admins"
+msgstr "അഡ്മിൻമാർ"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Admins can't be banned — remove them as admin first."
+msgstr "അഡ്മിനെ വിലക്കാനാവില്ല — ആദ്യം അവരെ അഡ്മിൻ സ്ഥാനത്തുനിന്ന് മാറ്റുക."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Allow reports again"
+msgstr "വീണ്ടും റിപ്പോർട്ട് ചെയ്യാൻ അനുവദിക്കുക"
 
 #: priv/static/app.js
 msgid "Already added"
 msgstr "ഇതിനകം ചേർത്തിട്ടുണ്ട്"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Already banned — their ban stays as it is."
+msgstr "ഇതിനകം വിലക്കിയിട്ടുണ്ട് — അവരുടെ വിലക്ക് അതുപോലെ തുടരും."
+
+#: priv/static/app.js
+msgid "Also block {name}"
+msgstr "{name}-നെയും ബ്ലോക്ക് ചെയ്യുക"
 
 #: priv/static/index.html
 msgid "Amount (optional)"
@@ -94,12 +130,80 @@ msgid "Amounts in ride requests and Trips are shown in it."
 msgstr "റൈഡ് അഭ്യർത്ഥനകളിലെയും യാത്രകളിലെയും തുകകൾ ഇതിൽ കാണിക്കുന്നു."
 
 #: priv/static/app.js
+msgid "An admin sees your name and photo, and approves or turns it down."
+msgstr "ഒരു അഡ്മിൻ നിങ്ങളുടെ പേരും ഫോട്ടോയും കണ്ട് അംഗീകരിക്കുകയോ നിരസിക്കുകയോ ചെയ്യും."
+
+#: priv/static/app.js
+msgid "An admin will look at your account. This screen updates by itself."
+msgstr "ഒരു അഡ്മിൻ നിങ്ങളുടെ അക്കൗണ്ട് പരിശോധിക്കും. ഈ സ്ക്രീൻ സ്വയം പുതുക്കും."
+
+#: priv/static/index.html
+msgid "Appeal"
+msgstr "അപ്പീൽ നൽകുക"
+
+#: priv/static/app.js
+msgid "Appeal sent — waiting for review."
+msgstr "അപ്പീൽ അയച്ചു — പരിശോധനയ്ക്കായി കാത്തിരിക്കുന്നു."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Appeal: ban kept"
+msgstr "അപ്പീൽ: വിലക്ക് തുടരുന്നു"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Appeal: ban lifted"
+msgstr "അപ്പീൽ: വിലക്ക് നീക്കി"
+
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Appeals"
+msgstr "അപ്പീലുകൾ"
+
+#: priv/static/index.html
+msgid "Apply to be a driver"
+msgstr "ഡ്രൈവറാകാൻ അപേക്ഷിക്കുക"
+
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Approvals"
+msgstr "അംഗീകാരങ്ങൾ"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Approvals are off — turn them on at Home."
+msgstr "അംഗീകാരങ്ങൾ ഓഫാണ് — ഹോമിൽ ഓണാക്കുക."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Approvals set"
+msgstr "അംഗീകാര ക്രമീകരണം മാറ്റി"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Approve"
+msgstr "അംഗീകരിക്കുക"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Approved"
+msgstr "അംഗീകരിച്ചു"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Approved."
+msgstr "അംഗീകരിച്ചു."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Apps keep old previews for a while: Facebook for days, X up to a week. Links shared before a change keep the old one."
+msgstr "ആപ്പുകൾ പഴയ പ്രിവ്യൂകൾ കുറച്ചുകാലം സൂക്ഷിക്കും: Facebook ദിവസങ്ങളോളം, X ഒരാഴ്ച വരെ. മാറ്റത്തിന് മുമ്പ് പങ്കിട്ട ലിങ്കുകളിൽ പഴയതുതന്നെ ഉണ്ടാകും."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Ask Facebook to look again"
+msgstr "Facebook-നോട് വീണ്ടും നോക്കാൻ പറയുക"
+
+#: priv/static/app.js
 msgid "Ask {name} for a ride"
 msgstr "{name}-നോട് ഒരു റൈഡ് ചോദിക്കുക"
 
 #: priv/static/app.js
 msgid "Asked the first time you navigate"
 msgstr "ആദ്യമായി നാവിഗേറ്റ് ചെയ്യുമ്പോൾ ചോദിക്കും"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Asked {date}"
+msgstr "{date}-ന് ചോദിച്ചു"
 
 #: priv/static/app.js
 msgid "At least {min} characters"
@@ -109,9 +213,41 @@ msgstr "കുറഞ്ഞത് {min} അക്ഷരങ്ങൾ"
 msgid "Back"
 msgstr "മടങ്ങുക"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Back to the default"
+msgstr "ഡിഫോൾട്ടിലേക്ക് മടങ്ങുക"
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Back to the request"
 msgstr "അഭ്യർത്ഥനയിലേക്ക് മടങ്ങുക"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Ban"
+msgstr "വിലക്കുക"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Ban kept."
+msgstr "വിലക്ക് തുടരുന്നു."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Ban lifted"
+msgstr "വിലക്ക് നീക്കി"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Ban lifted."
+msgstr "വിലക്ക് നീക്കി."
+
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Banned"
+msgstr "വിലക്കപ്പെട്ടു"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Banned {date}"
+msgstr "{date}-ന് വിലക്കി"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Banned."
+msgstr "വിലക്കി."
 
 #: priv/static/index.html
 msgid "Before you start"
@@ -178,16 +314,20 @@ msgid "By continuing, you agree to our {terms} and {privacy}."
 msgstr "തുടരുന്നതിലൂടെ, ഞങ്ങളുടെ {terms}, {privacy} എന്നിവ നിങ്ങൾ അംഗീകരിക്കുന്നു."
 
 #: priv/static/app.js
-msgid "Can't reach Hood Ride — retrying…"
-msgstr "Hood Ride-ലേക്ക് കണക്റ്റ് ചെയ്യാനാകുന്നില്ല — വീണ്ടും ശ്രമിക്കുന്നു…"
+msgid "Can't reach {brand} — retrying…"
+msgstr "{brand}-ലേക്ക് കണക്റ്റ് ചെയ്യാനാകുന്നില്ല — വീണ്ടും ശ്രമിക്കുന്നു…"
 
 #: priv/static/app.js
-msgid "Can't reach Hood Ride — try again"
-msgstr "Hood Ride-ലേക്ക് കണക്റ്റ് ചെയ്യാനാകുന്നില്ല — വീണ്ടും ശ്രമിക്കുക"
+msgid "Can't reach {brand} — try again"
+msgstr "{brand}-ലേക്ക് കണക്റ്റ് ചെയ്യാനാകുന്നില്ല — വീണ്ടും ശ്രമിക്കുക"
 
 #: priv/static/app.js
 msgid "Can't remove it on this phone"
 msgstr "ഈ ഫോണിൽ നിന്ന് ഇത് നീക്കംചെയ്യാനാകില്ല"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Can't report"
+msgstr "റിപ്പോർട്ട് ചെയ്യാൻ കഴിയില്ല"
 
 #: priv/static/app.js
 msgid "Can't save changes on this phone"
@@ -285,13 +425,25 @@ msgstr "അടയ്ക്കുക"
 msgid "Close settings"
 msgstr "ക്രമീകരണം അടയ്ക്കുക"
 
-#: priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/index.html
 msgid "Color"
 msgstr "നിറം"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Community links"
+msgstr "കമ്മ്യൂണിറ്റി ലിങ്കുകൾ"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Confirm it's you with Google to open the admin panel."
 msgstr "അഡ്മിൻ പാനൽ തുറക്കാൻ ഇത് നിങ്ങളാണെന്ന് Google ഉപയോഗിച്ച് സ്ഥിരീകരിക്കുക."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Confirm it's you with Google, then tap Remove again."
+msgstr "ഇത് നിങ്ങളാണെന്ന് Google ഉപയോഗിച്ച് സ്ഥിരീകരിക്കുക, തുടർന്ന് നീക്കം ചെയ്യുക വീണ്ടും ടാപ്പ് ചെയ്യുക."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Confirmed — tap Remove again."
+msgstr "സ്ഥിരീകരിച്ചു — നീക്കം ചെയ്യുക വീണ്ടും ടാപ്പ് ചെയ്യുക."
 
 #: priv/static/index.html
 msgid "Connecting…"
@@ -301,11 +453,15 @@ msgstr "കണക്റ്റ് ചെയ്യുന്നു…"
 msgid "Connection problem — retrying"
 msgstr "കണക്ഷൻ പ്രശ്നം — വീണ്ടും ശ്രമിക്കുന്നു"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Contact email"
+msgstr "ബന്ധപ്പെടാനുള്ള ഇമെയിൽ"
+
 #: priv/static/index.html
 msgid "Continue with Facebook"
 msgstr "Facebook ഉപയോഗിച്ച് തുടരുക"
 
-#: priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/index.html
 msgid "Continue with Google"
 msgstr "Google ഉപയോഗിച്ച് തുടരുക"
 
@@ -353,10 +509,6 @@ msgstr "നിങ്ങളുടെ അക്കൗണ്ട് ഇല്ലാ�
 msgid "Couldn't end the chat — try again"
 msgstr "ചാറ്റ് അവസാനിപ്പിക്കാനായില്ല — വീണ്ടും ശ്രമിക്കുക"
 
-#: lib/hoodride_web/controllers/page_controller.ex
-msgid "Couldn't load Hood Ride — check your connection"
-msgstr "Hood Ride ലോഡ് ചെയ്യാനായില്ല — നിങ്ങളുടെ കണക്ഷൻ പരിശോധിക്കുക"
-
 #: priv/static/app.js
 msgid "Couldn't load messages — try again"
 msgstr "സന്ദേശങ്ങൾ ലോഡ് ചെയ്യാനായില്ല. വീണ്ടും ശ്രമിക്കുക."
@@ -365,21 +517,29 @@ msgstr "സന്ദേശങ്ങൾ ലോഡ് ചെയ്യാനായ�
 msgid "Couldn't load older chats — tap to try again"
 msgstr "പഴയ ചാറ്റുകൾ ലോഡ് ചെയ്യാനായില്ല — വീണ്ടും ശ്രമിക്കാൻ ടാപ്പ് ചെയ്യുക"
 
+#: lib/hoodride_web/admin_page.ex
+msgid "Couldn't load this page right now — try again in a moment."
+msgstr "ഇപ്പോൾ ഈ പേജ് ലോഡ് ചെയ്യാനായില്ല — അൽപ്പസമയത്തിന് ശേഷം വീണ്ടും ശ്രമിക്കുക."
+
+#: lib/hoodride_web/controllers/page_controller.ex
+msgid "Couldn't load {brand} — check your connection"
+msgstr "{brand} ലോഡ് ചെയ്യാനായില്ല — നിങ്ങളുടെ കണക്ഷൻ പരിശോധിക്കുക"
+
 #: priv/static/app.js
 msgid "Couldn't load — tap to try again"
 msgstr "ലോഡ് ചെയ്യാനായില്ല — വീണ്ടും ശ്രമിക്കാൻ ടാപ്പ് ചെയ്യുക"
 
 #: priv/static/app.js
-msgid "Couldn't reach Hood Ride — check your connection and try again."
-msgstr "Hood Ride-ലേക്ക് കണക്റ്റ് ചെയ്യാനായില്ല — നിങ്ങളുടെ കണക്ഷൻ പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക."
-
-#: priv/static/app.js
-msgid "Couldn't reach Hood Ride — try again"
-msgstr "Hood Ride-ലേക്ക് കണക്റ്റ് ചെയ്യാനായില്ല — വീണ്ടും ശ്രമിക്കുക"
-
-#: priv/static/app.js
 msgid "Couldn't reach the server — try again"
 msgstr "സെർവറിലേക്ക് കണക്റ്റ് ചെയ്യാനായില്ല — വീണ്ടും ശ്രമിക്കുക"
+
+#: priv/static/app.js
+msgid "Couldn't reach {brand} — check your connection and try again."
+msgstr "{brand}-ലേക്ക് കണക്റ്റ് ചെയ്യാനായില്ല — നിങ്ങളുടെ കണക്ഷൻ പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക."
+
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
+msgid "Couldn't reach {brand} — try again"
+msgstr "{brand}-ലേക്ക് കണക്റ്റ് ചെയ്യാനായില്ല — വീണ്ടും ശ്രമിക്കുക"
 
 #: priv/static/googlerefresh.js
 msgid "Couldn't refresh automatically — tap your profile picture at the top left, then Change, then Refresh from Google"
@@ -393,17 +553,21 @@ msgstr "ഇപ്പോൾ റിഫ്രഷ് ചെയ്യാനായി�
 msgid "Couldn't save it on this phone"
 msgstr "ഈ ഫോണിൽ സേവ് ചെയ്യാനായില്ല"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/app.js
 msgid "Couldn't save right now — try again in a moment."
 msgstr "ഇപ്പോൾ സംരക്ഷിക്കാനായില്ല — അൽപ്പസമയത്തിന് ശേഷം വീണ്ടും ശ്രമിക്കുക."
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't save that — try again"
 msgstr "അത് സംരക്ഷിക്കാനായില്ല — വീണ്ടും ശ്രമിക്കുക"
 
 #: priv/static/app.js
 msgid "Couldn't send the request"
 msgstr "അഭ്യർത്ഥന അയയ്ക്കാനായില്ല"
+
+#: priv/static/app.js
+msgid "Couldn't send — try again"
+msgstr "അയയ്ക്കാനായില്ല — വീണ്ടും ശ്രമിക്കുക"
 
 #: priv/static/app.js
 msgid "Couldn't sign in — try again"
@@ -416,6 +580,14 @@ msgstr "സൈൻ ഔട്ട് ചെയ്യാനായില്ല — �
 #: priv/static/app.js
 msgid "Couldn't unblock — try again"
 msgstr "അൺബ്ലോക്ക് ചെയ്യാനായില്ല — വീണ്ടും ശ്രമിക്കുക"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Couldn't use that picture — try another."
+msgstr "ആ ചിത്രം ഉപയോഗിക്കാനായില്ല — മറ്റൊന്ന് ശ്രമിക്കുക."
+
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Couldn't use that text — check it and save again."
+msgstr "ആ എഴുത്ത് ഉപയോഗിക്കാനായില്ല — പരിശോധിച്ച് വീണ്ടും സേവ് ചെയ്യുക."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Currency"
@@ -454,6 +626,22 @@ msgstr "ലക്ഷ്യസ്ഥാനം"
 msgid "Destination: too long — at most {n}"
 msgstr "ലക്ഷ്യസ്ഥാനം: വളരെ നീളം — പരമാവധി {n}"
 
+#: priv/static/index.html
+msgid "Details (optional)"
+msgstr "വിശദാംശങ്ങൾ (ഐച്ഛികം)"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Dismiss"
+msgstr "തള്ളിക്കളയുക"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Dismissed."
+msgstr "തള്ളിക്കളഞ്ഞു."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Don't name who reported them."
+msgstr "ആരാണ് റിപ്പോർട്ട് ചെയ്തതെന്ന് പറയരുത്."
+
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Download"
 msgstr "ഡൗൺലോഡ് ചെയ്യുക"
@@ -473,6 +661,18 @@ msgstr "ഡ്രൈവർ"
 #: priv/static/app.js
 msgid "Driver can't take this one — try another"
 msgstr "ഡ്രൈവർക്ക് ഈ റൈഡ് എടുക്കാനാകില്ല — മറ്റൊരു ഡ്രൈവറെ നോക്കുക"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Drivers online now"
+msgstr "ഇപ്പോൾ ഓൺലൈനിലുള്ള ഡ്രൈവർമാർ"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Drivers only"
+msgstr "ഡ്രൈവർമാർ മാത്രം"
+
+#: priv/static/app.js
+msgid "Driving needs an admin's approval"
+msgstr "വാഹനമോടിക്കാൻ അഡ്മിന്റെ അംഗീകാരം വേണം"
 
 #: priv/static/app.js
 msgid "Edit"
@@ -497,6 +697,14 @@ msgstr "ആദ്യം നിങ്ങളുടെ റൈഡ് അവസാന
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Error log"
 msgstr "പിശക് ലോഗ്"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Everyone"
+msgstr "എല്ലാവരും"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
+msgid "Fake profile"
+msgstr "വ്യാജ പ്രൊഫൈൽ"
 
 #: priv/static/app.js
 msgid "Finish your current ride first"
@@ -527,8 +735,8 @@ msgid "Give this driver a minute before asking again"
 msgstr "വീണ്ടും ചോദിക്കുന്നതിന് മുമ്പ് ഈ ഡ്രൈവർക്ക് ഒരു മിനിറ്റ് നൽകുക"
 
 #: priv/static/notfound.html
-msgid "Go to Hood Ride"
-msgstr "Hood Ride-ലേക്ക് പോകുക"
+msgid "Go to {brand}"
+msgstr "{brand}-ലേക്ക് പോകുക"
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -568,25 +776,13 @@ msgctxt "car color, describing a car"
 msgid "Green"
 msgstr "പച്ച"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
+msgid "Harassment"
+msgstr "ഉപദ്രവം"
+
+#: lib/hoodride_web/admin_page.ex, priv/static/app.js
 msgid "Home"
 msgstr "വീട്"
-
-#: priv/static/app.js
-msgid "Hood Ride is busy — trying again…"
-msgstr "Hood Ride തിരക്കിലാണ് — വീണ്ടും ശ്രമിക്കുന്നു…"
-
-#: priv/static/index.html
-msgid "Hood Ride on Discord"
-msgstr "Discord-ൽ Hood Ride"
-
-#: priv/static/app.js
-msgid "Hood Ride was opened on another device"
-msgstr "Hood Ride മറ്റൊരു ഉപകരണത്തിൽ തുറന്നു"
-
-#: priv/static/index.html
-msgid "Hood Ride works on your phone"
-msgstr "Hood Ride നിങ്ങളുടെ ഫോണിൽ പ്രവർത്തിക്കും"
 
 #: priv/static/app.js
 msgid "How riders can pay"
@@ -600,13 +796,25 @@ msgstr "ഞാൻ അംഗീകരിക്കുന്നു"
 msgid "I'm here"
 msgstr "ഞാൻ എത്തി"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "In a ride now — banning ends it."
+msgstr "ഇപ്പോൾ റൈഡിലാണ് — വിലക്കിയാൽ റൈഡ് അവസാനിക്കും."
+
 #: priv/static/app.js
 msgid "In the demo: on this page only"
 msgstr "ഡെമോയിൽ: ഈ പേജിൽ മാത്രം"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Joined {date}"
+msgstr "{date}-ന് ചേർന്നു"
+
 #: priv/static/app.js
 msgid "Just the name — share links, handles and numbers in chat"
 msgstr "പേര് മാത്രം — ലിങ്കുകളും ഹാൻഡിലുകളും നമ്പറുകളും ചാറ്റിൽ പങ്കിടുക"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Keep ban"
+msgstr "വിലക്ക് തുടരുക"
 
 #: priv/static/app.js, priv/static/index.html
 msgid "Kept on this phone until you sign out"
@@ -624,6 +832,22 @@ msgstr "3-ാം തെരുവിലെ ലോൺഡ്രി"
 msgid "Leave demo"
 msgstr "ഡെമോയിൽ നിന്ന് പുറത്തുകടക്കുക"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Legal pages"
+msgstr "നിയമ പേജുകൾ"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Lift ban"
+msgstr "വിലക്ക് നീക്കുക"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Link preview line"
+msgstr "ലിങ്ക് പ്രിവ്യൂവിന്റെ വാചകം"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Link preview picture (cut to {w} × {h})"
+msgstr "ലിങ്ക് പ്രിവ്യൂവിന്റെ ചിത്രം ({w} × {h} ആയി മുറിക്കും)"
+
 #: priv/static/app.js
 msgid "Loading older chats…"
 msgstr "പഴയ ചാറ്റുകൾ ലോഡ് ചെയ്യുന്നു…"
@@ -631,6 +855,18 @@ msgstr "പഴയ ചാറ്റുകൾ ലോഡ് ചെയ്യുന്
 #: priv/static/app.js
 msgid "Loading…"
 msgstr "ലോഡ് ചെയ്യുന്നു…"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Logo (a square picture works best)"
+msgstr "ലോഗോ (ചതുരച്ചിത്രമാണ് നല്ലത്)"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Look"
+msgstr "രൂപം"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Made admin"
+msgstr "അഡ്മിൻ ആക്കി"
 
 #: priv/static/index.html
 msgid "Make"
@@ -696,7 +932,7 @@ msgstr "മോഡൽ"
 msgid "My phone number"
 msgstr "എന്റെ ഫോൺ നമ്പർ"
 
-#: priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/index.html
 msgid "Name"
 msgstr "പേര്"
 
@@ -728,9 +964,25 @@ msgstr "നിങ്ങളുടെ കാർഡിൽ ഒരിക്കലു�
 msgid "New messages"
 msgstr "പുതിയ സന്ദേശങ്ങൾ"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "No account"
+msgstr "അക്കൗണ്ട് ഇല്ല"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "No appeals waiting."
+msgstr "കാത്തിരിക്കുന്ന അപ്പീലുകൾ ഇല്ല."
+
 #: priv/static/index.html
 msgid "No languages found"
 msgstr "ഭാഷകളൊന്നും കണ്ടെത്തിയില്ല"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "No one by that name."
+msgstr "ആ പേരിൽ ആരുമില്ല."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "No one is waiting."
+msgstr "ആരും കാത്തിരിക്കുന്നില്ല."
 
 #: priv/static/app.js
 msgid "No phone number"
@@ -739,6 +991,10 @@ msgstr "ഫോൺ നമ്പർ ഇല്ല"
 #: priv/static/app.js
 msgid "No places yet"
 msgstr "ഇതുവരെ സ്ഥലങ്ങളൊന്നുമില്ല"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "No reports waiting."
+msgstr "കാത്തിരിക്കുന്ന റിപ്പോർട്ടുകൾ ഇല്ല."
 
 #: priv/static/app.js
 msgid "No ride requests waiting"
@@ -753,12 +1009,28 @@ msgid "None yet"
 msgstr "ഇതുവരെ ഇല്ല"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Not a color — pick one."
+msgstr "ഇതൊരു നിറമല്ല — ഒന്ന് തിരഞ്ഞെടുക്കുക."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Not a currency code — pick one from the list."
 msgstr "ഇത് ഒരു കറൻസി കോഡ് അല്ല — പട്ടികയിൽ നിന്ന് ഒന്ന് തിരഞ്ഞെടുക്കുക."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Not a name we can use — at most {n} characters, without < > & ` { }, quote marks or backslashes."
+msgstr "ആ പേര് ഉപയോഗിക്കാനാവില്ല — പരമാവധി {n} അക്ഷരങ്ങൾ, < > & ` { }, ഉദ്ധരണിചിഹ്നങ്ങൾ, ബാക്ക്‌സ്ലാഷ് എന്നിവ ഇല്ലാതെ."
 
 #: priv/static/app.js
 msgid "Not added"
 msgstr "ചേർത്തിട്ടില്ല"
+
+#: priv/static/app.js
+msgid "Not approved"
+msgstr "അംഗീകരിച്ചിട്ടില്ല"
+
+#: priv/static/app.js
+msgid "Not approved to drive"
+msgstr "വാഹനമോടിക്കാൻ അംഗീകരിച്ചിട്ടില്ല"
 
 #: priv/static/app.js
 msgid "Not available"
@@ -771,6 +1043,18 @@ msgstr "കുറിപ്പ് (നിർബന്ധമില്ല)"
 #: priv/static/app.js
 msgid "Note: too long — at most {n}"
 msgstr "കുറിപ്പ്: വളരെ നീളം — പരമാവധി {n}"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Nothing yet."
+msgstr "ഇതുവരെ ഒന്നുമില്ല."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Off — no approval needed"
+msgstr "ഓഫ് — അംഗീകാരം വേണ്ട"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "One of these isn't right — check it and save again."
+msgstr "ഇവയിലൊന്ന് ശരിയല്ല — പരിശോധിച്ച് വീണ്ടും സേവ് ചെയ്യുക."
 
 #: priv/static/index.html
 msgid "Open directions in"
@@ -804,12 +1088,20 @@ msgid "Page not found"
 msgstr "പേജ് കണ്ടെത്തിയില്ല"
 
 #: priv/static/notfound.html
-msgid "Page not found — Hood Ride"
-msgstr "പേജ് കണ്ടെത്തിയില്ല — Hood Ride"
+msgid "Page not found — {brand}"
+msgstr "പേജ് കണ്ടെത്തിയില്ല — {brand}"
 
 #: priv/static/app.js, priv/static/index.html
 msgid "Payment I accept"
 msgstr "ഞാൻ സ്വീകരിക്കുന്ന പേയ്‌മെന്റ്"
+
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "People"
+msgstr "ആളുകൾ"
+
+#: priv/static/app.js
+msgid "Pick a reason"
+msgstr "ഒരു കാരണം തിരഞ്ഞെടുക്കുക"
 
 #: priv/static/app.js
 msgid "Picking up {name} · tap 🧭 to navigate"
@@ -849,9 +1141,21 @@ msgctxt "car color, describing a car"
 msgid "Purple"
 msgstr "പർപ്പിൾ"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
+msgid "Reason"
+msgstr "കാരണം"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reason (optional) — they'll see it"
+msgstr "കാരണം (ഐച്ഛികം) — അവർക്ക് കാണാം"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reason — they'll see it"
+msgstr "കാരണം — അവർക്ക് കാണാം"
+
 #: priv/static/app.js
-msgid "Reconnecting to Hood Ride…"
-msgstr "Hood Ride-ലേക്ക് വീണ്ടും കണക്റ്റ് ചെയ്യുന്നു…"
+msgid "Reconnecting to {brand}…"
+msgstr "{brand}-ലേക്ക് വീണ്ടും കണക്റ്റ് ചെയ്യുന്നു…"
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -863,13 +1167,33 @@ msgctxt "car color, describing a car"
 msgid "Red"
 msgstr "ചുവന്ന"
 
+#: lib/hoodride_web/admin_lists.ex, lib/hoodride_web/controllers/admin_controller.ex
+msgid "Refresh"
+msgstr "പുതുക്കുക"
+
 #: priv/static/index.html
 msgid "Refresh from Google"
 msgstr "Google-ൽ നിന്ന് റിഫ്രഷ് ചെയ്യുക"
 
-#: priv/static/index.html
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reject"
+msgstr "നിരസിക്കുക"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Rejected"
+msgstr "നിരസിച്ചു"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Rejected."
+msgstr "നിരസിച്ചു."
+
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/index.html
 msgid "Remove"
 msgstr "നീക്കം ചെയ്യുക"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Remove as admin"
+msgstr "അഡ്മിൻ സ്ഥാനത്തുനിന്ന് മാറ്റുക"
 
 #: priv/static/index.html
 msgid "Remove my number"
@@ -879,9 +1203,63 @@ msgstr "എന്റെ നമ്പർ നീക്കുക"
 msgid "Remove the pin"
 msgstr "പിൻ നീക്കുക"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Removed as admin"
+msgstr "അഡ്മിൻ സ്ഥാനത്തുനിന്ന് മാറ്റി"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Removed."
+msgstr "നീക്കം ചെയ്തു."
+
 #: priv/static/index.html
 msgid "Removing it later stops it being sent on new rides; people you've already ridden with keep it."
 msgstr "പിന്നീട് നീക്കിയാൽ പുതിയ റൈഡുകളിൽ അയയ്ക്കില്ല; നിങ്ങൾ ഇതിനകം ഒപ്പം യാത്ര ചെയ്തവർ അത് സൂക്ഷിക്കും."
+
+#: priv/static/index.html
+msgid "Report"
+msgstr "റിപ്പോർട്ട് ചെയ്യുക"
+
+#: priv/static/app.js
+msgid "Report sent."
+msgstr "റിപ്പോർട്ട് അയച്ചു."
+
+#: priv/static/app.js
+msgid "Report {name}"
+msgstr "{name}-നെ റിപ്പോർട്ട് ചെയ്യുക"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reported by {count} person"
+msgid_plural "Reported by {count} people"
+msgstr[0] "{count} ആൾ റിപ്പോർട്ട് ചെയ്തു"
+msgstr[1] "{count} പേർ റിപ്പോർട്ട് ചെയ്തു"
+
+#: priv/static/app.js
+msgid "Reporting is turned off for your account"
+msgstr "നിങ്ങളുടെ അക്കൗണ്ടിൽ റിപ്പോർട്ട് ചെയ്യൽ ഓഫാണ്"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Reporting turned back on"
+msgstr "റിപ്പോർട്ട് ചെയ്യൽ വീണ്ടും ഓണാക്കി"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reporting turned back on."
+msgstr "റിപ്പോർട്ട് ചെയ്യൽ വീണ്ടും ഓണാക്കി."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Reporting turned off"
+msgstr "റിപ്പോർട്ട് ചെയ്യൽ ഓഫാക്കി"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reporting turned off."
+msgstr "റിപ്പോർട്ട് ചെയ്യൽ ഓഫാക്കി."
+
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reports"
+msgstr "റിപ്പോർട്ടുകൾ"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Reports dismissed"
+msgstr "റിപ്പോർട്ടുകൾ തള്ളിക്കളഞ്ഞു"
 
 #: priv/static/app.js
 msgid "Request cancelled"
@@ -923,6 +1301,10 @@ msgstr "റൈഡ് അവസാനിച്ചു"
 msgid "Ride requests"
 msgstr "റൈഡ് അഭ്യർത്ഥനകൾ"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Ride requests waiting"
+msgstr "കാത്തിരിക്കുന്ന റൈഡ് അഭ്യർത്ഥനകൾ"
+
 #: priv/static/app.js
 msgid "Ride with {name}"
 msgstr "{name}-നൊപ്പം റൈഡ്"
@@ -955,9 +1337,25 @@ msgstr "നിങ്ങളുടെ കാറിൽ എന്തെങ്കി�
 msgid "Rides from your neighborhood"
 msgstr "നിങ്ങളുടെ അയൽപക്കത്തുനിന്നുള്ള റൈഡുകൾ"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Rides in the last 7 days"
+msgstr "കഴിഞ്ഞ 7 ദിവസത്തെ റൈഡുകൾ"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Rides today"
+msgstr "ഇന്നത്തെ റൈഡുകൾ"
+
 #: priv/static/app.js
 msgid "Riverside Mall"
 msgstr "നദിക്കരയിലെ മാൾ"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Roughly how a shared link looks"
+msgstr "പങ്കിട്ട ലിങ്ക് ഏകദേശം ഇങ്ങനെ കാണും"
+
+#: lib/hoodride/legal.ex
+msgid "Run by: {operator} ({country})."
+msgstr "നടത്തുന്നത്: {operator} ({country})."
 
 #: priv/static/sendfilter.js
 msgid "Safari Websites (or your browser's name, if you don't use Safari)"
@@ -983,13 +1381,21 @@ msgstr "സേവ് ചെയ്ത സ്ഥലങ്ങൾ"
 msgid "Saved."
 msgstr "സംരക്ഷിച്ചു."
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
+msgid "Scam or spam"
+msgstr "തട്ടിപ്പ് അല്ലെങ്കിൽ സ്പാം"
+
 #: priv/static/index.html
 msgid "Scan this with your phone's camera to open it."
 msgstr "തുറക്കാൻ നിങ്ങളുടെ ഫോണിന്റെ ക്യാമറ ഉപയോഗിച്ച് ഇത് സ്കാൻ ചെയ്യുക."
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Search"
 msgstr "തിരയുക"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Search by name"
+msgstr "പേര് കൊണ്ട് തിരയുക"
 
 #: priv/static/index.html
 msgid "Search languages"
@@ -1000,8 +1406,20 @@ msgid "Send"
 msgstr "അയയ്ക്കുക"
 
 #: priv/static/index.html
+msgid "Send appeal"
+msgstr "അപ്പീൽ അയയ്ക്കുക"
+
+#: priv/static/index.html
+msgid "Send report"
+msgstr "റിപ്പോർട്ട് അയയ്ക്കുക"
+
+#: priv/static/index.html
 msgid "Send request"
 msgstr "അഭ്യർത്ഥന അയയ്ക്കുക"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Server"
+msgstr "സെർവർ"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Server dashboard"
@@ -1010,6 +1428,10 @@ msgstr "സെർവർ ഡാഷ്‌ബോർഡ്"
 #: priv/static/app.js
 msgid "Set where to pick you up — tap 📍 and pick it on the map"
 msgstr "നിങ്ങളെ എവിടെ നിന്ന് കയറ്റണം എന്ന് സജ്ജമാക്കുക — 📍 ടാപ്പ് ചെയ്ത് മാപ്പിൽ തിരഞ്ഞെടുക്കുക"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Setting changed"
+msgstr "ക്രമീകരണം മാറ്റി"
 
 #: priv/static/index.html
 msgid "Settings"
@@ -1047,7 +1469,7 @@ msgstr "ഈ ഇൻസ്റ്റാളിന്റെ അഡ്മിൻ ആക
 msgid "Sign out"
 msgstr "സൈൻ ഔട്ട് ചെയ്യുക"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/admin_page.ex
 msgid "Sign out of admin"
 msgstr "അഡ്മിനിൽ നിന്ന് സൈൻ ഔട്ട് ചെയ്യുക"
 
@@ -1059,7 +1481,7 @@ msgstr "നിങ്ങളുടെ എല്ലാ ഉപകരണങ്ങള�
 msgid "Sign-in didn't work — try again."
 msgstr "സൈൻ ഇൻ ആയില്ല — വീണ്ടും ശ്രമിക്കുക."
 
-#: lib/hoodride_web/controllers/auth_controller.ex
+#: lib/hoodride_web/admin_auth.ex, lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/auth_controller.ex
 msgid "Sign-in is busy right now — try again in a moment."
 msgstr "സൈൻ ഇൻ ഇപ്പോൾ തിരക്കിലാണ് — അൽപ്പം കഴിഞ്ഞ് വീണ്ടും ശ്രമിക്കുക."
 
@@ -1081,6 +1503,10 @@ msgstr "സിൽവർ"
 msgid "Skip"
 msgstr "ഒഴിവാക്കുക"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
+msgid "Something else"
+msgstr "മറ്റെന്തെങ്കിലും"
+
 #: priv/static/index.html
 msgid "Source code on GitHub"
 msgstr "GitHub-ലെ സോഴ്സ് കോഡ്"
@@ -1088,6 +1514,10 @@ msgstr "GitHub-ലെ സോഴ്സ് കോഡ്"
 #: priv/static/app.js
 msgid "Still finding where you are — try again in a moment, or tap 📍 and pick it on the map"
 msgstr "നിങ്ങൾ എവിടെയാണെന്ന് ഇപ്പോഴും കണ്ടെത്തുകയാണ് — അൽപ്പം കഴിഞ്ഞ് വീണ്ടും ശ്രമിക്കുക, അല്ലെങ്കിൽ 📍 തൊട്ട് മാപ്പിൽ തിരഞ്ഞെടുക്കുക"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Stop their reports"
+msgstr "അവരുടെ റിപ്പോർട്ടുകൾ നിർത്തുക"
 
 #: priv/static/app.js
 msgid "Tap again to end"
@@ -1098,8 +1528,16 @@ msgid "Tap to remove"
 msgstr "നീക്കം ചെയ്യാൻ ടാപ്പ് ചെയ്യുക"
 
 #: priv/static/index.html
+msgid "Tell us why this decision should be reviewed"
+msgstr "ഈ തീരുമാനം എന്തുകൊണ്ട് വീണ്ടും പരിശോധിക്കണമെന്ന് ഞങ്ങളോട് പറയൂ"
+
+#: priv/static/index.html
 msgid "Terms"
 msgstr "നിബന്ധനകൾ"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "That account is gone."
+msgstr "ആ അക്കൗണ്ട് ഇപ്പോൾ ഇല്ല."
 
 #: priv/static/app.js
 msgid "That doesn't look like a phone number"
@@ -1108,6 +1546,14 @@ msgstr "ഇതൊരു ഫോൺ നമ്പറായി തോന്നുന
 #: priv/static/app.js
 msgid "That driver isn't around anymore"
 msgstr "ആ ഡ്രൈവർ ഇപ്പോൾ സമീപത്തില്ല"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "That line is too long."
+msgstr "ആ വാചകം വളരെ നീളമുള്ളതാണ്."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "That reason is too long."
+msgstr "ആ കാരണം വളരെ നീളമുള്ളതാണ്."
 
 #: priv/static/app.js
 msgid "That rider isn't looking anymore"
@@ -1130,6 +1576,30 @@ msgid "The driver sees this before accepting. Put addresses in Pickup and Destin
 msgstr "സ്വീകരിക്കുന്നതിന് മുമ്പ് ഡ്രൈവർ ഇത് കാണും. വിലാസങ്ങൾ കയറുന്ന സ്ഥലത്തും ലക്ഷ്യസ്ഥാനത്തും എഴുതുക."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
+msgid "The last admin can't be removed."
+msgstr "അവസാനത്തെ അഡ്മിനെ മാറ്റാനാവില്ല."
+
+#: lib/hoodride/legal.ex
+msgid "The servers are in: {country}."
+msgstr "സെർവറുകൾ ഉള്ളത്: {country}."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Their appeal"
+msgstr "അവരുടെ അപ്പീൽ"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Their country"
+msgstr "നടത്തുന്നവരുടെ രാജ്യം"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "These pages are a template. You're responsible for them — check them with a lawyer where you are."
+msgstr "ഈ പേജുകൾ ഒരു ടെംപ്ലേറ്റാണ്. ഇവയുടെ ഉത്തരവാദിത്തം നിങ്ങൾക്കാണ് — നിങ്ങളുടെ രാജ്യത്തെ ഒരു അഭിഭാഷകനെക്കൊണ്ട് പരിശോധിപ്പിക്കുക."
+
+#: priv/static/index.html
+msgid "This account can't use {brand}"
+msgstr "ഈ അക്കൗണ്ടിന് {brand} ഉപയോഗിക്കാനാവില്ല"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "This account isn't the admin."
 msgstr "ഈ അക്കൗണ്ട് അഡ്മിൻ അല്ല."
 
@@ -1145,9 +1615,25 @@ msgstr "ഈ ബ്രൗസറിന് മാപ്പ് കാണിക്ക
 msgid "This can't be undone. Your account is removed, you're taken off the map, your conversations are closed, and you're signed out on every device. Signing in again later starts a new account."
 msgstr "ഇത് പഴയപടിയാക്കാനാകില്ല. നിങ്ങളുടെ അക്കൗണ്ട് നീക്കം ചെയ്യും, മാപ്പിൽ നിന്ന് നിങ്ങളെ ഒഴിവാക്കും, നിങ്ങളുടെ സംഭാഷണങ്ങൾ അടയ്ക്കും, എല്ലാ ഉപകരണങ്ങളിൽ നിന്നും നിങ്ങളെ സൈൻ ഔട്ട് ചെയ്യും. പിന്നീട് വീണ്ടും സൈൻ ഇൻ ചെയ്താൽ പുതിയ അക്കൗണ്ട് തുടങ്ങും."
 
+#: lib/hoodride_web/admin_lists.ex
+msgid "This list has changed."
+msgstr "ഈ ലിസ്റ്റ് മാറിയിട്ടുണ്ട്."
+
 #: priv/static/notfound.html
 msgid "This page doesn't exist."
 msgstr "ഈ പേജ് നിലവിലില്ല."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "To add an admin, run hoodride-admin-link on the server."
+msgstr "അഡ്മിനെ ചേർക്കാൻ, സെർവറിൽ hoodride-admin-link പ്രവർത്തിപ്പിക്കുക."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Today (UTC)"
+msgstr "ഇന്ന് (UTC)"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Too dark to read on the app — pick a lighter color."
+msgstr "ആപ്പിൽ വായിക്കാൻ വളരെ ഇരുണ്ടതാണ് — ഇളം നിറം തിരഞ്ഞെടുക്കുക."
 
 #: priv/static/app.js, priv/static/chatlist.js
 msgid "Too long — shorten your message to send"
@@ -1201,6 +1687,10 @@ msgstr "അൺബ്ലോക്ക് ചെയ്യുക"
 msgid "Unblock {name}?"
 msgstr "{name}-നെ അൺബ്ലോക്ക് ചെയ്യണോ?"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
+msgid "Unsafe driving"
+msgstr "അപകടകരമായ ഡ്രൈവിങ്"
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Up to 10 places — remove one to add another"
 msgstr "പരമാവധി 10 സ്ഥലങ്ങൾ — മറ്റൊന്ന് ചേർക്കാൻ ഒന്ന് നീക്കം ചെയ്യുക"
@@ -1209,13 +1699,29 @@ msgstr "പരമാവധി 10 സ്ഥലങ്ങൾ — മറ്റൊന
 msgid "Update available — tap to reload"
 msgstr "അപ്ഡേറ്റ് ലഭ്യമാണ് — റീലോഡ് ചെയ്യാൻ ടാപ്പ് ചെയ്യുക"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Updated {time}"
+msgstr "അപ്‌ഡേറ്റ് ചെയ്തത് {time}"
+
 #: priv/static/app.js
 msgid "Use here"
 msgstr "ഇവിടെ ഉപയോഗിക്കുക"
 
+#: priv/static/app.js
+msgid "Waiting for approval"
+msgstr "അംഗീകാരത്തിനായി കാത്തിരിക്കുന്നു"
+
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Warnings and errors from the last few days, as a text file — to send to whoever fixes the app."
 msgstr "കഴിഞ്ഞ കുറച്ച് ദിവസങ്ങളിലെ മുന്നറിയിപ്പുകളും പിശകുകളും, ടെക്സ്റ്റ് ഫയലായി — ആപ്പ് ശരിയാക്കുന്നയാൾക്ക് അയയ്ക്കാൻ."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Website"
+msgstr "വെബ്സൈറ്റ്"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Where the servers are"
+msgstr "സെർവറുകൾ എവിടെയാണ്"
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -1227,6 +1733,14 @@ msgctxt "car color, describing a car"
 msgid "White"
 msgstr "വെളുത്ത"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Who needs an admin's OK first. Turned on, accounts made before need it too; admins never do."
+msgstr "ആർക്കാണ് ആദ്യം ഒരു അഡ്മിന്റെ സമ്മതം വേണ്ടത്. ഓണാക്കിയാൽ, മുമ്പുള്ള അക്കൗണ്ടുകൾക്കും വേണം; അഡ്മിൻമാർക്ക് ഒരിക്കലും വേണ്ട."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Who runs it (a person or a company)"
+msgstr "ആരാണ് നടത്തുന്നത് (ഒരു വ്യക്തി അല്ലെങ്കിൽ കമ്പനി)"
+
 #: priv/static/index.html
 msgid "Without an address, this place can only be a pickup."
 msgstr "വിലാസമില്ലാതെ ഈ സ്ഥലം കയറുന്ന സ്ഥലമായി മാത്രമേ ഉപയോഗിക്കാനാകൂ."
@@ -1234,6 +1748,10 @@ msgstr "വിലാസമില്ലാതെ ഈ സ്ഥലം കയറു
 #: priv/static/app.js
 msgid "Work"
 msgstr "ജോലിസ്ഥലം"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Write the reason — they'll see it."
+msgstr "കാരണം എഴുതുക — അവർക്ക് കാണാം."
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -1290,6 +1808,10 @@ msgid "You're no longer online — tap GO ONLINE to drive again"
 msgstr "നിങ്ങൾ ഇപ്പോൾ ഓൺലൈനിലല്ല — വീണ്ടും ഡ്രൈവ് ചെയ്യാൻ “ഓൺലൈനാകുക” ടാപ്പ് ചെയ്യുക"
 
 #: priv/static/app.js
+msgid "You've already reported {name} — an admin will look at it."
+msgstr "നിങ്ങൾ {name}-നെ ഇതിനകം റിപ്പോർട്ട് ചെയ്തു — ഒരു അഡ്മിൻ പരിശോധിക്കും."
+
+#: priv/static/app.js
 msgid "You've arrived · picking up {name}"
 msgstr "നിങ്ങൾ എത്തി · {name}-നെ പിക്ക് ചെയ്യുന്നു"
 
@@ -1310,6 +1832,10 @@ msgid "You've refreshed a lot — try again in a few minutes"
 msgstr "നിങ്ങൾ ഒരുപാട് തവണ റിഫ്രഷ് ചെയ്തു — കുറച്ച് മിനിറ്റിന് ശേഷം വീണ്ടും ശ്രമിക്കുക"
 
 #: priv/static/app.js
+msgid "You've sent too many reports today — try again tomorrow"
+msgstr "ഇന്ന് നിങ്ങൾ വളരെയധികം റിപ്പോർട്ടുകൾ അയച്ചു — നാളെ വീണ്ടും ശ്രമിക്കുക"
+
+#: priv/static/app.js
 msgid "You've started a lot of new chats — try again later"
 msgstr "നിങ്ങൾ ഒരുപാട് പുതിയ ചാറ്റുകൾ തുടങ്ങി — പിന്നീട് വീണ്ടും ശ്രമിക്കുക"
 
@@ -1317,17 +1843,41 @@ msgstr "നിങ്ങൾ ഒരുപാട് പുതിയ ചാറ്റ
 msgid "You've started too many chats — end one of them first"
 msgstr "നിങ്ങൾ ഒരുപാട് ചാറ്റുകൾ തുടങ്ങിയിട്ടുണ്ട് — ആദ്യം അവയിൽ ഒന്ന് അവസാനിപ്പിക്കുക"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Your app's name, color and logo, and what a shared link shows."
+msgstr "നിങ്ങളുടെ ആപ്പിന്റെ പേര്, നിറം, ലോഗോ, പങ്കിട്ട ലിങ്ക് എന്ത് കാണിക്കുന്നു എന്നിവ."
+
+#: priv/static/app.js
+msgid "Your appeal was reviewed. The decision stands."
+msgstr "നിങ്ങളുടെ അപ്പീൽ പരിശോധിച്ചു. തീരുമാനം മാറില്ല."
+
+#: priv/static/app.js
+msgid "Your application is waiting for an admin."
+msgstr "നിങ്ങളുടെ അപേക്ഷ ഒരു അഡ്മിനായി കാത്തിരിക്കുന്നു."
+
 #: lib/hoodride_web/controllers/page_controller.ex
-msgid "Your browser is too old for Hood Ride — update it to continue"
-msgstr "നിങ്ങളുടെ ബ്രൗസർ Hood Ride-ന് വളരെ പഴയതാണ് — തുടരാൻ അത് അപ്ഡേറ്റ് ചെയ്യുക"
+msgid "Your browser is too old for {brand} — update it to continue"
+msgstr "നിങ്ങളുടെ ബ്രൗസർ {brand}-ന് വളരെ പഴയതാണ് — തുടരാൻ അത് അപ്ഡേറ്റ് ചെയ്യുക"
 
 #: priv/static/app.js, priv/static/index.html
 msgid "Your car"
 msgstr "നിങ്ങളുടെ കാർ"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Your community's pages, shown under the sign-in buttons and in the app's menu. Leave a box empty to hide it."
+msgstr "നിങ്ങളുടെ കമ്മ്യൂണിറ്റിയുടെ പേജുകൾ, സൈൻ-ഇൻ ബട്ടണുകൾക്ക് താഴെയും ആപ്പിന്റെ മെനുവിലും കാണും. മറയ്ക്കാൻ ഒരു ബോക്സ് ശൂന്യമായി വിടുക."
+
 #: priv/static/app.js
 msgid "Your name and photo come from {provider}"
 msgstr "നിങ്ങളുടെ പേരും ഫോട്ടോയും {provider}-ൽ നിന്നാണ്"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Your own Privacy Policy page (optional)"
+msgstr "നിങ്ങളുടെ സ്വന്തം സ്വകാര്യതാ നയ പേജ് (ഐച്ഛികം)"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Your own Terms of Use page (optional)"
+msgstr "നിങ്ങളുടെ സ്വന്തം ഉപയോഗ നിബന്ധനകളുടെ പേജ് (ഐച്ഛികം)"
 
 #: priv/static/rehydrate.js
 msgid "Your ride ended"
@@ -1385,6 +1935,10 @@ msgstr "നിറം"
 msgid "cool, I'll watch for you"
 msgstr "ശരി, ഞാൻ നോക്കിയിരിക്കാം"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "driver"
+msgstr "ഡ്രൈവർ"
+
 #: priv/static/app.js
 msgid "e.g. {example}"
 msgstr "ഉദാ: {example}"
@@ -1434,24 +1988,28 @@ msgid "omw in a sec 🚗"
 msgstr "ഇപ്പോ ഇറങ്ങും 🚗"
 
 #: priv/static/sendfilter.js
-msgid "open the menu › Settings › Sites and downloads › Site permissions › Location › allow Hood Ride"
-msgstr "മെനു തുറക്കുക › ക്രമീകരണം › സൈറ്റുകളും ഡൗൺലോഡുകളും › സൈറ്റ് അനുമതികൾ › ലൊക്കേഷൻ › Hood Ride-നെ അനുവദിക്കുക"
+msgid "open the menu › Settings › Sites and downloads › Site permissions › Location › allow {brand}"
+msgstr "മെനു തുറക്കുക › ക്രമീകരണം › സൈറ്റുകളും ഡൗൺലോഡുകളും › സൈറ്റ് അനുമതികൾ › ലൊക്കേഷൻ › {brand}-നെ അനുവദിക്കുക"
 
 #: priv/static/sendfilter.js
-msgid "open your browser's Settings › Privacy and security › Site settings › Location › allow Hood Ride"
-msgstr "നിങ്ങളുടെ ബ്രൗസറിന്റെ ക്രമീകരണം തുറക്കുക › സ്വകാര്യതയും സുരക്ഷയും › സൈറ്റ് ക്രമീകരണങ്ങൾ › സ്ഥാനം › Hood Ride-നെ അനുവദിക്കുക"
+msgid "open your browser's Settings › Privacy and security › Site settings › Location › allow {brand}"
+msgstr "നിങ്ങളുടെ ബ്രൗസറിന്റെ ക്രമീകരണം തുറക്കുക › സ്വകാര്യതയും സുരക്ഷയും › സൈറ്റ് ക്രമീകരണങ്ങൾ › സ്ഥാനം › {brand}-നെ അനുവദിക്കുക"
 
 #: priv/static/sendfilter.js
-msgid "open {app} › ⋮ › Settings › Site settings › Location › allow Hood Ride"
-msgstr "{app} തുറക്കുക › ⋮ › ക്രമീകരണം › സൈറ്റ് ക്രമീകരണങ്ങൾ › ലൊക്കേഷൻ › Hood Ride-നെ അനുവദിക്കുക"
+msgid "open {app} › ⋮ › Settings › Site settings › Location › allow {brand}"
+msgstr "{app} തുറക്കുക › ⋮ › ക്രമീകരണം › സൈറ്റ് ക്രമീകരണങ്ങൾ › ലൊക്കേഷൻ › {brand}-നെ അനുവദിക്കുക"
 
 #: priv/static/sendfilter.js
 msgid "open ⋮ › Settings › Site settings › Exceptions › this site › Location › Allowed"
 msgstr "⋮ തുറക്കുക › ക്രമീകരണങ്ങള്‍ › വെബ്സ്ഥാന ക്രമീകരണങ്ങൾ › വിട്ടുവീഴ്ചകള്‍ › ഈ സൈറ്റ് › സ്ഥലവിവരം › അനുവദനീയം"
 
 #: priv/static/index.html
-msgid "or go to hoodride.app on your phone"
-msgstr "അല്ലെങ്കിൽ ഫോണിൽ hoodride.app തുറക്കുക"
+msgid "or go to {site} on your phone"
+msgstr "അല്ലെങ്കിൽ ഫോണിൽ {site} തുറക്കുക"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "rider"
+msgstr "യാത്രക്കാരൻ"
 
 #: priv/static/sendfilter.js
 msgctxt "why location is needed"
@@ -1525,6 +2083,18 @@ msgstr "ഉറപ്പാണോ? ഞാൻ ഇപ്പോഴും ഇവി�
 #: priv/static/sendfilter.js
 msgid "your browser"
 msgstr "നിങ്ങളുടെ ബ്രൗസർ"
+
+#: priv/static/app.js
+msgid "{brand} is busy — trying again…"
+msgstr "{brand} തിരക്കിലാണ് — വീണ്ടും ശ്രമിക്കുന്നു…"
+
+#: priv/static/app.js
+msgid "{brand} was opened on another device"
+msgstr "{brand} മറ്റൊരു ഉപകരണത്തിൽ തുറന്നു"
+
+#: priv/static/index.html
+msgid "{brand} works on your phone"
+msgstr "{brand} നിങ്ങളുടെ ഫോണിൽ പ്രവർത്തിക്കും"
 
 #: priv/static/app.js
 msgid "{car} · your driver"
@@ -1634,6 +2204,10 @@ msgstr "{name} റൈഡ് ആവശ്യപ്പെടുന്നു"
 msgid "{name}'s gone offline — try another driver"
 msgstr "{name} ഓഫ്‌ലൈനായി — മറ്റൊരു ഡ്രൈവറെ നോക്കുക"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "{network}: not a link to that site (https only)."
+msgstr "{network}: ഇത് ആ സൈറ്റിലേക്കുള്ള ലിങ്ക് അല്ല (https മാത്രം)."
+
 #: priv/static/distance.js
 msgid "{n} h ago"
 msgstr "{n} മണിക്കൂർ മുമ്പ്"
@@ -1662,6 +2236,10 @@ msgstr "{n} മ"
 msgid "{n}m"
 msgstr "{n} മി"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "{reporter} ({reporter_role}) reported {name} ({target_role})"
+msgstr "{reporter} ({reporter_role}) {name} ({target_role})-നെ റിപ്പോർട്ട് ചെയ്തു"
+
 #: priv/static/sendfilter.js
 msgid "{site} — and in your phone's {steps} › Allow, with Use precise location on"
 msgstr "{site} — കൂടാതെ ഫോണിൽ {steps} › അനുവദിക്കുക, “കൃത്യമായ ലൊക്കേഷൻ ഉപയോഗിക്കുക” ഓണാക്കുക"
@@ -1671,16 +2249,16 @@ msgid "{status} · Reconnecting…"
 msgstr "{status} · വീണ്ടും കണക്റ്റ് ചെയ്യുന്നു…"
 
 #: priv/static/sendfilter.js
-msgid "{steps} — or, if you chose Approximate for Hood Ride: tap the icon at the left of the web address › Permissions › Reset permissions, then try again and choose Precise"
-msgstr "{steps} — അല്ലെങ്കിൽ, Hood Ride-ന് “ഏകദേശം” തിരഞ്ഞെടുത്തിരുന്നെങ്കിൽ: വെബ് വിലാസത്തിന്റെ ഇടതുവശത്തുള്ള ഐക്കണിൽ ടാപ്പ് ചെയ്യുക › അനുമതികൾ › അനുമതികൾ പുനഃസജ്ജീകരിക്കുക, തുടർന്ന് വീണ്ടും ശ്രമിച്ച് “കൃത്യമായത്” തിരഞ്ഞെടുക്കുക"
+msgid "{steps} — or, if you chose Approximate for {brand}: tap the icon at the left of the web address › Permissions › Reset permissions, then try again and choose Precise"
+msgstr "{steps} — അല്ലെങ്കിൽ, {brand}-ന് “ഏകദേശം” തിരഞ്ഞെടുത്തിരുന്നെങ്കിൽ: വെബ് വിലാസത്തിന്റെ ഇടതുവശത്തുള്ള ഐക്കണിൽ ടാപ്പ് ചെയ്യുക › അനുമതികൾ › അനുമതികൾ പുനഃസജ്ജീകരിക്കുക, തുടർന്ന് വീണ്ടും ശ്രമിച്ച് “കൃത്യമായത്” തിരഞ്ഞെടുക്കുക"
 
 #: priv/static/sendfilter.js
 msgid "{steps} › Use precise location"
 msgstr "{steps} › കൃത്യമായ ലൊക്കേഷൻ ഉപയോഗിക്കുക"
 
 #: priv/static/sendfilter.js
-msgid "{steps}. Hood Ride reloads when you come back."
-msgstr "{steps}. നിങ്ങൾ തിരിച്ചുവരുമ്പോൾ Hood Ride റീലോഡ് ആകും."
+msgid "{steps}. {brand} reloads when you come back."
+msgstr "{steps}. നിങ്ങൾ തിരിച്ചുവരുമ്പോൾ {brand} റീലോഡ് ആകും."
 
 #: priv/static/app.js
 msgid "⏳ Slow down a sec"
@@ -1774,17 +2352,9 @@ msgstr "📍 നിങ്ങളുടെ ലൊക്കേഷൻ കണ്ട�
 msgid "📍 Finding your location… If your browser asks, allow it"
 msgstr "📍 നിങ്ങളുടെ ലൊക്കേഷൻ കണ്ടെത്തുന്നു… ബ്രൗസർ ചോദിച്ചാൽ അനുവദിക്കുക"
 
-#: priv/static/app.js
-msgid "📍 Hood Ride can't get your location — allow it or turn it on, or tap 📍 and pick your pickup on the map"
-msgstr "📍 Hood Ride-ന് നിങ്ങളുടെ ലൊക്കേഷൻ ലഭിക്കുന്നില്ല — അനുവദിക്കുക അല്ലെങ്കിൽ ഓണാക്കുക, അല്ലെങ്കിൽ 📍 ടാപ്പ് ചെയ്ത് മാപ്പിൽ കയറുന്ന സ്ഥലം തിരഞ്ഞെടുക്കുക"
-
 #: priv/static/sendfilter.js
-msgid "📍 Hood Ride can't get your location — {why}: {device}. Still not working? Allow Hood Ride: {steps}"
-msgstr "📍 Hood Ride-ന് നിങ്ങളുടെ ലൊക്കേഷൻ ലഭിക്കുന്നില്ല — {why} {device}. ഇപ്പോഴും പ്രവർത്തിക്കുന്നില്ലേ? Hood Ride-നെ അനുവദിക്കുക: {steps}"
-
-#: priv/static/sendfilter.js
-msgid "📍 Location is blocked for Hood Ride — allow it {why}: {steps}"
-msgstr "📍 Hood Ride-ന് ലൊക്കേഷൻ ബ്ലോക്ക് ചെയ്തിരിക്കുന്നു — {why} അത് അനുവദിക്കുക: {steps}"
+msgid "📍 Location is blocked for {brand} — allow it {why}: {steps}"
+msgstr "📍 {brand}-ന് ലൊക്കേഷൻ ബ്ലോക്ക് ചെയ്തിരിക്കുന്നു — {why} അത് അനുവദിക്കുക: {steps}"
 
 #: priv/static/sendfilter.js
 msgid "📍 Location is off on this device — {steps} {why}"
@@ -1857,6 +2427,14 @@ msgstr "📍 നിങ്ങളുടെ ലൊക്കേഷനായി ക�
 #: priv/static/sendfilter.js
 msgid "📍 Your location is only approximate. If you're indoors, step outside — or check that Precise Location is on {why}: {steps}"
 msgstr "📍 നിങ്ങളുടെ ലൊക്കേഷൻ ഏകദേശം മാത്രമാണ്. നിങ്ങൾ അകത്താണെങ്കിൽ പുറത്തേക്ക് പോകുക — അല്ലെങ്കിൽ {why} കൃത്യമായ ലൊക്കേഷൻ ഓണാണോ എന്ന് പരിശോധിക്കുക: {steps}"
+
+#: priv/static/app.js
+msgid "📍 {brand} can't get your location — allow it or turn it on, or tap 📍 and pick your pickup on the map"
+msgstr "📍 {brand}-ന് നിങ്ങളുടെ ലൊക്കേഷൻ ലഭിക്കുന്നില്ല — അനുവദിക്കുക അല്ലെങ്കിൽ ഓണാക്കുക, അല്ലെങ്കിൽ 📍 ടാപ്പ് ചെയ്ത് മാപ്പിൽ കയറുന്ന സ്ഥലം തിരഞ്ഞെടുക്കുക"
+
+#: priv/static/sendfilter.js
+msgid "📍 {brand} can't get your location — {why}: {device}. Still not working? Allow {brand}: {steps}"
+msgstr "📍 {brand}-ന് നിങ്ങളുടെ ലൊക്കേഷൻ ലഭിക്കുന്നില്ല — {why} {device}. ഇപ്പോഴും പ്രവർത്തിക്കുന്നില്ലേ? {brand}-നെ അനുവദിക്കുക: {steps}"
 
 #: priv/static/app.js
 msgid "📩 requested a ride"

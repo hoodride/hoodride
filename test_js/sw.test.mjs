@@ -13,13 +13,15 @@ import vm from "node:vm";
 const SRC = readFileSync(new URL("../priv/static/sw.js", import.meta.url), "utf8");
 const ORIGIN = "https://hoodride.app";
 
-const answer = (status, body = `status ${status}`) => ({
+const answer = (status, body = `status ${status}`, headers = {}) => ({
   status,
   ok: status >= 200 && status < 300,
   body,
+  headers: new Headers(headers),
   clone() {
-    return answer(status, body);
+    return answer(status, body, headers);
   },
+  text: async () => body,
 });
 
 // the worker, loaded fresh: `network(url)` → an answer, or throws (no signal)
@@ -28,9 +30,21 @@ function worker({ network, saved = {} }) {
   const listeners = {};
   // the worker's timers, fired only when a test says so (`fire()`)
   const timers = [];
+  const full = (r) => (typeof r === "string" ? (r.startsWith("/") ? ORIGIN + r : ORIGIN + "/" + r) : r.url);
   const cache = {
     put: async (req, res) => void store.set(req.url, res),
-    addAll: async () => {},
+    // (as the browser's: every file fetched and saved, or none — one failing)
+    addAll: async (list) => {
+      const got = await Promise.all(list.map(async (r) => [full(r), await network(full(r))]));
+      if (got.some(([, res]) => !res.ok)) throw new Error("not saved");
+      for (const [url, res] of got) store.set(url, res);
+    },
+    match: async (r) => store.get(full(r)),
+    add: async (r) => {
+      const res = await network(full(r));
+      if (!res.ok) throw new Error("not saved");
+      store.set(full(r), res);
+    },
   };
   const context = {
     self: {
@@ -45,7 +59,7 @@ function worker({ network, saved = {} }) {
       keys: async () => [],
       delete: async () => true,
     },
-    fetch: async (req) => network(req.url),
+    fetch: async (req) => network(full(req)),
     Request: class {
       constructor(url) {
         this.url = url;
@@ -53,8 +67,8 @@ function worker({ network, saved = {} }) {
     },
     URL,
     Promise,
-    // (a network error, as the browser makes it)
-    Response: { error: () => ({ type: "error", status: 0, ok: false }) },
+    // (a network error, as the browser makes it; a page made from text)
+    Response: Object.assign(function (body) { return answer(200, body); }, { error: () => ({ type: "error", status: 0, ok: false }) }),
     setTimeout: (fn, ms) => timers.push({ fn, ms }),
     clearTimeout: () => {},
   };
@@ -80,8 +94,14 @@ function worker({ network, saved = {} }) {
     return responded;
   }
   const fire = () => timers.splice(0).forEach((t) => t.fn());
+  // a new copy of the worker installing (a deploy): its waitUntil awaited
+  async function install() {
+    let done;
+    listeners.install({ waitUntil: (p) => (done = p) });
+    await done;
+  }
   const savedBody = (path) => store.get(ORIGIN + path)?.body;
-  return { get, start, fire, timers, savedBody };
+  return { get, start, fire, timers, savedBody, install };
 }
 
 test("a good answer: shown, and saved as the offline copy", async () => {
@@ -145,6 +165,67 @@ test("/api/, /auth/, /avatars/ and non-GETs are left to the browser (never saved
   const w = worker({ network: () => answer(502) });
   for (const path of ["/api/state", "/auth/google", "/avatars/1.jpg"]) assert.equal(await w.get(path), null, path);
   assert.equal(await w.get("/", "POST"), null);
+});
+
+// (round 39) the server reads "//api/state" as "/api/state" (Plug drops
+// empty parts of an address): a doubled slash must not slip a private
+// answer past the rules above into the offline copy — a link opened as
+// //api/state kept the signed-in person's state past sign-out
+test("a doubled slash is the same address: //api/, //admin, //avatars/ … still never saved", async () => {
+  const w = worker({ network: () => answer(200, "private") });
+  for (const path of ["//api/state", "///api/chat?with=1", "//auth/google", "//avatars/1.jpg", "//admin", "//admin/log", "/admin//log", "//brand/icon-192.png"]) {
+    for (const mode of [undefined, "navigate"]) {
+      assert.equal(await w.get(path, "GET", mode), null, `${path} ${mode || ""}`);
+      assert.equal(w.savedBody(path), undefined, `${path}: not saved`);
+    }
+  }
+});
+
+// (round 40) the server also decodes each part of an address ("/%61pi/state"
+// is /api/state to the router): a percent-escape must not slip a private
+// answer past the rules above into the offline copy either
+test("a percent-escaped address is the same address: /%61pi/, /%61dmin … still never saved", async () => {
+  const w = worker({ network: () => answer(200, "private") });
+  for (const path of ["/%61pi/state", "/%61%70%69/state", "/%41pi/state".replace("%41", "%61"), "/%61uth/google", "/%61vatars/1.jpg", "/%61dmin", "/%61dmin/log", "/admin/%6Cog", "/%62rand/icon-192.png", "/%2F%61pi/state"]) {
+    for (const mode of [undefined, "navigate"]) {
+      assert.equal(await w.get(path, "GET", mode), null, `${path} ${mode || ""}`);
+      assert.equal(w.savedBody(path), undefined, `${path}: not saved`);
+    }
+  }
+  // a broken escape: not a private address, and the worker doesn't fail on it
+  assert.notEqual(await w.get("/%E0%A4%A"), null);
+});
+
+// (round 40) whatever the address looks like: an answer the server marks
+// no-store is never put in the offline copy (RFC 9111 §5.2.2.5: a cache
+// "MUST NOT store any part of" a no-store answer)
+test("an answer marked no-store is passed on, never saved", async () => {
+  for (const cc of ["no-store", "No-Store", "max-age=0, no-store", "private, no-store"]) {
+    const w = worker({ network: () => answer(200, "secret", { "cache-control": cc }) });
+    const res = await w.get("/somewhere/new", "GET", "navigate");
+    assert.equal(res && res.body, "secret", cc);
+    await new Promise((r) => setImmediate(r));
+    assert.equal(w.savedBody("/somewhere/new"), undefined, `${cc}: not saved`);
+    assert.equal(w.savedBody("/"), undefined, `${cc}: not saved as home`);
+  }
+  // a plain answer still is (the rule is only for marked ones)
+  const w = worker({ network: () => answer(200, "public", { "cache-control": "public, max-age=60" }) });
+  await w.get("/somewhere/new");
+  await new Promise((r) => setImmediate(r));
+  assert.equal(w.savedBody("/somewhere/new"), "public");
+});
+
+// (round 41) "private" is not "no-store": it keeps an answer out of SHARED
+// caches only (RFC 9111 §5.2.2.7) — this copy is the person's own. Every
+// page carries Plug's default "max-age=0, private, must-revalidate": read as
+// "never save", the home page was never kept and the app didn't open offline
+test("a page marked private (Plug's default) is still kept for offline", async () => {
+  for (const cc of ["max-age=0, private, must-revalidate", "private", "no-cache"]) {
+    const w = worker({ network: () => answer(200, "home", { "cache-control": cc }) });
+    await w.get("/", "GET", "navigate");
+    await new Promise((r) => setImmediate(r));
+    assert.equal(w.savedBody("/"), "home", cc);
+  }
 });
 
 // (review round 3, 2026-12-10) the admin panel: its pages and the error log
@@ -240,3 +321,73 @@ test("a quick answer never waits for the timer", async () => {
   const res = w.start("/");
   assert.equal((await settled(res)).v.body, "new app");
 });
+
+// (round 37) a deploy's new worker keeps the files the home page names —
+// the admin's color sheet too (/brand.css?c=…): every page waits for it, so
+// missing after a deploy (the old cache wiped), the first launch on a weak
+// signal was a white screen until it gave up
+test("a new copy installing keeps the color sheet the home page names", async () => {
+  const page = `<html lang="en"><head><link rel="stylesheet" href="/brand.css?c=66bb6a"><script src="/app.js?vsn=abc"></script></head></html>`;
+  const w = worker({
+    saved: { "/": page },
+    network: (url) => answer(200, url.endsWith("/") ? page : "file " + url),
+  });
+  await w.install();
+  assert.equal(w.savedBody("/brand.css?c=66bb6a"), "file " + ORIGIN + "/brand.css?c=66bb6a");
+  assert.equal(w.savedBody("/app.js?vsn=abc"), "file " + ORIGIN + "/app.js?vsn=abc");
+});
+
+// (round 38) the FIRST install — nothing saved before, no "/" to read: the
+// English fallback (index.html, saved by the list) names the color sheet
+// too, and offline it's that page that opens — so it's kept as well
+test("a first install keeps the color sheet the saved index.html names", async () => {
+  const page = `<html lang="en"><head><link rel="stylesheet" href="/brand.css?c=66bb6a"></head></html>`;
+  const w = worker({
+    network: (url) => answer(200, url.endsWith("/index.html") ? page : "file " + url),
+  });
+  await w.install();
+  assert.equal(w.savedBody("/index.html"), page);
+  assert.equal(w.savedBody("/brand.css?c=66bb6a"), "file " + ORIGIN + "/brand.css?c=66bb6a");
+});
+
+// (round 39: keepNamed's other two ways) a named file already saved isn't
+// fetched again; one that fails (a 404, no signal) never fails the install
+// — the app's own files are saved all the same
+test("install: a named file already saved isn't fetched again; one that fails doesn't fail the install", async () => {
+  const page = `<html lang="en"><head><link rel="stylesheet" href="/brand.css?c=66bb6a"><script src="/extra.js?vsn=1"></script></head></html>`;
+  const asked = [];
+  const w = worker({
+    saved: { "/brand.css?c=66bb6a": "saved before" },
+    network: (url) => {
+      asked.push(url);
+      if (url.endsWith("/index.html")) return answer(200, page);
+      if (url.includes("/extra.js")) return answer(404, "gone");
+      return answer(200, "file " + url);
+    },
+  });
+  await w.install();
+  assert.equal(w.savedBody("/index.html"), page, "the install went on");
+  assert.equal(w.savedBody("/brand.css?c=66bb6a"), "saved before");
+  assert.ok(!asked.some((u) => u.includes("/brand.css")), "the saved one not fetched again");
+  assert.ok(asked.some((u) => u.includes("/extra.js")), "the failing one was tried");
+  assert.equal(w.savedBody("/extra.js?vsn=1"), undefined, "…and not saved");
+});
+
+// (round 37) the admin's color sheet is kept as the app's files are —
+// every page waits for it: passed by, a weak signal was a white screen
+test("the color sheet: kept, and on a weak signal the saved copy", async () => {
+  const w = worker({ network: () => answer(200, ":root{--accent:#66bb6a}") });
+  const res = await w.get("/brand.css?c=66bb6a");
+  assert.equal(res.body, ":root{--accent:#66bb6a}");
+  assert.equal(w.savedBody("/brand.css?c=66bb6a"), ":root{--accent:#66bb6a}");
+  const weak = worker({ saved: { "/brand.css?c=66bb6a": "saved" }, network: () => new Promise(() => {}) });
+  const p = weak.start("/brand.css?c=66bb6a");
+  weak.fire();
+  assert.equal((await p).body, "saved");
+});
+
+test("the admin's pictures (/brand/…) are left to the browser", async () => {
+  const w = worker({ network: () => answer(200, "png") });
+  assert.equal(await w.get("/brand/icon-192.png?v=1"), null);
+});
+

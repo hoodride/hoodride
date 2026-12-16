@@ -35,7 +35,11 @@ defmodule Hoodride.AccountDeletion do
   deleting its account.)
 
   After this nothing of the account is kept (logs, which hold no names,
-  positions or messages, age out in 14 days). No record of the deletion
+  positions or messages, age out in 14 days) — but what moderation keeps,
+  as the privacy page says (admin batch 2): a ban's hash row
+  (Hoodride.Moderation), the admins' activity log for its year
+  (Hoodride.Admin), and an admin's own sign-in id on what they decided
+  and in the admins list. No record of the deletion
   either: the old one (Hoodride.SignOuts, kept 30 days) refused nothing the
   erased tokens didn't — and a sign-in/delete loop piled them up (the
   delete loop, 2026-11-12). Signing in again with the same provider account
@@ -87,15 +91,25 @@ defmodule Hoodride.AccountDeletion do
   # how long it waits for its connections to close before stopping them
   @close_wait_ms 2_000
 
-  # signed out, connections closed, off the map — each waited for: `:ok`, or
-  # `{:error, :failed}` when the database couldn't sign them out (then
-  # nothing has changed)
-  defp shut_down(user_id) do
+  @doc """
+  Signed out, connections closed, a ride ended, off the map — each waited
+  for: `:ok`, or `{:error, :failed}` when the database couldn't sign them
+  out (then nothing has changed).
+  """
+  def shut_down(user_id) do
     case Hoodride.SessionTokens.revoke_all(user_id) do
       {:ok, _} -> take_down(user_id, 1)
       {:error, _} -> {:error, :failed}
     end
   end
+
+  @doc """
+  A ban's shutdown (Hoodride.Moderation): its sign-ins already gone,
+  database and memory, in the ban's own step (SessionTokens.sign_out_with/2)
+  — its connections closed, a ride ended, off the map. Memory only:
+  nothing here can fail.
+  """
+  def shut_down_signed_out(user_id), do: take_down(user_id, 1)
 
   # (signed out already) connections closed, a ride ended, off the map —
   # each wait the full one divided by `part`
@@ -239,8 +253,10 @@ defmodule Hoodride.AccountDeletion do
     # nobody it blocked, or who blocked it, can see it, nor it them
     Hoodride.Blocks.forget(user_id, partners)
 
+    # (the other person: no reason given, as a block's — the sweeper's
+    # "they've been away a while" was untrue: round 61)
     for %{peer_id: peer} <- Chat.conversations_for(user_id),
-        do: Chat.delete_conversation(Chat.pair_key(user_id, peer))
+        do: Chat.delete_conversation(Chat.pair_key(user_id, peer), :neutral)
 
     Geo.forget_presence(user_id)
     SessionStamp.forget(user_id)

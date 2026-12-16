@@ -143,6 +143,32 @@ defmodule Hoodride.LimitsTest do
              "const MIN_DIGITS = #{Limits.phone_digits_min()};"
   end
 
+  test "a report's details: the app's limit is the server's (app.js, index.html)" do
+    assert File.read!("priv/static/app.js") =~
+             "const REPORT_DETAILS_MAX = #{Limits.report_details_chars()};"
+
+    # (the tag found, then its limit — in any attribute order: round 44)
+    [tag] =
+      Regex.run(
+        ~r/<textarea\b[^>]*\bid="report-details"[^>]*>/,
+        File.read!("priv/static/index.html")
+      )
+
+    assert tag =~ ~s(maxlength="#{Limits.report_details_chars()}")
+  end
+
+  test "an appeal: the app's limit is the server's (app.js, index.html)" do
+    assert File.read!("priv/static/app.js") =~ "const APPEAL_MAX = #{Limits.appeal_chars()};"
+
+    [tag] =
+      Regex.run(
+        ~r/<textarea\b[^>]*\bid="appeal-text"[^>]*>/,
+        File.read!("priv/static/index.html")
+      )
+
+    assert tag =~ ~s(maxlength="#{Limits.appeal_chars()}")
+  end
+
   test "a request's details: the app's limits are the server's (app.js)" do
     app = File.read!("priv/static/app.js")
     assert app =~ "const REQUEST_NOTE_MAX = #{Limits.request_note_max()};"
@@ -162,6 +188,31 @@ defmodule Hoodride.LimitsTest do
   test "the stacked-marks check matches message_stacked_marks" do
     src = File.read!("lib/hoodride_web/channels/user_channel.ex")
     assert src =~ "@stacked_marks ~r/\\p{M}{#{Limits.message_stacked_marks() + 1}}/u"
+  end
+
+  # (round 38) the admin's forms are read with a size limit: each, at its
+  # fields' longest in a script of 4-byte characters (each byte %XX in the
+  # form: 12 bytes a character), plus its names, its other fields and the
+  # forgery token (under 500 together), fits under it — over it, the admin got
+  # a "too large" error page for a reason the box allowed
+  test "admin_form_bytes: every admin form at its longest, any script, fits" do
+    char = 12
+
+    forms = %{
+      "ban" => Limits.ban_reason_chars() + Limits.people_search_chars(),
+      "reject" => Limits.reject_reason_chars(),
+      "links" => length(Hoodride.Links.networks()) * Limits.link_chars(),
+      "legal" => Limits.operator_chars() + Limits.email_chars() + 2 * Limits.legal_url_chars(),
+      "name" => Limits.brand_chars(),
+      "preview line" => Limits.preview_chars()
+    }
+
+    for {form, chars} <- forms do
+      worst = chars * char + 500
+
+      assert worst <= Limits.admin_form_bytes(),
+             "#{form}: #{worst} bytes at worst > admin_form_bytes #{Limits.admin_form_bytes()}"
+    end
   end
 
   test "mix hoodride.limits prints them all" do

@@ -58,10 +58,19 @@ defmodule Hoodride.TokenPruneTest do
     assert rows(u) == [[1]]
   end
 
-  test "it wakes once a day: the next pass is a day away" do
+  # the first pass soon after start, then daily: a server restarted at
+  # least once a day (each deploy) never reached a day's wait, so nothing
+  # was ever deleted (data review, admin batch 2)
+  test "the first pass comes soon after start; then it wakes once a day" do
     pid =
       start_supervised!({TokenPrune, every_ms: Limits.token_prune_every_ms(), name: :tp_daily})
 
+    %{timer: timer} = :sys.get_state(pid)
+    left = Process.read_timer(timer)
+    assert left > 0 and left <= Limits.token_prune_first_ms()
+    assert Limits.token_prune_first_ms() < Limits.token_prune_every_ms()
+
+    send(pid, :prune)
     %{timer: timer} = :sys.get_state(pid)
     left = Process.read_timer(timer)
     assert left > Limits.token_prune_every_ms() - 5_000 and left <= Limits.token_prune_every_ms()
@@ -77,6 +86,42 @@ defmodule Hoodride.TokenPruneTest do
       end)
 
     assert log =~ "couldn't delete expired sign-ins"
+  end
+
+  # (review round 21) the error log's trim needs no database: the database
+  # refusing (a full disk, say) — the old lines still go (the privacy
+  # policy's 14 days)
+  test "the database refusing: the error log trimmed all the same" do
+    dir = Path.join(System.tmp_dir!(), "hoodride-prune-#{System.unique_integer([:positive])}")
+    File.mkdir_p!(dir)
+    path = Path.join(dir, "errors.log")
+    Application.put_env(:hoodride, :error_log, path)
+
+    on_exit(fn ->
+      Application.delete_env(:hoodride, :error_log)
+      File.rm_rf(dir)
+    end)
+
+    File.write!(path, "2020-01-01 10:00:00.000 [error] ancient" <> <<10>>)
+    Repo.query!("ALTER TABLE user_tokens RENAME TO user_tokens_away")
+    capture_log(fn -> assert {:error, _} = TokenPrune.daily() end)
+    assert File.read!(path) == ""
+  end
+
+  # (round 40: the rescue no test reached) the error log's trim failing
+  # outright (a bug, a setting gone wrong): said in the log — the rest of
+  # the pass goes on, never a crash
+  test "the error log's trim failing: said, the rest of the pass still done" do
+    Application.put_env(:hoodride, :error_log, %{not: "a path"})
+    on_exit(fn -> Application.delete_env(:hoodride, :error_log) end)
+
+    log =
+      capture_log(fn ->
+        assert {:ok, n} = TokenPrune.daily()
+        assert is_integer(n)
+      end)
+
+    assert log =~ "error log: old lines not dropped"
   end
 
   test "the clock jumped since the last pass: skipped — nothing deleted on a wrong clock" do

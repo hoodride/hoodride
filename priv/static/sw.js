@@ -77,12 +77,33 @@ const ASSETS = [
   "favicon.ico",
   "icon-180.png",
   "icon-192.png",
+  // (a renamed app without a logo: the car alone — round 59)
+  "icon-plain-180.png",
+  "icon-plain-192.png",
 ];
 
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS).then(() => keepHome(c))));
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS).then(() => keepFallback(c)).then(() => keepHome(c))));
   self.skipWaiting();
 });
+
+// the files a page names that the list above doesn't (its language's
+// words: i18n-ja.js; the admin's color sheet, /brand.css?c=… — every page
+// waits for it: missing, a weak signal was a white screen — round 37)
+async function keepNamed(c, html) {
+  const files = [...html.matchAll(/(?:src|href)="(\/?[\w.-]+\.(?:js|css|svg|png)(?:\?(?:vsn=[\w-]*|c=[0-9a-fA-F]{6}))?)"/g)].map((m) => m[1]);
+  await Promise.all(files.map((f) => c.match(f).then((hit) => hit || c.add(f).catch(() => {}))));
+}
+
+// the English fallback (index.html, saved by the list) — what opens offline
+// before any home page is kept: the files it names too, from the FIRST
+// install on (no old "/" to read then: round 38)
+async function keepFallback(c) {
+  try {
+    const page = await c.match("index.html");
+    if (page) await keepNamed(c, await page.clone().text());
+  } catch (_) {}
+}
 
 // The home page in the person's language, kept by the NEW copy too (U1,
 // owner 2026-11-11): the old copy had it only because it was opened —
@@ -105,9 +126,7 @@ async function keepHome(c) {
     const page = () => new Response(html, { headers: res.headers });
     await c.put(home, page());
     if (address !== "/") await c.put(new Request(self.location.origin + address), page());
-    // the files the page names that the list above doesn't (its language)
-    const files = [...html.matchAll(/(?:src|href)="(\/?[\w.-]+\.(?:js|css|svg|png)(?:\?vsn=[\w-]*)?)"/g)].map((m) => m[1]);
-    await Promise.all(files.map((f) => c.match(f).then((hit) => hit || c.add(f).catch(() => {}))));
+    await keepNamed(c, html);
   } catch (_) {}
 }
 
@@ -136,19 +155,41 @@ self.addEventListener("fetch", (e) => {
   if (e.request.method !== "GET") return;
   const url = new URL(e.request.url);
   if (url.origin !== self.location.origin) return;
-  if (url.pathname.startsWith("/api/") || url.pathname.startsWith("/auth/")) return;
+  // (the address as the server reads it: it drops empty parts — "//api/state"
+  // is /api/state — and decodes each part — "/%61pi/state" is too — so
+  // neither can slip a private answer past the rules below into the offline
+  // copy: rounds 39, 40)
+  const path = url.pathname
+    .split("/")
+    .map((part) => {
+      try {
+        return decodeURIComponent(part);
+      } catch {
+        return part;
+      }
+    })
+    .join("/")
+    .replace(/\/{2,}/g, "/");
+  if (path.startsWith("/api/") || path.startsWith("/auth/")) return;
   // profile photos: the browser's own cache keeps them (private, immutable);
   // a copy here would hold others' photos past a sign-out, errors included
-  if (url.pathname.startsWith("/avatars/")) return;
+  if (path.startsWith("/avatars/")) return;
   // the admin panel: its pages and the error log never kept here (a shared
   // phone kept them past "Sign out of admin"; offline, a stale panel —
   // review round 3, 2026-12-10)
-  if (url.pathname === "/admin" || url.pathname.startsWith("/admin/")) return;
+  if (path === "/admin" || path.startsWith("/admin/")) return;
+  // the admin's logo and preview picture (/brand/…): versioned addresses
+  // the browser's own cache keeps — a copy here kept the app's own stand-in
+  // picture under a picture's address (round 4). (/brand.css, the color, is
+  // kept as the app's files are: a stylesheet every page waits for — passed
+  // by, a weak signal held the saved app on a white screen until it gave
+  // up, minutes: round 37, weaksignal)
+  if (path.startsWith("/brand/")) return;
 
   // the home page in a language (/, /ja, /pt-BR): "/" sends a visitor to
   // theirs, so the one they opened is also kept as "/" — offline, "/" (the
   // installed app's start) opens it, in their language
-  const home = url.pathname === "/" || /^\/[A-Za-z]{2,3}(-[A-Za-z0-9]+)?$/.test(url.pathname);
+  const home = path === "/" || /^\/[A-Za-z]{2,3}(-[A-Za-z0-9]+)?$/.test(path);
   const saved = () =>
     caches.match(e.request).then((hit) => {
       if (hit || e.request.mode !== "navigate") return hit;
@@ -160,7 +201,13 @@ self.addEventListener("fetch", (e) => {
       // only a good answer: while the server is down Cloudflare answers
       // with its own error page, which must never replace the good copy.
       // (A redirect is never ok here: never saved)
-      if (res.ok) {
+      // (and never one the server marks no-store — the app's answers about
+      // the person all are (Router) — whatever its address: RFC 9111
+      // §5.2.2.5, round 40. Not "private": that keeps an answer out of
+      // SHARED caches only (§5.2.2.7) and every page carries it (Plug's
+      // default) — read as "never save", the app never opened offline: round 41)
+      const cc = (res.headers && res.headers.get("cache-control")) || "";
+      if (res.ok && !/(^|[\s,])no-store\b/i.test(cc)) {
         const copy = res.clone();
         const again = home ? res.clone() : null;
         caches.open(CACHE).then((c) => {

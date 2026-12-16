@@ -8,6 +8,16 @@ import { createRequire } from "node:module";
 const require = createRequire(import.meta.url);
 const T = require("../priv/static/turnstile.js");
 
+// a module of its own (its loading state too) — for the tests that load
+// Cloudflare's script for real, never leaving that state to the others
+const freshT = () => {
+  const path = require.resolve("../priv/static/turnstile.js");
+  delete require.cache[path];
+  const fresh = require(path);
+  delete require.cache[path];
+  return fresh;
+};
+
 // a Turnstile that answers as told once rendered (Cloudflare's default mode
 // runs at once): "pass", "error", "timeout", or nothing
 function fakeTurnstile(answer) {
@@ -63,11 +73,14 @@ test("on: the check runs on the tap, its pass is POSTed, and the server says whe
   assert.equal(o.language, "es");
 });
 
-test("the check fails or times out: nothing is sent, the person is told", async () => {
+// (owner, 2026-12-12) the check ran and failed, or timed out: "failed" —
+// "allow challenges.cloudflare.com" named a cause nobody knew (facts, not
+// reasons); "blocked" only when Cloudflare's script itself can't load
+test("the check fails or times out: nothing is sent, the person is told it didn't work", async () => {
   for (const answer of ["error", "timeout"]) {
     const s = server({ go: "/auth/google" });
     const r = await T.start("google", { siteKey: "k", getTurnstile: async () => fakeTurnstile(answer), post: s.post });
-    assert.deepEqual(r, { error: "blocked" });
+    assert.deepEqual(r, { error: "failed" });
     assert.equal(s.posted.length, 0);
   }
 });
@@ -84,7 +97,7 @@ test("Cloudflare's script can't load (a blocker): told, nothing sent", async () 
   assert.deepEqual(r, { error: "blocked" });
 });
 
-test("the check never answers: given up after its wait", async () => {
+test("the check never answers: given up after its wait — it didn't work", async () => {
   let fire;
   const r = T.start("google", {
     siteKey: "k",
@@ -94,7 +107,82 @@ test("the check never answers: given up after its wait", async () => {
   });
   await new Promise((ok) => setImmediate(ok));
   fire();
+  assert.deepEqual(await r, { error: "failed" });
+});
+
+// (round 46) Cloudflare's script loading for ever (a stalled proxy, a
+// captive portal: no error, no answer): the tap waited on it with no limit —
+// the button busy for good. The same wait as the check's
+test("Cloudflare's script never finishes loading: given up after the check's wait, told", async () => {
+  const timers = [];
+  const s = server({ go: "/auth/google" });
+  const r = T.start("google", {
+    siteKey: "k",
+    getTurnstile: () => new Promise(() => {}),
+    post: s.post,
+    setTimer: (f, ms) => timers.push({ f, ms }),
+  });
+  await new Promise((ok) => setImmediate(ok));
+  assert.equal(timers.length, 1, "a wait set on the script's load");
+  assert.equal(timers[0].ms, T.WAIT_MS);
+  timers[0].f();
   assert.deepEqual(await r, { error: "blocked" });
+  assert.equal(s.posted.length, 0);
+});
+
+// (round 47) the stalled load given up: forgotten, so the NEXT tap fetches
+// Cloudflare's script afresh — the dead one was handed back to every tap,
+// each waiting its full wait ("a failed fetch is tried again on the tap")
+test("a script load given up: the next tap fetches it afresh", async () => {
+  const T = freshT();
+  const added = [];
+  // (round 48: a head that really takes a script out — removeChild — so the
+  // check is that it's gone from the page, not a mark on it)
+  const head = { children: [], appendChild(s) { s.parentNode = head; head.children.push(s); added.push(s); }, removeChild(s) { head.children = head.children.filter((c) => c !== s); s.parentNode = null; } };
+  const doc = { createElement: () => ({}), head };
+  const win = {};
+  const timers = [];
+  const args = { siteKey: "k", getTurnstile: () => T.load(doc, win), post: async () => ({ go: "/auth/google" }), setTimer: (f, ms) => timers.push({ f, ms }) };
+  const r = T.start("google", args);
+  await new Promise((ok) => setImmediate(ok));
+  assert.equal(added.length, 1);
+  timers[0].f();
+  assert.deepEqual(await r, { error: "blocked" });
+  const r2 = T.start("google", args);
+  await new Promise((ok) => setImmediate(ok));
+  assert.equal(added.length, 2, "fetched again");
+  assert.ok(!head.children.includes(added[0]), "the stalled one taken out of the page");
+  // (round 48) the given-up one failing late: never the newer load's
+  // undoing — the next load() still hands back the one in flight
+  added[0].onerror();
+  await new Promise((ok) => setImmediate(ok));
+  T.load(doc, win);
+  assert.equal(added.length, 2, "no third copy: the newer load kept");
+  // (that one given up too: nothing left loading for the tests after)
+  timers[timers.length - 1].f();
+  assert.deepEqual(await r2, { error: "blocked" });
+});
+
+// (round 47) the script in time: its wait firing later changes nothing —
+// through the real load (round 48: a fake that never loaded proved nothing)
+test("the script in time: its wait firing later changes nothing", async () => {
+  const T = freshT();
+  const added = [];
+  const head = { children: [], appendChild(s) { s.parentNode = head; head.children.push(s); added.push(s); }, removeChild(s) { head.children = head.children.filter((c) => c !== s); } };
+  const doc = { createElement: () => ({}), head };
+  const win = {};
+  const timers = [];
+  const s = server({ go: "/auth/google" });
+  const r = T.start("google", { siteKey: "k", getTurnstile: () => T.load(doc, win), post: s.post, setTimer: (f, ms) => timers.push({ f, ms }) });
+  await new Promise((ok) => setImmediate(ok));
+  win.turnstile = fakeTurnstile("pass");
+  added[0].onload();
+  assert.deepEqual(await r, { url: "/auth/google" });
+  timers[0].f();
+  await new Promise((ok) => setImmediate(ok));
+  assert.ok(head.children.includes(added[0]), "the script that loaded: still in the page");
+  assert.equal(s.posted.length, 1);
+  delete win.turnstile;
 });
 
 test("the server refuses the pass, or can't be reached: 'failed'", async () => {
@@ -263,7 +351,7 @@ test("the check fails before the tap: nothing said then; the tap tries afresh, t
   const r2 = T.start("google", args);
   await new Promise((ok) => setImmediate(ok));
   ts.seen.opts["error-callback"]();
-  assert.deepEqual(await r2, { error: "blocked" });
+  assert.deepEqual(await r2, { error: "failed" });
 });
 
 test("the pass expired while waiting on the screen: the renewed one is posted, never the old", async () => {

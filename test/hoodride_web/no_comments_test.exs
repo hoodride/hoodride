@@ -40,9 +40,34 @@ defmodule HoodrideWeb.NoCommentsTest do
       if page in ~w(index.html privacy.html terms.html notfound.html),
         do: assert(src =~ "<!--", "#{page}: the source keeps its notes")
 
-      refute min =~ "<!--", "#{page}: a comment left"
-      assert words(min) == words(src), "#{page}: more than the comments changed"
+      # (the server's own marks stay — the next test)
+      left = Regex.replace(~r/<!--(hoodride-links:\d+|\/?op-[a-z-]+)-->/, min, "")
+      refute left =~ "<!--", "#{page}: a comment left"
+
+      assert words(left) ==
+               words(Regex.replace(~r/<!--(hoodride-links:\d+|\/?op-[a-z-]+)-->/, src, "")),
+             "#{page}: more than the comments changed"
     end
+  end
+
+  # the server's own marks (admin batch 2): the community links' place
+  # (PageController.with_links) and the legal pages' operator sentences
+  # (Hoodride.Legal.fill) — filled in and gone at each request, so they
+  # must outlive the deploy's strip (they didn't: prod showed no links and
+  # always Hood Ride as the operator)
+  test "the server's marks outlive the strip; the server takes them out", %{out: out} do
+    for {page, marks} <- [
+          {"index.html", ["<!--hoodride-links:20-->"]},
+          {"privacy.html", ["<!--op-run-->", "<!--/op-run-->", "<!--op-country-->"]},
+          {"privacy.de.html", ["<!--op-servers-->", "<!--/op-servers-->"]}
+        ] do
+      min = File.read!(Path.join(out, page))
+      for m <- marks, do: assert(min =~ m, "#{page}: #{m} stripped")
+    end
+
+    # …and once filled, none is left (what the public gets)
+    min = File.read!(Path.join(out, "privacy.html"))
+    refute Hoodride.Legal.fill(min, "en") =~ "<!--"
   end
 
   test "every page the server sends is in the list (a new one can't be forgotten)" do
@@ -56,6 +81,9 @@ defmodule HoodrideWeb.NoCommentsTest do
     for page <- Minify.pages() do
       html = File.read!(Path.join(@static, page))
       refute html =~ ~r/<script(\s[^>]*)?>[^<]/, "#{page}: an inline script"
+      # (an empty text box is fine: nothing in it to read as a comment —
+      # the appeal's, admin batch 2)
+      html = Regex.replace(~r{<textarea[^>]*></textarea>}, html, "")
       refute html =~ ~r/<(style|textarea|pre)[\s>]/, "#{page}: style, textarea or pre"
     end
   end

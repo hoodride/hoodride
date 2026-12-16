@@ -6,8 +6,13 @@ defmodule HoodrideWeb.CurrentUser do
   def init(opts), do: opts
 
   @impl true
-  def call(conn, _opts) do
+  def call(conn, opts) do
     case HoodrideWeb.Auth.session_user(Plug.Conn.get_session(conn)) do
+      # (the admin panel's pages: its own busy page, in the admin's
+      # language — the app's JSON was the page's text: round 42)
+      :unavailable when opts == [page: :admin] ->
+        HoodrideWeb.AdminAuth.busy(conn)
+
       # their sign-ins not in memory and the database couldn't answer: "try
       # again" (the app retries), NEVER a 401 — that's "signed out", and
       # the app would show the sign-in screen (owner, 2026-11-17)

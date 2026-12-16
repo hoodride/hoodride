@@ -1,0 +1,274 @@
+defmodule HoodrideWeb.AdminPage do
+  @moduledoc """
+  The admin panel's pages, shared by its controllers (AdminController,
+  AdminPeopleController, …): the frame, the menu, the tabs, and the small
+  pieces every page uses. Pages are made on the server as plain HTML (no
+  LiveView: forms and links, Phoenix's forgery token on every form), every
+  text through Hoodride.I18n — all 50 languages — and every value escaped.
+
+  **The frame** (owner, 2026-12-11: one narrow column left a desktop's
+  width unused): a top bar — the title, Sign out of admin on the right —
+  then the content; a page's sections are cards in one grid: Google's
+  "feed" canonical layout (a grid "from a single, scrolling column to a
+  multi-column scrolling feed", developer.android.com/develop/ui/compose/
+  layouts/adaptive/canonical-layouts) in web.dev's CSS (repeat(auto-fit,
+  minmax(…, 1fr)) — "RAM"); cards per PatternFly's dashboard guidelines.
+  Plain CSS (admin.css), no framework.
+
+  **The menu** — Google's adaptive navigation: a bar at the bottom on a
+  phone, a rail at the side on a wider window
+  (developer.android.com/develop/ui/compose/layouts/adaptive/
+  build-adaptive-navigation). Four places — Google's navigation bar holds
+  three to five — each with its tabs: Home · People (People, Approvals) ·
+  Reports (Reports, Appeals) · Admins (Admins, Activity). A small badge
+  counts what waits for an admin.
+  """
+  import Plug.Conn
+  alias Hoodride.I18n
+  alias HoodrideWeb.StaticVersions
+
+  # {place, label, its tabs: [{path, label}]}
+  @places [
+    {"/admin", "Home", []},
+    {"/admin/people", "People", [{"/admin/people", "People"}, {"/admin/approvals", "Approvals"}]},
+    {"/admin/reports", "Reports", [{"/admin/reports", "Reports"}, {"/admin/appeals", "Appeals"}]},
+    {"/admin/admins", "Admins", [{"/admin/admins", "Admins"}, {"/admin/activity", "Activity"}]}
+  ]
+
+  @doc """
+  Sends a whole admin page: `body` under the bar; `actions` on its right.
+  `menu?`: the page has the menu (send_admin) — room kept for it (only
+  then: a sign-in page kept an empty strip where the rail would be, round 39).
+  Sent with the status already set (AdminAuth's busy 503), else 200.
+  """
+  # sobelow_skip ["XSS.SendResp"]
+  def send_page(conn, lang, body, actions \\ "", menu? \\ false) do
+    dir = if I18n.rtl?(lang), do: ~s( dir="rtl"), else: ""
+    title = e(I18n.t(lang, "Admin"))
+
+    html =
+      StaticVersions.stamp("""
+      <!doctype html>
+      <html lang="#{lang}"#{dir}>
+      <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="robots" content="noindex, nofollow">
+        <title>#{title} · #{e(Hoodride.Brand.isolate(Hoodride.Brand.name(), lang))}</title>
+        <link rel="icon" href="#{e(Hoodride.BrandFiles.favicon() || "/favicon.ico")}">
+        <link rel="stylesheet" href="/brand.css?c=#{String.trim_leading(Hoodride.Brand.accent(), "#")}">
+        <link rel="stylesheet" href="/admin.css">
+      </head>
+      <body>
+      <main class="admin#{if menu?, do: " admin-menu", else: ""}">
+      <header class="admin-bar"><h1>#{title}</h1>#{actions}</header>
+      #{body}
+      </main>
+      <script src="/turnstile.js"></script>
+      <script src="/admin.js"></script>
+      </body>
+      </html>
+      """)
+
+    conn
+    |> HoodrideWeb.Lang.vary()
+    |> put_resp_header("cache-control", "no-store")
+    |> put_resp_content_type("text/html")
+    |> send_resp(conn.status || 200, html)
+  end
+
+  @doc """
+  The database couldn't answer: a page that says `words.(lang)` (the
+  caller's own message, written out — the extractor reads it there), 503
+  with when to try again — 2 or 3 s at random, as every "busy"
+  (CurrentUser.retry_after/0) — never a crash page, never "signed out"
+  (AdminAuth.busy/1; a panel page the database can't build:
+  `unavailable/1` — rounds 41-43).
+  """
+  def busy_page(conn, words) when is_function(words, 1) do
+    lang = HoodrideWeb.Lang.pick(conn)
+    # (2 or 3 s, as every "busy" — never everyone on one beat: round 43)
+    wait = HoodrideWeb.CurrentUser.retry_after()
+
+    conn
+    |> Plug.Conn.put_resp_header("retry-after", wait)
+    |> Plug.Conn.put_status(503)
+    |> send_page(lang, warn(words.(lang)))
+    |> Plug.Conn.halt()
+  end
+
+  @doc "A panel page the database couldn't build just now (GET): said so, try again."
+  def unavailable(conn),
+    do:
+      busy_page(conn, fn lang ->
+        I18n.t(lang, "Couldn't load this page right now — try again in a moment.")
+      end)
+
+  @doc """
+  An open admin's page at `path` ("/admin/people"…): the menu (its place
+  marked), its place's tabs (this one marked), then `body`; Sign out of
+  admin in the bar.
+  """
+  def send_admin(conn, lang, path, body) do
+    send_page(
+      conn,
+      lang,
+      menu(lang, path) <> tabs(lang, path) <> body,
+      sign_out_button(lang),
+      true
+    )
+  end
+
+  # the place a page belongs to: its own, or the one whose tabs hold it
+  defp place_of(path) do
+    Enum.find_value(@places, "/admin", fn {place, _label, tabs} ->
+      if place == path or Enum.any?(tabs, &(elem(&1, 0) == path)), do: place
+    end)
+  end
+
+  @doc false
+  def menu(lang, path) do
+    here = place_of(path)
+    waiting = waiting()
+
+    links =
+      for {place, label, _tabs} <- @places do
+        current = if place == here, do: ~s( aria-current="page"), else: ""
+        badge = badge(Map.get(waiting, place, 0))
+        ~s(<a href="#{place}"#{current}>#{e(word(lang, label))}#{badge}</a>)
+      end
+
+    # (the menu asks again now and then — its badges, a list's bar:
+    # HoodrideWeb.AdminLists; as the Today card: Limits)
+    poll =
+      ~s( data-refresh-ms="#{Hoodride.Limits.admin_stats_refresh_ms()}" data-wait-ms="#{Hoodride.Limits.admin_stats_wait_ms()}" data-spread="#{Hoodride.Limits.admin_stats_spread()}")
+
+    ~s(<nav class="admin-nav" aria-label="#{e(I18n.t(lang, "Admin"))}"#{poll}>#{Enum.join(links)}</nav>\n)
+  end
+
+  defp tabs(lang, path) do
+    case Enum.find(@places, fn {place, _, _} -> place == place_of(path) end) do
+      {_, _, [_ | _] = tabs} ->
+        links =
+          for {tab, label} <- tabs do
+            current = if tab == path, do: ~s( aria-current="page"), else: ""
+            ~s(<a href="#{tab}"#{current}>#{e(word(lang, label))}</a>)
+          end
+
+        ~s(<nav class="admin-tabs" aria-label="#{e(I18n.t(lang, "Admin"))}">#{Enum.join(links)}</nav>\n)
+
+      _ ->
+        ""
+    end
+  end
+
+  # the menu's and tabs' words — each written out, so the catalog finds it
+  # (Hoodride.I18n.Extract reads only plain "text")
+  defp word(lang, "Home"), do: I18n.t(lang, "Home")
+  defp word(lang, "People"), do: I18n.t(lang, "People")
+  defp word(lang, "Approvals"), do: I18n.t(lang, "Approvals")
+  defp word(lang, "Reports"), do: I18n.t(lang, "Reports")
+  defp word(lang, "Appeals"), do: I18n.t(lang, "Appeals")
+  defp word(lang, "Admins"), do: I18n.t(lang, "Admins")
+  defp word(lang, "Activity"), do: I18n.t(lang, "Activity")
+
+  # what waits for an admin, by menu place (the badges): appeals and reports
+  # under Reports; approvals under People. Counted for each page — the
+  # database refusing: no badges this once; any other error is a bug and
+  # still raises (as Accounts.profile — round 41)
+  @doc "What waits for an admin, by menu place — the badges (HoodrideWeb.AdminLists)."
+  def badges, do: waiting()
+
+  defp waiting do
+    %{
+      "/admin/reports" => Hoodride.Moderation.waiting_count() + Hoodride.Reports.waiting_count(),
+      # (approvals off: nothing waits on an admin — round 17)
+      "/admin/people" =>
+        if(Hoodride.Approvals.mode() == "off", do: 0, else: Hoodride.Approvals.waiting_count())
+    }
+  rescue
+    e -> if Hoodride.Repo.down?(e), do: %{}, else: reraise(e, __STACKTRACE__)
+  end
+
+  defp badge(0), do: ""
+  defp badge(n), do: ~s( <span class="admin-badge">#{n}</span>)
+
+  @doc "Sign out of admin (the bar's action on an open admin's pages)."
+  def sign_out_button(lang) do
+    """
+    <form method="post" action="/admin/sign-out">
+      #{csrf()}
+      <button type="submit" class="admin-link">#{e(I18n.t(lang, "Sign out of admin"))}</button>
+    </form>
+    """
+  end
+
+  @doc "The form's forgery token (Phoenix's protect_from_forgery)."
+  def csrf,
+    do:
+      ~s(<input type="hidden" name="_csrf_token" value="#{e(Plug.CSRFProtection.get_csrf_token())}">)
+
+  @doc "A warning line."
+  def warn(text), do: ~s(<p class="admin-note" role="alert">#{e(text)}</p>)
+
+  @doc "A done line (\"Saved.\")."
+  def ok(text), do: ~s(<p class="admin-ok" role="status">#{e(text)}</p>)
+
+  @doc """
+  A photo (the app's own /avatars/…, shown to signed-in people), or the
+  name's first letter.
+  """
+  def avatar("/avatars/" <> _ = photo, _name),
+    do: ~s(<img class="admin-avatar" src="#{e(photo)}" alt="" width="40" height="40">)
+
+  def avatar(_photo, name) do
+    letter = (name || "") |> String.trim() |> String.first() |> Kernel.||("?") |> String.upcase()
+    ~s(<span class="admin-avatar" aria-hidden="true">#{e(letter)}</span>)
+  end
+
+  @doc """
+  A date as `<time>` (seconds, or a NaiveDateTime — UTC): the exact moment
+  in its datetime, written out by admin.js as the day where the reader is,
+  in their language (Intl.DateTimeFormat; MDN <time>). Without script, the
+  UTC day, labeled so. (It was the UTC day, unlabeled: an evening ban in
+  California read as the next day — owner, 2026-12-12.)
+  """
+  def date(%NaiveDateTime{} = t), do: date_tag(DateTime.from_naive!(t, "Etc/UTC"))
+
+  def date(seconds) when is_integer(seconds), do: date_tag(DateTime.from_unix!(seconds))
+
+  defp date_tag(%DateTime{} = t) do
+    t = DateTime.truncate(t, :second)
+
+    ~s(<time datetime="#{DateTime.to_iso8601(t)}">#{Date.to_iso8601(DateTime.to_date(t))} UTC</time>)
+  end
+
+  @doc "A text with `{name}` slots: the text escaped, each slot's HTML put in as given."
+  def fill(text, slots) do
+    Enum.reduce(slots, e(text), fn {k, html}, acc -> String.replace(acc, "{#{k}}", html) end)
+  end
+
+  @doc """
+  A person's (or the app's) name in a page: escaped, in <bdi> — its own
+  direction, never mixed with the page's (W3C inline bidi: a right-to-left
+  admin page showed "Bob!" as "!Bob"; round 65). Harmless left to right.
+  """
+  def name_html(name), do: "<bdi>" <> e(name) <> "</bdi>"
+
+  @doc "HTML-escaped text."
+  def e(nil), do: ""
+  def e(text), do: text |> to_string() |> Plug.HTML.html_escape() |> IO.iodata_to_binary()
+
+  @doc "A whole number from a form field, or nil (anything else: crafted)."
+  # (never past 64 bits — SQLite's integers: the driver refused a bigger one
+  # with an error read as "busy", "Couldn't save right now" for a crafted
+  # id; as AuthController.blocks does — round 48)
+  def int(v) when is_binary(v) do
+    case Integer.parse(v) do
+      {n, ""} when n > 0 and n < 9_223_372_036_854_775_807 -> n
+      _ -> nil
+    end
+  end
+
+  def int(_), do: nil
+end

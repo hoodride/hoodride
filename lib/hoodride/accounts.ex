@@ -63,10 +63,13 @@ defmodule Hoodride.Accounts do
 
   @doc """
   May this account go online? A car AND a way riders can pay (owner,
-  2026-12-02: as the car — "Payment I accept"). → `true`, `:no_car` (asked
+  2026-12-02: as the car — "Payment I accept"). → `true`, `:not_approved`
+  (approvals on and not approved: Hoodride.Approvals), `:no_car` (asked
   first), `:no_payment`, or `{:error, :unavailable}` (the database couldn't
-  answer). Neither can be removed once saved (a car needs all three fields;
-  payments 1 to 5), so a `true` stays true — the driver's connection keeps it.
+  answer). Neither car nor payments can be removed once saved (a car needs
+  all three fields; payments 1 to 5); a `true` can still end by a reject or
+  an approvals change — those disconnect the driver (Hoodride.Approvals), so
+  the `:ready` the connection keeps never outlives it.
   """
   def ready_to_drive?(user_id) do
     Application.get_env(:hoodride, :car_lookup, &ready_on_file/1).(user_id)
@@ -74,15 +77,20 @@ defmodule Hoodride.Accounts do
     e -> if Hoodride.Repo.down?(e), do: {:error, :unavailable}, else: reraise(e, __STACKTRACE__)
   end
 
+  # (and, with approvals on — Hoodride.Approvals — an admin's OK: read from
+  # the same row; `:not_approved` before the car is asked, so an applicant
+  # isn't sent to fill in a car first)
   defp ready_on_file(user_id) do
-    case Repo.one(from(u in User, where: u.id == ^user_id, select: {u.car_make, u.payments})) do
-      {make, _} when is_nil(make) -> :no_car
-      {_, p} when p in [nil, []] -> :no_payment
-      {_, _} -> true
-      # no such account (being deleted): no car
+    case Repo.get(User, user_id) do
       nil -> :no_car
+      u -> ready(u, Hoodride.Approvals.may_drive?(u))
     end
   end
+
+  defp ready(_u, false), do: :not_approved
+  defp ready(%User{car_make: nil}, true), do: :no_car
+  defp ready(%User{payments: p}, true) when p in [nil, []], do: :no_payment
+  defp ready(_u, true), do: true
 
   @doc """
   Save a driver's payment methods (Hoodride.Payments) → `{:ok, tags}`
@@ -307,7 +315,18 @@ defmodule Hoodride.Accounts do
   #   - the same person was created a moment ago by a parallel login (a
   #     double tap, two tabs) → that user IS the answer.
   defp create(attrs, id_source, tries \\ 3) do
-    case %User{id: id_source.()} |> User.oauth_changeset(attrs) |> Repo.insert() do
+    # (a sign-in banned before — its account since deleted: banned again,
+    # the reason with it — Hoodride.Moderation's hash of the sign-in)
+    banned =
+      case Hoodride.Moderation.ban_marker(attrs.provider, attrs.provider_id) do
+        {at, reason} -> %{banned_at: at, ban_reason: reason, banned_by: "returned"}
+        nil -> %{}
+      end
+
+    case %User{id: id_source.()}
+         |> struct(banned)
+         |> User.oauth_changeset(attrs)
+         |> Repo.insert() do
       {:ok, user} ->
         {:ok, user}
 

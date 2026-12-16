@@ -68,25 +68,48 @@ defmodule HoodrideWeb.Auth do
   every request needs. `{:ok, conn}`, or `:error` when the database couldn't.
   """
   def sign_in(conn, user) do
-    case SessionTokens.create(user.id, Plug.Conn.get_session(conn, :user_token)) do
-      {:ok, raw} ->
-        {:ok,
-         conn
-         |> Plug.Conn.configure_session(renew: true)
-         |> Plug.Conn.put_session(:user_id, user.id)
-         |> Plug.Conn.put_session(:user_token, raw)
-         |> Plug.Conn.put_session(:name, user.name)
-         |> Plug.Conn.put_session(:photo, user.photo)
-         |> Plug.Conn.put_session(:provider, user.provider)
-         # the Terms version this account agreed to (Hoodride.Terms): the
-         # token check reads it here, not from the database
-         |> Plug.Conn.put_session(:terms_version, Map.get(user, :terms_version))
-         |> Plug.Conn.delete_session(:signed_in_at)}
-
-      {:error, _} ->
-        :error
+    with {:ok, raw} <- SessionTokens.create(user.id, Plug.Conn.get_session(conn, :user_token)),
+         # banned (Hoodride.Moderation — admin batch 2): this session reaches
+         # only its banned screen (HoodrideWeb.BannedGate); read from the
+         # account AFTER its token is made: a ban landing between the
+         # sign-in's first read and the token (its sign-out found no token
+         # yet) is seen here — a ban after this deletes the token (review
+         # round 1). The database couldn't say: not signed in (round 2)
+         {:ok, banned?} <- banned_now?(user) do
+      {:ok,
+       conn
+       |> Plug.Conn.configure_session(renew: true)
+       |> Plug.Conn.put_session(:user_id, user.id)
+       |> Plug.Conn.put_session(:user_token, raw)
+       |> Plug.Conn.put_session(:name, user.name)
+       |> Plug.Conn.put_session(:photo, user.photo)
+       |> Plug.Conn.put_session(:provider, user.provider)
+       # the Terms version this account agreed to (Hoodride.Terms): the
+       # token check reads it here, not from the database
+       |> Plug.Conn.put_session(:terms_version, Map.get(user, :terms_version))
+       |> banned_mark(banned?)
+       # approvals (Hoodride.Approvals): a note from another account signed
+       # in on this browser before never carries over — checked again for
+       # this one (review round 2)
+       |> Plug.Conn.delete_session(:approval_ok)
+       |> Plug.Conn.delete_session(:approval_pending)
+       |> Plug.Conn.delete_session(:signed_in_at)}
+    else
+      _ -> :error
     end
   end
+
+  defp banned_now?(user) do
+    case Hoodride.Accounts.get_user(user.id) do
+      nil -> {:ok, Hoodride.Moderation.banned?(user)}
+      now -> {:ok, Hoodride.Moderation.banned?(now)}
+    end
+  rescue
+    e -> if Hoodride.Repo.down?(e), do: :error, else: reraise(e, __STACKTRACE__)
+  end
+
+  defp banned_mark(conn, true), do: Plug.Conn.put_session(conn, :banned, true)
+  defp banned_mark(conn, false), do: Plug.Conn.delete_session(conn, :banned)
 
   @doc """
   The app is in use: a week-old token is replaced (Hoodride.SessionTokens.
@@ -114,14 +137,23 @@ defmodule HoodrideWeb.Auth do
   and photo the socket needs, so a connect reads no database (signed, not
   encrypted: only what the holder already knows about themselves).
   """
-  def socket_token(%{id: id, name: name, photo: photo, token: %{hash: hash}}),
+  def socket_token(user, kind \\ :approved)
+
+  def socket_token(%{id: id, name: name, photo: photo, token: %{hash: hash}}, kind),
     do:
       Phoenix.Token.sign(HoodrideWeb.Endpoint, @token_salt, %{
         u: id,
         t: hash,
         iat: System.system_time(:millisecond),
         n: name,
-        p: photo
+        p: photo,
+        # the approvals check's generation it was given under
+        # (Hoodride.Approvals.epoch/0), and `r`: given only for a ride in
+        # progress (not approved, approvals "Everyone") — see token_user/1
+        a: Hoodride.Approvals.epoch(),
+        r: kind == :ride,
+        # (an admin as an admin: checked again at connect — round 3)
+        ad: kind == :admin
       })
 
   @doc """
@@ -129,26 +161,17 @@ defmodule HoodrideWeb.Auth do
   nil: forged, older than a day, or its session token gone (signed out,
   account deleted, expired). Tokens from before (no session token named)
   are refused — the app fetches a new one, and a browser no longer signed in
-  goes to the sign-in screen.
+  goes to the sign-in screen. `:stale`: approvals "Everyone" on and the
+  pass given before the last change of the approvals check, or a ride's
+  pass (not approved) after the ride — the app
+  fetches a new one, where approval is checked (review round 1: someone
+  not approved, told to reconnect when Everyone was turned on, came back
+  on the day-long pass they held).
   """
   def token_user(token) when is_binary(token) do
     case Phoenix.Token.verify(HoodrideWeb.Endpoint, @token_salt, token, max_age: @token_max_s) do
-      {:ok, %{u: id, t: hash, n: name, p: photo}} when is_integer(id) and is_binary(hash) ->
-        # a connect naming a renewal's new token: its reply arrived — an app
-        # kept open on its socket makes no other request (review, 2026-11-12)
-        case SessionTokens.lookup_hash_as(hash, id) do
-          {:ok, _} ->
-            SessionTokens.used(hash)
-            %{id: id, name: name, photo: photo, token_hash: hash}
-
-          # (the database couldn't say: refused for now — the app tries
-          # again, never shown the sign-in screen)
-          :unavailable ->
-            :unavailable
-
-          _ ->
-            nil
-        end
+      {:ok, %{u: id, t: hash, n: _, p: _} = pass} when is_integer(id) and is_binary(hash) ->
+        if stale_pass?(pass), do: :stale, else: pass_user(pass)
 
       _ ->
         nil
@@ -156,6 +179,42 @@ defmodule HoodrideWeb.Auth do
   end
 
   def token_user(_), do: nil
+
+  defp stale_pass?(pass),
+    do:
+      Hoodride.Approvals.mode() == "everyone" and
+        (Map.get(pass, :a) != Hoodride.Approvals.epoch() or
+           (Map.get(pass, :r) == true and Hoodride.Rides.ride_id_of_user(pass.u) == nil) or
+           (Map.get(pass, :ad) == true and not still_admin?(pass.u)))
+
+  # (the database not answering: not now — the pass refused, never a
+  # crash: round 4)
+  defp still_admin?(user_id) do
+    case Hoodride.Accounts.get_user(user_id) do
+      %{provider: p, provider_id: id} -> Hoodride.Admin.admin?("#{p}:#{id}")
+      _ -> false
+    end
+  rescue
+    e -> if Hoodride.Repo.down?(e), do: false, else: reraise(e, __STACKTRACE__)
+  end
+
+  defp pass_user(%{u: id, t: hash, n: name, p: photo}) do
+    # a connect naming a renewal's new token: its reply arrived — an app
+    # kept open on its socket makes no other request (review, 2026-11-12)
+    case SessionTokens.lookup_hash_as(hash, id) do
+      {:ok, _} ->
+        SessionTokens.used(hash)
+        %{id: id, name: name, photo: photo, token_hash: hash}
+
+      # (the database couldn't say: refused for now — the app tries
+      # again, never shown the sign-in screen)
+      :unavailable ->
+        :unavailable
+
+      _ ->
+        nil
+    end
+  end
 
   @doc """
   Is the session token (`hash`) still a valid sign-in of `user_id`? `:in`,

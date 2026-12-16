@@ -29,6 +29,18 @@ msgstr "Sprejemanje prevoza: {name}…"
 msgid "Accepting…"
 msgstr "Sprejemanje …"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Accounts"
+msgstr "Računi"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Accounts that would need approval now: {n}"
+msgstr "Računi, ki bi zdaj potrebovali odobritev: {n}"
+
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex
+msgid "Activity"
+msgstr "Dejavnost"
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Add"
 msgstr "Dodaj"
@@ -69,13 +81,37 @@ msgstr "Naslov (neobvezno)"
 msgid "Address: too long — at most {n}"
 msgstr "Naslov: predolg — največ {n}"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/admin_page.ex
 msgid "Admin"
 msgstr "Skrbništvo"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Admin since {date}"
+msgstr "Skrbnik od {date}"
+
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex
+msgid "Admins"
+msgstr "Skrbniki"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Admins can't be banned — remove them as admin first."
+msgstr "Skrbnika ni mogoče suspendirati — najprej ga odstranite izmed skrbnikov."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Allow reports again"
+msgstr "Znova dovoli prijave"
 
 #: priv/static/app.js
 msgid "Already added"
 msgstr "Že dodano"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Already banned — their ban stays as it is."
+msgstr "Že suspendiran — suspenzija ostane, kakršna je."
+
+#: priv/static/app.js
+msgid "Also block {name}"
+msgstr "Blokiraj tudi {name}"
 
 #: priv/static/index.html
 msgid "Amount (optional)"
@@ -94,12 +130,80 @@ msgid "Amounts in ride requests and Trips are shown in it."
 msgstr "V njej so prikazani zneski v prošnjah za prevoz in v Vožnjah."
 
 #: priv/static/app.js
+msgid "An admin sees your name and photo, and approves or turns it down."
+msgstr "Skrbnik vidi vaše ime in fotografijo ter odobri ali zavrne."
+
+#: priv/static/app.js
+msgid "An admin will look at your account. This screen updates by itself."
+msgstr "Skrbnik bo pregledal vaš račun. Ta zaslon se osveži sam."
+
+#: priv/static/index.html
+msgid "Appeal"
+msgstr "Vloži pritožbo"
+
+#: priv/static/app.js
+msgid "Appeal sent — waiting for review."
+msgstr "Pritožba poslana — čaka na pregled."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Appeal: ban kept"
+msgstr "Pritožba: suspenz ostaja"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Appeal: ban lifted"
+msgstr "Pritožba: suspenz preklican"
+
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Appeals"
+msgstr "Pritožbe"
+
+#: priv/static/index.html
+msgid "Apply to be a driver"
+msgstr "Zaprosi za vlogo voznika"
+
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Approvals"
+msgstr "Odobritve"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Approvals are off — turn them on at Home."
+msgstr "Odobritve so izklopljene — vklopite jih na Začetni strani."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Approvals set"
+msgstr "Odobritve spremenjene"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Approve"
+msgstr "Odobri"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Approved"
+msgstr "Odobreno"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Approved."
+msgstr "Odobreno."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Apps keep old previews for a while: Facebook for days, X up to a week. Links shared before a change keep the old one."
+msgstr "Aplikacije nekaj časa hranijo stare predoglede: Facebook več dni, X do enega tedna. Povezave, deljene pred spremembo, obdržijo starega."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Ask Facebook to look again"
+msgstr "Prosi Facebook, naj ponovno prebere"
+
+#: priv/static/app.js
 msgid "Ask {name} for a ride"
 msgstr "Prosi {name} za prevoz"
 
 #: priv/static/app.js
 msgid "Asked the first time you navigate"
 msgstr "Vprašali te bomo ob prvi navigaciji"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Asked {date}"
+msgstr "Zaprosil {date}"
 
 #: priv/static/app.js
 msgid "At least {min} characters"
@@ -109,9 +213,41 @@ msgstr "Vsaj {min} znaki"
 msgid "Back"
 msgstr "Nazaj"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Back to the default"
+msgstr "Ponastavi na privzeto"
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Back to the request"
 msgstr "Nazaj na prošnjo"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Ban"
+msgstr "Suspendiraj"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Ban kept."
+msgstr "Suspenz ostaja."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Ban lifted"
+msgstr "Suspenz preklican"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Ban lifted."
+msgstr "Suspenz preklican."
+
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Banned"
+msgstr "Suspendiran"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Banned {date}"
+msgstr "Suspendiran {date}"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Banned."
+msgstr "Suspendiran."
 
 #: priv/static/index.html
 msgid "Before you start"
@@ -178,16 +314,20 @@ msgid "By continuing, you agree to our {terms} and {privacy}."
 msgstr "Z nadaljevanjem se strinjaš z dokumentoma {terms} in {privacy}."
 
 #: priv/static/app.js
-msgid "Can't reach Hood Ride — retrying…"
-msgstr "Povezava s Hood Ride ni mogoča – poskušamo znova …"
+msgid "Can't reach {brand} — retrying…"
+msgstr "Povezava s {brand} ni mogoča – poskušamo znova …"
 
 #: priv/static/app.js
-msgid "Can't reach Hood Ride — try again"
-msgstr "Povezava s Hood Ride ni mogoča – poskusi znova"
+msgid "Can't reach {brand} — try again"
+msgstr "Povezava s {brand} ni mogoča – poskusi znova"
 
 #: priv/static/app.js
 msgid "Can't remove it on this phone"
 msgstr "Iz tega telefona tega ni mogoče odstraniti"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Can't report"
+msgstr "Ne more prijavljati"
 
 #: priv/static/app.js
 msgid "Can't save changes on this phone"
@@ -285,13 +425,25 @@ msgstr "Zapri"
 msgid "Close settings"
 msgstr "Zapri nastavitve"
 
-#: priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/index.html
 msgid "Color"
 msgstr "Barva"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Community links"
+msgstr "Povezave skupnosti"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Confirm it's you with Google to open the admin panel."
 msgstr "Z računom Google potrdi, da si to ti, da odpreš skrbniško ploščo."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Confirm it's you with Google, then tap Remove again."
+msgstr "Z računom Google potrdi, da si to ti, nato še enkrat tapni Odstrani."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Confirmed — tap Remove again."
+msgstr "Potrjeno — še enkrat tapnite Odstrani."
 
 #: priv/static/index.html
 msgid "Connecting…"
@@ -301,11 +453,15 @@ msgstr "Povezovanje …"
 msgid "Connection problem — retrying"
 msgstr "Težava s povezavo – poskušamo znova"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Contact email"
+msgstr "E-pošta za stik"
+
 #: priv/static/index.html
 msgid "Continue with Facebook"
 msgstr "Nadaljuj s Facebookom"
 
-#: priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/index.html
 msgid "Continue with Google"
 msgstr "Nadaljuj z računom Google"
 
@@ -353,10 +509,6 @@ msgstr "Računa ni bilo mogoče izbrisati. Odjavljen(a) si – znova se prijavi,
 msgid "Couldn't end the chat — try again"
 msgstr "Klepeta ni bilo mogoče končati – poskusi znova"
 
-#: lib/hoodride_web/controllers/page_controller.ex
-msgid "Couldn't load Hood Ride — check your connection"
-msgstr "Hood Ride se ni naložil – preveri povezavo"
-
 #: priv/static/app.js
 msgid "Couldn't load messages — try again"
 msgstr "Sporočil ni bilo mogoče naložiti. Poskusi znova."
@@ -365,21 +517,29 @@ msgstr "Sporočil ni bilo mogoče naložiti. Poskusi znova."
 msgid "Couldn't load older chats — tap to try again"
 msgstr "Starejših klepetov ni bilo mogoče naložiti – tapni za ponoven poskus"
 
+#: lib/hoodride_web/admin_page.ex
+msgid "Couldn't load this page right now — try again in a moment."
+msgstr "Te strani trenutno ni bilo mogoče naložiti – poskusi čez trenutek."
+
+#: lib/hoodride_web/controllers/page_controller.ex
+msgid "Couldn't load {brand} — check your connection"
+msgstr "{brand} se ni naložil – preveri povezavo"
+
 #: priv/static/app.js
 msgid "Couldn't load — tap to try again"
 msgstr "Nalaganje ni uspelo – tapni za ponoven poskus"
 
 #: priv/static/app.js
-msgid "Couldn't reach Hood Ride — check your connection and try again."
-msgstr "Povezava s Hood Ride ni uspela – preveri povezavo in poskusi znova."
-
-#: priv/static/app.js
-msgid "Couldn't reach Hood Ride — try again"
-msgstr "Povezava s Hood Ride ni uspela – poskusi znova"
-
-#: priv/static/app.js
 msgid "Couldn't reach the server — try again"
 msgstr "Povezava s strežnikom ni uspela – poskusi znova"
+
+#: priv/static/app.js
+msgid "Couldn't reach {brand} — check your connection and try again."
+msgstr "Povezava s {brand} ni uspela – preveri povezavo in poskusi znova."
+
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
+msgid "Couldn't reach {brand} — try again"
+msgstr "Povezava s {brand} ni uspela – poskusi znova"
 
 #: priv/static/googlerefresh.js
 msgid "Couldn't refresh automatically — tap your profile picture at the top left, then Change, then Refresh from Google"
@@ -393,17 +553,21 @@ msgstr "Osvežitev trenutno ni uspela – poskusi pozneje"
 msgid "Couldn't save it on this phone"
 msgstr "V tem telefonu je ni bilo mogoče shraniti"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/app.js
 msgid "Couldn't save right now — try again in a moment."
 msgstr "Shranjevanje trenutno ni uspelo – poskusi čez trenutek."
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't save that — try again"
 msgstr "Shranjevanje ni uspelo – poskusi znova"
 
 #: priv/static/app.js
 msgid "Couldn't send the request"
 msgstr "Prošnje ni bilo mogoče poslati"
+
+#: priv/static/app.js
+msgid "Couldn't send — try again"
+msgstr "Pošiljanje ni uspelo — poskusite znova"
 
 #: priv/static/app.js
 msgid "Couldn't sign in — try again"
@@ -416,6 +580,14 @@ msgstr "Odjava ni uspela – poskusi znova"
 #: priv/static/app.js
 msgid "Couldn't unblock — try again"
 msgstr "Odblokiranje ni uspelo – poskusi znova"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Couldn't use that picture — try another."
+msgstr "Te slike ni mogoče uporabiti — poskusite z drugo."
+
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Couldn't use that text — check it and save again."
+msgstr "Tega besedila ni mogoče uporabiti — preverite ga in znova shranite."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Currency"
@@ -454,6 +626,22 @@ msgstr "Cilj"
 msgid "Destination: too long — at most {n}"
 msgstr "Cilj: predolg — največ {n}"
 
+#: priv/static/index.html
+msgid "Details (optional)"
+msgstr "Podrobnosti (neobvezno)"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Dismiss"
+msgstr "Zavrzi"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Dismissed."
+msgstr "Zavrženo."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Don't name who reported them."
+msgstr "Ne navajajte, kdo je to prijavil."
+
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Download"
 msgstr "Prenesi"
@@ -473,6 +661,18 @@ msgstr "Voznik"
 #: priv/static/app.js
 msgid "Driver can't take this one — try another"
 msgstr "Voznik te vožnje ne more prevzeti – poskusi drugega"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Drivers online now"
+msgstr "Vozniki trenutno na spletu"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Drivers only"
+msgstr "Samo vozniki"
+
+#: priv/static/app.js
+msgid "Driving needs an admin's approval"
+msgstr "Vožnja zahteva odobritev skrbnika"
 
 #: priv/static/app.js
 msgid "Edit"
@@ -497,6 +697,14 @@ msgstr "Najprej končaj prevoz."
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Error log"
 msgstr "Dnevnik napak"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Everyone"
+msgstr "Vsi"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
+msgid "Fake profile"
+msgstr "Lažen profil"
 
 #: priv/static/app.js
 msgid "Finish your current ride first"
@@ -527,8 +735,8 @@ msgid "Give this driver a minute before asking again"
 msgstr "Daj temu vozniku minuto, preden ga znova prosiš"
 
 #: priv/static/notfound.html
-msgid "Go to Hood Ride"
-msgstr "Pojdi na Hood Ride"
+msgid "Go to {brand}"
+msgstr "Pojdi na {brand}"
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -568,25 +776,13 @@ msgctxt "car color, describing a car"
 msgid "Green"
 msgstr "zeleni"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
+msgid "Harassment"
+msgstr "Nadlegovanje"
+
+#: lib/hoodride_web/admin_page.ex, priv/static/app.js
 msgid "Home"
 msgstr "Dom"
-
-#: priv/static/app.js
-msgid "Hood Ride is busy — trying again…"
-msgstr "Hood Ride je preobremenjen – poskušamo znova …"
-
-#: priv/static/index.html
-msgid "Hood Ride on Discord"
-msgstr "Hood Ride na Discordu"
-
-#: priv/static/app.js
-msgid "Hood Ride was opened on another device"
-msgstr "Hood Ride je odprt v drugi napravi"
-
-#: priv/static/index.html
-msgid "Hood Ride works on your phone"
-msgstr "Hood Ride deluje na telefonu"
 
 #: priv/static/app.js
 msgid "How riders can pay"
@@ -600,13 +796,25 @@ msgstr "Strinjam se"
 msgid "I'm here"
 msgstr "Tukaj sem"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "In a ride now — banning ends it."
+msgstr "Zdaj na prevozu — suspenz bo končal prevoz."
+
 #: priv/static/app.js
 msgid "In the demo: on this page only"
 msgstr "V predstavitvi: samo na tej strani"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Joined {date}"
+msgstr "Pridružen {date}"
+
 #: priv/static/app.js
 msgid "Just the name — share links, handles and numbers in chat"
 msgstr "Samo ime – povezave, uporabniška imena in številke delite v klepetu"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Keep ban"
+msgstr "Ohrani suspenz"
 
 #: priv/static/app.js, priv/static/index.html
 msgid "Kept on this phone until you sign out"
@@ -624,6 +832,22 @@ msgstr "Pralnica na 3. ulici"
 msgid "Leave demo"
 msgstr "Zapusti predstavitev"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Legal pages"
+msgstr "Pravne strani"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Lift ban"
+msgstr "Prekliči suspenz"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Link preview line"
+msgstr "Besedilo predogleda povezave"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Link preview picture (cut to {w} × {h})"
+msgstr "Slika predogleda povezave (obrezana na {w} × {h})"
+
 #: priv/static/app.js
 msgid "Loading older chats…"
 msgstr "Nalaganje starejših klepetov…"
@@ -631,6 +855,18 @@ msgstr "Nalaganje starejših klepetov…"
 #: priv/static/app.js
 msgid "Loading…"
 msgstr "Nalaganje…"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Logo (a square picture works best)"
+msgstr "Logotip (najbolje kvadratna slika)"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Look"
+msgstr "Videz"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Made admin"
+msgstr "Dodan med skrbnike"
 
 #: priv/static/index.html
 msgid "Make"
@@ -696,7 +932,7 @@ msgstr "Model"
 msgid "My phone number"
 msgstr "Moja telefonska številka"
 
-#: priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/index.html
 msgid "Name"
 msgstr "Ime"
 
@@ -728,9 +964,25 @@ msgstr "Nikoli ni prikazana na tvoji kartici. Shranjena v tem telefonu, dokler s
 msgid "New messages"
 msgstr "Nova sporočila"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "No account"
+msgstr "Brez računa"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "No appeals waiting."
+msgstr "Ni pritožb, ki čakajo."
+
 #: priv/static/index.html
 msgid "No languages found"
 msgstr "Ni najdenih jezikov"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "No one by that name."
+msgstr "Nihče s tem imenom."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "No one is waiting."
+msgstr "Nihče ne čaka."
 
 #: priv/static/app.js
 msgid "No phone number"
@@ -739,6 +991,10 @@ msgstr "Ni telefonske številke"
 #: priv/static/app.js
 msgid "No places yet"
 msgstr "Še ni krajev"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "No reports waiting."
+msgstr "Ni prijav, ki čakajo."
 
 #: priv/static/app.js
 msgid "No ride requests waiting"
@@ -753,12 +1009,28 @@ msgid "None yet"
 msgstr "Še nobene"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Not a color — pick one."
+msgstr "To ni barva — izberite eno."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Not a currency code — pick one from the list."
 msgstr "To ni koda valute — izberi eno s seznama."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Not a name we can use — at most {n} characters, without < > & ` { }, quote marks or backslashes."
+msgstr "Tega imena ni mogoče uporabiti — največ {n} znakov, brez < > & ` { }, narekovajev ali levih poševnic."
 
 #: priv/static/app.js
 msgid "Not added"
 msgstr "Ni dodana"
+
+#: priv/static/app.js
+msgid "Not approved"
+msgstr "Ni odobreno"
+
+#: priv/static/app.js
+msgid "Not approved to drive"
+msgstr "Ni odobreno za vožnjo"
 
 #: priv/static/app.js
 msgid "Not available"
@@ -771,6 +1043,18 @@ msgstr "Opomba (neobvezno)"
 #: priv/static/app.js
 msgid "Note: too long — at most {n}"
 msgstr "Opomba: predolga — največ {n}"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Nothing yet."
+msgstr "Še nič."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Off — no approval needed"
+msgstr "Izklopljeno — odobritev ni potrebna"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "One of these isn't right — check it and save again."
+msgstr "Nekaj od tega ni pravilno — preverite in znova shranite."
 
 #: priv/static/index.html
 msgid "Open directions in"
@@ -804,12 +1088,20 @@ msgid "Page not found"
 msgstr "Strani ni mogoče najti"
 
 #: priv/static/notfound.html
-msgid "Page not found — Hood Ride"
-msgstr "Strani ni mogoče najti — Hood Ride"
+msgid "Page not found — {brand}"
+msgstr "Strani ni mogoče najti — {brand}"
 
 #: priv/static/app.js, priv/static/index.html
 msgid "Payment I accept"
 msgstr "Plačila, ki jih sprejemam"
+
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "People"
+msgstr "Ljudje"
+
+#: priv/static/app.js
+msgid "Pick a reason"
+msgstr "Izberite razlog"
 
 #: priv/static/app.js
 msgid "Picking up {name} · tap 🧭 to navigate"
@@ -849,9 +1141,21 @@ msgctxt "car color, describing a car"
 msgid "Purple"
 msgstr "vijolični"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
+msgid "Reason"
+msgstr "Razlog"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reason (optional) — they'll see it"
+msgstr "Razlog (neobvezno) — oseba ga bo videla"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reason — they'll see it"
+msgstr "Razlog — oseba ga bo videla"
+
 #: priv/static/app.js
-msgid "Reconnecting to Hood Ride…"
-msgstr "Vnovično povezovanje s Hood Ride …"
+msgid "Reconnecting to {brand}…"
+msgstr "Vnovično povezovanje s {brand} …"
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -863,13 +1167,33 @@ msgctxt "car color, describing a car"
 msgid "Red"
 msgstr "rdeči"
 
+#: lib/hoodride_web/admin_lists.ex, lib/hoodride_web/controllers/admin_controller.ex
+msgid "Refresh"
+msgstr "Osveži"
+
 #: priv/static/index.html
 msgid "Refresh from Google"
 msgstr "Osveži iz računa Google"
 
-#: priv/static/index.html
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reject"
+msgstr "Zavrni"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Rejected"
+msgstr "Zavrnjeno"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Rejected."
+msgstr "Zavrnjeno."
+
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/index.html
 msgid "Remove"
 msgstr "Odstrani"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Remove as admin"
+msgstr "Odstrani izmed skrbnikov"
 
 #: priv/static/index.html
 msgid "Remove my number"
@@ -879,9 +1203,65 @@ msgstr "Odstrani mojo številko"
 msgid "Remove the pin"
 msgstr "Odstrani žebljiček"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Removed as admin"
+msgstr "Odstranjen izmed skrbnikov"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Removed."
+msgstr "Odstranjeno."
+
 #: priv/static/index.html
 msgid "Removing it later stops it being sent on new rides; people you've already ridden with keep it."
 msgstr "Če jo pozneje odstraniš, se pri novih prevozih ne bo več pošiljala; tisti, s katerimi si se že peljal(a), jo obdržijo."
+
+#: priv/static/index.html
+msgid "Report"
+msgstr "Prijavi"
+
+#: priv/static/app.js
+msgid "Report sent."
+msgstr "Prijava poslana."
+
+#: priv/static/app.js
+msgid "Report {name}"
+msgstr "Prijavi {name}"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reported by {count} person"
+msgid_plural "Reported by {count} people"
+msgstr[0] "Prijavila {count} oseba"
+msgstr[1] "Prijavili {count} osebi"
+msgstr[2] "Prijavile {count} osebe"
+msgstr[3] "Prijavilo {count} oseb"
+
+#: priv/static/app.js
+msgid "Reporting is turned off for your account"
+msgstr "Prijavljanje je za tvoj račun izklopljeno"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Reporting turned back on"
+msgstr "Prijavljanje znova vklopljeno"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reporting turned back on."
+msgstr "Prijavljanje znova vklopljeno."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Reporting turned off"
+msgstr "Prijavljanje izklopljeno"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reporting turned off."
+msgstr "Prijavljanje izklopljeno."
+
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reports"
+msgstr "Prijave"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Reports dismissed"
+msgstr "Prijave zavržene"
 
 #: priv/static/app.js
 msgid "Request cancelled"
@@ -923,6 +1303,10 @@ msgstr "Prevoz je končan"
 msgid "Ride requests"
 msgstr "Prošnje za prevoz"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Ride requests waiting"
+msgstr "Prošnje za prevoz, ki čakajo"
+
 #: priv/static/app.js
 msgid "Ride with {name}"
 msgstr "Prevoz: {name}"
@@ -955,9 +1339,25 @@ msgstr "Potniki, ki v tvojem avtu kaj pozabijo, te bodo lahko poklicali. Pošlje
 msgid "Rides from your neighborhood"
 msgstr "Prevozi s sosedi"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Rides in the last 7 days"
+msgstr "Prevozi v zadnjih 7 dneh"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Rides today"
+msgstr "Prevozi danes"
+
 #: priv/static/app.js
 msgid "Riverside Mall"
 msgstr "Nakupovalni center ob reki"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Roughly how a shared link looks"
+msgstr "Približno tako je videti deljena povezava"
+
+#: lib/hoodride/legal.ex
+msgid "Run by: {operator} ({country})."
+msgstr "Upravlja: {operator} ({country})."
 
 #: priv/static/sendfilter.js
 msgid "Safari Websites (or your browser's name, if you don't use Safari)"
@@ -983,13 +1383,21 @@ msgstr "Shranjeni kraji"
 msgid "Saved."
 msgstr "Shranjeno."
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
+msgid "Scam or spam"
+msgstr "Prevara ali neželena pošta"
+
 #: priv/static/index.html
 msgid "Scan this with your phone's camera to open it."
 msgstr "To skeniraj s kamero telefona, da ga odpreš."
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Search"
 msgstr "Iskanje"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Search by name"
+msgstr "Išči po imenu"
 
 #: priv/static/index.html
 msgid "Search languages"
@@ -1000,8 +1408,20 @@ msgid "Send"
 msgstr "Pošlji"
 
 #: priv/static/index.html
+msgid "Send appeal"
+msgstr "Pošlji pritožbo"
+
+#: priv/static/index.html
+msgid "Send report"
+msgstr "Pošlji prijavo"
+
+#: priv/static/index.html
 msgid "Send request"
 msgstr "Pošlji prošnjo"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Server"
+msgstr "Strežnik"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Server dashboard"
@@ -1010,6 +1430,10 @@ msgstr "Nadzorna plošča strežnika"
 #: priv/static/app.js
 msgid "Set where to pick you up — tap 📍 and pick it on the map"
 msgstr "Določi, kje te poberejo — tapni 📍 in izberi na zemljevidu"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Setting changed"
+msgstr "Nastavitev spremenjena"
 
 #: priv/static/index.html
 msgid "Settings"
@@ -1047,7 +1471,7 @@ msgstr "Prijavi se z računom Google, da postaneš skrbnik te namestitve."
 msgid "Sign out"
 msgstr "Odjava"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/admin_page.ex
 msgid "Sign out of admin"
 msgstr "Odjava iz skrbništva"
 
@@ -1059,7 +1483,7 @@ msgstr "Se odjaviš v vseh tvojih napravah?"
 msgid "Sign-in didn't work — try again."
 msgstr "Prijava ni uspela — poskusi znova."
 
-#: lib/hoodride_web/controllers/auth_controller.ex
+#: lib/hoodride_web/admin_auth.ex, lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/auth_controller.ex
 msgid "Sign-in is busy right now — try again in a moment."
 msgstr "Prijava je trenutno preobremenjena – poskusi znova čez trenutek."
 
@@ -1081,6 +1505,10 @@ msgstr "srebrni"
 msgid "Skip"
 msgstr "Preskoči"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
+msgid "Something else"
+msgstr "Nekaj drugega"
+
 #: priv/static/index.html
 msgid "Source code on GitHub"
 msgstr "Izvorna koda na GitHubu"
@@ -1088,6 +1516,10 @@ msgstr "Izvorna koda na GitHubu"
 #: priv/static/app.js
 msgid "Still finding where you are — try again in a moment, or tap 📍 and pick it on the map"
 msgstr "Še iščemo, kje si — poskusi znova čez trenutek ali tapni 📍 in izberi na zemljevidu"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Stop their reports"
+msgstr "Ustavi njegove prijave"
 
 #: priv/static/app.js
 msgid "Tap again to end"
@@ -1098,8 +1530,16 @@ msgid "Tap to remove"
 msgstr "Tapni za odstranitev"
 
 #: priv/static/index.html
+msgid "Tell us why this decision should be reviewed"
+msgstr "Povejte nam, zakaj bi bilo treba to odločitev znova pregledati"
+
+#: priv/static/index.html
 msgid "Terms"
 msgstr "Pogoji"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "That account is gone."
+msgstr "Ta račun ne obstaja več."
 
 #: priv/static/app.js
 msgid "That doesn't look like a phone number"
@@ -1108,6 +1548,14 @@ msgstr "To ni videti kot telefonska številka"
 #: priv/static/app.js
 msgid "That driver isn't around anymore"
 msgstr "Tega voznika ni več v bližini"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "That line is too long."
+msgstr "To besedilo je predolgo."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "That reason is too long."
+msgstr "Ta razlog je predolg."
 
 #: priv/static/app.js
 msgid "That rider isn't looking anymore"
@@ -1130,6 +1578,30 @@ msgid "The driver sees this before accepting. Put addresses in Pickup and Destin
 msgstr "Voznik to vidi pred sprejetjem. Naslove napiši v Prevzem in Cilj."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
+msgid "The last admin can't be removed."
+msgstr "Zadnjega skrbnika ni mogoče odstraniti."
+
+#: lib/hoodride/legal.ex
+msgid "The servers are in: {country}."
+msgstr "Strežniki so v: {country}."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Their appeal"
+msgstr "Njegova pritožba"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Their country"
+msgstr "Država upravljavca"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "These pages are a template. You're responsible for them — check them with a lawyer where you are."
+msgstr "Te strani so predloga. Zanje ste odgovorni sami — naj jih pregleda odvetnik v vaši državi."
+
+#: priv/static/index.html
+msgid "This account can't use {brand}"
+msgstr "Ta račun ne more uporabljati {brand}"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "This account isn't the admin."
 msgstr "Ta račun ni skrbnik."
 
@@ -1145,9 +1617,25 @@ msgstr "Ta brskalnik ne more prikazati zemljevida – v njegovih nastavitvah vkl
 msgid "This can't be undone. Your account is removed, you're taken off the map, your conversations are closed, and you're signed out on every device. Signing in again later starts a new account."
 msgstr "Tega ni mogoče razveljaviti. Račun se izbriše, izgineš z zemljevida, pogovori se zaprejo in odjaviš se v vseh napravah. Če se pozneje znova prijaviš, se ustvari nov račun."
 
+#: lib/hoodride_web/admin_lists.ex
+msgid "This list has changed."
+msgstr "Ta seznam se je spremenil."
+
 #: priv/static/notfound.html
 msgid "This page doesn't exist."
 msgstr "Ta stran ne obstaja."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "To add an admin, run hoodride-admin-link on the server."
+msgstr "Za dodajanje skrbnika na strežniku zaženite hoodride-admin-link."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Today (UTC)"
+msgstr "Danes (UTC)"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Too dark to read on the app — pick a lighter color."
+msgstr "Pretemno za branje v aplikaciji — izberite svetlejšo barvo."
 
 #: priv/static/app.js, priv/static/chatlist.js
 msgid "Too long — shorten your message to send"
@@ -1201,6 +1689,10 @@ msgstr "Odblokiraj"
 msgid "Unblock {name}?"
 msgstr "Odblokiraš uporabnika {name}?"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
+msgid "Unsafe driving"
+msgstr "Nevarna vožnja"
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Up to 10 places — remove one to add another"
 msgstr "Največ 10 krajev — odstrani enega, da dodaš drugega"
@@ -1209,13 +1701,29 @@ msgstr "Največ 10 krajev — odstrani enega, da dodaš drugega"
 msgid "Update available — tap to reload"
 msgstr "Na voljo je posodobitev – tapni za vnovično nalaganje"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Updated {time}"
+msgstr "Posodobljeno {time}"
+
 #: priv/static/app.js
 msgid "Use here"
 msgstr "Uporabi tukaj"
 
+#: priv/static/app.js
+msgid "Waiting for approval"
+msgstr "Čaka na odobritev"
+
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Warnings and errors from the last few days, as a text file — to send to whoever fixes the app."
 msgstr "Opozorila in napake zadnjih dni kot besedilna datoteka — za pošiljanje tistemu, ki popravlja aplikacijo."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Website"
+msgstr "Spletno mesto"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Where the servers are"
+msgstr "Kje so strežniki"
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -1227,6 +1735,14 @@ msgctxt "car color, describing a car"
 msgid "White"
 msgstr "beli"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Who needs an admin's OK first. Turned on, accounts made before need it too; admins never do."
+msgstr "Kdo najprej potrebuje soglasje skrbnika. Ko je vklopljeno, ga potrebujejo tudi starejši računi; skrbniki nikoli."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Who runs it (a person or a company)"
+msgstr "Kdo to upravlja (oseba ali podjetje)"
+
 #: priv/static/index.html
 msgid "Without an address, this place can only be a pickup."
 msgstr "Brez naslova je ta kraj lahko le mesto prevzema."
@@ -1234,6 +1750,10 @@ msgstr "Brez naslova je ta kraj lahko le mesto prevzema."
 #: priv/static/app.js
 msgid "Work"
 msgstr "Služba"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Write the reason — they'll see it."
+msgstr "Napišite razlog — oseba ga bo videla."
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -1290,6 +1810,10 @@ msgid "You're no longer online — tap GO ONLINE to drive again"
 msgstr "Nisi več povezan – tapni POVEŽI SE in spet vozi"
 
 #: priv/static/app.js
+msgid "You've already reported {name} — an admin will look at it."
+msgstr "{name} ste že prijavili — skrbnik bo to pregledal."
+
+#: priv/static/app.js
 msgid "You've arrived · picking up {name}"
 msgstr "Na cilju si · pobiraš: {name}"
 
@@ -1310,6 +1834,10 @@ msgid "You've refreshed a lot — try again in a few minutes"
 msgstr "Osvežuješ prepogosto – poskusi čez nekaj minut"
 
 #: priv/static/app.js
+msgid "You've sent too many reports today — try again tomorrow"
+msgstr "Danes ste poslali preveč prijav — poskusite jutri"
+
+#: priv/static/app.js
 msgid "You've started a lot of new chats — try again later"
 msgstr "Začenjaš preveč novih klepetov – poskusi pozneje"
 
@@ -1317,17 +1845,41 @@ msgstr "Začenjaš preveč novih klepetov – poskusi pozneje"
 msgid "You've started too many chats — end one of them first"
 msgstr "Začel(a) si preveč klepetov – najprej končaj enega od njih"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Your app's name, color and logo, and what a shared link shows."
+msgstr "Ime, barva in logotip vaše aplikacije ter to, kar prikaže deljena povezava."
+
+#: priv/static/app.js
+msgid "Your appeal was reviewed. The decision stands."
+msgstr "Vaša pritožba je bila pregledana. Odločitev ostaja."
+
+#: priv/static/app.js
+msgid "Your application is waiting for an admin."
+msgstr "Vaša prošnja čaka na skrbnika."
+
 #: lib/hoodride_web/controllers/page_controller.ex
-msgid "Your browser is too old for Hood Ride — update it to continue"
-msgstr "Tvoj brskalnik je prestar za Hood Ride – posodobi ga za nadaljevanje"
+msgid "Your browser is too old for {brand} — update it to continue"
+msgstr "Tvoj brskalnik je prestar za {brand} – posodobi ga za nadaljevanje"
 
 #: priv/static/app.js, priv/static/index.html
 msgid "Your car"
 msgstr "Tvoj avto"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Your community's pages, shown under the sign-in buttons and in the app's menu. Leave a box empty to hide it."
+msgstr "Strani vaše skupnosti, pod gumbi za vpis in v meniju aplikacije. Pustite polje prazno, da ga skrijete."
+
 #: priv/static/app.js
 msgid "Your name and photo come from {provider}"
 msgstr "Ime in fotografija sta iz računa {provider}"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Your own Privacy Policy page (optional)"
+msgstr "Vaša lastna stran pravilnika o zasebnosti (neobvezno)"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Your own Terms of Use page (optional)"
+msgstr "Vaša lastna stran pogojev uporabe (neobvezno)"
 
 #: priv/static/rehydrate.js
 msgid "Your ride ended"
@@ -1385,6 +1937,10 @@ msgstr "barva"
 msgid "cool, I'll watch for you"
 msgstr "Super, oziram se za tabo"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "driver"
+msgstr "voznik"
+
 #: priv/static/app.js
 msgid "e.g. {example}"
 msgstr "npr. {example}"
@@ -1434,24 +1990,28 @@ msgid "omw in a sec 🚗"
 msgstr "Čez trenutek grem 🚗"
 
 #: priv/static/sendfilter.js
-msgid "open the menu › Settings › Sites and downloads › Site permissions › Location › allow Hood Ride"
-msgstr "odpri meni › Nastavitve › Spletna mesta in prenosi › Dovoljenja spletnih mest › Lokacija › dovoli Hood Ride"
+msgid "open the menu › Settings › Sites and downloads › Site permissions › Location › allow {brand}"
+msgstr "odpri meni › Nastavitve › Spletna mesta in prenosi › Dovoljenja spletnih mest › Lokacija › dovoli {brand}"
 
 #: priv/static/sendfilter.js
-msgid "open your browser's Settings › Privacy and security › Site settings › Location › allow Hood Ride"
-msgstr "odpri Nastavitve brskalnika › Zasebnost in varnost › Nastavitve spletnega mesta › Lokacija › dovoli Hood Ride"
+msgid "open your browser's Settings › Privacy and security › Site settings › Location › allow {brand}"
+msgstr "odpri Nastavitve brskalnika › Zasebnost in varnost › Nastavitve spletnega mesta › Lokacija › dovoli {brand}"
 
 #: priv/static/sendfilter.js
-msgid "open {app} › ⋮ › Settings › Site settings › Location › allow Hood Ride"
-msgstr "odpri {app} › ⋮ › Nastavitve › Nastavitve spletnih mest › Lokacija › dovoli Hood Ride"
+msgid "open {app} › ⋮ › Settings › Site settings › Location › allow {brand}"
+msgstr "odpri {app} › ⋮ › Nastavitve › Nastavitve spletnih mest › Lokacija › dovoli {brand}"
 
 #: priv/static/sendfilter.js
 msgid "open ⋮ › Settings › Site settings › Exceptions › this site › Location › Allowed"
 msgstr "odpri ⋮ › Nastavitve › Nastavitve spletnih mest › Izjeme › to spletno mesto › Lokacija › Dovoljeno"
 
 #: priv/static/index.html
-msgid "or go to hoodride.app on your phone"
-msgstr "ali na telefonu odpri hoodride.app"
+msgid "or go to {site} on your phone"
+msgstr "ali na telefonu odpri {site}"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "rider"
+msgstr "sopotnik"
 
 #: priv/static/sendfilter.js
 msgctxt "why location is needed"
@@ -1525,6 +2085,18 @@ msgstr "Res? Še vedno čakam tukaj 🙏"
 #: priv/static/sendfilter.js
 msgid "your browser"
 msgstr "tvoj brskalnik"
+
+#: priv/static/app.js
+msgid "{brand} is busy — trying again…"
+msgstr "{brand} je preobremenjen – poskušamo znova …"
+
+#: priv/static/app.js
+msgid "{brand} was opened on another device"
+msgstr "{brand} je odprt v drugi napravi"
+
+#: priv/static/index.html
+msgid "{brand} works on your phone"
+msgstr "{brand} deluje na telefonu"
 
 #: priv/static/app.js
 msgid "{car} · your driver"
@@ -1648,6 +2220,10 @@ msgstr "{name} želi prevoz"
 msgid "{name}'s gone offline — try another driver"
 msgstr "{name} ni več na spletu – poskusi drugega voznika"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "{network}: not a link to that site (https only)."
+msgstr "{network}: to ni povezava na to spletno mesto (samo https)."
+
 #: priv/static/distance.js
 msgid "{n} h ago"
 msgstr "pred {n} h"
@@ -1676,6 +2252,10 @@ msgstr "{n} h"
 msgid "{n}m"
 msgstr "{n} min"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "{reporter} ({reporter_role}) reported {name} ({target_role})"
+msgstr "{reporter} ({reporter_role}) je prijavil(a) {name} ({target_role})"
+
 #: priv/static/sendfilter.js
 msgid "{site} — and in your phone's {steps} › Allow, with Use precise location on"
 msgstr "{site} – in v telefonu {steps} › Dovoli, z vklopljeno možnostjo Uporabi natančno lokacijo"
@@ -1685,16 +2265,16 @@ msgid "{status} · Reconnecting…"
 msgstr "{status} · Vnovično povezovanje …"
 
 #: priv/static/sendfilter.js
-msgid "{steps} — or, if you chose Approximate for Hood Ride: tap the icon at the left of the web address › Permissions › Reset permissions, then try again and choose Precise"
-msgstr "{steps} – ali, če je za Hood Ride izbrana Približna lokacija: tapni ikono levo od spletnega naslova › Dovoljenja › Ponastavi dovoljenja, nato poskusi znova in izberi Natančna"
+msgid "{steps} — or, if you chose Approximate for {brand}: tap the icon at the left of the web address › Permissions › Reset permissions, then try again and choose Precise"
+msgstr "{steps} – ali, če je za {brand} izbrana Približna lokacija: tapni ikono levo od spletnega naslova › Dovoljenja › Ponastavi dovoljenja, nato poskusi znova in izberi Natančna"
 
 #: priv/static/sendfilter.js
 msgid "{steps} › Use precise location"
 msgstr "{steps} › Uporabi natančno lokacijo"
 
 #: priv/static/sendfilter.js
-msgid "{steps}. Hood Ride reloads when you come back."
-msgstr "{steps}. Ko se vrneš, se Hood Ride znova naloži."
+msgid "{steps}. {brand} reloads when you come back."
+msgstr "{steps}. Ko se vrneš, se {brand} znova naloži."
 
 #: priv/static/app.js
 msgid "⏳ Slow down a sec"
@@ -1788,17 +2368,9 @@ msgstr "📍 Iskanje tvoje lokacije …"
 msgid "📍 Finding your location… If your browser asks, allow it"
 msgstr "📍 Iskanje tvoje lokacije … Če te brskalnik vpraša, dovoli"
 
-#: priv/static/app.js
-msgid "📍 Hood Ride can't get your location — allow it or turn it on, or tap 📍 and pick your pickup on the map"
-msgstr "📍 Hood Ride ne more pridobiti tvoje lokacije — dovoli jo ali jo vklopi, ali tapni 📍 in izberi mesto prevzema na zemljevidu"
-
 #: priv/static/sendfilter.js
-msgid "📍 Hood Ride can't get your location — {why}: {device}. Still not working? Allow Hood Ride: {steps}"
-msgstr "📍 Hood Ride ne more pridobiti tvoje lokacije – {why}, {device}. Še vedno ne deluje? Dovoli Hood Ride: {steps}"
-
-#: priv/static/sendfilter.js
-msgid "📍 Location is blocked for Hood Ride — allow it {why}: {steps}"
-msgstr "📍 Lokacija je za Hood Ride blokirana – dovoli jo, {why}: {steps}"
+msgid "📍 Location is blocked for {brand} — allow it {why}: {steps}"
+msgstr "📍 Lokacija je za {brand} blokirana – dovoli jo, {why}: {steps}"
 
 #: priv/static/sendfilter.js
 msgid "📍 Location is off on this device — {steps} {why}"
@@ -1871,6 +2443,14 @@ msgstr "📍 Čakanje na tvojo lokacijo – sopotniki te še ne vidijo"
 #: priv/static/sendfilter.js
 msgid "📍 Your location is only approximate. If you're indoors, step outside — or check that Precise Location is on {why}: {steps}"
 msgstr "📍 Tvoja lokacija je le približna. Če si v zaprtem prostoru, pojdi ven – ali preveri, ali je vklopljena natančna lokacija, {why}: {steps}"
+
+#: priv/static/app.js
+msgid "📍 {brand} can't get your location — allow it or turn it on, or tap 📍 and pick your pickup on the map"
+msgstr "📍 {brand} ne more pridobiti tvoje lokacije — dovoli jo ali jo vklopi, ali tapni 📍 in izberi mesto prevzema na zemljevidu"
+
+#: priv/static/sendfilter.js
+msgid "📍 {brand} can't get your location — {why}: {device}. Still not working? Allow {brand}: {steps}"
+msgstr "📍 {brand} ne more pridobiti tvoje lokacije – {why}, {device}. Še vedno ne deluje? Dovoli {brand}: {steps}"
 
 #: priv/static/app.js
 msgid "📩 requested a ride"

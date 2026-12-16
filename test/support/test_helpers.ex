@@ -2,6 +2,9 @@ defmodule Hoodride.TestHelpers do
   @moduledoc "Scrub all live (ETS + process) state between tests — the DB sandbox can't."
 
   @tables [
+    # (the admin's pictures' bytes, kept after a first read — round 46:
+    # never a test's picture served to the next)
+    :brand_bytes,
     :ride_requests,
     :ride_requests_cancel_wanted,
     # an Accept's "at work" mark (tests plant them — full review, 2026-11-22)
@@ -105,6 +108,8 @@ defmodule Hoodride.TestHelpers do
       "provider" => user.provider,
       "terms_version" => user.terms_version
     }
+    # (banned: the session marks it — HoodrideWeb.Auth.sign_in/2)
+    |> then(fn s -> if user.banned_at, do: Map.put(s, "banned", true), else: s end)
   end
 
   @doc """
@@ -200,6 +205,10 @@ defmodule Hoodride.TestHelpers do
     end
 
     for table <- @tables, do: :ets.delete_all_objects(table)
+    # (reporting off, in memory: as loaded from this test's empty database —
+    # never a query a hot-path test would count)
+    Hoodride.Reports.forget_off()
+    :ets.insert(:reports_off, {:loaded})
     # (the waiting messages' bytes with them)
     Hoodride.Chat.recount_waiting()
     # Hammer's shared rate counters (table named after the module): user ids

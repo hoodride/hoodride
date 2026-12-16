@@ -76,6 +76,18 @@ defmodule Hoodride.Geo do
   # times a pass): no clock read, no tuple — the caller supplies "now".
   def connected?(user_id), do: Registry.lookup(Hoodride.UserChannels, user_id) != []
 
+  @doc """
+  Everyone with something on the map or a presence row (online or in the
+  grace): their ids, each once (Hoodride.Approvals — a setting turned on
+  stops those not connected too: round 54).
+  """
+  def out_ids do
+    for table <- [@presence, @drivers, @hands],
+        id <- :ets.select(table, [{:"$1", [], [{:element, 1, :"$1"}]}]),
+        uniq: true,
+        do: id
+  end
+
   @doc "When the user's grace clock started (their last presence change), or nil."
   def grace_since(user_id), do: :ets.lookup_element(@presence, user_id, 3, nil)
 
