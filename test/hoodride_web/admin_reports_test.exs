@@ -8,6 +8,7 @@ defmodule HoodrideWeb.AdminReportsTest do
   @moduletag :capture_log
 
   alias Hoodride.{Accounts, Moderation, Reports, Repo}
+  import Ecto.Query, only: [from: 2]
   alias HoodrideWeb.AdminAuth
 
   setup do
@@ -110,9 +111,9 @@ defmodule HoodrideWeb.AdminReportsTest do
   end
 
   # (round 40: the branches no test reached)
-  test "the three other reasons, named; Dismiss: nothing open, a made-up id, the database refusing",
+  test "the five other reasons, named; Dismiss: nothing open, a made-up id, the database refusing",
        %{ann: ann, bo: bo} do
-    for {reason, i} <- Enum.with_index(["scam", "fake_profile", "other"]) do
+    for {reason, i} <- Enum.with_index(["payment", "scam", "fake_profile", "offensive", "other"]) do
       {:ok, r} =
         Accounts.upsert_oauth_user(%{provider: "google", provider_id: "g-r#{i}", name: "R#{i}"})
 
@@ -120,7 +121,15 @@ defmodule HoodrideWeb.AdminReportsTest do
     end
 
     body = ann |> admin_conn() |> get("/admin/reports") |> html_response(200)
-    for label <- ["Scam or spam", "Fake profile", "Something else"], do: assert(body =~ label)
+
+    for label <- [
+          "Payment problem",
+          "Scam or spam",
+          "Fake profile",
+          "Offensive name or photo",
+          "Something else"
+        ],
+        do: assert(body =~ label)
 
     # a made-up id: back to Reports, nothing said done
     conn =
@@ -230,5 +239,328 @@ defmodule HoodrideWeb.AdminReportsTest do
     assert redirected_to(conn) == "/admin/reports?done=dismissed"
     assert [%{reports: [r]}] = Reports.open()
     assert r.details == "sent after the page"
+  end
+
+  # (owner, 2026-12-17) an earlier chat with them (ended, kept to report),
+  # then a new one: the earlier messages first, then where the new chat
+  # began — said, unnumbered — then the new chat's
+  # (owner, 2026-12-18) a small avatar beside every name around a report:
+  # each line of the chat (both people's) and the reporter in each report
+  # line — the photo, or the name's first letter
+  test "avatars beside the names: the chat's lines, both sides; the reporter's line", %{
+    ann: ann,
+    bo: bo
+  } do
+    {:ok, dee} =
+      Accounts.upsert_oauth_user(%{provider: "google", provider_id: "g-dee4", name: "Dee"})
+
+    {:ok, a} = Hoodride.Chat.send_message(bo, dee.id, "from Bo")
+    {:ok, b} = Hoodride.Chat.send_message(dee, bo.id, "from Dee")
+
+    msg = fn r, text, mine ->
+      %{"id" => r.id, "ts" => r.ts, "mine" => mine, "text" => text, "tag" => r.tag}
+    end
+
+    :ok =
+      Reports.report(dee.id, bo.id, "harassment", nil, [
+        msg.(a, "from Bo", false),
+        msg.(b, "from Dee", true)
+      ])
+
+    body = ann |> admin_conn() |> get("/admin/reports") |> html_response(200)
+
+    [chat_html] =
+      Regex.run(~r{<details class="admin-report-chat" data-report="\d+">.*?</details>}s, body)
+
+    minis =
+      Regex.scan(
+        ~r{<li><strong><span class="admin-avatar admin-avatar-mini" aria-hidden="true">(.)</span>},
+        chat_html,
+        capture: :all_but_first
+      )
+
+    assert minis == [["B"], ["D"]]
+    # (the report's line: the reporter's avatar before their name)
+    assert body =~
+             ~s(<span class="admin-avatar admin-avatar-mini" aria-hidden="true">D</span><bdi>Dee</bdi>)
+  end
+
+  # (owner, 2026-12-17) a deleted account's reports: its first name, a
+  # "Deleted account" tag, the letter (its photo isn't kept); a report sent
+  # before a deletion, now under the account made again: said so
+  test "a deleted account: its first name, tagged; reports linked to a new account: said so", %{
+    ann: ann,
+    bo: bo
+  } do
+    {:ok, dee} =
+      Accounts.upsert_oauth_user(%{provider: "google", provider_id: "g-dee5", name: "Dee"})
+
+    :ok = Reports.report(dee.id, bo.id, "harassment", nil)
+    :ok = Hoodride.AccountDeletion.delete(bo.id)
+    body = ann |> admin_conn() |> get("/admin/reports") |> html_response(200)
+    assert body =~ ~s(<span class="admin-tag">Deleted account</span>)
+    assert body =~ "<bdi>Bo</bdi>"
+    assert body =~ ~s(<input type="hidden" name="user_id" value="#{bo.id}">)
+
+    {:ok, _again} =
+      Accounts.upsert_oauth_user(%{provider: "google", provider_id: "g-bo", name: "Bo"})
+
+    body = ann |> admin_conn() |> get("/admin/reports") |> html_response(200)
+    refute body =~ ~s(<span class="admin-tag">Deleted account</span>)
+    assert body =~ "About an account they deleted"
+  end
+
+  # (owner, 2026-12-18) every ended chat sent with it: a line where each next
+  # chat began — the numbers going on past each line
+  test "several ended chats and the current one: a line where each next chat began", %{
+    ann: ann,
+    bo: bo
+  } do
+    {:ok, dee} =
+      Accounts.upsert_oauth_user(%{provider: "google", provider_id: "g-dee6", name: "Dee"})
+
+    say = fn text, e ->
+      {:ok, r} = Hoodride.Chat.send_message(bo, dee.id, text)
+      Hoodride.Chat.delivered(dee.id, bo.id, [r.id])
+      m = %{"id" => r.id, "ts" => r.ts, "mine" => false, "text" => text, "tag" => r.tag}
+      if e, do: Map.put(m, "e", e), else: m
+    end
+
+    chat = [say.("a1", 1), say.("a2", 1), say.("b1", 2), say.("c1", 3), say.("now", nil)]
+    :ok = Reports.report(dee.id, bo.id, "harassment", nil, chat)
+    body = ann |> admin_conn() |> get("/admin/reports") |> html_response(200)
+
+    [chat_html] =
+      Regex.run(~r{<details class="admin-report-chat" data-report="\d+">.*?</details>}s, body)
+
+    texts =
+      Regex.scan(
+        ~r{<p dir="auto">([^<]*)</p>|<li class="admin-chat-break">([^<]*)</li>},
+        chat_html
+      )
+      |> Enum.map(fn
+        [_, t] -> t
+        [_, "", _] -> "—"
+      end)
+
+    assert texts == ["a1", "a2", "—", "b1", "—", "c1", "—", "now"]
+    # (each first message after a line goes on counting)
+    assert Regex.scan(~r{<li value="(\d+)">}, chat_html, capture: :all_but_first) == [
+             ["3"],
+             ["4"],
+             ["5"]
+           ]
+  end
+
+  test "an earlier chat and the new one: the line where the new one began", %{ann: ann, bo: bo} do
+    {:ok, dee} =
+      Accounts.upsert_oauth_user(%{provider: "google", provider_id: "g-dee2", name: "Dee"})
+
+    {:ok, a} = Hoodride.Chat.send_message(bo, dee.id, "first chat")
+    :ok = Hoodride.Chat.end_chat(bo.id, dee.id)
+    {:ok, b} = Hoodride.Chat.send_message(bo, dee.id, "second chat")
+
+    msg = fn r, text ->
+      %{"id" => r.id, "ts" => r.ts, "mine" => false, "text" => text, "tag" => r.tag}
+    end
+
+    # (the earlier chat's marked "e" by the phone — its own row there: B)
+    earlier = Map.put(msg.(a, "first chat"), "e", true)
+    :ok = Reports.report(dee.id, bo.id, "harassment", nil, [earlier, msg.(b, "second chat")])
+
+    body = ann |> admin_conn() |> get("/admin/reports") |> html_response(200)
+
+    [chat_html] =
+      Regex.run(~r{<details class="admin-report-chat" data-report="\d+">.*?</details>}s, body)
+
+    assert chat_html =~ "Messages sent with it: 2"
+
+    texts =
+      Regex.scan(
+        ~r{<p dir="auto">([^<]*)</p>|<li class="admin-chat-break">([^<]*)</li>},
+        chat_html
+      )
+      |> Enum.map(fn
+        [_, t] -> t
+        [_, "", t] -> t
+      end)
+
+    assert texts == ["first chat", "A new chat started here", "second chat"]
+    # (the break a list item too: the new chat's numbers go on — round 12)
+    assert chat_html =~ ~s(<li value="2"><strong>)
+  end
+
+  # (owner, 2026-12-16) the chat the reporter's phone sent with it: folded
+  # under the report — how many, then each message: whose, when, the text
+  test "the chat sent with a report: folded, each message whose and when — escaped", %{
+    ann: ann,
+    bo: bo
+  } do
+    {:ok, dee} =
+      Accounts.upsert_oauth_user(%{provider: "google", provider_id: "g-dee", name: "Dee"})
+
+    {:ok, a} = Hoodride.Chat.send_message(bo, dee.id, "send <b>cash</b> first")
+    {:ok, b} = Hoodride.Chat.send_message(dee, bo.id, "no way")
+
+    chat = [
+      %{
+        "id" => a.id,
+        "ts" => a.ts,
+        "mine" => false,
+        "text" => "send <b>cash</b> first",
+        "tag" => a.tag
+      },
+      %{"id" => b.id, "ts" => b.ts, "mine" => true, "text" => "no way", "tag" => b.tag}
+    ]
+
+    :ok = Reports.report(dee.id, bo.id, "payment", nil, chat)
+    body = ann |> admin_conn() |> get("/admin/reports") |> html_response(200)
+
+    [chat_html] =
+      Regex.run(~r{<details class="admin-report-chat" data-report="\d+">.*?</details>}s, body)
+
+    assert chat_html =~ "Messages sent with it: 2"
+    # (its report's id: the fold opened kept open after a save is that one —
+    # admin.js keepOpen; round 10)
+    dees = Repo.one!(from(r in "reports", where: r.reporter_id == ^dee.id, select: r.id))
+    assert chat_html =~ ~s(data-report="#{dees}")
+    assert chat_html =~ "send &lt;b&gt;cash&lt;/b&gt; first"
+    refute chat_html =~ "<b>cash"
+    # whose: Bo's first, then Dee's (the reporter) — oldest first
+    assert ["Bo", "Dee (reporter)"] =
+             Regex.scan(~r{<li><strong>(.*?)</strong>}s, chat_html, capture: :all_but_first)
+             |> List.flatten()
+             # (the avatar beside each name — its letter — left out: owner, 2026-12-18)
+             |> Enum.map(
+               &(&1
+                 |> String.replace(~r{<span class="admin-avatar[^>]*>[^<]*</span>}, "")
+                 |> String.replace(~r/<[^>]+>/, ""))
+             )
+
+    # when: the day and the minute, UTC
+    assert chat_html =~ Calendar.strftime(DateTime.from_unix!(a.ts), "%Y-%m-%d %H:%M") <> " UTC"
+
+    # (Cy's report, sent with no chat: no fold — only Dee's has one)
+    assert length(Regex.scan(~r/admin-report-chat/, body)) == 1
+    # (one chat: no break, no numbering of its own)
+    refute chat_html =~ "admin-chat-break"
+    refute chat_html =~ "<li value="
+  end
+
+  # (round 14) an ended chat reported alone — every message marked earlier
+  # (the phone always marks an ended row's): one chat — no break, no
+  # "A new chat started here" with nothing after it
+  test "every message an earlier chat's: one chat, no break", %{ann: ann, bo: bo} do
+    {:ok, dee} =
+      Accounts.upsert_oauth_user(%{provider: "google", provider_id: "g-dee3", name: "Dee"})
+
+    {:ok, a} = Hoodride.Chat.send_message(bo, dee.id, "only one")
+    Hoodride.Chat.delivered(dee.id, bo.id, [a.id])
+    :ok = Hoodride.Chat.end_chat(bo.id, dee.id)
+
+    m = %{
+      "id" => a.id,
+      "ts" => a.ts,
+      "mine" => false,
+      "text" => "only one",
+      "tag" => a.tag,
+      "e" => true
+    }
+
+    :ok = Reports.report(dee.id, bo.id, "harassment", nil, [m])
+    body = ann |> admin_conn() |> get("/admin/reports") |> html_response(200)
+
+    [chat_html] =
+      Regex.run(~r{<details class="admin-report-chat" data-report="\d+">.*?</details>}s, body)
+
+    assert chat_html =~ "only one"
+    refute chat_html =~ "admin-chat-break"
+    refute chat_html =~ "<li value="
+  end
+
+  # (round 6) two people with the same first name — or a name changed to
+  # the other's after the report: whose each message is, still clear — the
+  # reporter's lines say so
+  test "the chat: the reporter's lines marked — two Sams told apart", %{ann: ann} do
+    {:ok, sam1} =
+      Accounts.upsert_oauth_user(%{provider: "google", provider_id: "g-sam1", name: "Sam"})
+
+    {:ok, sam2} =
+      Accounts.upsert_oauth_user(%{provider: "google", provider_id: "g-sam2", name: "Sam"})
+
+    {:ok, a} = Hoodride.Chat.send_message(sam2, sam1.id, "pay me first")
+    {:ok, b} = Hoodride.Chat.send_message(sam1, sam2.id, "no")
+    Repo.delete_all("reports")
+
+    :ok =
+      Reports.report(sam1.id, sam2.id, "payment", nil, [
+        %{"id" => a.id, "ts" => a.ts, "mine" => false, "text" => "pay me first", "tag" => a.tag},
+        %{"id" => b.id, "ts" => b.ts, "mine" => true, "text" => "no", "tag" => b.tag}
+      ])
+
+    body = ann |> admin_conn() |> get("/admin/reports") |> html_response(200)
+
+    [chat_html] =
+      Regex.run(~r{<details class="admin-report-chat" data-report="\d+">.*?</details>}s, body)
+
+    whose =
+      Regex.scan(~r{<li><strong>(.*?)</strong>}s, chat_html, capture: :all_but_first)
+      |> List.flatten()
+      |> Enum.map(
+        &(&1
+          |> String.replace(~r{<span class="admin-avatar[^>]*>[^<]*</span>}, "")
+          |> String.replace(~r/<[^>]+>/, "")
+          |> String.trim())
+      )
+
+    assert whose == ["Sam", "Sam (reporter)"]
+  end
+
+  # (round 7) a name in another script: set apart (<bdi>, as every name on
+  # the panel) — the line's direction the page's, never the name's: an
+  # Arabic reporter's "(reporter)" sat on the wrong side
+  test "the chat: names set apart from the line's direction", %{ann: ann, bo: bo} do
+    {:ok, rami} =
+      Accounts.upsert_oauth_user(%{provider: "google", provider_id: "g-rami", name: "رامي"})
+
+    {:ok, a} = Hoodride.Chat.send_message(bo, rami.id, "hi")
+    {:ok, b} = Hoodride.Chat.send_message(rami, bo.id, "no")
+    Repo.delete_all("reports")
+
+    :ok =
+      Reports.report(rami.id, bo.id, "harassment", nil, [
+        %{"id" => a.id, "ts" => a.ts, "mine" => false, "text" => "hi", "tag" => a.tag},
+        %{"id" => b.id, "ts" => b.ts, "mine" => true, "text" => "no", "tag" => b.tag}
+      ])
+
+    body = ann |> admin_conn() |> get("/admin/reports") |> html_response(200)
+
+    [chat_html] =
+      Regex.run(~r{<details class="admin-report-chat" data-report="\d+">.*?</details>}s, body)
+
+    assert chat_html =~
+             ~s(<strong><span class="admin-avatar admin-avatar-mini" aria-hidden="true">B</span><bdi>Bo</bdi></strong>)
+
+    assert chat_html =~
+             ~s{<strong><span class="admin-avatar admin-avatar-mini" aria-hidden="true">ر</span><bdi>رامي</bdi> (reporter)</strong>}
+  end
+
+  test "the chat's count, in another language", %{ann: ann, bo: bo, cy: cy} do
+    {:ok, a} = Hoodride.Chat.send_message(bo, cy.id, "hola")
+    Repo.delete_all("reports")
+
+    :ok =
+      Reports.report(cy.id, bo.id, "harassment", nil, [
+        %{"id" => a.id, "ts" => a.ts, "mine" => false, "text" => "hola", "tag" => a.tag}
+      ])
+
+    body =
+      ann
+      |> admin_conn()
+      |> put_req_header("accept-language", "es")
+      |> get("/admin/reports")
+      |> html_response(200)
+
+    assert body =~ "Mensajes enviados con la denuncia: 1"
   end
 end

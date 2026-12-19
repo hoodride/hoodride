@@ -443,13 +443,29 @@ defmodule HoodrideWeb.UserChannel do
   # anything new between the two is refused; then what's between them ends
   # (Hoodride.BlockEffects). Refusals: "self", "none", "full" (unblock
   # someone first), "rate_limited" (the day's blocks and unblocks), "failed"
+  # (the database busy).
+  # (an id past 64 bits: someone nobody is — "none", as report's, round 48)
+  defp event("block", %{"peer" => peer}, socket)
+       when is_integer(peer) and (peer <= 0 or peer >= 9_223_372_036_854_775_807),
+       do: {:reply, {:error, %{reason: "none"}}, socket}
+
   defp event("block", %{"peer" => peer}, socket) when is_integer(peer) do
     me = socket.assigns.user_id
 
-    case Hoodride.Blocks.block(me, peer) do
-      :ok ->
-        Hoodride.BlockEffects.apply(me, peer)
-        {:reply, :ok, socket}
+    # (an account that's gone, made again with the same sign-in: the one
+    # they use now — owner, 2026-12-18: Block from their old ended chat;
+    # gone and not back: kept by its code (`kept`); kept no more: "none" —
+    # the app says the account was deleted.
+    # `peer` in the answer: the account blocked — round 17)
+    case Hoodride.Blocks.block_person(me, peer) do
+      {:ok, now} ->
+        Hoodride.BlockEffects.apply(me, now)
+        {:reply, {:ok, %{peer: now}}, socket}
+
+      # (gone and not back: kept by the code — he comes back, blocked;
+      # nothing of his here to end — owner, 2026-12-19, round 19)
+      {:kept, _old} ->
+        {:reply, {:ok, %{kept: true}}, socket}
 
       {:error, reason} ->
         {:reply, {:error, %{reason: Atom.to_string(reason)}}, socket}
@@ -458,13 +474,21 @@ defmodule HoodrideWeb.UserChannel do
 
   # (they see each other again at once, if in view — a car or a ✋: parked,
   # they send no update of their own; Hoodride.BlockEffects.unblocked)
+  # (an id past 64 bits: someone nobody is — as Block's, round 19)
+  defp event("unblock", %{"peer" => peer}, socket)
+       when is_integer(peer) and (peer <= 0 or peer >= 9_223_372_036_854_775_807),
+       do: {:reply, {:error, %{reason: "none"}}, socket}
+
   defp event("unblock", %{"peer" => peer}, socket) when is_integer(peer) do
     me = socket.assigns.user_id
 
-    case Hoodride.Blocks.unblock(me, peer) do
-      :ok ->
-        Hoodride.BlockEffects.unblocked(me, peer)
-        {:reply, :ok, socket}
+    # (the person: the account they use now — a Blocked list drawn before
+    # they deleted theirs and made it again; `peer` in the answer: round 19)
+    case Hoodride.Blocks.unblock_person(me, peer) do
+      {:ok, now} ->
+        Hoodride.BlockEffects.unblocked(me, now)
+        # (their accounts from before: the app's old rows of them — round 17)
+        {:reply, {:ok, %{peer: now, was: Hoodride.Blocks.old_ids(now)}}, socket}
 
       {:error, reason} ->
         {:reply, {:error, %{reason: Atom.to_string(reason)}}, socket}
@@ -486,10 +510,13 @@ defmodule HoodrideWeb.UserChannel do
        when is_integer(peer) and is_binary(reason) do
     me = socket.assigns.user_id
     details = if is_binary(payload["details"]), do: payload["details"], else: nil
+    # (the chat with them, as this phone has it — Hoodride.Reports checks
+    # each message's mark; none sent: none)
+    chat = Map.get(payload, "chat", [])
 
     # (the database refusing: "busy" — never a crash taking the channel
     # down, as Block's own: round 5)
-    case reported(me, peer, reason, details) do
+    case reported(me, peer, reason, details, chat) do
       :ok ->
         if payload["block"] == true and Hoodride.Blocks.block(me, peer) == :ok,
           do: Hoodride.BlockEffects.apply(me, peer)
@@ -511,8 +538,8 @@ defmodule HoodrideWeb.UserChannel do
     {:reply, {:error, %{reason: "bad_request"}}, socket}
   end
 
-  defp reported(me, peer, reason, details) do
-    Hoodride.Reports.report(me, peer, reason, details)
+  defp reported(me, peer, reason, details, chat) do
+    Hoodride.Reports.report(me, peer, reason, details, chat)
   rescue
     e -> if Hoodride.Repo.down?(e), do: {:error, :busy}, else: reraise(e, __STACKTRACE__)
   end

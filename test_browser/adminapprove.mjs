@@ -6,6 +6,9 @@
 // server refusing the rest; approved, the app.
 import { journey, step, check, server, serverAsk, BASE } from "./cdp.mjs";
 import { goOnline } from "./app.mjs";
+// (a page landed: loaded, or put in place after a save — admin.js
+// counts those on <html data-swaps>: owner, 2026-12-15)
+const LANDED = `(performance.timeOrigin + ":" + document.documentElement.getAttribute("data-swaps"))`;
 
 const text = (p) => p.eval(`document.body.innerText`);
 
@@ -19,9 +22,9 @@ async function becomeAdmin(p, name) {
 }
 
 async function submitAndWait(p, js, what) {
-  const before = await p.eval(`performance.timeOrigin`);
+  const before = await p.eval(LANDED);
   await p.eval(`(${js}, true)`);
-  await p.waitFor(`performance.timeOrigin !== ${before} && document.readyState !== "loading"`, what, 15000);
+  await p.waitFor(`${LANDED} !== ${JSON.stringify(before)} && document.readyState !== "loading"`, what, 15000);
 }
 
 async function setMode(ann, mode) {
@@ -314,15 +317,107 @@ await journey("adminapprove: Drivers only — an unapproved driver off the map, 
   await eve.waitFor(`document.getElementById("screen-banned").classList.contains("active")`, "her screen", 15000);
   check((await eve.eval(`document.getElementById("gate-title").textContent`)) === "Waiting for approval", "Waiting for approval");
   check((await eve.eval(`fetch("/api/socket_token").then((r) => r.status)`)) === 403, "no connection for her");
+  // (Hal, new too: a second row to approve — B's rows carried through a
+  // second save)
+  const hal = await browser.visitor("BT-ApHal");
+  await hal.goto(`${BASE}/privacy`);
+  check(
+    await hal.eval(`fetch("/api/dev_login", {method: "POST", headers: {"content-type": "application/json"}, body: JSON.stringify({name: "BT-ApHal", agree_terms: true})}).then((r) => r.ok)`),
+    "Hal signed in"
+  );
+  // (opening the app is what asks: as Eve's)
+  await hal.goto(`${BASE}/`);
+  await hal.waitFor(`document.getElementById("screen-banned").classList.contains("active")`, "Hal: his waiting screen", 15000);
 
   step("Ann approves Eve; Eve opens the app again: the map");
   await ann.goto(`${BASE}/admin/approvals`);
   // (Eve's row: Fay, not approved either, is waiting too since Everyone)
+  const rowsAt = `[...document.querySelectorAll("ul.admin-people > li")].map((li) => ({ who: li.textContent.includes("BT-ApEve") ? "Eve" : li.textContent.includes("BT-ApFay") ? "Fay" : li.textContent.includes("BT-ApHal") ? "Hal" : "?", top: Math.round(li.getBoundingClientRect().top), h: Math.round(li.getBoundingClientRect().height), done: li.classList.contains("admin-row-done"), says: (li.querySelector(".admin-done") || {}).textContent || "" }))`;
+  // (a phone: a row's buttons wrap under the name — the greyed row, without
+  // them, came out shorter and pulled every row below up)
+  await ann.phone(360, 740);
+  const before = await ann.eval(rowsAt);
+  check(["Eve", "Fay", "Hal"].every((w) => before.some((r) => r.who === w)), "Eve, Fay and Hal waiting", before);
   await submitAndWait(
     ann,
     `[...document.querySelectorAll(".admin-person")].find((li) => li.textContent.includes("BT-ApEve")).querySelector('form[action="/admin/approvals/approve"] button').click()`,
     "approved"
   );
+  // (owner, 2026-12-16 — as the app's Requests list) Eve's row stays where
+  // it was, greyed, "Approved." in it; nothing below slides up under the
+  // pointer. A Refresh: the list as it is
+  const afterRows = await ann.eval(rowsAt);
+  const eveRow = afterRows.find((r) => r.who === "Eve");
+  check(eveRow && eveRow.done && eveRow.says === "Approved.", "Eve's row: in place, greyed, 'Approved.'", afterRows);
+  check(JSON.stringify(afterRows.map((r) => [r.who, r.top, r.h])) === JSON.stringify(before.map((r) => [r.who, r.top, r.h])), "no row moved, none a different height", { before, afterRows });
+  check((await ann.eval(`document.querySelectorAll('.admin-row-done form, .admin-row-done button').length`)) === 0, "nothing to tap in it");
+  // (round 7) a phone's address bar going away as the admin scrolls: the
+  // window only taller — every greyed row keeps its height (a resize let
+  // them all go, and the rows below jumped under the thumb)
+  // (the resize itself waited for — a check before it was handled proved
+  // nothing: round 8)
+  await ann.eval(`(window.__resized = new Promise((ok) => addEventListener("resize", () => ok(true), { once: true })), true)`);
+  await ann.phone(360, 640);
+  await ann.eval(`window.__resized.then(() => new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(() => ok(true)))))`);
+  const shorter = await ann.eval(rowsAt);
+  check(JSON.stringify(shorter.map((r) => [r.who, r.h])) === JSON.stringify(afterRows.map((r) => [r.who, r.h])), "only the height changed (a scroll's address bar): no row a different height", { afterRows, shorter, width: await ann.eval(`document.documentElement.clientWidth`) });
+  // (and held: its height still set — a released row the same size by
+  // chance proved nothing: round 9)
+  check(await ann.eval(`[...document.querySelectorAll(".admin-row-done")].every((li) => li.style.height !== "")`), "address bar: the greyed rows' heights still held");
+  await ann.phone(360, 740);
+  // (round 8) a pinch-zoom in Safari or Firefox: window.innerWidth is the
+  // part on screen there (the visual viewport) — a resize with it smaller
+  // but the page's own width the same: no greyed row lets go (Chrome's
+  // innerWidth doesn't move with a pinch: Safari's way stood in for)
+  const pinched = await ann.eval(`(() => {
+    const own = Object.getOwnPropertyDescriptor(window, "innerWidth");
+    Object.defineProperty(window, "innerWidth", { configurable: true, get: () => 180 });
+    dispatchEvent(new Event("resize"));
+    if (own) Object.defineProperty(window, "innerWidth", own); else delete window.innerWidth;
+    return ${rowsAt};
+  })()`);
+  check(JSON.stringify(pinched.map((r) => [r.who, r.h])) === JSON.stringify(afterRows.map((r) => [r.who, r.h])), "a pinch-zoom (Safari's innerWidth): no row a different height", { afterRows, pinched });
+  // (and held: its height still set — a released row the same size by
+  // chance proved nothing: round 9)
+  check(await ann.eval(`[...document.querySelectorAll(".admin-row-done")].every((li) => li.style.height !== "")`), "pinch-zoom: the greyed rows' heights still held");
+  // a second approval — on a computer this time: Eve's row still there,
+  // as it was; Hal's greyed too; still nothing moved
+  await ann.normalView();
+  // (the window's resize handled — a wider window lets the greyed rows'
+  // heights go — before the rows are looked at)
+  await ann.eval(`new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(() => ok(true))))`);
+  const before2 = await ann.eval(rowsAt);
+  // (round 6) meanwhile another admin turns Fay down: her row goes with
+  // Ann's save — gone, never greyed with "Approved." (only the row Ann's
+  // own save acted on stays, saying what came of it)
+  await server(`reject ${fayId}`);
+  await submitAndWait(
+    ann,
+    `[...document.querySelectorAll(".admin-person:not(.admin-row-done)")].find((li) => li.textContent.includes("BT-ApHal")).querySelector('form[action="/admin/approvals/approve"] button').click()`,
+    "Hal approved"
+  );
+  const afterTwo = await ann.eval(rowsAt);
+  check(
+    ["Eve", "Hal"].every((w) => afterTwo.some((r) => r.who === w && r.done && r.says === "Approved.")),
+    "after a second save: Eve's row still there, greyed — and Hal's",
+    afterTwo
+  );
+  check(!afterTwo.some((r) => r.who === "Fay"), "Fay, turned down by another admin meanwhile: gone, not greyed", afterTwo);
+  // (Fay's row above them went: Eve and Hal as they were to each other)
+  const gap = (rows) => rows.find((r) => r.who === "Hal").top - rows.find((r) => r.who === "Eve").top;
+  const hs = (rows) => rows.filter((r) => r.who !== "Fay").map((r) => [r.who, r.h]);
+  check(gap(afterTwo) === gap(before2) && JSON.stringify(hs(afterTwo)) === JSON.stringify(hs(before2)), "Eve's and Hal's rows: none moved apart, none a different height", { before2, afterTwo });
+  // (round 6) the window made narrow after: a greyed row's height was its
+  // old one, its words wrapped past it — over the next row's buttons, which
+  // a tap couldn't reach (its opacity paints it above them). None spills
+  await ann.phone(320, 640);
+  await ann.eval(`new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(() => ok(true))))`);
+  const spill = await ann.eval(`[...document.querySelectorAll(".admin-row-done")].map((li) => ({ who: li.textContent.slice(0, 20), box: Math.round(li.getBoundingClientRect().height), content: li.scrollHeight }))`);
+  check(spill.length === 2 && spill.every((r) => r.content <= r.box + 1), "narrower: no greyed row's words past its edge", spill);
+  await ann.normalView();
+  await submitAndWait(ann, `hoodAdmin.go(location.href)`, "refreshed");
+  check((await ann.eval(`!document.querySelector(".admin-row-done") && ![...document.querySelectorAll(".admin-person")].some((li) => li.textContent.includes("BT-ApEve"))`)) === true, "Refresh: the list as it is — Eve gone");
+  check((await ann.eval(`![...document.querySelectorAll(".admin-person")].some((li) => li.textContent.includes("BT-ApHal"))`)) === true, "…and Hal");
   await eve.goto(`${BASE}/`);
   await eve.waitFor(`typeof liveNow === "function" && liveNow() && !!state.realUser`, "Eve in the app, connected", 20000);
 
@@ -339,9 +434,9 @@ await journey("adminapprove: Drivers only — an unapproved driver off the map, 
   await fay.waitFor(`typeof liveNow === "function" && liveNow() && !!state.realUser && !document.getElementById("screen-banned").classList.contains("active")`, "Fay: the app", 20000);
 
   check(
-    [ann, fay, dee, eve, gus, rae].every((p) => p.errors.length === 0),
+    [ann, fay, dee, eve, gus, rae, hal].every((p) => p.errors.length === 0),
     "no page errors",
-    [ann.errors, fay.errors, dee.errors, eve.errors, gus.errors, rae.errors]
+    [ann.errors, fay.errors, dee.errors, eve.errors, gus.errors, rae.errors, hal.errors]
   );
 
   await server("admin_reset");

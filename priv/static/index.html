@@ -336,17 +336,23 @@
          way); they're never told who reported them -->
     <div id="report-backdrop" class="car-backdrop hidden"></div>
     <div id="report-sheet" class="car-sheet hidden" role="dialog" aria-modal="true" aria-labelledby="report-title">
-      <h2 id="report-title" tabindex="-1"></h2>
+      <!-- (their avatar beside it — the right person: owner, 2026-12-18) -->
+      <div class="sheet-who"><img id="report-photo" class="avatar avatar-mini" src="" alt="" /><h2 id="report-title" tabindex="-1"></h2></div>
       <div class="report-reasons" role="radiogroup" aria-labelledby="report-title">
         <label><input type="radio" name="report-reason" value="harassment" /> <span data-t>Harassment</span></label>
         <label><input type="radio" name="report-reason" value="unsafe_driving" /> <span data-t>Unsafe driving</span></label>
+        <label><input type="radio" name="report-reason" value="payment" /> <span data-t>Payment problem</span></label>
         <label><input type="radio" name="report-reason" value="scam" /> <span data-t>Scam or spam</span></label>
         <label><input type="radio" name="report-reason" value="fake_profile" /> <span data-t>Fake profile</span></label>
+        <label><input type="radio" name="report-reason" value="offensive" /> <span data-t>Offensive name or photo</span></label>
         <label><input type="radio" name="report-reason" value="other" /> <span data-t>Something else</span></label>
       </div>
       <label class="car-field"><span data-t>Details (optional)</span>
         <textarea id="report-details" rows="3" maxlength="500" dir="auto"></textarea>
       </label>
+      <!-- (a chat with them on this phone: it goes with the report — owner,
+           2026-12-16; Hoodride.Reports) -->
+      <p id="report-chat-note" class="muted hidden"></p>
       <label class="report-block"><input type="checkbox" id="report-also-block" checked /> <span id="report-block-label"></span></label>
       <p id="report-error" class="delete-error hidden" role="alert"></p>
       <button id="report-send" class="btn btn-danger" data-t>Send report</button>
@@ -357,7 +363,7 @@
          both; "Blocked people" shows here when the limit is reached -->
     <div id="block-backdrop" class="car-backdrop hidden"></div>
     <div id="block-sheet" class="car-sheet hidden" role="dialog" aria-modal="true" aria-labelledby="block-title" aria-describedby="block-desc">
-      <h2 id="block-title" tabindex="-1"></h2>
+      <div class="sheet-who"><img id="block-photo" class="avatar avatar-mini" src="" alt="" /><h2 id="block-title" tabindex="-1"></h2></div>
       <p id="block-desc" class="muted"></p>
       <p id="block-error" class="delete-error hidden" role="alert"></p>
       <button id="block-yes" class="btn btn-danger"></button>

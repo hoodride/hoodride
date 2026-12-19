@@ -57,6 +57,8 @@ await journey("blocksettle: a Block that never reached the server — settled as
   await bob.waitFor(`!document.getElementById("chat-end").classList.contains("hidden")`, "End chat");
   await bob.click("chat-end");
   await bob.click("chat-end");
-  await ann.waitFor(`window.__banners.some((t) => t.includes("ended the chat"))`, "Ann told: Bob ended the chat", 10000);
+  // (her chat with him on screen: told in its last line, kept to report —
+  // owner, 2026-12-16; else in the banner)
+  await ann.waitFor(`window.__banners.some((t) => t.includes("ended the chat")) || [...document.querySelectorAll(".chat-ended-note p")].some((p) => p.textContent.includes("ended the chat"))`, "Ann told: Bob ended the chat", 10000);
   check(ann.errors.length === 0, "no page errors", ann.errors);
 });

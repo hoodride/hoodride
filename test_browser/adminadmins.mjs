@@ -8,6 +8,9 @@
 // the "older than 10 minutes" way).
 import { readdirSync } from "node:fs";
 import { journey, step, check, server, serverAsk, BASE } from "./cdp.mjs";
+// (a page landed: loaded, or put in place after a save — admin.js
+// counts those on <html data-swaps>: owner, 2026-12-15)
+const LANDED = `(performance.timeOrigin + ":" + document.documentElement.getAttribute("data-swaps"))`;
 
 const text = (p) => p.eval(`document.body.innerText`);
 const where = (p) => p.eval(`location.pathname + location.search`);
@@ -24,9 +27,9 @@ async function becomeAdmin(p, name) {
 
 // a form submit, and the next page loaded
 async function submitAndWait(p, js, what) {
-  const before = await p.eval(`performance.timeOrigin`);
+  const before = await p.eval(LANDED);
   await p.eval(`(${js}, true)`);
-  await p.waitFor(`performance.timeOrigin !== ${before} && document.readyState !== "loading"`, what, 15000);
+  await p.waitFor(`${LANDED} !== ${JSON.stringify(before)} && document.readyState !== "loading"`, what, 15000);
 }
 
 await journey("adminadmins: the page menu (bar / rail); the Admins page — remove another admin in two steps, never the last", async (browser) => {
@@ -107,8 +110,12 @@ await journey("adminadmins: the page menu (bar / rail); the Admins page — remo
   check((await ann.eval(`document.querySelectorAll(".admin-person").length`)) === 2, "the first tap removes nothing");
   await submitAndWait(ann, `document.querySelectorAll(".admin-person")[1].querySelector("form button").click()`, "removed");
   check((await text(ann)).includes("Removed."), "told: Removed.", await text(ann));
-  const names = await ann.eval(`[...document.querySelectorAll(".admin-person strong")].map((s) => s.textContent)`);
+  const names = await ann.eval(`[...document.querySelectorAll(".admin-person:not(.admin-row-done) strong")].map((s) => s.textContent)`);
   check(JSON.stringify(names) === JSON.stringify(["BT-AdmAnn"]), "only Ann left", names);
+  // (owner, 2026-12-16) Cleo's row kept where it was, greyed, "Removed." —
+  // nothing to tap in it; the page again: gone
+  const cleoRow = await ann.eval(`(() => { const li = document.querySelector(".admin-person.admin-row-done"); return li && { who: li.querySelector("strong").textContent, says: li.querySelector(".admin-done").textContent, taps: li.querySelectorAll("form, button").length }; })()`);
+  check(cleoRow && cleoRow.who === "BT-AdmCleo" && cleoRow.says === "Removed." && cleoRow.taps === 0, "Cleo's row: in place, greyed, 'Removed.'", cleoRow);
 
   step("Cleo, removed: her next admin page sends her to /admin — no panel");
   await cleo.goto(`${BASE}/admin/admins`);
@@ -125,7 +132,9 @@ await journey("adminadmins: the page menu (bar / rail); the Admins page — remo
   await ann.eval(`(document.querySelector(".admin-person summary").click(), true)`);
   await submitAndWait(ann, `document.querySelector(".admin-person form button").click()`, "refused");
   check((await text(ann)).includes("The last admin can"), "told", await text(ann));
-  check((await ann.eval(`document.querySelectorAll(".admin-person").length`)) === 1, "still listed");
+  // (Cleo's "Removed." row stays in its place until the page is asked
+  // again — owner, 2026-12-16: the live rows counted)
+  check((await ann.eval(`document.querySelectorAll(".admin-person:not(.admin-row-done)").length`)) === 1, "still listed");
   // (round 40) a tab's focus ring whole: the tabs' row scrolls sideways
   // (overflow-x: auto clips both ways), and the links sat flush with its
   // edges — tabbing to one showed slivers of its ring
@@ -189,16 +198,25 @@ await journey("adminadmins: the page menu (bar / rail); the Admins page — remo
   ]);
   await submitAndWait(ann, `document.querySelector('nav.admin-nav a[href="/admin/admins"]').click()`, "the Admins page");
   check((await ann.eval(`document.querySelectorAll(".admin-person").length`)) === 2, "Ann and Cleo, both admins");
-  await ann.eval(`(document.querySelectorAll(".admin-person")[1].querySelector("summary").click(), true)`);
+  // (round 8) on a phone, scrolled down to Cleo's row: the page stays
+  // where she was now — what to do about the refusal brought into view,
+  // never only a toast with its button off screen above
+  await ann.phone(360, 240);
+  await ann.eval(`(document.querySelectorAll(".admin-person")[1].querySelector("summary").click(), document.querySelectorAll(".admin-person")[1].scrollIntoView({ block: "end" }), true)`);
   // (a blocked submit leaves the page as it was: what the browser refused, said)
   await ann.eval(`(document.addEventListener("securitypolicyviolation", (e) => { window.__refused = e.effectiveDirective + " " + e.blockedURI; }), true)`);
   await submitAndWait(ann, `document.querySelectorAll(".admin-person")[1].querySelector("form button").click()`, "asked to confirm").catch(async (err) => {
     check(false, "the form went somewhere", { refused: await ann.eval(`window.__refused || null`), at: await ann.eval(`location.href`), err: String(err) });
   });
   const asked = await ann.eval(`({ at: location.href, link: (document.querySelector('a[href="/auth/google?admin=1"]') || {}).textContent || null, text: document.body ? document.body.innerText.slice(0, 300) : null })`);
-  check(asked.at === `${BASE}/admin/admins?confirm=1`, "on our own page", { asked, google: answers.seen("https://accounts.google.com") });
+  // (owner, 2026-12-15: in place — the address the page's own, its
+  // one-time "confirm" gone)
+  check(asked.at === `${BASE}/admin/admins`, "on our own page", { asked, google: answers.seen("https://accounts.google.com") });
   check(asked.link === "Continue with Google", "a link to Google", asked);
   check(asked.text.includes("Confirm it's you with Google, then tap Remove again."), "told what to do", asked);
+  const linkAt = await ann.eval(`(() => { const r = document.querySelector('a[href="/auth/google?admin=1"]').getBoundingClientRect(); return { top: Math.round(r.top), bottom: Math.round(r.bottom), h: innerHeight, scrolled: Math.round(scrollY), page: document.documentElement.scrollHeight }; })()`);
+  check(linkAt.top >= 0 && linkAt.bottom <= linkAt.h, "Continue with Google: on screen", linkAt);
+  await ann.normalView();
   check(JSON.stringify(await ann.eval(`[...document.querySelectorAll(".admin-person strong")].map((s) => s.textContent)`)) === JSON.stringify(["BT-AdmAnn", "BT-AdmCleo"]), "nothing removed: Cleo still an admin");
   await submitAndWait(ann, `document.querySelector('a[href="/auth/google?admin=1"]').click()`, "Google");
   check((await ann.eval(`location.href`)) === GOOGLE && answers.seen(GOOGLE) === 1, "the link reaches Google", { at: await ann.eval(`location.href`), seen: answers.seen(GOOGLE), all: answers.seen("https://accounts.google.com") });

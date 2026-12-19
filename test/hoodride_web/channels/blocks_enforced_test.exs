@@ -440,6 +440,84 @@ defmodule HoodrideWeb.BlocksEnforcedTest do
     end
   end
 
+  # (owner, 2026-12-18) Block from the old ended chat of someone who deleted
+  # their account and made it again: the account they use now; gone and
+  # not back: "none" (the app says the account was deleted)
+  test "a block of an account that's gone: the one made again with its sign-in — else none" do
+    ann = person(:ann, user!("bg-ann"))
+    old = user!("bg-bob")
+    :ok = Hoodride.AccountDeletion.delete(old.id)
+    # (gone, not back: kept by his code — owner, 2026-12-19, round 19)
+    assert {:ok, %{kept: true}} = act(ann, :user, "block", %{"peer" => old.id})
+    # (round 17) an id past 64 bits: someone nobody is — never a crash
+    assert {:error, %{reason: "none"}} =
+             act(ann, :user, "block", %{"peer" => 9_223_372_036_854_775_808})
+
+    {:ok, again} =
+      Hoodride.Accounts.upsert_oauth_user(%{
+        provider: old.provider,
+        provider_id: old.provider_id,
+        name: "Bob"
+      })
+
+    assert {:ok, _} = act(ann, :user, "block", %{"peer" => old.id})
+    assert Blocks.blocked?(ann.user.id, again.id)
+  end
+
+  # (round 20) the unblock by his old id: the account he uses now seen again
+  # at once on her map — its effects on the account unblocked, not the old id
+  test "an unblock by an account that's gone: the one he uses now back on her map" do
+    old = user!("uu-bob")
+    ann = person(:ann, user!("uu-ann"))
+    :ok = Blocks.block(ann.user.id, old.id)
+    :ok = Hoodride.AccountDeletion.delete(old.id)
+    bob = person(:bob, driver!("uu-bob"))
+    assert Blocks.blocked?(ann.user.id, bob.user.id)
+    online(bob)
+    watch(ann)
+    refute got?(:ann, "driver_update", bob.user.id)
+    assert {:ok, %{peer: peer}} = act(ann, :user, "unblock", %{"peer" => old.id})
+    assert peer == bob.user.id
+    assert got?(:ann, "driver_update", bob.user.id, 1_000)
+  end
+
+  # (round 19) his window over — only an open report would hold his code:
+  # nothing to keep, "none" (the app: "That account was deleted")
+  test "a block of an account gone past its window: none" do
+    ann = person(:ann, user!("gw-ann"))
+    old = user!("gw-bob")
+    :ok = Hoodride.AccountDeletion.delete(old.id)
+    Hoodride.Repo.delete_all("deleted_accounts")
+    assert {:error, %{reason: "none"}} = act(ann, :user, "block", %{"peer" => old.id})
+  end
+
+  # (round 19) Unblock from a Blocked list drawn before he deleted his
+  # account and made it again (the block followed him): the person — the
+  # account he uses now, named in the answer; "none" said done while that
+  # one stayed blocked
+  test "an unblock by an account that's gone: the one made again with its sign-in" do
+    ann = person(:ann, user!("ug-ann"))
+    old = user!("ug-bob")
+    :ok = Blocks.block(ann.user.id, old.id)
+    :ok = Hoodride.AccountDeletion.delete(old.id)
+
+    {:ok, again} =
+      Hoodride.Accounts.upsert_oauth_user(%{
+        provider: old.provider,
+        provider_id: old.provider_id,
+        name: "Bob"
+      })
+
+    assert Blocks.blocked?(ann.user.id, again.id)
+    assert {:ok, %{peer: peer, was: was}} = act(ann, :user, "unblock", %{"peer" => old.id})
+    assert peer == again.id
+    assert was == [old.id]
+    refute Blocks.blocked?(ann.user.id, again.id)
+    # (an id past 64 bits: someone nobody is — never a crash)
+    assert {:error, %{reason: "none"}} =
+             act(ann, :user, "unblock", %{"peer" => 9_223_372_036_854_775_808})
+  end
+
   test "refusals: yourself, and past the day's blocks and unblocks" do
     ann = person(:ann, user!("br-ann"))
     assert {:error, %{reason: "self"}} = act(ann, :user, "block", %{"peer" => ann.user.id})

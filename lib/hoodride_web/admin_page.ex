@@ -143,7 +143,14 @@ defmodule HoodrideWeb.AdminPage do
     poll =
       ~s( data-refresh-ms="#{Hoodride.Limits.admin_stats_refresh_ms()}" data-wait-ms="#{Hoodride.Limits.admin_stats_wait_ms()}" data-spread="#{Hoodride.Limits.admin_stats_spread()}")
 
-    ~s(<nav class="admin-nav" aria-label="#{e(I18n.t(lang, "Admin"))}"#{poll}>#{Enum.join(links)}</nav>\n)
+    # (a save sent in place — admin.js: its limit, how long "Saved." shows,
+    # and what's said when it couldn't be sent or saved: owner, 2026-12-15)
+    save =
+      ~s( data-save-ms="#{Hoodride.Limits.admin_save_ms()}" data-toast-ms="#{Hoodride.Limits.admin_toast_ms()}" data-settle-ms="#{Hoodride.Limits.admin_settle_ms()}") <>
+        ~s( data-reach="#{e(Hoodride.Brand.fill(I18n.t(lang, "Couldn't reach {brand} — try again"), lang))}") <>
+        ~s( data-failed="#{e(I18n.t(lang, "Couldn't save that — try again"))}")
+
+    ~s(<nav class="admin-nav" aria-label="#{e(I18n.t(lang, "Admin"))}"#{poll}#{save}>#{Enum.join(links)}</nav>\n)
   end
 
   defp tabs(lang, path) do
@@ -211,6 +218,14 @@ defmodule HoodrideWeb.AdminPage do
   @doc "A warning line."
   def warn(text), do: ~s(<p class="admin-note" role="alert">#{e(text)}</p>)
 
+  @doc """
+  What came of the admin's last action when it didn't happen ("Couldn't
+  save…"): a warning marked as that action's result — admin.js says it in
+  its corner too, the page keeping it (errors aren't toast-only: Polaris,
+  Elastic — owner, 2026-12-15).
+  """
+  def failed(text), do: ~s(<p class="admin-note" role="alert" data-result>#{e(text)}</p>)
+
   @doc "A done line (\"Saved.\")."
   def ok(text), do: ~s(<p class="admin-ok" role="status">#{e(text)}</p>)
 
@@ -222,9 +237,23 @@ defmodule HoodrideWeb.AdminPage do
     do: ~s(<img class="admin-avatar" src="#{e(photo)}" alt="" width="40" height="40">)
 
   def avatar(_photo, name) do
-    letter = (name || "") |> String.trim() |> String.first() |> Kernel.||("?") |> String.upcase()
-    ~s(<span class="admin-avatar" aria-hidden="true">#{e(letter)}</span>)
+    ~s(<span class="admin-avatar" aria-hidden="true">#{e(letter(name))}</span>)
   end
+
+  @doc """
+  The same, small — beside a name in a line of text (a report's, its
+  chat's: owner, 2026-12-18).
+  """
+  def avatar_mini("/avatars/" <> _ = photo, _name),
+    do:
+      ~s(<img class="admin-avatar admin-avatar-mini" src="#{e(photo)}" alt="" width="20" height="20">)
+
+  def avatar_mini(_photo, name),
+    do:
+      ~s(<span class="admin-avatar admin-avatar-mini" aria-hidden="true">#{e(letter(name))}</span>)
+
+  defp letter(name),
+    do: (name || "") |> String.trim() |> String.first() |> Kernel.||("?") |> String.upcase()
 
   @doc """
   A date as `<time>` (seconds, or a NaiveDateTime — UTC): the exact moment

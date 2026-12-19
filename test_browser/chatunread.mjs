@@ -6,6 +6,10 @@
 // way a chat ends, and never anything else's: a block either way, End
 // chat, the cleanup, while away, a reload, an unknown id, a page of older
 // chats on its way meanwhile, a message just before, inside another chat.
+// (owner, 2026-12-16) A chat with messages on this phone is now KEPT when it
+// ends — read-only, to report — and its unread with it until it's opened:
+// each count below is "its unread gone — unless kept, with it", and an
+// ended chat never comes back live (journey chatended).
 import { journey, step, check, server } from "./cdp.mjs";
 import { dropAndWait, restoreAndWait } from "./app.mjs";
 
@@ -19,6 +23,12 @@ const push = (p, event, peer) =>
 // every "chat ended" this app heard (its own handler runs first: bound first)
 const watchClosed = (p) => p.eval(`(window.__closed = [], userChannel.on("chat_closed", (m) => window.__closed.push(m.peer_id)), true)`);
 const heardClosed = (p, id, what) => p.waitFor(`window.__closed.includes(${id})`, `${p.name}: ${what} — the close heard`, 10000);
+// a chat ended, kept to report (owner, 2026-12-16): its unread (none kept: 0)
+// (its own row — owner, 2026-12-17: B)
+const keptUnread = (p, id) => p.eval(`endedRowsOf(${id}).reduce((s, r) => s + chats.get(r).unread, 0)`);
+// never back LIVE: gone, or kept ended
+const notLive = (id) => `(!realPeersById.has(${id}) || !chats.has(realPeersById.get(${id})))`;
+const keptCount = (p) => p.eval(`[...chats.values()].filter((c) => c.ended).length`);
 // someone with 35 chats: 30 loaded, the 5 oldest counted apart (1 unread each)
 async function crowded(browser, name) {
   const p = await browser.person(name);
@@ -40,8 +50,13 @@ await journey("chatunread: a chat ended while not loaded — its unread leaves t
     await heardClosed(p, id, what);
     check(!(await p.eval(`unreadRest.has(${id})`)), `${what}: its unread no longer counted`);
     const after = await total(p);
-    check(after === before - n, `${what}: the 💬 count dropped by its unread — nothing else`, { before, after, n });
+    // (owner, 2026-12-16: a chat with messages on this phone is kept,
+    // read-only, to report — its unread with it until it's opened; nothing
+    // kept: its unread gone)
+    const k = await keptUnread(p, id);
+    check(after === before - n + k, `${what}: the 💬 count dropped by its unread — unless kept, with it — nothing else`, { before, after, n, kept: k });
     await badgeShows(p, after);
+    return k;
   };
 
   step("Sam: 35 chats, 5 past the page; he blocks one (in his app)");
@@ -63,9 +78,9 @@ await journey("chatunread: a chat ended while not loaded — its unread leaves t
   // the drop looked like two — precommit, 2026-11-22)
   await sam.waitFor(`chats.get(state.chatPeer).unread === 0`, "the chat she's in read");
   const besideBefore = await sam.eval(`document.getElementById("chat-back-count").textContent`);
-  await endsPast(sam, past[3], "the cleanup", () => server(`close_chat ${past[3]} ${samId}`));
+  const keptBeside = await endsPast(sam, past[3], "the cleanup", () => server(`close_chat ${past[3]} ${samId}`));
   const besideAfter = await sam.eval(`document.getElementById("chat-back-count").textContent`);
-  check(Number(besideAfter) === Number(besideBefore) - 1, "the count beside ‹: one less", { besideBefore, besideAfter });
+  check(Number(besideAfter) === Number(besideBefore) - 1 + keptBeside, "the count beside ‹: one less — unless kept", { besideBefore, besideAfter, keptBeside });
   await sam.eval(`closeChat(), true`);
 
   step("…Sam away (no connection) while the last one past the page ends: back, its unread gone");
@@ -75,7 +90,8 @@ await journey("chatunread: a chat ended while not loaded — its unread leaves t
   await server(`close_chat ${past[4]} ${samId}`);
   await restoreAndWait(sam);
   await sam.waitFor(`!unreadRest.has(${past[4]})`, "gone after the rebuild", 10000);
-  check((await total(sam)) === beforeAway - awayN, "the count dropped by its unread", { before: beforeAway, after: await total(sam), awayN });
+  const keptAway = await keptUnread(sam, past[4]);
+  check((await total(sam)) === beforeAway - awayN + keptAway, "the count dropped by its unread — unless kept, with it", { before: beforeAway, after: await total(sam), awayN, keptAway });
   check((await sam.eval(`unreadMore`)) === 0 && (await sam.eval(`unreadRest.size`)) === 0, "nothing left counted apart");
   await watchClosed(sam);
 
@@ -107,8 +123,9 @@ await journey("chatunread: a chat ended while not loaded — its unread leaves t
   const beforeSaid = await total(tom);
   await server(`close_chat ${saidId} ${tomId}`);
   await heardClosed(tom, saidId, "ended after its message");
-  check((await total(tom)) === beforeSaid - saidUnread, "the count dropped by all its unread", { before: beforeSaid, after: await total(tom) });
-  check(!(await tom.eval(`chats.has(realPeersById.get(${saidId}))`)), "the chat gone");
+  const keptSaid = await keptUnread(tom, saidId);
+  check((await total(tom)) === beforeSaid - saidUnread + keptSaid, "the count dropped by all its unread — unless kept, with it", { before: beforeSaid, after: await total(tom), keptSaid });
+  check(await tom.eval(notLive(saidId)), "the chat: never live again");
 
   step("…a page of older chats on its way (answered, not yet arrived) while one of them ends: it never comes back");
   const left = await tom.eval(`[...unreadRest.keys()].sort((a, b) => a - b)`);
@@ -122,12 +139,14 @@ await journey("chatunread: a chat ended while not loaded — its unread leaves t
   const beforeHeld = await total(tom);
   await server(`close_chat ${left[0]} ${tomId}`);
   await heardClosed(tom, left[0], "ended while the page was on its way");
-  check((await total(tom)) === beforeHeld - 1, "its unread left the count", { before: beforeHeld, after: await total(tom) });
+  const keptHeld = await keptUnread(tom, left[0]);
+  check((await total(tom)) === beforeHeld - 1 + keptHeld, "its unread left the count — unless kept, with it", { before: beforeHeld, after: await total(tom), keptHeld });
   await held.release();
   await tom.waitFor(`!olderLoading && chatsMore === null`, "the page arrived", 10000);
-  check(!(await tom.eval(`chats.has(realPeersById.get(${left[0]})) || unreadRest.has(${left[0]})`)), "the ended chat didn't come back — neither the chat nor its unread");
-  check((await tom.eval(`chats.size`)) === 33, "33 chats: 35, less the two ended", await tom.eval(`chats.size`));
-  check((await total(tom)) === beforeHeld - 1 && (await tom.eval(`unreadMore`)) === 0, "the count still right", { before: beforeHeld, after: await total(tom) });
+  check((await tom.eval(notLive(left[0]))) && !(await tom.eval(`unreadRest.has(${left[0]})`)), "the ended chat didn't come back live — nor its unread apart");
+  const keptNow = await keptCount(tom);
+  check((await tom.eval(`chats.size`)) === 33 + keptNow, "33 live chats: 35, less the two ended (kept ones besides)", { size: await tom.eval(`chats.size`), keptNow });
+  check((await total(tom)) === beforeHeld - 1 + keptHeld && (await tom.eval(`unreadMore`)) === 0, "the count still right", { before: beforeHeld, after: await total(tom) });
 
   step("…all loaded now: one of the older ones ends — counted once, not twice");
   const loadedOne = await tom.eval(`chatFor(realPeersById.get(${left[1]})).unread`);
@@ -136,7 +155,8 @@ await journey("chatunread: a chat ended while not loaded — its unread leaves t
   await tom.eval(`closeChat(), true`);
   await server(`close_chat ${left[1]} ${tomId}`);
   await heardClosed(tom, left[1], "a loaded older one");
-  check((await total(tom)) === beforeLoaded - loadedOne, "the count dropped by its unread once", { before: beforeLoaded, after: await total(tom), loadedOne });
+  const keptLoaded = await keptUnread(tom, left[1]);
+  check((await total(tom)) === beforeLoaded - loadedOne + keptLoaded, "the count dropped by its unread once — unless kept, with it", { before: beforeLoaded, after: await total(tom), loadedOne, keptLoaded });
   check((await tom.eval(`unreadMore`)) === 0, "nothing counted apart below zero");
 
   step("…an older chat READ, then past the page again after a reload (no unread): it ends — the count unchanged");
@@ -175,11 +195,13 @@ await journey("chatunread: a chat ended while not loaded — its unread leaves t
   await server(`crowd_close 1 ${umaId}`);
   await uma.waitFor(`window.__closed.length === 1`, "the close heard", 10000);
   const oldestId = await uma.eval(`window.__closed[0]`);
-  check((await total(uma)) === beforeUma - 1, "its unread left the count", { before: beforeUma, after: await total(uma) });
+  const keptUma = await keptUnread(uma, oldestId);
+  check((await total(uma)) === beforeUma - 1 + keptUma, "its unread left the count — unless kept, with it", { before: beforeUma, after: await total(uma), keptUma });
   await umaHeld.release();
-  await uma.waitFor(`!olderLoading && chats.size === 60`, "page 2 arrived: 60 loaded", 10000);
-  check(!(await uma.eval(`unreadRest.has(${oldestId}) || chats.has(realPeersById.get(${oldestId}))`)), "the ended one: not back — not its unread, not the chat");
+  const umaKept = await keptCount(uma);
+  await uma.waitFor(`!olderLoading && chats.size === 60 + ${umaKept}`, "page 2 arrived: 60 loaded (kept ones besides)", 10000);
+  check((await uma.eval(notLive(oldestId))) && !(await uma.eval(`unreadRest.has(${oldestId})`)), "the ended one: not back live — not its unread apart");
   check((await uma.eval(`unreadRest.size`)) === 4, "4 still past page 2", await uma.eval(`unreadRest.size`));
-  check((await total(uma)) === beforeUma - 1, "the count still right", { before: beforeUma, after: await total(uma) });
+  check((await total(uma)) === beforeUma - 1 + keptUma, "the count still right", { before: beforeUma, after: await total(uma), keptUma });
   check(uma.errors.length === 0, "no page errors", uma.errors);
 });

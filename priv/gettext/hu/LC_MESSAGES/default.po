@@ -13,6 +13,14 @@ msgstr "(kérés visszavonva)"
 msgid "1 bag of laundry"
 msgstr "1 zsák szennyes"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "A new chat started here"
+msgstr "Itt kezdődött egy új csevegés"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "About an account they deleted"
+msgstr "Egy általa törölt fiókról"
+
 #: priv/static/app.js
 msgid "Accept ride"
 msgstr "Fuvar elfogadása"
@@ -112,6 +120,10 @@ msgstr "Már fel van függesztve — a felfüggesztés marad, ahogy van."
 #: priv/static/app.js
 msgid "Also block {name}"
 msgstr "{name} letiltása is"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Also dismiss their open reports about others ({count})"
+msgstr "Másokról szóló nyitott jelentéseit is elveti ({count})"
 
 #: priv/static/index.html
 msgid "Amount (optional)"
@@ -286,6 +298,10 @@ msgid "Blocked people"
 msgstr "Letiltott személyek"
 
 #: priv/static/app.js
+msgid "Blocked."
+msgstr "Letiltva."
+
+#: priv/static/app.js
 msgid "Blocked. To undo it, tap your profile picture at the top left, then Blocked people at the bottom."
 msgstr "Letiltva. A visszavonáshoz koppints a bal felső sarokban a profilképedre, majd alul a Letiltott személyek lehetőségre."
 
@@ -388,6 +404,10 @@ msgstr "Módosítottad őket?"
 #: priv/static/index.html
 msgid "Chat"
 msgstr "Csevegés"
+
+#: priv/static/app.js
+msgid "Chat ended"
+msgstr "A csevegés véget ért"
 
 #: priv/static/app.js, priv/static/browse.js
 msgid "Chat with {name} ended"
@@ -537,7 +557,7 @@ msgstr "Nem érhető el a szerver – próbáld újra"
 msgid "Couldn't reach {brand} — check your connection and try again."
 msgstr "Nem érhető el a {brand} – ellenőrizd a kapcsolatot, és próbáld újra."
 
-#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't reach {brand} — try again"
 msgstr "Nem érhető el a {brand} – próbáld újra"
 
@@ -557,7 +577,7 @@ msgstr "Nem sikerült menteni ezen a telefonon"
 msgid "Couldn't save right now — try again in a moment."
 msgstr "Most nem sikerült menteni – próbáld újra egy kicsit később."
 
-#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't save that — try again"
 msgstr "Nem sikerült menteni – próbáld újra"
 
@@ -613,6 +633,10 @@ msgstr "Fiókom törlése"
 #: priv/static/index.html
 msgid "Delete your account?"
 msgstr "Törlöd a fiókodat?"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Deleted account"
+msgstr "Törölt fiók"
 
 #: priv/static/app.js
 msgid "Demo"
@@ -920,7 +944,11 @@ msgstr "Az üzenetben túl sok jel van egyetlen betűn"
 msgid "Message too long — keep it under {max} characters"
 msgstr "Túl hosszú az üzenet – legyen rövidebb {max} karakternél"
 
-#: priv/static/index.html
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Messages sent with it: {count}"
+msgstr "Vele küldött üzenetek: {count}"
+
+#: priv/static/app.js, priv/static/index.html
 msgid "Message…"
 msgstr "Üzenet…"
 
@@ -1052,6 +1080,10 @@ msgstr "Még semmi."
 msgid "Off — no approval needed"
 msgstr "Ki — nem kell jóváhagyás"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
+msgid "Offensive name or photo"
+msgstr "Sértő név vagy fotó"
+
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "One of these isn't right — check it and save again."
 msgstr "Valami nem stimmel — ellenőrizd, és mentsd újra."
@@ -1094,6 +1126,10 @@ msgstr "Az oldal nem található — {brand}"
 #: priv/static/app.js, priv/static/index.html
 msgid "Payment I accept"
 msgstr "Elfogadott fizetési módok"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
+msgid "Payment problem"
+msgstr "Fizetési probléma"
 
 #: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "People"
@@ -1187,7 +1223,7 @@ msgstr "Elutasítva"
 msgid "Rejected."
 msgstr "Elutasítva."
 
-#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js, priv/static/index.html
 msgid "Remove"
 msgstr "Eltávolítás"
 
@@ -1233,6 +1269,14 @@ msgid_plural "Reported by {count} people"
 msgstr[0] "{count} ember jelentette"
 msgstr[1] "{count} ember jelentette"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reporter can't report"
+msgstr "A bejelentő nem jelenthet"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reporter is banned"
+msgstr "A bejelentő felfüggesztve"
+
 #: priv/static/app.js
 msgid "Reporting is turned off for your account"
 msgstr "A jelentés ki van kapcsolva a fiókodban"
@@ -1260,6 +1304,10 @@ msgstr "Jelentések"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Reports dismissed"
 msgstr "Jelentések elvetve"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Reports they sent dismissed"
+msgstr "Az általa küldött jelentések elvetve"
 
 #: priv/static/app.js
 msgid "Request cancelled"
@@ -1453,6 +1501,10 @@ msgstr "Beállítások › Adatvédelem és biztonság › Helymeghatározás �
 msgid "Settings › Privacy & Security › Location Services › {app} › While Using the App, and turn on Precise Location"
 msgstr "Beállítások › Adatvédelem és biztonság › Helymeghatározás › {app} › Az app használata közben, és kapcsold be a Pontos helyzet beállítást"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Show more"
+msgstr "Több megjelenítése"
+
 #: priv/static/app.js
 msgid "Show or hide the map's credits"
 msgstr "Térképforrások megjelenítése vagy elrejtése"
@@ -1524,6 +1576,10 @@ msgid "Tap again to end"
 msgstr "Koppints újra a befejezéshez"
 
 #: priv/static/app.js
+msgid "Tap again to remove"
+msgstr "Koppints újra az eltávolításhoz"
+
+#: priv/static/app.js
 msgid "Tap to remove"
 msgstr "Koppints az eltávolításhoz"
 
@@ -1538,6 +1594,10 @@ msgstr "Feltételek"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "That account is gone."
 msgstr "Ez a fiók már nem létezik."
+
+#: priv/static/app.js
+msgid "That account was deleted"
+msgstr "Ezt a fiókot törölték"
 
 #: priv/static/app.js
 msgid "That doesn't look like a phone number"
@@ -1771,6 +1831,10 @@ msgstr "Már van nyitott kérésed"
 msgid "You already requested a ride from {name}"
 msgstr "Már kértél fuvart tőle: {name}"
 
+#: priv/static/browse.js
+msgid "You blocked {name}"
+msgstr "Letiltottad: {name}"
+
 #: priv/static/index.html
 msgid "You can refresh after your ride"
 msgstr "A fuvar után frissíthetsz"
@@ -1778,6 +1842,10 @@ msgstr "A fuvar után frissíthetsz"
 #: priv/static/googlerefresh.js
 msgid "You can refresh your name and photo after your ride"
 msgstr "A nevedet és a fotódat a fuvar után frissítheted"
+
+#: priv/static/app.js
+msgid "You can report it until {date} — then it's deleted."
+msgstr "{date}-ig jelentheted — utána törlődik."
 
 #: priv/static/app.js
 msgid "You drove · {when}"
@@ -1878,6 +1946,10 @@ msgstr "Saját adatvédelmi oldalad (nem kötelező)"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Your own Terms of Use page (optional)"
 msgstr "Saját felhasználási feltételek oldalad (nem kötelező)"
+
+#: priv/static/app.js
+msgid "Your recent messages with {name} go with the report, so the admins can read them."
+msgstr "A legutóbbi üzeneteid {name} személlyel a jelentéssel együtt mennek, hogy az adminisztrátorok elolvashassák őket."
 
 #: priv/static/rehydrate.js
 msgid "Your ride ended"
@@ -2163,6 +2235,10 @@ msgstr "{make} {model}"
 #: priv/static/app.js
 msgid "{max} at most"
 msgstr "Legfeljebb {max}"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "{name} (reporter)"
+msgstr "{name} (bejelentő)"
 
 #: priv/static/browse.js
 msgid "{name} ended the chat"

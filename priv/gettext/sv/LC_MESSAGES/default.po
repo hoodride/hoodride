@@ -13,6 +13,14 @@ msgstr "(förfrågan återkallad)"
 msgid "1 bag of laundry"
 msgstr "1 påse tvätt"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "A new chat started here"
+msgstr "Här började en ny chatt"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "About an account they deleted"
+msgstr "Om ett konto personen har raderat"
+
 #: priv/static/app.js
 msgid "Accept ride"
 msgstr "Acceptera skjutsen"
@@ -112,6 +120,10 @@ msgstr "Redan avstängd — avstängningen står kvar som den är."
 #: priv/static/app.js
 msgid "Also block {name}"
 msgstr "Blockera även {name}"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Also dismiss their open reports about others ({count})"
+msgstr "Avfärda även personens öppna anmälningar av andra ({count})"
 
 #: priv/static/index.html
 msgid "Amount (optional)"
@@ -286,6 +298,10 @@ msgid "Blocked people"
 msgstr "Blockerade personer"
 
 #: priv/static/app.js
+msgid "Blocked."
+msgstr "Blockerad."
+
+#: priv/static/app.js
 msgid "Blocked. To undo it, tap your profile picture at the top left, then Blocked people at the bottom."
 msgstr "Blockerad. Ångra genom att trycka på din profilbild uppe till vänster och sedan på Blockerade personer längst ned."
 
@@ -388,6 +404,10 @@ msgstr "Har du ändrat dem?"
 #: priv/static/index.html
 msgid "Chat"
 msgstr "Chatt"
+
+#: priv/static/app.js
+msgid "Chat ended"
+msgstr "Chatten har avslutats"
 
 #: priv/static/app.js, priv/static/browse.js
 msgid "Chat with {name} ended"
@@ -537,7 +557,7 @@ msgstr "Det gick inte att nå servern. Försök igen"
 msgid "Couldn't reach {brand} — check your connection and try again."
 msgstr "Det gick inte att nå {brand}. Kontrollera anslutningen och försök igen."
 
-#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't reach {brand} — try again"
 msgstr "Det gick inte att nå {brand}. Försök igen"
 
@@ -557,7 +577,7 @@ msgstr "Kunde inte spara det på den här telefonen"
 msgid "Couldn't save right now — try again in a moment."
 msgstr "Det gick inte att spara just nu. Försök igen om en stund."
 
-#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't save that — try again"
 msgstr "Det gick inte att spara. Försök igen"
 
@@ -613,6 +633,10 @@ msgstr "Radera mitt konto"
 #: priv/static/index.html
 msgid "Delete your account?"
 msgstr "Vill du radera ditt konto?"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Deleted account"
+msgstr "Raderat konto"
 
 #: priv/static/app.js
 msgid "Demo"
@@ -920,7 +944,11 @@ msgstr "Meddelandet har för många tecken staplade på samma bokstav"
 msgid "Message too long — keep it under {max} characters"
 msgstr "Meddelandet är för långt: håll det under {max} tecken"
 
-#: priv/static/index.html
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Messages sent with it: {count}"
+msgstr "Meddelanden som skickades med: {count}"
+
+#: priv/static/app.js, priv/static/index.html
 msgid "Message…"
 msgstr "Meddelande…"
 
@@ -1052,6 +1080,10 @@ msgstr "Inget än."
 msgid "Off — no approval needed"
 msgstr "Av – inget godkännande behövs"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
+msgid "Offensive name or photo"
+msgstr "Stötande namn eller bild"
+
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "One of these isn't right — check it and save again."
 msgstr "Något av detta stämmer inte – kontrollera och spara igen."
@@ -1094,6 +1126,10 @@ msgstr "Sidan hittades inte — {brand}"
 #: priv/static/app.js, priv/static/index.html
 msgid "Payment I accept"
 msgstr "Betalning jag tar emot"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
+msgid "Payment problem"
+msgstr "Problem med betalningen"
 
 #: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "People"
@@ -1187,7 +1223,7 @@ msgstr "Avvisad"
 msgid "Rejected."
 msgstr "Avvisad."
 
-#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js, priv/static/index.html
 msgid "Remove"
 msgstr "Ta bort"
 
@@ -1233,6 +1269,14 @@ msgid_plural "Reported by {count} people"
 msgstr[0] "Anmäld av {count} person"
 msgstr[1] "Anmäld av {count} personer"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reporter can't report"
+msgstr "Anmälaren kan inte anmäla"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reporter is banned"
+msgstr "Anmälaren är avstängd"
+
 #: priv/static/app.js
 msgid "Reporting is turned off for your account"
 msgstr "Anmälningar är avstängda för ditt konto"
@@ -1260,6 +1304,10 @@ msgstr "Anmälningar"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Reports dismissed"
 msgstr "Anmälningar avfärdade"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Reports they sent dismissed"
+msgstr "Anmälningar personen skickade avfärdade"
 
 #: priv/static/app.js
 msgid "Request cancelled"
@@ -1453,6 +1501,10 @@ msgstr "Inställningar › Integritet och säkerhet › Platstjänster › {app}
 msgid "Settings › Privacy & Security › Location Services › {app} › While Using the App, and turn on Precise Location"
 msgstr "Inställningar › Integritet och säkerhet › Platstjänster › {app} › Medan appen används, och slå på Exakt plats"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Show more"
+msgstr "Visa fler"
+
 #: priv/static/app.js
 msgid "Show or hide the map's credits"
 msgstr "Visa eller dölj kartans källhänvisningar"
@@ -1524,6 +1576,10 @@ msgid "Tap again to end"
 msgstr "Tryck igen för att avsluta"
 
 #: priv/static/app.js
+msgid "Tap again to remove"
+msgstr "Tryck igen för att ta bort"
+
+#: priv/static/app.js
 msgid "Tap to remove"
 msgstr "Tryck för att ta bort"
 
@@ -1538,6 +1594,10 @@ msgstr "Villkor"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "That account is gone."
 msgstr "Det kontot finns inte längre."
+
+#: priv/static/app.js
+msgid "That account was deleted"
+msgstr "Det kontot har raderats"
 
 #: priv/static/app.js
 msgid "That doesn't look like a phone number"
@@ -1771,6 +1831,10 @@ msgstr "Du har redan en öppen förfrågan"
 msgid "You already requested a ride from {name}"
 msgstr "Du har redan bett {name} om skjuts"
 
+#: priv/static/browse.js
+msgid "You blocked {name}"
+msgstr "Du har blockerat {name}"
+
 #: priv/static/index.html
 msgid "You can refresh after your ride"
 msgstr "Du kan uppdatera efter skjutsen"
@@ -1778,6 +1842,10 @@ msgstr "Du kan uppdatera efter skjutsen"
 #: priv/static/googlerefresh.js
 msgid "You can refresh your name and photo after your ride"
 msgstr "Du kan uppdatera ditt namn och din bild efter skjutsen"
+
+#: priv/static/app.js
+msgid "You can report it until {date} — then it's deleted."
+msgstr "Du kan anmäla den till och med {date} – sedan raderas den."
 
 #: priv/static/app.js
 msgid "You drove · {when}"
@@ -1878,6 +1946,10 @@ msgstr "Din egen integritetspolicysida (valfritt)"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Your own Terms of Use page (optional)"
 msgstr "Din egen sida med användarvillkor (valfritt)"
+
+#: priv/static/app.js
+msgid "Your recent messages with {name} go with the report, so the admins can read them."
+msgstr "Dina senaste meddelanden med {name} skickas med anmälan så att administratörerna kan läsa dem."
 
 #: priv/static/rehydrate.js
 msgid "Your ride ended"
@@ -2163,6 +2235,10 @@ msgstr "{make} {model}"
 #: priv/static/app.js
 msgid "{max} at most"
 msgstr "Högst {max}"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "{name} (reporter)"
+msgstr "{name} (anmälare)"
 
 #: priv/static/browse.js
 msgid "{name} ended the chat"

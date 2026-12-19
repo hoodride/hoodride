@@ -67,6 +67,10 @@ const PROTOCOL = 6;
 // messages an open chat keeps: the server's own (Limits.chat_history —
 // LimitsTest checks the two agree)
 const CHAT_KEEP = 20;
+// a chat the other person ended (or a block, or someone away) stays here,
+// read-only, this long so it can be reported — then goes: the server's own
+// (Limits.ended_chat_keep_ms — LimitsTest; owner, 2026-12-16)
+const ENDED_CHAT_KEEP_MS = 1209600000;
 // this phone's read marks kept for chats on pages not loaded yet (the
 // newest; applyReadState): a few bytes each, ten pages of chats
 const READ_KEEP_UNLOADED = 300;
@@ -420,7 +424,10 @@ let draftsWaiting = {};
 function allDrafts() {
   // (…and text waiting to be put back after the app's own reload: round AL)
   const waiting = Object.values(draftsWaiting).map((x) => x.text);
-  return [$("chat-input") ? $("chat-input").value : "", ...[...chats.values()].map((c) => c.draft || ""), ...waiting].join("");
+  // (the box of an ended chat on screen: greyed, can't be sent — never
+  // holding off an update: round 11)
+  const boxText = $("chat-input") && !$("chat-input").disabled ? $("chat-input").value : "";
+  return [boxText, ...[...chats.values()].map((c) => (c.ended ? "" : c.draft || "")), ...waiting].join("");
 }
 
 // ===== Mock peers (demo) =====
@@ -1935,7 +1942,8 @@ function reloadKeepingTrip() {
   // reload nobody knew the person, the text was dropped (round AL review).
   // ("server" is noted but not used: putBackDrafts.) Still waiting from the last such
   // reload (before her chats came): carried on
-  if (state.chatPeer && chats.has(state.chatPeer)) chats.get(state.chatPeer).draft = $("chat-input").value;
+  // (never an ended row's greyed box: it became a new chat's draft — round 14)
+  if (state.chatPeer && chats.has(state.chatPeer) && !chats.get(state.chatPeer).ended) chats.get(state.chatPeer).draft = $("chat-input").value;
   const drafts = { ...draftsWaiting };
   for (const [p, c] of chats)
     if (c.draft && c.draft.trim() && Number.isSafeInteger(p.id) && p.id > 0)
@@ -1943,7 +1951,7 @@ function reloadKeepingTrip() {
   HoodSession.noteDrafts(tabStorage(), drafts, owner);
   // …and the chat on screen, open again after (later list #15, 2026-12-10)
   if (!$("chat").classList.contains("hidden"))
-    HoodSession.noteOpenChat(tabStorage(), state.chatView === "list" ? "list" : state.chatPeer && state.chatPeer.id, owner);
+    HoodSession.noteOpenChat(tabStorage(), state.chatView === "list" || isEndedRow(state.chatPeer) ? "list" : state.chatPeer && state.chatPeer.id, owner);
   location.reload();
 }
 // what crossed such a reload, waiting to be put back once she's signed in
@@ -1972,7 +1980,10 @@ function putBackDrafts() {
     // have becomes a new chat when it says so (maybeNew); with every chat
     // already here (chatsMore null), a missing one is made as her phone's
     // own (olderChat)
-    olderChat(p, false).draft = x.text;
+    // (never into an ended chat — greyed, it can't be cleared, and held off
+    // updates: round 12)
+    const oc = olderChat(p, false);
+    if (!oc.ended) oc.draft = x.text;
   }
   draftsWaiting = {};
 }
@@ -4465,9 +4476,6 @@ async function connectSocket() {
   // ended_by: someone tapped End chat (the chat fix, 2026-11-12) — else the
   // server ended it (someone away past grace)
   userChannel.on("chat_closed", ({ peer_id, ended_by, reason }) => {
-    // what this phone kept of it goes with it (store and forward, 4b) — a
-    // chat not loaded here too
-    HoodChatStore.forget(storageOrNull(), state.realUser.id, peer_id);
     // a chat past the first page (not loaded yet): its unread, counted
     // apart, goes with it — it stayed in the 💬 count for a chat gone
     // (review of the block journeys, 2026-11-20). closeChatWith redraws it
@@ -4477,13 +4485,37 @@ async function connectSocket() {
     const peer = realPeersById.get(peer_id);
     // (closed by your own block — HoodBlocks: yours, nothing to tell you)
     const mine = peer && peer.blocking;
+    // what this phone kept of a chat not here (store and forward, 4b): gone
+    // when you ended it (here or on another device); else kept, read-only,
+    // as ended — shown after a reload (owner, 2026-12-16). One here:
+    // closeChatWith
+    // (your End chat — here or on another device: everything with them
+    // gone, their ended rows too — closeChatWith, with or without a chat
+    // here: owner, 2026-12-17)
+    if (!(peer && chats.has(peer))) {
+      if (!mine && ended_by != null && ended_by === state.realUser.id) {
+        // (the person not in memory — rows don't hold them: their rows here
+        // go too, not only the copies — round 14)
+        if (!peer && !DEMO) {
+          HoodChatStore.forgetPeer(storageOrNull(), state.realUser.id, peer_id);
+          if (isEndedRow(state.chatPeer) && state.chatPeer.id === peer_id) state.chatView = "list";
+          endedRowsOf(peer_id).forEach(forgetEndedRow);
+        }
+      } else {
+        // (its unread: theirs past this phone's read mark, as at a reload —
+        // the count kept apart may name messages the server drops with it:
+        // round 11)
+        endKeptCopy(peer_id, mine ? "blocked" : reason === "ended" ? "neutral" : ended_by == null ? "away" : ended_by === peer_id ? "peer" : "neutral", peer ? peer.name : "");
+        if (chatListShown()) renderChat();
+      }
+    }
     // (he ended it with her request: its decline said it — kept: round SQ)
     const declined = !!declinedJustNow && declinedJustNow.id === peer_id && ended_by === peer_id && Date.now() - declinedJustNow.at < 5000;
     if (declined) declinedJustNow = null;
     closeChatWith(
       peer,
       mine
-        ? "me"
+        ? "blocked"
         : declined
           ? "declined"
         : reason === "ended"
@@ -4501,7 +4533,7 @@ async function connectSocket() {
   userChannel.on("msg", (m) => {
     const peer = ensurePeer(m.from);
     if (m.spot) rememberOwnSpot(peer, { spot: m.spot, age_ms: 0 });
-    receiveMsg(peer, m.text, { ts: m.ts, id: m.id });
+    receiveMsg(peer, m.text, { ts: m.ts, id: m.id, tag: m.tag });
     refreshChatDistance();
   });
 
@@ -4771,10 +4803,295 @@ function showSessionMoved() {
   document.body.appendChild(el);
 }
 
+// ===== A chat ended, kept (owner, 2026-12-16/17 — "B") =====
+// Ended by the other person — End chat, a block either way, someone away,
+// an account gone or banned, a restart — it stays, read-only, so it can be
+// reported: a ROW OF ITS OWN in the list, never merged into a new chat with
+// them (owner, 2026-12-17: rounds 11–13 kept finding what merging broke).
+// Its last line says how (HoodBrowse.endedLine), the box greyed, End chat
+// becomes Remove (this phone only, that row). A new chat with them is a
+// row of its own beside it. Ended by your own End chat: gone at once — with
+// every ended row of theirs (owner, 2026-12-17: "she wants it all gone").
+// Kept ENDED_CHAT_KEEP_MS from its LAST message (the server's time).
+const KEEP_S = ENDED_CHAT_KEEP_MS / 1000;
+const serverNowS = () => (Date.now() + chatSkew) / 1000;
+const lastTsOf = (msgs) => (msgs.length ? msgs[msgs.length - 1].ts : -Infinity);
+const stillKept = (msgs) => lastTsOf(msgs) + KEEP_S > serverNowS();
+const withAt = (m) => ({ ...m, at: HoodChatList.localAt(m.ts, chatSkew) });
+
+// an ended chat's row: its own key in `chats` (the person's live chat is
+// keyed by the person) — the same object for the same ended chat (`k`: its
+// last message's id, HoodChatStore), so a reload keeps it on screen. Its
+// name and photo: the person's now; nothing else of theirs is its (a
+// request, a place on the map, a ride)
+const endedRows = new Map();
+const isEndedRow = (p) => !!p && p.endedKey != null;
+function endedRow(peerId, k, name) {
+  const id = `${peerId}_${k}`;
+  let row = endedRows.get(id);
+  if (!row) {
+    const given = name || "";
+    row = {
+      kind: "person",
+      id: peerId,
+      endedKey: k,
+      pos: null,
+      chatClosed: true,
+      get name() {
+        const p = realPeersById.get(peerId);
+        return (p && p.name && p.name !== "…" ? p.name : given) || "…";
+      },
+      set name(_) {},
+      get photo() {
+        const p = realPeersById.get(peerId);
+        return p ? p.photo : null;
+      },
+      set photo(_) {},
+    };
+    endedRows.set(id, row);
+  }
+  return row;
+}
+// the person an ended row is with (Report, Block: theirs — never the row's)
+const liveOf = (p) => (isEndedRow(p) ? ensurePeer({ id: p.id, name: p.name }) : p);
+// their ended rows here, newest first
+const endedRowsOf = (peerId) =>
+  [...chats.keys()].filter((p) => isEndedRow(p) && p.id === peerId).sort((a, b) => b.endedKey - a.endedKey);
+
+// the chat's messages the server sent (an id each), here and kept on this
+// phone — one list, the newest CHAT_KEEP
+function endedMsgs(peer, c) {
+  const kept = HoodChatStore.read(storageOrNull(), state.realUser.id, peer.id).msgs;
+  // (a chat not loaded yet holds what came live meanwhile — real
+  // messages, marked: kept with it — round 14)
+  const here = c.msgs.filter((m) => m.id != null);
+  return HoodChatStore.merge(here, kept, 0, CHAT_KEEP).map(withAt);
+}
+// theirs past this phone's read mark (a chat whose own count isn't here)
+function unreadByMarks(peerId, msgs) {
+  const mark = (HoodReadStore.read(storageOrNull(), state.realUser.id) || {})[peerId];
+  return msgs.filter((m) => !m.mine && (!mark || HoodReadStore.newer(m, mark))).length;
+}
+// an ended chat kept here (HoodChatStore.readEnded's), in the list: its
+// row. Its unread not known (ended while away, -1): theirs past this
+// phone's read mark — kept so
+function showEnded(e) {
+  // (a row kept only on this page holding this copy's last message: the
+  // same chat — storage was full when it ended, an older copy of it made
+  // ended since (a reconnect's prune). The page's row is the whole of it:
+  // that one, never a second; the older copy gone — round 18)
+  const here = endedRowsOf(e.peer).find((r) => chats.get(r).onlyHere && chats.get(r).msgs.some((m) => m.id === e.key));
+  if (here) {
+    const c = chats.get(here);
+    if (here.endedKey === e.key) {
+      c.onlyHere = false;
+      HoodChatStore.updateEnded(storageOrNull(), state.realUser.id, e.peer, e.key, { why: c.ended.why });
+    } else HoodChatStore.forgetEnded(storageOrNull(), state.realUser.id, e.peer, e.key);
+    return here;
+  }
+  const row = endedRow(e.peer, e.key, e.name);
+  if (chats.has(row)) return row;
+  const msgs = e.msgs.map(withAt);
+  let unread = e.unread;
+  if (unread < 0) {
+    unread = unreadByMarks(e.peer, msgs);
+    HoodChatStore.updateEnded(storageOrNull(), state.realUser.id, e.peer, e.key, { unread });
+  }
+  const last = msgs[msgs.length - 1];
+  chats.set(row, {
+    msgs,
+    unread: Math.min(unread, msgs.filter((m) => !m.mine).length),
+    replyIdx: 0,
+    server: false,
+    lastAt: last ? last.at : e.at,
+    emptyAt: e.at,
+    draft: "",
+    loaded: true,
+    summary: null,
+    since: null,
+    ended: { at: e.at, why: e.why },
+  });
+  return row;
+}
+// the live chat with `peer` ended here — `msgs` (an id each, at least one)
+// kept as an ended row of its own; the chat on screen stays on screen, as
+// that row. → the row
+function endHere(peer, c, why, msgs, isOpen) {
+  // (a chat not loaded here: its count was the server's — what it drops
+  // with the chat isn't here; theirs past the read mark instead: round 11)
+  const unread = c.loaded === false ? unreadByMarks(peer.id, msgs) : Math.min(c.unread || 0, msgs.filter((m) => !m.mine).length);
+  const at = Date.now();
+  // (on screen: where you were reading — drawn again at the newest it lost
+  // the place and the "New messages" line: round 14)
+  const reading = isOpen && c.loaded !== false ? readingPlace() : null;
+  // (closed by the server — what a send failing afterwards needs to know)
+  peer.chatClosed = true;
+  chats.delete(peer);
+  // (storage blocked: on this page all the same — known by its last message)
+  const stored = HoodChatStore.end(storageOrNull(), state.realUser.id, peer.id, msgs, at, why, peer.name, unread, CHAT_KEEP);
+  const k = stored ?? msgs[msgs.length - 1].id;
+  const row = endedRow(peer.id, k, peer.name);
+  // (unsent text: never a draft of a chat that can't be written in — it
+  // held off updates for 14 days: round 11. On screen it stays, greyed)
+  chats.set(row, { msgs, unread, replyIdx: 0, server: false, lastAt: c.lastAt, lastId: c.lastId, emptyAt: c.emptyAt, draft: "", loaded: true, summary: null, since: null, ended: { at, why }, place: c.place, onlyHere: stored == null });
+  if (state.chatPeer === peer) state.chatPeer = row;
+  // ("Tap again to end" armed for the live chat: never a Remove of the row)
+  if (endArmed === peer) disarmEndChat();
+  // (their other rows as this phone keeps them now — its budget took their
+  // oldest messages: HoodChatStore.ENDED_MESSAGES; not kept — storage
+  // blocked or full: the budget here, on this page)
+  syncEndedRows(peer.id, row, stored != null);
+  if (isOpen) {
+    if (document.activeElement === $("chat-input")) $("chat-input").blur();
+    chatLineMsg = reading && reading.lineId != null ? msgs.find((m) => m.id === reading.lineId) || null : null;
+    renderChat();
+    if (reading && !reading.stuck) backToReadingPlace(reading, msgs);
+  }
+  return row;
+}
+// a chat not here (a page not loaded yet) ended: what this phone kept of
+// it, an ended row — its unread counted by the read marks
+function endKeptCopy(peerId, why, name) {
+  if (DEMO) return;
+  const s = storageOrNull();
+  const k = HoodChatStore.read(s, state.realUser.id, peerId);
+  const key = HoodChatStore.end(s, state.realUser.id, peerId, k.msgs, Date.now(), why, name || k.name, -1, CHAT_KEEP);
+  const e = key == null ? null : HoodChatStore.readEnded(s, state.realUser.id, peerId, key);
+  if (e) syncEndedRows(peerId, showEnded(e), true);
+}
+// their ended rows as this phone keeps them after a new one (owner,
+// 2026-12-18: at most HoodChatStore.ENDED_MESSAGES of a person's, their
+// oldest messages gone first — a row only when it's empty; round 15: the
+// list showed what storage no longer had). `fresh`: the row just made —
+// kept as it is. `stored`: its copy written — the rows as storage has them;
+// not (storage blocked or full — round 16: a row only on this page
+// vanished, and the budget held nowhere): the same budget, here. The row
+// on screen trimmed: drawn again where you were reading; gone: the list
+function syncEndedRows(peerId, fresh, stored) {
+  const s = storageOrNull();
+  if (DEMO) return;
+  const shown = isEndedRow(state.chatPeer) && !$("chat").classList.contains("hidden") && state.chatView !== "list" ? state.chatPeer : null;
+  const trim = (row, msgs) => {
+    const c = chats.get(row);
+    if (!msgs.length) return forgetEndedRow(row);
+    if (msgs.length >= c.msgs.length) return;
+    const reading = row === shown ? readingPlace() : null;
+    c.msgs = msgs;
+    c.unread = Math.min(c.unread, c.msgs.filter((m) => !m.mine).length);
+    if (row !== shown) return;
+    // (the "New messages" line's message trimmed away: above the first of
+    // theirs left, as a dropped one — round 17)
+    if (reading && reading.lineId != null) chatLineMsg = c.msgs.find((m) => m.id === reading.lineId) || (c.unread > 0 ? c.msgs.find((m) => !m.mine) || null : null);
+    renderChat();
+    if (reading && !reading.stuck) backToReadingPlace(reading, c.msgs);
+  };
+  // (a row kept only on this page — storage full or blocked when it ended:
+  // never read back from storage as gone — round 17)
+  if (stored && s) {
+    endedRowsOf(peerId).forEach((row) => {
+      if (row === fresh || chats.get(row).onlyHere) return;
+      const e = HoodChatStore.readEnded(s, state.realUser.id, peerId, row.endedKey);
+      trim(row, e ? e.msgs.map(withAt) : []);
+    });
+  }
+  {
+    // (the budget here too — storage's leaves out what only this page has:
+    // oldest first, their oldest messages go)
+    const rows = endedRowsOf(peerId).reverse();
+    let over = rows.reduce((n, row) => n + chats.get(row).msgs.length, 0) - HoodChatStore.ENDED_MESSAGES;
+    for (const row of rows) {
+      if (over <= 0 || row === fresh) break;
+      const msgs = chats.get(row).msgs;
+      const cut = Math.min(over, msgs.length);
+      over -= cut;
+      trim(row, msgs.slice(cut));
+    }
+  }
+  if (shown && !chats.has(shown)) {
+    state.chatView = "list";
+    renderChat();
+  }
+}
+// a reload: the ended chats kept here, back in the list (the server has
+// none of them) — the ones past their time gone
+function restoreEnded() {
+  if (DEMO) return;
+  const kept = HoodChatStore.kept(storageOrNull(), state.realUser.id, serverNowS(), KEEP_S);
+  kept.forEach(showEnded);
+  // (round 19: read back whole, with a row kept only on this page — the
+  // person's budget here too, as at an end)
+  new Set(kept.map((e) => e.peer)).forEach((peerId) => {
+    if (endedRowsOf(peerId).some((r) => chats.get(r).onlyHere)) syncEndedRows(peerId, null, false);
+  });
+}
+// an ended row gone — here and on this phone
+function forgetEndedRow(row) {
+  chats.delete(row);
+  if (!DEMO) HoodChatStore.forgetEnded(storageOrNull(), state.realUser.id, row.id, row.endedKey);
+  if (state.chatPeer === row) state.chatPeer = null;
+  if (endArmed === row) disarmEndChat();
+}
+// past its time — from its last message: gone (opening the list, closing
+// the chat)
+function dropExpiredEnded() {
+  chats.forEach((c, p) => {
+    if (c.ended && !stillKept(c.msgs)) forgetEndedRow(p);
+  });
+}
+// how their ended rows ended, said again — your block ("You blocked"), or
+// your unblock (not so now: the neutral line — round 11) — here and kept
+function endedWhyNow(peerId, why, onlyIf = null) {
+  endedRowsOf(peerId).forEach((row) => {
+    const c = chats.get(row);
+    if (c.ended.why === why || (onlyIf && c.ended.why !== onlyIf)) return;
+    c.ended.why = why;
+    if (!DEMO) HoodChatStore.updateEnded(storageOrNull(), state.realUser.id, row.id, row.endedKey, { why });
+  });
+}
+// Remove (an ended row, tapped twice): gone from this phone — the list
+// after it, as your End chat; nothing left: closed
+function removeEnded(row) {
+  forgetEndedRow(row);
+  if (document.activeElement === $("chat-input")) $("chat-input").blur();
+  state.chatPeer = null;
+  if (chats.size) {
+    state.chatView = "list";
+    renderChat();
+  } else closeChat();
+  refreshControls();
+}
+// an ended chat's lines: how it ended, and — if it can be — until when it
+// can be reported (its last message + ENDED_CHAT_KEEP_MS; only messages
+// with the server's mark can go: none — nothing promised)
+// the ended line with the name in its own <bdi> — a name ending in
+// punctuation ("Sam Jr.") flipped it across an Arabic sentence: round 12
+function endedLineNodes(why, name) {
+  const mark = "\u0001";
+  const [before, after = ""] = HoodBrowse.endedLine(why, mark).split(mark);
+  const bdi = document.createElement("bdi");
+  bdi.textContent = name;
+  return [before, bdi, after];
+}
+function endedNote(peer, why, msgs, gone = false) {
+  const el = document.createElement("div");
+  el.className = "chat-ended-note";
+  const line = document.createElement("p");
+  line.append(...endedLineNodes(why, peer.name || ""));
+  el.append(line);
+  if (!gone && msgs.some((m) => m.tag != null) && stillKept(msgs)) {
+    const until = document.createElement("p");
+    until.className = "muted";
+    until.textContent = t("You can report it until {date} — then it's deleted.", { date: tripDay(HoodChatList.localAt(lastTsOf(msgs) + KEEP_S, chatSkew)) });
+    el.append(until);
+  }
+  return el;
+}
+
 // ===== Rehydration =====
 // the server deleted a conversation (the other person has been gone past
 // grace) — or a chat's opening found it gone (loadChat): cleared here too,
-// instead of leaving a chat that can't be used. `peer` may be unknown
+// instead of leaving a chat that can't be used. `peer` may be unknown (a
+// person — an ended row is never closed: only its Remove takes it)
 function closeChatWith(peer, endedBy = null) {
   // on screen: their chat itself — not the list you went back to from it
   // (that closed the whole list, other chats and all — owner, 2026-11-07)
@@ -4784,13 +5101,27 @@ function closeChatWith(peer, endedBy = null) {
   // the picking stayed armed, the next map tap reopened a form whose Send
   // did nothing)
   if (reqForm && reqForm.peer === peer) endRequestForm();
+  // your End chat: everything with them gone — their ended rows too (owner,
+  // 2026-12-17: "she wants it all gone"); your block: theirs say so now
+  if (peer && endedBy === "me") {
+    // (one of them on screen — ended on another device: the list after it)
+    if (isEndedRow(state.chatPeer) && state.chatPeer.id === peer.id) state.chatView = "list";
+    endedRowsOf(peer.id).forEach(forgetEndedRow);
+    if (!DEMO) HoodChatStore.forgetPeer(storageOrNull(), state.realUser.id, peer.id);
+  }
+  if (peer && endedBy === "blocked") endedWhyNow(peer.id, "blocked");
+  const had = !!peer && chats.get(peer);
+  // its messages the server sent (an id each) — on screen and kept here
+  const keptMsgs = had && !DEMO ? endedMsgs(peer, had) : [];
   const a = HoodBrowse.chatClosedActions({
-    hasChat: !!peer && chats.has(peer),
+    hasChat: !!had,
     isOpen,
     name: peer ? peer.name : "",
     endedBy,
-    others: chats.size - (peer && chats.has(peer) ? 1 : 0),
+    others: chats.size - (had ? 1 : 0),
+    messages: keptMsgs.length > 0,
   });
+  const made = a.keep ? endHere(peer, had, a.keep, keptMsgs, isOpen) : null;
   if (a.remove) {
     chats.delete(peer);
     // (the demo keeps nothing — and has no signed-in person)
@@ -4808,11 +5139,16 @@ function closeChatWith(peer, endedBy = null) {
   } else if (a.close) {
     state.chatPeer = null;
     closeChat();
-  } else if (state.chatView === "list" && !$("chat").classList.contains("hidden")) {
+  } else if (!$("chat").classList.contains("hidden") && state.chatView === "list") {
     // the list: drawn again — or, nothing left in it, closed (not an empty
     // "Chats" panel; a reload does the same — softReload)
     if (chats.size) renderChat();
     else closeChat();
+  } else if (endedBy === "blocked" && !!peer && isEndedRow(state.chatPeer) && state.chatPeer !== made && state.chatPeer.id === peer.id && chatOnScreen(state.chatPeer)) {
+    // (an ended row of theirs on screen: your block changes its line — drawn
+    // again where you were reading; nothing else changes it: round 15 —
+    // every close of theirs sent you to the newest)
+    redrawKeepingPlace();
   }
   if (a.banner) transientBanner(a.banner);
   refreshControls();
@@ -4828,6 +5164,8 @@ function fromServer(m) {
     // the server's time and id: what "read up to" compares (HoodReadStore)
     ts: m.ts,
     id: m.id,
+    // the server's mark: a report sends it (Hoodride.ChatTag)
+    tag: m.tag,
   };
 }
 
@@ -4850,11 +5188,12 @@ function withKept(peer, waiting, since) {
 // kept when the chat began on the server (`since`); one made on this phone
 // (since null) is new: nothing kept before is its
 function keepHistory(peer, c) {
-  if (DEMO || !c || c.loaded === false) return;
+  if (DEMO || !c || c.loaded === false || c.ended) return;
   const s = storageOrNull();
   const kept = c.since == null ? [] : HoodChatStore.read(s, state.realUser.id, peer.id).msgs;
   const since = c.since ?? 0;
-  HoodChatStore.save(s, state.realUser.id, peer.id, since, HoodChatStore.merge(c.msgs, kept, since, CHAT_KEEP), CHAT_KEEP);
+  // (the name too: an ended chat shown after a reload by it — round 11)
+  HoodChatStore.save(s, state.realUser.id, peer.id, since, HoodChatStore.merge(c.msgs, kept, since, CHAT_KEEP), CHAT_KEEP, peer.name);
 }
 
 // your message, answered "sent" after a reload rebuilt its chat: back among
@@ -4865,7 +5204,7 @@ function putBackSent(peer, c, m) {
   if (c.loaded === false) {
     const s = storageOrNull();
     const k = HoodChatStore.read(s, state.realUser.id, peer.id);
-    HoodChatStore.save(s, state.realUser.id, peer.id, k.since, HoodChatStore.merge(k.msgs, [m], k.since, CHAT_KEEP), CHAT_KEEP);
+    HoodChatStore.save(s, state.realUser.id, peer.id, k.since, HoodChatStore.merge(k.msgs, [m], k.since, CHAT_KEEP), CHAT_KEEP, peer.name);
     return;
   }
   // (on screen: drawn again where you were reading — renderChat alone went
@@ -4905,11 +5244,18 @@ function pruneKept(st) {
   const ids = [
     ...(st.conversations || []).map((c) => c.peer && c.peer.id),
     ...st.rest.map((r) => Array.isArray(r) && r[0]),
-    // (and any chat here now: begun since the answer was made)
-    ...[...chats.keys()].map((p) => p.id),
+    // (and any chat here now: begun since the answer was made — an ended
+    // row is no chat the server has)
+    ...[...chats.keys()].filter((p) => !isEndedRow(p)).map((p) => p.id),
   ].filter((id) => Number.isSafeInteger(id));
   const s = storageOrNull();
-  HoodChatStore.prune(s, state.realUser.id, new Set(ids));
+  // (one the server no longer has: kept as ended — owner, 2026-12-16; one
+  // begun again while away: what's before its start, the earlier chat —
+  // 2026-12-17)
+  const sinceOf = new Map();
+  (st.conversations || []).forEach((c) => c.peer && Number.isFinite(c.since) && sinceOf.set(c.peer.id, c.since));
+  st.rest.forEach((r) => Array.isArray(r) && Number.isFinite(r[1]) && sinceOf.set(r[0], r[1]));
+  HoodChatStore.prune(s, state.realUser.id, new Set(ids), Date.now(), sinceOf);
   HoodChatStore.trim(s, state.realUser.id, CHATS_KEPT);
 }
 
@@ -5221,6 +5567,8 @@ function hydrate(st) {
   // (every chat the server has now: this page and the rest — the copies of
   // any other go, they ended while this phone was away)
   pruneKept(st);
+  // (…and the ended ones kept here, back: owner, 2026-12-16)
+  restoreEnded();
   applyReadState();
 
   (st.pending_requests || []).forEach((r) => {
@@ -5616,7 +5964,8 @@ async function softReload() {
       fetchState: async () => {
         // the chat list (light reload); the chat on screen comes in full, so
         // it stays where you were reading (asked again on each try)
-        const onScreen = !$("chat").classList.contains("hidden") && state.chatView === "msgs" && state.chatPeer;
+        // (an ended row: no chat the server has — never asked for)
+        const onScreen = !$("chat").classList.contains("hidden") && state.chatView === "msgs" && !isEndedRow(state.chatPeer) && state.chatPeer;
         // (remembered: only the chat ASKED for can be judged ended by the answer)
         askedOpenId = onScreen ? onScreen.id : null;
         const res = await apiFetch("/api/state?chats=list" + (onScreen ? `&open_peer=${encodeURIComponent(onScreen.id)}` : ""));
@@ -5655,10 +6004,12 @@ async function softReload() {
   // never have had that one, and its form is what she typed — round S4)
   const knewOf = state.ride && state.ride.status === "requested" ? state.ride.peer : null;
   askingPeer = null;
-  const openChatPeerId = !$("chat").classList.contains("hidden") && state.chatPeer ? state.chatPeer.id : null;
+  // (an ended row open: its own — restored from this phone, the same row)
+  const openRow = !$("chat").classList.contains("hidden") && isEndedRow(state.chatPeer) ? state.chatPeer : null;
+  const openChatPeerId = !$("chat").classList.contains("hidden") && state.chatPeer && !openRow ? state.chatPeer.id : null;
   // a chat on screen: where you were reading it — drawing it again sent you
   // to the newest, the "New messages" line and ↓ gone (owner, 2026-11-08)
-  const reading = openChatPeerId && state.chatView !== "list" ? readingPlace() : null;
+  const reading = (openChatPeerId || openRow) && state.chatView !== "list" ? readingPlace() : null;
   // …if it was drawn: one still loading has no reading place to keep
   const wasLoaded = !!openChatPeerId && !!chats.get(state.chatPeer) && chats.get(state.chatPeer).loaded !== false;
   // …and whether it was a real chat (the server's, or with a message of its
@@ -5674,14 +6025,15 @@ async function softReload() {
   // what the server doesn't hold: the drafts, and the not-yet-written chats
   // while the window is open (HoodChatList.carried)
   const carried = HoodChatList.carried(
-    [...chats].map(([p, c]) => ({ id: p.id, server: c.server, msgs: c.msgs, draft: c.draft })),
+    [...chats].filter(([p]) => !isEndedRow(p)).map(([p, c]) => ({ id: p.id, server: c.server, msgs: c.msgs, draft: c.draft })),
     !$("chat").classList.contains("hidden")
   );
   // where you were in chats you'd left (keepPlace): by the server's id, to
   // the chats made afresh — a phone locked a minute reconnects, and every
   // kept place was lost (review, 2026-11-20)
+  // (an ended row's: kept on its own row — the same object after the reload)
   const places = [...chats]
-    .filter(([, c]) => c.place && c.place.id != null)
+    .filter(([p, c]) => !isEndedRow(p) && c.place && c.place.id != null)
     .map(([p, c]) => ({ id: p.id, place: { msg: null, offset: 0, id: c.place.id, idOffset: c.place.idOffset } }));
   // 📍 Meet here tapped, the map tap not yet: the server doesn't know
   const armedRide = state.pinArmed && state.ride ? state.ride.id : null;
@@ -5715,7 +6067,11 @@ async function softReload() {
   // review, 2026-11-20)
   carried.forEach(({ id, draft }) => {
     const p = realPeersById.get(id);
-    if (p) olderChat(p, false).draft = draft;
+    if (p) {
+      // (never into an ended chat: round 12)
+      const oc = olderChat(p, false);
+      if (!oc.ended) oc.draft = draft;
+    }
   });
   // …so it stays armed, if it's still that ride: a reload in between left
   // "Tap the map where you want to meet" on screen, and the tap did nothing
@@ -5755,7 +6111,18 @@ async function softReload() {
   // way wasn't asked — closed as "ended" though it was there; review of the
   // older chats, 2026-11-20)
   const judged = chatsMore === null || (state.chatView !== "list" && askedOpenId === (reopen && reopen.id));
-  if (reopen && openWasReal && !chats.has(reopen) && judged) {
+  // (that chat's row — its last message one it had: never an older ended row of theirs)
+  const goneRow = reopen && openWasReal && !chats.has(reopen) && judged && state.chatView !== "list" ? endedRowsOf(reopen.id).find((r) => openNow.msgs.some((m) => m.id === r.endedKey)) || null : null;
+  if (goneRow) {
+    // (on screen, found gone — kept to report, as an ended row: it stays on
+    // screen as that row, its line saying so, where you were reading — as a
+    // live end does: round 14)
+    state.chatPeer = goneRow;
+    if (reading && reading.lineId != null) chatLineMsg = chatFor(goneRow).msgs.find((m) => m.id === reading.lineId) || null;
+    renderChat();
+    if (reading && !reading.stuck) backToReadingPlace(reading, chatFor(goneRow).msgs);
+    readSeenSoon();
+  } else if (reopen && openWasReal && !chats.has(reopen) && judged) {
     state.chatPeer = null;
     // the list showing (‹ from that chat): the list stays, the other chats in
     // it — not the whole panel closed (as closeChatWith: owner, 2026-11-07;
@@ -5797,6 +6164,20 @@ async function softReload() {
     // backToUnread, which does nothing unless at the bottom with unread)
     if (state.chatView !== "list") backToUnread();
     // (always someone the app knows: the open chat holds them — peerInUse)
+  } else if (openRow && chats.has(openRow)) {
+    // an ended row on screen: the same row, back where you were reading it
+    // (restoreEnded made it again from this phone)
+    state.chatPeer = openRow;
+    if (reading && reading.lineId != null) chatLineMsg = chatFor(openRow).msgs.find((m) => m.id === reading.lineId) || null;
+    renderChat();
+    if (state.chatView !== "list") {
+      if (reading && !reading.stuck) backToReadingPlace(reading, chatFor(openRow).msgs);
+      readSeenSoon();
+    }
+  } else if (openRow && state.chatView !== "list") {
+    // (gone meanwhile — past its time: the list, or closed)
+    state.chatView = "list";
+    if (chats.size) renderChat();
   } else if (panelOpen) {
     // the chat list, opened from 💬 Chat before any chat was: drawn again
     // from what the reload brought — it showed the old rows (no new
@@ -5828,7 +6209,11 @@ async function softReload() {
 // everything hydrate rebuilds, back to a fresh page's state (the map, the
 // peer objects behind map markers, and the socket are kept)
 function resetMirror() {
+  // (ended rows kept only on this page — storage full or blocked when they
+  // ended: nothing brings them back, so they stay — round 17)
+  const onlyHere = [...chats].filter(([k, c]) => isEndedRow(k) && c.onlyHere);
   chats.clear();
+  onlyHere.forEach(([k, c]) => chats.set(k, c));
   // (a page of older chats asked for before this is not the new list's)
   listEpoch++;
   // (and the chat list's pages: hydrate sets them again)
@@ -7783,11 +8168,14 @@ $("peer-block").addEventListener("click", () => openBlockSheet(state.cardPeer, "
 $("peer-close").addEventListener("click", closePeerCard);
 $("btn-msg").addEventListener("click", () => {
   $("peer-card").classList.add("hidden");
+  // (an ended chat with them stays its own row: Message is a new chat —
+  // owner, 2026-12-17)
   openChat(state.cardPeer);
 });
 
 // ===== Chat =====
 function pruneEmptyChats() {
+  dropExpiredEnded();
   chats.forEach((c, p) => {
     if (HoodBrowse.chatPrunable(c, !!state.ride && state.ride.peer === p)) {
       chats.delete(p);
@@ -7844,6 +8232,8 @@ let endTimer = null;
 function canEndChat(peer) {
   const c = peer && chats.get(peer);
   if (!c) return false;
+  // (ended, kept: Remove — this phone only)
+  if (c.ended) return true;
   // (the demo: its pretend people, ended on this phone alone — as the real
   // one, only once a message has gone either way: an empty chat is just
   // closed, ✕ or ‹)
@@ -7857,29 +8247,45 @@ function disarmEndChat() {
   endTimer = null;
   endArmed = null;
   const b = $("chat-end");
-  b.textContent = t("End chat");
+  b.textContent = endedOnScreen() ? t("Remove") : t("End chat");
   b.classList.remove("armed");
+}
+const endedOnScreen = () => !!state.chatPeer && state.chatView !== "list" && !!chats.get(state.chatPeer) && !!chats.get(state.chatPeer).ended;
+function chatBoxEnded(ended) {
+  $("chat-input").disabled = ended;
+  $("chat-input").placeholder = ended ? t("Chat ended") : t("Message…");
+  $("chat-form").querySelector('button[type="submit"]').disabled = ended;
+  $("chat-form").classList.toggle("chat-form-ended", ended);
 }
 function showEndChat(peer) {
   if (endArmed && endArmed !== peer) disarmEndChat();
   $("chat-end").classList.toggle("hidden", !canEndChat(peer));
-  $("chat-block").classList.toggle("hidden", !canBlock(peer));
-  $("chat-report").classList.toggle("hidden", !canBlock(peer));
+  if (!endArmed) $("chat-end").textContent = endedOnScreen() ? t("Remove") : t("End chat");
+  const ended = peer && chats.get(peer) && chats.get(peer).ended;
+  // (blocked by you already: no Block again)
+  // (an ended row: the person's — HoodBrowse's ended rows have none of their own)
+  const who = peer && liveOf(peer);
+  $("chat-block").classList.toggle("hidden", !canBlock(who) || (!!ended && ended.why === "blocked"));
+  $("chat-report").classList.toggle("hidden", !canBlock(who));
 }
-$("chat-block").addEventListener("click", () => openBlockSheet(state.chatPeer, "block", $("chat-block")));
-$("chat-report").addEventListener("click", () => openReportSheet(state.chatPeer, $("chat-report")));
+$("chat-block").addEventListener("click", () => openBlockSheet(liveOf(state.chatPeer), "block", $("chat-block")));
+// (from an ended row: everything kept with them goes, as from their chat)
+$("chat-report").addEventListener("click", () => openReportSheet(liveOf(state.chatPeer), $("chat-report")));
 $("chat-end").addEventListener("click", () => {
   const peer = state.chatPeer;
   if (!canEndChat(peer)) return showEndChat(peer);
+  const ended = !!chats.get(peer).ended;
   if (endArmed !== peer) {
     endArmed = peer;
-    $("chat-end").textContent = t("Tap again to end");
+    $("chat-end").textContent = ended ? t("Tap again to remove") : t("Tap again to end");
     $("chat-end").classList.add("armed");
     clearTimeout(endTimer);
     endTimer = setTimeout(disarmEndChat, 3000);
     return;
   }
   disarmEndChat();
+  // (ended, kept: Remove — this phone only, that row, nothing to ask the server)
+  if (ended) return removeEnded(peer);
   // the demo: gone here at once, as the real one for the person ending it
   if (DEMO) {
     // (a pretend request ends with its chat, as the server ends a real one
@@ -7956,7 +8362,14 @@ function renderChat() {
       last.dir = "auto";
       // typed, not sent: "Draft" and that text (HoodChatList.preview)
       const line = HoodChatList.preview(c);
-      if (line.draft) {
+      // (ended, kept: how — greyed)
+      if (c.ended) {
+        item.classList.add("chat-item-ended");
+        // (the app's words: the page's direction — dir="auto" took it from
+        // the name: round 11)
+        last.removeAttribute("dir");
+        last.replaceChildren(...endedLineNodes(c.ended.why, peer.name || ""));
+      } else if (line.draft) {
         const label = document.createElement("span");
         label.className = "chat-draft";
         label.textContent = t("Draft");
@@ -8002,6 +8415,8 @@ function renderChat() {
     // page still says it)
     // $("chat-note").classList.toggle("hidden", state.mode !== "rider");
     $("chat-form").classList.remove("hidden");
+    // (ended, kept: the box greyed — "Chat ended", nothing can be sent)
+    chatBoxEnded(!!chatFor(state.chatPeer).ended);
     // not loaded yet: the header and the box, and "Loading…" (or Try again)
     // where the messages go — what's arrived meanwhile isn't drawn until
     // they come (loadChat). The test is "failed", never "loading": a failure
@@ -8018,6 +8433,9 @@ function renderChat() {
       if (m === chatLineMsg) box.appendChild(newMessagesLine());
       bubbleOf.set(m, appendBubble(m.text, m.mine, m));
     });
+    // (ended, kept: how, and until when it can be reported)
+    const cc = chatFor(state.chatPeer);
+    if (cc.ended) box.appendChild(endedNote(state.chatPeer, cc.ended.why, cc.msgs, !!cc.ended.gone));
   }
   // (re)drawn: the newest at the bottom, nothing waiting below
   chatScrollTo(box.scrollHeight);
@@ -8041,6 +8459,16 @@ let chatLineMsg = null;
 // first message the server knows (its id) from the top of the screen down
 // (on screen, or just below it), and how far from the top; the newest id
 // you had, so only what's newer counts on ↓
+// the chat on screen drawn again where you were reading — its "New
+// messages" line and place kept (renderChat alone goes to the newest)
+function redrawKeepingPlace() {
+  const c = chats.get(state.chatPeer);
+  const reading = c && state.chatView !== "list" ? readingPlace() : null;
+  if (reading && reading.lineId != null) chatLineMsg = c.msgs.find((m) => m.id === reading.lineId) || null;
+  renderChat();
+  if (reading && !reading.stuck) backToReadingPlace(reading, c.msgs);
+}
+
 function readingPlace() {
   const box = $("chat-messages");
   const boxTop = box.getBoundingClientRect().top;
@@ -8603,8 +9031,10 @@ function openChat(peer) {
   // the box holds THIS chat's draft (another's stays with them)
   $("chat-input").value = c.draft;
   // a place kept before a reload, its chat not on the first page then
-  if (!c.place && placesWaiting.has(peer.id)) c.place = placesWaiting.get(peer.id);
-  placesWaiting.delete(peer.id);
+  if (!isEndedRow(peer)) {
+    if (!c.place && placesWaiting.has(peer.id)) c.place = placesWaiting.get(peer.id);
+    placesWaiting.delete(peer.id);
+  }
   updateChatCount();
   state.chatPeer = peer;
   state.chatView = "msgs";
@@ -8719,8 +9149,8 @@ function readSeen() {
   // nothing unread (read on another phone meanwhile, say): ↓ counts none
   // either — it kept its number (review, 2026-11-20)
   if (!(c.unread > 0)) {
-    if (chatBelow !== 0) {
-      chatBelow = 0;
+    if (chatBelow !== c.unread) {
+      chatBelow = c.unread;
       if (!chatStick.stuck) updateChatJump();
     }
     return;
@@ -8759,7 +9189,11 @@ function readSeen() {
   // the mark: the last SEEN of theirs (an id)
   const known = unread.slice(0, n).filter((m) => m.id != null && m.ts != null);
   const last = known[known.length - 1];
-  if (last) markSeen(peer, [last.ts, last.id]);
+  // (ended, kept: the server has no chat — read here, kept so; never this
+  // phone's read mark: the live chat with them is another)
+  if (c.ended) {
+    if (!DEMO && isEndedRow(peer)) HoodChatStore.updateEnded(storageOrNull(), state.realUser.id, peer.id, peer.endedKey, { unread: c.unread });
+  } else if (last) markSeen(peer, [last.ts, last.id]);
   chatBelow = c.unread;
   if (!chatStick.stuck) updateChatJump();
   refreshControls();
@@ -9147,7 +9581,7 @@ function receiveMsg(peer, text, meta) {
   const at = meta ? HoodChatList.localAt(meta.ts, chatSkew) : Date.now();
   c.lastAt = at;
   c.lastId = id;
-  const msg = { text, mine: false, at, ts: meta ? meta.ts : null, id };
+  const msg = { text, mine: false, at, ts: meta ? meta.ts : null, id, tag: meta ? meta.tag : undefined };
   // not loaded yet: a note remembers what it came after, to go there when
   // the messages come (HoodChatMerge)
   if (c.loaded === false && id == null) msg.after = newestKnownId(c);
@@ -9473,6 +9907,8 @@ $("chat-form").addEventListener("submit", (e) => {
   // a chat still loading (or that couldn't load): Send does nothing yet and
   // the text stays — it looks as always (owner, 2026-11-08: no greyed Send)
   if (chats.get(peer)?.loaded === false) return;
+  // (ended, kept: nothing can be sent — the box is greyed)
+  if (chats.get(peer)?.ended) return;
   // over the limit: Send stays tappable (no greyed-out button), sends
   // nothing, keeps the text, and says why — announced at once
   // (160, counted as X counts — or past the server's 640 bytes: a message
@@ -9533,7 +9969,7 @@ $("chat-form").addEventListener("submit", (e) => {
       if (i > -1) arr.splice(i, 1);
       // back as their draft, if nothing new was typed for them meanwhile —
       // in the box too if their chat is the one open
-      if (!c.draft) {
+      if (!c.draft && !c.ended) {
         c.draft = text;
         if (state.chatPeer === peer) {
           input.value = text;
@@ -9568,6 +10004,7 @@ $("chat-form").addEventListener("submit", (e) => {
         if (!r || typeof r.ts !== "number") return;
         sentMsg.ts = r.ts;
         sentMsg.id = r.id;
+        sentMsg.tag = r.tag;
         sentMsg.at = HoodChatList.localAt(r.ts, chatSkew);
         const c = chats.get(peer);
         // a reload rebuilt the chat before this answer (a reconnect): the
@@ -9687,7 +10124,7 @@ function endRideAction() {
 $("btn-ride-action").addEventListener("click", () => {
   if (rideActionInFlight) return;
   const peer = state.chatPeer;
-  if (!peer || state.ride) return;
+  if (!peer || state.ride || isEndedRow(peer)) return;
   // a rider's request: its details first (owner, 2026-12-04)
   if (state.mode === "rider") return openRequestForm(peer);
   rideAction();
@@ -9698,7 +10135,7 @@ function rideAction(details = null, who = null) {
   if (rideActionInFlight) return;
   // (who: the Requests list's Accept — the same path as the chat's)
   const peer = who || state.chatPeer;
-  if (!peer || state.ride) return;
+  if (!peer || state.ride || isEndedRow(peer)) return;
   // the connection down: said at once, as every button that needs the
   // server — not 10 s of "Accepting…" and silence (owner, 2026-12-04)
   if (!DEMO && !liveNow()) return transientBanner(CANT_REACH());
@@ -11374,9 +11811,12 @@ function refreshControls() {
     : 0;
   $("chat-back-count").textContent = HoodChatList.unreadLabel(others);
   toggle("chat-back-count", others > 0);
-  toggle("btn-decline", !!msgView && !rider && state.chatPeer.pending === true && !state.ride && !rideActionInFlight);
+  // (an ended chat's row: read-only — no ride from it, nor its "already
+  // requested" line; the person's card has Request: owner, 2026-12-17)
+  const rowView = !!msgView && isEndedRow(state.chatPeer);
+  toggle("btn-decline", !!msgView && !rowView && !rider && state.chatPeer.pending === true && !state.ride && !rideActionInFlight);
   const action = $("btn-ride-action");
-  if (!msgView || inRide || (state.ride && !requested)) {
+  if (!msgView || rowView || inRide || (state.ride && !requested)) {
     action.classList.add("hidden");
   } else if (requested && state.ride.peer === state.chatPeer) {
     action.classList.remove("hidden");
@@ -11396,7 +11836,7 @@ function refreshControls() {
   } else {
     action.classList.add("hidden");
   }
-  const why = !!requested && state.ride.peer !== state.chatPeer;
+  const why = !!requested && !rowView && state.ride.peer !== state.chatPeer;
   action.classList.toggle("btn-why", why);
   // (the row wraps for the link under it: a class, not :has() — older
   // browsers without it squeezed the sentence to a column: review)
@@ -11610,6 +12050,33 @@ const REPORT_DETAILS_MAX = 500;
 let reportAsk = null;
 // the reports being sent, by person → { block } (one at a time each)
 const reportSending = new Map();
+// the chat with them this phone has, for a report: the newest CHAT_KEEP
+// messages with the server's mark — the admins read them (Hoodride.Reports
+// keeps only the ones whose mark is the server's; owner, 2026-12-16).
+// Messages from before the marks have none: left out. At most
+// REPORT_CHAT_BYTES as sent — the oldest left out past it, so the report
+// always fits one message on the connection (a text of control characters
+// is six times its size in JSON: twenty of them didn't; LimitsTest keeps
+// it the server's Limits.report_chat_bytes)
+const REPORT_CHAT_BYTES = 48000;
+// …and at most this many messages: the current chat's last CHAT_KEEP and
+// every ended chat's this phone keeps with them (owner, 2026-12-17/18 —
+// the server's Limits.report_chat_messages)
+const REPORT_CHAT_MESSAGES = 80;
+// everything this phone keeps with them goes (owner, 2026-12-18: a report
+// from the live chat sent only their newest ended chat — a few cheap
+// "hi"-and-end ones hid the rude one): every ended row, oldest first, each
+// numbered — the admin sees where each next chat began; the server adds
+// what still waits for her of a chat with them now (round 14)
+function reportChat(peer) {
+  if (DEMO || !state.realUser) return [];
+  const kept = HoodChatStore.read(storageOrNull(), state.realUser.id, peer.id).msgs;
+  const c = chats.get(peer);
+  const ended = endedRowsOf(peer.id)
+    .reverse()
+    .map((row) => chats.get(row).msgs);
+  return HoodChatStore.forReport([c ? c.msgs : [], kept], CHAT_KEEP, REPORT_CHAT_BYTES, ended);
+}
 // (the demo: whom it reported — one open report per person, as the server)
 const demoReported = new Set();
 function openReportSheet(peer, opener) {
@@ -11619,9 +12086,14 @@ function openReportSheet(peer, opener) {
   // her own safety. A temporary limit explained where it's tried — UX
   // guidance, Smashing/Nielsen; owner, 2026-12-12)
   if (state.reportsOff) return showToast(t("Reporting is turned off for your account"));
-  reportAsk = { peer, opener };
+  // (the chat it sends: what the sheet saw as it opened — the note says so
+  // only then; a first message arriving meanwhile went with it unsaid —
+  // round 10)
+  reportAsk = { peer, opener, chat: reportChat(peer) };
   const name = peer.name || "";
   $("report-title").textContent = t("Report {name}", { name });
+  // (their avatar beside it, as in the chat's header: owner, 2026-12-18)
+  sheetPhoto($("report-photo"), peer);
   $("report-block-label").textContent = t("Also block {name}", { name });
   document.querySelectorAll('input[name="report-reason"]').forEach((r) => (r.checked = false));
   $("report-details").value = "";
@@ -11629,6 +12101,16 @@ function openReportSheet(peer, opener) {
   // (your ride partner: not ticked — blocking ends the ride, and this sheet
   // doesn't say so; Block's own sheet does — round 4)
   $("report-also-block").checked = !(state.ride && state.ride.peer === peer);
+  // (a chat to send with it: said — the privacy page too. The app's words,
+  // in the page's direction; the name isolated — dir="auto" took it from
+  // the name when a language puts {name} first: round 10)
+  $("report-chat-note").textContent = t("Your recent messages with {name} go with the report, so the admins can read them.", { name: "\u2068" + name + "\u2069" });
+  // (…or a chat with them this phone hasn't loaded yet: what they sent
+  // that waits for her goes with it from the server — round 10)
+  // (never for an ended chat with none to send — nothing waits for it on
+  // the server: round 11)
+  const rc = chats.get(peer);
+  $("report-chat-note").classList.toggle("hidden", reportAsk.chat.length === 0 && !(rc && !rc.ended && rc.loaded === false));
   $("report-error").classList.add("hidden");
   $("report-send").disabled = false;
   $("report-backdrop").classList.remove("hidden");
@@ -11687,7 +12169,7 @@ $("report-send").addEventListener("click", () => {
     return;
   }
   reportSending.set(ask.peer, { block });
-  sendReport(ask.peer, { peer: ask.peer.id, reason: picked.value, details: $("report-details").value, block: false }, 0);
+  sendReport(ask.peer, { peer: ask.peer.id, reason: picked.value, details: $("report-details").value, block: false, chat: ask.chat }, 0);
 });
 
 // a report sent; its answer lost (a timeout): "Checking…" and the SAME
@@ -11775,6 +12257,12 @@ function sendReport(peer, payload, tries) {
         if (sheetHere()) closeReportSheet();
         return showToast(off);
       }
+      // (their account gone: an ended chat kept to report can't be any more —
+      // its "until" line goes: round 12 — each of theirs)
+      if (why === "none") {
+        endedRowsOf(peer.id).forEach((row) => (chats.get(row).ended.gone = true));
+        if (isEndedRow(state.chatPeer) && state.chatPeer.id === peer.id && chatOnScreen(state.chatPeer)) renderChat();
+      }
       say(why === "exists" ? already : why === "reports_today" ? limit : why === "none" ? gone : t("Couldn't send — try again"));
     })
     .receive("timeout", () => {
@@ -11784,11 +12272,19 @@ function sendReport(peer, payload, tries) {
     });
 }
 
+// a sheet's avatar of the person it's about: their photo, or their initial
+// (the chat header's — HoodAvatar)
+function sheetPhoto(img, peer) {
+  img.dataset.name = peer.name || "";
+  img.src = peer.photo || HoodAvatar.url(peer.name);
+}
+
 function openBlockSheet(peer, mode, opener, row = null) {
   if (mode === "block" && !canBlock(peer)) return;
   blockAsk = { peer, mode, opener, row };
   const name = peer.name || "";
   $("block-title").textContent = mode === "block" ? t("Block {name}?", { name }) : t("Unblock {name}?", { name });
+  sheetPhoto($("block-photo"), peer);
   $("block-desc").textContent =
     mode === "block"
       ? t("You won't see each other, and your chat and any ride will end.")
@@ -11873,12 +12369,45 @@ function sendBlockAction(ask) {
     if (sheetFor()) blockRefusal(reason, mode);
     else transientBanner(blockRefusalText(reason, mode));
   };
-  const done = () => {
+  // (a block of an account that's gone and not back — Block on its ended
+  // chat, or "Also block" with a report: nothing to block, said as the fact
+  // it is — owner, 2026-12-18; "Couldn't block — try again" could never work)
+  const gone = () => {
+    unmark();
+    if (sheetFor()) closeBlockSheet();
+    transientBanner(t("That account was deleted"));
+  };
+  // (`was`: an unblocked person's accounts from before — deleted, made again
+  // with the same sign-in: their old ended rows say "You blocked" no more —
+  // round 17)
+  // (`now`: the account blocked — another than `peer`'s when they deleted
+  // theirs and made it again: that one's chat, card and rows too — round 17)
+  // (`kept`: gone and not back — the block kept by their sign-in code, for
+  // when they come back; not in Blocked people meanwhile: "Blocked." alone
+  // — owner, 2026-12-19)
+  const done = (was = [], now = null, kept = false) => {
     if (mode === "block") {
       afterBlocked(peer);
+      if (Number.isSafeInteger(now) && now !== peer.id) {
+        blockedVia.set(peer.id, now);
+        const np = realPeersById.get(now);
+        if (np) afterBlocked(np);
+        else endedWhyNow(now, "blocked");
+      }
       if (sheetFor()) closeBlockSheet();
-      transientBanner(t("Blocked. To undo it, tap your profile picture at the top left, then Blocked people at the bottom."));
+      transientBanner(kept === true ? t("Blocked.") : t("Blocked. To undo it, tap your profile picture at the top left, then Blocked people at the bottom."));
     } else {
+      // (chats kept as "You blocked …": not so now — the neutral line,
+      // Block offered again: round 11 — each of theirs)
+      const listed = ask.row && Array.isArray(ask.row.was) ? ask.row.was : [];
+      // (`now`: the account unblocked — another than the list row's when they
+      // deleted theirs and made it again since it was drawn: round 19)
+      const via = blockedVia.get(peer.id);
+      blockedVia.delete(peer.id);
+      const ids = [peer.id, ...(Number.isSafeInteger(now) ? [now] : []), ...(Number.isSafeInteger(via) ? [via] : []), ...(Array.isArray(was) ? was.filter(Number.isSafeInteger) : []), ...listed];
+      ids.forEach((id) => endedWhyNow(id, "neutral", "blocked"));
+      if (isEndedRow(state.chatPeer) && ids.includes(state.chatPeer.id) && chatOnScreen(state.chatPeer)) redrawKeepingPlace();
+      else if (chatListShown()) renderChat();
       if (ask.row) ask.row.remove();
       // (…and the row a reopened sheet came from: the list may be drawn anew)
       if (sheetFor() && blockAsk.row) blockAsk.row.remove();
@@ -11891,12 +12420,20 @@ function sendBlockAction(ask) {
   const settle = async (i) => {
     if (superseded()) return;
     let blocking = null;
+    let answer = {};
     try {
       const res = await apiFetch(`/api/blocks?peer=${encodeURIComponent(peer.id)}`);
-      if (res.ok) blocking = (await res.json()).blocking;
+      if (res.ok) {
+        answer = (await res.json()) || {};
+        blocking = answer.blocking;
+      }
     } catch (_) {} // unreachable: asked again
     if (superseded()) return;
-    if (blocking === (mode === "block")) return done();
+    // (the account gone, not made again: nothing to block — round 17)
+    // (round 20: gone, a block still keepable — a slow save may land yet:
+    // asked on, as "not yet"; "deleted" said only when nothing can be kept)
+    if (mode === "block" && answer.gone === true && answer.keepable !== true) return gone();
+    if (blocking === (mode === "block")) return done(answer.was, answer.peer, answer.kept);
     // (each wait ±20%, as every timer that asks the server — 4c jitter
     // audit, 2026-11-30; test_js/timers.test.mjs)
     if (i + 1 < SETTLE_AT.length) return void setTimeout(() => settle(i + 1), HoodSync.jittered(SETTLE_AT[i + 1] - SETTLE_AT[i], 0.2, Math.random));
@@ -11910,12 +12447,13 @@ function sendBlockAction(ask) {
   };
   userChannel
     .push(mode, { peer: peer.id })
-    .receive("ok", () => !superseded() && done())
+    .receive("ok", (r) => !superseded() && done(r && r.was, r && r.peer, r && r.kept))
     .receive("error", (e) => {
       if (superseded()) return;
       const reason = e && e.reason;
       // ("none": not blocked — an earlier unblock went through: done)
       if (mode === "unblock" && reason === "none") return done();
+      if (mode === "block" && reason === "none") return gone();
       refused(reason);
     })
     .receive("timeout", () => {
@@ -11935,6 +12473,10 @@ function sendBlockAction(ask) {
 // each person's newest Block/Unblock (its number: sendBlockAction)
 const blockLatest = new Map();
 let blockSeq = 0;
+// the account a block from someone's old row reached (they deleted theirs
+// and made it again): an unblock of that old id whose answer is lost clears
+// that one's rows too — the settle's answer names no account (round 20)
+const blockedVia = new Map();
 $("block-cancel").addEventListener("click", closeBlockSheet);
 $("block-backdrop").addEventListener("click", closeBlockSheet);
 $("block-list-open").addEventListener("click", () => {
@@ -11973,7 +12515,14 @@ function demoBlockAnswer({ peer, mode, row }) {
 // rest — their marker, the chat, the ride)
 function afterBlocked(peer) {
   if (state.cardPeer === peer) closePeerCard();
-  if (chats.has(peer)) closeChatWith(peer, "me");
+  // (with messages: kept, "You blocked …" — owner, 2026-12-16; their ended
+  // rows say so too, a chat with them now or not)
+  if (chats.has(peer)) closeChatWith(peer, "blocked");
+  else if (endedRowsOf(peer.id).length) {
+    endedWhyNow(peer.id, "blocked");
+    if (isEndedRow(state.chatPeer) && state.chatPeer.id === peer.id && chatOnScreen(state.chatPeer)) redrawKeepingPlace();
+    else if (chatListShown()) renderChat();
+  }
   // your request to them: withdrawn by the server (BlockEffects), which
   // tells only the driver — it stayed here: "Waiting for the driver…", and
   // another driver's chat said "You already requested a ride from" the
@@ -12073,8 +12622,12 @@ function blockedRow(p) {
   un.type = "button";
   un.className = "btn btn-small";
   un.textContent = t("Unblock");
-  un.addEventListener("click", () => openBlockSheet(p.peer || { id: p.id, name: p.name }, "unblock", un, row));
+  un.addEventListener("click", () => openBlockSheet(p.peer || { id: p.id, name: p.name, photo: p.photo }, "unblock", un, row));
   row.append(img, name, un);
+  // (their accounts from before — you block them, so the server said:
+  // an Unblock clears "You blocked" on their old rows too, its answer lost
+  // or not — round 18)
+  row.was = Array.isArray(p.was) ? p.was.filter(Number.isSafeInteger) : [];
   return row;
 }
 $("btn-blocked").addEventListener("click", openBlockedSheet);

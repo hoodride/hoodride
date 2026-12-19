@@ -5,6 +5,9 @@
 // and nobody else gets near it. The confirming Google round trip is the dev
 // sign-in's `admin: true` here (no Google in tests): the same admin step.
 import { journey, step, check, server, serverAsk, BASE } from "./cdp.mjs";
+// (a page landed: loaded, or put in place after a save — admin.js
+// counts those on <html data-swaps>: owner, 2026-12-15)
+const LANDED = `(performance.timeOrigin + ":" + document.documentElement.getAttribute("data-swaps"))`;
 
 const text = (p) => p.eval(`document.body.innerText`);
 const where = (p) => p.eval(`location.pathname + location.search`);
@@ -238,9 +241,9 @@ await journey("admin: a one-time link makes an admin; currency, log, the live da
   check(found.eur && found.shown < 10, "searched: only the matches in the list — the euro, named, with its sign", found);
   const back = await ann.eval(`(() => { const s = document.getElementById("currency-search"); s.value = ""; s.dispatchEvent(new Event("input")); return document.querySelectorAll("#currency-code option").length; })()`);
   check(back > 100, "search cleared: the whole list again", back);
-  const before = await ann.eval(`performance.timeOrigin`);
+  const before = await ann.eval(LANDED);
   await ann.eval(`(document.getElementById("currency-code").value = "EUR", document.querySelector(".admin-currency button").click(), true)`);
-  await ann.waitFor(`performance.timeOrigin !== ${before} && document.body.innerText.includes("Saved.")`, "saved", 15000);
+  await ann.waitFor(`${LANDED} !== ${JSON.stringify(before)} && document.body.innerText.includes("Saved.")`, "saved", 15000);
   const meta = await ann.eval(`fetch("/").then((r) => r.text()).then((t) => (t.match(/hoodride-currency" content="([A-Z]{3})"/) || [])[1])`);
   check(meta === "EUR", "the app's page: EUR", meta);
 
@@ -271,16 +274,16 @@ await journey("admin: a one-time link makes an admin; currency, log, the live da
   const osRefused = await ann.eval(settled);
   check(osRefused.length === 0, "the OS page: nothing refused by the CSP", osRefused);
   // (owner, 2026-12-11) back to the panel from the dashboard's own menu
-  const inDash = await ann.eval(`performance.timeOrigin`);
+  const inDash = await ann.eval(LANDED);
   await ann.eval(`([...document.querySelectorAll("a")].find((a) => a.textContent.trim() === "← Admin").click(), true)`);
-  await ann.waitFor(`performance.timeOrigin !== ${inDash} && location.pathname === "/admin" && document.body.innerText.includes("Server dashboard")`, "'← Admin': back on the panel", 15000);
+  await ann.waitFor(`${LANDED} !== ${JSON.stringify(inDash)} && location.pathname === "/admin" && document.body.innerText.includes("Server dashboard")`, "'← Admin': back on the panel", 15000);
   check(ann.errors.length === 0, "no page errors", ann.errors);
 
   step("signing out of admin: the confirmation again; the dashboard closed to her");
   await ann.goto(`${BASE}/admin`);
-  const out = await ann.eval(`performance.timeOrigin`);
+  const out = await ann.eval(LANDED);
   await ann.eval(`(document.querySelector('form[action="/admin/sign-out"] button').click(), true)`);
-  await ann.waitFor(`performance.timeOrigin !== ${out} && !!document.querySelector('a[href="/auth/google?admin=1"]')`, "the confirmation", 15000);
+  await ann.waitFor(`${LANDED} !== ${JSON.stringify(out)} && !!document.querySelector('a[href="/auth/google?admin=1"]')`, "the confirmation", 15000);
   await ann.goto(`${BASE}/admin/dashboard/home`);
   check((await where(ann)) === "/admin", "the dashboard: back to /admin", await where(ann));
 

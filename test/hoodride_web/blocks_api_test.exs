@@ -49,7 +49,8 @@ defmodule HoodrideWeb.BlocksApiTest do
     :ok = Blocks.block(ann.id, bob.id)
 
     assert json_response(get(signed_in(ann), "/api/blocks?peer=#{bob.id}"), 200) == %{
-             "blocking" => true
+             "blocking" => true,
+             "was" => []
            }
 
     assert json_response(get(signed_in(ann), "/api/blocks?peer=#{cat.id}"), 200) == %{
@@ -70,13 +71,18 @@ defmodule HoodrideWeb.BlocksApiTest do
     end
   end
 
-  test "the list: who you blocked, newest first, name and photo only" do
+  test "the list: who you blocked, newest first, name and photo (and their accounts from before) only" do
     [ann, bob, cat] = [user("ba3-ann"), user("ba3-bob"), user("ba3-cat")]
     :ok = Blocks.block(ann.id, bob.id)
     :ok = Blocks.block(ann.id, cat.id)
     body = json_response(get(signed_in(ann), "/api/blocks"), 200)
     assert Enum.map(body["blocked"], & &1["name"]) == ["ba3-cat", "ba3-bob"]
-    assert Enum.all?(body["blocked"], &(Map.keys(&1) |> Enum.sort() == ["id", "name", "photo"]))
+
+    assert Enum.all?(
+             body["blocked"],
+             &(Map.keys(&1) |> Enum.sort() == ["id", "name", "photo", "was"])
+           )
+
     assert json_response(get(signed_in(bob), "/api/blocks"), 200)["blocked"] == []
   end
 

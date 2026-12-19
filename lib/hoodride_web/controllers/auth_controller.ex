@@ -1183,10 +1183,12 @@ defmodule HoodrideWeb.AuthController do
 
   # GET /api/blocks[?before=<cursor>] — the people you blocked, newest
   # first, in pages as the chat list (the profile drawer's "Blocked people";
-  # owner, 2026-11-15). Name and photo only. An account that's gone simply
+  # owner, 2026-11-15). Name and photo only (and `was`, below). An account that's gone simply
   # isn't listed. `more`: where the next page starts, or nil. (No count:
   # the link is always there, owner 2026-11-18 — the list says "nobody".)
-  # GET /api/blocks?peer=<id> — do I block them? `{blocking: true|false}`:
+  # GET /api/blocks?peer=<id> — do I block them? `{blocking: true|false}`
+  # (by any id of theirs — the account they use now; `gone: true`, deleted
+  # and not back; `was`, their accounts from before — round 17):
   # the app settles a Block/Unblock whose answers were lost (its sheet's
   # "Checking…" — cross-feature review round 11, 2026-11-25). Only your
   # own blocks, as the list.
@@ -1198,8 +1200,8 @@ defmodule HoodrideWeb.AuthController do
     with {:user, %{} = user} <- {:user, conn.assigns.current_user},
          {:peer, {id, ""}} when id > 0 and id < 9_223_372_036_854_775_807 <-
            {:peer, if(is_binary(peer), do: Integer.parse(peer), else: :error)},
-         {:ok, blocking} <- Hoodride.Blocks.blocking(user.id, id) do
-      json(conn, %{blocking: blocking})
+         {:ok, answer} <- Hoodride.Blocks.blocking_person(user.id, id) do
+      json(conn, answer)
     else
       {:user, _} -> conn |> put_status(401) |> json(%{error: "unauthenticated"})
       {:peer, _} -> conn |> put_status(400) |> json(%{error: "bad_peer"})
@@ -1215,7 +1217,16 @@ defmodule HoodrideWeb.AuthController do
          page = Hoodride.Blocks.page(user.id, before, Hoodride.Limits.blocks_page()),
          {:people, {:ok, people}} <- {:people, Accounts.profiles(page.ids)} do
       json(conn, %{
-        blocked: for(id <- page.ids, p = people[id], p != nil, do: person(p)),
+        # (`was`: their accounts from before — deleted, made again with the
+        # same sign-in; you block them: the app's old rows of them lose "You
+        # blocked" with an Unblock — round 18)
+        blocked:
+          for(
+            id <- page.ids,
+            p = people[id],
+            p != nil,
+            do: Map.put(person(p), :was, Hoodride.Blocks.old_ids(id))
+          ),
         more: cursor_text(page.more)
       })
     else

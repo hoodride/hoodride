@@ -290,12 +290,450 @@ defmodule Hoodride.Blocks do
       end
     end)
     |> case do
-      :go -> with_allowance(me, fn -> do_block(me, other) end)
-      answer -> answer
+      # (my kept row of him — he was blocked already, by his code: none of
+      # the day's blocks spent — round 24: a kept Block "failed" at its
+      # hand-over had spent the day's last, and asking again said "too many
+      # today" with him free)
+      :go ->
+        if readable(fn -> kept_of(me, other) end) == 1,
+          do: readable(fn -> normal(do_block(me, other)) end),
+          else: with_allowance(me, fn -> do_block(me, other) end)
+
+      answer ->
+        answer
     end
   end
 
   def block(_me, _other), do: {:error, :none}
+
+  defp normal(:again), do: :ok
+  defp normal(answer), do: answer
+
+  @doc """
+  Block a person by any id of theirs (owner, 2026-12-18): an account that's
+  gone, made again with the same sign-in — the one they use now
+  (Hoodride.Reports.now_of; Block from their old ended chat) → `{:ok, id}`
+  (the account blocked), or block/2's errors; gone and not back: `:none`.
+  The lookup as block/2's own: a busy database "failed" (round 17).
+  """
+  # (owner, 2026-12-19 — round 19) gone and not back, its code still kept
+  # (`deleted_accounts`): the block kept by that code as one made before the
+  # deletion — `{:kept, id}`; he comes back within the window: blocked
+  # (carry/1). Kept no longer (only an open report holds the code): `:none`
+  def block_person(me, other) when is_integer(me) and is_integer(other) do
+    case readable(fn -> {:ok, Hoodride.Reports.now_of(other)} end) do
+      {:ok, {:live, now}} ->
+        with :ok <- block(me, now), do: {:ok, now}
+
+      {:ok, {:gone, hash}} ->
+        case readable(fn -> keep_gone(me, other, hash) end) do
+          :ok -> {:kept, other}
+          :again -> {:kept, other}
+          error -> error
+        end
+
+      {:ok, _} ->
+        {:error, :none}
+
+      error ->
+        error
+    end
+  end
+
+  def block_person(_me, _other), do: {:error, :none}
+
+  # kept from his LATEST deletion's own time — the window the rest of him is
+  # kept (never 14 days of its own from the block; round 20: deleted, back,
+  # deleted again — the first deletion's ended it early); a day's block, as
+  # any (the allowance), and within the Blocked list's cap, kept ones
+  # counted (round 20) — kept already: nothing spent. Then asked again: back
+  # meanwhile (signed up between the look and this) — handed over now
+  # (round 20: told "Blocked." while his new account could write her)
+  defp keep_gone(me, old, hash) do
+    Hoodride.RaceHooks.run(:keep_checked)
+
+    case window_at(hash) do
+      nil ->
+        {:error, :none}
+
+      at ->
+        cond do
+          kept_code?(me, hash) ->
+            :again
+
+          count(me) + kept_count(me) >= @cap ->
+            {:error, :full}
+
+          true ->
+            with :ok <-
+                   with_allowance(me, fn ->
+                     # (a stale row of this code — past an earlier window, not
+                     # pruned yet: renewed, never left saying "kept" with
+                     # nothing kept — round 21)
+                     Repo.insert_all("blocked_codes", [%{blocker_id: me, hash: hash, at: at}],
+                       on_conflict: {:replace, [:at]},
+                       conflict_target: [:blocker_id, :hash]
+                     )
+
+                     :ok
+                   end) do
+              # (round 22: this look refused — he's still gone as far as
+              # anyone knows, the block kept: never "failed". Round 23: back,
+              # his hand-over refused — "failed", the app asks again and
+              # blocks the account he has now; never "Blocked." with him
+              # free until a sign-in that may not come)
+              now =
+                try do
+                  Hoodride.Reports.now_of(old)
+                rescue
+                  e -> if Repo.down?(e), do: :unknown, else: reraise(e, __STACKTRACE__)
+                end
+
+              case now do
+                {:live, live} -> carry(Hoodride.Accounts.get_user(live))
+                _ -> 0
+              end
+
+              :ok
+            end
+        end
+    end
+  end
+
+  # the newest deletion of this sign-in still inside the window (the daily
+  # pass may not have run yet — round 20: kept past it, never handed over)
+  defp window_at(hash) do
+    Repo.one(
+      from(d in "deleted_accounts",
+        where: d.hash == ^hash and d.at >= ^window_start(),
+        select: max(d.at)
+      )
+    )
+  end
+
+  defp window_start,
+    do: System.os_time(:second) - div(Hoodride.Limits.ended_chat_keep_ms(), 1000)
+
+  defp kept_code?(me, hash) do
+    # (tests: the database refusing this look — round 20)
+    Hoodride.RaceHooks.run(:kept_code)
+
+    Repo.exists?(
+      from(c in "blocked_codes",
+        where: c.blocker_id == ^me and c.hash == ^hash and c.at >= ^window_start()
+      )
+    )
+  end
+
+  defp kept_row?(me, hash),
+    do: Repo.exists?(from(c in "blocked_codes", where: c.blocker_id == ^me and c.hash == ^hash))
+
+  # (one statement — round 25: read then deleted, a deletion between wrote
+  # the row this took, the block lost; his account gone by then: nothing
+  # found, the row his deletion kept stays)
+  defp drop_kept_of(me, other) do
+    Hoodride.RaceHooks.run(:drop_kept_of)
+    his = from(u in Hoodride.Accounts.User, where: u.id == ^other, select: u.sign_in_hash)
+
+    from(c in "blocked_codes", where: c.blocker_id == ^me and c.hash in subquery(his))
+    |> Repo.delete_all()
+
+    :ok
+  end
+
+  defp kept_of(me, other) do
+    case Repo.one(
+           from(u in Hoodride.Accounts.User, where: u.id == ^other, select: u.sign_in_hash)
+         ) do
+      hash when is_binary(hash) -> if kept_row?(me, hash), do: 1, else: 0
+      _ -> 0
+    end
+  end
+
+  # (my kept rows — never one of someone I block already: round 27, a
+  # clean-up refused left it, counted twice against my cap)
+  defp kept_count(me) do
+    blocked_codes =
+      from(b in "blocks",
+        join: u in Hoodride.Accounts.User,
+        on: u.id == b.blocked_id,
+        where: b.blocker_id == ^me and not is_nil(u.sign_in_hash),
+        select: u.sign_in_hash
+      )
+
+    from(c in "blocked_codes",
+      where: c.blocker_id == ^me and c.hash not in subquery(blocked_codes),
+      select: count()
+    )
+    |> Repo.one()
+  end
+
+  @doc """
+  Unblock a person by any id of theirs (round 19): the account they use now
+  — an Unblock from a Blocked list drawn before they deleted theirs and
+  made it again (the block followed them: carry/1) → `{:ok, id unblocked}`,
+  or unblock/2's errors; gone and not back: as unblock/2 of that id.
+  """
+  # (gone and not back: my block kept by his code ends too — round 20: the
+  # list drawn before he deleted, "done" said, and the block came back with
+  # him; a day's unblock, as any)
+  # (round 21: a kept look the database refuses — failed, never "none",
+  # which the app reads as done; then asked again — he signed up, or
+  # deleted, while it ran: that account unblocked too, or its kept row
+  # dropped — never "done" with the block standing)
+  def unblock_person(me, other) when is_integer(me) and is_integer(other) do
+    result =
+      case readable(fn -> {:ok, Hoodride.Reports.now_of(other)} end) do
+        {:ok, {:live, now}} ->
+          # (tests: he deletes just now — round 22)
+          Hoodride.RaceHooks.run(:unblock_found)
+          with :ok <- unblock(me, now), do: {:ok, now}
+
+        {:ok, {:gone, hash}} ->
+          case readable(fn -> kept_code?(me, hash) end) do
+            true ->
+              with :ok <- with_allowance(me, fn -> drop_kept(me, hash) end), do: {:ok, other}
+
+            false ->
+              with :ok <- unblock(me, other), do: {:ok, other}
+
+            error ->
+              error
+          end
+
+        {:ok, _} ->
+          with :ok <- unblock(me, other), do: {:ok, other}
+
+        error ->
+          error
+      end
+
+    case result do
+      {:error, :failed} -> result
+      {:error, :rate_limited} -> result
+      _ -> unblock_again(me, other, result)
+    end
+  end
+
+  # the second look: whatever is there now, unblocked (no allowance — the
+  # same unblock); an account found unblocked here named in the answer.
+  # Live: my kept row of HIS code dropped too, under the same lock as a
+  # hand-over's — a hand-over between its read and its write, or one
+  # missed or skipped, never puts my block back after "done" (round 22).
+  # The database refusing here: the first answer stands (round 22: raised)
+  defp unblock_again(me, other, result) do
+    case readable(fn -> {:ok, Hoodride.Reports.now_of(other)} end) do
+      {:ok, {:live, now}} ->
+        case readable(fn -> unblock_live_again(me, now) end) do
+          true -> {:ok, now}
+          _ -> result
+        end
+
+      {:ok, {:gone, hash}} ->
+        readable(fn -> drop_kept(me, hash) end)
+        result
+
+      _ ->
+        result
+    end
+  end
+
+  # → true when a block of him was undone here (a kept row dropped alone
+  # changes no answer: "none" is done to the app)
+  defp unblock_live_again(me, now) do
+    hash =
+      Repo.one(from(u in Hoodride.Accounts.User, where: u.id == ^now, select: u.sign_in_hash))
+
+    locked([me, now], fn ->
+      if is_binary(hash),
+        do:
+          Repo.delete_all(
+            from(c in "blocked_codes", where: c.blocker_id == ^me and c.hash == ^hash)
+          )
+
+      blocked = row?(me, now)
+      if blocked, do: do_unblock(me, now)
+      blocked
+    end)
+  end
+
+  defp drop_kept(me, hash) do
+    from(c in "blocked_codes", where: c.blocker_id == ^me and c.hash == ^hash)
+    |> Repo.delete_all()
+
+    :ok
+  end
+
+  @doc """
+  An account being deleted (Hoodride.AccountDeletion, inside its
+  transaction, before the cascade takes its rows — owner, 2026-12-19,
+  "block follows"): each block ON it kept by its sign-in's code
+  (`blocked_codes`) for Limits.ended_chat_keep_ms — a new account made
+  with the same sign-in is blocked by them again (carry/1).
+  """
+  def keep_about_deleted(%Hoodride.Accounts.User{id: id, provider: p, provider_id: pid}) do
+    hash = Hoodride.Moderation.sign_in_hash(p, pid)
+    at = System.os_time(:second)
+
+    rows =
+      from(b in "blocks", where: b.blocked_id == ^id, select: b.blocker_id)
+      |> Repo.all()
+      |> Enum.map(&%{blocker_id: &1, hash: hash, at: at})
+
+    if rows != [],
+      do:
+        Repo.insert_all("blocked_codes", rows,
+          on_conflict: {:replace, [:at]},
+          conflict_target: [:blocker_id, :hash]
+        )
+
+    :ok
+  end
+
+  @doc """
+  A new account (Hoodride.Accounts): blocked again by whoever blocked an
+  account of the same sign-in that was deleted within the window — the
+  same person (owner, 2026-12-19). Not a new block of theirs: no day's
+  allowance, no cap. → how many.
+  """
+  def carry(%Hoodride.Accounts.User{id: id, sign_in_hash: hash}) when is_binary(hash) do
+    read =
+      from(c in "blocked_codes",
+        where: c.hash == ^hash and c.at >= ^window_start(),
+        select: {c.blocker_id, c.at}
+      )
+      |> Repo.all()
+
+    # (tests: a row written between this read and the clean-up — round 20)
+    Hoodride.RaceHooks.run(:carry_read)
+
+    if read != [],
+      do:
+        hand_over(
+          id,
+          hash,
+          Enum.map(read, &elem(&1, 0)),
+          read |> Enum.map(&elem(&1, 1)) |> Enum.max()
+        )
+
+    length(read)
+  end
+
+  def carry(_), do: 0
+
+  # (round 20: only the rows read go — one written meanwhile, by a deletion
+  # or a Block landing then, waits for the next sign-in, never taken unused;
+  # nothing read: nothing written — a sign-in never takes the write lock for
+  # nothing. Within the Blocked list's cap, as any block)
+  defp hand_over(id, hash, blockers, read_at) do
+    for me <- blockers, me != id do
+      # (round 22: her row still there, under the lock an unblock's second
+      # look takes — her unblock between carry's read and here: not put back)
+      locked([me, id], fn ->
+        unless row?(me, id) or count(me) >= @cap or not kept_row?(me, hash) do
+          if insert_block(me, id) == :ok, do: put_own(me, &[id | &1])
+        end
+      end)
+    end
+
+    # (round 19: handed over at a later sign-in, or while a second tab's
+    # sign-in already had the account — a chat or request since: ended as
+    # any block's; nothing there at a first sign-up)
+    handed = for me <- blockers, me == id or row?(me, id), do: me
+    for me <- handed, me != id, do: Hoodride.BlockEffects.apply(me, id)
+
+    # (round 21: a blocker skipped at the cap keeps the row — never dropped
+    # unused, the block lost for good)
+    # (round 23: one renewed since the read — he deleted again meanwhile —
+    # stays: it's for his next return)
+    from(c in "blocked_codes",
+      where: c.hash == ^hash and c.blocker_id in ^handed and c.at <= ^read_at
+    )
+    |> Repo.delete_all()
+  end
+
+  @doc "Kept blocks past Limits.ended_chat_keep_ms → how many gone (the daily pass)."
+  def prune_kept(now \\ System.os_time(:second)) do
+    before = now - div(Hoodride.Limits.ended_chat_keep_ms(), 1000)
+    {n, _} = from(c in "blocked_codes", where: c.at < ^before) |> Repo.delete_all()
+    n
+  end
+
+  @doc """
+  The accounts `user_id`'s person had before — deleted, made again with the
+  same sign-in, while kept (`deleted_accounts`) → ids, oldest first. An
+  unblock names them: the app's old ended rows of them say "You blocked"
+  no more (round 17). A busy database: none.
+  """
+  def old_ids(user_id) when is_integer(user_id) do
+    case readable(fn ->
+           {:ok,
+            Repo.all(
+              from(d in "deleted_accounts",
+                join: u in Hoodride.Accounts.User,
+                on: u.sign_in_hash == d.hash,
+                where: u.id == ^user_id,
+                order_by: d.at,
+                select: d.user_id
+              )
+            )}
+         end) do
+      {:ok, ids} -> ids
+      _ -> []
+    end
+  end
+
+  def old_ids(_), do: []
+
+  # (who their accounts are — `peer`, `was` — only to someone who blocks
+  # them: never a lookup for anyone who asks — round 18)
+  defp blocking_answer(false, _now, _other), do: %{blocking: false}
+
+  defp blocking_answer(true, now, other),
+    do:
+      Map.merge(
+        %{blocking: true, was: old_ids(now)},
+        if(now != other, do: %{peer: now}, else: %{})
+      )
+
+  @doc """
+  Do I block this person (GET /api/blocks?peer=) — by any id of theirs, as
+  block_person/2 → `{:ok, %{blocking: bool}}`, with `gone: true` (gone and
+  not back), `kept: true` (gone, my block kept by the code — round 19); to someone who blocks them, `was: [ids]` (their accounts from
+  before) and `peer` (the account blocked, when another). An unblock's
+  settle gets none of these (no longer a blocker): the app's own list row
+  names the old accounts (round 19)
+  """
+  def blocking_person(me, other) when is_integer(me) and is_integer(other) do
+    with {:ok, who} <- readable(fn -> {:ok, Hoodride.Reports.now_of(other)} end) do
+      case who do
+        {:live, now} ->
+          with {:ok, b} <- blocking(me, now),
+               do: {:ok, blocking_answer(b, now, other)}
+
+        # (a block kept by the code — made after he deleted: round 19);
+        # not kept, his code still in its window: `keepable` — a Block's save
+        # may still land, the app asks on (round 20: "That account was
+        # deleted" said while a slow save was on its way). Its looks among
+        # the database's: busy → failed (round 20)
+        {:gone, hash} ->
+          readable(fn ->
+            cond do
+              kept_code?(me, hash) -> {:ok, %{blocking: true, kept: true}}
+              window_at(hash) != nil -> {:ok, %{blocking: false, gone: true, keepable: true}}
+              true -> {:ok, %{blocking: false, gone: true}}
+            end
+          end)
+
+        # (no account by that id, nothing kept of one: gone — as the Block's
+        # own "none"; a block can't name an account that isn't (its rows go
+        # with it). Round 19: "not blocking" alone, and the app asked until
+        # "Couldn't confirm")
+        :none ->
+          {:ok, %{blocking: false, gone: true}}
+      end
+    end
+  end
 
   defp do_block(me, other) do
     locked([me, other], fn ->
@@ -304,7 +742,10 @@ defmodule Hoodride.Blocks do
           # already blocked: nothing done, nothing spent
           :again
 
-        count(me) >= @cap ->
+        # (kept blocks counted — round 21: a new block at the cap took the
+        # place a kept one needed when he came back; never my kept row of
+        # HIM — round 23: back, his hand-over missed, blocking him "full")
+        count(me) + kept_count(me) - kept_of(me, other) >= @cap ->
           {:error, :full}
 
         true ->
@@ -314,8 +755,19 @@ defmodule Hoodride.Blocks do
           case insert_block(me, other) do
             :ok ->
               hook(:inserted)
-              # (only MY list: the other's own list doesn't change)
+              # (only MY list: the other's own list doesn't change — in force
+              # before anything else can fail: round 26)
               put_own(me, &[other | &1])
+              # (my kept row of him: the block is his account's now — round
+              # 24. Refused: left, harmless — the cap never counts my kept row
+              # of the one I block, carry finds him blocked; round 26: a
+              # failure here left the block written but not enforced)
+              try do
+                drop_kept_of(me, other)
+              rescue
+                e -> if Repo.down?(e), do: :ok, else: reraise(e, __STACKTRACE__)
+              end
+
               :ok
 
             :gone ->

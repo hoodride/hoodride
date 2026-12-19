@@ -45,13 +45,16 @@ await journey("endtolist: you end or block a chat — the list, even with one le
   check((await where(rita)) === "list", "the list", await where(rita));
   check(JSON.stringify(await listNames(rita)) === JSON.stringify(["BT-ListEve"]), "only Eve", await listNames(rita));
 
-  step("Block Eve from her chat — none left: closed");
+  // (owner, 2026-12-16: a block keeps the chat, read-only, to report —
+  // "You blocked …", on screen: journey chatended)
+  step("Block Eve from her chat — kept, read-only, still on screen: 'You blocked'");
   await rita.eval(`(document.querySelector("#chat-messages .chat-item").click(), true)`);
   await rita.waitFor(`state.chatView !== "list" && state.chatPeer && state.chatPeer.id === ${eveId}`, "Eve's chat");
   await rita.waitFor(shown("chat-block"), "Block shown");
   await rita.click("chat-block");
   await rita.waitFor(shown("block-sheet"), "the sheet");
   await rita.click("block-yes");
-  await rita.waitFor(`!chats.has(realPeersById.get(${eveId})) && !${shown("block-sheet")}`, "Eve's chat gone");
-  check((await where(rita)) === "closed", "nothing left: closed", await where(rita));
+  await rita.waitFor(`(endedRowsOf(${eveId}).length ? chats.get(endedRowsOf(${eveId})[0]).ended : null) && chats.get(endedRowsOf(${eveId})[0]).ended.why === "blocked" && !${shown("block-sheet")}`, "Eve's chat kept: blocked");
+  check((await where(rita)) !== "closed" && (await where(rita)) !== "list", "still her chat on screen", await where(rita));
+  check(JSON.stringify(await rita.eval(`[...document.querySelectorAll(".chat-ended-note p")].map((p) => p.textContent)`)).includes("You blocked BT-ListEve"), "its line: You blocked");
 });

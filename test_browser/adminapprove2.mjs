@@ -7,6 +7,9 @@
 // server refusing the rest; approved, the app.
 import { journey, step, check, server, serverAsk, BASE } from "./cdp.mjs";
 import { goOnline } from "./app.mjs";
+// (a page landed: loaded, or put in place after a save — admin.js
+// counts those on <html data-swaps>: owner, 2026-12-15)
+const LANDED = `(performance.timeOrigin + ":" + document.documentElement.getAttribute("data-swaps"))`;
 
 const text = (p) => p.eval(`document.body.innerText`);
 
@@ -20,9 +23,9 @@ async function becomeAdmin(p, name) {
 }
 
 async function submitAndWait(p, js, what) {
-  const before = await p.eval(`performance.timeOrigin`);
+  const before = await p.eval(LANDED);
   await p.eval(`(${js}, true)`);
-  await p.waitFor(`performance.timeOrigin !== ${before} && document.readyState !== "loading"`, what, 15000);
+  await p.waitFor(`${LANDED} !== ${JSON.stringify(before)} && document.readyState !== "loading"`, what, 15000);
 }
 
 async function setMode(ann, mode) {

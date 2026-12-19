@@ -284,8 +284,18 @@ defmodule Hoodride.Accounts do
   @doc "Find-or-create a user from an OAuth profile, refreshing name/photo on each login."
   def upsert_oauth_user(attrs, id_source \\ &random_id/0) do
     case Repo.one(by_provider(attrs)) do
-      nil -> create(attrs, id_source)
-      user -> user |> User.oauth_changeset(attrs) |> Repo.update()
+      nil ->
+        create(attrs, id_source)
+
+      # (round 19: a hand-over of blocks missed when the account was made —
+      # the database busy just after it was written, the sign-in "try
+      # again" — done at the next sign-in: carry/1 finds rows only then)
+      user ->
+        user
+        |> User.oauth_changeset(attrs)
+        |> Ecto.Changeset.change(signed_in_code(user))
+        |> Repo.update()
+        |> carried()
     end
   end
 
@@ -310,6 +320,42 @@ defmodule Hoodride.Accounts do
     @id_min + rem(n, @id_span)
   end
 
+  # at a sign-in (owner, 2026-12-18): its code filled in (an account from
+  # before the codes — the daily pass fills the rest), and a sign-in banned
+  # meanwhile — its deleted account's, by an admin — banned here too, with
+  # its reason (a banned sign-in is banned everywhere: round 16)
+  defp signed_in_code(%User{provider: p, provider_id: pid} = user) do
+    # (made now, never one kept: SECRET_KEY_BASE changed since, a ban made
+    # after it must still match — round 17)
+    code = %{sign_in_hash: Hoodride.Moderation.sign_in_hash(p, pid)}
+
+    case user.banned_at == nil && Hoodride.Moderation.ban_marker(p, pid) do
+      {at, reason} -> Map.merge(code, %{banned_at: at, ban_reason: reason, banned_by: "returned"})
+      _ -> code
+    end
+  end
+
+  @doc """
+  Accounts from before the sign-in codes (owner, 2026-12-18): each one's
+  code filled in, `limit` at a time → how many (the daily pass —
+  Hoodride.TokenPrune; a sign-in fills its own).
+  """
+  def fill_sign_in_codes(limit \\ 1000) do
+    from(u in User,
+      where: is_nil(u.sign_in_hash),
+      limit: ^limit,
+      select: {u.id, u.provider, u.provider_id}
+    )
+    |> Repo.all()
+    |> Enum.count(fn {id, p, pid} ->
+      {n, _} =
+        from(u in User, where: u.id == ^id and is_nil(u.sign_in_hash))
+        |> Repo.update_all(set: [sign_in_hash: Hoodride.Moderation.sign_in_hash(p, pid)])
+
+      n == 1
+    end)
+  end
+
   # Two different clashes, two different meanings:
   #   - the random id is taken (astronomically rare) → draw another;
   #   - the same person was created a moment ago by a parallel login (a
@@ -323,21 +369,53 @@ defmodule Hoodride.Accounts do
         nil -> %{}
       end
 
-    case %User{id: id_source.()}
+    code = Hoodride.Moderation.sign_in_hash(attrs.provider, attrs.provider_id)
+    Hoodride.RaceHooks.run(:signup_checked)
+
+    case %User{id: id_source.(), sign_in_hash: code}
          |> struct(banned)
          |> User.oauth_changeset(attrs)
          |> Repo.insert() do
+      # (a ban saved between the check above and this account — the admin
+      # banning their deleted account meanwhile: asked again, now that the
+      # account exists — round 17, ban_signup_race_test)
+      {:ok, %User{banned_at: nil} = user} ->
+        case Hoodride.Moderation.ban_marker(attrs.provider, attrs.provider_id) do
+          {at, reason} ->
+            user
+            |> Ecto.Changeset.change(banned_at: at, ban_reason: reason, banned_by: "returned")
+            |> Repo.update()
+            |> carried()
+
+          nil ->
+            carried({:ok, user})
+        end
+
       {:ok, user} ->
-        {:ok, user}
+        carried({:ok, user})
 
       {:error, changeset} ->
         cond do
-          clash?(changeset, :id) and tries > 1 -> create(attrs, id_source, tries - 1)
-          clash?(changeset, :provider) -> found_or_error(Repo.one(by_provider(attrs)), changeset)
-          true -> {:error, changeset}
+          clash?(changeset, :id) and tries > 1 ->
+            create(attrs, id_source, tries - 1)
+
+          clash?(changeset, :provider) ->
+            carried(found_or_error(Repo.one(by_provider(attrs)), changeset))
+
+          true ->
+            {:error, changeset}
         end
     end
   end
+
+  # (blocked by whoever blocked an account of this sign-in that was
+  # deleted — the same person: owner, 2026-12-19, "block follows")
+  defp carried({:ok, user} = made) do
+    Hoodride.Blocks.carry(user)
+    made
+  end
+
+  defp carried(other), do: other
 
   defp clash?(changeset, field),
     do:

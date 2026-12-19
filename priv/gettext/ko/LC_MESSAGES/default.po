@@ -13,6 +13,14 @@ msgstr "(요청 취소됨)"
 msgid "1 bag of laundry"
 msgstr "빨래 1봉지"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "A new chat started here"
+msgstr "여기서 새 채팅이 시작됐어요"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "About an account they deleted"
+msgstr "본인이 삭제한 계정에 대한 것"
+
 #: priv/static/app.js
 msgid "Accept ride"
 msgstr "탑승 수락"
@@ -112,6 +120,10 @@ msgstr "이미 정지되었어요 — 정지는 그대로 유지돼요."
 #: priv/static/app.js
 msgid "Also block {name}"
 msgstr "{name}도 차단하기"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Also dismiss their open reports about others ({count})"
+msgstr "다른 사람에 대해 보낸 미처리 신고도 무시 ({count})"
 
 #: priv/static/index.html
 msgid "Amount (optional)"
@@ -286,6 +298,10 @@ msgid "Blocked people"
 msgstr "차단한 사람"
 
 #: priv/static/app.js
+msgid "Blocked."
+msgstr "차단했어요."
+
+#: priv/static/app.js
 msgid "Blocked. To undo it, tap your profile picture at the top left, then Blocked people at the bottom."
 msgstr "차단했어요. 되돌리려면 왼쪽 위의 프로필 사진을 탭하고 맨 아래의 차단한 사람을 탭하세요."
 
@@ -388,6 +404,10 @@ msgstr "변경했나요?"
 #: priv/static/index.html
 msgid "Chat"
 msgstr "채팅"
+
+#: priv/static/app.js
+msgid "Chat ended"
+msgstr "채팅이 종료됐어요"
 
 #: priv/static/app.js, priv/static/browse.js
 msgid "Chat with {name} ended"
@@ -537,7 +557,7 @@ msgstr "서버에 연결하지 못했어요. 다시 시도해 주세요"
 msgid "Couldn't reach {brand} — check your connection and try again."
 msgstr "{brand}에 연결하지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요."
 
-#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't reach {brand} — try again"
 msgstr "{brand}에 연결하지 못했어요. 다시 시도해 주세요"
 
@@ -557,7 +577,7 @@ msgstr "이 휴대폰에 저장하지 못했어요"
 msgid "Couldn't save right now — try again in a moment."
 msgstr "지금은 저장할 수 없어요. 잠시 후 다시 시도해 주세요."
 
-#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't save that — try again"
 msgstr "저장하지 못했어요. 다시 시도해 주세요"
 
@@ -613,6 +633,10 @@ msgstr "내 계정 삭제"
 #: priv/static/index.html
 msgid "Delete your account?"
 msgstr "계정을 삭제할까요?"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Deleted account"
+msgstr "삭제된 계정"
 
 #: priv/static/app.js
 msgid "Demo"
@@ -920,7 +944,11 @@ msgstr "한 글자에 겹쳐진 기호가 너무 많아요"
 msgid "Message too long — keep it under {max} characters"
 msgstr "메시지가 너무 길어요. {max}자 미만으로 줄여 주세요"
 
-#: priv/static/index.html
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Messages sent with it: {count}"
+msgstr "함께 보낸 메시지: {count}"
+
+#: priv/static/app.js, priv/static/index.html
 msgid "Message…"
 msgstr "메시지…"
 
@@ -1052,6 +1080,10 @@ msgstr "아직 없어요."
 msgid "Off — no approval needed"
 msgstr "끄기: 승인 필요 없음"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
+msgid "Offensive name or photo"
+msgstr "불쾌한 이름 또는 사진"
+
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "One of these isn't right — check it and save again."
 msgstr "이 중 하나가 맞지 않아요. 확인하고 다시 저장해 주세요."
@@ -1094,6 +1126,10 @@ msgstr "페이지를 찾을 수 없어요 — {brand}"
 #: priv/static/app.js, priv/static/index.html
 msgid "Payment I accept"
 msgstr "받는 결제 방법"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
+msgid "Payment problem"
+msgstr "결제 문제"
 
 #: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "People"
@@ -1187,7 +1223,7 @@ msgstr "거절됨"
 msgid "Rejected."
 msgstr "거절했어요."
 
-#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js, priv/static/index.html
 msgid "Remove"
 msgstr "삭제"
 
@@ -1232,6 +1268,14 @@ msgid "Reported by {count} person"
 msgid_plural "Reported by {count} people"
 msgstr[0] "{count}명이 신고함"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reporter can't report"
+msgstr "신고자가 신고할 수 없음"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reporter is banned"
+msgstr "신고자가 이용 정지됨"
+
 #: priv/static/app.js
 msgid "Reporting is turned off for your account"
 msgstr "회원님의 계정은 신고가 꺼져 있어요"
@@ -1259,6 +1303,10 @@ msgstr "신고"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Reports dismissed"
 msgstr "무시한 신고"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Reports they sent dismissed"
+msgstr "이 사람이 보낸 신고 무시"
 
 #: priv/static/app.js
 msgid "Request cancelled"
@@ -1452,6 +1500,10 @@ msgstr "설정 › 개인정보 보호 및 보안 › 위치 서비스 › {app}
 msgid "Settings › Privacy & Security › Location Services › {app} › While Using the App, and turn on Precise Location"
 msgstr "설정 › 개인정보 보호 및 보안 › 위치 서비스 › {app} › 앱을 사용하는 동안을 선택하고 정확한 위치 켜기"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Show more"
+msgstr "더보기"
+
 #: priv/static/app.js
 msgid "Show or hide the map's credits"
 msgstr "지도 출처 표시 또는 숨기기"
@@ -1523,6 +1575,10 @@ msgid "Tap again to end"
 msgstr "한 번 더 탭하면 종료돼요"
 
 #: priv/static/app.js
+msgid "Tap again to remove"
+msgstr "한 번 더 탭하면 삭제돼요"
+
+#: priv/static/app.js
 msgid "Tap to remove"
 msgstr "탭하여 삭제"
 
@@ -1537,6 +1593,10 @@ msgstr "이용약관"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "That account is gone."
 msgstr "그 계정은 더 이상 없어요."
+
+#: priv/static/app.js
+msgid "That account was deleted"
+msgstr "그 계정은 삭제되었어요"
 
 #: priv/static/app.js
 msgid "That doesn't look like a phone number"
@@ -1770,6 +1830,10 @@ msgstr "이미 진행 중인 요청이 있어요"
 msgid "You already requested a ride from {name}"
 msgstr "이미 {name}님에게 탑승을 요청했어요"
 
+#: priv/static/browse.js
+msgid "You blocked {name}"
+msgstr "{name}님을 차단했어요"
+
 #: priv/static/index.html
 msgid "You can refresh after your ride"
 msgstr "탑승이 끝난 후 새로고침할 수 있어요"
@@ -1777,6 +1841,10 @@ msgstr "탑승이 끝난 후 새로고침할 수 있어요"
 #: priv/static/googlerefresh.js
 msgid "You can refresh your name and photo after your ride"
 msgstr "탑승이 끝난 후 이름과 사진을 새로고침할 수 있어요"
+
+#: priv/static/app.js
+msgid "You can report it until {date} — then it's deleted."
+msgstr "{date}까지 신고할 수 있어요. 그 후에는 삭제돼요."
 
 #: priv/static/app.js
 msgid "You drove · {when}"
@@ -1877,6 +1945,10 @@ msgstr "직접 만든 개인정보처리방침 페이지(선택)"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Your own Terms of Use page (optional)"
 msgstr "직접 만든 이용약관 페이지(선택)"
+
+#: priv/static/app.js
+msgid "Your recent messages with {name} go with the report, so the admins can read them."
+msgstr "{name}님과의 최근 메시지가 신고와 함께 전송되어 관리자가 읽을 수 있어요."
 
 #: priv/static/rehydrate.js
 msgid "Your ride ended"
@@ -2155,6 +2227,10 @@ msgstr "{make} {model}"
 #: priv/static/app.js
 msgid "{max} at most"
 msgstr "최대 {max}개"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "{name} (reporter)"
+msgstr "{name} (신고자)"
 
 #: priv/static/browse.js
 msgid "{name} ended the chat"

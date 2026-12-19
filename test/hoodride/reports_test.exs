@@ -30,7 +30,34 @@ defmodule Hoodride.ReportsTest do
   end
 
   test "the reasons: a short fixed list" do
-    assert Reports.reasons() == ~w(harassment unsafe_driving scam fake_profile other)
+    assert Reports.reasons() ==
+             ~w(harassment unsafe_driving payment scam fake_profile offensive other)
+  end
+
+  test "the report sheet offers exactly these reasons, in this order" do
+    html = File.read!(Path.join(:code.priv_dir(:hoodride), "static/index.html"))
+
+    offered =
+      Regex.scan(~r/name="report-reason" value="([a-z_]+)"/, html, capture: :all_but_first)
+      |> List.flatten()
+
+    assert offered == Reports.reasons()
+  end
+
+  # (round 10) the sheet's "Your recent messages with {name} go with the
+  # report…": the app's words, in the page's direction — `dir="auto"` took
+  # it from the name's first letter (14 languages put {name} first: an
+  # Urdu sentence laid out left to right for "Dan"); the name isolated
+  test "the chat note: the page's direction, the name isolated" do
+    static = Path.join(:code.priv_dir(:hoodride), "static")
+    html = File.read!(Path.join(static, "index.html"))
+    [note] = Regex.run(~r/<p id="report-chat-note"[^>]*>/, html)
+    refute note =~ "dir="
+
+    app = File.read!(Path.join(static, "app.js"))
+
+    assert app =~
+             ~s|t("Your recent messages with {name} go with the report, so the admins can read them.", { name: "\\u2068" + name + "\\u2069" })|
   end
 
   test "sent: kept with its reason and details", %{ann: ann, bo: bo} do
@@ -251,5 +278,618 @@ defmodule Hoodride.ReportsTest do
     assert r.details == "after the page"
     # (nothing up to that left: nothing done)
     assert Reports.dismiss(bo.id, "google:a", upto) == :none
+  end
+
+  # The chat a report carries (owner, 2026-12-16): the reporter's phone
+  # sends the newest messages it has, each with the server's mark
+  # (Hoodride.ChatTag); only real ones between exactly these two are kept.
+  describe "the chat with it" do
+    alias Hoodride.{Chat, ChatTag}
+
+    # a real message, sent through the chat — as `reporter`'s phone keeps it
+    defp said(from, to, text, reporter) do
+      {:ok, r} = Chat.send_message(from, to.id, text)
+
+      %{
+        "id" => r.id,
+        "ts" => r.ts,
+        "mine" => from.id == reporter.id,
+        "text" => text,
+        "tag" => r.tag
+      }
+    end
+
+    defp chat_shown, do: (Reports.open() |> hd()).reports |> hd() |> Map.fetch!(:chat)
+
+    test "both sides kept, oldest first, each once — whose each is, as sent", %{ann: ann, bo: bo} do
+      a = said(bo, ann, "pay me first", ann)
+      b = said(ann, bo, "no, after the ride", ann)
+      c = said(bo, ann, "then forget it", ann)
+
+      # (the phone's order and a copy twice: neither matters)
+      assert Reports.report(ann.id, bo.id, "scam", nil, [c, a, b, a]) == :ok
+
+      assert chat_shown() == [
+               %{mine: false, ts: a["ts"], text: "pay me first", earlier: false, part: nil},
+               %{mine: true, ts: b["ts"], text: "no, after the ride", earlier: false, part: nil},
+               %{mine: false, ts: c["ts"], text: "then forget it", earlier: false, part: nil}
+             ]
+    end
+
+    test "no chat sent, or an empty one: a report as before, no chat", %{ann: ann, bo: bo, cy: cy} do
+      assert Reports.report(ann.id, bo.id, "scam", nil) == :ok
+      assert Reports.report(cy.id, bo.id, "scam", nil, []) == :ok
+      assert Repo.all(from(r in "reports", select: r.chat)) == [nil, nil]
+      assert Enum.all?(hd(Reports.open()).reports, &(&1.chat == []))
+    end
+
+    test "a changed text, a flipped side, a moved time or id, a made-up mark: left out", %{
+      ann: ann,
+      bo: bo
+    } do
+      real = said(bo, ann, "real one", ann)
+      edited = %{said(bo, ann, "you are fine", ann) | "text" => "you are dead"}
+      # (Ann claims Bo's message as hers — or her own as Bo's)
+      flipped = %{said(bo, ann, "whose?", ann) | "mine" => true}
+      flipped2 = %{said(ann, bo, "mine really", ann) | "mine" => false}
+      moved = %{said(bo, ann, "when?", ann) | "ts" => 1}
+      renumbered = Map.update!(said(bo, ann, "which?", ann), "id", &(&1 + 1000))
+
+      forged = %{
+        "id" => 999_999,
+        "ts" => real["ts"],
+        "mine" => false,
+        "text" => "made up",
+        "tag" => String.duplicate("A", 43)
+      }
+
+      untagged = Map.delete(said(bo, ann, "no mark", ann), "tag")
+
+      chat = [real, edited, flipped, flipped2, moved, renumbered, forged, untagged]
+      # (on Ann's phone: none waits on the server — only what her phone
+      # sends is checked here)
+      Chat.delivered(ann.id, bo.id, Enum.map(Chat.waiting_for(ann.id, bo.id), & &1.id))
+      assert Reports.report(ann.id, bo.id, "harassment", nil, chat) == :ok
+      assert Enum.map(chat_shown(), & &1.text) == ["real one"]
+    end
+
+    test "a real message from another chat: left out (only these two's)", %{
+      ann: ann,
+      bo: bo,
+      cy: cy
+    } do
+      mine = said(bo, ann, "between us", ann)
+      # Cy's real message to Ann, sent as if Bo's
+      cy_to_ann = said(cy, ann, "from Cy", ann)
+      # Bo's real message to Cy, as Ann's phone could never have
+      bo_to_cy = said(bo, cy, "to Cy", ann)
+
+      assert Reports.report(ann.id, bo.id, "harassment", nil, [mine, cy_to_ann, bo_to_cy]) == :ok
+      assert Enum.map(chat_shown(), & &1.text) == ["between us"]
+    end
+
+    # (owner, 2026-12-16) a chat the other person ended stays on the
+    # reporter's phone, read-only, Limits.ended_chat_keep_ms — so it can be
+    # reported: its real messages kept, an ended chat's or a new one's alike
+    test "an ended chat's messages: kept — as the new chat's", %{ann: ann, bo: bo} do
+      old = said(bo, ann, "from the ended chat", ann)
+      :ok = Chat.end_chat(bo.id, ann.id)
+      new = said(bo, ann, "from the new chat", ann)
+
+      assert Reports.report(ann.id, bo.id, "harassment", nil, [old, new]) == :ok
+      assert Enum.map(chat_shown(), & &1.text) == ["from the ended chat", "from the new chat"]
+    end
+
+    # (owner, 2026-12-17) no date check: a real message between these two —
+    # Bo sent it to Ann, she has it — is kept however old; only the count is
+    # the server's (chat_history a chat, report_chat_messages in all). The
+    # phone keeps an ended chat ended_chat_keep_ms; a copy kept longer shows
+    # nothing she couldn't show anyway
+    test "a real message of any age: kept — no date check", %{ann: ann, bo: bo} do
+      keep_s = div(Hoodride.Limits.ended_chat_keep_ms(), 1000)
+      now = System.system_time(:second)
+      first = said(bo, ann, "hi", ann)["id"]
+      Chat.delivered(ann.id, bo.id, [first])
+      :ok = Chat.end_chat(bo.id, ann.id)
+
+      at = fn ts, id, text, e ->
+        m = %{
+          "id" => id,
+          "ts" => ts,
+          "mine" => false,
+          "text" => text,
+          "tag" => ChatTag.tag(id, bo.id, ann.id, ts, text)
+        }
+
+        if e, do: Map.put(m, "e", true), else: m
+      end
+
+      chat = [
+        at.(now - 10 * keep_s, first - 4_000, "months old", true),
+        at.(now - 2 * keep_s, first - 3_000, "weeks old", true),
+        at.(now - keep_s - 30, first - 2_000, "just past", false),
+        at.(now - 60, first - 1_000, "new", false)
+      ]
+
+      assert Reports.report(ann.id, bo.id, "harassment", nil, chat) == :ok
+
+      assert Enum.map(chat_shown(), &{&1.text, &1.earlier}) ==
+               [{"months old", true}, {"weeks old", true}, {"just past", false}, {"new", false}]
+    end
+
+    # (round 13) the earlier chat: the phone's marked messages at the START
+    # only (oldest first) — a marked one after the current chat began is the
+    # current chat's: the break is one place, never several
+    test "the phone's marks: only a first unbroken run is the earlier chat", %{ann: ann, bo: bo} do
+      got = fn text ->
+        m = said(bo, ann, text, ann)
+        Chat.delivered(ann.id, bo.id, [m["id"]])
+        m
+      end
+
+      [a, b, c, d] = Enum.map(~w(a b c d), got)
+      chat = [Map.put(a, "e", true), b, Map.put(c, "e", true), d]
+      assert Reports.report(ann.id, bo.id, "harassment", nil, chat) == :ok
+
+      assert Enum.map(chat_shown(), &{&1.text, &1.earlier}) ==
+               [{"a", true}, {"b", false}, {"c", false}, {"d", false}]
+    end
+
+    # (owner, 2026-12-17 — B) a chat with them live now: the break is still
+    # the phone's marks (its ended chat is its own row there) — never a date
+    # or where the live chat began
+    # (owner, 2026-12-18) a report carries EVERY ended chat the phone keeps
+    # with them (Limits.ended_messages_per_person in all), each marked with
+    # its own number, oldest first — kept apart: each its own newest
+    # chat_history; the admin sees where each next chat began
+    test "several ended chats: each kept apart by its number, each its newest chat_history — then the current one",
+         %{
+           ann: ann,
+           bo: bo
+         } do
+      got = fn text ->
+        m = said(bo, ann, text, ann)
+        Chat.delivered(ann.id, bo.id, [m["id"]])
+        m
+      end
+
+      c1 = for i <- 1..3, do: Map.put(got.("one #{i}"), "e", 1)
+      c2 = for i <- 1..25, do: Map.put(got.("two #{i}"), "e", 2)
+      c3 = [Map.put(got.("three"), "e", 3)]
+      live = [got.("now")]
+
+      assert Reports.report(
+               ann.id,
+               bo.id,
+               "harassment",
+               nil,
+               c1 ++ Enum.take(c2, -20) ++ c3 ++ live
+             ) == :ok
+
+      shown = chat_shown()
+      parts = shown |> Enum.chunk_by(& &1.part) |> Enum.map(&{hd(&1).part, length(&1)})
+      assert parts == [{1, 3}, {2, 20}, {3, 1}, {nil, 1}]
+      assert hd(shown).text == "one 1" and List.last(shown).text == "now"
+      assert Enum.map(shown, & &1.earlier) == List.duplicate(true, 24) ++ [false]
+    end
+
+    test "ended chats: at most ended_messages_per_person of them in all — their newest", %{
+      ann: ann,
+      bo: bo
+    } do
+      n = Hoodride.Limits.chat_history()
+      budget = Hoodride.Limits.ended_messages_per_person()
+
+      got = fn text ->
+        m = said(bo, ann, text, ann)
+        Chat.delivered(ann.id, bo.id, [m["id"]])
+        m
+      end
+
+      chats =
+        for c <- 1..(div(budget, n) + 1),
+            do: for(i <- 1..n, do: Map.put(got.("c#{c} #{i}"), "e", c))
+
+      assert Reports.report(ann.id, bo.id, "harassment", nil, List.flatten(chats)) == :ok
+      shown = chat_shown()
+      assert length(shown) == budget
+      assert hd(shown).part == 2
+    end
+
+    # (marks out of order — a made-up phone's: the first unbroken,
+    # non-decreasing run only; the rest the current chat)
+    test "the phone's numbers: only a run that never goes back is ended chats", %{
+      ann: ann,
+      bo: bo
+    } do
+      got = fn text ->
+        m = said(bo, ann, text, ann)
+        Chat.delivered(ann.id, bo.id, [m["id"]])
+        m
+      end
+
+      [a, b, c] = Enum.map(~w(a b c), got)
+
+      assert Reports.report(ann.id, bo.id, "harassment", nil, [
+               Map.put(a, "e", 1),
+               Map.put(b, "e", 2),
+               Map.put(c, "e", 1)
+             ]) == :ok
+
+      assert Enum.map(chat_shown(), &{&1.text, &1.part}) == [{"a", 1}, {"b", 2}, {"c", nil}]
+    end
+
+    # (round 16) made-up numbers: 0, a string — never an ended chat
+    test "the phone's numbers: 0 or a string — the current chat", %{ann: ann, bo: bo} do
+      got = fn text ->
+        m = said(bo, ann, text, ann)
+        Chat.delivered(ann.id, bo.id, [m["id"]])
+        m
+      end
+
+      [a, b] = Enum.map(~w(a b), got)
+
+      assert Reports.report(ann.id, bo.id, "harassment", nil, [
+               Map.put(a, "e", 0),
+               Map.put(b, "e", "1")
+             ]) == :ok
+
+      assert Enum.map(chat_shown(), & &1.part) == [nil, nil]
+    end
+
+    # (a phone from before: `"e": true` — one ended chat, number 1)
+    test "an older phone's mark (true): ended chat number 1", %{ann: ann, bo: bo} do
+      a = said(bo, ann, "old", ann)
+      Chat.delivered(ann.id, bo.id, [a["id"]])
+      assert Reports.report(ann.id, bo.id, "harassment", nil, [Map.put(a, "e", true)]) == :ok
+      assert [%{part: 1, earlier: true}] = chat_shown()
+    end
+
+    # (round 14) reported from an ended row while a NEW chat with him waits
+    # for her on the server (a later page, a reconnect — not on her phone):
+    # the ended one sent marked, his waiting ones the current chat — the
+    # break between them, neither flushing the other
+    test "an ended chat sent marked, a new one only waiting on the server: the break between them",
+         %{
+           ann: ann,
+           bo: bo
+         } do
+      n = Hoodride.Limits.chat_history()
+
+      old =
+        for i <- 1..n do
+          m = said(bo, ann, "rude #{i}", ann)
+          Chat.delivered(ann.id, bo.id, [m["id"]])
+          m
+        end
+
+      :ok = Chat.end_chat(bo.id, ann.id)
+      for i <- 1..n, do: said(bo, ann, "new #{i}", ann)
+
+      marked = Enum.map(old, &Map.put(&1, "e", true))
+      assert Reports.report(ann.id, bo.id, "harassment", nil, marked) == :ok
+      {earlier, current} = Enum.split_with(chat_shown(), & &1.earlier)
+      assert Enum.map(earlier, & &1.text) == Enum.map(1..n, &"rude #{&1}")
+      assert Enum.map(current, & &1.text) == Enum.map(1..n, &"new #{&1}")
+    end
+
+    test "a chat live now: the phone's marks place the break", %{ann: ann, bo: bo} do
+      got = fn text ->
+        m = said(bo, ann, text, ann)
+        Chat.delivered(ann.id, bo.id, [m["id"]])
+        m
+      end
+
+      old = got.("old")
+      :ok = Chat.end_chat(bo.id, ann.id)
+      new = got.("new")
+      assert Chat.exists?(ann.id, bo.id)
+      assert Reports.report(ann.id, bo.id, "harassment", nil, [old, new]) == :ok
+      assert Enum.map(chat_shown(), &{&1.text, &1.earlier}) == [{"old", false}, {"new", false}]
+    end
+
+    # (round 12) no chat with them now — both may have ended: the phone's
+    # `"e"` places the break (each message proven real); each its newest
+    # chat_history
+    test "no chat now: the phone's marks place the break — each part its newest chat_history", %{
+      ann: ann,
+      bo: bo
+    } do
+      n = Hoodride.Limits.chat_history()
+
+      got = fn text ->
+        m = said(bo, ann, text, ann)
+        Chat.delivered(ann.id, bo.id, [m["id"]])
+        m
+      end
+
+      old = for i <- 1..(n + 10), do: got.("old #{i}")
+      :ok = Chat.end_chat(bo.id, ann.id)
+      new = for i <- 1..10, do: got.("new #{i}")
+      :ok = Chat.end_chat(bo.id, ann.id)
+
+      # (30 of the earlier chat sent, marked — at most 40 in all)
+      chat = Enum.map(Enum.take(old, -30), &Map.put(&1, "e", true)) ++ new
+      assert Reports.report(ann.id, bo.id, "harassment", nil, chat) == :ok
+      {earlier, current} = Enum.split_with(chat_shown(), & &1.earlier)
+      assert length(earlier) == n and hd(earlier).text == "old 11"
+      assert Enum.map(current, & &1.text) == Enum.map(1..10, &"new #{&1}")
+    end
+
+    # (owner, 2026-12-16 — "B") reported already, the first still waiting:
+    # "already reported", and NOTHING of the second kept — not its reason,
+    # not its chat. One report = one reason, its date, its own messages (a
+    # chat added to an older report showed under that report's reason, and
+    # changed it under an admin's open page — round 9). Blocking stops more;
+    # once an admin has decided, a new report can be sent. As Discord asks
+    # ("don't send repeat reports about the same issue")
+    test "reported already: the second's chat never kept — the first as it was", %{
+      ann: ann,
+      bo: bo
+    } do
+      a = said(bo, ann, "pay me now", ann)
+      :ok = Reports.report(ann.id, bo.id, "payment", nil, [a])
+      b = said(bo, ann, "or else", ann)
+      assert Reports.report(ann.id, bo.id, "harassment", "worse", [a, b]) == {:error, :exists}
+
+      assert [%{reports: [r]}] = Reports.open()
+      assert r.reason == "payment" and r.details == nil
+      assert Enum.map(r.chat, & &1.text) == ["pay me now"]
+      assert Repo.aggregate("reports", :count) == 1
+    end
+
+    # (round 10) what the reported person sent that still waits for the
+    # reporter (her phone never loaded it — a chat past her first page):
+    # the server has it, marked by itself — kept with what her phone sent,
+    # each once, the newest chat_history
+    test "their messages still waiting for the reporter: kept too", %{ann: ann, bo: bo, cy: cy} do
+      mine = said(ann, bo, "hello", ann)
+      Chat.delivered(bo.id, ann.id, [mine["id"]])
+      _w1 = said(bo, ann, "unseen one", ann)
+      w2 = said(bo, ann, "unseen two", ann)
+      # (Cy's waiting for Ann: another chat — never)
+      _ = said(cy, ann, "from Cy", ann)
+
+      # (her phone sent her own and one copy of a waiting one: each once)
+      assert Reports.report(ann.id, bo.id, "harassment", nil, [mine, w2]) == :ok
+
+      assert Enum.map(chat_shown(), &{&1.mine, &1.text}) ==
+               [{true, "hello"}, {false, "unseen one"}, {false, "unseen two"}]
+    end
+
+    test "their waiting messages: the newest chat_history in all", %{ann: ann, bo: bo} do
+      sent = for i <- 1..5, do: said(ann, bo, "mine #{i}", ann)
+      Chat.delivered(bo.id, ann.id, Enum.map(sent, & &1["id"]))
+      for i <- 1..18, do: said(bo, ann, "waiting #{i}", ann)
+      assert Reports.report(ann.id, bo.id, "harassment", nil, sent) == :ok
+      texts = Enum.map(chat_shown(), & &1.text)
+      assert length(texts) == Hoodride.Limits.chat_history()
+      assert hd(texts) == "mine 4" and List.last(texts) == "waiting 18"
+    end
+
+    test "reported already with no chat: a chat sent second never added", %{ann: ann, bo: bo} do
+      :ok = Reports.report(ann.id, bo.id, "unsafe_driving", nil)
+      a = said(bo, ann, "pay me now", ann)
+      assert Reports.report(ann.id, bo.id, "harassment", nil, [a]) == {:error, :exists}
+      assert Repo.all(from(r in "reports", select: r.chat)) == [nil]
+    end
+
+    # (the day's limit reached: "already reported" too — round 15; nothing
+    # kept that way either)
+    test "at the day's limit, reported already: the chat never added", %{ann: ann, bo: bo} do
+      :ok = Reports.report(ann.id, bo.id, "unsafe_driving", nil)
+      n = Hoodride.Limits.reports_per_day()
+
+      for i <- 2..n//1,
+          do: assert(Reports.report(ann.id, user("g-d#{i}", "D#{i}").id, "other", nil) == :ok)
+
+      a = said(bo, ann, "pay me now", ann)
+      assert Reports.report(ann.id, bo.id, "harassment", nil, [a]) == {:error, :exists}
+      assert Repo.all(from(r in "reports", where: r.target_id == ^bo.id, select: r.chat)) == [nil]
+    end
+
+    # once decided, a new report — with its own chat — is kept
+    test "after an admin decided: a new report with its own chat", %{ann: ann, bo: bo} do
+      :ok = Reports.report(ann.id, bo.id, "payment", nil)
+      [%{upto: upto}] = Reports.open()
+      :ok = Reports.dismiss(bo.id, "google:a", upto)
+      a = said(bo, ann, "worse now", ann)
+      assert Reports.report(ann.id, bo.id, "harassment", nil, [a]) == :ok
+      assert [%{reports: [r]}] = Reports.open()
+      assert r.reason == "harassment" and Enum.map(r.chat, & &1.text) == ["worse now"]
+    end
+
+    test "no chat between them now: its messages kept all the same", %{ann: ann, bo: bo} do
+      old = said(bo, ann, "said, then ended", ann)
+      :ok = Chat.end_chat(bo.id, ann.id)
+
+      assert Reports.report(ann.id, bo.id, "harassment", nil, [old]) == :ok
+      assert Enum.map(chat_shown(), & &1.text) == ["said, then ended"]
+    end
+
+    # (round 6) a kept chat that can't be read (a hand edit, a cut-off
+    # write): the report shown without it — never the page down
+    test "a kept chat that can't be read: the report without one", %{ann: ann, bo: bo} do
+      :ok = Reports.report(ann.id, bo.id, "harassment", nil, [said(bo, ann, "hi", ann)])
+
+      # (round 10: a time or text of the wrong kind, a time no date can be —
+      # the admin's page wrote each as a date: down)
+      for bad <- [
+            "not json",
+            ~s({"a": 1}),
+            ~s([1, 2]),
+            ~s([{"from": 1}]),
+            ~s([{"from": 1, "ts": "x", "text": "a"}]),
+            ~s([{"from": 1, "ts": 99999999999999999999, "text": "a"}]),
+            ~s([{"from": 1, "ts": 1.5, "text": "a"}]),
+            ~s([{"from": 1, "ts": 1, "text": 7}])
+          ] do
+        Repo.update_all("reports", set: [chat: bad])
+        assert chat_shown() == [], bad
+      end
+    end
+
+    test "none real: the report kept, without a chat", %{ann: ann, bo: bo} do
+      forged = %{"id" => 1, "ts" => 1, "mine" => false, "text" => "x", "tag" => "nope"}
+      assert Reports.report(ann.id, bo.id, "harassment", nil, [forged]) == :ok
+      assert Repo.all(from(r in "reports", select: r.chat)) == [nil]
+    end
+
+    test "not messages at all — wrong types, missing parts, a mark too long: left out, never a crash",
+         %{
+           ann: ann,
+           bo: bo
+         } do
+      real = said(bo, ann, "real", ann)
+
+      junk = [
+        "a string",
+        42,
+        nil,
+        [real],
+        %{},
+        Map.delete(real, "ts"),
+        %{real | "id" => "#{real["id"]}"},
+        %{real | "ts" => "#{real["ts"]}"},
+        %{real | "mine" => "false"},
+        %{real | "text" => 12},
+        %{real | "tag" => 12},
+        %{real | "tag" => real["tag"] <> String.duplicate("A", 30)}
+      ]
+
+      assert Reports.report(ann.id, bo.id, "harassment", nil, [real | junk]) == :ok
+      assert Enum.map(chat_shown(), & &1.text) == ["real"]
+    end
+
+    test "a text longer than any message can be: left out before its mark is checked", %{
+      ann: ann,
+      bo: bo
+    } do
+      long = String.duplicate("x", Hoodride.Limits.message_chars() + 1)
+      # (a true mark for it, made here: only the size check can refuse it)
+      ts = System.system_time(:second)
+      # (their chat, as it is now: ids from its start on)
+      first = said(bo, ann, "hi", ann)["id"]
+      # (on Ann's phone: it waits no more — only what's sent is checked here)
+      Chat.delivered(ann.id, bo.id, [first])
+
+      tagged = %{
+        "id" => first + 5,
+        "ts" => ts,
+        "mine" => false,
+        "text" => long,
+        "tag" => ChatTag.tag(first + 5, bo.id, ann.id, ts, long)
+      }
+
+      ok = String.duplicate("y", Hoodride.Limits.message_chars())
+
+      tagged_ok = %{
+        "id" => first + 6,
+        "ts" => ts,
+        "mine" => false,
+        "text" => ok,
+        "tag" => ChatTag.tag(first + 6, bo.id, ann.id, ts, ok)
+      }
+
+      assert Reports.checked_chat([tagged, tagged_ok], ann.id, bo.id) == [
+               %{"id" => first + 6, "from" => bo.id, "ts" => ts, "text" => ok}
+             ]
+    end
+
+    # (owner, 2026-12-17) an earlier chat's last chat_history and the
+    # current one's: at most Limits.report_chat_messages in all
+    test "more than a report carries, or not a list: refused, nothing kept, nothing counted", %{
+      ann: ann,
+      bo: bo
+    } do
+      one = said(bo, ann, "hi", ann)
+      too_many = List.duplicate(one, Hoodride.Limits.report_chat_messages() + 1)
+      assert Reports.report(ann.id, bo.id, "harassment", nil, too_many) == {:error, :chat}
+      assert Reports.report(ann.id, bo.id, "harassment", nil, "chat") == {:error, :chat}
+      assert Reports.report(ann.id, bo.id, "harassment", nil, %{"0" => one}) == {:error, :chat}
+      assert Reports.report(ann.id, bo.id, "harassment", nil, nil) == {:error, :chat}
+      assert Repo.aggregate("reports", :count) == 0
+
+      # (exactly a chat's worth: fine — and the day's reports untouched by
+      # the refusals: this one still goes)
+      assert Reports.report(
+               ann.id,
+               bo.id,
+               "harassment",
+               nil,
+               List.duplicate(one, Hoodride.Limits.report_chat_messages())
+             ) == :ok
+    end
+
+    # (owner, 2026-12-17) a chat ended and kept, then a new one with them:
+    # the earlier chat's own last chat_history and the current one's — kept
+    # apart (never one flushing the other), the earlier ones marked so the
+    # admin sees where the new chat began
+    test "an earlier chat and the current one: each its newest chat_history, the earlier marked",
+         %{
+           ann: ann,
+           bo: bo
+         } do
+      n = Hoodride.Limits.chat_history()
+      # (each on Ann's phone as it comes: a chat holds 20 waiting)
+      got = fn text ->
+        m = said(bo, ann, text, ann)
+        Chat.delivered(ann.id, bo.id, [m["id"]])
+        m
+      end
+
+      old = for i <- 1..(n + 2), do: got.("old #{i}")
+      :ok = Chat.end_chat(bo.id, ann.id)
+      new = for i <- 1..(n + 3), do: got.("new #{i}")
+
+      marked = Enum.map(Enum.take(old, -n), &Map.put(&1, "e", true))
+      assert Reports.report(ann.id, bo.id, "harassment", nil, marked ++ Enum.take(new, -n)) == :ok
+      shown = chat_shown()
+      {earlier, current} = Enum.split_with(shown, & &1.earlier)
+      assert length(earlier) == n and length(current) == n
+      assert hd(earlier).text == "old 3" and List.last(earlier).text == "old #{n + 2}"
+      assert hd(current).text == "new 4" and List.last(current).text == "new #{n + 3}"
+      # (oldest first: the earlier chat above the current one)
+      assert Enum.map(shown, & &1.earlier) == List.duplicate(true, n) ++ List.duplicate(false, n)
+    end
+
+    test "an ended chat alone (no chat with them now): one chat, nothing marked earlier", %{
+      ann: ann,
+      bo: bo
+    } do
+      a = said(bo, ann, "said", ann)
+      :ok = Chat.end_chat(bo.id, ann.id)
+      assert Reports.report(ann.id, bo.id, "harassment", nil, [a]) == :ok
+      assert [%{text: "said", earlier: false}] = chat_shown()
+    end
+
+    test "deleted with the report — when it's pruned, with the reporter's account; kept when the reported person deletes theirs",
+         %{
+           ann: ann,
+           bo: bo,
+           cy: cy
+         } do
+      :ok = Reports.report(ann.id, bo.id, "harassment", nil, [said(bo, ann, "one", ann)])
+      :ok = Reports.report(cy.id, bo.id, "harassment", nil, [said(bo, cy, "two", cy)])
+      assert Repo.aggregate(from(r in "reports", where: not is_nil(r.chat)), :count) == 2
+
+      # pruned: decided, then past the keep time
+      :ok = Reports.dismiss(bo.id, "google:a", hd(Reports.open()).upto)
+      Reports.prune(System.os_time(:second) + div(Hoodride.Limits.report_keep_ms(), 1000) + 1)
+      assert Repo.aggregate("reports", :count) == 0
+
+      # an account deleted: its reports, and their chats, with it
+      :ok = Reports.report(ann.id, bo.id, "harassment", nil, [said(bo, ann, "three", ann)])
+      :ok = Hoodride.AccountDeletion.delete(ann.id)
+      assert Repo.aggregate("reports", :count) == 0
+
+      # (owner, 2026-12-17) …the reported person's: an OPEN report about
+      # them stays, its chat with it, until an admin decides it (a deleted
+      # account can still be reported — Hoodride.ReportsDeletedTest)
+      :ok = Reports.report(cy.id, bo.id, "harassment", nil, [said(bo, cy, "four", cy)])
+      assert Repo.aggregate(from(r in "reports", where: not is_nil(r.chat)), :count) == 1
+      :ok = Hoodride.AccountDeletion.delete(bo.id)
+      assert Repo.aggregate(from(r in "reports", where: not is_nil(r.chat)), :count) == 1
+    end
   end
 end

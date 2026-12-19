@@ -314,15 +314,19 @@ defmodule Hoodride.Chat do
       forget_blocked(key)
       {:error, :unavailable}
     else
+      # (the server's mark, for a report to carry: Hoodride.ChatTag)
+      tag = Hoodride.ChatTag.tag(id, from.id, to_id, now, text)
+
       HoodrideWeb.Endpoint.broadcast("user:#{to_id}", "msg", %{
         id: id,
         from: %{id: from.id, name: from.name, photo: from.photo},
         text: text,
         ts: now,
-        spot: spot
+        spot: spot,
+        tag: tag
       })
 
-      {:ok, %{id: id, ts: now}}
+      {:ok, %{id: id, ts: now, tag: tag}}
     end
   end
 
@@ -579,7 +583,7 @@ defmodule Hoodride.Chat do
         for(
           {_, peer, key} = c <- rest,
           c not in extra,
-          do: [peer, since_of(key), Enum.map(waiting_of(key, peer), & &1.id)]
+          do: [peer, since_of(key), waiting_ids(key, peer)]
         )
     }
   end
@@ -596,7 +600,11 @@ defmodule Hoodride.Chat do
   end
 
   # what waits for me in this chat: every one unread (it isn't on my phone yet)
-  defp unread(_user_id, peer_id, key), do: length(waiting_of(key, peer_id))
+  defp unread(_user_id, peer_id, key), do: length(waiting_ids(key, peer_id))
+
+  # (their ids alone, oldest first: no marks made for a count)
+  defp waiting_ids(key, sender),
+    do: for({_k, id, ^sender, _text, _ts} <- :ets.lookup(@messages, key), do: id) |> Enum.sort()
 
   defp hook(step) do
     if f = Application.get_env(:hoodride, :chat_hook), do: f.(step)
@@ -651,11 +659,19 @@ defmodule Hoodride.Chat do
   end
 
   # the messages from `sender` in this chat still waiting for the other,
-  # oldest first
+  # oldest first — each with the server's mark (Hoodride.ChatTag)
   defp waiting_of(key, sender) do
+    to = peer_of(key, sender)
+
     for(
       {_k, id, ^sender, text, ts} <- :ets.lookup(@messages, key),
-      do: %{id: id, from: sender, text: text, ts: ts}
+      do: %{
+        id: id,
+        from: sender,
+        text: text,
+        ts: ts,
+        tag: Hoodride.ChatTag.tag(id, sender, to, ts, text)
+      }
     )
     |> Enum.sort_by(& &1.id)
   end

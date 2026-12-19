@@ -804,6 +804,106 @@ defmodule HoodrideWeb.BrowserJourneysTest do
     "ok"
   end
 
+  # many accounts at once, named <prefix>001… (adminpaging: the People
+  # list a batch at a time — owner, 2026-12-19)
+  defp server("make_people " <> args) do
+    [n, prefix] = String.split(args, " ")
+
+    for i <- 1..String.to_integer(n) do
+      name = prefix <> String.pad_leading("#{i}", 3, "0")
+
+      {:ok, _} =
+        Hoodride.Accounts.upsert_oauth_user(%{provider: "dev", provider_id: name, name: name})
+    end
+
+    "ok"
+  end
+
+  # many people reported, each by their own reporter (adminpaging: Reports
+  # a batch at a time — round 29)
+  defp server("make_reports " <> args) do
+    [n, prefix] = String.split(args, " ")
+
+    for i <- 1..String.to_integer(n) do
+      tag = String.pad_leading("#{i}", 3, "0")
+
+      {:ok, t} =
+        Hoodride.Accounts.upsert_oauth_user(%{
+          provider: "dev",
+          provider_id: prefix <> tag,
+          name: prefix <> tag
+        })
+
+      {:ok, by} =
+        Hoodride.Accounts.upsert_oauth_user(%{
+          provider: "dev",
+          provider_id: prefix <> "by" <> tag,
+          name: "Rr" <> tag
+        })
+
+      :ok = Hoodride.Reports.report(by.id, t.id, "other", nil)
+    end
+
+    "ok"
+  end
+
+  # an account deleted, by its sign-in id (adminpaging: the rest of a list
+  # gone meanwhile — round 30)
+  defp server("delete_named " <> pid) do
+    import Ecto.Query
+
+    id =
+      Hoodride.Repo.one(
+        from(u in Hoodride.Accounts.User, where: u.provider_id == ^pid, select: u.id)
+      )
+
+    :ok = Hoodride.AccountDeletion.delete(id)
+    "ok"
+  end
+
+  # an account's name changed, as its sign-in would (adminpaging: a person
+  # moving across a batch's edge — round 29)
+  defp server("rename " <> args) do
+    [pid, name] = String.split(args, " ")
+    import Ecto.Query
+
+    Hoodride.Repo.update_all(from(u in Hoodride.Accounts.User, where: u.provider_id == ^pid),
+      set: [name: name]
+    )
+
+    "ok"
+  end
+
+  # a Block of a gone account's old id saved on the server, as the app's
+  # Block does (chatended3: a slow save landing late — round 20)
+  defp server("keep_block " <> ids) do
+    [me, old] = ids |> String.split(" ") |> Enum.map(&String.to_integer/1)
+    {:kept, _} = Hoodride.Blocks.block_person(me, old)
+    "ok"
+  end
+
+  # a deleted account's window over: what was kept of it gone, as the daily
+  # pass does after 14 days (chatended3 — round 19)
+  defp server("forget_deleted " <> id) do
+    id = String.to_integer(id)
+    import Ecto.Query
+
+    case Hoodride.Repo.one(from(d in "deleted_accounts", where: d.user_id == ^id, select: d.hash)) do
+      nil -> :ok
+      hash -> Hoodride.Repo.delete_all(from(c in "blocked_codes", where: c.hash == ^hash))
+    end
+
+    Hoodride.Repo.delete_all(from(d in "deleted_accounts", where: d.user_id == ^id))
+    "ok"
+  end
+
+  # the reports about someone dismissed, as an admin does from Reports
+  # (adminreport: a page's numbers changed meanwhile — round 19)
+  defp server("dismiss " <> id) do
+    :ok = Hoodride.Reports.dismiss(String.to_integer(id), "journey")
+    "ok"
+  end
+
   # an account's reporting turned off / on again, as an admin does from
   # People (adminreport: owner, 2026-12-12)
   defp server("reports_off " <> id) do

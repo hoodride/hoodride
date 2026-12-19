@@ -85,6 +85,8 @@ a { color: var(--link); }
    1.1:1 on red, WCAG 1.4.3 asks 4.5:1: round 63) */
 .admin-person-text .admin-tag { align-self: flex-start; color: #fff; font-size: 12px; }
 .admin-avatar { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; display: inline-flex; align-items: center; justify-content: center; background: var(--line); color: var(--text); font-weight: 700; flex: none; }
+/* beside a name in a line of text — a report's, its chat's (owner, 2026-12-18) */
+.admin-avatar-mini { width: 20px; height: 20px; font-size: 11px; vertical-align: middle; margin-inline-end: 4px; }
 /* Remove, then "Remove as admin": two steps without a script */
 .admin-confirm summary { list-style: none; padding: 8px 0; }
 .admin-confirm summary::-webkit-details-marker { display: none; }
@@ -120,9 +122,18 @@ a { color: var(--link); }
 /* (a choice in a form: its radio BESIDE its words, from the left — the
    form's labels are columns, which stacked it above them, centered) */
 .admin-form .admin-choice { flex-direction: row; align-items: center; }
+/* (round 19) the offer to dismiss someone's own reports, beside their
+   actions: wraps at a reading width — on a wide screen one long line
+   widened the actions and squeezed the name beside them */
+.admin-person-action .admin-choice { max-width: 22em; }
 .admin-reports { margin: 8px 0 0; padding-inline-start: 18px; }
 .admin-reports li { margin: 4px 0; }
 .admin-reports p { margin: 2px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.admin-report-chat summary { padding: 6px 0; }
+.admin-report-chat ol { margin: 0; padding-inline-start: 18px; }
+/* where a new chat with them began, after an earlier one ended (owner,
+   2026-12-17): unnumbered, a dashed line */
+.admin-chat-break { list-style: none; margin: 8px 0 4px; padding-top: 6px; border-top: 1px dashed currentColor; font-style: italic; opacity: 0.8; }
 /* the Today card: numbers, big, each with its word */
 .admin-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 12px; }
 .admin-stat { display: flex; flex-direction: column; }
@@ -166,3 +177,36 @@ form[aria-busy="true"] button {
 .admin-changed { border-color: var(--line, #ccc); }
 /* (round 66) Refresh sits in the line: none of .admin-link's top margin */
 .admin-changed .admin-link { margin: 0; }
+
+/* What came of a save, in its corner (owner, 2026-12-15 — admin.js): on a
+   phone at the bottom, just above the menu's bar (Material: snackbars at
+   the bottom, in thumb's reach); on a computer the top corner, on the
+   trailing side (top right; top left in right-to-left languages). One at a
+   time; a tap puts it away. Errors red — the page keeps them too. */
+.admin-toasts { position: fixed; z-index: 20; left: 16px; right: 16px; bottom: var(--admin-toast-bottom, calc(76px + env(safe-area-inset-bottom))); display: flex; align-items: flex-start; justify-content: center; pointer-events: none; }
+.admin-toast { pointer-events: auto; margin: 0; max-width: 360px; padding: 12px 16px; border-radius: 10px; background: #323232; color: #fff; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3); font-size: 15px; line-height: 1.4; overflow-wrap: anywhere; cursor: pointer; animation: admin-toast-in 0.2s ease-out; }
+.admin-toast-error { background: #b3261e; }
+/* (review round 3) on a phone while the admin types: at the top — the
+   keyboard's height is the phone's own, the page can't place it above it */
+.admin-toasts.admin-toasts-top { top: calc(16px + env(safe-area-inset-top)); bottom: auto; }
+/* dark: the toast light, as Material's (its "inverse surface") — a dark one
+   barely showed on the dark page (review round 3) */
+@media (prefers-color-scheme: dark) {
+  .admin-toast { background: #e6e1e5; color: #1c1b1f; }
+  .admin-toast-error { background: #f2b8b5; color: #601410; }
+}
+@keyframes admin-toast-in { from { opacity: 0; transform: translateY(8px); } }
+@media (min-width: 840px) {
+  .admin-toasts { left: auto; right: auto; bottom: auto; top: 16px; inset-inline-end: 16px; justify-content: flex-end; }
+}
+@media (prefers-reduced-motion: reduce) { .admin-toast { animation: none; } }
+/* One save at a time (admin.js): while one is on its way, the page's other
+   saves visibly off — never a button that looks ready and does nothing
+   (web.dev: a form off while it submits). The pickers: disabled by the script */
+.admin-sending main.admin-menu form[method="post"] button { opacity: 0.5; pointer-events: none; }
+/* The row acted on, kept in its place (admin.js, owner 2026-12-16 — as the
+   app's Requests list): greyed, what came of it said in it */
+.admin-row-done { opacity: 0.55; }
+.admin-done { margin: 0; font-weight: 600; }
+/* the next batch of a list (owner, 2026-12-19): under it, centered */
+.admin-more { margin: 12px 0 0; text-align: center; }

@@ -50,6 +50,9 @@ defmodule Hoodride.Admin do
 
   def admin?(_), do: false
 
+  @doc "Every admin's identity — read once for a page of many rows (round 29)."
+  def identities, do: Repo.all(from(a in "admins", select: a.identity))
+
   @doc """
   A new one-time admin code (URL-safe text); only its hash is stored, and
   any older code not yet used stops working.

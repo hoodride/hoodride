@@ -34,6 +34,7 @@ defmodule HoodrideWeb.AdminController do
       send_page: 3,
       send_admin: 4,
       warn: 1,
+      failed: 1,
       ok: 1,
       avatar: 2,
       date: 1,
@@ -273,7 +274,7 @@ defmodule HoodrideWeb.AdminController do
 
     error =
       case params["error"] do
-        "currency" -> warn(I18n.t(lang, "Not a currency code — pick one from the list."))
+        "currency" -> failed(I18n.t(lang, "Not a currency code — pick one from the list."))
         _ -> ""
       end
 
@@ -281,7 +282,7 @@ defmodule HoodrideWeb.AdminController do
     # not in the Currency card far from the one used: rounds 9, 39)
     failed =
       if params["error"] == "failed",
-        do: warn(I18n.t(lang, "Couldn't save right now — try again in a moment.")),
+        do: failed(I18n.t(lang, "Couldn't save right now — try again in a moment.")),
         else: ""
 
     """
@@ -327,8 +328,8 @@ defmodule HoodrideWeb.AdminController do
           ok(I18n.t(lang, "Saved."))
 
         %{"error" => "name"} ->
-          # (warn escapes it: the number filled plainly, never escaped twice)
-          warn(
+          # (failed escapes it: the number filled plainly, never escaped twice)
+          failed(
             String.replace(
               I18n.t(
                 lang,
@@ -340,16 +341,16 @@ defmodule HoodrideWeb.AdminController do
           )
 
         %{"error" => "dark"} ->
-          warn(I18n.t(lang, "Too dark to read on the app — pick a lighter color."))
+          failed(I18n.t(lang, "Too dark to read on the app — pick a lighter color."))
 
         %{"error" => "color"} ->
-          warn(I18n.t(lang, "Not a color — pick one."))
+          failed(I18n.t(lang, "Not a color — pick one."))
 
         %{"error" => "line"} ->
-          warn(I18n.t(lang, "That line is too long."))
+          failed(I18n.t(lang, "That line is too long."))
 
         %{"error" => "text"} ->
-          warn(I18n.t(lang, "Couldn't use that text — check it and save again."))
+          failed(I18n.t(lang, "Couldn't use that text — check it and save again."))
 
         _ ->
           ""
@@ -432,7 +433,7 @@ defmodule HoodrideWeb.AdminController do
           ok(I18n.t(lang, "Saved."))
 
         %{"error" => "legal"} ->
-          warn(I18n.t(lang, "One of these isn't right — check it and save again."))
+          failed(I18n.t(lang, "One of these isn't right — check it and save again."))
 
         _ ->
           ""
@@ -487,7 +488,7 @@ defmodule HoodrideWeb.AdminController do
           # (in the admin's language, as its box's label: round 40)
           name = if key == "website", do: I18n.t(lang, "Website"), else: name
 
-          warn(
+          failed(
             String.replace(
               I18n.t(lang, "{network}: not a link to that site (https only)."),
               "{network}",
@@ -619,6 +620,8 @@ defmodule HoodrideWeb.AdminController do
   defp action_label(lang, "reject"), do: I18n.t(lang, "Rejected")
   defp action_label(lang, "approval_mode"), do: I18n.t(lang, "Approvals set")
   defp action_label(lang, "dismiss_reports"), do: I18n.t(lang, "Reports dismissed")
+  # (owner, 2026-12-18: the reports this person SENT, with a Ban or a Stop)
+  defp action_label(lang, "dismiss_reports_sent"), do: I18n.t(lang, "Reports they sent dismissed")
   defp action_label(lang, "reports_off"), do: I18n.t(lang, "Reporting turned off")
   defp action_label(lang, "reports_on"), do: I18n.t(lang, "Reporting turned back on")
   defp action_label(lang, "setting"), do: I18n.t(lang, "Setting changed")
@@ -696,7 +699,7 @@ defmodule HoodrideWeb.AdminController do
     note =
       case params do
         %{"removed" => "1"} -> ok(I18n.t(lang, "Removed."))
-        %{"error" => "last"} -> warn(I18n.t(lang, "The last admin can't be removed."))
+        %{"error" => "last"} -> failed(I18n.t(lang, "The last admin can't be removed."))
         %{"confirmed" => "1"} -> ok(I18n.t(lang, "Confirmed — tap Remove again."))
         %{"confirm" => "1"} -> confirm_first(lang)
         _ -> ""
@@ -736,7 +739,7 @@ defmodule HoodrideWeb.AdminController do
   # plain link (a link isn't a form: `form-action` doesn't apply; remove_admin)
   defp confirm_first(lang) do
     """
-    #{warn(I18n.t(lang, "Confirm it's you with Google, then tap Remove again."))}
+    #{failed(I18n.t(lang, "Confirm it's you with Google, then tap Remove again."))}
     <p><a class="admin-button" href="/auth/google?admin=1">#{e(I18n.t(lang, "Continue with Google"))}</a></p>
     """
   end

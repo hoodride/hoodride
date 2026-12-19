@@ -5,6 +5,12 @@ defmodule Hoodride.Accounts.User do
   schema "users" do
     field :provider, :string
     field :provider_id, :string
+    # (owner, 2026-12-18) its sign-in's one-way code (Moderation.sign_in_hash)
+    # — "who is this person now": a report or ban about an account they
+    # deleted reaches the one they made again with the same sign-in
+    # (bound as the other codes are — `bans.hash`, `reports.target_hash`: the
+    # same bytes compare equal only stored alike)
+    field :sign_in_hash, :string
     field :name, :string
     field :photo, :string
     # ms since epoch of the last sign-out: older sessions/tokens are refused

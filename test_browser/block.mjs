@@ -82,12 +82,16 @@ await journey("block: blocked from the card — off each other's maps, the chat 
   await ann.waitFor(`document.getElementById("banner").textContent.startsWith("Blocked. To undo it, tap your profile picture at the top left")`, "where to undo it");
   check(await ann.eval(`document.getElementById("peer-card").classList.contains("hidden")`), "the card closed");
 
-  step("…his car leaves her map at once; their chat is gone for both — for Bob a plain close");
+  // (owner, 2026-12-16: the chat ends for both — each keeps it read-only,
+  // to report: Ann's "You blocked", Bob's the neutral close — journey
+  // chatended)
+  step("…his car leaves her map at once; their chat ends for both — kept read-only; for Bob a plain close");
   await ann.waitFor(`!(${DRAWN(bobId)})`, "Bob's car off Ann's map", 5000);
-  check(!(await ann.eval(`chats.has(realPeersById.get(${bobId}))`)), "Ann: no chat with Bob");
-  await bob.waitFor(`!chats.has(realPeersById.get(${annId}))`, "Bob: the chat closed");
+  await ann.waitFor(`(endedRowsOf(${bobId}).length ? chats.get(endedRowsOf(${bobId})[0]).ended : null) && chats.get(endedRowsOf(${bobId})[0]).ended.why === "blocked"`, "Ann: the chat kept, 'You blocked'");
+  await bob.waitFor(`(endedRowsOf(${annId}).length ? chats.get(endedRowsOf(${annId})[0]).ended : null)`, "Bob: the chat ended, kept");
   // a neutral line: not "blocked", and not "away" (Ann was here)
-  await bob.waitFor(`window.__banners.includes("Chat with BT-Ann ended")`, "Bob: 'Chat with BT-Ann ended'").catch(async (e) => {
+  check((await bob.eval(`chats.get(endedRowsOf(${annId})[0]).ended.why`)) === "neutral", "Bob's: the neutral close");
+  await bob.waitFor(`window.__banners.includes("Chat with BT-Ann ended") || [...document.querySelectorAll(".chat-ended-note p")].some((p) => p.textContent === "Chat with BT-Ann ended")`, "Bob: 'Chat with BT-Ann ended'").catch(async (e) => {
     throw new Error(`${e.message.split(" — last:")[0]} — banners seen: ${JSON.stringify(await bob.eval("window.__banners"))}`);
   });
 

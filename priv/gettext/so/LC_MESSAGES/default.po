@@ -13,6 +13,14 @@ msgstr "(codsiga waa la laabtay)"
 msgid "1 bag of laundry"
 msgstr "1 bac oo dhar ah"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "A new chat started here"
+msgstr "Sheekeysi cusub ayaa halkan ka bilaabmay"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "About an account they deleted"
+msgstr "Ku saabsan akoon uu tirtiray"
+
 #: priv/static/app.js
 msgid "Accept ride"
 msgstr "Aqbal safarka"
@@ -112,6 +120,10 @@ msgstr "Horay ayaa loo mamnuucay — mamnuucoodu sidiisa ayuu ahaanayaa."
 #: priv/static/app.js
 msgid "Also block {name}"
 msgstr "Sidoo kale xannib {name}"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Also dismiss their open reports about others ({count})"
+msgstr "Sidoo kale iska dhaaf warbixinnadiisa furan ee dadka kale ({count})"
 
 #: priv/static/index.html
 msgid "Amount (optional)"
@@ -286,6 +298,10 @@ msgid "Blocked people"
 msgstr "Dadka la xannibay"
 
 #: priv/static/app.js
+msgid "Blocked."
+msgstr "Waa la xannibay."
+
+#: priv/static/app.js
 msgid "Blocked. To undo it, tap your profile picture at the top left, then Blocked people at the bottom."
 msgstr "Waa la xannibay. Si aad u celiso, taabo sawirkaaga bidixda sare, kadib Dadka la xannibay ee hoose."
 
@@ -388,6 +404,10 @@ msgstr "Ma beddeshay?"
 #: priv/static/index.html
 msgid "Chat"
 msgstr "Sheekeysi"
+
+#: priv/static/app.js
+msgid "Chat ended"
+msgstr "Sheekeysigu wuu dhammaaday"
 
 #: priv/static/app.js, priv/static/browse.js
 msgid "Chat with {name} ended"
@@ -537,7 +557,7 @@ msgstr "Server-ka lama gaari karin — isku day mar kale"
 msgid "Couldn't reach {brand} — check your connection and try again."
 msgstr "{brand} lama gaari karin — hubi xiriirkaaga oo isku day mar kale."
 
-#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't reach {brand} — try again"
 msgstr "{brand} lama gaari karin — isku day mar kale"
 
@@ -557,7 +577,7 @@ msgstr "Lagama kaydin karin taleefankan"
 msgid "Couldn't save right now — try again in a moment."
 msgstr "Hadda lama kaydin karin — isku day wax yar kadib."
 
-#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't save that — try again"
 msgstr "Taas lama kaydin karin — isku day mar kale"
 
@@ -613,6 +633,10 @@ msgstr "Tirtir akoonkayga"
 #: priv/static/index.html
 msgid "Delete your account?"
 msgstr "Ma tirtiraysaa akoonkaaga?"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Deleted account"
+msgstr "Akoon la tirtiray"
 
 #: priv/static/app.js
 msgid "Demo"
@@ -920,7 +944,11 @@ msgstr "Fariinta waxaa ku jira calaamado badan oo hal xaraf ku dul saaran"
 msgid "Message too long — keep it under {max} characters"
 msgstr "Fariintu aad bay u dheer tahay — ka yaree {max} xaraf"
 
-#: priv/static/index.html
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Messages sent with it: {count}"
+msgstr "Fariimaha lala diray: {count}"
+
+#: priv/static/app.js, priv/static/index.html
 msgid "Message…"
 msgstr "Fariin…"
 
@@ -1052,6 +1080,10 @@ msgstr "Weli waxba ma jiraan."
 msgid "Off — no approval needed"
 msgstr "Dansan — ansixin looma baahna"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
+msgid "Offensive name or photo"
+msgstr "Magac ama sawir aflagaado ah"
+
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "One of these isn't right — check it and save again."
 msgstr "Mid ka mid ah kuwan sax maaha — hubi oo mar kale kaydi."
@@ -1094,6 +1126,10 @@ msgstr "Bogga lama helin — {brand}"
 #: priv/static/app.js, priv/static/index.html
 msgid "Payment I accept"
 msgstr "Lacag-bixinta aan aqbalo"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
+msgid "Payment problem"
+msgstr "Dhibaato lacag bixin"
 
 #: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "People"
@@ -1187,7 +1223,7 @@ msgstr "La diiday"
 msgid "Rejected."
 msgstr "La diiday."
 
-#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js, priv/static/index.html
 msgid "Remove"
 msgstr "Ka saar"
 
@@ -1233,6 +1269,14 @@ msgid_plural "Reported by {count} people"
 msgstr[0] "Warbixin {count} qof"
 msgstr[1] "Warbixin {count} qof"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reporter can't report"
+msgstr "Qofka warbixinta soo gudbiyay warbixin ma soo gudbin karo"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reporter is banned"
+msgstr "Qofka warbixinta soo gudbiyay waa la mamnuucay"
+
 #: priv/static/app.js
 msgid "Reporting is turned off for your account"
 msgstr "Warbixin bixinta waa laga xiray akoonkaaga"
@@ -1260,6 +1304,10 @@ msgstr "Warbixinnada"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Reports dismissed"
 msgstr "Warbixinnadii waa laga dhaafay"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Reports they sent dismissed"
+msgstr "Warbixinnadii uu diray waa laga dhaafay"
 
 #: priv/static/app.js
 msgid "Request cancelled"
@@ -1453,6 +1501,10 @@ msgstr "Settings › Privacy & Security › Location Services › {app} › Prec
 msgid "Settings › Privacy & Security › Location Services › {app} › While Using the App, and turn on Precise Location"
 msgstr "Settings › Privacy & Security › Location Services › {app} › While Using the App, oo shid Precise Location"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Show more"
+msgstr "Muuji wax badan"
+
 #: priv/static/app.js
 msgid "Show or hide the map's credits"
 msgstr "Muuji ama qari tixraacyada khariidadda"
@@ -1524,6 +1576,10 @@ msgid "Tap again to end"
 msgstr "Mar kale taabo si aad u dhammayso"
 
 #: priv/static/app.js
+msgid "Tap again to remove"
+msgstr "Mar kale taabo si aad uga saarto"
+
+#: priv/static/app.js
 msgid "Tap to remove"
 msgstr "Taabo si aad u saarto"
 
@@ -1538,6 +1594,10 @@ msgstr "Shuruudaha"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "That account is gone."
 msgstr "Akoonkaas mar dambe ma jiro."
+
+#: priv/static/app.js
+msgid "That account was deleted"
+msgstr "Akoonkaas waa la tirtiray"
 
 #: priv/static/app.js
 msgid "That doesn't look like a phone number"
@@ -1771,6 +1831,10 @@ msgstr "Waxaad horey u haysataa codsi furan"
 msgid "You already requested a ride from {name}"
 msgstr "Waxaad horey uga codsatay {name} safar"
 
+#: priv/static/browse.js
+msgid "You blocked {name}"
+msgstr "Waxaad xannibtay {name}"
+
 #: priv/static/index.html
 msgid "You can refresh after your ride"
 msgstr "Waad cusboonaysiin kartaa safarkaaga kadib"
@@ -1778,6 +1842,10 @@ msgstr "Waad cusboonaysiin kartaa safarkaaga kadib"
 #: priv/static/googlerefresh.js
 msgid "You can refresh your name and photo after your ride"
 msgstr "Magacaaga iyo sawirkaaga waad cusboonaysiin kartaa safarkaaga kadib"
+
+#: priv/static/app.js
+msgid "You can report it until {date} — then it's deleted."
+msgstr "Waad ka warbixin kartaa ilaa {date} — kadibna waa la tirtirayaa."
 
 #: priv/static/app.js
 msgid "You drove · {when}"
@@ -1878,6 +1946,10 @@ msgstr "Bogga siyaasadda arrimaha gaarka ah ee adiga kuu gaar ah (ikhtiyaari)"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Your own Terms of Use page (optional)"
 msgstr "Bogga shuruudaha isticmaalka ee adiga kuu gaar ah (ikhtiyaari)"
+
+#: priv/static/app.js
+msgid "Your recent messages with {name} go with the report, so the admins can read them."
+msgstr "Fariimahaaga ugu dambeeyay ee {name} waxay la socdaan warbixinta, si maamulayaashu u akhriyaan."
 
 #: priv/static/rehydrate.js
 msgid "Your ride ended"
@@ -2163,6 +2235,10 @@ msgstr "{make} {model}"
 #: priv/static/app.js
 msgid "{max} at most"
 msgstr "Ugu badnaan {max}"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "{name} (reporter)"
+msgstr "{name} (warbixiyaha)"
 
 #: priv/static/browse.js
 msgid "{name} ended the chat"

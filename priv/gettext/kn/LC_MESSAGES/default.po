@@ -13,6 +13,14 @@ msgstr "(ವಿನಂತಿ ಹಿಂಪಡೆಯಲಾಗಿದೆ)"
 msgid "1 bag of laundry"
 msgstr "1 ಚೀಲ ಬಟ್ಟೆ"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "A new chat started here"
+msgstr "ಇಲ್ಲಿಂದ ಹೊಸ ಚಾಟ್ ಆರಂಭವಾಯಿತು"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "About an account they deleted"
+msgstr "ಅವರು ಅಳಿಸಿದ ಖಾತೆಯ ಬಗ್ಗೆ"
+
 #: priv/static/app.js
 msgid "Accept ride"
 msgstr "ರೈಡ್ ಸ್ವೀಕರಿಸಿ"
@@ -112,6 +120,10 @@ msgstr "ಈಗಾಗಲೇ ನಿಷೇಧಿಸಲಾಗಿದೆ — ಅವರ
 #: priv/static/app.js
 msgid "Also block {name}"
 msgstr "{name} ಅವರನ್ನೂ ನಿರ್ಬಂಧಿಸಿ"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Also dismiss their open reports about others ({count})"
+msgstr "ಇತರರ ಬಗ್ಗೆ ಅವರ ತೆರೆದ ವರದಿಗಳನ್ನೂ ತಳ್ಳಿಹಾಕಿ ({count})"
 
 #: priv/static/index.html
 msgid "Amount (optional)"
@@ -286,6 +298,10 @@ msgid "Blocked people"
 msgstr "ನಿರ್ಬಂಧಿಸಿದ ಜನರು"
 
 #: priv/static/app.js
+msgid "Blocked."
+msgstr "ನಿರ್ಬಂಧಿಸಲಾಗಿದೆ."
+
+#: priv/static/app.js
 msgid "Blocked. To undo it, tap your profile picture at the top left, then Blocked people at the bottom."
 msgstr "ನಿರ್ಬಂಧಿಸಲಾಗಿದೆ. ರದ್ದುಗೊಳಿಸಲು, ಮೇಲಿನ ಎಡಭಾಗದಲ್ಲಿರುವ ನಿಮ್ಮ ಪ್ರೊಫೈಲ್ ಚಿತ್ರವನ್ನು ಟ್ಯಾಪ್ ಮಾಡಿ, ನಂತರ ಕೆಳಗಿನ “ನಿರ್ಬಂಧಿಸಿದ ಜನರು”."
 
@@ -388,6 +404,10 @@ msgstr "ಅವುಗಳನ್ನು ಬದಲಾಯಿಸಿದ್ದೀರಾ?"
 #: priv/static/index.html
 msgid "Chat"
 msgstr "ಚಾಟ್"
+
+#: priv/static/app.js
+msgid "Chat ended"
+msgstr "ಚಾಟ್ ಕೊನೆಗೊಂಡಿದೆ"
 
 #: priv/static/app.js, priv/static/browse.js
 msgid "Chat with {name} ended"
@@ -537,7 +557,7 @@ msgstr "ಸರ್ವರ್ ಸಂಪರ್ಕಿಸಲು ಸಾಧ್ಯವಾ�
 msgid "Couldn't reach {brand} — check your connection and try again."
 msgstr "{brand} ಸಂಪರ್ಕಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ — ನಿಮ್ಮ ಸಂಪರ್ಕ ಪರಿಶೀಲಿಸಿ ಮತ್ತು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
 
-#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't reach {brand} — try again"
 msgstr "{brand} ಸಂಪರ್ಕಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ — ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ"
 
@@ -557,7 +577,7 @@ msgstr "ಈ ಫೋನ್‌ನಲ್ಲಿ ಉಳಿಸಲಾಗಲಿಲ್ಲ"
 msgid "Couldn't save right now — try again in a moment."
 msgstr "ಈಗ ಉಳಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ — ಸ್ವಲ್ಪ ಸಮಯದ ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
 
-#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't save that — try again"
 msgstr "ಅದನ್ನು ಉಳಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ — ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ"
 
@@ -613,6 +633,10 @@ msgstr "ನನ್ನ ಖಾತೆ ಅಳಿಸಿ"
 #: priv/static/index.html
 msgid "Delete your account?"
 msgstr "ನಿಮ್ಮ ಖಾತೆಯನ್ನು ಅಳಿಸಬೇಕೇ?"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Deleted account"
+msgstr "ಅಳಿಸಲಾದ ಖಾತೆ"
 
 #: priv/static/app.js
 msgid "Demo"
@@ -920,7 +944,11 @@ msgstr "ಸಂದೇಶದಲ್ಲಿ ಒಂದೇ ಅಕ್ಷರದ ಮೇಲ
 msgid "Message too long — keep it under {max} characters"
 msgstr "ಸಂದೇಶ ತುಂಬಾ ಉದ್ದವಾಗಿದೆ — {max} ಅಕ್ಷರಗಳಿಗಿಂತ ಕಡಿಮೆ ಇರಲಿ"
 
-#: priv/static/index.html
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Messages sent with it: {count}"
+msgstr "ಜೊತೆಗೆ ಕಳುಹಿಸಿದ ಸಂದೇಶಗಳು: {count}"
+
+#: priv/static/app.js, priv/static/index.html
 msgid "Message…"
 msgstr "ಸಂದೇಶ…"
 
@@ -1052,6 +1080,10 @@ msgstr "ಇನ್ನೂ ಏನೂ ಇಲ್ಲ."
 msgid "Off — no approval needed"
 msgstr "ಆಫ್ — ಅನುಮೋದನೆ ಬೇಕಿಲ್ಲ"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
+msgid "Offensive name or photo"
+msgstr "ಆಕ್ಷೇಪಾರ್ಹ ಹೆಸರು ಅಥವಾ ಫೋಟೋ"
+
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "One of these isn't right — check it and save again."
 msgstr "ಇವುಗಳಲ್ಲಿ ಒಂದು ಸರಿಯಿಲ್ಲ — ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಉಳಿಸಿ."
@@ -1094,6 +1126,10 @@ msgstr "ಪುಟ ಕಂಡುಬಂದಿಲ್ಲ — {brand}"
 #: priv/static/app.js, priv/static/index.html
 msgid "Payment I accept"
 msgstr "ನಾನು ಸ್ವೀಕರಿಸುವ ಪಾವತಿ"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
+msgid "Payment problem"
+msgstr "ಪಾವತಿ ಸಮಸ್ಯೆ"
 
 #: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "People"
@@ -1187,7 +1223,7 @@ msgstr "ತಿರಸ್ಕರಿಸಲಾಗಿದೆ"
 msgid "Rejected."
 msgstr "ತಿರಸ್ಕರಿಸಲಾಗಿದೆ."
 
-#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js, priv/static/index.html
 msgid "Remove"
 msgstr "ತೆಗೆದುಹಾಕಿ"
 
@@ -1233,6 +1269,14 @@ msgid_plural "Reported by {count} people"
 msgstr[0] "{count} ವ್ಯಕ್ತಿ ವರದಿ ಮಾಡಿದ್ದಾರೆ"
 msgstr[1] "{count} ಜನರು ವರದಿ ಮಾಡಿದ್ದಾರೆ"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reporter can't report"
+msgstr "ವರದಿ ಮಾಡಿದವರು ವರದಿ ಮಾಡಲು ಆಗುವುದಿಲ್ಲ"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reporter is banned"
+msgstr "ವರದಿ ಮಾಡಿದವರು ನಿಷೇಧಿತರು"
+
 #: priv/static/app.js
 msgid "Reporting is turned off for your account"
 msgstr "ನಿಮ್ಮ ಖಾತೆಗೆ ವರದಿ ಮಾಡುವುದು ಆಫ್ ಆಗಿದೆ"
@@ -1260,6 +1304,10 @@ msgstr "ವರದಿಗಳು"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Reports dismissed"
 msgstr "ವರದಿಗಳನ್ನು ತಳ್ಳಿಹಾಕಲಾಗಿದೆ"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Reports they sent dismissed"
+msgstr "ಅವರು ಕಳುಹಿಸಿದ ವರದಿಗಳನ್ನು ತಳ್ಳಿಹಾಕಲಾಗಿದೆ"
 
 #: priv/static/app.js
 msgid "Request cancelled"
@@ -1453,6 +1501,10 @@ msgstr "ಸೆಟ್ಟಿಂಗ್ಸ್ › ಗೌಪ್ಯತೆ ಮತ್ತ
 msgid "Settings › Privacy & Security › Location Services › {app} › While Using the App, and turn on Precise Location"
 msgstr "ಸೆಟ್ಟಿಂಗ್ಸ್ › ಗೌಪ್ಯತೆ ಮತ್ತು ಭದ್ರತೆ › ಸ್ಥಳ ಸೇವೆಗಳು › {app} › ಆ್ಯಪ್ ಅನ್ನು ಬಳಸುತ್ತಿರುವಾಗ, ಮತ್ತು ನಿಖರವಾದ ಸ್ಥಳ ಆನ್ ಮಾಡಿ"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Show more"
+msgstr "ಇನ್ನಷ್ಟು ತೋರಿಸಿ"
+
 #: priv/static/app.js
 msgid "Show or hide the map's credits"
 msgstr "ನಕ್ಷೆಯ ಕ್ರೆಡಿಟ್‌ಗಳನ್ನು ತೋರಿಸಿ ಅಥವಾ ಮರೆಮಾಡಿ"
@@ -1524,6 +1576,10 @@ msgid "Tap again to end"
 msgstr "ಮುಗಿಸಲು ಮತ್ತೆ ಟ್ಯಾಪ್ ಮಾಡಿ"
 
 #: priv/static/app.js
+msgid "Tap again to remove"
+msgstr "ತೆಗೆದುಹಾಕಲು ಮತ್ತೆ ಟ್ಯಾಪ್ ಮಾಡಿ"
+
+#: priv/static/app.js
 msgid "Tap to remove"
 msgstr "ತೆಗೆದುಹಾಕಲು ಟ್ಯಾಪ್ ಮಾಡಿ"
 
@@ -1538,6 +1594,10 @@ msgstr "ನಿಯಮಗಳು"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "That account is gone."
 msgstr "ಆ ಖಾತೆ ಈಗ ಇಲ್ಲ."
+
+#: priv/static/app.js
+msgid "That account was deleted"
+msgstr "ಆ ಖಾತೆಯನ್ನು ಅಳಿಸಲಾಗಿದೆ"
 
 #: priv/static/app.js
 msgid "That doesn't look like a phone number"
@@ -1771,6 +1831,10 @@ msgstr "ನಿಮ್ಮದೊಂದು ವಿನಂತಿ ಈಗಾಗಲೇ ತ
 msgid "You already requested a ride from {name}"
 msgstr "ನೀವು ಈಗಾಗಲೇ {name} ಅವರಿಂದ ರೈಡ್ ವಿನಂತಿಸಿದ್ದೀರಿ"
 
+#: priv/static/browse.js
+msgid "You blocked {name}"
+msgstr "ನೀವು {name} ಅವರನ್ನು ನಿರ್ಬಂಧಿಸಿದ್ದೀರಿ"
+
 #: priv/static/index.html
 msgid "You can refresh after your ride"
 msgstr "ರೈಡ್ ಮುಗಿದ ನಂತರ ನೀವು ರಿಫ್ರೆಶ್ ಮಾಡಬಹುದು"
@@ -1778,6 +1842,10 @@ msgstr "ರೈಡ್ ಮುಗಿದ ನಂತರ ನೀವು ರಿಫ್ರ�
 #: priv/static/googlerefresh.js
 msgid "You can refresh your name and photo after your ride"
 msgstr "ರೈಡ್ ಮುಗಿದ ನಂತರ ನಿಮ್ಮ ಹೆಸರು ಮತ್ತು ಫೋಟೋವನ್ನು ರಿಫ್ರೆಶ್ ಮಾಡಬಹುದು"
+
+#: priv/static/app.js
+msgid "You can report it until {date} — then it's deleted."
+msgstr "{date} ವರೆಗೆ ನೀವು ವರದಿ ಮಾಡಬಹುದು — ನಂತರ ಅದು ಅಳಿಸಲ್ಪಡುತ್ತದೆ."
 
 #: priv/static/app.js
 msgid "You drove · {when}"
@@ -1878,6 +1946,10 @@ msgstr "ನಿಮ್ಮದೇ ಗೌಪ್ಯತಾ ನೀತಿ ಪುಟ (ಐ�
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Your own Terms of Use page (optional)"
 msgstr "ನಿಮ್ಮದೇ ಬಳಕೆಯ ನಿಯಮಗಳ ಪುಟ (ಐಚ್ಛಿಕ)"
+
+#: priv/static/app.js
+msgid "Your recent messages with {name} go with the report, so the admins can read them."
+msgstr "{name} ಜೊತೆಗಿನ ನಿಮ್ಮ ಇತ್ತೀಚಿನ ಸಂದೇಶಗಳು ವರದಿಯೊಂದಿಗೆ ಹೋಗುತ್ತವೆ, ಇದರಿಂದ ನಿರ್ವಾಹಕರು ಅವುಗಳನ್ನು ಓದಬಹುದು."
 
 #: priv/static/rehydrate.js
 msgid "Your ride ended"
@@ -2163,6 +2235,10 @@ msgstr "{make} {model}"
 #: priv/static/app.js
 msgid "{max} at most"
 msgstr "ಗರಿಷ್ಠ {max}"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "{name} (reporter)"
+msgstr "{name} (ವರದಿ ಮಾಡಿದವರು)"
 
 #: priv/static/browse.js
 msgid "{name} ended the chat"

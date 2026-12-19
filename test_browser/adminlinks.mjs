@@ -3,6 +3,9 @@
 // Telegram; a visitor's sign-in screen shows it at once — GitHub's mark
 // still first (powered by Hood Ride), the new mark drawn white, in a new tab.
 import { journey, step, check, server, serverAsk, BASE } from "./cdp.mjs";
+// (a page landed: loaded, or put in place after a save — admin.js
+// counts those on <html data-swaps>: owner, 2026-12-15)
+const LANDED = `(performance.timeOrigin + ":" + document.documentElement.getAttribute("data-swaps"))`;
 
 async function becomeAdmin(p, name) {
   const code = await serverAsk("admin_link");
@@ -20,7 +23,7 @@ await journey("adminlinks: the admin's community links — the sign-in screen sh
   const ann = await browser.person("BT-LinkAnn");
   await becomeAdmin(ann, "BT-LinkAnn");
   await ann.goto(`${BASE}/admin`);
-  const before = await ann.eval(`performance.timeOrigin`);
+  const before = await ann.eval(LANDED);
   await ann.eval(`(() => {
     const f = document.querySelector('form[action="/admin/links"]');
     f.querySelector('input[name="discord"]').value = "";
@@ -28,7 +31,7 @@ await journey("adminlinks: the admin's community links — the sign-in screen sh
     f.requestSubmit();
     return true;
   })()`);
-  await ann.waitFor(`performance.timeOrigin !== ${before} && document.body.innerText.includes("Saved.")`, "saved", 15000);
+  await ann.waitFor(`${LANDED} !== ${JSON.stringify(before)} && document.body.innerText.includes("Saved.")`, "saved", 15000);
 
   step("a visitor's sign-in screen: GitHub, then Telegram — white, a new tab; no Discord");
   const vic = await browser.visitor("BT-LinkVic");
@@ -63,14 +66,14 @@ await journey("adminlinks: the admin's community links — the sign-in screen sh
     website: "https://ourhood.example.org",
   };
   await ann.goto(`${BASE}/admin`);
-  const beforeAll = await ann.eval(`performance.timeOrigin`);
+  const beforeAll = await ann.eval(LANDED);
   await ann.eval(`(() => {
     const f = document.querySelector('form[action="/admin/links"]');
     for (const [k, v] of Object.entries(${JSON.stringify(all)})) f.querySelector('input[name="' + k + '"]').value = v;
     f.requestSubmit();
     return true;
   })()`);
-  await ann.waitFor(`performance.timeOrigin !== ${beforeAll} && document.body.innerText.includes("Saved.")`, "all ten saved", 15000);
+  await ann.waitFor(`${LANDED} !== ${JSON.stringify(beforeAll)} && document.body.innerText.includes("Saved.")`, "all ten saved", 15000);
   const reachable = (sel) => `(async () => {
     const as = [...document.querySelectorAll(${JSON.stringify(sel)} + " a.source-link")];
     await Promise.all(as.map((a) => a.querySelector("img").decode().catch(() => {})));

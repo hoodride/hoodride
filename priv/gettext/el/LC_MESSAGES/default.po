@@ -13,6 +13,14 @@ msgstr "(το αίτημα ανακλήθηκε)"
 msgid "1 bag of laundry"
 msgstr "1 σακούλα ρούχα"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "A new chat started here"
+msgstr "Εδώ ξεκίνησε νέα συνομιλία"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "About an account they deleted"
+msgstr "Για λογαριασμό που διέγραψε"
+
 #: priv/static/app.js
 msgid "Accept ride"
 msgstr "Αποδοχή διαδρομής"
@@ -112,6 +120,10 @@ msgstr "Ήδη σε αναστολή — η αναστολή μένει ως έ�
 #: priv/static/app.js
 msgid "Also block {name}"
 msgstr "Αποκλεισμός και του χρήστη {name}"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Also dismiss their open reports about others ({count})"
+msgstr "Απόρριψη και των ανοιχτών αναφορών του για άλλους ({count})"
 
 #: priv/static/index.html
 msgid "Amount (optional)"
@@ -286,6 +298,10 @@ msgid "Blocked people"
 msgstr "Αποκλεισμένα άτομα"
 
 #: priv/static/app.js
+msgid "Blocked."
+msgstr "Έγινε αποκλεισμός."
+
+#: priv/static/app.js
 msgid "Blocked. To undo it, tap your profile picture at the top left, then Blocked people at the bottom."
 msgstr "Έγινε αποκλεισμός. Για αναίρεση, πάτησε την εικόνα προφίλ σου πάνω αριστερά και μετά Αποκλεισμένα άτομα στο κάτω μέρος."
 
@@ -388,6 +404,10 @@ msgstr "Τα άλλαξες;"
 #: priv/static/index.html
 msgid "Chat"
 msgstr "Συνομιλία"
+
+#: priv/static/app.js
+msgid "Chat ended"
+msgstr "Η συνομιλία έληξε"
 
 #: priv/static/app.js, priv/static/browse.js
 msgid "Chat with {name} ended"
@@ -537,7 +557,7 @@ msgstr "Δεν ήταν δυνατή η σύνδεση με τον διακομ�
 msgid "Couldn't reach {brand} — check your connection and try again."
 msgstr "Δεν ήταν δυνατή η σύνδεση με το {brand} — έλεγξε τη σύνδεσή σου και δοκίμασε ξανά."
 
-#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't reach {brand} — try again"
 msgstr "Δεν ήταν δυνατή η σύνδεση με το {brand} — δοκίμασε ξανά"
 
@@ -557,7 +577,7 @@ msgstr "Δεν ήταν δυνατή η αποθήκευση σε αυτό το 
 msgid "Couldn't save right now — try again in a moment."
 msgstr "Δεν ήταν δυνατή η αποθήκευση τώρα — δοκίμασε ξανά σε λίγο."
 
-#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't save that — try again"
 msgstr "Δεν ήταν δυνατή η αποθήκευση — δοκίμασε ξανά"
 
@@ -613,6 +633,10 @@ msgstr "Διαγραφή του λογαριασμού μου"
 #: priv/static/index.html
 msgid "Delete your account?"
 msgstr "Διαγραφή του λογαριασμού σου;"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Deleted account"
+msgstr "Διαγραμμένος λογαριασμός"
 
 #: priv/static/app.js
 msgid "Demo"
@@ -920,7 +944,11 @@ msgstr "Το μήνυμα έχει πάρα πολλά σημάδια πάνω �
 msgid "Message too long — keep it under {max} characters"
 msgstr "Πολύ μεγάλο μήνυμα — κράτησέ το κάτω από {max} χαρακτήρες"
 
-#: priv/static/index.html
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Messages sent with it: {count}"
+msgstr "Μηνύματα που στάλθηκαν μαζί: {count}"
+
+#: priv/static/app.js, priv/static/index.html
 msgid "Message…"
 msgstr "Μήνυμα…"
 
@@ -1052,6 +1080,10 @@ msgstr "Τίποτα ακόμη."
 msgid "Off — no approval needed"
 msgstr "Απενεργοποιημένο — δεν χρειάζεται έγκριση"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
+msgid "Offensive name or photo"
+msgstr "Προσβλητικό όνομα ή φωτογραφία"
+
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "One of these isn't right — check it and save again."
 msgstr "Κάτι από αυτά δεν είναι σωστό — ελέγξτε και αποθηκεύστε ξανά."
@@ -1094,6 +1126,10 @@ msgstr "Η σελίδα δεν βρέθηκε — {brand}"
 #: priv/static/app.js, priv/static/index.html
 msgid "Payment I accept"
 msgstr "Τρόποι πληρωμής που δέχομαι"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
+msgid "Payment problem"
+msgstr "Πρόβλημα με την πληρωμή"
 
 #: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "People"
@@ -1187,7 +1223,7 @@ msgstr "Απορρίφθηκε"
 msgid "Rejected."
 msgstr "Απορρίφθηκε."
 
-#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js, priv/static/index.html
 msgid "Remove"
 msgstr "Αφαίρεση"
 
@@ -1233,6 +1269,14 @@ msgid_plural "Reported by {count} people"
 msgstr[0] "Αναφορά από {count} άτομο"
 msgstr[1] "Αναφορά από {count} άτομα"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reporter can't report"
+msgstr "Ο αναφέρων δεν μπορεί να κάνει αναφορά"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reporter is banned"
+msgstr "Ο αναφέρων είναι σε αναστολή"
+
 #: priv/static/app.js
 msgid "Reporting is turned off for your account"
 msgstr "Οι αναφορές είναι απενεργοποιημένες για τον λογαριασμό σου"
@@ -1260,6 +1304,10 @@ msgstr "Αναφορές"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Reports dismissed"
 msgstr "Οι αναφορές απορρίφθηκαν"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Reports they sent dismissed"
+msgstr "Οι αναφορές που έστειλε απορρίφθηκαν"
 
 #: priv/static/app.js
 msgid "Request cancelled"
@@ -1453,6 +1501,10 @@ msgstr "Ρυθμίσεις › Απόρρητο και ασφάλεια › Υπ
 msgid "Settings › Privacy & Security › Location Services › {app} › While Using the App, and turn on Precise Location"
 msgstr "Ρυθμίσεις › Απόρρητο και ασφάλεια › Υπηρεσίες τοποθεσίας › {app} › Κατά τη χρήση της εφαρμογής, και ενεργοποίησε την Ακριβή τοποθεσία"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Show more"
+msgstr "Εμφάνιση περισσότερων"
+
 #: priv/static/app.js
 msgid "Show or hide the map's credits"
 msgstr "Εμφάνιση ή απόκρυψη των αναφορών του χάρτη"
@@ -1524,6 +1576,10 @@ msgid "Tap again to end"
 msgstr "Πάτησε ξανά για τερματισμό"
 
 #: priv/static/app.js
+msgid "Tap again to remove"
+msgstr "Πάτησε ξανά για αφαίρεση"
+
+#: priv/static/app.js
 msgid "Tap to remove"
 msgstr "Πάτησε για αφαίρεση"
 
@@ -1538,6 +1594,10 @@ msgstr "Όροι"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "That account is gone."
 msgstr "Αυτός ο λογαριασμός δεν υπάρχει πια."
+
+#: priv/static/app.js
+msgid "That account was deleted"
+msgstr "Αυτός ο λογαριασμός διαγράφηκε"
 
 #: priv/static/app.js
 msgid "That doesn't look like a phone number"
@@ -1771,6 +1831,10 @@ msgstr "Έχεις ήδη ανοιχτό αίτημα"
 msgid "You already requested a ride from {name}"
 msgstr "Έχεις ήδη ανοιχτό αίτημα διαδρομής: {name}"
 
+#: priv/static/browse.js
+msgid "You blocked {name}"
+msgstr "Έχεις αποκλείσει τον/την {name}"
+
 #: priv/static/index.html
 msgid "You can refresh after your ride"
 msgstr "Μπορείς να κάνεις ανανέωση μετά τη διαδρομή σου"
@@ -1778,6 +1842,10 @@ msgstr "Μπορείς να κάνεις ανανέωση μετά τη διαδ
 #: priv/static/googlerefresh.js
 msgid "You can refresh your name and photo after your ride"
 msgstr "Μπορείς να ανανεώσεις το όνομα και τη φωτογραφία σου μετά τη διαδρομή"
+
+#: priv/static/app.js
+msgid "You can report it until {date} — then it's deleted."
+msgstr "Μπορείς να την αναφέρεις έως {date} — μετά διαγράφεται."
 
 #: priv/static/app.js
 msgid "You drove · {when}"
@@ -1878,6 +1946,10 @@ msgstr "Η δική σας σελίδα Πολιτικής απορρήτου (�
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Your own Terms of Use page (optional)"
 msgstr "Η δική σας σελίδα Όρων χρήσης (προαιρετικά)"
+
+#: priv/static/app.js
+msgid "Your recent messages with {name} go with the report, so the admins can read them."
+msgstr "Τα πρόσφατα μηνύματά σας με τον χρήστη {name} στέλνονται μαζί με την αναφορά, ώστε να τα διαβάσουν οι διαχειριστές."
 
 #: priv/static/rehydrate.js
 msgid "Your ride ended"
@@ -2163,6 +2235,10 @@ msgstr "{make} {model}"
 #: priv/static/app.js
 msgid "{max} at most"
 msgstr "Έως {max}"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "{name} (reporter)"
+msgstr "{name} (έκανε την αναφορά)"
 
 #: priv/static/browse.js
 msgid "{name} ended the chat"

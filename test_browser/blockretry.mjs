@@ -47,10 +47,11 @@ await journey("blockretry: a lost Block answer on a dead connection waits for a 
   await rae.waitFor(`!document.getElementById("block-sheet").classList.contains("hidden")`, "asked first");
   await rae.click("block-yes");
   await rae.waitFor(`window.__sheetSaid.some((t) => t.includes("Checking"))`, "the sheet: checking", 10000);
-  // (the timeout's reload: her only chat gone — the panel closed, not an
-  // empty "Chats" list, as a block's own answer leaves it: round 12)
-  await rae.waitFor(`hydrated && !reloading && !chats.has(realPeersById.get(${donId}))`, "reloaded: the chat gone", 10000);
-  check(await rae.eval(`document.getElementById("chat").classList.contains("hidden")`), "her only chat gone: the panel closed, not an empty list");
+  // (the timeout's reload: her chat with Don gone from the server — kept on
+  // screen as its ended row, as a block's own answer keeps a chat with
+  // messages, "You blocked …" once settled — owner, 2026-12-16; round 14)
+  await rae.waitFor(`hydrated && !reloading && !chats.has(realPeersById.get(${donId}))`, "reloaded: the live chat gone", 10000);
+  check(await rae.eval(`!document.getElementById("chat").classList.contains("hidden") && isEndedRow(state.chatPeer) && state.chatPeer.id === ${donId}`), "her chat on screen: its ended row");
 
   step("12 s on, the dead line not yet noticed: still checking — never 'Couldn't block'; the server asked over the web: Blocked");
   await new Promise((r) => setTimeout(r, 12000));
@@ -59,6 +60,7 @@ await journey("blockretry: a lost Block answer on a dead connection waits for a 
   // (the heartbeat's timeout, as Phoenix would hit it: the dead line replaced)
   await rae.eval(`(socket.pendingHeartbeatRef = socket.makeRef(), socket.heartbeatTimeout(), true)`);
   await rae.waitFor(`window.__banners.some((t) => t.startsWith("Blocked."))`, "Blocked.", 20000);
+  check(await rae.eval(`endedRowsOf(${donId}).every((r) => chats.get(r).ended.why === "blocked")`), "her chat: 'You blocked Don'");
   const after = await rae.eval(`window.__sheetSaid`);
   check(!after.some((t) => t.includes("Couldn't block")), "never 'Couldn't block'", after);
   await rae.eval(`(window.__dead && window.__dead.close && window.__dead.close(), true)`);

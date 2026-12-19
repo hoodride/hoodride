@@ -5,6 +5,9 @@
 // server refuses the rest; the admin lifts the ban on the Appeals page
 // (the menu's badge says one waits); Bo is back in the app.
 import { journey, step, check, server, serverAsk, BASE } from "./cdp.mjs";
+// (a page landed: loaded, or put in place after a save — admin.js
+// counts those on <html data-swaps>: owner, 2026-12-15)
+const LANDED = `(performance.timeOrigin + ":" + document.documentElement.getAttribute("data-swaps"))`;
 
 const text = (p) => p.eval(`document.body.innerText`);
 const active = (p, id) => p.eval(`document.getElementById(${JSON.stringify(id)}).classList.contains("active")`);
@@ -19,9 +22,9 @@ async function becomeAdmin(p, name) {
 }
 
 async function submitAndWait(p, js, what) {
-  const before = await p.eval(`performance.timeOrigin`);
+  const before = await p.eval(LANDED);
   await p.eval(`(${js}, true)`);
-  await p.waitFor(`performance.timeOrigin !== ${before} && document.readyState !== "loading"`, what, 15000);
+  await p.waitFor(`${LANDED} !== ${JSON.stringify(before)} && document.readyState !== "loading"`, what, 15000);
 }
 
 await journey("adminban: banned with a reason — out at once, only the banned screen, one appeal; lifted on the Appeals page", async (browser) => {
@@ -42,28 +45,57 @@ await journey("adminban: banned with a reason — out at once, only the banned s
   check((await text(ann)).includes("BT-BanBo"), "found", await text(ann));
   await ann.eval(`(document.querySelector(".admin-ban summary").click(), true)`);
   await ann.eval(`(document.querySelector('.admin-ban textarea[name="reason"]').value = "Spam in chats <b>x</b>", true)`);
-  // (round 53) the guard never leaves the page dead: the send stopped (the
-  // browser's Stop — navigateerror, MDN) — ready again. (Submits stood in
-  // for by events: nothing leaves)
-  const guard53 = await ann.eval(`(() => {
-    const f = document.querySelector(".admin-ban form");
-    const send = () => f.dispatchEvent(new SubmitEvent("submit", { bubbles: true, cancelable: true }));
-    const first = send(), second = send();
-    navigation.dispatchEvent(new ErrorEvent("navigateerror", { message: "aborted" }));
-    const third = send();
-    navigation.dispatchEvent(new ErrorEvent("navigateerror", { message: "aborted" }));
-    return { first, second, third, busy: f.getAttribute("aria-busy") };
-  })()`);
-  check(guard53.first && !guard53.second && guard53.third && guard53.busy === null, "one send at a time; the send stopped: ready again", guard53);
+  // (owner, 2026-12-15: a save in place) what didn't happen, said in its
+  // corner; the page as it was, the form ready again — an answer that's no
+  // page ("Couldn't save that"), and no answer at all ("Couldn't reach")
+  await ann.eval(`(window.__banStay = 1, true)`);
+  const notPage = await ann.answerRequests([{ urlPattern: `${BASE}/admin/people/ban`, status: 503, headers: { "content-type": "text/plain" }, body: "busy" }]);
+  // (review round 2) and a Refresh asked meanwhile (queued behind it):
+  // what the save said stays — the refreshed page says nothing
+  await ann.eval(`(document.querySelector(".admin-ban form").requestSubmit(), hoodAdmin.go(location.href), true)`);
+  await ann.waitFor(`!!document.querySelector(".admin-toast-error") && document.documentElement.getAttribute("data-swaps") === "1"`, "said: not saved; the Refresh after it", 10000);
+  check((await ann.eval(`(document.querySelector(".admin-toast-error") || {}).textContent`)) === "Couldn't save that — try again", "not saved: said so — still, after the Refresh");
+  await ann.eval(`(document.querySelector(".admin-ban summary").click(), document.querySelector('.admin-ban textarea[name="reason"]').value = "Spam in chats <b>x</b>", true)`);
+  await notPage.stop();
+  const cut = await ann.failRequests(`${BASE}/admin/people/ban`);
+  await ann.eval(`(document.querySelector(".admin-ban form").requestSubmit(), true)`);
+  await ann.waitFor(`(document.querySelector(".admin-toast-error") || {}).textContent === "Couldn't reach Hood Ride — try again" && !document.querySelector(".admin-ban form").hasAttribute("aria-busy")`, "said: not reached", 10000);
+  await cut.stop();
+  check((await ann.eval(`window.__banStay === 1 && document.querySelector('.admin-ban textarea[name="reason"]').value`)) === "Spam in chats <b>x</b>", "the page as it was: the reason still there");
+  // (review round 1) refused otherwise — signed out of the app in another
+  // tab, its session gone (Plug's forgery check: 403): never "try again"
+  // for ever — the page as the server has it now
+  const gone = await ann.answerRequests([{ urlPattern: `${BASE}/admin/people/ban`, status: 403, headers: { "content-type": "application/json" }, body: "{}" }]);
+  const beforeGone = await ann.eval(`performance.timeOrigin`);
+  await ann.eval(`(navigation.addEventListener("navigate", (e) => { window.__nav = e.destination.url; }), navigation.addEventListener("navigateerror", (e) => { window.__navErr = String(e.message); }), true)`);
+  await ann.eval(`(document.querySelector(".admin-ban form").requestSubmit(), true)`);
+  await ann.waitFor(`performance.timeOrigin !== ${beforeGone} && document.readyState !== "loading"`, "the page loaded again", 10000).catch(async (err) => {
+    check(false, "the page loaded again", { err: String(err), toast: await ann.eval(`(document.querySelector(".admin-toast") || {}).textContent || null`), busy: await ann.eval(`document.querySelector(".admin-ban form") && document.querySelector(".admin-ban form").getAttribute("aria-busy")`), seen: gone.seen(BASE), nav: await ann.eval(`window.__nav || null`), navErr: await ann.eval(`window.__navErr || null`), at: await ann.eval(`location.href`) });
+  });
+  await gone.stop();
+  check((await ann.eval(`!document.querySelector(".admin-toast-error") && location.pathname === "/admin/people"`)) === true, "no 'try again': the page as it is", await ann.eval(`location.href`));
+  await ann.eval(`(document.querySelector(".admin-ban summary").click(), document.querySelector('.admin-ban textarea[name="reason"]').value = "Spam in chats <b>x</b>", window.__banStay = 1, true)`);
   // (round 53) a double-click on Ban: two POSTs — the second answered
   // "Already banned", the page shown. One send per page (web.dev: off while
   // it submits): the second submit stopped. Each submit's fate kept in the
   // tab's sessionStorage (the page goes) — read on the next page
-  await ann.eval(`(sessionStorage.removeItem("__sends53"), addEventListener("submit", (e) => sessionStorage.setItem("__sends53", (sessionStorage.getItem("__sends53") || "") + (e.defaultPrevented ? "x" : "s"))), true)`);
+  // (the sends counted by the browser's own record of them — the page
+  // stays now: owner, 2026-12-15)
+  const bansBefore = await ann.eval(`performance.getEntriesByType("resource").filter((r) => r.name.endsWith("/admin/people/ban")).length`);
   await submitAndWait(ann, `(f => (f.requestSubmit(), f.requestSubmit()))(document.querySelector(".admin-ban form"))`, "banned");
-  check((await ann.eval(`sessionStorage.getItem("__sends53")`)) === "sx", "a double submit: sent once, the second stopped", await ann.eval(`sessionStorage.getItem("__sends53")`));
-  await ann.eval(`(sessionStorage.removeItem("__sends53"), true)`);
-  check((await text(ann)).includes("Banned."), "told: Banned.", await text(ann));
+  // (review round 2: a second send would still be on its way — waited for)
+  await ann.eval(`new Promise((ok) => setTimeout(() => ok(true), 1500))`);
+  const bans = await ann.eval(`performance.getEntriesByType("resource").filter((r) => r.name.endsWith("/admin/people/ban")).length`);
+  check(bans - bansBefore === 1, "a double submit: sent once, the second stopped", { bansBefore, bans });
+  // (in its corner — owner, 2026-12-15 — the page in place, its address
+  // without the one-time "done")
+  check((await ann.eval(`(document.querySelector(".admin-toast") || {}).textContent`)) === "Banned.", "told: Banned., in its corner", await text(ann));
+  check((await ann.eval(`window.__banStay === 1 && !location.search.includes("done=")`)) === true, "in place: not loaded again; the address its own", await ann.eval(`location.href`));
+  // (round 6) Bo's row is still on the new page — Lift ban in it: the
+  // server's, once; never a greyed "Banned." copy beside it (its forms
+  // changed, and so did the hidden fields they carry)
+  const boRows = await ann.eval(`[...document.querySelectorAll("ul.admin-people > li")].filter((li) => li.textContent.includes("BT-BanBo")).map((li) => ({ done: li.classList.contains("admin-row-done"), lift: !!li.querySelector('form[action="/admin/people/unban"]') }))`);
+  check(JSON.stringify(boRows) === JSON.stringify([{ done: false, lift: true }]), "Bo: one row, the server's, Lift ban in it", boRows);
 
   step("Bo, in the app: out at once — the sign-in screen");
   await bo.waitFor(`document.getElementById("screen-login").classList.contains("active")`, "signed out", 15000);
@@ -114,6 +146,12 @@ await journey("adminban: banned with a reason — out at once, only the banned s
     return { lift: Math.round(mid(f.querySelector('button[value="lift"]'))), keep: Math.round(mid(f.querySelector('button[value="keep"]'))) };
   })()`);
   check(Math.abs(line.lift - line.keep) <= 2, "Keep ban level with Lift ban", line);
+  // (review round 1) a browser that doesn't say which button was tapped
+  // (Safari 15.0–15.3: SubmitEvent.submitter) — Lift / Keep sent the
+  // browser's own way, never in place without its value. (Its submit stood
+  // in for by an event: not taken over — then the page again)
+  check((await ann.eval(`document.querySelector("form.admin-decide").dispatchEvent(new SubmitEvent("submit", { bubbles: true, cancelable: true }))`)) === true, "no button said: the browser's own submit");
+  await ann.goto(`${BASE}/admin/appeals`);
   await submitAndWait(ann, `document.querySelector('.admin-decide button[value="keep"]').click()`, "kept");
 
   // (review round 2) a screen from before the decision (another phone)
@@ -448,7 +486,15 @@ await journey("adminban: banned with a reason — out at once, only the banned s
   await ann.goto(`${BASE}/admin/appeals`);
   check((await text(ann)).includes("Please look again."), "the appeal on Appeals", await text(ann));
   await submitAndWait(ann, `document.querySelector('.admin-decide button[value="lift"]').click()`, "lifted");
-  check((await text(ann)).includes("Ban lifted.") && !(await text(ann)).includes("Please look again."), "told: Ban lifted. — the appeal gone from the list", await text(ann));
+  // (B: the appeal's row stays where it was, greyed, "Ban lifted.", nothing
+  // in it to tap — the last one too, above the empty note; gone at Refresh)
+  const lifted = await ann.eval(`(() => {
+    const rows = [...document.querySelectorAll("ul.admin-people > li")].filter((li) => li.textContent.includes("Please look again."));
+    return rows.map((li) => ({ done: li.classList.contains("admin-row-done"), says: (li.querySelector(".admin-done") || {}).textContent || "", taps: li.querySelectorAll("form, button").length }));
+  })()`);
+  check(JSON.stringify(lifted) === JSON.stringify([{ done: true, says: "Ban lifted.", taps: 0 }]), "told: Ban lifted. — the appeal's row greyed, nothing to tap", { lifted, text: await text(ann) });
+  await submitAndWait(ann, `hoodAdmin.go(location.href)`, "refreshed");
+  check(!(await text(ann)).includes("Please look again."), "Refresh: the appeal gone from the list", await text(ann));
   await bo.eval(`(() => { for (const v of ["hidden", "visible"]) { Object.defineProperty(document, "visibilityState", { configurable: true, get: () => v }); document.dispatchEvent(new Event("visibilitychange")); } delete document.visibilityState; return true; })()`);
   await bo.waitFor(`typeof liveNow === "function" && liveNow() && !!state.realUser`, "Bo back in the app, connected", 20000);
   check(!(await active(bo, "screen-banned")), "no banned screen");

@@ -35,7 +35,8 @@ await journey("endchatdecline: the driver ends the chat while her request waits 
   await zed.waitFor(shown("chat-end"), "Zed: End chat");
   await zed.click("chat-end");
   await zed.click("chat-end");
-  await ria.waitFor(`!state.ride && ![...chats.keys()].some((p) => p.id === ${zedId})`, "Ria: no request, no chat with Zed", 10000);
+  // (a chat with messages: kept, read-only, to report — owner, 2026-12-16)
+  await ria.waitFor(`!state.ride && [...chats].every(([p, c]) => p.id !== ${zedId} || c.ended)`, "Ria: no request, no live chat with Zed", 10000);
   await new Promise((r) => setTimeout(r, 1000));
   const told = await ria.eval(`({ now: document.getElementById("banner").classList.contains("hidden") ? "" : document.getElementById("banner").textContent, seen: window.__banners })`);
   check(told.now.includes("Driver can't take this one"), "Ria: 'Driver can't take this one — try another' — not replaced by 'ended the chat'", told);
@@ -66,8 +67,9 @@ await journey("endchatdecline: the driver ends the chat while her request waits 
   await yan.waitFor(shown("chat-end"), "Yan: End chat");
   await yan.click("chat-end");
   await yan.click("chat-end");
-  await ria.waitFor(`![...chats.keys()].some((p) => p.id === ${yanId})`, "Ria: no chat with Yan", 10000);
+  await ria.waitFor(`!chats.has(realPeersById.get(${yanId})) && endedRowsOf(${yanId}).some((r) => chats.get(r).ended.why === "peer")`, "Ria: her chat with Yan ended — by him, kept", 10000);
   await new Promise((r) => setTimeout(r, 500));
-  const toldYan = await ria.eval(`({ now: document.getElementById("banner").classList.contains("hidden") ? "" : document.getElementById("banner").textContent })`);
-  check(toldYan.now.includes("ended the chat"), "Ria: 'BT-EcdYan ended the chat' — his own End chat, after his Decline", toldYan);
+  // (said in the banner — or, her chat with him on screen, in its last line)
+  const toldYan = await ria.eval(`({ now: document.getElementById("banner").classList.contains("hidden") ? "" : document.getElementById("banner").textContent, line: [...document.querySelectorAll(".chat-ended-note p")].map((p) => p.textContent) })`);
+  check(toldYan.now.includes("ended the chat") || toldYan.line.some((l) => l === "BT-EcdYan ended the chat"), "Ria: 'BT-EcdYan ended the chat' — his own End chat, after his Decline", toldYan);
 });

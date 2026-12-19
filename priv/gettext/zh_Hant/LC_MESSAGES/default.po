@@ -13,6 +13,14 @@ msgstr "（請求已撤回）"
 msgid "1 bag of laundry"
 msgstr "一袋要洗的衣服"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "A new chat started here"
+msgstr "新的聊天從這裡開始"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "About an account they deleted"
+msgstr "關於其已刪除的帳號"
+
 #: priv/static/app.js
 msgid "Accept ride"
 msgstr "接受行程"
@@ -112,6 +120,10 @@ msgstr "已遭停權 — 停權維持不變。"
 #: priv/static/app.js
 msgid "Also block {name}"
 msgstr "同時封鎖 {name}"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Also dismiss their open reports about others ({count})"
+msgstr "同時略過其對他人的未處理檢舉（{count}）"
 
 #: priv/static/index.html
 msgid "Amount (optional)"
@@ -286,6 +298,10 @@ msgid "Blocked people"
 msgstr "已封鎖的人"
 
 #: priv/static/app.js
+msgid "Blocked."
+msgstr "已封鎖。"
+
+#: priv/static/app.js
 msgid "Blocked. To undo it, tap your profile picture at the top left, then Blocked people at the bottom."
 msgstr "已封鎖。如要復原，請輕觸左上角的大頭貼，然後輕觸底部的「已封鎖的人」。"
 
@@ -388,6 +404,10 @@ msgstr "已經改好了嗎？"
 #: priv/static/index.html
 msgid "Chat"
 msgstr "聊天"
+
+#: priv/static/app.js
+msgid "Chat ended"
+msgstr "聊天已結束"
 
 #: priv/static/app.js, priv/static/browse.js
 msgid "Chat with {name} ended"
@@ -537,7 +557,7 @@ msgstr "無法連線至伺服器，請再試一次"
 msgid "Couldn't reach {brand} — check your connection and try again."
 msgstr "無法連線至 {brand}，請檢查網路連線後再試一次。"
 
-#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't reach {brand} — try again"
 msgstr "無法連線至 {brand}，請再試一次"
 
@@ -557,7 +577,7 @@ msgstr "無法儲存在這支手機上"
 msgid "Couldn't save right now — try again in a moment."
 msgstr "目前無法儲存，請稍後再試。"
 
-#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't save that — try again"
 msgstr "無法儲存，請再試一次"
 
@@ -613,6 +633,10 @@ msgstr "刪除我的帳號"
 #: priv/static/index.html
 msgid "Delete your account?"
 msgstr "要刪除你的帳號嗎？"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Deleted account"
+msgstr "已刪除的帳號"
 
 #: priv/static/app.js
 msgid "Demo"
@@ -920,7 +944,11 @@ msgstr "訊息中某個字元上疊加的符號太多"
 msgid "Message too long — keep it under {max} characters"
 msgstr "訊息太長，請控制在 {max} 個字元以內"
 
-#: priv/static/index.html
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Messages sent with it: {count}"
+msgstr "隨附的訊息：{count}"
+
+#: priv/static/app.js, priv/static/index.html
 msgid "Message…"
 msgstr "訊息…"
 
@@ -1052,6 +1080,10 @@ msgstr "目前沒有內容。"
 msgid "Off — no approval needed"
 msgstr "關閉——不需核准"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
+msgid "Offensive name or photo"
+msgstr "冒犯性的名稱或大頭貼"
+
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "One of these isn't right — check it and save again."
 msgstr "其中有一項不對——請檢查後重新儲存。"
@@ -1094,6 +1126,10 @@ msgstr "找不到網頁 — {brand}"
 #: priv/static/app.js, priv/static/index.html
 msgid "Payment I accept"
 msgstr "我接受的付款方式"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
+msgid "Payment problem"
+msgstr "付款問題"
 
 #: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "People"
@@ -1187,7 +1223,7 @@ msgstr "已拒絕"
 msgid "Rejected."
 msgstr "已拒絕。"
 
-#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js, priv/static/index.html
 msgid "Remove"
 msgstr "移除"
 
@@ -1232,6 +1268,14 @@ msgid "Reported by {count} person"
 msgid_plural "Reported by {count} people"
 msgstr[0] "{count} 人檢舉"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reporter can't report"
+msgstr "檢舉人無法檢舉"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reporter is banned"
+msgstr "檢舉人已停權"
+
 #: priv/static/app.js
 msgid "Reporting is turned off for your account"
 msgstr "你的帳號已關閉檢舉功能"
@@ -1259,6 +1303,10 @@ msgstr "檢舉"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Reports dismissed"
 msgstr "已略過的檢舉"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Reports they sent dismissed"
+msgstr "已略過其發出的檢舉"
 
 #: priv/static/app.js
 msgid "Request cancelled"
@@ -1452,6 +1500,10 @@ msgstr "設定 › 隱私權與安全性 › 定位服務 › {app} › 準確�
 msgid "Settings › Privacy & Security › Location Services › {app} › While Using the App, and turn on Precise Location"
 msgstr "設定 › 隱私權與安全性 › 定位服務 › {app} › 使用 App 期間，並開啟「準確位置」"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Show more"
+msgstr "顯示更多"
+
 #: priv/static/app.js
 msgid "Show or hide the map's credits"
 msgstr "顯示或隱藏地圖版權資訊"
@@ -1523,6 +1575,10 @@ msgid "Tap again to end"
 msgstr "再點一次即可結束"
 
 #: priv/static/app.js
+msgid "Tap again to remove"
+msgstr "再點一次即可移除"
+
+#: priv/static/app.js
 msgid "Tap to remove"
 msgstr "輕觸即可移除"
 
@@ -1537,6 +1593,10 @@ msgstr "服務條款"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "That account is gone."
 msgstr "這個帳號已不存在。"
+
+#: priv/static/app.js
+msgid "That account was deleted"
+msgstr "該帳號已被刪除"
 
 #: priv/static/app.js
 msgid "That doesn't look like a phone number"
@@ -1770,6 +1830,10 @@ msgstr "你已經有一個尚未完成的請求"
 msgid "You already requested a ride from {name}"
 msgstr "你已經向{name}請求搭車了"
 
+#: priv/static/browse.js
+msgid "You blocked {name}"
+msgstr "你已封鎖{name}"
+
 #: priv/static/index.html
 msgid "You can refresh after your ride"
 msgstr "行程結束後即可更新"
@@ -1777,6 +1841,10 @@ msgstr "行程結束後即可更新"
 #: priv/static/googlerefresh.js
 msgid "You can refresh your name and photo after your ride"
 msgstr "行程結束後即可更新你的名稱和大頭貼"
+
+#: priv/static/app.js
+msgid "You can report it until {date} — then it's deleted."
+msgstr "你可以在{date}之前檢舉——之後將被刪除。"
 
 #: priv/static/app.js
 msgid "You drove · {when}"
@@ -1877,6 +1945,10 @@ msgstr "你自己的隱私權政策頁面（選填）"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Your own Terms of Use page (optional)"
 msgstr "你自己的使用條款頁面（選填）"
+
+#: priv/static/app.js
+msgid "Your recent messages with {name} go with the report, so the admins can read them."
+msgstr "你與 {name} 最近的訊息會隨檢舉一起送出，供管理員查看。"
 
 #: priv/static/rehydrate.js
 msgid "Your ride ended"
@@ -2155,6 +2227,10 @@ msgstr "{make} {model}"
 #: priv/static/app.js
 msgid "{max} at most"
 msgstr "最多 {max} 個"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "{name} (reporter)"
+msgstr "{name}（檢舉人）"
 
 #: priv/static/browse.js
 msgid "{name} ended the chat"

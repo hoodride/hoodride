@@ -166,6 +166,42 @@ defmodule HoodrideWeb.AdminPeopleTest do
     assert Accounts.get_user(bo.id).banned_at
   end
 
+  # (round 16) a Reports page drawn while Bo's account was gone (no ride
+  # warning there); he made it again and started a ride: the Ban reaches
+  # that account — sent back, now warning, never ended unwarned
+  test "a deleted account's Ban, the person back and in a ride: sent back to warn", %{
+    ann: ann,
+    bo: bo
+  } do
+    {:ok, rider} =
+      Accounts.upsert_oauth_user(%{provider: "google", provider_id: "g-r3", name: "Ri"})
+
+    :ok = Hoodride.Reports.report(rider.id, bo.id, "other", nil)
+    :ok = Hoodride.AccountDeletion.delete(bo.id)
+    conn = ann |> admin_conn() |> get("/admin/reports")
+    page = html_response(conn, 200)
+    assert page =~ ~s(name="ride" value="0")
+
+    {:ok, again} =
+      Accounts.upsert_oauth_user(%{provider: "google", provider_id: "g-bo", name: "Bo"})
+
+    {:ok, _} = Hoodride.Rides.start_ride(rider.id, again.id)
+
+    conn =
+      conn
+      |> recycle()
+      |> post("/admin/people/ban", %{
+        "_csrf_token" => token_from(page),
+        "user_id" => "#{bo.id}",
+        "reason" => "Spam",
+        "from" => "reports",
+        "ride" => "0"
+      })
+
+    assert redirected_to(conn) == "/admin/reports?error=ride"
+    refute Accounts.get_user(again.id).banned_at
+  end
+
   test "ban with a reason: banned, told; the reason kept", %{ann: ann, bo: bo} do
     conn =
       ann

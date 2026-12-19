@@ -121,7 +121,7 @@ defmodule HoodrideWeb.PrivacyTest do
                # (2026-11-15: blocks — a limit too, never "as long as necessary")
                [
                  "Who you've blocked",
-                 "Until you unblock them, or either of you deletes your account"
+                 "Until you unblock them, or either of you deletes your account (someone who deletes theirs: see below)"
                ],
                # (2026-12-03: your number and trips — on your device only)
                [
@@ -132,7 +132,21 @@ defmodule HoodrideWeb.PrivacyTest do
                # approvals and the admins' log — each with its limit:
                # Hoodride.Reports.prune, Moderation.prune_appeals,
                # Admin.prune_actions, daily — Hoodride.TokenPrune)
-               ["Reports", "Until an admin deals with them, then 90 days"],
+               # (owner, 2026-12-18: reports about you outlive your account
+               # until decided; a deleted account's first name and code — its
+               # own row: Hoodride.Reports.keep_about_deleted/1, prune_deleted)
+               [
+                 "Reports",
+                 "Until an admin deals with them, then 90 days (with any chat sent with them). Reports about you stay even if you delete your account, until an admin deals with them."
+               ],
+               [
+                 "A deleted account's first name and scrambled code",
+                 "14 days after the account is deleted; while a report about it is open, until an admin deals with it"
+               ],
+               # (owner, 2026-12-19 — round 19: a block kept for a deleted
+               # account — Blocks.keep_about_deleted/1, block_person/2 —
+               # 14 days only, a report open or not: prune_kept/1)
+               ["Who had blocked a deleted account", "14 days after the account is deleted"],
                # (owner, 2026-12-12: an admin can turn someone's reporting
                # off — kept on the account until it's turned back on)
                [
@@ -232,7 +246,7 @@ defmodule HoodrideWeb.PrivacyTest do
       assert html =~ "Only you see your list, and the person isn't told."
 
       assert html =~
-               "<tr><td>Who you've blocked</td><td>Until you unblock them, or either of you deletes your account</td></tr>"
+               "<tr><td>Who you've blocked</td><td>Until you unblock them, or either of you deletes your account (someone who deletes theirs: see below)</td></tr>"
 
       assert html =~ "This includes who you've blocked."
     end
@@ -304,7 +318,49 @@ defmodule HoodrideWeb.PrivacyTest do
       html = conn |> get("/privacy") |> html_response(200)
       [device] = Regex.run(~r{<strong>On your device:</strong>.*?</p>}s, html)
       assert device =~ "your chats' recent messages (the last 20 of each chat)"
-      assert device =~ "A chat's messages are deleted from your device when the chat ends."
+      # (owner, 2026-12-16/17: ended not by you — kept to report, 14 days
+      # from its last message; a new chat is a separate one — "B"; your own
+      # end — at once, with every ended chat with them; your account gone or
+      # banned — theirs kept the same 14 days)
+      assert device =~
+               "When a chat ends and you didn't end it — the other person ended it, either of you blocked the other, one of you left the app or had their account removed, or the app restarted — your copy stays, read-only, for up to #{div(Hoodride.Limits.ended_chat_keep_ms(), 86_400_000)} days after its last message so you can report it, then it's deleted."
+
+      days = div(Hoodride.Limits.ended_chat_keep_ms(), 86_400_000)
+
+      assert device =~
+               "If you chat with that person again, the new chat is a separate one, and the ended chat stays as it was."
+
+      assert device =~
+               "Ending a chat yourself deletes it on that device at once, along with any ended chats with that account."
+
+      assert device =~
+               "If your account is deleted or banned, the people you were chatting with keep their read-only copy for up to #{days} days after its last message so they can report it."
+
+      refute device =~ "continues below it"
+      html_reports = html
+      # (a report: everything kept with them — every ended chat, up to 60 —
+      # and what still waits: owner, 2026-12-18)
+      assert html_reports =~
+               "the last #{Hoodride.Limits.chat_history()} of your chat, yours and theirs, plus what's still kept on your device of earlier chats with them that ended (up to #{Hoodride.Limits.ended_messages_per_person()} messages)."
+
+      # (owner, 2026-12-18) reports about a deleted account: what's kept,
+      # for how long — Hoodride.Reports.keep_about_deleted/1
+      assert html =~
+               "For #{days} days after you delete your account, the people you were chatting with can still report you. For that we keep your first name and a scrambled code made from your sign-in account (a one-way hash), and reports about you stay until an admin deals with them. If you sign up again with the same sign-in account while a report about you is open, it's linked to your new account. If someone blocks you, before you delete your account or from an old chat with you during those #{days} days, that block is kept with the same code until the #{days} days are up, so it still applies if you sign up again."
+
+      assert html =~
+               "You can still report someone for #{days} days after they delete their account; the admins see their first name."
+
+      assert html =~
+               "Reports about you stay even if you delete your account, until an admin deals with them."
+
+      assert html =~
+               "<tr><td>A deleted account's first name and scrambled code</td><td>#{days} days after the account is deleted; while a report about it is open, until an admin deals with it</td></tr>"
+
+      assert html =~
+               "<tr><td>Who had blocked a deleted account</td><td>#{days} days after the account is deleted</td></tr>"
+
+      refute device =~ "A chat's messages are deleted from your device when the chat ends."
       refute device =~ "never the messages themselves"
     end
 

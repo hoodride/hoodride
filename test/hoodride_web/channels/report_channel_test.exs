@@ -117,4 +117,79 @@ defmodule HoodrideWeb.ReportChannelTest do
       assert_reply ref, :error, %{reason: _}
     end
   end
+
+  # The chat with the report (owner, 2026-12-16): as the phone sends it —
+  # each message checked by Hoodride.Reports; not a list: refused by name
+  describe "the chat with it" do
+    test "the phone's messages reach the report; a made-up one doesn't", %{
+      ann: ann,
+      bo: bo,
+      chan: chan
+    } do
+      {:ok, r} = Hoodride.Chat.send_message(bo, ann.id, "pay up")
+
+      real = %{"id" => r.id, "ts" => r.ts, "mine" => false, "text" => "pay up", "tag" => r.tag}
+      fake = %{real | "text" => "I'll hurt you"}
+
+      ref =
+        Phoenix.ChannelTest.push(chan, "report", %{
+          "peer" => bo.id,
+          "reason" => "payment",
+          "chat" => [real, fake]
+        })
+
+      assert_reply ref, :ok
+      assert [%{reports: [%{chat: [%{mine: false, text: "pay up"}]}]}] = Reports.open()
+    end
+
+    test ~s(not a list, or too long: "chat" — nothing kept), %{bo: bo, chan: chan} do
+      for chat <- ["x", nil, %{}, List.duplicate(%{}, Hoodride.Limits.report_chat_messages() + 1)] do
+        ref =
+          Phoenix.ChannelTest.push(chan, "report", %{
+            "peer" => bo.id,
+            "reason" => "scam",
+            "chat" => chat
+          })
+
+        assert_reply ref, :error, %{reason: "chat"}
+      end
+
+      assert Reports.open() == []
+    end
+
+    # the biggest report a phone can send — its chat at the app's byte
+    # budget (HoodChatStore.forReport: test_js/chatstore.test.mjs), the
+    # longest details in characters JSON writes six bytes each (\u0001 — the
+    # server refuses them only once they've come) — fits one message on the live
+    # connection; and a chat's worth of messages of control characters
+    # (six times their size as JSON) would NOT, without that budget
+    test "the biggest report fits the connection's frame" do
+      alias Hoodride.Limits
+
+      details = String.duplicate(<<1>>, Limits.report_details_chars())
+
+      payload = %{
+        "peer" => 9_007_199_254_740_991,
+        "reason" => "unsafe_driving",
+        "details" => details,
+        "block" => false,
+        "chat" => []
+      }
+
+      # (Phoenix's frame: [join_ref, ref, topic, event, payload])
+      rest = byte_size(Jason.encode!(["1", "99999", "user:9007199254740991", "report", payload]))
+      assert rest + Limits.report_chat_bytes() < Limits.ws_frame_bytes()
+
+      worst = %{
+        "id" => 9_007_199_254_740_991,
+        "ts" => 9_999_999_999,
+        "mine" => false,
+        "text" => String.duplicate("\x01", Limits.message_bytes()),
+        "tag" => String.duplicate("A", 43)
+      }
+
+      assert byte_size(Jason.encode!(List.duplicate(worst, Limits.chat_history()))) >
+               Limits.ws_frame_bytes()
+    end
+  end
 end

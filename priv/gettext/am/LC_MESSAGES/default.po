@@ -13,6 +13,14 @@ msgstr "(ጥያቄው ተሰርዟል)"
 msgid "1 bag of laundry"
 msgstr "1 ቦርሳ የልብስ እጥበት"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "A new chat started here"
+msgstr "አዲስ ውይይት እዚህ ተጀመረ"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "About an account they deleted"
+msgstr "ስለሰረዙት መለያ"
+
 #: priv/static/app.js
 msgid "Accept ride"
 msgstr "ጉዞውን ይቀበሉ"
@@ -112,6 +120,10 @@ msgstr "አስቀድሞ ታግዷል — ክልከላው እንዳለ ይቆያ�
 #: priv/static/app.js
 msgid "Also block {name}"
 msgstr "{name}ንም አግድ"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Also dismiss their open reports about others ({count})"
+msgstr "ስለሌሎች የላኳቸውን ክፍት ሪፖርቶችም ተው ({count})"
 
 #: priv/static/index.html
 msgid "Amount (optional)"
@@ -286,6 +298,10 @@ msgid "Blocked people"
 msgstr "የታገዱ ሰዎች"
 
 #: priv/static/app.js
+msgid "Blocked."
+msgstr "ታግዷል።"
+
+#: priv/static/app.js
 msgid "Blocked. To undo it, tap your profile picture at the top left, then Blocked people at the bottom."
 msgstr "ታግዷል። ለመቀልበስ ከላይ በግራ ያለውን የመገለጫ ፎቶዎን፣ ከዚያ ከታች «የታገዱ ሰዎች»ን ይንኩ።"
 
@@ -388,6 +404,10 @@ msgstr "ቀይረዋቸዋል?"
 #: priv/static/index.html
 msgid "Chat"
 msgstr "ውይይት"
+
+#: priv/static/app.js
+msgid "Chat ended"
+msgstr "ውይይቱ አብቅቷል"
 
 #: priv/static/app.js, priv/static/browse.js
 msgid "Chat with {name} ended"
@@ -537,7 +557,7 @@ msgstr "ከሰርቨሩ ጋር መገናኘት አልተቻለም — እንደ�
 msgid "Couldn't reach {brand} — check your connection and try again."
 msgstr "ከ{brand} ጋር መገናኘት አልተቻለም — ግንኙነትዎን አረጋግጠው እንደገና ይሞክሩ።"
 
-#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't reach {brand} — try again"
 msgstr "ከ{brand} ጋር መገናኘት አልተቻለም — እንደገና ይሞክሩ"
 
@@ -557,7 +577,7 @@ msgstr "በዚህ ስልክ ላይ ማስቀመጥ አልተቻለም"
 msgid "Couldn't save right now — try again in a moment."
 msgstr "አሁን ማስቀመጥ አልተቻለም — ትንሽ ቆይተው እንደገና ይሞክሩ።"
 
-#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't save that — try again"
 msgstr "ማስቀመጥ አልተቻለም — እንደገና ይሞክሩ"
 
@@ -613,6 +633,10 @@ msgstr "አካውንቴ ይሰረዝ"
 #: priv/static/index.html
 msgid "Delete your account?"
 msgstr "አካውንትዎን ይሰርዙ?"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Deleted account"
+msgstr "የተሰረዘ መለያ"
 
 #: priv/static/app.js
 msgid "Demo"
@@ -920,7 +944,11 @@ msgstr "መልእክቱ በአንድ ፊደል ላይ የተደራረቡ ብዙ 
 msgid "Message too long — keep it under {max} characters"
 msgstr "መልእክቱ በጣም ረጅም ነው — ከ{max} ቁምፊ በታች ያድርጉት"
 
-#: priv/static/index.html
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Messages sent with it: {count}"
+msgstr "አብረው የተላኩ መልዕክቶች፦ {count}"
+
+#: priv/static/app.js, priv/static/index.html
 msgid "Message…"
 msgstr "መልእክት…"
 
@@ -1052,6 +1080,10 @@ msgstr "እስካሁን ምንም የለም።"
 msgid "Off — no approval needed"
 msgstr "ጠፍቷል — ማጽደቅ አያስፈልግም"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
+msgid "Offensive name or photo"
+msgstr "አጸያፊ ስም ወይም ፎቶ"
+
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "One of these isn't right — check it and save again."
 msgstr "ከእነዚህ አንዱ ትክክል አይደለም — ይፈትሹና እንደገና ያስቀምጡ።"
@@ -1094,6 +1126,10 @@ msgstr "ገጹ አልተገኘም — {brand}"
 #: priv/static/app.js, priv/static/index.html
 msgid "Payment I accept"
 msgstr "የምቀበለው ክፍያ"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
+msgid "Payment problem"
+msgstr "የክፍያ ችግር"
 
 #: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "People"
@@ -1187,7 +1223,7 @@ msgstr "ውድቅ ተደርጓል"
 msgid "Rejected."
 msgstr "ውድቅ ተደርጓል።"
 
-#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js, priv/static/index.html
 msgid "Remove"
 msgstr "አስወግድ"
 
@@ -1233,6 +1269,14 @@ msgid_plural "Reported by {count} people"
 msgstr[0] "በ{count} ሰው ሪፖርት ተደርጓል"
 msgstr[1] "በ{count} ሰዎች ሪፖርት ተደርጓል"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reporter can't report"
+msgstr "ሪፖርት ያደረገው ሪፖርት ማድረግ አይችልም"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reporter is banned"
+msgstr "ሪፖርት ያደረገው ተከልክሏል"
+
 #: priv/static/app.js
 msgid "Reporting is turned off for your account"
 msgstr "ለመለያዎ ሪፖርት ማድረግ ጠፍቷል"
@@ -1260,6 +1304,10 @@ msgstr "ሪፖርቶች"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Reports dismissed"
 msgstr "ሪፖርቶቹ ተትተዋል"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Reports they sent dismissed"
+msgstr "የላኳቸው ሪፖርቶች ተትተዋል"
 
 #: priv/static/app.js
 msgid "Request cancelled"
@@ -1453,6 +1501,10 @@ msgstr "Settings › Privacy & Security › Location Services › {app} › Prec
 msgid "Settings › Privacy & Security › Location Services › {app} › While Using the App, and turn on Precise Location"
 msgstr "Settings › Privacy & Security › Location Services › {app} › While Using the App፣ እና Precise Location ያብሩ"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Show more"
+msgstr "ተጨማሪ አሳይ"
+
 #: priv/static/app.js
 msgid "Show or hide the map's credits"
 msgstr "የካርታውን ምንጮች ያሳዩ ወይም ይደብቁ"
@@ -1524,6 +1576,10 @@ msgid "Tap again to end"
 msgstr "ለመጨረስ እንደገና ይንኩ"
 
 #: priv/static/app.js
+msgid "Tap again to remove"
+msgstr "ለማስወገድ እንደገና ይንኩ"
+
+#: priv/static/app.js
 msgid "Tap to remove"
 msgstr "ለማስወገድ ይንኩ"
 
@@ -1538,6 +1594,10 @@ msgstr "ውሎች"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "That account is gone."
 msgstr "ያ መለያ ከእንግዲህ የለም።"
+
+#: priv/static/app.js
+msgid "That account was deleted"
+msgstr "ያ መለያ ተሰርዟል"
 
 #: priv/static/app.js
 msgid "That doesn't look like a phone number"
@@ -1771,6 +1831,10 @@ msgstr "አስቀድመው ክፍት ጥያቄ አለዎት"
 msgid "You already requested a ride from {name}"
 msgstr "ከ{name} ጉዞ አስቀድመው ጠይቀዋል"
 
+#: priv/static/browse.js
+msgid "You blocked {name}"
+msgstr "{name}ን አግደዋል"
+
 #: priv/static/index.html
 msgid "You can refresh after your ride"
 msgstr "ከጉዞዎ በኋላ ማደስ ይችላሉ"
@@ -1778,6 +1842,10 @@ msgstr "ከጉዞዎ በኋላ ማደስ ይችላሉ"
 #: priv/static/googlerefresh.js
 msgid "You can refresh your name and photo after your ride"
 msgstr "ስምዎንና ፎቶዎን ከጉዞዎ በኋላ ማደስ ይችላሉ"
+
+#: priv/static/app.js
+msgid "You can report it until {date} — then it's deleted."
+msgstr "እስከ {date} ድረስ ሪፖርት ማድረግ ይችላሉ — ከዚያ ይሰረዛል።"
 
 #: priv/static/app.js
 msgid "You drove · {when}"
@@ -1878,6 +1946,10 @@ msgstr "የራስዎ የግላዊነት መመሪያ ገጽ (አማራጭ)"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Your own Terms of Use page (optional)"
 msgstr "የራስዎ የአጠቃቀም ውሎች ገጽ (አማራጭ)"
+
+#: priv/static/app.js
+msgid "Your recent messages with {name} go with the report, so the admins can read them."
+msgstr "ከ{name} ጋር የቅርብ ጊዜ መልዕክቶችዎ አስተዳዳሪዎች እንዲያነቧቸው ከሪፖርቱ ጋር ይላካሉ።"
 
 #: priv/static/rehydrate.js
 msgid "Your ride ended"
@@ -2163,6 +2235,10 @@ msgstr "{make} {model}"
 #: priv/static/app.js
 msgid "{max} at most"
 msgstr "ቢበዛ {max}"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "{name} (reporter)"
+msgstr "{name} (ሪፖርት ያደረገ)"
 
 #: priv/static/browse.js
 msgid "{name} ended the chat"

@@ -13,6 +13,14 @@ msgstr "(žiadosť stiahnutá)"
 msgid "1 bag of laundry"
 msgstr "1 taška prádla"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "A new chat started here"
+msgstr "Tu sa začal nový chat"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "About an account they deleted"
+msgstr "O účte, ktorý vymazal(a)"
+
 #: priv/static/app.js
 msgid "Accept ride"
 msgstr "Prijať jazdu"
@@ -112,6 +120,10 @@ msgstr "Už je pozastavený — pozastavenie zostáva, ako je."
 #: priv/static/app.js
 msgid "Also block {name}"
 msgstr "Zablokovať aj {name}"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Also dismiss their open reports about others ({count})"
+msgstr "Zamietnuť aj jeho otvorené nahlásenia iných ({count})"
 
 #: priv/static/index.html
 msgid "Amount (optional)"
@@ -286,6 +298,10 @@ msgid "Blocked people"
 msgstr "Zablokovaní ľudia"
 
 #: priv/static/app.js
+msgid "Blocked."
+msgstr "Zablokované."
+
+#: priv/static/app.js
 msgid "Blocked. To undo it, tap your profile picture at the top left, then Blocked people at the bottom."
 msgstr "Zablokované. Zrušíš to ťuknutím vľavo hore na svoju profilovú fotku a potom dole na Zablokovaní ľudia."
 
@@ -388,6 +404,10 @@ msgstr "Už sú zmenené?"
 #: priv/static/index.html
 msgid "Chat"
 msgstr "Chat"
+
+#: priv/static/app.js
+msgid "Chat ended"
+msgstr "Chat sa skončil"
 
 #: priv/static/app.js, priv/static/browse.js
 msgid "Chat with {name} ended"
@@ -537,7 +557,7 @@ msgstr "Nepodarilo sa spojiť so serverom – skús to znova"
 msgid "Couldn't reach {brand} — check your connection and try again."
 msgstr "Nepodarilo sa spojiť s {brand} – skontroluj pripojenie a skús to znova."
 
-#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't reach {brand} — try again"
 msgstr "Nepodarilo sa spojiť s {brand} – skús to znova"
 
@@ -557,7 +577,7 @@ msgstr "V tomto telefóne sa to nepodarilo uložiť"
 msgid "Couldn't save right now — try again in a moment."
 msgstr "Teraz sa to nepodarilo uložiť – skús to o chvíľu."
 
-#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't save that — try again"
 msgstr "Nepodarilo sa to uložiť – skús to znova"
 
@@ -613,6 +633,10 @@ msgstr "Vymazať môj účet"
 #: priv/static/index.html
 msgid "Delete your account?"
 msgstr "Vymazať účet?"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Deleted account"
+msgstr "Vymazaný účet"
 
 #: priv/static/app.js
 msgid "Demo"
@@ -920,7 +944,11 @@ msgstr "Správa má na jednom písmene priveľa diakritických znamienok"
 msgid "Message too long — keep it under {max} characters"
 msgstr "Správa je príliš dlhá – použi menej ako {max} znakov"
 
-#: priv/static/index.html
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Messages sent with it: {count}"
+msgstr "Správy odoslané s nahlásením: {count}"
+
+#: priv/static/app.js, priv/static/index.html
 msgid "Message…"
 msgstr "Správa…"
 
@@ -1052,6 +1080,10 @@ msgstr "Zatiaľ nič."
 msgid "Off — no approval needed"
 msgstr "Vypnuté — schválenie netreba"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
+msgid "Offensive name or photo"
+msgstr "Urážlivé meno alebo fotka"
+
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "One of these isn't right — check it and save again."
 msgstr "Niečo z toho nesedí — skontrolujte to a uložte znova."
@@ -1094,6 +1126,10 @@ msgstr "Stránka sa nenašla — {brand}"
 #: priv/static/app.js, priv/static/index.html
 msgid "Payment I accept"
 msgstr "Platby, ktoré prijímam"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
+msgid "Payment problem"
+msgstr "Problém s platbou"
 
 #: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "People"
@@ -1187,7 +1223,7 @@ msgstr "Zamietnuté"
 msgid "Rejected."
 msgstr "Zamietnuté."
 
-#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js, priv/static/index.html
 msgid "Remove"
 msgstr "Odstrániť"
 
@@ -1234,6 +1270,14 @@ msgstr[0] "Nahlásil {count} človek"
 msgstr[1] "Nahlásili {count} ľudia"
 msgstr[2] "Nahlásilo {count} ľudí"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reporter can't report"
+msgstr "Nahlasujúci nemôže nahlasovať"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reporter is banned"
+msgstr "Nahlasujúci je pozastavený"
+
 #: priv/static/app.js
 msgid "Reporting is turned off for your account"
 msgstr "Nahlasovanie je pre váš účet vypnuté"
@@ -1261,6 +1305,10 @@ msgstr "Nahlásenia"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Reports dismissed"
 msgstr "Nahlásenia zamietnuté"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Reports they sent dismissed"
+msgstr "Ním odoslané nahlásenia zamietnuté"
 
 #: priv/static/app.js
 msgid "Request cancelled"
@@ -1454,6 +1502,10 @@ msgstr "Nastavenia › Súkromie a bezpečnosť › Lokalizačné služby › {a
 msgid "Settings › Privacy & Security › Location Services › {app} › While Using the App, and turn on Precise Location"
 msgstr "Nastavenia › Súkromie a bezpečnosť › Lokalizačné služby › {app} › Povoliť len pri používaní apky, a zapni Presnú polohu"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Show more"
+msgstr "Zobraziť viac"
+
 #: priv/static/app.js
 msgid "Show or hide the map's credits"
 msgstr "Zobraziť alebo skryť zdroje mapy"
@@ -1525,6 +1577,10 @@ msgid "Tap again to end"
 msgstr "Ťukni znova na ukončenie"
 
 #: priv/static/app.js
+msgid "Tap again to remove"
+msgstr "Ťukni znova na odstránenie"
+
+#: priv/static/app.js
 msgid "Tap to remove"
 msgstr "Ťuknutím odstrániš"
 
@@ -1539,6 +1595,10 @@ msgstr "Podmienky"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "That account is gone."
 msgstr "Tento účet už neexistuje."
+
+#: priv/static/app.js
+msgid "That account was deleted"
+msgstr "Tento účet bol vymazaný"
 
 #: priv/static/app.js
 msgid "That doesn't look like a phone number"
@@ -1772,6 +1832,10 @@ msgstr "Už máš otvorenú žiadosť"
 msgid "You already requested a ride from {name}"
 msgstr "Už máš otvorenú žiadosť o jazdu: {name}"
 
+#: priv/static/browse.js
+msgid "You blocked {name}"
+msgstr "Zablokoval(a) si používateľa {name}"
+
 #: priv/static/index.html
 msgid "You can refresh after your ride"
 msgstr "Aktualizovať môžeš po jazde"
@@ -1779,6 +1843,10 @@ msgstr "Aktualizovať môžeš po jazde"
 #: priv/static/googlerefresh.js
 msgid "You can refresh your name and photo after your ride"
 msgstr "Meno a fotku môžeš aktualizovať po jazde"
+
+#: priv/static/app.js
+msgid "You can report it until {date} — then it's deleted."
+msgstr "Nahlásiť ho môžeš do {date} — potom sa odstráni."
 
 #: priv/static/app.js
 msgid "You drove · {when}"
@@ -1879,6 +1947,10 @@ msgstr "Vaša vlastná stránka zásad ochrany súkromia (nepovinné)"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Your own Terms of Use page (optional)"
 msgstr "Vaša vlastná stránka podmienok používania (nepovinné)"
+
+#: priv/static/app.js
+msgid "Your recent messages with {name} go with the report, so the admins can read them."
+msgstr "Vaše nedávne správy s {name} sa odošlú s nahlásením, aby si ich správcovia mohli prečítať."
 
 #: priv/static/rehydrate.js
 msgid "Your ride ended"
@@ -2171,6 +2243,10 @@ msgstr "{make} {model}"
 #: priv/static/app.js
 msgid "{max} at most"
 msgstr "Najviac {max}"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "{name} (reporter)"
+msgstr "{name} (nahlásil/a)"
 
 #: priv/static/browse.js
 msgid "{name} ended the chat"

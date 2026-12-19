@@ -13,6 +13,14 @@ msgstr "(ombi limeondolewa)"
 msgid "1 bag of laundry"
 msgstr "Mfuko 1 wa nguo"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "A new chat started here"
+msgstr "Gumzo jipya lilianza hapa"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "About an account they deleted"
+msgstr "Kuhusu akaunti aliyoifuta"
+
 #: priv/static/app.js
 msgid "Accept ride"
 msgstr "Kubali safari"
@@ -112,6 +120,10 @@ msgstr "Tayari amepigwa marufuku — marufuku yake inabaki kama ilivyo."
 #: priv/static/app.js
 msgid "Also block {name}"
 msgstr "Zuia pia {name}"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Also dismiss their open reports about others ({count})"
+msgstr "Puuza pia ripoti zake zilizo wazi kuhusu wengine ({count})"
 
 #: priv/static/index.html
 msgid "Amount (optional)"
@@ -286,6 +298,10 @@ msgid "Blocked people"
 msgstr "Watu waliozuiwa"
 
 #: priv/static/app.js
+msgid "Blocked."
+msgstr "Amezuiwa."
+
+#: priv/static/app.js
 msgid "Blocked. To undo it, tap your profile picture at the top left, then Blocked people at the bottom."
 msgstr "Amezuiwa. Ili kutendua, gusa picha yako ya wasifu iliyo juu kushoto, kisha Watu waliozuiwa chini kabisa."
 
@@ -388,6 +404,10 @@ msgstr "Umeyabadilisha?"
 #: priv/static/index.html
 msgid "Chat"
 msgstr "Gumzo"
+
+#: priv/static/app.js
+msgid "Chat ended"
+msgstr "Gumzo limeisha"
 
 #: priv/static/app.js, priv/static/browse.js
 msgid "Chat with {name} ended"
@@ -537,7 +557,7 @@ msgstr "Imeshindwa kufikia seva — jaribu tena"
 msgid "Couldn't reach {brand} — check your connection and try again."
 msgstr "Imeshindwa kufikia {brand} — angalia muunganisho wako kisha ujaribu tena."
 
-#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't reach {brand} — try again"
 msgstr "Imeshindwa kufikia {brand} — jaribu tena"
 
@@ -557,7 +577,7 @@ msgstr "Imeshindwa kuihifadhi kwenye simu hii"
 msgid "Couldn't save right now — try again in a moment."
 msgstr "Imeshindwa kuhifadhi sasa hivi — jaribu tena baada ya muda mfupi."
 
-#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't save that — try again"
 msgstr "Imeshindwa kuhifadhi — jaribu tena"
 
@@ -613,6 +633,10 @@ msgstr "Futa akaunti yangu"
 #: priv/static/index.html
 msgid "Delete your account?"
 msgstr "Ungependa kufuta akaunti yako?"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Deleted account"
+msgstr "Akaunti iliyofutwa"
 
 #: priv/static/app.js
 msgid "Demo"
@@ -920,7 +944,11 @@ msgstr "Ujumbe una alama nyingi mno juu ya herufi moja"
 msgid "Message too long — keep it under {max} characters"
 msgstr "Ujumbe ni mrefu mno — usizidi herufi {max}"
 
-#: priv/static/index.html
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Messages sent with it: {count}"
+msgstr "Ujumbe uliotumwa pamoja: {count}"
+
+#: priv/static/app.js, priv/static/index.html
 msgid "Message…"
 msgstr "Ujumbe…"
 
@@ -1052,6 +1080,10 @@ msgstr "Bado hakuna kitu."
 msgid "Off — no approval needed"
 msgstr "Imezimwa — hakuna idhini inayohitajika"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
+msgid "Offensive name or photo"
+msgstr "Jina au picha ya kuudhi"
+
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "One of these isn't right — check it and save again."
 msgstr "Kimoja kati ya hivi si sahihi — kiangalie na uhifadhi tena."
@@ -1094,6 +1126,10 @@ msgstr "Ukurasa haupatikani — {brand}"
 #: priv/static/app.js, priv/static/index.html
 msgid "Payment I accept"
 msgstr "Malipo ninayokubali"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
+msgid "Payment problem"
+msgstr "Tatizo la malipo"
 
 #: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "People"
@@ -1187,7 +1223,7 @@ msgstr "Imekataliwa"
 msgid "Rejected."
 msgstr "Imekataliwa."
 
-#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js, priv/static/index.html
 msgid "Remove"
 msgstr "Ondoa"
 
@@ -1233,6 +1269,14 @@ msgid_plural "Reported by {count} people"
 msgstr[0] "Ripoti ya mtu {count}"
 msgstr[1] "Ripoti za watu {count}"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reporter can't report"
+msgstr "Aliyeripoti hawezi kuripoti"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reporter is banned"
+msgstr "Aliyeripoti amepigwa marufuku"
+
 #: priv/static/app.js
 msgid "Reporting is turned off for your account"
 msgstr "Kuripoti kumezimwa kwa akaunti yako"
@@ -1260,6 +1304,10 @@ msgstr "Ripoti"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Reports dismissed"
 msgstr "Ripoti zimepuuzwa"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Reports they sent dismissed"
+msgstr "Ripoti alizotuma zimepuuzwa"
 
 #: priv/static/app.js
 msgid "Request cancelled"
@@ -1453,6 +1501,10 @@ msgstr "Settings › Privacy & Security › Location Services › {app} › Prec
 msgid "Settings › Privacy & Security › Location Services › {app} › While Using the App, and turn on Precise Location"
 msgstr "Settings › Privacy & Security › Location Services › {app} › While Using the App, kisha uwashe Precise Location"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Show more"
+msgstr "Onyesha zaidi"
+
 #: priv/static/app.js
 msgid "Show or hide the map's credits"
 msgstr "Onyesha au ficha wachangiaji wa ramani"
@@ -1524,6 +1576,10 @@ msgid "Tap again to end"
 msgstr "Gusa tena ili kumaliza"
 
 #: priv/static/app.js
+msgid "Tap again to remove"
+msgstr "Gusa tena ili kuondoa"
+
+#: priv/static/app.js
 msgid "Tap to remove"
 msgstr "Gusa ili uondoe"
 
@@ -1538,6 +1594,10 @@ msgstr "Masharti"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "That account is gone."
 msgstr "Akaunti hiyo haipo tena."
+
+#: priv/static/app.js
+msgid "That account was deleted"
+msgstr "Akaunti hiyo imefutwa"
 
 #: priv/static/app.js
 msgid "That doesn't look like a phone number"
@@ -1771,6 +1831,10 @@ msgstr "Tayari una ombi lililo wazi"
 msgid "You already requested a ride from {name}"
 msgstr "Tayari umeomba safari kwa {name}"
 
+#: priv/static/browse.js
+msgid "You blocked {name}"
+msgstr "Umemzuia {name}"
+
 #: priv/static/index.html
 msgid "You can refresh after your ride"
 msgstr "Unaweza kusasisha baada ya safari yako"
@@ -1778,6 +1842,10 @@ msgstr "Unaweza kusasisha baada ya safari yako"
 #: priv/static/googlerefresh.js
 msgid "You can refresh your name and photo after your ride"
 msgstr "Unaweza kusasisha jina na picha yako baada ya safari yako"
+
+#: priv/static/app.js
+msgid "You can report it until {date} — then it's deleted."
+msgstr "Unaweza kuliripoti hadi {date} — kisha litafutwa."
 
 #: priv/static/app.js
 msgid "You drove · {when}"
@@ -1878,6 +1946,10 @@ msgstr "Ukurasa wako mwenyewe wa Sera ya Faragha (si lazima)"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Your own Terms of Use page (optional)"
 msgstr "Ukurasa wako mwenyewe wa Masharti ya Matumizi (si lazima)"
+
+#: priv/static/app.js
+msgid "Your recent messages with {name} go with the report, so the admins can read them."
+msgstr "Ujumbe wako wa hivi karibuni na {name} hutumwa pamoja na ripoti, ili wasimamizi wausome."
 
 #: priv/static/rehydrate.js
 msgid "Your ride ended"
@@ -2163,6 +2235,10 @@ msgstr "{make} {model}"
 #: priv/static/app.js
 msgid "{max} at most"
 msgstr "Zisizozidi {max}"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "{name} (reporter)"
+msgstr "{name} (aliyeripoti)"
 
 #: priv/static/browse.js
 msgid "{name} ended the chat"

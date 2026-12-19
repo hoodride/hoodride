@@ -1099,7 +1099,7 @@ Everything live is in ETS / process state. **Every piece of state has a death ru
 | Conversations             | ETS                 | EITHER party offline past grace (5 min, checked each minute), unless the two share a ride or a request is open between them — the same rule that takes a car or hand off the map (owner's call 2026-10-23; until then it took BOTH gone, no open request, no ride). Both sides are told (`chat_closed`); a message sent to someone away 5+ min is lost with the chat (accepted) |
 | Aggregate counts          | ETS (derived)       | recomputed each tick from fine table |
 | A message, on the server  | ETS                 | its recipient's phone says it has it ("got") — or the chat ends. Store and forward (4b, 2026-11-30): see "Chat: store and forward" |
-| A chat's history, on the phone | the browser's storage (HoodChatStore, per account and chat) | the chat ends (told, or found gone at a reload), sign-out, account deletion; beyond its newest 20 |
+| A chat's history, on the phone | the browser's storage (HoodChatStore, per account and chat) | you end it (End chat, Remove); ended any other way, `ended_chat_keep_ms` (14 days) after; sign-out, account deletion; beyond its newest 20 |
 | An open chat's messages, on the phone | the page's memory | beyond the newest 20 (the server's `chat_history`; `CHAT_KEEP` in app.js, LimitsTest keeps them equal) — the oldest dropped as new ones come (2026-11-19: an open chat kept every message) |
 | A person's record, on the phone (name, photo, car, last block) | the page's memory (`realPeersById`) | nothing points at it — not on the map, no chat, not the open chat or card, no ride or request, not the banner's or block sheet's (`peerInUse`) — for a quiet minute (`forgetUnusedPeers`, every 30 s; the minute: a reply on its way still finds the same record). Kept until a reload before 2026-11-19. A new holder of a person must join `peerInUse` — AppPeerHoldersTest finds them by name and fails until it does |
 | **User accounts**         | **SQLite**          | account deletion (the only durable data; block-list joins it later) |
@@ -3058,6 +3058,58 @@ standard (the owner's rule: no wheels reinvented):
   couldn't be made; "Couldn't load" comes after the check passed, which
   restarted it as any page does) (rounds 41, 42: the Today card's numbers ask
   every minute, and one busy moment cost a Google sign-in).
+- **Saves in place** (admin.js, owner 2026-12-15: every Save reloaded the
+  page and jumped to its top): progressive enhancement, Turbo Drive's
+  pattern — every admin POST form (not sign-out) sent from the page with
+  fetch, the server's answer unchanged (Post/Redirect/Get: Back never sends
+  it again). A redirect to the same page, or an answer that is a panel page
+  in the same language: its `<main>` swapped in (swapped, not morphed — no
+  library), what the admin has under their hands elsewhere carried into it
+  (Turbo's permanent elements, by hand: a form known by where it goes and
+  its hidden fields — every one unique on its page; a value carried only if
+  the admin changed it and what it stood on is still what the server has —
+  another admin's change, a "Back to the default", wins; an open `<details>`
+  kept open, the field they're in still theirs; never the form sent, never a
+  hidden field — the stale-page guards always the new page's), the head's
+  color and icon links followed, the address replaced without its one-time
+  words (`hoodAdmin.once`: done, error, saved, removed, which, confirm,
+  confirmed — a test keeps every redirect's words on that list). Anything
+  else the browser loads itself: another page (signed out, sent elsewhere),
+  a refusal that is no panel page (a 403 after a sign-out in another tab),
+  an answer past `Limits.admin_save_ms` or cut off after it came (the save
+  may have been made: the page as the server has it, never "Couldn't
+  reach"). Only a 429/503 that is no panel page says "Couldn't save that…"
+  (the request never reached the action), and only a fetch that got no
+  answer at all says "Couldn't reach…" (the menu's `data-failed`,
+  `data-reach`). What came of it in its corner (`.admin-toasts`: top right
+  on a computer — top left right to left — just above the menu's bar on a
+  phone, measured, a variable only the phone layout reads; at the top while
+  the admin types — the keyboard's height is the phone's own): the page's
+  `.admin-ok` moved there (`Limits.admin_toast_ms`); an error
+  (`AdminPage.failed/1`, `data-result` — every `"error"` note, a test keeps
+  it so) said there for twice that AND kept in the page (errors aren't
+  toast-only: Polaris, Elastic). A panel page loaded the browser's own way
+  says it the same way, its address cleaned — a reload never says it
+  again; the list bar's Refresh asks without those words too. One send at a
+  time — the forms', a picture's upload (`hoodAdmin.begin/end`), a page
+  asked again (`hoodAdmin.go`, queued behind a send, never dropped) — and
+  while one is on its way every save and picker visibly off
+  (`.admin-sending`). A browser without addEventListener's `signal`, or
+  one that doesn't say which button sent a form with named buttons (Safari
+  15.0–15.3): the browser's own submit, as before. admin.js runs in parts
+  (`hoodAdmin.part`), started again after each swap, the last start's
+  page-wide listeners and timers stopped first (one AbortController).
+  A send that leaves for a page is the browser's own from there: its trip
+  stopped releases it. A tap within `Limits.admin_settle_ms` of a swap is
+  not a send (Firefox's input_protection_ms for its own dialogs, Mozilla
+  bug 724353: the page changed under a pointer already on its way). A row
+  acted on (a list's `li` known by its hidden `user_id`/`id`/`identity`)
+  stays where it was when the new page has it no more — greyed
+  (`.admin-row-done`), its forms gone, the server's `.admin-ok` in it —
+  carried through later saves, gone at a Refresh or a load (owner,
+  2026-12-16 — as the app's Requests list; Reddit's mod queue): nothing
+  below slides up under the next tap. Journeys `adminsave`,
+  `adminapprove` (two in a row).
 - **Lists that change while open** (`HoodrideWeb.AdminLists`, owner
   2026-12-13, as the app's update bar): every admin page asks
   `GET /admin/waiting` on the Today card's timing (the menu's
@@ -3174,12 +3226,206 @@ adminlook (Today and Activity: page tests).
   ride pass (`r`) that connects only while the ride lasts. Admins never
   need it.
 - **Reports** (Hoodride.Reports): from a card or a chat; reasons a fixed
-  list, optional details; a partial unique index keeps one OPEN report per
-  reporter and person; `reports_per_day` (Throttle.take_report); "Also
+  list (seven since 2026-12-16: Payment problem and Offensive name or
+  photo added; ReportsTest keeps the sheet's radios the server's list),
+  optional details; the chat with it (owner, 2026-12-16 — message
+  franking, as Messenger's; WhatsApp's reports carry the last messages
+  too): every chat message the server passes along carries its mark
+  (Hoodride.ChatTag: HMAC-SHA256 over id, sender, recipient, time and
+  text, with a key made from `secret_key_base` for this use — made again
+  whenever it's sent out, never kept: live, waiting, and in the sender's
+  own answer); the phone keeps it with the message (HoodChatStore, a
+  by id beside the rows, `t`, the rows four fields as before so the app before the marks still reads every message — copies from before have none and aren't sent); a report
+  sends the newest `chat_history` marked ones, at most
+  `report_chat_bytes` as JSON (the oldest left out — twenty messages of
+  control characters didn't fit one connection frame), and the server
+  keeps only those whose mark matches between exactly these two
+  (`reports.chat`, JSON, deleted with the report), adding what the reported
+  person sent that still waits for the reporter on the server (a chat past
+  her first page has none on her phone — round 10), the newest
+  `chat_history` in all; the sheet sends what it saw as it opened (its note
+  said so then), its note in the page's direction with the name isolated;
+  the admin reads them folded under it, escaped (each fold carries its
+  report's id, `data-report`: the one opened stays open after a save —
+  never another in its place; a stored entry of the wrong kind makes that
+  chat unreadable, never the page). Not a list, or past
+  `report_chat_messages` (80: every ended chat kept with them, 60 in
+  all, and the live one's 20 — "A chat ended, kept to report" below): refused ("chat"). No date check — only the
+  mark and the count (owner, 2026-12-17). Journey reportchat; a partial unique index keeps one OPEN report per
+  reporter and person — a second sent while the first waits is "already
+  reported" and nothing of it is kept, its reason and chat neither (owner,
+  2026-12-16, "B": one report = one reason, its date, its own messages;
+  merging a later chat into the waiting report showed it under the first
+  reason and changed a report under an admin's open page; Discord asks for
+  no repeat reports of the same issue; blocking stops more, and once an
+  admin has decided a new report can be sent); `reports_per_day` (Throttle.take_report);
+  **reports about a deleted account** (owner, 2026-12-17; migration
+  20261218031547 — `reports.target_id` may be empty, ON DELETE SET NULL):
+  at an account's deletion (Reports.keep_about_deleted/1, inside its
+  transaction) its sign-in's one-way code (Moderation.sign_in_hash — a
+  ban's) and first name go to `deleted_accounts` for
+  `Limits.ended_chat_keep_ms` (pruned daily) — a report about it in that
+  window is kept (`deleted_target_id`, `target_hash`, `target_name`; one
+  open per reporter and person, checked by the code); its open reports
+  stay, decided ones go. **One lookup by code** (owner, 2026-12-18): every
+  account keeps its own code (`users.sign_in_hash`, set at sign-up and at
+  each sign-in; the daily pass fills older accounts —
+  Accounts.fill_sign_in_codes), so "who is this person now" is
+  Reports.now_of/1: the account, or the one made again with a gone
+  account's code (`{:live, id}`), else `{:gone, code}` — no re-link, no
+  chains (A → B → C is one lookup). Reports held by a code group with the
+  live account that has it ("About an account they deleted"); none:
+  "{name} · Deleted account" (no photo: the letter). Dismiss/Ban by the
+  old id reach that person: Moderation's `ban_deleted` bans the live
+  account, else the code (only while a report about it is open; an
+  admin's code never; one banned already: the first ban kept); the ban
+  form's ride check is on the live account. Every sign-in checks the
+  bans (Accounts' `signed_in_code`): a code banned meanwhile is banned
+  at once (the code made afresh each time, never one kept — a changed
+  SECRET_KEY_BASE: round 17). Block on an old ended chat blocks the
+  account they use now (Blocks.block_person, its lookup under the same
+  busy-database rescue; the answer names the account blocked: the app
+  marks that one's chat and rows too); gone and not back: "none" → the
+  app's "That account was deleted". A lost answer is settled the same way
+  (GET /api/blocks?peer= by any id: `peer`, `gone`, `was`). An unblock
+  answers `was` (Blocks.old_ids): the app's old rows of them lose "You
+  blocked". Unban by an old id reaches the account made again. A report
+  about your own old account: `:self`. A decided report keeps no code or
+  name. A Ban of a gone entry racing the same person's sign-up (round
+  17 — forced in test/hoodride/ban_signup_race_test.exs with test-only
+  pause points, Hoodride.RaceHooks, compiled in only for tests): the ban
+  takes the write lock first (`:immediate`) and asks again for a live
+  account; a sign-up asks again for a ban once its account is made. One
+  open report per reporter and ACCOUNT REPORTED (`reports_one_open` on
+  coalesce(deleted_target_id, target_id) — owner, 2026-12-18): his new
+  account reported, his old one (deleted, same sign-in) can be too — the
+  admin sees both chats under the one person; the phone is never told
+  they're one. A deletion keeps each report's own account
+  (`deleted_target_id` filled only where empty — round 18: two open under
+  one key refused the deletion for ever). The Ban's checks (admin, banned,
+  something open) are asked again under its write lock (round 18: two
+  Bans logged twice; a Dismiss between). **Blocks follow the person**
+  (owner, 2026-12-19): at a deletion each block ON the account is kept by
+  its sign-in code (`blocked_codes`, Blocks.keep_about_deleted/1, pruned
+  daily past Limits.ended_chat_keep_ms); a new account with the code is
+  blocked again at sign-up (Blocks.carry/1 — no allowance; within the cap, kept blocks counted), and
+  at every sign-in after (round 19: the database busy just after the
+  account was written left the rows unused — the retry found the account,
+  and only a sign-up handed them over); a hand-over runs the block's
+  effects too (a second tab's chat meanwhile). An Unblock by an old id
+  (a Blocked list drawn before he came back) unblocks the account he uses
+  now and names it (`peer` — Blocks.unblock_person/2, round 19). A Block
+  on someone already gone and not back (his old ended chat, or "Also
+  block" with a report) is kept the same way (owner, 2026-12-19, round 19
+  — Blocks.block_person/2 → `{:kept, id}`, the channel's `kept: true`,
+  the app's "Blocked." alone: he's in no Blocked list yet), from his
+  deletion's own time — never 14 days of its own; his window over (only
+  an open report holds his code): "none", the app's "That account was
+  deleted"; GET /api/blocks?peer= says `kept: true` to its blocker and
+  `gone: true` for an id nobody is (round 19: a lost answer asked until
+  "Couldn't confirm"). Round 20: kept from his LATEST deletion still in
+  the window (`window_at/1` — the daily pass may lag: never kept or said
+  kept past the window), within the Blocked list's cap with kept ones
+  counted; asked again after the save — back meanwhile: handed over at
+  once; not kept but keepable: the settle's answer says `keepable` and the
+  app asks on (a slow save) instead of "That account was deleted". An
+  Unblock of a gone id drops my kept row too. carry/1 deletes only the rows
+  it read (one written meanwhile waits for the next sign-in) and writes
+  nothing when it read nothing (no write lock for every sign-in); the app
+  remembers which account a block from an old row reached (`blockedVia`),
+  so an unblock of that old id whose answer is lost clears it too. The
+  admin's dismiss box has no `autocomplete="off"` (Safari's back/forward
+  cache resets such a box to its default); instead, after a reload or a
+  Back (Navigation Timing's type — not a first load, not a page from the
+  back/forward cache), admin.js puts the row forms' checkboxes and text
+  back to the server's own at `pageshow` (Chromium restores its saved
+  state only after DOMContentLoaded), only the page's first fields the
+  admin hasn't touched since, never hidden fields (Firefox remembers a
+  hidden field once a script writes it): browsers restore form state by
+  a control's place on the page, and a list changed meanwhile put a tick
+  or a half-typed reason on another person's form (rounds 21–23). Each
+  row's box and ban/reject reason also carries an id naming the form and
+  the person ("dismiss-stop-<id>", "ban-reason-<id>"): Firefox's reopened
+  tab / restored session puts state back by id, else by place (round 24).
+  Round 21: the cap counts kept blocks for a new block too; a hand-over
+  skipped at the cap keeps its row; an Unblock's kept look refused →
+  failed (never "none" = done); after an Unblock the person is looked up
+  again (signed up or deleted meanwhile: that account unblocked, or its
+  kept row dropped); a new Block renews a stale kept row. Round 22–23: an
+  Unblock's second look also drops my kept row of the live account's own
+  code, under the hand-over's lock, and a hand-over checks the row is
+  still there under that lock (an unblock between its read and its write
+  isn't undone); it deletes only rows not renewed since its read; a kept
+  Block whose own hand-over the database refused answers "failed" (the
+  app asks again); my kept row of the person I'm blocking never counts
+  toward my cap, and blocking him directly drops it and spends none of
+  the day's blocks (he was blocked already, by his code — round 24).
+  Privacy page rows: "Who you've blocked … (someone
+  who deletes theirs: see below)"; "Who had blocked a deleted account —
+  14 days after the account is deleted" (its own row: a report open
+  keeps the name and code, never the blocks). Who an
+  account was is told only to someone who blocks it: GET
+  /api/blocks?peer= gives `peer`/`was` only when blocking; the Blocked
+  people list gives each row's `was` (Unblock clears "You blocked" on
+  their old rows, its answer lost or not). Privacy page: the Delete
+  account paragraph and the retention row ("…and who had blocked it").
+  Privacy page: the Delete account paragraph, the Reports item, two rows
+  of "How long we keep it". **Avatars beside names** (owner, 2026-12-18):
+  each report line's reporter and each line of its chat (AdminPage
+  `avatar_mini`), and the phone's Report and Block sheets (`sheetPhoto`); "Also
   block" reuses the block action. Admins see the reporter's name; the
   reported person never does — unless they're an admin: admins see and
   dismiss every report, ones about themselves included (owner,
-  2026-12-12). Each report notes whether each side was riding or driving
+  2026-12-12). **Lists a batch at a time** (owner, 2026-12-19 — NN/g's
+  load-more for lookup lists; Meta/LinkedIn/Reddit for the queue's order):
+  People shows everyone A→Z when the search is empty (or those by the
+  name), Reports keeps its order (the most people first, then the longest
+  waiting); each Limits.admin_list_page at a time after the last shown —
+  keyset (People: name, id — Moderation.people_page/3; Reports: reporters,
+  first report's at and id — Reports.open_page/2, only that batch's chats
+  read), an opaque `after` (JSON, base64url; anything else: the start).
+  admin.js asks for the next as the admin nears the end (an
+  IntersectionObserver, 600 px ahead) or on "Show more" (a real link: no
+  script, the next page alone), adds its rows (one already here never
+  twice) and its own "Show more"; a save or a Refresh sends `shown` (rows
+  showing) and the page comes back with as many (at most
+  Limits.admin_list_shown_max). A count changing meanwhile can move a
+  Reports row across a batch's edge: the list's "This list has changed."
+  bar says so. Round 29: `shown` counts live rows only (greyed ones grew
+  the page each Dismiss); no batch is fetched while a save is on its way;
+  an answer that left the panel (signed out) is followed, one without the
+  list keeps the link; 30 s at most a batch; Ctrl/Cmd/Shift/other buttons
+  left to the browser; the added rows' dates localized; a greyed row gives
+  way to the same person's live row; the address carries `shown` after
+  each batch (reload and Back draw as many — Google's infinite-scroll
+  guidance); a batch adding nothing never asks again by itself; a cursor
+  up to 16 KB (a name of many marks); admin identities and the approvals
+  mode read once a page, never per row. Round 30: nothing after a place
+  (the rest gone meanwhile) answers an empty list (Show more goes, never
+  dead); a page that starts after a place (a new tab's Show more) keeps
+  it — a save sends `after`, the server's way back keeps it, Refresh and
+  the address keep it; a save or Refresh starting stops a batch on its way
+  (hoodAdmin.stopMore); a batch asked for while a save was on its way is
+  asked again once it's done (a failed save left the link in view).
+  Round 31: a batch stopped by a save is asked again once the save is done
+  (one that failed redraws nothing); a batch asked for while another is on
+  its way is asked once that one ends; admin.js marks its batch asks
+  (x-hood-batch) — nothing after a place answers it an empty list, but the
+  page itself (a new tab opened later) goes to the list's start; a batch
+  in another language (the panel's changed in another tab) loads this page
+  again in it; Approve from People comes back to People with its place;
+  `after` (the last shown's name, coded) is in the log filter. **The
+  loader rewritten to the standard pattern** (2026-12-19, after rounds
+  29–31 kept finding timing gaps between patches; htmx's infinite scroll
+  and hx-sync, Turbo's lazy frames, htmx's afterRequest): the link
+  replaces itself; one batch on its way at a time (a second dropped); a
+  save or Refresh stops a batch on its way (hoodAdmin.stopMore — "save
+  wins"); one `check()` — the link within reach (IntersectionObserver),
+  nothing on its way, no save on its way, the last not failed — run when
+  the link's observer reports (each batch watches the link again) and when
+  a save ends (the admin-sending class goes); a failed batch waits for the
+  link to come into reach again, a tap or a save ending (never a loop).
+  Three pieces of state: inFlight, near, failed. Each report notes whether each side was riding or driving
   when it was sent (`reporter_role`, `target_role` — Reports.role: in a
   ride, its roles — unknown, never guessed, when the ride can't answer;
   else a car on the map drives, anyone else rides): "Cy (rider) reported
@@ -3188,7 +3434,24 @@ adminlook (Today and Activity: page tests).
   (`users.reports_off_at`, recorded; the EU DSA's article 23 — suspending
   the notices of someone who often sends unfounded ones): its next report
   is refused as "reports_off" — said to it as such — while "Also block"
-  is still done; reports it already sent stay for an admin. The app says
+  is still done; reports it already sent stay for an admin — unless the
+  admin ticks "Also dismiss their open reports about others (n)" (owner,
+  2026-12-18), offered on Stop (ticked) and on Ban (not ticked: a banned
+  person can still be a real victim) only when they have some open:
+  `Reports.sent_open/0` gives each sender's count and newest id, the box
+  carries that id, and `Reports.dismiss_sent/3` dismisses only that
+  sender's open reports up to it (one sent since stays, as Dismiss's
+  `upto`), inside the Stop's or the Ban's own transaction
+  (`Moderation.ban/4`'s `dismiss_sent:`), one log entry
+  ("dismiss_reports_sent"); a refused Ban or Stop dismisses nothing. The
+  box's value is fixed ("1") and the newest id rides in a hidden
+  `dismiss_upto` (round 19: admin.js finds a box again after an in-place
+  save by name and value — the id changed meanwhile and the admin's untick
+  came back ticked). The Ban form is `guarded` (round 19: its look-up of
+  who the id is now reads the database — a busy one gave a crash page). The
+  queue marks each report whose sender is banned ("Reporter is banned")
+  or can't report ("Reporter can't report") — read from the sender's
+  account at each page, never stored, so it goes with an unban. The app says
   so on tap: /api/state's `reports_off`, read from memory (the
   `:reports_off` set — /api/state's budget is one query for everyone it
   names): filled from the database at the first look after a start, set
@@ -3364,13 +3627,75 @@ alone (a connection can look open after the phone is gone).
   it (`sent_after?/3`) — the messages themselves leave once confirmed.
 - **On the phone** (`priv/static/chatstore.js`, HoodChatStore): per account
   and chat (`hoodride_chat_<account>_<partner>`), the newest 20 — id, time,
-  whose, text; no names or photos. A reload merges what waited into it
-  (by id, from `since` on). Deleted when the chat ends (told, or not in a
-  reload's list — its page plus `rest`), at sign-out and at account
-  deletion; at most 300 chats kept. Storage blocked or full: nothing kept,
-  nothing breaks. A new phone (or cleared storage) has only what waits.
-- **A server restart ends every chat** (as before) — and with it each
-  phone's copy, at its next reload.
+  whose, text, the server's mark apart (`t`), the partner's name (`n`); no
+  photos; each ended chat kept apart (`hoodride_chat_<account>_<partner>_<last
+  message id>`, below). A reload merges what waited into it (by id, from
+  `since` on). Deleted at once when YOU end the chat (End chat — here or on
+  another device: the live copy and every ended one with them), at sign-out
+  and at account deletion; at most 300 copies kept. Storage blocked or full: nothing kept, nothing breaks. A new phone
+  (or cleared storage) has only what waits.
+- **A chat ended, kept to report** (owner, 2026-12-16/17; journeys
+  `chatended`, `chatended2`; decisions in full: memory
+  ended-chat-design). Ended any way but your own — they tapped End chat, a
+  block either way, someone away past grace, an account deleted or banned,
+  a restart, or found gone at a reload (not in its page plus `rest`) — the
+  chat STAYS on the phone, read-only — **a row of its own** (owner,
+  2026-12-17, "B": never merged into a new chat with them — rounds 11–13
+  kept finding what merging broke): its own copy (when, how, its unread;
+  -1 = count by the read marks — never the read mark itself: that's the
+  live chat's), its own key in `chats` (an ended row: `endedRow`, the same
+  object for the same chat, so a reload keeps it on screen; its name and
+  photo the person's, nothing else of theirs — no ride from it; Report and
+  Block act on the person, `liveOf`), brought back at every reload
+  (`restoreEnded`), its last line how it ended (HoodBrowse.endedLine —
+  facts only: a block on you is "Chat with {name} ended", yours "You
+  blocked {name}") and, when a message of it carries the server's mark,
+  "You can report it until {date}"; the box greyed ("Chat ended"), End chat
+  → Remove (tap twice; this phone only, never the server — that row),
+  Report there (Block too, unless you blocked them; a block marks every
+  ended row of theirs "You blocked", an unblock makes them neutral).
+  **Kept `Limits.ended_chat_keep_ms` (14 days — Instagram's window) from
+  its LAST message** (the server's time — `HoodChatStore.kept`, the app's
+  `stillKept`; gone by itself: `dropExpiredEnded`, `kept`). **A new chat
+  with them is a row of its own beside it — never merged, never replacing
+  it** (round 11: replacing let the other person wipe what could be
+  reported by ending, then writing "hi"; a chat begun again while away:
+  what's before the new `since` is kept apart as an ended chat —
+  HoodChatStore.save/prune). **Your own End chat takes everything with
+  them** — the live chat and every ended row (owner, 2026-12-17: "she
+  wants it all gone", as WhatsApp's delete). Reports: everything kept
+  with them goes (below) — **no date check** on the server (owner,
+  2026-12-17: the server's mark proves each message real, she has them;
+  WhatsApp publishes no age limit either). Nothing more is kept on the
+  server. **At most
+  `Limits.ended_messages_per_person` (60) messages of a person's ended
+  chats on a phone** (owner, 2026-12-18; round 14: one person ending and
+  restarting chats filled the storage; a count of chats, tried first, let
+  three cheap "hi"-and-end chats push out a rude one) — their OLDEST
+  messages go first, before a new ended chat is written (a chat only when
+  it's empty), the list kept in step (`syncEndedRows`); storage full at an
+  end: the live copy goes first, making room, and is put back if there's
+  still none (HoodChatStore.end). Storage full or blocked at an end: the
+  row lives only on the page (`onlyHere`) — never read back from storage
+  as gone, kept through a reconnect (resetMirror), the same 60 applied in
+  memory; a trim of the row on screen keeps the reading place and the
+  "New messages" line (round 17). An older stored copy of a page-only
+  row turned ended later (a reconnect's prune): the page's row stands,
+  that copy dropped — never two rows (showEnded, round 18); a reconnect
+  reading the stored rows back whole beside a page-only one applies the
+  same 60 again (restoreEnded, round 19). iOS Safari (not added to the
+  Home Screen) deletes a site's storage after 7 days of Safari use without
+  a visit (WebKit's ITP): ended chats can go before their 14 days — no
+  wrong date shown, the row just isn't there. **A report sends everything kept with
+  that person** (owner, 2026-12-18 — from any row or the live chat): every
+  ended chat, oldest first, its messages `"e": n` (the chat's number), and
+  the live one — `Limits.report_chat_messages` (80); the server keeps the
+  numbered run that never goes back, each chat its own newest 20, 60 in
+  all, and the admin's fold draws "A new chat started here" at each change. Accepted (owner): your own End chat on another device that
+  was offline is only "gone" there — greyed, Remove there; a restart greys
+  every open chat. Privacy page: "On your device", and the Reports item.
+- **A server restart ends every chat** (as before) — each phone keeps its
+  copy as ended (found gone at its next reload).
 - **Old app pages: the one-release shim, removed (owner, 2026-12-01).**
   For the release after 4b, a page from before (joined without `{v: 4}`,
   never says `got`) had what was pushed to it counted delivered 30 s

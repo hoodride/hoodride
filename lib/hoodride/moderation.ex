@@ -58,6 +58,117 @@ defmodule Hoodride.Moderation do
 
   def ban_marker(_, _), do: nil
 
+  @doc "A sign-in's one-way code (as a ban keeps it) — a deleted account's too (Hoodride.Reports)."
+  def sign_in_hash(provider, id) when is_binary(provider) and is_binary(id),
+    do: hash(provider, id)
+
+  # (owner, 2026-12-17) a deleted account with open reports (Hoodride.Reports
+  # keeps its sign-in's code): its sign-in banned — a new account with it
+  # starts banned, as a banned account deleted and made again — its reports
+  # decided, recorded. → :ok, or {:error, :not_found} (no such account, and
+  # no open report about one deleted)
+  defp ban_deleted(user_id, reason, by) do
+    # (who it is now — owner, 2026-12-18: back with a new account made
+    # with the same sign-in, that account banned, as any; gone, its code)
+    case Hoodride.Reports.now_of(user_id) do
+      {:live, now} when now != user_id ->
+        ban(now, reason, by)
+
+      {:gone, hash} ->
+        ban_code(user_id, hash, reason, by)
+
+      _ ->
+        {:error, :not_found}
+    end
+  end
+
+  # (an admin's sign-in: never banned — as a live admin; banned already:
+  # the first ban as it was — round 15; nothing open about it — dismissed
+  # meanwhile: an old page's Ban decides nothing newer, as Unban's ban_at —
+  # round 65). Asked first here, and again under the write lock (round 18:
+  # two Bans, or a Dismiss, between the two — logged twice, or banned)
+  defp ban_code(user_id, hash, reason, by) do
+    case code_refusal(hash) do
+      nil ->
+        Hoodride.RaceHooks.run(:ban_checked)
+        ban_by_code(user_id, hash, reason, by)
+
+      refusal ->
+        {:error, refusal}
+    end
+  end
+
+  defp code_refusal(hash) do
+    cond do
+      admin_code?(hash) ->
+        :admin
+
+      Repo.exists?(from(b in "bans", where: b.hash == ^hash)) ->
+        :banned
+
+      not Repo.exists?(
+        from(r in "reports",
+          where: is_nil(r.target_id) and r.target_hash == ^hash and is_nil(r.decided_at)
+        )
+      ) ->
+        :not_found
+
+      true ->
+        nil
+    end
+  end
+
+  defp admin_code?(hash) do
+    Repo.all(from(a in "admins", select: a.identity))
+    |> Enum.any?(fn identity ->
+      case String.split(identity, ":", parts: 2) do
+        [p, id] -> hash(p, id) == hash
+        _ -> false
+      end
+    end)
+  end
+
+  # (round 17 — a race forced in test/hoodride/ban_signup_race_test.exs:
+  # the person signing up again between the check for a live account and
+  # this write was left unbanned. The write lock taken FIRST (`:immediate`:
+  # a sign-up waits for it), then asked again: back — that account banned,
+  # as any; a sign-up after it finds the ban — Accounts' create asks again
+  # once its account is made)
+  defp ban_by_code(user_id, hash, reason, by) do
+    now = System.os_time(:second)
+
+    result =
+      Repo.transaction(
+        fn ->
+          case {Hoodride.Reports.now_of(user_id), code_refusal(hash)} do
+            {{:live, live}, _} when live != user_id ->
+              Repo.rollback({:live, live})
+
+            {_, refusal} when refusal != nil ->
+              Repo.rollback({:refused, refusal})
+
+            _ ->
+              Repo.insert_all(
+                "bans",
+                [%{hash: hash, at: now, reason: reason, appeal_kept_at: nil}],
+                on_conflict: :nothing
+              )
+
+              Admin.record!(by, "ban", "deleted:#{user_id}", reason)
+              Hoodride.Reports.decide(user_id, "banned", by)
+              :ok
+          end
+        end,
+        mode: :immediate
+      )
+
+    case result do
+      {:ok, :ok} -> :ok
+      {:error, {:live, live}} -> ban(live, reason, by)
+      {:error, {:refused, refusal}} -> {:error, refusal}
+    end
+  end
+
   # HMAC-SHA256 of "provider:id" under the server's ban key — a keyed hash
   # (owner, 2026-12-12; ENISA's pseudonymization guidance): with a plain
   # SHA-256, anyone with a copy of the database and someone's Google id could
@@ -90,15 +201,19 @@ defmodule Hoodride.Moderation do
   account's sign-ins are one database step, both or neither: a session's
   banned mark comes only at sign-in, so a ban whose sign-out failed left
   its sessions working (review round 1).
+
+  `dismiss_sent: upto` (owner, 2026-12-18): the open reports they SENT, up
+  to the newest the admin's page showed, dismissed in the same step
+  (Hoodride.Reports.dismiss_sent/3); left out, theirs stay open.
   """
-  def ban(user_id, reason, by) when is_binary(reason) and is_binary(by) do
+  def ban(user_id, reason, by, opts \\ []) when is_binary(reason) and is_binary(by) do
     reason = tidy(reason)
 
     # (too long: its own error — "write the reason" for one written: round 47)
     with :ok <-
            if(String.length(reason) > Limits.ban_reason_chars(), do: {:error, :long}, else: :ok),
          :ok <- check_text(reason, Limits.ban_reason_chars(), :reason, :text),
-         %User{} = user <- Accounts.get_user(user_id) || {:error, :not_found},
+         %User{} = user <- Accounts.get_user(user_id) || ban_deleted(user_id, reason, by),
          # (banned already — a Ban form from Reports: nothing replaced, the
          # reason and a waiting appeal kept: round 6)
          nil <- user.banned_at && {:error, :banned},
@@ -132,6 +247,7 @@ defmodule Hoodride.Moderation do
           Admin.record!(by, "ban", identity(user), reason)
           # (their open reports: dealt with — Hoodride.Reports)
           Hoodride.Reports.decide(user.id, "banned", by)
+          Hoodride.Reports.dismiss_sent(user.id, by, opts[:dismiss_sent])
         end)
 
       out(user.id)
@@ -173,6 +289,15 @@ defmodule Hoodride.Moderation do
     case Accounts.get_user(user_id) do
       %User{banned_at: at} = user when is_integer(at) and (ban_at == nil or ban_at == at) ->
         lift(user, by, "unban")
+
+      # (gone — a page drawn before they deleted: the account they made
+      # again, banned at sign-up by the same ban — round 17; its ban_at
+      # still the page's guard)
+      nil ->
+        case Hoodride.Reports.now_of(user_id) do
+          {:live, now} when now != user_id -> unban(now, by, ban_at)
+          _ -> :none
+        end
 
       _ ->
         :none
@@ -373,44 +498,72 @@ defmodule Hoodride.Moderation do
   banned, reason}`. LIKE's own `%` and `_` are only characters here.
   """
   def search(text) when is_binary(text) do
+    if String.trim(text) == "",
+      do: [],
+      else: text |> people_page(nil, Limits.people_search_results()) |> elem(0)
+  end
+
+  @doc """
+  The admin's People list (owner, 2026-12-19): everyone A→Z — or those
+  whose name contains `text` — `n` at a time after `last` (`{name, id}`:
+  the last one shown — keyset, never an offset: a sign-up meanwhile never
+  shifts a row twice or skips one) → `{rows, {name, id} of the last | nil
+  when no more}`. Rows as search/1's.
+  """
+  def people_page(text, last, n) when is_binary(text) and is_integer(n) and n > 0 do
     text = String.trim(text)
 
-    if text == "" do
-      []
-    else
-      # (any case in any alphabet: SQLite's LIKE matches a-z only across
-      # case — the text as typed, lower, upper and capitalized: "анна"
-      # finds Анна — round 17)
-      matches =
-        [text, String.downcase(text), String.upcase(text), String.capitalize(text)]
-        |> Enum.uniq()
-        |> Enum.map(&("%" <> String.replace(&1, ~r/[\\%_]/, fn c -> "\\" <> c end) <> "%"))
-        |> Enum.reduce(dynamic(false), fn p, acc ->
-          dynamic([u], ^acc or fragment("? LIKE ? ESCAPE '\\'", u.name, ^p))
-        end)
-
-      Repo.all(
-        from(u in User,
-          where: ^matches,
-          order_by: [asc: u.name, asc: u.id],
-          limit: ^Limits.people_search_results(),
-          select: %{
-            id: u.id,
-            name: u.name,
-            photo: u.photo,
-            joined: u.inserted_at,
-            banned: not is_nil(u.banned_at),
-            banned_at: u.banned_at,
-            reports_off: not is_nil(u.reports_off_at),
-            reason: u.ban_reason,
-            # (approvals: approved — or an admin, checked by the page)
-            approved: not is_nil(u.approved_at),
-            provider: u.provider,
-            provider_id: u.provider_id
-          }
-        )
+    q =
+      from(u in User,
+        order_by: [asc: u.name, asc: u.id],
+        limit: ^(n + 1),
+        select: %{
+          id: u.id,
+          name: u.name,
+          photo: u.photo,
+          joined: u.inserted_at,
+          banned: not is_nil(u.banned_at),
+          banned_at: u.banned_at,
+          reports_off: not is_nil(u.reports_off_at),
+          reason: u.ban_reason,
+          # (approvals: approved — or an admin, checked by the page)
+          approved: not is_nil(u.approved_at),
+          provider: u.provider,
+          provider_id: u.provider_id
+        }
       )
-    end
+
+    q =
+      if text == "" do
+        q
+      else
+        # (any case in any alphabet: SQLite's LIKE matches a-z only across
+        # case — the text as typed, lower, upper and capitalized: "анна"
+        # finds Анна — round 17)
+        matches =
+          [text, String.downcase(text), String.upcase(text), String.capitalize(text)]
+          |> Enum.uniq()
+          |> Enum.map(&("%" <> String.replace(&1, ~r/[\\%_]/, fn c -> "\\" <> c end) <> "%"))
+          |> Enum.reduce(dynamic(false), fn p, acc ->
+            dynamic([u], ^acc or fragment("? LIKE ? ESCAPE '\\'", u.name, ^p))
+          end)
+
+        where(q, ^matches)
+      end
+
+    q =
+      case last do
+        {name, id} when is_binary(name) and is_integer(id) ->
+          where(q, [u], u.name > ^name or (u.name == ^name and u.id > ^id))
+
+        _ ->
+          q
+      end
+
+    rows = Repo.all(q)
+    shown = Enum.take(rows, n)
+    last = List.last(shown)
+    {shown, if(length(rows) > n, do: {last.name, last.id}, else: nil)}
   end
 
   # ===== Text =====

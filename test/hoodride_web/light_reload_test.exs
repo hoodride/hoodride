@@ -94,7 +94,7 @@ defmodule HoodrideWeb.LightReloadTest do
 
       assert Enum.all?(
                c["messages"],
-               &(Map.keys(&1) |> Enum.sort() == ["from", "id", "text", "ts"])
+               &(Map.keys(&1) |> Enum.sort() == ["from", "id", "tag", "text", "ts"])
              )
 
       # where it begins: its first message
@@ -230,7 +230,11 @@ defmodule HoodrideWeb.LightReloadTest do
       msgs = json_response(res, 200)["messages"]
       assert [%{"text" => "one", "from" => f1}, %{"text" => "three", "from" => f2}] = msgs
       assert {f1, f2} == {lu.id, lu.id}
-      assert Enum.all?(msgs, &(Map.keys(&1) |> Enum.sort() == ["from", "id", "text", "ts"]))
+
+      assert Enum.all?(
+               msgs,
+               &(Map.keys(&1) |> Enum.sort() == ["from", "id", "tag", "text", "ts"])
+             )
     end
 
     test "a ride's chat with no message yet: an empty list, and where it begins" do

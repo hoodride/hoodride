@@ -698,7 +698,9 @@ await journey("reloadscreens: what's open on screen stays open across a reload",
   // the server closes the chat (she left) while Sam's message is on its way;
   // then it fails: nothing to keep the chat for — it stays gone (it used to
   // come back on top of the list, as a draft to someone who'd gone)
-  step("Sam's message to Dora fails after the server closed their chat: the chat stays gone");
+  // (owner, 2026-12-16: a chat with messages ended — kept, read-only, to
+  // report: never a live chat again, the refused message never in it)
+  step("Sam's message to Dora fails after the server closed their chat: the chat stays ended — never live again");
   await sam.eval(`openChat(realPeersById.get(${doraId})), true`);
   await sam.waitFor(`state.chatView !== "list" && state.chatPeer && state.chatPeer.id === ${doraId}`, "Dora's chat open");
   await sam.waitFor(`chats.get(realPeersById.get(${doraId})).loaded !== false`, "Dora's chat loaded", 15000);
@@ -706,11 +708,13 @@ await journey("reloadscreens: what's open on screen stays open across a reload",
   await typeText(sam, refused);
   await send(sam);
   await onServer(`close_chat ${samId} ${doraId}`);
-  await sam.waitFor(`!chats.has(realPeersById.get(${doraId}))`, "Sam's app: the chat closed");
+  const endedDora = `!chats.has(realPeersById.get(${doraId}))`;
+  await sam.waitFor(`${endedDora} && realPeersById.get(${doraId}).chatClosed`, "Sam's app: the chat closed");
   check(!(await sam.eval("window.__lateNo")), "(closed before the refusal came)");
   await sam.waitFor(`window.__lateNo`, "the refusal came", 6000);
   await new Promise((r) => setTimeout(r, 200));
-  check(!(await sam.eval(`chats.has(realPeersById.get(${doraId}))`)), "the chat not brought back");
+  check(await sam.eval(endedDora), "the chat not brought back live");
+  check(!(await sam.eval(`chats.has(realPeersById.get(${doraId})) && chats.get(realPeersById.get(${doraId})).msgs.some((m) => m.id == null)`)), "the refused message not in it");
   await sam.eval(`window.__noMs = undefined, true`);
   // a chat with her again (she writes, or Sam opens one) is a new one: no
   // longer "closed by the server" — a failure in it keeps the text again
@@ -757,8 +761,15 @@ await journey("reloadscreens: what's open on screen stays open across a reload",
     await new Promise((r) => setTimeout(r, 500));
     check(await sam.eval(`!document.getElementById("chat").classList.contains("hidden")`), "(not heard live: still open)");
     await reload(sam);
+    // (owner, 2026-12-16: a chat with messages, ended — kept, read-only, to
+    // report; one with none: gone, as before)
+    const left = await sam.eval(`[...chats.values()].map((c) => !!c.ended)`);
+    check(left.length > 0 && left.every((e) => e), "every chat left: ended, kept to report — some there", left);
+    // …its last message past ENDED_CHAT_KEEP_MS (14 days — owner, 2026-12-17): gone — none left, the list closes
+    await sam.eval(`(() => { for (const k of Object.keys(localStorage)) if (k.startsWith("hoodride_chat_")) { const v = JSON.parse(localStorage.getItem(k)); if (v && v.w) { v.m.forEach((r) => (r[1] -= ENDED_CHAT_KEEP_MS / 1000)); localStorage.setItem(k, JSON.stringify(v)); } } return true; })()`);
+    await reload(sam);
     const closed = await sam.eval(`({ hidden: document.getElementById("chat").classList.contains("hidden"), chats: chats.size })`);
-    check(closed.hidden && closed.chats === 0, "the list closed, no chats", closed);
+    check(closed.hidden && closed.chats === 0, "14 days on: the list closed, no chats", closed);
   };
   await goneAndReload();
 

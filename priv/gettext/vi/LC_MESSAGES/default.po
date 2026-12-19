@@ -13,6 +13,14 @@ msgstr "(đã rút lại yêu cầu)"
 msgid "1 bag of laundry"
 msgstr "1 túi quần áo"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "A new chat started here"
+msgstr "Cuộc trò chuyện mới bắt đầu từ đây"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "About an account they deleted"
+msgstr "Về một tài khoản họ đã xóa"
+
 #: priv/static/app.js
 msgid "Accept ride"
 msgstr "Nhận chuyến"
@@ -112,6 +120,10 @@ msgstr "Đã bị cấm rồi — lệnh cấm vẫn giữ nguyên."
 #: priv/static/app.js
 msgid "Also block {name}"
 msgstr "Chặn cả {name}"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Also dismiss their open reports about others ({count})"
+msgstr "Bỏ qua cả các báo cáo đang mở của họ về người khác ({count})"
 
 #: priv/static/index.html
 msgid "Amount (optional)"
@@ -286,6 +298,10 @@ msgid "Blocked people"
 msgstr "Người đã chặn"
 
 #: priv/static/app.js
+msgid "Blocked."
+msgstr "Đã chặn."
+
+#: priv/static/app.js
 msgid "Blocked. To undo it, tap your profile picture at the top left, then Blocked people at the bottom."
 msgstr "Đã chặn. Để hoàn tác, hãy nhấn vào ảnh hồ sơ ở góc trên bên trái, rồi chọn Người đã chặn ở dưới cùng."
 
@@ -388,6 +404,10 @@ msgstr "Bạn đã đổi chưa?"
 #: priv/static/index.html
 msgid "Chat"
 msgstr "Trò chuyện"
+
+#: priv/static/app.js
+msgid "Chat ended"
+msgstr "Cuộc trò chuyện đã kết thúc"
 
 #: priv/static/app.js, priv/static/browse.js
 msgid "Chat with {name} ended"
@@ -537,7 +557,7 @@ msgstr "Không kết nối được với máy chủ — hãy thử lại"
 msgid "Couldn't reach {brand} — check your connection and try again."
 msgstr "Không kết nối được với {brand} — hãy kiểm tra kết nối mạng và thử lại."
 
-#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't reach {brand} — try again"
 msgstr "Không kết nối được với {brand} — hãy thử lại"
 
@@ -557,7 +577,7 @@ msgstr "Không lưu được trên điện thoại này"
 msgid "Couldn't save right now — try again in a moment."
 msgstr "Hiện không thể lưu — hãy thử lại sau giây lát."
 
-#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't save that — try again"
 msgstr "Không thể lưu — hãy thử lại"
 
@@ -613,6 +633,10 @@ msgstr "Xóa tài khoản của tôi"
 #: priv/static/index.html
 msgid "Delete your account?"
 msgstr "Xóa tài khoản của bạn?"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Deleted account"
+msgstr "Tài khoản đã xóa"
 
 #: priv/static/app.js
 msgid "Demo"
@@ -920,7 +944,11 @@ msgstr "Tin nhắn có quá nhiều dấu chồng lên một chữ cái"
 msgid "Message too long — keep it under {max} characters"
 msgstr "Tin nhắn quá dài — hãy viết dưới {max} ký tự"
 
-#: priv/static/index.html
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Messages sent with it: {count}"
+msgstr "Tin nhắn gửi kèm: {count}"
+
+#: priv/static/app.js, priv/static/index.html
 msgid "Message…"
 msgstr "Nhắn tin…"
 
@@ -1052,6 +1080,10 @@ msgstr "Chưa có gì."
 msgid "Off — no approval needed"
 msgstr "Tắt — không cần phê duyệt"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
+msgid "Offensive name or photo"
+msgstr "Tên hoặc ảnh phản cảm"
+
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "One of these isn't right — check it and save again."
 msgstr "Có mục chưa đúng — hãy kiểm tra rồi lưu lại."
@@ -1094,6 +1126,10 @@ msgstr "Không tìm thấy trang — {brand}"
 #: priv/static/app.js, priv/static/index.html
 msgid "Payment I accept"
 msgstr "Cách thanh toán tôi nhận"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
+msgid "Payment problem"
+msgstr "Vấn đề thanh toán"
 
 #: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "People"
@@ -1187,7 +1223,7 @@ msgstr "Đã từ chối"
 msgid "Rejected."
 msgstr "Đã từ chối."
 
-#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js, priv/static/index.html
 msgid "Remove"
 msgstr "Xóa"
 
@@ -1232,6 +1268,14 @@ msgid "Reported by {count} person"
 msgid_plural "Reported by {count} people"
 msgstr[0] "{count} người báo cáo"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reporter can't report"
+msgstr "Người báo cáo không thể báo cáo"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reporter is banned"
+msgstr "Người báo cáo bị cấm"
+
 #: priv/static/app.js
 msgid "Reporting is turned off for your account"
 msgstr "Tài khoản của bạn đã bị tắt báo cáo"
@@ -1259,6 +1303,10 @@ msgstr "Báo cáo"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Reports dismissed"
 msgstr "Đã bỏ qua báo cáo"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Reports they sent dismissed"
+msgstr "Đã bỏ qua báo cáo họ gửi"
 
 #: priv/static/app.js
 msgid "Request cancelled"
@@ -1452,6 +1500,10 @@ msgstr "Cài đặt › Quyền riêng tư & bảo mật › Dịch vụ định
 msgid "Settings › Privacy & Security › Location Services › {app} › While Using the App, and turn on Precise Location"
 msgstr "Cài đặt › Quyền riêng tư & bảo mật › Dịch vụ định vị › {app} › Khi dùng ứng dụng, và bật Vị trí chính xác"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Show more"
+msgstr "Hiển thị thêm"
+
 #: priv/static/app.js
 msgid "Show or hide the map's credits"
 msgstr "Hiện hoặc ẩn thông tin ghi công của bản đồ"
@@ -1523,6 +1575,10 @@ msgid "Tap again to end"
 msgstr "Nhấn lần nữa để kết thúc"
 
 #: priv/static/app.js
+msgid "Tap again to remove"
+msgstr "Nhấn lần nữa để xóa"
+
+#: priv/static/app.js
 msgid "Tap to remove"
 msgstr "Nhấn để xóa"
 
@@ -1537,6 +1593,10 @@ msgstr "Điều khoản"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "That account is gone."
 msgstr "Tài khoản đó không còn nữa."
+
+#: priv/static/app.js
+msgid "That account was deleted"
+msgstr "Tài khoản đó đã bị xóa"
 
 #: priv/static/app.js
 msgid "That doesn't look like a phone number"
@@ -1770,6 +1830,10 @@ msgstr "Bạn đã có một yêu cầu đang mở"
 msgid "You already requested a ride from {name}"
 msgstr "Bạn đã gửi yêu cầu chuyến đi cho {name} rồi"
 
+#: priv/static/browse.js
+msgid "You blocked {name}"
+msgstr "Bạn đã chặn {name}"
+
 #: priv/static/index.html
 msgid "You can refresh after your ride"
 msgstr "Bạn có thể làm mới sau chuyến đi"
@@ -1777,6 +1841,10 @@ msgstr "Bạn có thể làm mới sau chuyến đi"
 #: priv/static/googlerefresh.js
 msgid "You can refresh your name and photo after your ride"
 msgstr "Bạn có thể làm mới tên và ảnh sau chuyến đi"
+
+#: priv/static/app.js
+msgid "You can report it until {date} — then it's deleted."
+msgstr "Bạn có thể báo cáo đến {date} — sau đó cuộc trò chuyện sẽ bị xóa."
 
 #: priv/static/app.js
 msgid "You drove · {when}"
@@ -1877,6 +1945,10 @@ msgstr "Trang Chính sách quyền riêng tư của riêng bạn (không bắt b
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Your own Terms of Use page (optional)"
 msgstr "Trang Điều khoản sử dụng của riêng bạn (không bắt buộc)"
+
+#: priv/static/app.js
+msgid "Your recent messages with {name} go with the report, so the admins can read them."
+msgstr "Các tin nhắn gần đây của bạn với {name} được gửi kèm báo cáo để quản trị viên có thể đọc."
 
 #: priv/static/rehydrate.js
 msgid "Your ride ended"
@@ -2155,6 +2227,10 @@ msgstr "{make} {model}"
 #: priv/static/app.js
 msgid "{max} at most"
 msgstr "Tối đa {max}"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "{name} (reporter)"
+msgstr "{name} (người báo cáo)"
 
 #: priv/static/browse.js
 msgid "{name} ended the chat"

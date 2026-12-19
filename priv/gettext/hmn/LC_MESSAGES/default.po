@@ -13,6 +13,14 @@ msgstr "(rho kev thov tawm lawm)"
 msgid "1 bag of laundry"
 msgstr "1 lub hnab khaub ncaws"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "A new chat started here"
+msgstr "Kev sib tham tshiab pib ntawm no"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "About an account they deleted"
+msgstr "Hais txog ib tus account uas lawv rho tawm lawm"
+
 #: priv/static/app.js
 msgid "Accept ride"
 msgstr "Txais kev caij tsheb"
@@ -112,6 +120,10 @@ msgstr "Twb raug txwv lawm — kev txwv tseem zoo li qub."
 #: priv/static/app.js
 msgid "Also block {name}"
 msgstr "Thaiv {name} thiab"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Also dismiss their open reports about others ({count})"
+msgstr "Tso tseg lawv cov kev ceeb toom qhib txog lwm tus thiab ({count})"
 
 #: priv/static/index.html
 msgid "Amount (optional)"
@@ -286,6 +298,10 @@ msgid "Blocked people"
 msgstr "Cov neeg raug thaiv"
 
 #: priv/static/app.js
+msgid "Blocked."
+msgstr "Thaiv lawm."
+
+#: priv/static/app.js
 msgid "Blocked. To undo it, tap your profile picture at the top left, then Blocked people at the bottom."
 msgstr "Thaiv lawm. Yog xav thim, nias koj daim duab sab saud laug, ces nias Cov neeg raug thaiv hauv qab."
 
@@ -388,6 +404,10 @@ msgstr "Koj hloov lawm puas?"
 #: priv/static/index.html
 msgid "Chat"
 msgstr "Sib tham"
+
+#: priv/static/app.js
+msgid "Chat ended"
+msgstr "Kev sib tham xaus lawm"
 
 #: priv/static/app.js, priv/static/browse.js
 msgid "Chat with {name} ended"
@@ -537,7 +557,7 @@ msgstr "Txuas tsis tau lub server — sim dua"
 msgid "Couldn't reach {brand} — check your connection and try again."
 msgstr "Txuas tsis tau {brand} — kuaj koj kev txuas thiab sim dua."
 
-#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't reach {brand} — try again"
 msgstr "Txuas tsis tau {brand} — sim dua"
 
@@ -557,7 +577,7 @@ msgstr "Khaws tsis tau rau hauv lub xov tooj no"
 msgid "Couldn't save right now — try again in a moment."
 msgstr "Tam sim no khaws tsis tau — sim dua ib pliag ntxiv."
 
-#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't save that — try again"
 msgstr "Khaws tsis tau — sim dua"
 
@@ -613,6 +633,10 @@ msgstr "Rho kuv tus account tawm"
 #: priv/static/index.html
 msgid "Delete your account?"
 msgstr "Rho koj tus account tawm?"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Deleted account"
+msgstr "Tus account uas raug rho tawm"
 
 #: priv/static/app.js
 msgid "Demo"
@@ -920,7 +944,11 @@ msgstr "Cov lus muaj cim ntau dhau rau ib tus ntawv"
 msgid "Message too long — keep it under {max} characters"
 msgstr "Cov lus ntev dhau — tsis txhob tshaj {max} tus ntawv"
 
-#: priv/static/index.html
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Messages sent with it: {count}"
+msgstr "Cov lus xa nrog: {count}"
+
+#: priv/static/app.js, priv/static/index.html
 msgid "Message…"
 msgstr "Sau lus…"
 
@@ -1052,6 +1080,10 @@ msgstr "Tseem tsis tau muaj dab tsi."
 msgid "Off — no approval needed"
 msgstr "Kaw — tsis tas yuav pom zoo"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
+msgid "Offensive name or photo"
+msgstr "Npe los sis duab tsis haum"
+
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "One of these isn't right — check it and save again."
 msgstr "Ib qho ntawm cov no tsis yog — xyuas thiab khaws dua."
@@ -1094,6 +1126,10 @@ msgstr "Nrhiav tsis tau nplooj no — {brand}"
 #: priv/static/app.js, priv/static/index.html
 msgid "Payment I accept"
 msgstr "Txoj kev them nyiaj kuv txais"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
+msgid "Payment problem"
+msgstr "Teeb meem txog kev them nyiaj"
 
 #: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "People"
@@ -1187,7 +1223,7 @@ msgstr "Tsis pom zoo lawm"
 msgid "Rejected."
 msgstr "Tsis pom zoo lawm."
 
-#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js, priv/static/index.html
 msgid "Remove"
 msgstr "Tshem"
 
@@ -1232,6 +1268,14 @@ msgid "Reported by {count} person"
 msgid_plural "Reported by {count} people"
 msgstr[0] "{count} tus neeg ceeb toom"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reporter can't report"
+msgstr "Tus ceeb toom ceeb toom tsis tau"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reporter is banned"
+msgstr "Tus ceeb toom raug txwv"
+
 #: priv/static/app.js
 msgid "Reporting is turned off for your account"
 msgstr "Koj tus account ceeb toom tsis tau lawm"
@@ -1259,6 +1303,10 @@ msgstr "Kev ceeb toom"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Reports dismissed"
 msgstr "Tso tseg cov kev ceeb toom lawm"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Reports they sent dismissed"
+msgstr "Tso tseg cov kev ceeb toom uas lawv xa lawm"
 
 #: priv/static/app.js
 msgid "Request cancelled"
@@ -1452,6 +1500,10 @@ msgstr "Settings › Privacy & Security › Location Services › {app} › Prec
 msgid "Settings › Privacy & Security › Location Services › {app} › While Using the App, and turn on Precise Location"
 msgstr "Settings › Privacy & Security › Location Services › {app} › While Using the App, thiab qhib Precise Location"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Show more"
+msgstr "Qhia ntxiv"
+
 #: priv/static/app.js
 msgid "Show or hide the map's credits"
 msgstr "Qhia lossis zais daim ntawv qhia chaw cov npe tshaj tawm"
@@ -1523,6 +1575,10 @@ msgid "Tap again to end"
 msgstr "Kov dua ib zaug kom xaus"
 
 #: priv/static/app.js
+msgid "Tap again to remove"
+msgstr "Kov dua ib zaug kom tshem"
+
+#: priv/static/app.js
 msgid "Tap to remove"
 msgstr "Nias kom rho tawm"
 
@@ -1537,6 +1593,10 @@ msgstr "Cov Cai"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "That account is gone."
 msgstr "Tus account ntawd tsis muaj lawm."
+
+#: priv/static/app.js
+msgid "That account was deleted"
+msgstr "Tus account ntawd raug rho tawm lawm"
 
 #: priv/static/app.js
 msgid "That doesn't look like a phone number"
@@ -1770,6 +1830,10 @@ msgstr "Koj twb muaj ib qho kev thov lawm"
 msgid "You already requested a ride from {name}"
 msgstr "Koj twb thov {name} caij tsheb lawm"
 
+#: priv/static/browse.js
+msgid "You blocked {name}"
+msgstr "Koj tau thaiv {name}"
+
 #: priv/static/index.html
 msgid "You can refresh after your ride"
 msgstr "Koj hloov kho tau tom qab koj caij tsheb tas"
@@ -1777,6 +1841,10 @@ msgstr "Koj hloov kho tau tom qab koj caij tsheb tas"
 #: priv/static/googlerefresh.js
 msgid "You can refresh your name and photo after your ride"
 msgstr "Koj hloov kho tau koj lub npe thiab duab tom qab koj caij tsheb tas"
+
+#: priv/static/app.js
+msgid "You can report it until {date} — then it's deleted."
+msgstr "Koj tuaj yeem ceeb toom txog nws txog {date} — ces nws yuav raug rho tawm."
 
 #: priv/static/app.js
 msgid "You drove · {when}"
@@ -1877,6 +1945,10 @@ msgstr "Koj tus kheej nplooj ntawv txoj cai tsis pub lwm tus paub (yog koj xav t
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Your own Terms of Use page (optional)"
 msgstr "Koj tus kheej nplooj ntawv cov cai siv (yog koj xav tau)"
+
+#: priv/static/app.js
+msgid "Your recent messages with {name} go with the report, so the admins can read them."
+msgstr "Koj cov lus tsis ntev los no nrog {name} yuav xa nrog daim ntawv ceeb toom, kom cov tswj nyeem tau."
 
 #: priv/static/rehydrate.js
 msgid "Your ride ended"
@@ -2155,6 +2227,10 @@ msgstr "{make} {model}"
 #: priv/static/app.js
 msgid "{max} at most"
 msgstr "Ntau tshaj {max}"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "{name} (reporter)"
+msgstr "{name} (tus ceeb toom)"
 
 #: priv/static/browse.js
 msgid "{name} ended the chat"

@@ -106,6 +106,10 @@ defmodule HoodrideWeb.AdminApprovalsTest do
     assert body =~
              ~r{<textarea name="reason"[^>]*maxlength="#{Hoodride.Limits.reject_reason_chars()}"}
 
+    # (round 25: named by whom it's about — Firefox's restored tab puts
+    # typing back by id, never on another person's form)
+    assert body =~ ~s(id="reject-reason-#{bo.id}")
+
     assert body =~ ~r{<a href="/admin/people" aria-current="page"}
   end
 

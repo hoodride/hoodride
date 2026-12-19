@@ -143,6 +143,32 @@ defmodule Hoodride.LimitsTest do
              "const MIN_DIGITS = #{Limits.phone_digits_min()};"
   end
 
+  test "a report's chat: the app's byte budget is the server's (app.js)" do
+    assert File.read!("priv/static/app.js") =~
+             "const REPORT_CHAT_BYTES = #{Limits.report_chat_bytes()};"
+  end
+
+  # (owner, 2026-12-16) a chat the other person ended stays on the phone
+  # this long so it can be reported; the server takes its messages for as long
+  test "a report's messages: the app's count is the server's (app.js)" do
+    assert File.read!("priv/static/app.js") =~
+             "const REPORT_CHAT_MESSAGES = #{Limits.report_chat_messages()};"
+
+    # (owner, 2026-12-18: the current chat's, and every ended chat's kept)
+    assert Limits.report_chat_messages() ==
+             Limits.chat_history() + Limits.ended_messages_per_person()
+  end
+
+  test "ended chats' messages kept per person: the phone's is the server's (chatstore.js)" do
+    assert File.read!("priv/static/chatstore.js") =~
+             "const ENDED_MESSAGES = #{Limits.ended_messages_per_person()};"
+  end
+
+  test "an ended chat kept: the app's time is the server's (app.js)" do
+    assert File.read!("priv/static/app.js") =~
+             "const ENDED_CHAT_KEEP_MS = #{Limits.ended_chat_keep_ms()};"
+  end
+
   test "a report's details: the app's limit is the server's (app.js, index.html)" do
     assert File.read!("priv/static/app.js") =~
              "const REPORT_DETAILS_MAX = #{Limits.report_details_chars()};"

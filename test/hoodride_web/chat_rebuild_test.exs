@@ -101,7 +101,7 @@ defmodule HoodrideWeb.ChatRebuildTest do
       # (its chat: the one it was sent in — rebuilt if a reload dropped it,
       # never another chat: test_browser/reloadscreens.mjs, chatsgone.mjs)
       assert unsay =~ "let c = chats.get(peer);"
-      assert unsay =~ "if (!c.draft) {\n        c.draft = text;"
+      assert unsay =~ "if (!c.draft && !c.ended) {\n        c.draft = text;"
 
       assert unsay =~ "if (state.chatPeer === peer) {\n          input.value = text;"
     end
@@ -147,14 +147,18 @@ defmodule HoodrideWeb.ChatRebuildTest do
       f = body("fromServer")
       assert f =~ "ts: m.ts,"
       assert f =~ "id: m.id,"
+      # (the server's mark: what waited for this phone carries it too — a
+      # report sends it; round 6)
+      assert f =~ "tag: m.tag,"
       assert body("loadChat") =~ "body.messages.map(fromServer)"
       assert h =~ "chatSkew = HoodChatList.skew(st.now, Date.now());"
 
-      assert @app =~ "receiveMsg(peer, m.text, { ts: m.ts, id: m.id });"
+      # (with the server's mark: a report carries it — Hoodride.ChatTag)
+      assert @app =~ "receiveMsg(peer, m.text, { ts: m.ts, id: m.id, tag: m.tag });"
       r = body("receiveMsg")
       assert r =~ "const id = meta ? meta.id : null;"
       assert r =~ "const at = meta ? HoodChatList.localAt(meta.ts, chatSkew) : Date.now();"
-      assert r =~ "ts: meta ? meta.ts : null, id };"
+      assert r =~ "ts: meta ? meta.ts : null, id, tag: meta ? meta.tag : undefined };"
     end
 
     test "the rebuild counts unread from the bookmark (not the old counts)" do
@@ -276,17 +280,37 @@ defmodule HoodrideWeb.ChatRebuildTest do
       assert body("confirmGot") =~ ".filter((m) => !m.mine && m.id != null)"
     end
 
-    test "a chat that ends takes its copy with it — one not loaded here too" do
+    # (owner, 2026-12-16/17) ended by your End chat (here or on another
+    # device): everything with them goes — the live copy and every ended
+    # row of theirs; ended any other way: kept, read-only, as an ended row of
+    # its own (HoodChatStore.end) — one not loaded here too; a reload brings
+    # the ended ones back (restoreEnded) and keeps any the server no longer
+    # has as ended (prune with the time) — journey chatended
+    test "a chat that ends: yours — everything with them goes; else kept as ended — one not loaded here too" do
       [closed] = Regex.run(~r/userChannel\.on\("chat_closed".*?\n  \}\);/s, @app)
-      assert closed =~ "HoodChatStore.forget(storageOrNull(), state.realUser.id, peer_id);"
+      assert closed =~ "HoodChatStore.forgetPeer(storageOrNull(), state.realUser.id, peer_id);"
+      assert closed =~ "endKeptCopy(peer_id,"
+      assert body("endKeptCopy") =~ "if (e) syncEndedRows(peerId, showEnded(e), true);"
 
       assert body("closeChatWith") =~
                "HoodChatStore.forget(storageOrNull(), state.realUser.id, peer.id);"
 
-      # …and a reload: it names every chat (its page, the rest by id) — the
-      # copies of any other go
-      assert body("pruneKept") =~ "HoodChatStore.prune(s, state.realUser.id, new Set(ids));"
-      assert body("hydrate") =~ "pruneKept(st);"
+      assert body("closeChatWith") =~ "endedRowsOf(peer.id).forEach(forgetEndedRow);"
+
+      assert body("closeChatWith") =~
+               "HoodChatStore.forgetPeer(storageOrNull(), state.realUser.id, peer.id);"
+
+      assert body("closeChatWith") =~
+               "const made = a.keep ? endHere(peer, had, a.keep, keptMsgs, isOpen) : null;"
+
+      assert body("endHere") =~
+               "HoodChatStore.end(storageOrNull(), state.realUser.id, peer.id, msgs,"
+
+      assert body("pruneKept") =~
+               "HoodChatStore.prune(s, state.realUser.id, new Set(ids), Date.now(), sinceOf);"
+
+      assert body("hydrate") =~
+               "pruneKept(st);\n  // (…and the ended ones kept here, back: owner, 2026-12-16)\n  restoreEnded();"
     end
 
     test "unread past the pages: this phone's copy past its mark, and what still waits — each once" do

@@ -2,8 +2,10 @@
 // message only until the recipient's phone has it — the history is the
 // phones'. Kept on this phone per account and per chat (HoodChatStore); a
 // reload brings only what waited, merged in, each once, then confirmed
-// ("got") — the server's copy goes only then. Gone when the chat ends (here
-// or while away), at a restart (every chat ends), at sign-out. A full
+// ("got") — the server's copy goes only then. A chat ended (here or while
+// away, a restart) is kept, read-only, marked ended, to report (owner,
+// 2026-12-16 — journey chatended) until Remove or 14 days; all of it goes
+// at sign-out. A full
 // waiting box (20 messages or 6 KB) says so, and the text stays.
 import { journey, step, check, server, serverAsk } from "./cdp.mjs";
 import { goOnline, sees, openChatWith, typeText, box, send, dropAndWait, restoreAndWait, signOut, allConfirmed } from "./app.mjs";
@@ -200,11 +202,16 @@ await journey("chatstore: the history on the phone — kept, confirmed, merged o
   await send(ann);
   await bea.waitFor(`${chatOf(annId)}.msgs.some((m) => m.text === "are you there?")`, "now it goes", 15000);
 
-  step("Ann ends the chat: Bea's copy goes with it");
+  // (owner, 2026-12-16: ended by Ann — Bea's copy kept, read-only, to
+  // report: journey chatended; her Remove takes it)
+  step("Ann ends the chat: Bea's copy kept, marked ended; her Remove takes it");
   await bea.waitFor(`(() => { const k = HoodChatStore.read(window.localStorage, state.realUser.id, ${annId}).msgs; return k.some((m) => m.text === "are you there?"); })()`, "(kept)");
   await server(`end_chat ${annId} ${beaId}`);
-  await bea.waitFor(`!chats.has(realPeersById.get(${annId}))`, "the chat ended", 10000);
-  check((await kept(bea, annId)) === null, "nothing of it kept on her phone", await kept(bea, annId));
+  await bea.waitFor(`(endedRowsOf(${annId}).length ? chats.get(endedRowsOf(${annId})[0]).ended : null)`, "the chat ended", 10000);
+  check(await bea.eval(`HoodChatStore.kept(window.localStorage, state.realUser.id, 0, 1e12).some((e) => e.peer === ${annId} && e.why === "peer") && !HoodChatStore.read(window.localStorage, state.realUser.id, ${annId}).msgs.length`), "its copy kept apart, marked ended by her — no live one");
+  await bea.eval(`(closeChatWith(realPeersById.get(${annId}), "me"), true)`);
+  check((await kept(bea, annId)) === null, "removed: nothing of it kept on her phone", await kept(bea, annId));
+  check(await bea.eval(`Object.keys(localStorage).filter((k) => k.startsWith("hoodride_chat_" + state.realUser.id + "_${annId}_")).length === 0`), "…nor its ended copy");
 
   step("a chat ends while Bea's away, and Ann writes her again — a new chat: none of the old one's history in it");
   await bea.eval(`openChat(realPeersById.get(${annId})), true`);
@@ -221,15 +228,18 @@ await journey("chatstore: the history on the phone — kept, confirmed, merged o
   check(same(await texts(bea, annId), ["new1"]), "only the new chat's message", await texts(bea, annId));
   await bea.waitFor(`(() => { const k = HoodChatStore.read(window.localStorage, state.realUser.id, ${annId}).msgs.map((m) => m.text); return k.length === 1 && k[0] === "new1"; })()`, "and only it kept");
 
-  step("a restart (every chat gone, nobody told): back, the copies go");
+  step("a restart (every chat gone, nobody told): back, kept as ended — then removed");
   check((await kept(bea, annId)) !== null, "(kept)");
   await dropAndWait(bea);
   await server(`chats_vanish`);
   await restoreAndWait(bea);
-  await bea.waitFor(`hydrated && !reloading && !chats.has(realPeersById.get(${annId}))`, "no chat with Ann", 15000);
-  check((await kept(bea, annId)) === null, "nothing of it kept", await kept(bea, annId));
+  await bea.waitFor(`hydrated && !reloading && (endedRowsOf(${annId}).length ? chats.get(endedRowsOf(${annId})[0]).ended : null)`, "Ann's chat: ended, kept", 15000);
+  check(await bea.eval(`HoodChatStore.kept(window.localStorage, state.realUser.id, 0, 1e12).some((e) => e.peer === ${annId} && e.why === "neutral")`), "its copy marked ended — how, it can't know");
+  await bea.eval(`(closeChatWith(realPeersById.get(${annId}), "me"), true)`);
+  check((await kept(bea, annId)) === null, "removed: nothing of it kept", await kept(bea, annId));
+  check(await bea.eval(`Object.keys(localStorage).filter((k) => k.startsWith("hoodride_chat_" + state.realUser.id + "_${annId}_")).length === 0`), "…nor its ended copy");
 
-  step("a chat on the list's second page, not loaded here, ends: its copy goes too");
+  step("a chat on the list's second page, not loaded here, ends: its copy kept as ended too — in the list at once");
   await server(`many_msgs ${annId} ${beaId} 1 pg`);
   await bea.waitFor(`${chatOf(annId)} && ${chatOf(annId)}.msgs.some((m) => m.text === "pg1")`, "a chat with Ann again", 15000);
   await bea.waitFor(`(() => HoodChatStore.read(window.localStorage, state.realUser.id, ${annId}).msgs.length > 0)()`, "(kept)");
@@ -251,7 +261,9 @@ await journey("chatstore: the history on the phone — kept, confirmed, merged o
   await reload(bea);
   await bea.waitFor(`!chats.has(realPeersById.get(${annId}))`, "past the first page again");
   await server(`end_chat ${annId} ${beaId}`);
-  await bea.waitFor(`(() => !HoodChatStore.read(window.localStorage, state.realUser.id, ${annId}).msgs.length)()`, "its copy gone", 10000);
+  // (owner, 2026-12-16: kept as ended — in the list at once, read-only)
+  await bea.waitFor(`HoodChatStore.kept(window.localStorage, state.realUser.id, 0, 1e12).some((e) => e.peer === ${annId} && true)`, "its copy kept, marked ended", 10000);
+  await bea.waitFor(`(endedRowsOf(${annId}).length ? chats.get(endedRowsOf(${annId})[0]).ended : null)`, "in her list at once, ended");
 
   step("signing out: every chat kept on the phone goes");
   await server(`many_msgs ${annId} ${beaId} 1 last`);

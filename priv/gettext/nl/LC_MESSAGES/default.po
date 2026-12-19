@@ -13,6 +13,14 @@ msgstr "(verzoek ingetrokken)"
 msgid "1 bag of laundry"
 msgstr "1 zak was"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "A new chat started here"
+msgstr "Hier begon een nieuwe chat"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "About an account they deleted"
+msgstr "Over een account dat diegene heeft verwijderd"
+
 #: priv/static/app.js
 msgid "Accept ride"
 msgstr "Rit accepteren"
@@ -112,6 +120,10 @@ msgstr "Al geschorst — de schorsing blijft zoals ze is."
 #: priv/static/app.js
 msgid "Also block {name}"
 msgstr "{name} ook blokkeren"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Also dismiss their open reports about others ({count})"
+msgstr "Ook de open meldingen van deze persoon over anderen negeren ({count})"
 
 #: priv/static/index.html
 msgid "Amount (optional)"
@@ -286,6 +298,10 @@ msgid "Blocked people"
 msgstr "Geblokkeerde mensen"
 
 #: priv/static/app.js
+msgid "Blocked."
+msgstr "Geblokkeerd."
+
+#: priv/static/app.js
 msgid "Blocked. To undo it, tap your profile picture at the top left, then Blocked people at the bottom."
 msgstr "Geblokkeerd. Ongedaan maken: tik linksboven op je profielfoto en dan helemaal onderaan op Geblokkeerde mensen."
 
@@ -388,6 +404,10 @@ msgstr "Gewijzigd?"
 #: priv/static/index.html
 msgid "Chat"
 msgstr "Chat"
+
+#: priv/static/app.js
+msgid "Chat ended"
+msgstr "Chat beëindigd"
 
 #: priv/static/app.js, priv/static/browse.js
 msgid "Chat with {name} ended"
@@ -537,7 +557,7 @@ msgstr "De server was niet bereikbaar. Probeer het opnieuw"
 msgid "Couldn't reach {brand} — check your connection and try again."
 msgstr "Kan {brand} niet bereiken. Controleer je verbinding en probeer het opnieuw."
 
-#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't reach {brand} — try again"
 msgstr "{brand} was niet bereikbaar. Probeer het opnieuw"
 
@@ -557,7 +577,7 @@ msgstr "Kon het niet op deze telefoon bewaren"
 msgid "Couldn't save right now — try again in a moment."
 msgstr "Opslaan lukt nu niet. Probeer het zo meteen opnieuw."
 
-#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't save that — try again"
 msgstr "Opslaan mislukt. Probeer het opnieuw"
 
@@ -613,6 +633,10 @@ msgstr "Mijn account verwijderen"
 #: priv/static/index.html
 msgid "Delete your account?"
 msgstr "Je account verwijderen?"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Deleted account"
+msgstr "Verwijderd account"
 
 #: priv/static/app.js
 msgid "Demo"
@@ -920,7 +944,11 @@ msgstr "Het bericht heeft te veel tekens gestapeld op één letter"
 msgid "Message too long — keep it under {max} characters"
 msgstr "Bericht te lang: gebruik minder dan {max} tekens"
 
-#: priv/static/index.html
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Messages sent with it: {count}"
+msgstr "Meegestuurde berichten: {count}"
+
+#: priv/static/app.js, priv/static/index.html
 msgid "Message…"
 msgstr "Bericht…"
 
@@ -1052,6 +1080,10 @@ msgstr "Nog niets."
 msgid "Off — no approval needed"
 msgstr "Uit — geen goedkeuring nodig"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
+msgid "Offensive name or photo"
+msgstr "Aanstootgevende naam of foto"
+
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "One of these isn't right — check it and save again."
 msgstr "Een van deze klopt niet — controleer het en sla opnieuw op."
@@ -1094,6 +1126,10 @@ msgstr "Pagina niet gevonden — {brand}"
 #: priv/static/app.js, priv/static/index.html
 msgid "Payment I accept"
 msgstr "Betaalmethoden die ik accepteer"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
+msgid "Payment problem"
+msgstr "Probleem met betalen"
 
 #: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "People"
@@ -1187,7 +1223,7 @@ msgstr "Afgewezen"
 msgid "Rejected."
 msgstr "Afgewezen."
 
-#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js, priv/static/index.html
 msgid "Remove"
 msgstr "Verwijderen"
 
@@ -1233,6 +1269,14 @@ msgid_plural "Reported by {count} people"
 msgstr[0] "Gemeld door {count} persoon"
 msgstr[1] "Gemeld door {count} personen"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reporter can't report"
+msgstr "Melder kan niet melden"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reporter is banned"
+msgstr "Melder is geschorst"
+
 #: priv/static/app.js
 msgid "Reporting is turned off for your account"
 msgstr "Melden staat uit voor je account"
@@ -1260,6 +1304,10 @@ msgstr "Meldingen"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Reports dismissed"
 msgstr "Meldingen genegeerd"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Reports they sent dismissed"
+msgstr "Meldingen die deze persoon stuurde genegeerd"
 
 #: priv/static/app.js
 msgid "Request cancelled"
@@ -1453,6 +1501,10 @@ msgstr "Instellingen › Privacy en beveiliging › Locatievoorzieningen › {ap
 msgid "Settings › Privacy & Security › Location Services › {app} › While Using the App, and turn on Precise Location"
 msgstr "Instellingen › Privacy en beveiliging › Locatievoorzieningen › {app} › Bij gebruik van app, en zet Exacte locatie aan"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Show more"
+msgstr "Meer tonen"
+
 #: priv/static/app.js
 msgid "Show or hide the map's credits"
 msgstr "Bronvermelding van de kaart tonen of verbergen"
@@ -1524,6 +1576,10 @@ msgid "Tap again to end"
 msgstr "Tik nog een keer om te beëindigen"
 
 #: priv/static/app.js
+msgid "Tap again to remove"
+msgstr "Tik nog een keer om te verwijderen"
+
+#: priv/static/app.js
 msgid "Tap to remove"
 msgstr "Tik om te verwijderen"
 
@@ -1538,6 +1594,10 @@ msgstr "Voorwaarden"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "That account is gone."
 msgstr "Dat account bestaat niet meer."
+
+#: priv/static/app.js
+msgid "That account was deleted"
+msgstr "Dat account is verwijderd"
 
 #: priv/static/app.js
 msgid "That doesn't look like a phone number"
@@ -1771,6 +1831,10 @@ msgstr "Je hebt al een open verzoek"
 msgid "You already requested a ride from {name}"
 msgstr "Je hebt {name} al om een rit gevraagd"
 
+#: priv/static/browse.js
+msgid "You blocked {name}"
+msgstr "Je hebt {name} geblokkeerd"
+
 #: priv/static/index.html
 msgid "You can refresh after your ride"
 msgstr "Je kunt vernieuwen na je rit"
@@ -1778,6 +1842,10 @@ msgstr "Je kunt vernieuwen na je rit"
 #: priv/static/googlerefresh.js
 msgid "You can refresh your name and photo after your ride"
 msgstr "Je kunt je naam en foto na je rit vernieuwen"
+
+#: priv/static/app.js
+msgid "You can report it until {date} — then it's deleted."
+msgstr "Je kunt hem melden tot {date} — daarna wordt hij verwijderd."
 
 #: priv/static/app.js
 msgid "You drove · {when}"
@@ -1878,6 +1946,10 @@ msgstr "Je eigen privacybeleidpagina (optioneel)"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Your own Terms of Use page (optional)"
 msgstr "Je eigen pagina met gebruiksvoorwaarden (optioneel)"
+
+#: priv/static/app.js
+msgid "Your recent messages with {name} go with the report, so the admins can read them."
+msgstr "Je recente berichten met {name} gaan mee met de melding, zodat de beheerders ze kunnen lezen."
 
 #: priv/static/rehydrate.js
 msgid "Your ride ended"
@@ -2163,6 +2235,10 @@ msgstr "{make} {model}"
 #: priv/static/app.js
 msgid "{max} at most"
 msgstr "Maximaal {max}"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "{name} (reporter)"
+msgstr "{name} (melder)"
 
 #: priv/static/browse.js
 msgid "{name} ended the chat"

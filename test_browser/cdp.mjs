@@ -391,16 +391,23 @@ function page(cdp, sessionId, name, browserContextId) {
     },
     // a phone-sized view (CSS pixels, drawn at `scale`) — for the README's
     // picture (test_browser/screenshot.mjs)
+    // (a phone's scrollbars lie over the page and take no width — a
+    // desktop's took ~15 px when a page grew past the screen, which no phone
+    // does: round 8)
     async phone(width, height, scale = 2) {
+      // (hidden first: the size's own resize already a phone's width)
+      await send("Emulation.setScrollbarsHidden", { hidden: true });
       await send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: scale, mobile: true });
     },
     // a desktop-sized window (CSS pixels) — the admin panel's layout
     // (journey `admin`); `normalView()` puts the window back
     async desktop(width, height) {
       await send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 1, mobile: false });
+      await send("Emulation.setScrollbarsHidden", { hidden: false });
     },
     async normalView() {
       await send("Emulation.clearDeviceMetricsOverride", {});
+      await send("Emulation.setScrollbarsHidden", { hidden: false });
     },
     // this page's time zone (IANA id, e.g. "America/Los_Angeles"; "" puts
     // the machine's back) — dates shown in the reader's own zone (admin
@@ -453,6 +460,12 @@ function page(cdp, sessionId, name, browserContextId) {
           for (const id of paused.splice(0)) await send("Fetch.continueRequest", { requestId: id }).catch(() => {});
           await send("Fetch.disable", {}).catch(() => {});
         },
+        // (the ones held: failed now, as a dropped connection — round 9)
+        async fail() {
+          done = true;
+          for (const id of paused.splice(0)) await send("Fetch.failRequest", { requestId: id, errorReason: "ConnectionReset" }).catch(() => {});
+          await send("Fetch.disable", {}).catch(() => {});
+        },
       };
     },
     // answer requests in the browser itself, never reaching the network:
@@ -501,9 +514,11 @@ function page(cdp, sessionId, name, browserContextId) {
       await send("Network.setBypassServiceWorker", { bypass: true });
       await send("Fetch.enable", { patterns: [{ urlPattern }] });
       cdp.on((msg) => {
-        if (msg.sessionId !== sessionId || msg.method !== "Fetch.requestPaused") return;
+        // (stopped: quiet — another rule's interception, set after it,
+        // answers its own paused requests alone: owner, 2026-12-15)
+        if (done || msg.sessionId !== sessionId || msg.method !== "Fetch.requestPaused") return;
         const id = msg.params.requestId;
-        if (!done && failed < times) {
+        if (failed < times) {
           failed++;
           send("Fetch.failRequest", { requestId: id, errorReason: "ConnectionFailed" }).catch(() => {});
         } else send("Fetch.continueRequest", { requestId: id }).catch(() => {});
@@ -862,6 +877,28 @@ function page(cdp, sessionId, name, browserContextId) {
         t += (holdMs + gapMs) / 1000;
         if (pauseMs) await new Promise((r) => setTimeout(r, pauseMs));
       }
+    },
+    // a finger down now, lifted later (`up()`): something can happen while
+    // it's held — the page changing under it (round 7)
+    // (`up()` answers whether a click came of it — none in 1.5 s: false —
+    // and how long the finger was held, so a test can prove its tap was one:
+    // round 8; `cancel()`: the press turned into a scroll, no click)
+    async fingerDown(x, y) {
+      const t = Date.now() / 1000;
+      const at = Date.now();
+      await send("Emulation.setTouchEmulationEnabled", { enabled: true, maxTouchPoints: 5 });
+      await this.eval(`(window.__fingerClick = new Promise((r) => { const done = (v) => { clearTimeout(w); removeEventListener("click", hit, true); r(v); }; const hit = () => done(true); const w = setTimeout(() => done(false), 1500); addEventListener("click", hit, true); }), true)`);
+      await send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x, y }], timestamp: t });
+      return {
+        up: async () => {
+          const heldMs = Date.now() - at;
+          await send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [], timestamp: Math.max(t + 0.08, Date.now() / 1000) });
+          return { clicked: await this.eval(`window.__fingerClick`), heldMs };
+        },
+        cancel: async () => {
+          await send("Input.dispatchTouchEvent", { type: "touchCancel", touchPoints: [], timestamp: Math.max(t + 0.08, Date.now() / 1000) });
+        },
+      };
     },
     async tapAt(x, y) {
       for (const type of ["mousePressed", "mouseReleased"])

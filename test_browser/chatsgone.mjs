@@ -21,8 +21,15 @@ await journey("chatsgone: chats that go while the list or a chat is open", async
     await new Promise((r) => setTimeout(r, 500));
     check(await sam.eval(`!document.getElementById("chat").classList.contains("hidden")`), "(not heard live: still open)");
     await reload(sam);
+    // (owner, 2026-12-16: a chat with messages, ended — kept, read-only, to
+    // report; one with none: gone, as before)
+    const left = await sam.eval(`[...chats.values()].map((c) => !!c.ended)`);
+    check(left.length > 0 && left.every((e) => e), "every chat left: ended, kept to report — some there", left);
+    // …its last message past ENDED_CHAT_KEEP_MS (14 days — owner, 2026-12-17): gone — none left, the list closes
+    await sam.eval(`(() => { for (const k of Object.keys(localStorage)) if (k.startsWith("hoodride_chat_")) { const v = JSON.parse(localStorage.getItem(k)); if (v && v.w) { v.m.forEach((r) => (r[1] -= ENDED_CHAT_KEEP_MS / 1000)); localStorage.setItem(k, JSON.stringify(v)); } } return true; })()`);
+    await reload(sam);
     const closed = await sam.eval(`({ hidden: document.getElementById("chat").classList.contains("hidden"), chats: chats.size })`);
-    check(closed.hidden && closed.chats === 0, "the list closed, no chats", closed);
+    check(closed.hidden && closed.chats === 0, "14 days on: the list closed, no chats", closed);
   };
 
   step("on a fresh start, 💬 Chat: his list; everyone is gone, heard only through a reload: the list closes");
@@ -52,9 +59,14 @@ await journey("chatsgone: chats that go while the list or a chat is open", async
   await sam.click("chat-back");
   await sam.waitFor(`state.chatView === "list"`, "the list");
   await onServer(`close_chat ${samId} ${w15}`);
-  await sam.waitFor(`!chats.has(realPeersById.get(${w15}))`, "W15's chat closed");
+  // (owner, 2026-12-16: ended with messages — kept, read-only, greyed in the
+  // list, to report; past ENDED_CHAT_KEEP_MS it goes, the list without it)
+  await sam.waitFor(`(endedRowsOf(${w15}).length ? chats.get(endedRowsOf(${w15})[0]).ended : null)`, "W15's chat ended, kept");
+  const keptW15 = await listNow();
+  check(keptW15.open && keptW15.list && keptW15.rows.length === 15 && keptW15.rows.includes("BT-W15"), "the list open: the 14 others and W15's, greyed", keptW15);
+  await sam.eval(`(chats.get(endedRowsOf(${w15})[0]).msgs.forEach((m) => (m.ts -= ENDED_CHAT_KEEP_MS / 1000)), pruneEmptyChats(), renderChat(), true)`);
   const afterW15 = await listNow();
-  check(afterW15.open && afterW15.list && afterW15.rows.length === 14 && !afterW15.rows.includes("BT-W15"), "the list open, the 14 others", afterW15);
+  check(afterW15.open && afterW15.list && afterW15.rows.length === 14 && !afterW15.rows.includes("BT-W15"), "14 days on: the list open, the 14 others", afterW15);
 
   // "not available" for a first message, after ‹ back to the list: the
   // list stays (it used to close whole), without that empty chat — and
@@ -121,13 +133,16 @@ await journey("chatsgone: chats that go while the list or a chat is open", async
   check((await sam.eval("window.__no")) === "unavailable", "not available", await sam.eval("window.__no"));
   check(!(await sam.eval(`chats.has(realPeersById.get(990010))`)), "no chat with them left");
 
-  step("every chat left closes live while the list shows: the list closes (no empty 'Chats')");
+  step("every chat left closes live while the list shows: kept, greyed; 14 days on, gone — the list closes (no empty 'Chats')");
   // (Ray's and Kim's are only on this phone — not the server's to close)
   await sam.eval(`(chats.delete(realPeersById.get(990007)), chats.delete(realPeersById.get(990008)), document.getElementById("chat-input").value = "", true)`);
   await sam.click("btn-chat");
   await sam.waitFor(`state.chatView === "list" && !document.getElementById("chat").classList.contains("hidden")`, "the list open");
   await onServer(`close_chats ${samId}`);
-  await sam.waitFor(`document.getElementById("chat").classList.contains("hidden")`, "the list closed", 10000);
+  await sam.waitFor(`chats.size > 0 && [...chats.values()].every((c) => c.ended)`, "every chat ended, kept", 10000);
+  check(await sam.eval(`!document.getElementById("chat").classList.contains("hidden") && state.chatView === "list"`), "the list stays: their rows greyed");
+  await sam.eval(`(chats.forEach((c) => c.ended && c.msgs.forEach((m) => (m.ts -= ENDED_CHAT_KEEP_MS / 1000))), openChatList(), true)`);
+  await sam.waitFor(`document.getElementById("chat").classList.contains("hidden")`, "14 days on: the list closed", 10000);
   check((await sam.eval("chats.size")) === 0, "no chats", await sam.eval("chats.size"));
 
   // the list shows two chats (‹ needs two); the other closes live while

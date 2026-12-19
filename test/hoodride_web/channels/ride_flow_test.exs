@@ -115,8 +115,19 @@ defmodule HoodrideWeb.RideFlowTest do
 
     # chat: routed through the recipient's user channel
     ref = push(rchan, "send_msg", %{"to" => driver.id, "text" => "yo, can you grab me?"})
-    assert_reply ref, :ok, %{id: _}
-    assert_push "msg", %{text: "yo, can you grab me?", from: %{name: "RiderT"}}
+    assert_reply ref, :ok, %{id: mid, ts: mts, tag: sent_tag}
+    assert_push "msg", %{text: "yo, can you grab me?", from: %{name: "RiderT"}, tag: ^sent_tag}
+
+    # (the server's mark, in the sender's answer and with the message:
+    # the message's own — Hoodride.ChatTag)
+    assert Hoodride.ChatTag.valid?(
+             sent_tag,
+             mid,
+             rider.id,
+             driver.id,
+             mts,
+             "yo, can you grab me?"
+           )
 
     # request: rider creates…
     ref = push(rchan, "request_ride", %{"to" => driver.id})
@@ -250,6 +261,9 @@ defmodule HoodrideWeb.RideFlowTest do
     # a NEW message with the same words: a new id — delivered
     r3 = send.("hi", "c-2")
     assert r3.id != r1.id
+    # (the retry's answer has the same mark — r1 whole above; the new one
+    # its own: same words, another message)
+    assert is_binary(r1.tag) and r3.tag != r1.tag
     assert_push "msg", %{text: "hi"}
     # (the history holds two, not three)
     key = Hoodride.Chat.pair_key(rider.id, driver.id)

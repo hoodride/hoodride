@@ -2,11 +2,12 @@
 // or someone blocks you, does your chat with them disappear? … is it well
 // tested?"). block.mjs checks the chat is gone for both and the blocked one
 // told plainly; here, what that left unproven — on the BLOCKED one's side:
-//   - the chat OPEN on their screen at that moment: it closes, nothing left
-//     to type into, the neutral line;
-//   - their chats LIST: the blocked chat gone from it, the others kept;
-//   - away (no connection) when it happened: gone when they're back, with
-//     the neutral line — never an empty chat reopened;
+//   - the chat OPEN on their screen at that moment: it stays, read-only
+//     (owner, 2026-12-16: kept to report), nothing to type into, the
+//     neutral line;
+//   - their chats LIST: the blocked chat greyed, the others live;
+//   - away (no connection) when it happened: kept, ended, when they're
+//     back — never an empty chat reopened;
 //   - unblocked: a new chat starts empty — nothing of the old one.
 import { journey, step, check } from "./cdp.mjs";
 import { goOnline, sees, openChatWith, typeText, send, textsFrom, dropAndWait, restoreAndWait, chatOpenWith } from "./app.mjs";
@@ -39,21 +40,26 @@ await journey("blockchat: a block, on the blocked one's side — an open chat, t
   }
   await bob.waitFor(`[${annId}, ${catId}, ${deeId}].every((id) => chats.has(realPeersById.get(id)))`, "Bob has all three chats", 15000);
 
-  step("Bob has Ann's chat OPEN; Ann blocks him: it closes — nothing left to type into — with 'Chat with BT-BcAnn ended'");
+  // (owner, 2026-12-16: a chat ended for him is KEPT, read-only, to report
+  // — journey chatended. What's unproven there, here: the blocked one's side)
+  step("Bob has Ann's chat OPEN; Ann blocks him: it stays — read-only, nothing to type into — 'Chat with BT-BcAnn ended'");
   await bob.eval(`openChat(realPeersById.get(${annId})), true`);
   await bob.waitFor(`!document.getElementById("chat").classList.contains("hidden") && state.chatPeer && state.chatPeer.id === ${annId}`, "Ann's chat open on Bob's screen");
   check((await push(ann, "block", bobId)) === "ok", "Ann blocked Bob");
-  await bob.waitFor(`!chats.has(realPeersById.get(${annId}))`, "Bob: the chat gone", 10000);
-  check((await chatOpenWith(bob)) !== annId, "Ann's chat not open", await chatOpenWith(bob));
-  await bob.waitFor(`document.getElementById("banner").textContent === "Chat with BT-BcAnn ended"`, "Bob: the neutral line");
-  // nothing of it to type into: the composer isn't Ann's
-  check(!(await bob.eval(`!document.getElementById("chat").classList.contains("hidden") && state.chatPeer && state.chatPeer.id === ${annId}`)), "no composer for Ann");
+  await bob.waitFor(`(endedRowsOf(${annId}).length ? chats.get(endedRowsOf(${annId})[0]).ended : null)`, "Bob: the chat ended, kept", 10000);
+  check((await bob.eval(`chats.get(endedRowsOf(${annId})[0]).ended.why`)) === "neutral", "the neutral close: never 'blocked'");
+  check((await chatOpenWith(bob)) === annId, "still on his screen", await chatOpenWith(bob));
+  check(JSON.stringify(await bob.eval(`[...document.querySelectorAll(".chat-ended-note p")].map((p) => p.textContent)`)).includes("Chat with BT-BcAnn ended"), "its last line: the neutral close");
+  check(await bob.eval(`document.getElementById("chat-input").disabled`), "nothing to type into");
+  check((await bob.eval(`chats.get(endedRowsOf(${annId})[0]).msgs.map((m) => m.text)`)).includes("hi Bob, it's Ann"), "its messages kept");
 
-  step("Bob's chats list: Cat's and Dee's chats there, Ann's not");
-  await bob.eval(`openChatList(), true`);
+  step("Bob's chats list: Cat's and Dee's chats there, Ann's greyed — ended");
+  await bob.eval(`(state.chatView = "list", renderChat(), true)`);
   await bob.waitFor(`state.chatView === "list" && document.querySelectorAll("#chat-messages .chat-item").length > 0`, "the list drawn");
   const names = await listed(bob);
-  check(names.includes("BT-BcCat") && names.includes("BT-BcDee") && !names.includes("BT-BcAnn"), "Cat and Dee listed, Ann not", names);
+  check(names.includes("BT-BcCat") && names.includes("BT-BcDee") && names.includes("BT-BcAnn"), "all three listed", names);
+  const annRow = await bob.eval(`[...document.querySelectorAll("#chat-messages .chat-item")].find((r) => r.innerText.includes("BT-BcAnn")).classList.contains("chat-item-ended")`);
+  check(annRow, "Ann's row greyed: ended");
   await bob.eval(`closeChat(), true`);
 
   step("Bob away (no connection) with Cat's chat open; Cat blocks him meanwhile");
@@ -62,19 +68,23 @@ await journey("blockchat: a block, on the blocked one's side — an open chat, t
   await dropAndWait(bob);
   check((await push(cat, "block", bobId)) === "ok", "Cat blocked Bob");
 
-  step("…back: Cat's chat closed with 'Chat with BT-BcCat ended' — never reopened empty; only Dee's left (one chat: the list opens it)");
+  step("…back: Cat's chat kept, ended — its messages, never reopened empty, nothing to type into; Dee's live");
   await restoreAndWait(bob);
-  await bob.waitFor(`!chats.has(realPeersById.get(${catId}))`, "Bob: Cat's chat gone", 10000);
-  check((await chatOpenWith(bob)) !== catId, "Cat's chat not open", await chatOpenWith(bob));
-  await bob.waitFor(`document.getElementById("banner").textContent === "Chat with BT-BcCat ended"`, "Bob: the neutral line");
-  check(await bob.eval(`chats.size === 1 && chats.has(realPeersById.get(${deeId}))`), "only Dee's chat left", await bob.eval(`[...chats.keys()].map((p) => p.name)`));
-  await bob.eval(`openChatList(), true`);
-  await bob.waitFor(`!document.getElementById("chat").classList.contains("hidden") && state.chatPeer && state.chatPeer.id === ${deeId}`, "the list opens the one left: Dee's");
+  await bob.waitFor(`(endedRowsOf(${catId}).length ? chats.get(endedRowsOf(${catId})[0]).ended : null)`, "Bob: Cat's chat ended, kept", 10000);
+  check((await bob.eval(`chats.get(endedRowsOf(${catId})[0]).msgs.map((m) => m.text)`)).includes("hi Bob, it's Cat"), "its messages kept — never an empty chat");
+  check(await bob.eval(`!chats.get(realPeersById.get(${deeId})).ended`), "Dee's chat: live");
   await bob.eval(`closeChat(), true`);
 
+  // (an ended chat of hers: kept until she removes it — Remove, then a new
+  // chat with him starts empty)
   step("Ann unblocks Bob: a new chat starts EMPTY on both sides — nothing of the old one");
   check((await push(ann, "unblock", bobId)) === "ok", "Ann unblocked Bob");
   await sees(ann, bobId, "(his car, back)");
+  await ann.waitFor(`(endedRowsOf(${bobId}).length ? chats.get(endedRowsOf(${bobId})[0]).ended : null)`, "Ann's: the ended chat, kept");
+  await ann.eval(`openChat(endedRowsOf(${bobId})[0]), true`);
+  await ann.click("chat-end");
+  await ann.click("chat-end");
+  await ann.waitFor(`!endedRowsOf(${bobId}).length && !chats.has(realPeersById.get(${bobId}))`, "Ann removed it");
   await openChatWith(ann, bobId);
   check((await ann.eval(`chats.get(state.chatPeer).msgs.length`)) === 0, "Ann's new chat with Bob: empty", await ann.eval(`chats.get(state.chatPeer).msgs.map((m) => m.text)`));
   await typeText(ann, "hello again");

@@ -74,7 +74,9 @@ await journey("endchat: tap twice to end — gone for both, the other told; 10 c
   await rita.click("chat-end");
   await rita.click("chat-end");
   await rita.waitFor(`!${hasChatWith(danId)}`, "gone for Rita");
-  await dan.waitFor(`!${hasChatWith(ritaId)}`, "gone for Dan");
+  // (owner, 2026-12-16: the one who didn't end it keeps it, read-only, to
+  // report — journey chatended)
+  await dan.waitFor(`(endedRowsOf(${ritaId}).length ? chats.get(endedRowsOf(${ritaId})[0]).ended : null) && chats.get(endedRowsOf(${ritaId})[0]).ended.why === "peer"`, "Dan's: kept, ended by her");
   await bannerIs(dan, "BT-Rita ended the chat");
   check(!(await rita.eval(`document.getElementById("banner").textContent.includes("ended")`)), "Rita isn't told she ended it");
 
@@ -84,7 +86,8 @@ await journey("endchat: tap twice to end — gone for both, the other told; 10 c
   await typeText(rita, "hi again");
   await send(rita);
   await bannerIs(rita, "You've started too many chats — end one of them first");
-  check(!(await dan.eval(hasChatWith(ritaId))), "nothing reached Dan");
+  // (his ended copy, kept to report — never a new live one)
+  check(await dan.eval(`!${hasChatWith(ritaId)}`), "nothing reached Dan");
 
   step("in a ride together: no End chat with your ride partner");
   await rita.eval(`closeChat(), true`);

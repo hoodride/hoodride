@@ -32,9 +32,10 @@ defmodule HoodrideWeb.LightReloadSourceTest do
     assert @app =~ "(open ? `&open_peer=${encodeURIComponent(open)}` : \"\")"
 
     # inside the reload's fetch (asked again on each try), and only for a chat
-    # on screen — not the list
+    # on screen — not the list, nor an ended chat's row (no chat the server
+    # has: owner, 2026-12-17)
     assert body("softReload") =~
-             ~s[const onScreen = !$("chat").classList.contains("hidden") && state.chatView === "msgs" && state.chatPeer;]
+             ~s[const onScreen = !$("chat").classList.contains("hidden") && state.chatView === "msgs" && !isEndedRow(state.chatPeer) && state.chatPeer;]
 
     assert body("softReload") =~
              "(onScreen ? `&open_peer=${encodeURIComponent(onScreen.id)}` : \"\")"

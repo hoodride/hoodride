@@ -1289,6 +1289,9 @@ body.picking #chat { visibility: hidden !important; }
 /* the list's last row while older chats are still to come (owner, 2026-11-14) */
 .chat-more { padding: 14px 10px; text-align: center; font-size: 13px; cursor: pointer; }
 .avatar-mini { width: 40px; height: 40px; border-width: 2px; flex-shrink: 0; }
+/* a Report / Block sheet's title with the person's avatar beside it (owner, 2026-12-18) */
+.sheet-who { display: flex; align-items: center; gap: 10px; }
+.sheet-who h2 { min-width: 0; }
 .chat-item-info { display: flex; flex-direction: column; flex: 1; min-width: 0; }
 .chat-item-info .muted { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 /* each takes its own direction (dir="auto": Arabic reads right to left) but
@@ -1301,6 +1304,16 @@ body.picking #chat { visibility: hidden !important; }
 /* typed, not sent: "Draft" before the text, in the accent (WhatsApp marks
    it in its own color) */
 .chat-draft { color: var(--accent); font-weight: 600; }
+/* a chat ended, kept to report (app.js endHere — owner, 2026-12-16): how
+   it ended in the list, greyed and slanted; in the chat, its last lines
+   centered, the box greyed */
+.chat-item-ended .chat-item-info .muted { font-style: italic; opacity: 0.75; }
+.chat-ended-note { text-align: center; margin: 14px 8px 6px; font-size: 0.9em; }
+.chat-ended-note p { margin: 2px 0; overflow-wrap: break-word; overflow-wrap: anywhere; }
+.chat-form-ended { opacity: 0.55; }
+/* (iOS Safari fades a disabled input itself — 0.4 — under ours: "Chat ended"
+   was all but invisible. Faded once, by the form: round 11, WebKit html.css) */
+.chat-form input:disabled { opacity: 1; }
 /* read rows: the name in normal weight — so unread ones stand out */
 .chat-item-info strong { font-weight: 500; }
 /* unread: name and last message bold and bright, like chat apps */

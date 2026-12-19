@@ -5,6 +5,9 @@
 // then shows the name, the color, the logo and the tab icon; the home
 // screen's manifest names it. Back to the app's own after.
 import { journey, step, check, server, serverAsk, BASE } from "./cdp.mjs";
+// (a page landed: loaded, or put in place after a save — admin.js
+// counts those on <html data-swaps>: owner, 2026-12-15)
+const LANDED = `(performance.timeOrigin + ":" + document.documentElement.getAttribute("data-swaps"))`;
 
 const text = (p) => p.eval(`document.body.innerText`);
 
@@ -18,9 +21,9 @@ async function becomeAdmin(p, name) {
 }
 
 async function submitAndWait(p, js, what) {
-  const before = await p.eval(`performance.timeOrigin`);
+  const before = await p.eval(LANDED);
   await p.eval(`(${js}, true)`);
-  await p.waitFor(`performance.timeOrigin !== ${before} && document.readyState !== "loading"`, what, 15000);
+  await p.waitFor(`${LANDED} !== ${JSON.stringify(before)} && document.readyState !== "loading"`, what, 15000);
 }
 
 await journey("adminlook: name, color (a dark one refused), logo — a visitor's page shows them", async (browser) => {
@@ -219,13 +222,14 @@ await journey("adminlook: name, color (a dark one refused), logo — a visitor's
       const input = document.getElementById(${JSON.stringify(input)}); input.files = dt.files; input.dispatchEvent(new Event("change"));
       return b.size;
     })()`);
-  const photoAt = await ann.eval(`performance.timeOrigin`);
+  const photoAt = await ann.eval(LANDED);
   // (round 51: as the page goes after the save, what it marked itself —
   // kept in the tab's sessionStorage, read on the next page)
-  await ann.eval(`(addEventListener("pagehide", () => sessionStorage.setItem("__lookLeaving", document.getElementById("logo-box").dataset.leaving || "")), true)`);
+  // (owner, 2026-12-15) …the page then put in place, not loaded again
+  await ann.eval(`(window.__lookStay = 1, true)`);
   const photoBytes = await noisy("logo-file", 800, 800);
-  await ann.waitFor(`performance.timeOrigin !== ${photoAt} && document.body.innerText.includes("Saved.")`, "the photo logo saved", 20000);
-  check((await ann.eval(`sessionStorage.getItem("__lookLeaving")`)) === "1", "after the save, leaving for the next page: marked by the page itself");
+  await ann.waitFor(`${LANDED} !== ${JSON.stringify(photoAt)} && document.body.innerText.includes("Saved.")`, "the photo logo saved", 20000);
+  check((await ann.eval(`window.__lookStay`)) === 1, "after the save: the page in place, not loaded again");
   // (round 51) on its way to that page, the trip stopped (the browser's
   // Stop): the pickers stayed off, the controls dead. The Navigation API's
   // navigateerror (MDN): on again. (Its event stood in for)
@@ -248,9 +252,9 @@ await journey("adminlook: name, color (a dark one refused), logo — a visitor's
     return { src, bytes: src ? (await (await fetch(src)).blob()).size : 0 };
   })()`);
   check(bigIcon.src && bigIcon.src.includes("/brand/icon-512.png?v=") && bigIcon.bytes > 64000, "kept: its 512 px size alone over 64 KB", { photoBytes, bigIcon });
-  const previewAt = await ann.eval(`performance.timeOrigin`);
+  const previewAt = await ann.eval(LANDED);
   await noisy("preview-file", 1200, 630);
-  await ann.waitFor(`performance.timeOrigin !== ${previewAt} && document.body.innerText.includes("Saved.")`, "the photo preview saved", 20000);
+  await ann.waitFor(`${LANDED} !== ${JSON.stringify(previewAt)} && document.body.innerText.includes("Saved.")`, "the photo preview saved", 20000);
   const bigPreview = await ann.eval(`(async () => {
     const src = document.getElementById("preview-current").getAttribute("src");
     return { src, bytes: (await (await fetch(src)).blob()).size };
@@ -260,7 +264,7 @@ await journey("adminlook: name, color (a dark one refused), logo — a visitor's
   // (round 40: a wide one, see-through around it — the 180 px size is the
   // iPhone's home-screen icon, and iOS shows see-through as black)
   step("a logo from her computer (wide, see-through around it): drawn at each size here, sent, kept");
-  const before = await ann.eval(`performance.timeOrigin`);
+  const before = await ann.eval(LANDED);
   await ann.eval(`(async () => {
     const c = document.createElement("canvas"); c.width = 300; c.height = 150;
     const x = c.getContext("2d"); x.fillStyle = "#66bb6a"; x.fillRect(0, 0, 300, 150); x.fillStyle = "#fff"; x.fillRect(100, 25, 100, 100);
@@ -269,7 +273,7 @@ await journey("adminlook: name, color (a dark one refused), logo — a visitor's
     const input = document.getElementById("logo-file"); input.files = dt.files; input.dispatchEvent(new Event("change"));
     return true;
   })()`);
-  await ann.waitFor(`performance.timeOrigin !== ${before} && document.body.innerText.includes("Saved.")`, "logo saved", 15000);
+  await ann.waitFor(`${LANDED} !== ${JSON.stringify(before)} && document.body.innerText.includes("Saved.")`, "logo saved", 15000);
   // the home-screen icon (180 px, the page's apple-touch-icon): no see-through
   // — on white; the tab's icon (32 px) keeps its see-through bars
   const corners = await ann.eval(`(async () => {
@@ -293,7 +297,7 @@ await journey("adminlook: name, color (a dark one refused), logo — a visitor's
   // JPEG by this browser, and the server's own size check passes it (only
   // hand-made JPEGs were checked before)
   step("a link preview picture from her computer (3000 × 1000): cut to 1200 × 630 here, sent, kept");
-  const beforePreview = await ann.eval(`performance.timeOrigin`);
+  const beforePreview = await ann.eval(LANDED);
   await ann.eval(`(async () => {
     const c = document.createElement("canvas"); c.width = 3000; c.height = 1000;
     const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, 3000, 1000); x.fillStyle = "#0a0"; x.fillRect(1400, 400, 200, 200);
@@ -302,7 +306,7 @@ await journey("adminlook: name, color (a dark one refused), logo — a visitor's
     const input = document.getElementById("preview-file"); input.files = dt.files; input.dispatchEvent(new Event("change"));
     return true;
   })()`);
-  await ann.waitFor(`performance.timeOrigin !== ${beforePreview} && document.body.innerText.includes("Saved.")`, "preview picture saved", 15000);
+  await ann.waitFor(`${LANDED} !== ${JSON.stringify(beforePreview)} && document.body.innerText.includes("Saved.")`, "preview picture saved", 15000);
   await ann.waitFor(`(() => { const i = document.getElementById("preview-current"); return !!i && i.complete && i.naturalWidth > 0; })()`, "the preview picture shown");
   const kept = await ann.eval(`(async () => {
     const i = document.getElementById("preview-current");
@@ -445,7 +449,8 @@ await journey("adminlook: name, color (a dark one refused), logo — a visitor's
   // old "Saved." no longer shown over the failure
   step("'Saved.' shown, then a picture that fails: 'Saved.' gone, the failure said");
   await ann.goto(`${BASE}/admin?saved=look`);
-  await ann.waitFor(`!!document.querySelector(".admin-ok") && !!document.getElementById("logo-file")`, "the Look card, 'Saved.' shown");
+  // ("Saved." said in its corner now — owner, 2026-12-15)
+  await ann.waitFor(`(document.querySelector(".admin-toast") || {}).textContent === "Saved." && !!document.getElementById("logo-file")`, "'Saved.' shown");
   await ann.eval(`(async () => {
     window.__f35 = fetch;
     fetch = async () => new Response('{"error":"busy"}', { status: 503 });
@@ -454,10 +459,13 @@ await journey("adminlook: name, color (a dark one refused), logo — a visitor's
     const b = await new Promise((ok) => c.toBlob(ok, "image/png"));
     const dt = new DataTransfer(); dt.items.add(new File([b], "logo.png", { type: "image/png" }));
     const input = document.getElementById("logo-file"); input.files = dt.files; input.dispatchEvent(new Event("change"));
+    // (at once, on the pick — never left to its own fading: review round 3)
+    window.__hushed = !document.querySelector(".admin-toast");
     return true;
   })()`);
   await ann.waitFor(`!document.getElementById("logo-error").hidden`, "the failure said");
-  check(await ann.eval(`document.querySelector(".admin-ok").hidden`), "the old 'Saved.' gone");
+  check((await ann.eval(`window.__hushed`)) === true, "the old 'Saved.' put away on the pick");
+  check(await ann.eval(`!document.querySelector(".admin-toast") && !document.querySelector("main .admin-ok:not([hidden])")`), "the old 'Saved.' gone");
   await ann.eval(`(fetch = window.__f35, true)`);
 
   // (round 35) a browser that can't draw pictures (no createImageBitmap —

@@ -13,6 +13,14 @@ msgstr "(ถอนคำขอแล้ว)"
 msgid "1 bag of laundry"
 msgstr "ผ้า 1 ถุง"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "A new chat started here"
+msgstr "แชทใหม่เริ่มต้นที่นี่"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "About an account they deleted"
+msgstr "เกี่ยวกับบัญชีที่เขาลบไปแล้ว"
+
 #: priv/static/app.js
 msgid "Accept ride"
 msgstr "รับงาน"
@@ -112,6 +120,10 @@ msgstr "ถูกแบนอยู่แล้ว — การแบนยั�
 #: priv/static/app.js
 msgid "Also block {name}"
 msgstr "บล็อก {name} ด้วย"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Also dismiss their open reports about others ({count})"
+msgstr "ไม่สนใจรายงานที่ยังเปิดอยู่ของเขาเกี่ยวกับคนอื่นด้วย ({count})"
 
 #: priv/static/index.html
 msgid "Amount (optional)"
@@ -286,6 +298,10 @@ msgid "Blocked people"
 msgstr "คนที่บล็อก"
 
 #: priv/static/app.js
+msgid "Blocked."
+msgstr "บล็อกแล้ว"
+
+#: priv/static/app.js
 msgid "Blocked. To undo it, tap your profile picture at the top left, then Blocked people at the bottom."
 msgstr "บล็อกแล้ว หากต้องการยกเลิก ให้แตะรูปโปรไฟล์ที่มุมซ้ายบน แล้วแตะ คนที่บล็อก ที่ด้านล่าง"
 
@@ -388,6 +404,10 @@ msgstr "เปลี่ยนแล้วใช่ไหม"
 #: priv/static/index.html
 msgid "Chat"
 msgstr "แชท"
+
+#: priv/static/app.js
+msgid "Chat ended"
+msgstr "แชทสิ้นสุดแล้ว"
 
 #: priv/static/app.js, priv/static/browse.js
 msgid "Chat with {name} ended"
@@ -537,7 +557,7 @@ msgstr "เชื่อมต่อเซิร์ฟเวอร์ไม่ไ
 msgid "Couldn't reach {brand} — check your connection and try again."
 msgstr "เชื่อมต่อ {brand} ไม่ได้ โปรดตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง"
 
-#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't reach {brand} — try again"
 msgstr "เชื่อมต่อ {brand} ไม่ได้ โปรดลองอีกครั้ง"
 
@@ -557,7 +577,7 @@ msgstr "บันทึกในโทรศัพท์เครื่องน
 msgid "Couldn't save right now — try again in a moment."
 msgstr "บันทึกไม่ได้ในขณะนี้ โปรดลองอีกครั้งในอีกสักครู่"
 
-#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't save that — try again"
 msgstr "บันทึกไม่ได้ โปรดลองอีกครั้ง"
 
@@ -613,6 +633,10 @@ msgstr "ลบบัญชีของฉัน"
 #: priv/static/index.html
 msgid "Delete your account?"
 msgstr "ลบบัญชีของคุณใช่ไหม"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Deleted account"
+msgstr "บัญชีที่ถูกลบ"
 
 #: priv/static/app.js
 msgid "Demo"
@@ -920,7 +944,11 @@ msgstr "ข้อความมีเครื่องหมายซ้อน
 msgid "Message too long — keep it under {max} characters"
 msgstr "ข้อความยาวเกินไป โปรดพิมพ์ไม่เกิน {max} ตัวอักษร"
 
-#: priv/static/index.html
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Messages sent with it: {count}"
+msgstr "ข้อความที่ส่งไปด้วย: {count}"
+
+#: priv/static/app.js, priv/static/index.html
 msgid "Message…"
 msgstr "ข้อความ…"
 
@@ -1052,6 +1080,10 @@ msgstr "ยังไม่มี"
 msgid "Off — no approval needed"
 msgstr "ปิด — ไม่ต้องอนุมัติ"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
+msgid "Offensive name or photo"
+msgstr "ชื่อหรือรูปภาพที่ไม่เหมาะสม"
+
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "One of these isn't right — check it and save again."
 msgstr "มีบางช่องไม่ถูกต้อง — ตรวจสอบแล้วบันทึกอีกครั้ง"
@@ -1094,6 +1126,10 @@ msgstr "ไม่พบหน้านี้ — {brand}"
 #: priv/static/app.js, priv/static/index.html
 msgid "Payment I accept"
 msgstr "การชำระเงินที่ฉันรับ"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
+msgid "Payment problem"
+msgstr "ปัญหาการชำระเงิน"
 
 #: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "People"
@@ -1187,7 +1223,7 @@ msgstr "ปฏิเสธแล้ว"
 msgid "Rejected."
 msgstr "ปฏิเสธแล้ว"
 
-#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js, priv/static/index.html
 msgid "Remove"
 msgstr "ลบ"
 
@@ -1232,6 +1268,14 @@ msgid "Reported by {count} person"
 msgid_plural "Reported by {count} people"
 msgstr[0] "รายงานโดย {count} คน"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reporter can't report"
+msgstr "ผู้รายงานรายงานไม่ได้"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reporter is banned"
+msgstr "ผู้รายงานถูกแบน"
+
 #: priv/static/app.js
 msgid "Reporting is turned off for your account"
 msgstr "การรายงานถูกปิดสำหรับบัญชีของคุณ"
@@ -1259,6 +1303,10 @@ msgstr "รายงาน"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Reports dismissed"
 msgstr "ไม่สนใจรายงานแล้ว"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Reports they sent dismissed"
+msgstr "ไม่สนใจรายงานที่เขาส่งแล้ว"
 
 #: priv/static/app.js
 msgid "Request cancelled"
@@ -1452,6 +1500,10 @@ msgstr "การตั้งค่า › ความเป็นส่วน�
 msgid "Settings › Privacy & Security › Location Services › {app} › While Using the App, and turn on Precise Location"
 msgstr "การตั้งค่า › ความเป็นส่วนตัวและความปลอดภัย › บริการหาตำแหน่งที่ตั้ง › {app} › ในระหว่างใช้แอป แล้วเปิด ตำแหน่งที่ตั้งจริง"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Show more"
+msgstr "แสดงเพิ่มเติม"
+
 #: priv/static/app.js
 msgid "Show or hide the map's credits"
 msgstr "แสดงหรือซ่อนเครดิตของแผนที่"
@@ -1523,6 +1575,10 @@ msgid "Tap again to end"
 msgstr "แตะอีกครั้งเพื่อจบ"
 
 #: priv/static/app.js
+msgid "Tap again to remove"
+msgstr "แตะอีกครั้งเพื่อลบ"
+
+#: priv/static/app.js
 msgid "Tap to remove"
 msgstr "แตะเพื่อนำออก"
 
@@ -1537,6 +1593,10 @@ msgstr "ข้อกำหนด"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "That account is gone."
 msgstr "บัญชีนั้นไม่มีแล้ว"
+
+#: priv/static/app.js
+msgid "That account was deleted"
+msgstr "บัญชีนั้นถูกลบแล้ว"
 
 #: priv/static/app.js
 msgid "That doesn't look like a phone number"
@@ -1770,6 +1830,10 @@ msgstr "คุณมีคำขอที่ยังเปิดอยู่แ
 msgid "You already requested a ride from {name}"
 msgstr "คุณขอติดรถ {name} ไปแล้ว"
 
+#: priv/static/browse.js
+msgid "You blocked {name}"
+msgstr "คุณบล็อก {name} แล้ว"
+
 #: priv/static/index.html
 msgid "You can refresh after your ride"
 msgstr "คุณรีเฟรชได้หลังจบการเดินทาง"
@@ -1777,6 +1841,10 @@ msgstr "คุณรีเฟรชได้หลังจบการเดิ
 #: priv/static/googlerefresh.js
 msgid "You can refresh your name and photo after your ride"
 msgstr "คุณรีเฟรชชื่อและรูปภาพได้หลังจบการเดินทาง"
+
+#: priv/static/app.js
+msgid "You can report it until {date} — then it's deleted."
+msgstr "คุณรายงานได้ถึง {date} — หลังจากนั้นจะถูกลบ"
 
 #: priv/static/app.js
 msgid "You drove · {when}"
@@ -1877,6 +1945,10 @@ msgstr "หน้านโยบายความเป็นส่วนตั
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Your own Terms of Use page (optional)"
 msgstr "หน้าข้อกำหนดการใช้งานของคุณเอง (ไม่บังคับ)"
+
+#: priv/static/app.js
+msgid "Your recent messages with {name} go with the report, so the admins can read them."
+msgstr "ข้อความล่าสุดของคุณกับ {name} จะส่งไปพร้อมรายงาน เพื่อให้ผู้ดูแลระบบอ่านได้"
 
 #: priv/static/rehydrate.js
 msgid "Your ride ended"
@@ -2155,6 +2227,10 @@ msgstr "{make} {model}"
 #: priv/static/app.js
 msgid "{max} at most"
 msgstr "ไม่เกิน {max}"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "{name} (reporter)"
+msgstr "{name} (ผู้รายงาน)"
 
 #: priv/static/browse.js
 msgid "{name} ended the chat"

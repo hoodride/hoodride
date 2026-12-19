@@ -188,10 +188,13 @@ await journey("lightreload: the chat list on reload, a chat's messages when it's
   await sam.eval(`openChat(realPeersById.get(${boId})), true`);
   await sam.waitFor(`window.__held.length === 1`, "Bo's load asked (held)");
   await server(`close_chat ${samId} ${boId}`);
-  await sam.waitFor(`!chats.has(realPeersById.get(${boId}))`, "Bo's chat gone");
+  // (with messages kept on his phone: kept, read-only, to report — owner,
+  // 2026-12-16; journey chatended. Never live again)
+  const notLive = `!chats.has(realPeersById.get(${boId}))`;
+  await sam.waitFor(notLive, "Bo's chat closed — gone, or kept ended");
   await sam.eval(`window.__hold = false, window.__release(), true`);
   await new Promise((r) => setTimeout(r, 1500));
-  check(!(await sam.eval(`chats.has(realPeersById.get(${boId}))`)), "not brought back");
+  check(await sam.eval(notLive), "not brought back live by the late answer");
   await ann.close();
   await bo.close();
 });

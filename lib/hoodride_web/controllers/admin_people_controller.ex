@@ -17,8 +17,10 @@ defmodule HoodrideWeb.AdminPeopleController do
     only: [
       send_admin: 4,
       warn: 1,
+      failed: 1,
       ok: 1,
       avatar: 2,
+      avatar_mini: 2,
       date: 1,
       fill: 2,
       csrf: 0,
@@ -42,11 +44,23 @@ defmodule HoodrideWeb.AdminPeopleController do
   def people(conn, params) do
     lang = HoodrideWeb.Lang.pick(conn)
     q = text(params["q"])
-    send_admin(conn, lang, "/admin/people", people_page(lang, q, params))
+    send_admin(conn, lang, "/admin/people", people_page(lang, q, batch_ask(conn, params)))
+  catch
+    {:restart, to} -> redirect(conn, to: to)
   end
 
+  # admin.js's own ask for the next batch (x-hood-batch) — or the page
+  # itself, a new tab's Show more opened later: nothing after its place,
+  # the list's start (round 31: an empty card)
+  defp batch_ask(conn, params),
+    do: Map.put(params, "_batch", get_req_header(conn, "x-hood-batch") == ["1"])
+
   # POST /admin/people/ban — user_id, reason, q (the search, to go back to)
-  def ban(conn, params) do
+  # (round 19: its look-up of who the id is now reads the database — a busy
+  # one "try again", never a crash page)
+  def ban(conn, params), do: guarded(conn, back_to(params), fn -> do_ban(conn, params) end)
+
+  defp do_ban(conn, params) do
     back = back_to(params)
 
     with id when is_integer(id) <- int(params["user_id"]),
@@ -54,14 +68,33 @@ defmodule HoodrideWeb.AdminPeopleController do
          # (round 66: the in-ride warning is drawn with the page — a ride
          # started since isn't ended from a form that never warned; back to
          # the page, now warning. A page from before has no "ride": as then)
-         :ok <- if(params["ride"] == "0" and Moderation.in_ride?(id), do: :ride, else: :ok) do
-      case Moderation.ban(id, reason, AdminAuth.admin_identity(conn)) do
+         # (the account the ban will reach: a gone one's, the one made again
+         # with its sign-in — owner, 2026-12-18; round 16: a ride ended
+         # from a form that never warned)
+         :ok <-
+           if(params["ride"] == "0" and Moderation.in_ride?(now_id(id)), do: :ride, else: :ok) do
+      # (their own open reports, up to the newest the page showed: dismissed
+      # with the ban when ticked — owner, 2026-12-18)
+      case Moderation.ban(id, reason, AdminAuth.admin_identity(conn),
+             dismiss_sent: dismiss_upto(params)
+           ) do
         :ok -> redirect(conn, to: back <> "done=banned")
         {:error, why} -> redirect(conn, to: back <> "error=" <> Atom.to_string(why))
       end
     else
       :ride -> redirect(conn, to: back <> "error=ride")
       _ -> redirect(conn, to: back <> "error=reason")
+    end
+  end
+
+  # the box ticked: the newest of their open reports the page showed
+  defp dismiss_upto(%{"dismiss_sent" => "1"} = params), do: int(params["dismiss_upto"])
+  defp dismiss_upto(_), do: nil
+
+  defp now_id(id) do
+    case Hoodride.Reports.now_of(id) do
+      {:live, now} -> now
+      _ -> id
     end
   end
 
@@ -96,7 +129,7 @@ defmodule HoodrideWeb.AdminPeopleController do
 
     case {int(params["user_id"]), params["what"]} do
       {id, "off"} when is_integer(id) ->
-        if Hoodride.Reports.stop_reports(id, by) == :ok,
+        if Hoodride.Reports.stop_reports(id, by, dismiss_upto(params)) == :ok,
           do: redirect(conn, to: back <> "done=reports_off"),
           else: redirect(conn, to: plain(back))
 
@@ -122,14 +155,15 @@ defmodule HoodrideWeb.AdminPeopleController do
         fill(I18n.t(lang, "{reporter} ({reporter_role}) reported {name} ({target_role})"),
           # (names isolated — a right-to-left page drew a name's own "!" on the
           # wrong side: W3C's <bdi> for user names, round 63)
-          reporter: "<bdi>" <> e(r.reporter) <> "</bdi>",
+          reporter:
+            avatar_mini(r[:reporter_photo], r.reporter) <> "<bdi>" <> e(r.reporter) <> "</bdi>",
           reporter_role: e(by_role),
           name: "<bdi>" <> e(name) <> "</bdi>",
           target_role: e(of_role)
         )
 
       _ ->
-        "<bdi>" <> e(r.reporter) <> "</bdi>"
+        avatar_mini(r[:reporter_photo], r.reporter) <> "<bdi>" <> e(r.reporter) <> "</bdi>"
     end
   end
 
@@ -150,13 +184,95 @@ defmodule HoodrideWeb.AdminPeopleController do
   # "/admin/people?q=Bo&" left the separator hanging: round 63)
   defp plain(back), do: String.trim_trailing(back, "&") |> String.trim_trailing("?")
 
-  defp back_to(%{"from" => "reports"}), do: "/admin/reports?"
+  # the list's start, what came of a save said there too (round 32: a save
+  # that emptied a page after a place went there without its "Dismissed." —
+  # or its "Couldn't save")
+  defp start_of(path, query, params) do
+    query =
+      Enum.to_list(query) ++
+        for k <- ~w(done error),
+            is_binary(params[k]) and params[k] =~ ~r/\A[a-z_]{1,40}\z/,
+            do: {k, params[k]}
+
+    if query == [], do: path, else: path <> "?" <> URI.encode_query(query)
+  end
+
+  # (`shown`: how many rows the list showed — admin.js sends it with a save:
+  # the page drawn again with as many, never back to the first batch —
+  # owner, 2026-12-19)
+  defp back_to(%{"from" => "reports"} = params), do: "/admin/reports?" <> place(params)
 
   defp back_to(params) do
     case text(params["q"]) do
-      "" -> "/admin/people?"
-      q -> "/admin/people?" <> URI.encode_query(%{"q" => q}) <> "&"
+      "" -> "/admin/people?" <> place(params)
+      q -> "/admin/people?" <> URI.encode_query(%{"q" => q}) <> "&" <> place(params)
     end
+  end
+
+  # where the list was: a page that started after a place (a new tab's Show
+  # more — round 30: a save went back to the start) and how many showed
+  defp place(params), do: after_part(params) <> shown_part(params)
+
+  defp after_part(%{"after" => a}) when is_binary(a) and byte_size(a) <= 16_384 do
+    if a =~ ~r/\A[A-Za-z0-9_-]+\z/, do: "after=#{a}&", else: ""
+  end
+
+  defp after_part(_), do: ""
+
+  defp shown_part(params) do
+    case int(params["shown"]) do
+      n when is_integer(n) -> "shown=#{min(n, Limits.admin_list_shown_max())}&"
+      _ -> ""
+    end
+  end
+
+  # how many a list's page draws: a batch, or as many as were showing
+  defp batch(params) do
+    case int(params["shown"]) do
+      n when is_integer(n) ->
+        n |> max(Limits.admin_list_page()) |> min(Limits.admin_list_shown_max())
+
+      _ ->
+        Limits.admin_list_page()
+    end
+  end
+
+  # the list's place to go on from: opaque to the page (keyset — the last
+  # row's own sort key, JSON, base64url); anything else read as the start
+  defp cursor(key) when is_tuple(key),
+    do: key |> Tuple.to_list() |> Jason.encode!() |> Base.url_encode64(padding: false)
+
+  # (round 29: a name of many marks — 30 graphemes, hundreds of bytes — read
+  # as "the start" past 400, the list fetched from the start without end)
+  defp uncursor(text, kind) when is_binary(text) and byte_size(text) <= 16_384 do
+    with {:ok, json} <- Base.url_decode64(text, padding: false),
+         {:ok, list} <- Jason.decode(json) do
+      case {kind, list} do
+        {:people, [name, id]} when is_binary(name) and is_integer(id) ->
+          {name, id}
+
+        {:reports, [r, at, id]} when is_integer(r) and is_integer(at) and is_integer(id) ->
+          {r, at, id}
+
+        _ ->
+          nil
+      end
+    else
+      _ -> nil
+    end
+  end
+
+  defp uncursor(_, _), do: nil
+
+  # "Show more" — the next batch's address; admin.js loads it as the admin
+  # nears it, a tap when it can't (owner, 2026-12-19: NN/g's load-more for
+  # lookup lists)
+  defp more_link(_lang, _path, _query, nil), do: ""
+
+  defp more_link(lang, path, query, next) do
+    href = path <> "?" <> URI.encode_query(Map.put(query, "after", cursor(next)))
+
+    ~s(<p class="admin-more"><a class="admin-link" href="#{e(href)}" data-more>#{e(I18n.t(lang, "Show more"))}</a></p>)
   end
 
   # GET /admin/appeals
@@ -197,19 +313,29 @@ defmodule HoodrideWeb.AdminPeopleController do
   end
 
   # POST /admin/approvals/approve — user_id (also from People)
+  # (from People: every way back to People, its place kept — round 32: a
+  # busy database, or no one to approve, still went to Approvals)
   def approve(conn, params),
-    do: guarded(conn, "/admin/approvals?", fn -> do_approve(conn, params) end)
+    do: guarded(conn, approve_back(params), fn -> do_approve(conn, params) end)
+
+  defp approve_back(%{"from" => "people"} = params), do: back_to(params)
+  defp approve_back(_), do: "/admin/approvals?"
 
   defp do_approve(conn, params) do
     case int(params["user_id"]) do
       id when is_integer(id) ->
+        from_people = params["from"] == "people"
+
         case Hoodride.Approvals.approve(id, AdminAuth.admin_identity(conn)) do
+          # (from People: back there, its place kept — round 31: a long
+          # list left for Approvals)
+          :ok when from_people -> redirect(conn, to: back_to(params) <> "done=approved")
           :ok -> redirect(conn, to: "/admin/approvals?done=approved")
-          :none -> redirect(conn, to: "/admin/approvals")
+          :none -> redirect(conn, to: plain(approve_back(params)))
         end
 
       _ ->
-        redirect(conn, to: "/admin/approvals")
+        redirect(conn, to: plain(approve_back(params)))
     end
   end
 
@@ -233,23 +359,25 @@ defmodule HoodrideWeb.AdminPeopleController do
   # GET /admin/reports
   def reports(conn, params) do
     lang = HoodrideWeb.Lang.pick(conn)
-    send_admin(conn, lang, "/admin/reports", reports_page(lang, params))
+    send_admin(conn, lang, "/admin/reports", reports_page(lang, batch_ask(conn, params)))
+  catch
+    {:restart, to} -> redirect(conn, to: to)
   end
 
   # POST /admin/reports/dismiss — user_id (the person reported)
   def dismiss(conn, params),
-    do: guarded(conn, "/admin/reports?", fn -> do_dismiss(conn, params) end)
+    do: guarded(conn, "/admin/reports?" <> place(params), fn -> do_dismiss(conn, params) end)
 
   defp do_dismiss(conn, params) do
     case int(params["user_id"]) do
       id when is_integer(id) ->
         case Hoodride.Reports.dismiss(id, AdminAuth.admin_identity(conn), int(params["upto"])) do
-          :ok -> redirect(conn, to: "/admin/reports?done=dismissed")
-          :none -> redirect(conn, to: "/admin/reports")
+          :ok -> redirect(conn, to: "/admin/reports?" <> place(params) <> "done=dismissed")
+          :none -> redirect(conn, to: plain("/admin/reports?" <> place(params)))
         end
 
       _ ->
-        redirect(conn, to: "/admin/reports")
+        redirect(conn, to: plain("/admin/reports?" <> place(params)))
     end
   end
 
@@ -270,48 +398,75 @@ defmodule HoodrideWeb.AdminPeopleController do
         %{"done" => "reports_on"} ->
           ok(I18n.t(lang, "Reporting turned back on."))
 
+        %{"done" => "approved"} ->
+          ok(I18n.t(lang, "Approved."))
+
         %{"error" => "reason"} ->
-          warn(I18n.t(lang, "Write the reason — they'll see it."))
+          failed(I18n.t(lang, "Write the reason — they'll see it."))
 
         # (a reason over the limit: round 47)
         %{"error" => "long"} ->
-          warn(I18n.t(lang, "That reason is too long."))
+          failed(I18n.t(lang, "That reason is too long."))
 
         # (a reason written, with a control character in it: round 41)
         %{"error" => "text"} ->
-          warn(I18n.t(lang, "Couldn't use that text — check it and save again."))
+          failed(I18n.t(lang, "Couldn't use that text — check it and save again."))
 
         %{"error" => "admin"} ->
-          warn(I18n.t(lang, "Admins can't be banned — remove them as admin first."))
+          failed(I18n.t(lang, "Admins can't be banned — remove them as admin first."))
 
         %{"error" => "not_found"} ->
-          warn(I18n.t(lang, "That account is gone."))
+          failed(I18n.t(lang, "That account is gone."))
 
         %{"error" => "failed"} ->
-          warn(I18n.t(lang, "Couldn't save right now — try again in a moment."))
+          failed(I18n.t(lang, "Couldn't save right now — try again in a moment."))
 
         # (banned meanwhile by another admin: the click did nothing — round 7)
         %{"error" => "banned"} ->
-          warn(I18n.t(lang, "Already banned — their ban stays as it is."))
+          failed(I18n.t(lang, "Already banned — their ban stays as it is."))
 
         # (in a ride since the page was drawn: not banned — round 66)
         %{"error" => "ride"} ->
-          warn(I18n.t(lang, "In a ride now — banning ends it."))
+          failed(I18n.t(lang, "In a ride now — banning ends it."))
 
         _ ->
           ""
       end
 
+    # (owner, 2026-12-19: everyone A→Z, or those by that name — a batch at
+    # a time, the next as the admin nears the bottom)
+    last = uncursor(params["after"], :people)
+    {found, next} = Moderation.people_page(q, last, batch(params))
+
     results =
-      case if(q == "", do: nil, else: Moderation.search(q)) do
-        nil ->
-          ""
+      case found do
+        # (nothing after a place — the rest gone meanwhile: an empty list,
+        # the page's Show more taken away — round 30: "No one…" left it dead)
+        [] when last != nil ->
+          if params["_batch"],
+            do: ~s(<ul class="admin-people" data-paged></ul>),
+            else:
+              throw(
+                {:restart,
+                 start_of("/admin/people", if(q == "", do: %{}, else: %{"q" => q}), params)}
+              )
 
         [] ->
           ~s(<p class="admin-muted">#{e(I18n.t(lang, "No one by that name."))}</p>)
 
         found ->
-          ~s(<ul class="admin-people">#{Enum.map_join(found, &person(lang, &1, q))}</ul>)
+          # (read once for the page, never per row — round 29: up to
+          # Limits.admin_list_shown_max rows a page now)
+          ctx = %{
+            sent: Hoodride.Reports.sent_open(),
+            admins: MapSet.new(Hoodride.Admin.identities()),
+            approvals: Hoodride.Approvals.mode()
+          }
+
+          query = if q == "", do: %{}, else: %{"q" => q}
+
+          ~s(<ul class="admin-people" data-paged>#{Enum.map_join(found, &person(lang, &1, q, ctx))}</ul>) <>
+            more_link(lang, "/admin/people", query, next)
       end
 
     """
@@ -327,7 +482,7 @@ defmodule HoodrideWeb.AdminPeopleController do
     """
   end
 
-  defp person(lang, p, q) do
+  defp person(lang, p, q, %{sent: sent, admins: admins, approvals: approvals}) do
     status =
       if(p.banned, do: ~s(<span class="admin-tag">#{e(I18n.t(lang, "Banned"))}</span>), else: "") <>
         if(p.reports_off and not p.banned,
@@ -352,6 +507,7 @@ defmodule HoodrideWeb.AdminPeopleController do
           <input type="hidden" name="user_id" value="#{p.id}">
           <input type="hidden" name="what" value="#{what}">
           <input type="hidden" name="q" value="#{e(q)}">
+          #{if what == "off", do: dismiss_sent_box(lang, sent[p.id], true, "stop-#{p.id}"), else: ""}
           <button type="submit" class="admin-link">#{e(label)}</button>
         </form>
         """
@@ -385,9 +541,10 @@ defmodule HoodrideWeb.AdminPeopleController do
             <input type="hidden" name="ride" value="#{if ride == "", do: 0, else: 1}">
             #{ride}
             <label>#{e(I18n.t(lang, "Reason — they'll see it"))}
-              <textarea name="reason" class="admin-input" rows="3" required maxlength="#{Limits.ban_reason_chars()}"></textarea>
+              <textarea name="reason" id="ban-reason-#{p.id}" class="admin-input" rows="3" required maxlength="#{Limits.ban_reason_chars()}"></textarea>
             </label>
             <p class="admin-muted">#{e(I18n.t(lang, "Don't name who reported them."))}</p>
+            #{dismiss_sent_box(lang, sent[p.id], false, "ban-#{p.id}")}
             <button type="submit" class="admin-button admin-danger">#{e(I18n.t(lang, "Ban"))}</button>
           </form>
         </details>
@@ -395,12 +552,14 @@ defmodule HoodrideWeb.AdminPeopleController do
       end
 
     approve =
-      if not p.banned and Hoodride.Approvals.mode() != "off" and not p.approved and
-           not Hoodride.Admin.admin?("#{p.provider}:#{p.provider_id}") do
+      if not p.banned and approvals != "off" and not p.approved and
+           not MapSet.member?(admins, "#{p.provider}:#{p.provider_id}") do
         """
         <form method="post" action="/admin/approvals/approve">
           #{csrf()}
           <input type="hidden" name="user_id" value="#{p.id}">
+          <input type="hidden" name="from" value="people">
+          <input type="hidden" name="q" value="#{e(q)}">
           <button type="submit" class="admin-link">#{e(I18n.t(lang, "Approve"))}</button>
         </form>
         """
@@ -429,13 +588,13 @@ defmodule HoodrideWeb.AdminPeopleController do
           ok(I18n.t(lang, "Rejected."))
 
         %{"error" => "reason"} ->
-          warn(I18n.t(lang, "That reason is too long."))
+          failed(I18n.t(lang, "That reason is too long."))
 
         %{"error" => "text"} ->
-          warn(I18n.t(lang, "Couldn't use that text — check it and save again."))
+          failed(I18n.t(lang, "Couldn't use that text — check it and save again."))
 
         %{"error" => "failed"} ->
-          warn(I18n.t(lang, "Couldn't save right now — try again in a moment."))
+          failed(I18n.t(lang, "Couldn't save right now — try again in a moment."))
 
         _ ->
           ""
@@ -454,7 +613,7 @@ defmodule HoodrideWeb.AdminPeopleController do
     rows =
       case Hoodride.Approvals.waiting() do
         [] ->
-          ~s(<p class="admin-muted">#{e(I18n.t(lang, "No one is waiting."))}</p>)
+          ~s(<p class="admin-muted" data-empty>#{e(I18n.t(lang, "No one is waiting."))}</p>)
 
         list ->
           items =
@@ -475,7 +634,7 @@ defmodule HoodrideWeb.AdminPeopleController do
                       #{csrf()}
                       <input type="hidden" name="user_id" value="#{p.id}">
                       <label>#{e(I18n.t(lang, "Reason (optional) — they'll see it"))}
-                        <textarea name="reason" class="admin-input" rows="2" maxlength="#{Limits.reject_reason_chars()}"></textarea>
+                        <textarea name="reason" id="reject-reason-#{p.id}" class="admin-input" rows="2" maxlength="#{Limits.reject_reason_chars()}"></textarea>
                       </label>
                       <button type="submit" class="admin-button admin-danger">#{e(I18n.t(lang, "Reject"))}</button>
                     </form>
@@ -497,10 +656,70 @@ defmodule HoodrideWeb.AdminPeopleController do
     """
   end
 
+  # the chat the reporter's phone sent with the report, each message
+  # checked by the server's mark (Hoodride.Reports) — folded: a line saying
+  # how many, opened to read; whose each one is, when (owner, 2026-12-16)
+  defp report_chat(_lang, %{chat: []}, _target), do: ""
+
+  # (its report's id on it: the fold opened stays open after a save — that
+  # one, never another in its place: round 10)
+  defp report_chat(lang, %{id: r_id, chat: msgs, reporter: reporter} = r, {target, target_photo})
+       when is_integer(r_id) do
+    line = fn m ->
+      # (the reporter's lines marked: two people of one first name — or
+      # a name changed after — told apart; round 6. Each with their small
+      # avatar, as in the chat: owner, 2026-12-18)
+      whose =
+        if m.mine,
+          do:
+            avatar_mini(r[:reporter_photo], reporter) <>
+              fill(I18n.t(lang, "{name} (reporter)"), name: name_html(reporter)),
+          else: avatar_mini(target_photo, target) <> name_html(target)
+
+      ~s(<li><strong>#{whose}</strong> · #{clock(m.ts)}<p dir="auto">#{e(m.text)}</p></li>)
+    end
+
+    # (ended chats with them, then the current one: where each next chat
+    # began, said between them — owner, 2026-12-17/18; each message's chat:
+    # its `part`, nil the current one)
+    # (the line is a list item too: the next chat's numbers go on, never
+    # skipping one — `value` on its first: round 12)
+    {lines, _, _} =
+      Enum.reduce(msgs, {"", :none, 0}, fn m, {acc, prev, n} ->
+        part = Map.get(m, :part)
+        li = line.(m)
+
+        li =
+          if prev != :none and part != prev,
+            do:
+              ~s(<li class="admin-chat-break">#{e(I18n.t(lang, "A new chat started here"))}</li>) <>
+                String.replace(li, "<li>", ~s(<li value="#{n + 1}">), global: false),
+            else: li
+
+        {acc <> li, part, n + 1}
+      end)
+
+    count =
+      fill(I18n.t(lang, "Messages sent with it: {count}"), count: Integer.to_string(length(msgs)))
+
+    ~s(<details class="admin-report-chat" data-report="#{r_id}"><summary class="admin-link">#{count}</summary><ol>#{lines}</ol></details>)
+  end
+
+  defp report_chat(_lang, _r, _target), do: ""
+
+  # a message's time: the day and the minute, UTC
+  defp clock(seconds) do
+    t = DateTime.from_unix!(seconds)
+
+    ~s(<time datetime="#{DateTime.to_iso8601(t)}" data-clock>#{Calendar.strftime(t, "%Y-%m-%d %H:%M")} UTC</time>)
+  end
+
   defp reason_label(lang, "harassment"), do: I18n.t(lang, "Harassment")
   defp reason_label(lang, "unsafe_driving"), do: I18n.t(lang, "Unsafe driving")
+  defp reason_label(lang, "payment"), do: I18n.t(lang, "Payment problem")
   defp reason_label(lang, "scam"), do: I18n.t(lang, "Scam or spam")
   defp reason_label(lang, "fake_profile"), do: I18n.t(lang, "Fake profile")
+  defp reason_label(lang, "offensive"), do: I18n.t(lang, "Offensive name or photo")
   defp reason_label(lang, _), do: I18n.t(lang, "Something else")
 
   defp reports_page(lang, params) do
@@ -513,32 +732,32 @@ defmodule HoodrideWeb.AdminPeopleController do
           ok(I18n.t(lang, "Banned."))
 
         %{"error" => "reason"} ->
-          warn(I18n.t(lang, "Write the reason — they'll see it."))
+          failed(I18n.t(lang, "Write the reason — they'll see it."))
 
         # (a reason over the limit: round 47)
         %{"error" => "long"} ->
-          warn(I18n.t(lang, "That reason is too long."))
+          failed(I18n.t(lang, "That reason is too long."))
 
         # (a reason written, with a control character in it: round 41)
         %{"error" => "text"} ->
-          warn(I18n.t(lang, "Couldn't use that text — check it and save again."))
+          failed(I18n.t(lang, "Couldn't use that text — check it and save again."))
 
         %{"error" => "not_found"} ->
-          warn(I18n.t(lang, "That account is gone."))
+          failed(I18n.t(lang, "That account is gone."))
 
         %{"error" => "admin"} ->
-          warn(I18n.t(lang, "Admins can't be banned — remove them as admin first."))
+          failed(I18n.t(lang, "Admins can't be banned — remove them as admin first."))
 
         %{"error" => "failed"} ->
-          warn(I18n.t(lang, "Couldn't save right now — try again in a moment."))
+          failed(I18n.t(lang, "Couldn't save right now — try again in a moment."))
 
         # (banned meanwhile by another admin: the click did nothing — round 7)
         %{"error" => "banned"} ->
-          warn(I18n.t(lang, "Already banned — their ban stays as it is."))
+          failed(I18n.t(lang, "Already banned — their ban stays as it is."))
 
         # (in a ride since the page was drawn: not banned — round 66)
         %{"error" => "ride"} ->
-          warn(I18n.t(lang, "In a ride now — banning ends it."))
+          failed(I18n.t(lang, "In a ride now — banning ends it."))
 
         _ ->
           ""
@@ -547,23 +766,36 @@ defmodule HoodrideWeb.AdminPeopleController do
     # (the marker before the list — round 66; AdminLists.marker/1)
     bar = HoodrideWeb.AdminLists.bar(lang, "reports")
 
+    # (owner, 2026-12-19: a batch at a time, the next as the admin nears the
+    # bottom — the order kept: the most people first, then the longest
+    # waiting)
+    last = uncursor(params["after"], :reports)
+    {list, next} = Hoodride.Reports.open_page(last, batch(params))
+
     rows =
-      case Hoodride.Reports.open() do
+      case list do
+        [] when last != nil ->
+          if params["_batch"],
+            do: ~s(<ul class="admin-people" data-paged></ul>),
+            else: throw({:restart, start_of("/admin/reports", %{}, params)})
+
         [] ->
-          ~s(<p class="admin-muted">#{e(I18n.t(lang, "No reports waiting."))}</p>)
+          ~s(<p class="admin-muted" data-empty>#{e(I18n.t(lang, "No reports waiting."))}</p>)
 
         list ->
+          sent = Hoodride.Reports.sent_open()
+
           items =
             Enum.map_join(list, fn t ->
               reports =
                 Enum.map_join(t.reports, fn r ->
                   """
-                  <li><strong>#{e(reason_label(lang, r.reason))}</strong> · #{who_reported(lang, r, t.name)} · #{date(r.at)}#{if r.details, do: ~s(<p dir="auto">#{e(r.details)}</p>), else: ""}</li>
+                  <li><strong>#{e(reason_label(lang, r.reason))}</strong> · #{who_reported(lang, r, t.name)} · #{date(r.at)}#{if r.details, do: ~s(<p dir="auto">#{e(r.details)}</p>), else: ""}#{report_chat(lang, r, {t.name, t.photo})}#{before_deletion(lang, r)}#{reporter_now(lang, r)}</li>
                   """
                 end)
 
               ride =
-                if Moderation.in_ride?(t.target_id),
+                if not t.deleted and Moderation.in_ride?(t.target_id),
                   do: warn(I18n.t(lang, "In a ride now — banning ends it.")),
                   else: ""
 
@@ -582,9 +814,10 @@ defmodule HoodrideWeb.AdminPeopleController do
                       <input type="hidden" name="ride" value="#{if ride == "", do: 0, else: 1}">
                       #{ride}
                       <label>#{e(I18n.t(lang, "Reason — they'll see it"))}
-                        <textarea name="reason" class="admin-input" rows="3" required maxlength="#{Limits.ban_reason_chars()}"></textarea>
+                        <textarea name="reason" id="ban-reason-#{t.target_id}" class="admin-input" rows="3" required maxlength="#{Limits.ban_reason_chars()}"></textarea>
                       </label>
                       <p class="admin-muted">#{e(I18n.t(lang, "Don't name who reported them."))}</p>
+                      #{if t.deleted, do: "", else: dismiss_sent_box(lang, sent[t.target_id], false, "ban-#{t.target_id}")}
                       <button type="submit" class="admin-button admin-danger">#{e(I18n.t(lang, "Ban"))}</button>
                     </form>
                   </details>
@@ -594,7 +827,7 @@ defmodule HoodrideWeb.AdminPeopleController do
               <li class="admin-person admin-appeal">
                 #{avatar(t.photo, t.name)}
                 <div class="admin-person-text">
-                  <strong>#{name_html(t.name)}</strong>
+                  <strong>#{name_html(t.name)}</strong>#{deleted_tag(lang, t)}
                   <span>#{reported_by(lang, t.reporters)}</span>
                   <ul class="admin-reports">#{reports}</ul>
                 </div>
@@ -611,7 +844,8 @@ defmodule HoodrideWeb.AdminPeopleController do
               """
             end)
 
-          ~s(<ul class="admin-people">#{items}</ul>)
+          ~s(<ul class="admin-people" data-paged>#{items}</ul>) <>
+            more_link(lang, "/admin/reports", %{}, next)
       end
 
     """
@@ -633,7 +867,7 @@ defmodule HoodrideWeb.AdminPeopleController do
           ok(I18n.t(lang, "Ban kept."))
 
         %{"error" => "failed"} ->
-          warn(I18n.t(lang, "Couldn't save right now — try again in a moment."))
+          failed(I18n.t(lang, "Couldn't save right now — try again in a moment."))
 
         _ ->
           ""
@@ -645,7 +879,7 @@ defmodule HoodrideWeb.AdminPeopleController do
     rows =
       case Moderation.waiting_appeals() do
         [] ->
-          ~s(<p class="admin-muted">#{e(I18n.t(lang, "No appeals waiting."))}</p>)
+          ~s(<p class="admin-muted" data-empty>#{e(I18n.t(lang, "No appeals waiting."))}</p>)
 
         list ->
           items =
@@ -691,6 +925,53 @@ defmodule HoodrideWeb.AdminPeopleController do
   # which read as a name or a code (owner, 2026-12-12)
   # (each language's forms for the number — CLDR's, as the app's: Russian
   # has three, Arabic six: round 37)
+  # (owner, 2026-12-17) a deleted account's reports: said so — its first
+  # name kept, its photo not
+  defp deleted_tag(lang, %{deleted: true}),
+    do: ~s( <span class="admin-tag">#{e(I18n.t(lang, "Deleted account"))}</span>)
+
+  defp deleted_tag(_lang, _), do: ""
+
+  # …a report about an account the person deleted — they use another now,
+  # made with the same sign-in (when it was sent: never guessed — round 16)
+  defp before_deletion(lang, %{before_deletion: true}),
+    do: ~s(<p class="admin-muted">#{e(I18n.t(lang, "About an account they deleted"))}</p>)
+
+  defp before_deletion(_lang, _), do: ""
+
+  # (owner, 2026-12-18) the report's sender as they are now: banned, or
+  # their reporting off — a fact for the admin weighing it, never a verdict
+  defp reporter_now(lang, %{reporter_banned: true}),
+    do: ~s(<p class="admin-muted">#{e(I18n.t(lang, "Reporter is banned"))}</p>)
+
+  defp reporter_now(lang, %{reporter_off: true}),
+    do: ~s(<p class="admin-muted">#{e(I18n.t(lang, "Reporter can't report"))}</p>)
+
+  defp reporter_now(_lang, _), do: ""
+
+  # (owner, 2026-12-18) Ban's and Stop's offer: the open reports they sent,
+  # how many — up to the newest this page shows (`Reports.sent_open/0`); a
+  # Stop ticked (their reports are why), a Ban not (a banned person can
+  # still be a real victim). None open: nothing offered
+  # (`key`: the form and whom it's about, the box's id — round 24: Firefox's
+  # reopened tab or restored session puts state back by id, else by place on
+  # the page: another person's form; the ban reasons' ids the same)
+  defp dismiss_sent_box(_lang, nil, _checked, _key), do: ""
+
+  defp dismiss_sent_box(lang, {n, upto}, checked, key) do
+    words =
+      fill(I18n.t(lang, "Also dismiss their open reports about others ({count})"),
+        count: Integer.to_string(n)
+      )
+
+    # (round 19: the newest id in a hidden field of its own, the box's value
+    # fixed — admin.js finds a box again after a swap by name and value: an
+    # id that changed meanwhile lost the admin's tick or untick. Round 20: no
+    # autocomplete="off" — Safari's back/forward cache resets such a box to
+    # its default on return: an untick came back ticked)
+    ~s(<input type="hidden" name="dismiss_upto" value="#{upto}"><label class="admin-choice"><input type="checkbox" name="dismiss_sent" id="dismiss-#{key}" value="1"#{if checked, do: " checked", else: ""}> #{words}</label>)
+  end
+
   defp reported_by(lang, n),
     do: e(I18n.tn(lang, "Reported by {count} person", "Reported by {count} people", n))
 end

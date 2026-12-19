@@ -13,6 +13,14 @@ msgstr "(അഭ്യർത്ഥന പിൻവലിച്ചു)"
 msgid "1 bag of laundry"
 msgstr "1 ബാഗ് തുണി"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "A new chat started here"
+msgstr "ഇവിടെ നിന്ന് പുതിയ ചാറ്റ് തുടങ്ങി"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "About an account they deleted"
+msgstr "അവർ ഇല്ലാതാക്കിയ അക്കൗണ്ടിനെക്കുറിച്ച്"
+
 #: priv/static/app.js
 msgid "Accept ride"
 msgstr "റൈഡ് സ്വീകരിക്കുക"
@@ -112,6 +120,10 @@ msgstr "ഇതിനകം വിലക്കിയിട്ടുണ്ട് �
 #: priv/static/app.js
 msgid "Also block {name}"
 msgstr "{name}-നെയും ബ്ലോക്ക് ചെയ്യുക"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Also dismiss their open reports about others ({count})"
+msgstr "മറ്റുള്ളവരെക്കുറിച്ചുള്ള അവരുടെ തുറന്ന റിപ്പോർട്ടുകളും തള്ളിക്കളയുക ({count})"
 
 #: priv/static/index.html
 msgid "Amount (optional)"
@@ -286,6 +298,10 @@ msgid "Blocked people"
 msgstr "ബ്ലോക്ക് ചെയ്ത ആളുകൾ"
 
 #: priv/static/app.js
+msgid "Blocked."
+msgstr "ബ്ലോക്ക് ചെയ്തു."
+
+#: priv/static/app.js
 msgid "Blocked. To undo it, tap your profile picture at the top left, then Blocked people at the bottom."
 msgstr "ബ്ലോക്ക് ചെയ്തു. പഴയപടിയാക്കാൻ, മുകളിൽ ഇടതുവശത്തുള്ള നിങ്ങളുടെ പ്രൊഫൈൽ ചിത്രത്തിൽ ടാപ്പ് ചെയ്യുക, തുടർന്ന് താഴെയുള്ള “ബ്ലോക്ക് ചെയ്ത ആളുകൾ”."
 
@@ -388,6 +404,10 @@ msgstr "അവ മാറ്റിയോ?"
 #: priv/static/index.html
 msgid "Chat"
 msgstr "ചാറ്റ്"
+
+#: priv/static/app.js
+msgid "Chat ended"
+msgstr "ചാറ്റ് അവസാനിച്ചു"
 
 #: priv/static/app.js, priv/static/browse.js
 msgid "Chat with {name} ended"
@@ -537,7 +557,7 @@ msgstr "സെർവറിലേക്ക് കണക്റ്റ് ചെയ�
 msgid "Couldn't reach {brand} — check your connection and try again."
 msgstr "{brand}-ലേക്ക് കണക്റ്റ് ചെയ്യാനായില്ല — നിങ്ങളുടെ കണക്ഷൻ പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക."
 
-#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't reach {brand} — try again"
 msgstr "{brand}-ലേക്ക് കണക്റ്റ് ചെയ്യാനായില്ല — വീണ്ടും ശ്രമിക്കുക"
 
@@ -557,7 +577,7 @@ msgstr "ഈ ഫോണിൽ സേവ് ചെയ്യാനായില്ല
 msgid "Couldn't save right now — try again in a moment."
 msgstr "ഇപ്പോൾ സംരക്ഷിക്കാനായില്ല — അൽപ്പസമയത്തിന് ശേഷം വീണ്ടും ശ്രമിക്കുക."
 
-#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't save that — try again"
 msgstr "അത് സംരക്ഷിക്കാനായില്ല — വീണ്ടും ശ്രമിക്കുക"
 
@@ -613,6 +633,10 @@ msgstr "എന്റെ അക്കൗണ്ട് ഇല്ലാതാക്�
 #: priv/static/index.html
 msgid "Delete your account?"
 msgstr "നിങ്ങളുടെ അക്കൗണ്ട് ഇല്ലാതാക്കണോ?"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Deleted account"
+msgstr "ഇല്ലാതാക്കിയ അക്കൗണ്ട്"
 
 #: priv/static/app.js
 msgid "Demo"
@@ -920,7 +944,11 @@ msgstr "സന്ദേശത്തിൽ ഒരു അക്ഷരത്തി�
 msgid "Message too long — keep it under {max} characters"
 msgstr "സന്ദേശം വളരെ ദൈർഘ്യമേറിയതാണ് — {max} പ്രതീകങ്ങളിൽ താഴെയാക്കുക"
 
-#: priv/static/index.html
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Messages sent with it: {count}"
+msgstr "ഒപ്പം അയച്ച സന്ദേശങ്ങൾ: {count}"
+
+#: priv/static/app.js, priv/static/index.html
 msgid "Message…"
 msgstr "സന്ദേശം…"
 
@@ -1052,6 +1080,10 @@ msgstr "ഇതുവരെ ഒന്നുമില്ല."
 msgid "Off — no approval needed"
 msgstr "ഓഫ് — അംഗീകാരം വേണ്ട"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
+msgid "Offensive name or photo"
+msgstr "അധിക്ഷേപകരമായ പേര് അല്ലെങ്കിൽ ഫോട്ടോ"
+
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "One of these isn't right — check it and save again."
 msgstr "ഇവയിലൊന്ന് ശരിയല്ല — പരിശോധിച്ച് വീണ്ടും സേവ് ചെയ്യുക."
@@ -1094,6 +1126,10 @@ msgstr "പേജ് കണ്ടെത്തിയില്ല — {brand}"
 #: priv/static/app.js, priv/static/index.html
 msgid "Payment I accept"
 msgstr "ഞാൻ സ്വീകരിക്കുന്ന പേയ്‌മെന്റ്"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
+msgid "Payment problem"
+msgstr "പണമടയ്ക്കലിലെ പ്രശ്നം"
 
 #: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "People"
@@ -1187,7 +1223,7 @@ msgstr "നിരസിച്ചു"
 msgid "Rejected."
 msgstr "നിരസിച്ചു."
 
-#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js, priv/static/index.html
 msgid "Remove"
 msgstr "നീക്കം ചെയ്യുക"
 
@@ -1233,6 +1269,14 @@ msgid_plural "Reported by {count} people"
 msgstr[0] "{count} ആൾ റിപ്പോർട്ട് ചെയ്തു"
 msgstr[1] "{count} പേർ റിപ്പോർട്ട് ചെയ്തു"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reporter can't report"
+msgstr "റിപ്പോർട്ട് ചെയ്തയാൾക്ക് റിപ്പോർട്ട് ചെയ്യാൻ കഴിയില്ല"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reporter is banned"
+msgstr "റിപ്പോർട്ട് ചെയ്തയാൾക്ക് വിലക്കുണ്ട്"
+
 #: priv/static/app.js
 msgid "Reporting is turned off for your account"
 msgstr "നിങ്ങളുടെ അക്കൗണ്ടിൽ റിപ്പോർട്ട് ചെയ്യൽ ഓഫാണ്"
@@ -1260,6 +1304,10 @@ msgstr "റിപ്പോർട്ടുകൾ"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Reports dismissed"
 msgstr "റിപ്പോർട്ടുകൾ തള്ളിക്കളഞ്ഞു"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Reports they sent dismissed"
+msgstr "അവർ അയച്ച റിപ്പോർട്ടുകൾ തള്ളിക്കളഞ്ഞു"
 
 #: priv/static/app.js
 msgid "Request cancelled"
@@ -1453,6 +1501,10 @@ msgstr "ക്രമീകരണം › സ്വകാര്യതയും സ
 msgid "Settings › Privacy & Security › Location Services › {app} › While Using the App, and turn on Precise Location"
 msgstr "ക്രമീകരണം › സ്വകാര്യതയും സുരക്ഷയും › ലൊക്കേഷൻ സേവനങ്ങൾ › {app} › ആപ്പ് ഉപയോഗിക്കുമ്പോൾ, തുടർന്ന് കൃത്യമായ ലൊക്കേഷൻ ഓണാക്കുക"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Show more"
+msgstr "കൂടുതൽ കാണിക്കുക"
+
 #: priv/static/app.js
 msgid "Show or hide the map's credits"
 msgstr "മാപ്പിന്റെ ക്രെഡിറ്റുകൾ കാണിക്കുക അല്ലെങ്കിൽ മറയ്ക്കുക"
@@ -1524,6 +1576,10 @@ msgid "Tap again to end"
 msgstr "അവസാനിപ്പിക്കാൻ വീണ്ടും ടാപ്പ് ചെയ്യുക"
 
 #: priv/static/app.js
+msgid "Tap again to remove"
+msgstr "നീക്കം ചെയ്യാൻ വീണ്ടും ടാപ്പ് ചെയ്യുക"
+
+#: priv/static/app.js
 msgid "Tap to remove"
 msgstr "നീക്കം ചെയ്യാൻ ടാപ്പ് ചെയ്യുക"
 
@@ -1538,6 +1594,10 @@ msgstr "നിബന്ധനകൾ"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "That account is gone."
 msgstr "ആ അക്കൗണ്ട് ഇപ്പോൾ ഇല്ല."
+
+#: priv/static/app.js
+msgid "That account was deleted"
+msgstr "ആ അക്കൗണ്ട് ഇല്ലാതാക്കി"
 
 #: priv/static/app.js
 msgid "That doesn't look like a phone number"
@@ -1771,6 +1831,10 @@ msgstr "നിങ്ങൾക്ക് ഇതിനകം ഒരു തുറന
 msgid "You already requested a ride from {name}"
 msgstr "നിങ്ങൾ ഇതിനകം {name}-നോട് റൈഡ് അഭ്യർത്ഥിച്ചിട്ടുണ്ട്"
 
+#: priv/static/browse.js
+msgid "You blocked {name}"
+msgstr "നിങ്ങൾ {name}-നെ ബ്ലോക്ക് ചെയ്തു"
+
 #: priv/static/index.html
 msgid "You can refresh after your ride"
 msgstr "റൈഡിന് ശേഷം നിങ്ങൾക്ക് റിഫ്രഷ് ചെയ്യാം"
@@ -1778,6 +1842,10 @@ msgstr "റൈഡിന് ശേഷം നിങ്ങൾക്ക് റിഫ
 #: priv/static/googlerefresh.js
 msgid "You can refresh your name and photo after your ride"
 msgstr "റൈഡിന് ശേഷം നിങ്ങളുടെ പേരും ഫോട്ടോയും റിഫ്രഷ് ചെയ്യാം"
+
+#: priv/static/app.js
+msgid "You can report it until {date} — then it's deleted."
+msgstr "{date} വരെ നിങ്ങൾക്ക് റിപ്പോർട്ട് ചെയ്യാം — പിന്നീട് അത് ഇല്ലാതാക്കും."
 
 #: priv/static/app.js
 msgid "You drove · {when}"
@@ -1878,6 +1946,10 @@ msgstr "നിങ്ങളുടെ സ്വന്തം സ്വകാര്�
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Your own Terms of Use page (optional)"
 msgstr "നിങ്ങളുടെ സ്വന്തം ഉപയോഗ നിബന്ധനകളുടെ പേജ് (ഐച്ഛികം)"
+
+#: priv/static/app.js
+msgid "Your recent messages with {name} go with the report, so the admins can read them."
+msgstr "{name}-മായുള്ള നിങ്ങളുടെ സമീപകാല സന്ദേശങ്ങൾ റിപ്പോർട്ടിനൊപ്പം പോകും, അഡ്മിൻമാർക്ക് അവ വായിക്കാൻ."
 
 #: priv/static/rehydrate.js
 msgid "Your ride ended"
@@ -2163,6 +2235,10 @@ msgstr "{make} {model}"
 #: priv/static/app.js
 msgid "{max} at most"
 msgstr "പരമാവധി {max}"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "{name} (reporter)"
+msgstr "{name} (റിപ്പോർട്ട് ചെയ്തയാൾ)"
 
 #: priv/static/browse.js
 msgid "{name} ended the chat"

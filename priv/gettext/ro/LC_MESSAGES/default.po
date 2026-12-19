@@ -13,6 +13,14 @@ msgstr "(cerere retrasă)"
 msgid "1 bag of laundry"
 msgstr "1 sac de rufe"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "A new chat started here"
+msgstr "Aici a început un chat nou"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "About an account they deleted"
+msgstr "Despre un cont pe care l-a șters"
+
 #: priv/static/app.js
 msgid "Accept ride"
 msgstr "Acceptă cursa"
@@ -112,6 +120,10 @@ msgstr "Deja suspendat — suspendarea rămâne cum este."
 #: priv/static/app.js
 msgid "Also block {name}"
 msgstr "Blochează și pe {name}"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Also dismiss their open reports about others ({count})"
+msgstr "Respinge și raportările deschise trimise de el despre alții ({count})"
 
 #: priv/static/index.html
 msgid "Amount (optional)"
@@ -286,6 +298,10 @@ msgid "Blocked people"
 msgstr "Persoane blocate"
 
 #: priv/static/app.js
+msgid "Blocked."
+msgstr "Blocat."
+
+#: priv/static/app.js
 msgid "Blocked. To undo it, tap your profile picture at the top left, then Blocked people at the bottom."
 msgstr "Blocat. Ca să anulezi, atinge fotografia de profil din stânga sus, apoi Persoane blocate, jos de tot."
 
@@ -388,6 +404,10 @@ msgstr "Le-ai schimbat?"
 #: priv/static/index.html
 msgid "Chat"
 msgstr "Chat"
+
+#: priv/static/app.js
+msgid "Chat ended"
+msgstr "Chatul s-a încheiat"
 
 #: priv/static/app.js, priv/static/browse.js
 msgid "Chat with {name} ended"
@@ -537,7 +557,7 @@ msgstr "Nu ne-am putut conecta la server – încearcă din nou"
 msgid "Couldn't reach {brand} — check your connection and try again."
 msgstr "Nu ne-am putut conecta la {brand} – verifică-ți conexiunea și încearcă din nou."
 
-#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't reach {brand} — try again"
 msgstr "Nu ne-am putut conecta la {brand} – încearcă din nou"
 
@@ -557,7 +577,7 @@ msgstr "Nu s-a putut salva pe acest telefon"
 msgid "Couldn't save right now — try again in a moment."
 msgstr "Nu s-a putut salva acum – încearcă din nou peste câteva clipe."
 
-#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't save that — try again"
 msgstr "Nu s-a putut salva – încearcă din nou"
 
@@ -613,6 +633,10 @@ msgstr "Șterge-mi contul"
 #: priv/static/index.html
 msgid "Delete your account?"
 msgstr "Ștergi contul?"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Deleted account"
+msgstr "Cont șters"
 
 #: priv/static/app.js
 msgid "Demo"
@@ -920,7 +944,11 @@ msgstr "Mesajul are prea multe semne suprapuse pe o singură literă"
 msgid "Message too long — keep it under {max} characters"
 msgstr "Mesaj prea lung – folosește mai puțin de {max} caractere"
 
-#: priv/static/index.html
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Messages sent with it: {count}"
+msgstr "Mesaje trimise împreună: {count}"
+
+#: priv/static/app.js, priv/static/index.html
 msgid "Message…"
 msgstr "Mesaj…"
 
@@ -1052,6 +1080,10 @@ msgstr "Nimic deocamdată."
 msgid "Off — no approval needed"
 msgstr "Oprit — nu e nevoie de aprobare"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
+msgid "Offensive name or photo"
+msgstr "Nume sau fotografie ofensatoare"
+
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "One of these isn't right — check it and save again."
 msgstr "Ceva nu e corect — verifică și salvează din nou."
@@ -1094,6 +1126,10 @@ msgstr "Pagina nu a fost găsită — {brand}"
 #: priv/static/app.js, priv/static/index.html
 msgid "Payment I accept"
 msgstr "Plăți pe care le accept"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
+msgid "Payment problem"
+msgstr "Problemă cu plata"
 
 #: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "People"
@@ -1187,7 +1223,7 @@ msgstr "Respins"
 msgid "Rejected."
 msgstr "Respins."
 
-#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js, priv/static/index.html
 msgid "Remove"
 msgstr "Elimină"
 
@@ -1234,6 +1270,14 @@ msgstr[0] "Raportat de {count} persoană"
 msgstr[1] "Raportat de {count} persoane"
 msgstr[2] "Raportat de {count} de persoane"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reporter can't report"
+msgstr "Cel care a raportat nu poate raporta"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reporter is banned"
+msgstr "Cel care a raportat este suspendat"
+
 #: priv/static/app.js
 msgid "Reporting is turned off for your account"
 msgstr "Raportarea este oprită pentru contul tău"
@@ -1261,6 +1305,10 @@ msgstr "Raportări"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Reports dismissed"
 msgstr "Raportări respinse"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Reports they sent dismissed"
+msgstr "Raportări trimise de el respinse"
 
 #: priv/static/app.js
 msgid "Request cancelled"
@@ -1454,6 +1502,10 @@ msgstr "Configurări › Intimitate și securitate › Servicii de localizare �
 msgid "Settings › Privacy & Security › Location Services › {app} › While Using the App, and turn on Precise Location"
 msgstr "Configurări › Intimitate și securitate › Servicii de localizare › {app} › La utilizarea aplicației, și activează Localizare precisă"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Show more"
+msgstr "Afișează mai multe"
+
 #: priv/static/app.js
 msgid "Show or hide the map's credits"
 msgstr "Afișează sau ascunde sursele hărții"
@@ -1525,6 +1577,10 @@ msgid "Tap again to end"
 msgstr "Atinge din nou ca să închei"
 
 #: priv/static/app.js
+msgid "Tap again to remove"
+msgstr "Atinge din nou ca să elimini"
+
+#: priv/static/app.js
 msgid "Tap to remove"
 msgstr "Atinge ca să elimini"
 
@@ -1539,6 +1595,10 @@ msgstr "Termenii"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "That account is gone."
 msgstr "Contul acela nu mai există."
+
+#: priv/static/app.js
+msgid "That account was deleted"
+msgstr "Acel cont a fost șters"
 
 #: priv/static/app.js
 msgid "That doesn't look like a phone number"
@@ -1772,6 +1832,10 @@ msgstr "Ai deja o cerere deschisă"
 msgid "You already requested a ride from {name}"
 msgstr "Ai cerut deja o cursă de la {name}"
 
+#: priv/static/browse.js
+msgid "You blocked {name}"
+msgstr "L-ai blocat pe {name}"
+
 #: priv/static/index.html
 msgid "You can refresh after your ride"
 msgstr "Poți reîmprospăta după cursă"
@@ -1779,6 +1843,10 @@ msgstr "Poți reîmprospăta după cursă"
 #: priv/static/googlerefresh.js
 msgid "You can refresh your name and photo after your ride"
 msgstr "Poți reîmprospăta numele și fotografia după cursă"
+
+#: priv/static/app.js
+msgid "You can report it until {date} — then it's deleted."
+msgstr "Îl poți raporta până la {date} — apoi se șterge."
 
 #: priv/static/app.js
 msgid "You drove · {when}"
@@ -1879,6 +1947,10 @@ msgstr "Propria ta pagină de Politică de confidențialitate (opțional)"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Your own Terms of Use page (optional)"
 msgstr "Propria ta pagină de Termeni de utilizare (opțional)"
+
+#: priv/static/app.js
+msgid "Your recent messages with {name} go with the report, so the admins can read them."
+msgstr "Mesajele tale recente cu {name} sunt trimise împreună cu raportul, ca administratorii să le poată citi."
 
 #: priv/static/rehydrate.js
 msgid "Your ride ended"
@@ -2171,6 +2243,10 @@ msgstr "{make} {model}"
 #: priv/static/app.js
 msgid "{max} at most"
 msgstr "Cel mult {max}"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "{name} (reporter)"
+msgstr "{name} (cel care a raportat)"
 
 #: priv/static/browse.js
 msgid "{name} ended the chat"

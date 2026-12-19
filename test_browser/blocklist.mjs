@@ -30,6 +30,21 @@ await journey("blocklist: Blocked people in pages; at the limit, 'unblock someon
   const names = await ann.eval(`[...document.querySelectorAll("#blocked-list .blocked-row strong")].map((s) => s.textContent)`);
   check(new Set(names).size === 35 && names.at(-1) === "BT-X1", "each once, the oldest last", names.slice(-3));
   await ann.click("blocked-close");
+
+  // (a real image — a missing one would be swapped for the initial)
+  const PHOTO = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+  // (round 15) Unblock from the list: the sheet's avatar is the row's —
+  // their photo, never only their initial (the row had it, the sheet didn't)
+  step("Unblock from the list: the sheet shows their photo, as the row does");
+  // (the browser's own fetch: the app's names are minified in journeys)
+  await ann.eval(`(() => { const f = window.fetch.bind(window); window.fetch = async (u, o) => { const r = await f(u, o); if (!String(u).includes("/api/blocks")) return r; const b = await r.clone().json(); (b.blocked || []).forEach((p) => (p.photo = ${JSON.stringify(PHOTO)})); return new Response(JSON.stringify(b), { status: r.status, headers: { "content-type": "application/json" } }); }; return true; })()`);
+  await ann.click("btn-blocked");
+  await ann.waitFor(`document.querySelector("#blocked-list .blocked-row img") && document.querySelector("#blocked-list .blocked-row img").getAttribute("src") === ${JSON.stringify(PHOTO)}`, "the row: their photo");
+  await ann.eval(`(document.querySelector("#blocked-list .blocked-row button").click(), true)`);
+  await ann.waitFor(`!document.getElementById("block-sheet").classList.contains("hidden")`, "the Unblock sheet");
+  check((await ann.eval(`document.getElementById("block-photo").getAttribute("src")`)) === PHOTO, "the sheet: their photo too", await ann.eval(`document.getElementById("block-photo").getAttribute("src")`));
+  await ann.click("block-cancel");
+  await ann.click("blocked-close");
   await ann.eval(`closeSettings(), true`);
 
   step(`at ${LIMIT}: blocking one more says 'unblock someone first', with the list a tap away`);

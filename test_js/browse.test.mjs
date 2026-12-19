@@ -96,6 +96,54 @@ test("chat_closed for the chat on screen: also close the panel", () => {
   assert.match(a.banner, /Maria/);
 });
 
+// (owner, 2026-12-16) a chat ended by anything but your own End chat — and
+// with messages in it — STAYS, read-only, so it can be reported: never
+// removed, never closed on screen; said in its corner only when not on
+// screen (on screen its last line says it); your own block says nothing
+test("ended, not by me, with messages: kept — not removed, not closed; said when not on screen", () => {
+  for (const [endedBy, why] of [["peer", "peer"], ["declined", "peer"], ["neutral", "neutral"], [null, "away"], [undefined, "away"]]) {
+    const off = B.chatClosedActions({ hasChat: true, isOpen: false, name: "Maria", endedBy, messages: true });
+    assert.equal(off.keep, why, String(endedBy));
+    assert.deepEqual([off.remove, off.close, off.toList], [false, false, false]);
+    assert.equal(off.banner, endedBy === "declined" ? null : B.endedLine(why, "Maria"));
+    const on = B.chatClosedActions({ hasChat: true, isOpen: true, name: "Maria", endedBy, messages: true, others: 2 });
+    assert.equal(on.keep, why);
+    assert.deepEqual([on.remove, on.close, on.toList, on.banner], [false, false, false, null]);
+  }
+});
+
+test("I blocked them, with messages: kept as 'blocked' — nothing said, on screen or not", () => {
+  for (const isOpen of [true, false]) {
+    const a = B.chatClosedActions({ hasChat: true, isOpen, name: "Maria", endedBy: "blocked", messages: true, others: 3 });
+    assert.deepEqual(a, { remove: false, keep: "blocked", close: false, toList: false, banner: null });
+  }
+});
+
+test("I ended it (End chat, Remove), with messages: removed as before — never kept", () => {
+  const a = B.chatClosedActions({ hasChat: true, isOpen: true, name: "Maria", endedBy: "me", messages: true });
+  assert.deepEqual(a, { remove: true, close: true, toList: false, banner: null });
+});
+
+test("I blocked them, no messages: removed, as I ended it", () => {
+  const a = B.chatClosedActions({ hasChat: true, isOpen: true, name: "Maria", endedBy: "blocked", messages: false, others: 2 });
+  assert.deepEqual(a, { remove: true, close: false, toList: true, banner: null });
+});
+
+// (owner, 2026-12-17 — B) an ended chat is a row of its own: an empty new
+// chat with them is dropped as any empty one; the ended row (its messages)
+// never is
+test("chatPrunable: an empty new chat — dropped; one with messages (an ended row has them) — never", () => {
+  assert.equal(B.chatPrunable({ msgs: [], server: false }, false), true);
+  assert.equal(B.chatPrunable({ msgs: [{ id: 1 }], server: false }, false), false);
+});
+
+test("endedLine: what the kept chat's last line says — facts only", () => {
+  assert.equal(B.endedLine("peer", "Maria"), "Maria ended the chat");
+  assert.equal(B.endedLine("neutral", "Maria"), "Chat with Maria ended");
+  assert.equal(B.endedLine("away", "Maria"), "Chat with Maria ended — they've been away a while");
+  assert.equal(B.endedLine("blocked", "Maria"), "You blocked Maria");
+});
+
 // End chat (owner, 2026-11-12): who ended it decides what's said
 test("they tapped End chat: '{name} ended the chat'", () => {
   const a = B.chatClosedActions({ hasChat: true, isOpen: true, name: "Maria", endedBy: "peer" });

@@ -5,6 +5,9 @@
 // dismisses it. He's never told.
 import { journey, step, check, server, serverAsk, BASE, HOME } from "./cdp.mjs";
 import { goOnline, sees } from "./app.mjs";
+// (a page landed: loaded, or put in place after a save — admin.js
+// counts those on <html data-swaps>: owner, 2026-12-15)
+const LANDED = `(performance.timeOrigin + ":" + document.documentElement.getAttribute("data-swaps"))`;
 
 const text = (p) => p.eval(`document.body.innerText`);
 
@@ -18,9 +21,9 @@ async function becomeAdmin(p, name) {
 }
 
 async function submitAndWait(p, js, what) {
-  const before = await p.eval(`performance.timeOrigin`);
+  const before = await p.eval(LANDED);
   await p.eval(`(${js}, true)`);
-  await p.waitFor(`performance.timeOrigin !== ${before} && document.readyState !== "loading"`, what, 15000);
+  await p.waitFor(`${LANDED} !== ${JSON.stringify(before)} && document.readyState !== "loading"`, what, 15000);
 }
 
 await journey("adminreport: a rider reports a driver from his card (and blocks him); the admin sees it on Reports and dismisses it", async (browser) => {
@@ -84,6 +87,14 @@ await journey("adminreport: a rider reports a driver from his card (and blocks h
   check(t.includes("BT-RepBo") && t.includes("Reported by 1 person") && t.includes("Unsafe driving") && t.includes("Ran a red light") && t.includes("BT-RepCy"), "the report, whole", t);
   await submitAndWait(ann, `document.querySelector('form[action="/admin/reports/dismiss"] button').click()`, "dismissed");
   check((await text(ann)).includes("No reports waiting."), "none left", await text(ann));
+  // (round 6/7) the last one dismissed: the list empty on the new page —
+  // Bo's row kept all the same, greyed, above the note
+  const lastDone = await ann.eval(`(() => {
+    const ul = document.querySelector("ul.admin-people"), note = document.querySelector("[data-empty]");
+    const row = ul && ul.querySelector(".admin-row-done");
+    return { row: !!row && row.textContent.includes("BT-RepBo"), says: row ? (row.querySelector(".admin-done") || {}).textContent : "", above: !!(ul && note && ul.compareDocumentPosition(note) & Node.DOCUMENT_POSITION_FOLLOWING) };
+  })()`);
+  check(lastDone.row && lastDone.says === "Dismissed." && lastDone.above, "the last one: Bo's row kept, greyed, 'Dismissed.', above the note", lastDone);
 
   // (owner, 2026-12-13: as the app's update bar) the list changes while
   // the page is open: the menu's badge follows and a bar says so, with
@@ -99,11 +110,18 @@ await journey("adminreport: a rider reports a driver from his card (and blocks h
   check((await ann.eval(`window.__stay`)) === 1 && (await text(ann)).includes("No reports waiting."), "the page as it was — not reloaded under her");
   // (round 66) the bar's Refresh sits in its line: no empty band above
   check(await ann.eval(`(b => { b.hidden = false; const m = getComputedStyle(b.querySelector("button")).marginTop; b.hidden = false; return m; })(document.querySelector(".admin-changed"))`) === "0px", "Refresh: no top margin");
-  check((await text(ann)).includes("Dismissed."), "before Refresh: the last action's note");
+  // (owner, 2026-12-15: in place) the Dismiss said in its corner, the
+  // address without its one-time "done" — a Refresh or reload never says it
+  // again
+  check(!(await ann.eval(`location.search`)).includes("done="), "after Dismiss: the address its own", await ann.eval(`location.href`));
+  // (review round 1) an address still carrying the last action's word — a
+  // browser that loads pages itself: the Refresh asks without it
+  await ann.eval(`(history.replaceState(history.state, "", location.pathname + "?done=dismissed"), document.querySelectorAll(".admin-toast").forEach((t) => t.remove()), true)`);
   await submitAndWait(ann, `document.querySelector(".admin-changed button").click()`, "reports");
   check((await text(ann)).includes("while the page was open"), "Refresh: the new report shown", await text(ann));
   // (round 66) the note was said once — not again as if just done
-  check(!(await text(ann)).includes("Dismissed.") && !(await ann.eval(`location.search`)).includes("done="), "Refresh: the old note gone", await ann.eval(`location.search`));
+  check((await ann.eval(`!document.querySelector("main").innerText.includes("Dismissed.") && !document.querySelector("main .admin-ok") && !location.search.includes("done=")`)) === true, "Refresh: the old note gone", await ann.eval(`location.search`));
+  check((await ann.eval(`(document.querySelector(".admin-toast") || {}).textContent || ""`)) !== "Dismissed.", "Refresh: not said again in its corner");
   await submitAndWait(ann, `document.querySelector('form[action="/admin/reports/dismiss"] button').click()`, "dismissed");
 
   step("Bo was never told: no banner, still online");
@@ -359,6 +377,10 @@ await journey("adminreport: a rider reports a driver from his card (and blocks h
   check(await cy.eval(`realEntries.has(${ivyId})`), "Ivy not blocked (not asked)");
   check(await cy.eval(`state.reportsOff === true`), "known: said on tap from now on");
   await server(`reports_on ${cyId}`);
+  // (told before the next step taps Report: else the sheet stayed shut,
+  // "off" said — the next step's "answered" never came: round 8, two in
+  // five runs)
+  await cy.waitFor(`state.reportsOff === false`, "told live: reporting is on again", 10000);
 
   // (round 20) reporting someone whose account is gone ("none"): said as
   // that — never "Couldn't send — try again", which can't work
@@ -426,6 +448,97 @@ await journey("adminreport: a rider reports a driver from his card (and blocks h
   await sheetSays({ kind: "none" }, "Can't reach Hood Ride — try again", "no connection at Send: can't reach");
   await cy.eval(`(userChannel = window.__chan, HoodSync.jittered = window.__jit, realPeersById.delete(window.__zed.id), true)`);
   check(await cy.eval(`userChannel === window.__chan && HoodSync.jittered === window.__jit`), "put back");
+
+  // (round 7) a Ban reason half typed for Dan; Dan starts a ride meanwhile
+  // (his Ban form's hidden "ride" changes with it); Ann dismisses Eli: what
+  // she typed is still there, the Ban still open — the form known by whom
+  // it's about, not by every hidden field
+  step("a Ban reason half typed for Dan; he starts a ride meanwhile; Ann dismisses Eli: her words still there");
+  await ann.goto(`${BASE}/admin/reports`);
+  const row = (name) => `[...document.querySelectorAll("ul.admin-people > li:not(.admin-row-done)")].find((li) => li.textContent.includes(${JSON.stringify(name)}))`;
+  check(await ann.eval(`!!${row("BT-RepDan")} && !!${row("BT-RepEli")}`), "Dan and Eli listed", await text(ann));
+  await ann.eval(`(() => {
+    const d = ${row("BT-RepDan")}.querySelector("details.admin-ban");
+    d.open = true;
+    const r = d.querySelector('textarea[name="reason"]');
+    r.value = "Asked riders for cash up front";
+    r.dispatchEvent(new Event("input", { bubbles: true }));
+    return true;
+  })()`);
+  await server(`start_ride ${cyId} ${danId}`);
+  await submitAndWait(ann, `${row("BT-RepEli")}.querySelector('form[action="/admin/reports/dismiss"] button').click()`, "Eli dismissed");
+  const kept = await ann.eval(`(() => {
+    const li = ${row("BT-RepDan")}, d = li && li.querySelector("details.admin-ban");
+    return { open: !!d && d.open, reason: d ? d.querySelector('textarea[name="reason"]').value : null, ride: d ? d.querySelector('input[name="ride"]').value : null };
+  })()`);
+  check(kept.open && kept.reason === "Asked riders for cash up front" && kept.ride === "1", "Dan's Ban still open, her words in it — and the new page's ride warning", kept);
+
+  // (round 8) Eli, greyed "Dismissed.", is reported again meanwhile; Ann
+  // dismisses Fin: Eli's live row is the server's — shown once, never his
+  // greyed copy beside it
+  step("Eli reported again while his greyed row is shown; Ann dismisses Fin: Eli once, live");
+  await server(`report ${cyId} ${eliId}`);
+  await submitAndWait(ann, `${row("BT-RepFin")}.querySelector('form[action="/admin/reports/dismiss"] button').click()`, "Fin dismissed");
+  const elis = await ann.eval(`[...document.querySelectorAll("ul.admin-people > li")].filter((li) => li.textContent.includes("BT-RepEli")).map((li) => li.classList.contains("admin-row-done"))`);
+  check(JSON.stringify(elis) === JSON.stringify([false]), "Eli: one row, live", elis);
+
+  // (owner, 2026-12-18) Cy's own open reports (Dan, Eli): Stop offers to
+  // dismiss them, ticked; Ban offers it unticked. Unticked: kept, each
+  // marked "Reporter can't report" on Reports; on again, Stop ticked: gone
+  step("Stop Cy's reports, the offer unticked: hers kept, marked; again ticked: dismissed");
+  const peopleCy = `${BASE}/admin/people?q=BT-RepCy`;
+  const offer = `(() => {
+    const li = [...document.querySelectorAll("ul.admin-people > li")].find((l) => l.textContent.includes("BT-RepCy"));
+    const box = (sel) => { const b = li && li.querySelector(sel + ' input[name="dismiss_sent"]'); return b ? { checked: b.checked, words: b.parentElement.textContent.trim() } : null; };
+    return { stop: box('form[action="/admin/people/reports"]'), ban: box('form[action="/admin/people/ban"]') };
+  })()`;
+  await ann.goto(peopleCy);
+  const o1 = await ann.eval(offer);
+  check(o1.stop && o1.stop.checked && o1.stop.words === "Also dismiss their open reports about others (2)", "Stop: offered, ticked, the count", o1);
+  check(o1.ban && !o1.ban.checked, "Ban: offered, not ticked", o1);
+  const rowOf = (name) => `[...document.querySelectorAll("ul.admin-people > li")].find((l) => l.textContent.includes(${JSON.stringify(name)}))`;
+  const stopForm = `${rowOf("BT-RepCy")}.querySelector('form[action="/admin/people/reports"]')`;
+  // (round 19) her untick kept through another save on the page, though her
+  // newest open report changed meanwhile — the box was found again by its
+  // value, that report's id, and came back ticked: a Stop then dismissed
+  // what the admin chose to keep
+  await ann.goto(`${BASE}/admin/people?q=BT-Rep`);
+  await ann.eval(`(${stopForm}.querySelector('input[name="dismiss_sent"]').checked = false, true)`);
+  await server(`dismiss ${eliId}`);
+  await submitAndWait(ann, `${rowOf("BT-RepDan")}.querySelector('form[action="/admin/people/reports"] button').click()`, "Dan's reporting off");
+  const o2 = await ann.eval(offer);
+  check(o2.stop && !o2.stop.checked && o2.stop.words.endsWith("(1)"), "her untick kept, the count now", o2);
+  // (round 21) the browser puts unsaved form state back after Back (or a
+  // reload) by its PLACE on the page, not by whom it's about — a list
+  // changed meanwhile put the untick on another person's form: each row's
+  // form as the server drew it, after a fresh load
+  await ann.eval(`(${rowOf("BT-RepDan")}.querySelector('form[action="/admin/people/ban"] textarea[name="reason"]').value = "half typed", ${stopForm}.querySelector('input[name="dismiss_sent"]').checked = !${stopForm}.querySelector('input[name="dismiss_sent"]').defaultChecked, true)`);
+  const boxWas = await ann.eval(`${stopForm}.querySelector('input[name="dismiss_sent"]').defaultChecked`);
+  await ann.goto(`${BASE}/admin/reports`);
+  await ann.eval(`(window.__left = 1, history.back(), true)`);
+  await ann.waitFor(`window.__left === undefined && document.readyState === "complete" && !!document.querySelector("ul.admin-people")`, "People again, after Back", 15000);
+  await ann.eval(`new Promise((ok) => setTimeout(() => ok(true), 300))`);
+  const back = await ann.eval(`({ box: ${stopForm}.querySelector('input[name="dismiss_sent"]').checked, reason: ${rowOf("BT-RepDan")}.querySelector('form[action="/admin/people/ban"] textarea[name="reason"]').value })`);
+  check(back.box === boxWas && back.reason === "", "after Back: each row's form as the server drew it", { back, boxWas });
+  // (round 23) …and after a reload
+  await ann.eval(`(${rowOf("BT-RepDan")}.querySelector('form[action="/admin/people/ban"] textarea[name="reason"]').value = "half typed", ${stopForm}.querySelector('input[name="dismiss_sent"]').checked = !${stopForm}.querySelector('input[name="dismiss_sent"]').defaultChecked, window.__left = 1, location.reload(), true)`);
+  await ann.waitFor(`window.__left === undefined && document.readyState === "complete" && !!document.querySelector("ul.admin-people")`, "People again, after a reload", 15000);
+  await ann.eval(`new Promise((ok) => setTimeout(() => ok(true), 300))`);
+  const reloaded = await ann.eval(`({ box: ${stopForm}.querySelector('input[name="dismiss_sent"]').checked, reason: ${rowOf("BT-RepDan")}.querySelector('form[action="/admin/people/ban"] textarea[name="reason"]').value })`);
+  check(reloaded.box === boxWas && reloaded.reason === "", "after a reload: each row's form as the server drew it", { reloaded, boxWas });
+  // (her untick again, as she meant it)
+  await ann.eval(`(${stopForm}.querySelector('input[name="dismiss_sent"]').checked = false, true)`);
+  await submitAndWait(ann, `${stopForm}.querySelector("button").click()`, "Cy's reporting off");
+  await ann.goto(`${BASE}/admin/reports`);
+  const marks = await ann.eval(`[...document.querySelectorAll("ul.admin-reports > li")].filter((li) => li.textContent.includes("BT-RepCy")).map((li) => li.textContent.includes("Reporter can't report"))`);
+  check(marks.length === 1 && marks.every(Boolean), "Reports: hers kept, marked", marks);
+  await server(`reports_on ${cyId}`);
+  await server(`reports_on ${danId}`);
+  await ann.goto(peopleCy);
+  check((await ann.eval(offer)).stop?.checked === true, "on again: offered, ticked");
+  await submitAndWait(ann, `${stopForm}.querySelector("button").click()`, "Cy's reporting off, hers dismissed");
+  await ann.goto(`${BASE}/admin/reports`);
+  check((await text(ann)).includes("No reports waiting."), "Reports: none left", await text(ann));
 
   check([ann, bo, cy, dan, eli, fin, gus].every((p) => p.errors.length === 0), "no page errors", [ann.errors, bo.errors, cy.errors, dan.errors, eli.errors, fin.errors, gus.errors]);
 

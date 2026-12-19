@@ -120,6 +120,8 @@ defmodule Hoodride.TokenPrune do
     with {:ok, tokens} <- SessionTokens.prune_expired() do
       {:ok,
        tokens + Hoodride.Moderation.prune_appeals() + Hoodride.Reports.prune() +
+         Hoodride.Reports.prune_deleted() + Hoodride.Accounts.fill_sign_in_codes() +
+         Hoodride.Blocks.prune_kept() +
          Hoodride.Admin.prune_actions()}
     end
   rescue

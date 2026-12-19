@@ -78,8 +78,21 @@
   // with others left: the chat list — even one left; none left: closed
   // (owner, 2026-11-17: as ‹, and as messengers — never into a chat you
   // didn't pick). Ended by them or the server: closed, with the banner
-  function chatClosedActions({ hasChat, isOpen, name, endedBy, others = 0 }) {
+  //
+  // (owner, 2026-12-16) `messages`: it has messages to keep. Ended by
+  // anything but your own End chat (or Remove), it STAYS, read-only, so it
+  // can be reported (Limits.ended_chat_keep_ms): `keep` says how it ended —
+  // its last line (endedLine) — never removed, never closed on screen; said
+  // in its corner only when not on screen. Your own block ("blocked"): kept
+  // too, nothing said. With no messages: as before (a block as your end)
+  function chatClosedActions({ hasChat, isOpen, name, endedBy, others = 0, messages = false }) {
     if (!hasChat) return { remove: false, close: false, toList: false, banner: null };
+    if (messages && endedBy !== "me") {
+      const keep = endedBy === "blocked" ? "blocked" : endedBy === "peer" || endedBy === "declined" ? "peer" : endedBy === "neutral" ? "neutral" : "away";
+      const banner = isOpen || endedBy === "blocked" || endedBy === "declined" ? null : endedLine(keep, name);
+      return { remove: false, keep, close: false, toList: false, banner };
+    }
+    if (endedBy === "blocked") endedBy = "me";
     const toList = !!isOpen && endedBy === "me" && others > 0;
     // "neutral": no reason can be given — a block, or a chat found gone
     // after a reconnect (owner, 2026-11-15)
@@ -94,6 +107,15 @@
             ? t("Chat with {name} ended", { name })
             : t("Chat with {name} ended — they've been away a while", { name });
     return { remove: true, close: !!isOpen && !toList, toList, banner };
+  }
+
+  // a kept ended chat's last line (owner, 2026-12-16): how it ended, as
+  // the server said — facts only (a block on you is "ended", never named)
+  function endedLine(why, name) {
+    if (why === "peer") return t("{name} ended the chat", { name });
+    if (why === "blocked") return t("You blocked {name}", { name });
+    if (why === "neutral") return t("Chat with {name} ended", { name });
+    return t("Chat with {name} ended — they've been away a while", { name });
   }
 
   // PILES. Fuzzed markers in one block sit on EXACTLY the same point, so
@@ -155,6 +177,7 @@
     staleInSnapshot,
     chatPrunable,
     chatClosedActions,
+    endedLine,
     demoCounts,
     groupMarkers,
     pileLook,

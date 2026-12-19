@@ -38,7 +38,11 @@ defmodule HoodrideWeb.AdminMessagesTest do
 
   defp note(kind, text) do
     class = if kind == :ok, do: "admin-ok", else: "admin-note"
-    ~s(<p class="#{class}" role="#{if kind == :ok, do: "status", else: "alert"}">#{text}</p>)
+    # (a warning here is what came of the last action: marked so — said in
+    # its corner too, AdminPage.failed/1: owner, 2026-12-15)
+    result = if kind == :ok, do: "", else: " data-result"
+
+    ~s(<p class="#{class}" role="#{if kind == :ok, do: "status", else: "alert"}"#{result}>#{text}</p>)
   end
 
   @messages [

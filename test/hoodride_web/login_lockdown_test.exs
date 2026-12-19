@@ -763,12 +763,14 @@ defmodule HoodrideWeb.LoginLockdownTest do
         "message" => "sorry",
         "reason" => "spam",
         "q" => "Ann",
+        # (round 31: the People list's place — the last shown's name, coded)
+        "after" => "WyJBbm4iLDFd",
         "peer" => 5
       }
 
       filtered = Phoenix.Logger.filter_values(params)
 
-      for k <- ~w(details message reason q),
+      for k <- ~w(details message reason q after),
           do: assert(filtered[k] == "[FILTERED]", "#{k} must be filtered")
 
       assert filtered["peer"] == 5

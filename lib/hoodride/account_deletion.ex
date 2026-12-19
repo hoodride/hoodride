@@ -37,7 +37,10 @@ defmodule Hoodride.AccountDeletion do
   After this nothing of the account is kept (logs, which hold no names,
   positions or messages, age out in 14 days) — but what moderation keeps,
   as the privacy page says (admin batch 2): a ban's hash row
-  (Hoodride.Moderation), the admins' activity log for its year
+  (Hoodride.Moderation), its sign-in's code and first name for
+  Limits.ended_chat_keep_ms so the people it chatted with can still report
+  it, and open reports about it until an admin decides them
+  (Hoodride.Reports.keep_about_deleted/1 — owner, 2026-12-17), the admins' activity log for its year
   (Hoodride.Admin), and an admin's own sign-in id on what they decided
   and in the admins list. No record of the deletion
   either: the old one (Hoodride.SignOuts, kept 30 days) refused nothing the
@@ -229,6 +232,9 @@ defmodule Hoodride.AccountDeletion do
           # (who its blocks name, before the cascade deletes them: memory
           # forgets the others' rows naming it by key — Blocks.forget/2)
           partners = Hoodride.Blocks.partners(user_id)
+          if user, do: Hoodride.Reports.keep_about_deleted(user)
+          # (blocks on it: kept by its sign-in — owner, 2026-12-19)
+          if user, do: Hoodride.Blocks.keep_about_deleted(user)
           if user, do: Repo.delete!(user)
           {user && user.photo, partners}
         end,

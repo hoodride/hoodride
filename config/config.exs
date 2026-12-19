@@ -89,7 +89,9 @@ config :phoenix, :filter_parameters, [
   "details",
   "message",
   "reason",
-  "q"
+  "q",
+  # the admin's People list's place: the last shown's name, coded (round 31)
+  "after"
 ]
 
 # The rate budgets (requests, photos, chats, live-connection handshakes,

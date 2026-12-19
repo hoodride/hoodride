@@ -33,10 +33,13 @@ await journey("chatreload: a reload's 'ended' keeps the list, never takes a mess
   await server(`crowd_close 1 ${calId}`);
   await watchBanners(cal);
   await restoreAndWait(cal);
-  await cal.waitFor(`hydrated && !reloading && chats.size === 2`, "back: BT-C1's chat gone", 10000);
-  await cal.waitFor(`window.__banners.includes("Chat with BT-C1 ended")`, "the line said", 5000);
+  // (owner, 2026-12-16: an ended chat is kept, read-only, to report — its
+  // row greyed, its line how it ended: journey chatended)
+  await cal.waitFor(`hydrated && !reloading && chats.size === 3 && (endedRowsOf(${c1}).length ? chats.get(endedRowsOf(${c1})[0]).ended : null)`, "back: BT-C1's chat kept, ended", 10000);
+  check((await cal.eval(`chats.get(endedRowsOf(${c1})[0]).ended.why`)) === "neutral", "why, it can't know: the neutral close");
   check(await cal.eval(`!document.getElementById("chat").classList.contains("hidden") && state.chatView === "list"`), "the list still open");
-  check((await cal.eval(`document.querySelectorAll("#chat-messages .chat-item").length`)) === 2, "the other two in it");
+  const rows = await cal.eval(`[...document.querySelectorAll("#chat-messages .chat-item")].map((r) => ({ ended: r.classList.contains("chat-item-ended"), text: r.innerText }))`);
+  check(rows.length === 3 && rows.filter((r) => r.ended).length === 1 && rows.find((r) => r.ended).text.includes("Chat with BT-C1 ended"), "the other two in it, live; BT-C1's greyed, the line said", rows);
   check(cal.errors.length === 0, "no page errors", cal.errors);
   await cal.close();
 
@@ -82,10 +85,15 @@ await journey("chatreload: a reload's 'ended' keeps the list, never takes a mess
   await watchBanners(eve);
   await eve.click("btn-chat");
   await eve.eval(`openChat(ensurePeer({ id: ${e1}, name: "BT-Page2" })), true`);
-  await eve.waitFor(`!chats.has(realPeersById.get(${e1}))`, "closed", 10000);
+  // (owner, 2026-12-16: with a message of it on this phone — a live one
+  // heard before — kept, read-only, to report, its last line the neutral
+  // close; with none: closed, the line in the banner)
+  const endedE1 = `!chats.has(realPeersById.get(${e1}))`;
+  await eve.waitFor(endedE1, "closed — or kept, ended", 10000);
   check(gone.count() === 1, "answered: none");
-  await eve.waitFor(`window.__banners.length > 0`, "a line said", 5000);
-  check((await eve.eval(`window.__banners`)).includes("Chat with BT-Page2 ended"), "the neutral line", await eve.eval(`window.__banners`));
+  const neutral = `window.__banners.includes("Chat with BT-Page2 ended") || [...document.querySelectorAll(".chat-ended-note p")].some((p) => p.textContent === "Chat with BT-Page2 ended")`;
+  await eve.waitFor(neutral, "the neutral line", 5000);
+  if (await eve.eval(`endedRowsOf(${e1}).length > 0`)) check(await eve.eval(`chats.get(endedRowsOf(${e1})[0]).ended.why === "neutral" && chats.get(endedRowsOf(${e1})[0]).msgs.length > 0`), "kept: its messages, the neutral close");
   check(eve.errors.length === 0, "no page errors", eve.errors);
   await eve.close();
 
@@ -179,7 +187,8 @@ await journey("chatreload: a reload's 'ended' keeps the list, never takes a mess
   check((await hal.eval(`chatsMore`)) === cursorBefore, "the same cursor (page 1 unchanged)");
   await page2.release();
   await hal.waitFor(`!olderLoading`, "the old page landed", 10000);
-  check(!(await hal.eval(`chats.has(realPeersById.get(${h1}))`)), "BT-C1 not back");
+  // (kept, ended, to report — owner, 2026-12-16 — never back LIVE)
+  check(await hal.eval(`!chats.has(realPeersById.get(${h1}))`), "BT-C1 not back live", await hal.eval(`(() => { const c = chats.get(realPeersById.get(${h1})); return c ? { ended: c.ended, msgs: c.msgs.length, loaded: c.loaded } : null; })()`));
   check(!(await hal.eval(`unreadRest.has(${h1})`)), "nor its unread");
   check(hal.errors.length === 0, "no page errors", hal.errors);
   await hal.close();

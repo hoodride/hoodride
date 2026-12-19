@@ -2,11 +2,12 @@
 // with Bob open; she drops off; meanwhile the chat ends (here: as the
 // cleanup ends one). When she's back, the reconnect can't know why it went
 // — so it says neither "away" nor "ended it": "Chat with BT-GoneBob ended",
-// and the chat closes. Before, it reopened EMPTY, with no word.
+// and the chat is kept, read-only, to report (owner, 2026-12-16). Before,
+// it reopened EMPTY, with no word.
 import { journey, step, check, server } from "./cdp.mjs";
 import { openChatWith, typeText, send, dropAndWait, restoreAndWait, goOnline, sees } from "./app.mjs";
 
-await journey("chatgone: a chat gone while you were away — closed on your return, with a neutral line", async (browser) => {
+await journey("chatgone: a chat gone while you were away — kept read-only on your return, with a neutral line", async (browser) => {
   step("Ann and Bob chat; Ann has it open");
   const bob = await browser.person("BT-GoneBob");
   const ann = await browser.person("BT-GoneAnn");
@@ -22,9 +23,12 @@ await journey("chatgone: a chat gone while you were away — closed on your retu
   await dropAndWait(ann);
   await server(`close_chat ${annId} ${bobId}`);
 
-  step("back: the chat closes, with 'Chat with BT-GoneBob ended' — not an empty chat");
+  // (owner, 2026-12-16: kept, read-only, to report — journey chatended)
+  step("back: the chat kept, ended — 'Chat with BT-GoneBob ended', its messages — never an empty chat");
   await restoreAndWait(ann);
-  await ann.waitFor(`document.getElementById("chat").classList.contains("hidden")`, "the chat closed", 10000);
-  await ann.waitFor(`document.getElementById("banner").textContent === "Chat with BT-GoneBob ended"`, "the neutral line");
-  check(!(await ann.eval(`chats.has(realPeersById.get(${bobId}))`)), "no chat with Bob left");
+  await ann.waitFor(`(endedRowsOf(${bobId}).length ? chats.get(endedRowsOf(${bobId})[0]).ended : null)`, "kept, ended", 10000);
+  check((await ann.eval(`chats.get(endedRowsOf(${bobId})[0]).ended.why`)) === "neutral", "why, it can't know: the neutral close");
+  check(JSON.stringify(await ann.eval(`chats.get(endedRowsOf(${bobId})[0]).msgs.map((m) => m.text)`)) === JSON.stringify(["see you soon"]), "its message kept — not an empty chat");
+  await ann.eval(`openChat(endedRowsOf(${bobId})[0]), true`);
+  await ann.waitFor(`[...document.querySelectorAll(".chat-ended-note p")].some((p) => p.textContent === "Chat with BT-GoneBob ended")`, "the neutral line");
 });
