@@ -56,6 +56,11 @@ defmodule Hoodride.MixProject do
       {:bandit, "~> 1.5"},
       {:req, "~> 0.5"},
       {:hammer, "~> 7.0"},
+      # the world's time-zone rules (IANA's, built in): the admin's counts
+      # per day in the zone they pick (owner, 2026-12-19 — Elixir ships no
+      # zone rules; `tz` is the most-recommended library, tested against
+      # ~10 million past dates). Updated when countries change their rules
+      {:tz, "~> 0.28.4"},
       # the admin's server dashboard (owner, 2026-12-10): the Phoenix team's
       # LiveDashboard and what it runs on — official Phoenix libraries,
       # behind the admin sign-in only (HoodrideWeb.AdminAuth)

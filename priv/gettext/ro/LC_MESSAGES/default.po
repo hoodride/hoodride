@@ -173,6 +173,14 @@ msgstr "Contestații"
 msgid "Apply to be a driver"
 msgstr "Cere să devii șofer"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Approval taken back"
+msgstr "Aprobare retrasă"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Approval taken back."
+msgstr "Aprobare retrasă."
+
 #: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Approvals"
 msgstr "Aprobări"
@@ -248,6 +256,10 @@ msgstr "Suspendare ridicată"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Ban lifted."
 msgstr "Suspendare ridicată."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Ban {name}"
+msgstr "Suspendă: {name}"
 
 #: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Banned"
@@ -610,6 +622,10 @@ msgid "Couldn't use that text — check it and save again."
 msgstr "Textul acela nu poate fi folosit — verifică-l și salvează din nou."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Country of who runs it"
+msgstr "Țara operatorului"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Currency"
 msgstr "Monedă"
 
@@ -657,6 +673,10 @@ msgstr "Detalii (opțional)"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Dismiss"
 msgstr "Respinge"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Dismiss reports: {name}"
+msgstr "Respinge raportările: {name}"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Dismissed."
@@ -840,6 +860,10 @@ msgstr "Doar numele – trimite linkuri, nume de utilizator și numere în chat"
 msgid "Keep ban"
 msgstr "Păstrează suspendarea"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Keep the ban on {name}"
+msgstr "Păstrează suspendarea: {name}"
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Kept on this phone until you sign out"
 msgstr "Păstrate pe acest telefon până te deconectezi"
@@ -863,6 +887,10 @@ msgstr "Pagini legale"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Lift ban"
 msgstr "Ridică suspendarea"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Lift the ban on {name}"
+msgstr "Ridică suspendarea: {name}"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Link preview line"
@@ -1048,6 +1076,10 @@ msgstr "Nu e un cod de monedă — alege una din listă."
 msgid "Not a name we can use — at most {n} characters, without < > & ` { }, quote marks or backslashes."
 msgstr "Numele acesta nu poate fi folosit — cel mult {n} caractere, fără < > & ` { }, ghilimele sau bare oblice inverse."
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Not a time zone — pick one from the list."
+msgstr "Nu e un fus orar — alege unul din listă."
+
 #: priv/static/app.js
 msgid "Not added"
 msgstr "Neadăugat"
@@ -1071,6 +1103,10 @@ msgstr "Notă (opțional)"
 #: priv/static/app.js
 msgid "Note: too long — at most {n}"
 msgstr "Notă: prea lungă — cel mult {n}"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Nothing was taken back."
+msgstr "Nu s-a retras nimic."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Nothing yet."
@@ -1214,6 +1250,10 @@ msgstr "Reîmprospătează de la Google"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Reject"
 msgstr "Respinge"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reject {name}"
+msgstr "Respinge: {name}"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Rejected"
@@ -1382,6 +1422,10 @@ msgstr "Pasagerii văd asta ca să te găsească"
 msgid "Riders who leave something in your car can call you. It's sent only to the people you ride with, and never shown on your card."
 msgstr "Pasagerii care uită ceva în mașina ta te vor putea suna. E trimis doar persoanelor cu care mergi și nu apare niciodată pe cardul tău."
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Rides are counted by the day in this time zone."
+msgstr "Cursele sunt numărate pe zile în acest fus orar."
+
 #: priv/static/index.html
 msgid "Rides from your neighborhood"
 msgstr "Curse cu vecinii tăi"
@@ -1502,7 +1546,7 @@ msgstr "Configurări › Intimitate și securitate › Servicii de localizare �
 msgid "Settings › Privacy & Security › Location Services › {app} › While Using the App, and turn on Precise Location"
 msgstr "Configurări › Intimitate și securitate › Servicii de localizare › {app} › La utilizarea aplicației, și activează Localizare precisă"
 
-#: lib/hoodride_web/controllers/admin_people_controller.ex
+#: lib/hoodride_web/admin_lists.ex
 msgid "Show more"
 msgstr "Afișează mai multe"
 
@@ -1571,6 +1615,14 @@ msgstr "Încă îți căutăm locul — încearcă din nou peste un moment sau a
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Stop their reports"
 msgstr "Oprește raportările lui"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Take back approval"
+msgstr "Retrage aprobarea"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Take back approval: {name}"
+msgstr "Retrage aprobarea: {name}"
 
 #: priv/static/app.js
 msgid "Tap again to end"
@@ -1649,10 +1701,6 @@ msgid "Their appeal"
 msgstr "Contestația persoanei"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Their country"
-msgstr "Țara operatorului"
-
-#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "These pages are a template. You're responsible for them — check them with a lawyer where you are."
 msgstr "Aceste pagini sunt un șablon. Tu ești responsabil pentru ele — cere unui avocat din țara ta să le verifice."
 
@@ -1685,12 +1733,16 @@ msgid "This page doesn't exist."
 msgstr "Pagina aceasta nu există."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Time zone for counts"
+msgstr "Fusul orar pentru numărători"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "To add an admin, run hoodride-admin-link on the server."
 msgstr "Ca să adaugi un administrator, rulează hoodride-admin-link pe server."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Today (UTC)"
-msgstr "Azi (UTC)"
+msgid "Today ({zone})"
+msgstr "Azi ({zone})"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Too dark to read on the app — pick a lighter color."
@@ -1747,6 +1799,10 @@ msgstr "Deblochează"
 #: priv/static/app.js
 msgid "Unblock {name}?"
 msgstr "Deblochezi pe {name}?"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Undo"
+msgstr "Anulează"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Unsafe driving"

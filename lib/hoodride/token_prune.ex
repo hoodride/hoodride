@@ -29,7 +29,7 @@ defmodule Hoodride.TokenPrune do
   use GenServer
   require Logger
 
-  alias Hoodride.{Limits, SessionTokens, Sweeper}
+  alias Hoodride.{Limits, Repo, SessionTokens, Sweeper}
 
   def start_link(opts) do
     every =
@@ -118,14 +118,62 @@ defmodule Hoodride.TokenPrune do
     prune_error_log()
 
     with {:ok, tokens} <- SessionTokens.prune_expired() do
-      {:ok,
-       tokens + Hoodride.Moderation.prune_appeals() + Hoodride.Reports.prune() +
-         Hoodride.Reports.prune_deleted() + Hoodride.Accounts.fill_sign_in_codes() +
-         Hoodride.Blocks.prune_kept() +
-         Hoodride.Admin.prune_actions()}
+      n =
+        tokens + Hoodride.Moderation.prune_appeals() + Hoodride.Reports.prune() +
+          Hoodride.Reports.prune_deleted() + Hoodride.Accounts.fill_sign_in_codes() +
+          Hoodride.Blocks.prune_kept() +
+          Hoodride.Admin.prune_actions()
+
+      fold_log()
+      {:ok, n}
     end
   rescue
     e in [Exqlite.Error, DBConnection.ConnectionError] -> {:error, Exception.message(e)}
+  end
+
+  # the write-ahead log folded into the database file AND emptied, right
+  # after the day's deletions — the usual practice for personal data
+  # (secure_delete, then a TRUNCATE checkpoint: deleted rows' older copies
+  # left in the log's frames otherwise — antonz.org "Secure delete in
+  # SQLite"; sqlite.org/pragma.html wal_checkpoint). On a connection of its
+  # own, opened for it and closed after, with a short wait of its own (500
+  # ms, exqlite's set_busy_timeout): the pool's connections never touched —
+  # `PRAGMA busy_timeout` there replaces exqlite's own busy handler for good
+  # (round B4; deps/exqlite connection.ex; sqlite.org c3ref/busy_timeout).
+  # Readers never wait (TRUNCATE "does not impede readers"), writers at most
+  # that half second; out of time it goes on as PASSIVE — said (a warning:
+  # the admin's Download shows it), tried again tomorrow. Its columns:
+  # busy, frames in the log, frames folded (c3ref/wal_checkpoint_v2.html)
+  @doc false
+  def fold_log(path \\ Keyword.get(Application.get_env(:hoodride, Repo, []), :database)) do
+    # (round B5: never created — a wrong path fails, warned, rather than an
+    # empty file quietly "folded": sqlite.org/c3ref/open.html)
+    {:ok, db} = Exqlite.Sqlite3.open(path, mode: :readwrite)
+
+    result =
+      try do
+        :ok = Exqlite.Sqlite3.set_busy_timeout(db, 500)
+        {:ok, st} = Exqlite.Sqlite3.prepare(db, "PRAGMA wal_checkpoint(TRUNCATE)")
+
+        try do
+          Exqlite.Sqlite3.fetch_all(db, st)
+        after
+          Exqlite.Sqlite3.release(db, st)
+        end
+      after
+        Exqlite.Sqlite3.close(db)
+      end
+
+    case result do
+      {:ok, [[0, log, log]]} when log >= 0 -> :ok
+      other -> Logger.warning("database log not folded today (#{inspect(other, limit: 3)})")
+    end
+
+    :ok
+  rescue
+    e ->
+      Logger.warning("database log not folded (#{Exception.message(e)})")
+      :ok
   end
 
   defp prune_error_log do

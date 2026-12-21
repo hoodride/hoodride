@@ -32,10 +32,20 @@ if ! cmp -s deploy/journald-hoodride.conf /etc/systemd/journald.conf.d/hoodride.
   exit 1
 fi
 
+# the tunnel's unit must be THIS version's — round B9: it never sees other
+# users' processes (a second layer; the cookie opens nothing since round
+# B10). Only setup.sh puts it in place, and restarts a running tunnel to
+# apply it
+if ! cmp -s deploy/cloudflared.service /etc/systemd/system/cloudflared.service; then
+  echo "deploy: the tunnel's settings aren't this version's — run first:"
+  echo "  sudo bash $PWD/deploy/setup.sh"
+  exit 1
+fi
+
 # the root-owned helpers (sudo_rules.sh) must be THIS version's — an old
 # database copy step with a new deploy could copy the wrong files. Stopped
 # before anything is built: reinstalling them asks for your password.
-for pair in db_copy.sh:hoodride-db-copy host.sh:hoodride-host socket_get.sh:hoodride-socket-get admin_link.sh:hoodride-admin-link admin_remove.sh:hoodride-admin-remove; do
+for pair in db_copy.sh:hoodride-db-copy host.sh:hoodride-host socket_get.sh:hoodride-socket-get admin_link.sh:hoodride-admin-link admin_remove.sh:hoodride-admin-remove migrate.sh:hoodride-migrate; do
   if ! cmp -s "deploy/${pair%%:*}" "/usr/local/sbin/${pair#*:}"; then
     echo "deploy: /usr/local/sbin/${pair#*:} isn't this version's deploy/${pair%%:*} — run first:"
     echo "  sudo bash $PWD/deploy/sudo_rules.sh"
@@ -57,7 +67,13 @@ rm -f "$NEW/releases/COOKIE"
 STATIC="$(ls -d "$NEW"/lib/hoodride-*/priv/static)"
 mix hoodride.minify --in-place "$STATIC" --keep "$HOME/.cache/hoodride"
 
-# stop, copy the database, switch, start, check — or put the database AND
+# (round B10) the older database copies pruned to the newest 2 FIRST: this
+# deploy's own copy makes 3 — and a retry after one that failed (short of
+# disk, say) never piles one more on
+sudo /usr/local/sbin/hoodride-db-copy prune 2
+
+# stop, copy the database, its database changes (the release phase), switch,
+# start, check — or put the database AND
 # the code back as they were (switch.sh). Not live: stop here.
 "$(dirname "$0")/switch.sh" "$NEW"
 # anything Cloudflare adds to the pages that the CSP doesn't know (warns only)

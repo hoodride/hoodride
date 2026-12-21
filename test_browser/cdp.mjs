@@ -531,6 +531,26 @@ function page(cdp, sessionId, name, browserContextId) {
         },
       };
     },
+    // (round B5 — Playwright's request assertions) every POST the page
+    // sends, counted as it LEAVES (fetch or a plain form submit alike) —
+    // "nothing sent" checked by the request itself, never by waiting for a
+    // landing a busy PC could make late. `count()`, `stop()`
+    async countPosts(urlPart = "") {
+      let posts = 0;
+      let done = false;
+      await send("Network.enable");
+      cdp.on((msg) => {
+        if (done || msg.sessionId !== sessionId || msg.method !== "Network.requestWillBeSent") return;
+        const r = msg.params.request;
+        if (r.method === "POST" && r.url.includes(urlPart)) posts++;
+      });
+      return {
+        count: () => posts,
+        stop() {
+          done = true;
+        },
+      };
+    },
     // one file that arrives BROKEN (owner, 2026-11-19): the first `times`
     // requests matching `urlPattern` answered "200 OK" with `body` instead
     // — empty, cut off, anything — then the real file. Past the offline
@@ -803,8 +823,21 @@ function page(cdp, sessionId, name, browserContextId) {
     // a real mouse click at a point on the page (e.g. on the map)
     // a real mouse drag from one point to another (as a finger drags the map)
     // a finger put down (no move yet) — and lifted, later, by release()
+    // a mouse's double-click at (x, y): two clicks, the second counted as
+    // the double — as the browser gets them from a person
+    async doubleClick(x, y) {
+      for (const clickCount of [1, 2]) {
+        await send("Input.dispatchMouseEvent", { type: "mousePressed", x, y, button: "left", buttons: 1, clickCount });
+        await send("Input.dispatchMouseEvent", { type: "mouseReleased", x, y, button: "left", buttons: 0, clickCount });
+      }
+    },
     async press(x, y) {
       await send("Input.dispatchMouseEvent", { type: "mousePressed", x, y, button: "left", buttons: 1, clickCount: 1 });
+    },
+    // (round B11) a real mouse-wheel scroll at a point — the admin's own
+    // scroll, through Chrome's input as a person's
+    async wheel(x, y, deltaX, deltaY) {
+      await send("Input.dispatchMouseEvent", { type: "mouseWheel", x, y, deltaX, deltaY });
     },
     async release(x, y) {
       await send("Input.dispatchMouseEvent", { type: "mouseReleased", x, y, button: "left", buttons: 0, clickCount: 1 });
@@ -840,6 +873,16 @@ function page(cdp, sessionId, name, browserContextId) {
     // (before the page's own): e.g. a watcher of what each frame shows
     async onEveryPage(source) {
       await send("Page.addScriptToEvaluateOnNewDocument", { source });
+    },
+    // an input method's composition in the focused field — Korean, Japanese,
+    // Chinese, Android's keyboards: `text` shown as being composed
+    // (compositionstart/update, input events marked isComposing); `commit`:
+    // the text put in for good (compositionend)
+    async compose(text) {
+      await send("Input.imeSetComposition", { text, selectionStart: text.length, selectionEnd: text.length });
+    },
+    async commit(text) {
+      await send("Input.insertText", { text });
     },
     // type into the focused field as a keyboard would (real input events)
     async type(text) {

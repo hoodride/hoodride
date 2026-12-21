@@ -177,7 +177,7 @@ await journey("adminadmins: the page menu (bar / rail); the Admins page — remo
 
   step("Home: the Today card first — the numbers");
   await ann.goto(`${BASE}/admin`);
-  check((await ann.eval(`document.querySelector(".admin-card h2").textContent`)) === "Today (UTC)", "Today first");
+  check((await ann.eval(`document.querySelector(".admin-card h2").textContent`)) === "Today (\u2068UTC\u2069)", "Today first");
   check((await ann.eval(`document.querySelectorAll(".admin-stat").length`)) === 5, "five numbers");
 
   // (round 38: a form POST that redirects on to Google is blocked by the

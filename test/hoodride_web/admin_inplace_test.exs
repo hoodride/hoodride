@@ -161,10 +161,14 @@ defmodule HoodrideWeb.AdminInplaceTest do
   # beside them (ride, upto, ban_at: they change while the page is open). A
   # new hidden field is one or the other: said here, and in admin.js
   test "every hidden field of the panel's forms: what it's about, or a stale-page guard" do
-    about = ~w(user_id what identity id from q)
+    # (round B3: an appeal's Lift and Keep forms told apart by `decision` —
+    # admin.js's identity reads it too)
+    about = ~w(user_id what identity id from q decision)
     # (dismiss_upto: the newest report someone sent, as the page showed it —
     # round 19)
-    guards = ~w(ride upto dismiss_upto ban_at _csrf_token)
+    # (round B4: `undo` — the greyed row's Undo, held to the approval it made)
+    # (round B6: `at` — the approval an Undo belongs to, Fowler's lock stamp)
+    guards = ~w(ride upto dismiss_upto ban_at undo at _csrf_token)
 
     js = File.read!("priv/static/admin.js")
 

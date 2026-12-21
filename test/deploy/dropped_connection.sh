@@ -16,7 +16,10 @@ case "\$1" in
   start) echo "start \$rel" >> "$A/log"; [ "\$rel" = "$NEW" ] && echo "changed" >> "$R/db/hoodride.db"; exit 0 ;;
 esac
 SC
-printf '#!/bin/bash\nexec bash "%s/deploy/db_copy.sh" "$@"\n' "$PROJ" > "$R/dbcopy.sh"
+printf '#!/bin/bash\n[ "$1" = restore ] && echo restore >> "%s/log"\nexec bash "%s/deploy/db_copy.sh" "$@"\n' "$A" "$PROJ" > "$R/dbcopy.sh"
+# (round B7: the release phase's database changes — a stand-in, never the
+# real sudo, which would wait for a password)
+printf '#!/bin/bash\nif [ "$1" = --stop ]; then echo "migrate stop" >> "%s/log"; exit 0; fi\necho "migrate $(basename "$1")" >> "%s/log"\n' "$A" "$A" > "$R/migrate.sh"
 
 # the check, on the new release: the connection drops (reader killed,
 # then a hang-up to the deploy), and it never answers
@@ -41,7 +44,7 @@ chmod +x "$R"/*.sh
 
 export HOODRIDE_DB_DIR="$R/db" HOODRIDE_DB_COPIES="$R/copies" HOODRIDE_APP="$A" \
   HOODRIDE_DEPLOY_LOG="$R/deploy.log" HOODRIDE_SYSTEMCTL="$R/systemctl.sh" \
-  HOODRIDE_DBCOPY="$R/dbcopy.sh" FAKE_R="$R" FAKE_NEW="$NEW" \
+  HOODRIDE_DBCOPY="$R/dbcopy.sh" HOODRIDE_MIGRATE="$R/migrate.sh" FAKE_R="$R" FAKE_NEW="$NEW" \
   HOODRIDE_HEALTHY="$R/health.sh \$PPID"
 bash "$SWITCH" "$A/releases/$NEW" | "$R/reader.sh"
 sleep 2

@@ -288,6 +288,22 @@ await journey("adminapprove: Drivers only — an unapproved driver off the map, 
   })()`);
   check(held31.marker && held31.held, "no reload; held for the delete's answer", held31);
 
+  // (round B3) Ivy signed up before approvals were on and never asked for
+  // anything — her app open, a rider: Everyone puts her on the waiting
+  // screen, and opening it is her asking (Mastodon's model: no
+  // grandfathering — owner, 2026-12-11)
+  const ivy = await browser.person("BT-ApIvy");
+  const ivyId = await ivy.id();
+  // (as Fay's, below: a pass under 5 s old is retried, never fetched anew,
+  // until it's a minute old — app.js's onError, against a whole city asking
+  // at once in an outage. Pre-existing; reported to the owner, round B3)
+  await ivy.waitFor(`performance.now() - socketTokenAt > 5500`, "Ivy's app open a while", 15000);
+  // (round B4: not in the queue before — never asked)
+  await ann.goto(`${BASE}/admin/approvals`);
+  // (round B5: the Approvals page itself — a sign-in or error page lacks
+  // her name too, and would prove nothing)
+  check((await ann.eval(`location.pathname === "/admin/approvals" && [...document.querySelectorAll("h1, h2")].some((h) => h.textContent.trim() === "Approvals")`)), "on the Approvals page", { href: await ann.eval(`location.href`), t: (await text(ann)).slice(0, 300) });
+  check(!(await text(ann)).includes("BT-ApIvy"), "Ivy not waiting before Everyone", await text(ann));
   step("Everyone: Fay, connected and not approved — her waiting screen, never back on a held pass");
   await fay.waitFor(`performance.now() - socketTokenAt > 5500`, "Fay's app open a while", 15000);
   await fay.eval(`(window.__tokAsks = [], window.__af41 = apiFetch, apiFetch = async (u, o) => { const r = await window.__af41(u, o); if (String(u).includes("socket_token")) window.__tokAsks.push({ at: Math.round(performance.now()), status: r.status }); return r; }, true)`);
@@ -305,6 +321,17 @@ await journey("adminapprove: Drivers only — an unapproved driver off the map, 
     throw err;
   }
   check((await fay.eval(`document.getElementById("gate-title").textContent`)) === "Waiting for approval", "Fay: Waiting for approval");
+  try {
+    await ivy.waitFor(`document.getElementById("screen-banned").classList.contains("active")`, "Ivy: her waiting screen too", 30000);
+  } catch (err) {
+    const diag = await ivy.eval(`({ now: Math.round(performance.now()), tokenAt: Math.round(socketTokenAt), fails: failsSinceOpen, screen: (document.querySelector(".screen.active") || {}).id, gate: gateReloading, href: location.href, conn: typeof socket !== "undefined" && socket ? socket.connectionState() : null })`).catch((e) => String(e));
+    console.log("Ivy: " + JSON.stringify(diag));
+    throw err;
+  }
+  check((await ivy.eval(`document.getElementById("gate-title").textContent`)) === "Waiting for approval", "Ivy: Waiting for approval");
+  await ann.goto(`${BASE}/admin/approvals`);
+  check((await text(ann)).includes("BT-ApIvy"), "Ivy in the Approvals queue — asked by opening the app", await text(ann));
+  void ivyId;
 
   step("Everyone: Eve, new, opens the app — 'Waiting for approval', the server refusing the rest");
   const eve = await browser.visitor("BT-ApEve");
@@ -350,7 +377,8 @@ await journey("adminapprove: Drivers only — an unapproved driver off the map, 
   const eveRow = afterRows.find((r) => r.who === "Eve");
   check(eveRow && eveRow.done && eveRow.says === "Approved.", "Eve's row: in place, greyed, 'Approved.'", afterRows);
   check(JSON.stringify(afterRows.map((r) => [r.who, r.top, r.h])) === JSON.stringify(before.map((r) => [r.who, r.top, r.h])), "no row moved, none a different height", { before, afterRows });
-  check((await ann.eval(`document.querySelectorAll('.admin-row-done form, .admin-row-done button').length`)) === 0, "nothing to tap in it");
+  // (owner, 2026-12-19: Approve's undo — the one thing left to tap in it)
+  check((await ann.eval(`[...document.querySelectorAll('.admin-row-done form')].map((f) => f.getAttribute("action")).join(",")`)) === "/admin/approvals/take-back", "nothing to tap in it but Undo");
   // (round 7) a phone's address bar going away as the admin scrolls: the
   // window only taller — every greyed row keeps its height (a resize let
   // them all go, and the rows below jumped under the thumb)
@@ -380,6 +408,11 @@ await journey("adminapprove: Drivers only — an unapproved driver off the map, 
   // (and held: its height still set — a released row the same size by
   // chance proved nothing: round 9)
   check(await ann.eval(`[...document.querySelectorAll(".admin-row-done")].every((li) => li.style.height !== "")`), "pinch-zoom: the greyed rows' heights still held");
+  // (round B3) held as the browser draws them — the Content-Security-Policy
+  // refuses a style ATTRIBUTE (style-src 'self'): a morph copying one left
+  // the row its natural height, the rows below moving up
+  const held = await ann.eval(`[...document.querySelectorAll(".admin-row-done")].map((li) => ({ held: li.style.height, drawn: Math.round(li.getBoundingClientRect().height) + "px", attr: li.getAttribute("style") }))`);
+  check(held.length > 0 && held.every((r) => r.held === r.drawn), "the greyed rows drawn at their held heights", held);
   // a second approval — on a computer this time: Eve's row still there,
   // as it was; Hal's greyed too; still nothing moved
   await ann.normalView();
@@ -403,10 +436,17 @@ await journey("adminapprove: Drivers only — an unapproved driver off the map, 
     afterTwo
   );
   check(!afterTwo.some((r) => r.who === "Fay"), "Fay, turned down by another admin meanwhile: gone, not greyed", afterTwo);
-  // (Fay's row above them went: Eve and Hal as they were to each other)
-  const gap = (rows) => rows.find((r) => r.who === "Hal").top - rows.find((r) => r.who === "Eve").top;
+  // (Fay's row went: Eve and Hal as they were to each other — less Fay's
+  // own room when hers was between them. Where she is depends on when her
+  // app asked again, before or after Eve's: the test's race, not the app's
+  // — round B2, a run where she was between)
+  const at = (rows, w) => rows.find((r) => r.who === w);
+  const gap = (rows) => at(rows, "Hal").top - at(rows, "Eve").top;
+  const fayRow = at(before2, "Fay");
+  const between = fayRow && fayRow.top > at(before2, "Eve").top && fayRow.top < at(before2, "Hal").top;
+  const want = between ? fayRow.top - at(before2, "Eve").top : gap(before2);
   const hs = (rows) => rows.filter((r) => r.who !== "Fay").map((r) => [r.who, r.h]);
-  check(gap(afterTwo) === gap(before2) && JSON.stringify(hs(afterTwo)) === JSON.stringify(hs(before2)), "Eve's and Hal's rows: none moved apart, none a different height", { before2, afterTwo });
+  check(gap(afterTwo) === want && JSON.stringify(hs(afterTwo)) === JSON.stringify(hs(before2)), "Eve's and Hal's rows: none moved apart (but for Fay's room), none a different height", { before2, afterTwo, between });
   // (round 6) the window made narrow after: a greyed row's height was its
   // old one, its words wrapped past it — over the next row's buttons, which
   // a tap couldn't reach (its opacity paints it above them). None spills

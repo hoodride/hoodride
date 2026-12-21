@@ -237,7 +237,7 @@ defmodule HoodrideWeb.AdminWebTest do
 
       assert List.flatten(cards) ==
                [
-                 "Today (UTC)",
+                 "Today (\u2068UTC\u2069)",
                  "Server dashboard",
                  "Currency",
                  "Approvals",

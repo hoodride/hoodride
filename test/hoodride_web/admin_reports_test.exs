@@ -270,7 +270,10 @@ defmodule HoodrideWeb.AdminReportsTest do
     body = ann |> admin_conn() |> get("/admin/reports") |> html_response(200)
 
     [chat_html] =
-      Regex.run(~r{<details class="admin-report-chat" data-report="\d+">.*?</details>}s, body)
+      Regex.run(
+        ~r{<details class="admin-report-chat" id="report-chat-\d+" data-report="\d+">.*?</details>}s,
+        body
+      )
 
     minis =
       Regex.scan(
@@ -331,7 +334,10 @@ defmodule HoodrideWeb.AdminReportsTest do
     body = ann |> admin_conn() |> get("/admin/reports") |> html_response(200)
 
     [chat_html] =
-      Regex.run(~r{<details class="admin-report-chat" data-report="\d+">.*?</details>}s, body)
+      Regex.run(
+        ~r{<details class="admin-report-chat" id="report-chat-\d+" data-report="\d+">.*?</details>}s,
+        body
+      )
 
     texts =
       Regex.scan(
@@ -371,7 +377,10 @@ defmodule HoodrideWeb.AdminReportsTest do
     body = ann |> admin_conn() |> get("/admin/reports") |> html_response(200)
 
     [chat_html] =
-      Regex.run(~r{<details class="admin-report-chat" data-report="\d+">.*?</details>}s, body)
+      Regex.run(
+        ~r{<details class="admin-report-chat" id="report-chat-\d+" data-report="\d+">.*?</details>}s,
+        body
+      )
 
     assert chat_html =~ "Messages sent with it: 2"
 
@@ -417,7 +426,10 @@ defmodule HoodrideWeb.AdminReportsTest do
     body = ann |> admin_conn() |> get("/admin/reports") |> html_response(200)
 
     [chat_html] =
-      Regex.run(~r{<details class="admin-report-chat" data-report="\d+">.*?</details>}s, body)
+      Regex.run(
+        ~r{<details class="admin-report-chat" id="report-chat-\d+" data-report="\d+">.*?</details>}s,
+        body
+      )
 
     assert chat_html =~ "Messages sent with it: 2"
     # (its report's id: the fold opened kept open after a save is that one —
@@ -471,7 +483,10 @@ defmodule HoodrideWeb.AdminReportsTest do
     body = ann |> admin_conn() |> get("/admin/reports") |> html_response(200)
 
     [chat_html] =
-      Regex.run(~r{<details class="admin-report-chat" data-report="\d+">.*?</details>}s, body)
+      Regex.run(
+        ~r{<details class="admin-report-chat" id="report-chat-\d+" data-report="\d+">.*?</details>}s,
+        body
+      )
 
     assert chat_html =~ "only one"
     refute chat_html =~ "admin-chat-break"
@@ -501,7 +516,10 @@ defmodule HoodrideWeb.AdminReportsTest do
     body = ann |> admin_conn() |> get("/admin/reports") |> html_response(200)
 
     [chat_html] =
-      Regex.run(~r{<details class="admin-report-chat" data-report="\d+">.*?</details>}s, body)
+      Regex.run(
+        ~r{<details class="admin-report-chat" id="report-chat-\d+" data-report="\d+">.*?</details>}s,
+        body
+      )
 
     whose =
       Regex.scan(~r{<li><strong>(.*?)</strong>}s, chat_html, capture: :all_but_first)
@@ -536,7 +554,10 @@ defmodule HoodrideWeb.AdminReportsTest do
     body = ann |> admin_conn() |> get("/admin/reports") |> html_response(200)
 
     [chat_html] =
-      Regex.run(~r{<details class="admin-report-chat" data-report="\d+">.*?</details>}s, body)
+      Regex.run(
+        ~r{<details class="admin-report-chat" id="report-chat-\d+" data-report="\d+">.*?</details>}s,
+        body
+      )
 
     assert chat_html =~
              ~s(<strong><span class="admin-avatar admin-avatar-mini" aria-hidden="true">B</span><bdi>Bo</bdi></strong>)

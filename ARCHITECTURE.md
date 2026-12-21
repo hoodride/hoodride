@@ -921,11 +921,13 @@ Design notes:
     a limit is NOT logged by the app today (Thousand Island only emits
     `[:thousand_island, :acceptor, :emfile]`; +Q exhaustion raises "Unexpected
     error in accept"); cloudflared logs ERR and visitors get 502. `rel/`:
-    and **Erlang's node
-    ports on 127.0.0.1** — a default release listened on `0.0.0.0` (epmd 4369
-    + the node); `RELEASE_NODE=hoodride@127.0.0.1` (the default short name
-    didn't resolve to it: rpc failed). The cookie lives in the env file; the
-    release's world-readable `COOKIE` is deleted on deploy. Tested under
+    and, until round B10, **Erlang's node ports on 127.0.0.1** — a default
+    release listened on `0.0.0.0` (epmd 4369 + the node). Since round B10 the
+    app runs no distribution at all (`RELEASE_DISTRIBUTION=none`): no node
+    port, no epmd, `rpc`/`remote` gone on purpose. The cookie lives in the
+    env file; the release's world-readable `COOKIE` is deleted on deploy.
+    (The WSL check below, 2026-10, predates it — its "rpc via the env
+    cookie" no longer applies.) Tested under
     systemd in WSL Ubuntu 24.04: 24/24 checks, both limits at 1048576 (cloudflared reaches the
     socket, others and the admin can't; cloudflared can't read the database;
     only 127.0.0.1/::1 listeners; rpc via the env cookie; visitor IP as the
@@ -2950,7 +2952,16 @@ standard (the owner's rule: no wheels reinvented):
   eval` (Release.admin_link: its own VM opens the database, like
   `migrate`), never `rpc` — rpc hands the app's real release cookie to a
   command line other users can read (review round 1); eval's VM joins
-  nothing and gets a random throwaway cookie. Never "the first visitor
+  nothing and gets a random throwaway cookie. (Rounds B9/B10: the RUNNING
+  app's own command line carries its real cookie too — every release
+  start passes it as -setcookie — readable through /proc by every user on
+  the server, the system's own daemons included. So the app runs NO
+  distribution (RELEASE_DISTRIBUTION=none, rel/env.sh.eex — Elixir's mix
+  release docs): no node port and no epmd, nothing the cookie could open;
+  `rpc` and `remote` don't work, on purpose — every server tool uses
+  `eval`, which never starts distribution. As a second layer the tunnel's
+  user doesn't see other users' processes at all (ProtectProc=invisible in
+  deploy/cloudflared.service); SudoRulesTest.) Never "the first visitor
   becomes admin" (the setup-token pattern: OneUptime, Infisical; Mastodon's
   and Discourse's server commands). The code is Phoenix's own sign-in link
   recipe (phx.gen.auth, read in deps/phoenix): 32 random bytes, only the
@@ -3058,13 +3069,58 @@ standard (the owner's rule: no wheels reinvented):
   couldn't be made; "Couldn't load" comes after the check passed, which
   restarted it as any page does) (rounds 41, 42: the Today card's numbers ask
   every minute, and one busy moment cost a Google sign-in).
+- **Confirm what can't be undone** (owner, 2026-12-19 — NN/g, Microsoft:
+  confirm only the irreversible or high-impact; undo or nothing for the
+  rest, never every button): Dismiss (reports), Lift ban and Keep ban open
+  a fold first, its button naming whom it's about ("Dismiss reports: {name}",
+  "Lift the ban on {name}", "Keep the ban on {name}" — in the other 50
+  languages the action, a colon, the name: never a name declined into a
+  sentence); Ban and Reject were folds already, their buttons now name the
+  person. The opener stays, a tap closing the fold again (a way back out);
+  a click within the settle time after a fold opens is ignored (a
+  double-click's second click lands on its button — Chromium's
+  InputEventActivationProtector). Stop / Allow reports stay one tap (undone
+  in one); Approve stays one tap WITH an undo (owner, 2026-12-19 — NOT
+  otherwise undoable: no "un-approve" existed): its greyed row says
+  "Approved." with Undo — brought by Approve's own answer
+  (`done=approved&who=<id>`: a `<template class="admin-undo">` holding the
+  approval's stamp, offered only while it is this admin's), with no clock:
+  it stays until the next save or leaving the page (round B6 — Flutter
+  3.38/Material 3: a message with an action stays until acted on; the
+  10 s timer before kept producing edge cases). The server takes back only
+  that very approval — this admin's, its `approved_at` unchanged (Fowler's
+  optimistic offline lock), however late; People's approved rows "Take
+  back approval: {name}" behind a confirm fold (Approvals.take_back/3). Either
+  leaves them as before — waiting in their own place, when they asked kept;
+  never asked, still not (approving never makes up a date: round B5) —
+  stopped where approvals are on, recorded; admins are never stopped.
+  Approve changes nothing for someone already approved; an Undo or take
+  back that finds nothing to undo says "Nothing was taken back." (a fact,
+  not a reason). Not yet: someone turned down, approved, then undone comes
+  back waiting, not turned down (next batch — restoring the earlier
+  state). Lift/Keep of one appeal share `name="appeal-<id>"` (one open at a
+  time); one rule for every confirm fold's opener (round B6 — the
+  leading-edge guard against double clicks): the first click acts at once,
+  another within the settle time of the last open or shut is cancelled,
+  either way — by time, as Chromium's protector, since iPhones report every
+  tap as one click.
 - **Saves in place** (admin.js, owner 2026-12-15: every Save reloaded the
   page and jumped to its top): progressive enhancement, Turbo Drive's
   pattern — every admin POST form (not sign-out) sent from the page with
   fetch, the server's answer unchanged (Post/Redirect/Get: Back never sends
   it again). A redirect to the same page, or an answer that is a panel page
-  in the same language: its `<main>` swapped in (swapped, not morphed — no
-  library), what the admin has under their hands elsewhere carried into it
+  in the same language: its `<main>` put in place by **morphing** (owner,
+  2026-12-19 — the standard of Turbo 8, htmx 4, LiveView: idiomorph 0.8.0,
+  0BSD, vendored as priv/static/idiomorph.min.js, npm's sha512 checked) —
+  the page's elements updated, never replaced: the field being typed in
+  stays the same element, an input method's composition carried on (round
+  B2: a save landing mid-syllable doubled it, 김김민); each part's
+  listeners on elements through hoodAdmin.listen (dropped on restart —
+  morphed elements persist); row folds carry ids (ban-fold-, reject-fold-,
+  unban-fold-, lift-/keep-fold-, dismiss-fold-r<first report>,
+  report-chat-) so idiomorph pairs them, never rebuilding a fold closed
+  around a kept field. What the admin has under their hands elsewhere is
+  still decided by hand first, into the new page, then morphed in
   (Turbo's permanent elements, by hand: a form known by where it goes and
   its hidden fields — every one unique on its page; a value carried only if
   the admin changed it and what it stood on is still what the server has —
@@ -3119,7 +3175,34 @@ standard (the owner's rule: no wheels reinvented):
   The badges follow at once; a list whose marker differs from the one its
   page was drawn with shows "This list has changed." and Refresh (the list
   as it is now, without the last action's note). Never reloaded by
-  itself. The page reads its marker before its list (round 66): an item
+  itself. The bar is always laid out above its list, just unseen until it
+  shows (visibility: hidden — web.dev's placeholder pattern, rounds
+  B11/B12, owner): its space is its own in every language, width and text
+  size, so showing it moves nothing and covers nothing (floating, rounds
+  B8–B10 covered the heading, then the last rows). **Taps on a moved
+  control** (rounds B8–B12, owner: Chromium's InputEventActivationProtector,
+  IntersectionObserver v2's click check): every control on screen is
+  watched — where it is and since when; a save's press or click (a form
+  sent: Approve, Reject, Ban, Dismiss…) counts only on a control that has
+  been still for the settle time — links, Refresh and fold openers have
+  their own guards. Watched from a screen's height away (rootMargin), so
+  a control pushed INTO view by the page is caught; a move counts only
+  when the control is on screen in either frame (W3C Layout Instability —
+  a row shifting while wholly unseen is no shift), never from an empty box
+  (a closed fold's button), and a control coming within that margin as the
+  admin scrolls far has its place taken afresh (rounds B13/B14). Measured
+  at every press and click (moved = its place on screen
+  changed in a way the admin's own scroll doesn't explain and the browser's
+  scroll anchoring didn't keep; just put on the page = not still yet).
+  Checked at most once a frame (the page's size or content changing, a
+  scroll, a pinch-zoomed view panned) and at once when pressed or clicked;
+  the per-control rule never drops a press for a change elsewhere. The
+  landing guards are page-wide, on purpose: for the settle time after a
+  page is put in place, or after ANY fold is opened or shut (a confirm fold
+  since B7, a report's chat too since B14), every press is dropped — a
+  quick tap elsewhere then needs a retap (Chromium's protector: input just
+  after the UI changed). Narrowing that to the controls that moved: next
+  batch. The page reads its marker before its list (round 66): an item
   arriving in between brings the bar on the next ask, never lost. Stale
   actions are guarded by the server, not the bar: Dismiss decides only up
   to the newest report shown (`upto`), Lift ban only the ban shown
@@ -3380,10 +3463,47 @@ adminlook (Today and Activity: page tests).
   load-more for lookup lists; Meta/LinkedIn/Reddit for the queue's order):
   People shows everyone A→Z when the search is empty (or those by the
   name), Reports keeps its order (the most people first, then the longest
-  waiting); each Limits.admin_list_page at a time after the last shown —
-  keyset (People: name, id — Moderation.people_page/3; Reports: reporters,
-  first report's at and id — Reports.open_page/2, only that batch's chats
-  read), an opaque `after` (JSON, base64url; anything else: the start).
+  waiting); Approvals and Appeals oldest first (queues), Activity newest
+  first, every entry of its year reachable (owner, 2026-12-19 — Activity
+  had shown the newest 100 only); each Limits.admin_list_page at a time
+  after the last shown — keyset (People: name, id — Moderation.people_page/3;
+  Reports: reporters, first report's at and id — Reports.open_page/2, only
+  that batch's chats read; Approvals: applied_at, id —
+  Approvals.waiting_page/2; Appeals: at, id — Moderation.waiting_appeals_page/2;
+  Activity: at, id descending — Admin.actions_page/2), an opaque `after`
+  (JSON, base64url; anything else: the start). The helpers are shared
+  (HoodrideWeb.AdminLists: cursor, batch, Show more, the place a save goes
+  back to); admin.js loads any `ul[data-paged]`. Saves on Approvals and
+  Appeals keep `shown` and `after` too. **People's search as the admin
+  types** (owner, 2026-12-19): asked once they pause
+  (Limits.admin_search_wait_ms, 300 ms — the usual debounce), on every
+  change — a word an input method is still composing too (Android's
+  keyboard composes each English word until a space). Only what's under
+  the box is put in place: the box itself is never replaced (round B1: a
+  box swapped under Korean's syllable-by-syllable composition doubled
+  them — 김민 became 김미민). The search's list from its start (the form's
+  address and the words alone — never an old list's place); the newest
+  typing wins (an earlier search on its way is stopped, its answer never
+  shown); a save on its way: the search after it; the address the
+  search's (a reload or Back keeps it); signed out or another language
+  meanwhile: the browser goes there itself. A save landing while typing
+  keeps the box's words (data-keep, over the server's value). Search and
+  Enter as before (no script: the browser's own). Korean, Japanese or
+  Chinese being composed (Hangul, kana, CJK, Zhuyin, full-width letters) —
+  or ANY composition on a Chinese, Japanese or Korean page (pinyin and
+  romaji compose Latin letters first; Vue's default): asked once it's put
+  in (compositionend) — half a syllable finds no one; the wait kept across
+  a save's restart (round B3); Latin letters composed elsewhere (Android):
+  as they come.
+  The card is morphed (idiomorph, innerHTML): a fold the admin opened stays
+  open and what they typed in it stays (round B2 — the server knows
+  neither); the search box itself is never touched. A search landing sets
+  the saves' tap guard (hoodAdmin.landed — a tap within the settle time, or
+  pressed while a search was on its way, is the old list's: round B2, a
+  "Stop their reports" landed on another person); a save starting stops
+  the search on its way; the list's loader waits while one is. The panel keeps room for the
+  scrollbar (`scrollbar-gutter: stable`, MDN Baseline 2024): a short
+  result never shifts the centred layout sideways.
   admin.js asks for the next as the admin nears the end (an
   IntersectionObserver, 600 px ahead) or on "Show more" (a real link: no
   script, the next page alone), adds its rows (one already here never
@@ -3463,13 +3583,61 @@ adminlook (Today and Activity: page tests).
   database busy at that moment: the committed value pushed all the same. Dealt with (dismissed, or the person banned) → deleted `report_keep_ms` later.
 - **Today** (Hoodride.Stats): counts only — drivers online, ride requests
   waiting, rides today and in 7 days (`ride_counts`, one row a day,
-  counted at Rides.start_ride); the day is UTC's ("Today (UTC)" — the
-  wizard's site time zone later). Accounts in constant time: `row_counts`,
+  counted at Rides.start_ride); the day is the **counts' time zone's**
+  (owner, 2026-12-19 — one for the app, as Stripe's and Google Analytics'
+  reporting time zone): Admin.stats_zone, an IANA name an admin picks on
+  the Today card (UTC until then; the picker — the browser's own zone list,
+  Intl.supportedValuesOf, old names such as Chrome's "Asia/Calcutta" shown
+  and saved by their current ones — suggests this computer's zone, not
+  saved until Save; UTC listed once; Etc/GMT±N left out — IANA's signs
+  read backwards); its rules the `tz` library's (Elixir ships none —
+  config :elixir, :time_zone_database); the card says "Today (Los
+  Angeles, PST)" (Stats.zone_label — IST alone is India's, Israel's or
+  Ireland's), its title refreshed with its numbers (another admin's change
+  of zone). A
+  change of zone leaves the days before counted in the old one (as GA); a
+  zone the rules stop knowing counts by the UTC day. Accounts in constant time: `row_counts`,
   one row kept by two triggers on `users` (+1 insert, −1 delete, in the
   change's own transaction — sqlite-utils' enable_counts pattern; seeded
   by its migration, which runs at deploy); `recursive_triggers` on for
   every connection (config.exs custom_pragmas) so an INSERT OR REPLACE's
-  delete counts too. The card refreshes itself from GET /admin/stats every
+  delete counts too. **`secure_delete` on** for every connection (owner,
+  2026-12-19 — sqlite.org/pragma.html; Android's and Firefox's SQLite have
+  it on): a deleted row's bytes are zeroed in the file, never left readable
+  in free pages (Hoodride.SecureDeleteTest reads the file). The
+  write-ahead log emptied each time it starts over (journal_size_limit 0)
+  and emptied by the daily pass right after its deletions (TokenPrune —
+  wal_checkpoint TRUNCATE, the usual practice for personal data — on a
+  connection of its own, opened read-write and never creating a file (a
+  wrong path fails and is logged), a 500 ms wait limit, closed after: never
+  `PRAGMA busy_timeout` on the pool's connections, which would replace
+  exqlite's busy handler (round B4). Readers never wait — sqlite.org:
+  TRUNCATE "does not impede readers" — writers at most half a second; out
+  of time, it says so in the log and tries again tomorrow); what was deleted
+  before secure_delete was on: cleared once by the VACUUM migration
+  (20261219111941_vacuum_once) — ALWAYS run, once (Ecto records it): no
+  count tells whether deleted rows remain, since they sit in free space
+  inside pages still in use too (round B5; sqlite.org: VACUUM "will clean
+  the database of all traces of deleted content"); its temporary copy on
+  disk (temp_store FILE — ecto_sqlite3's MEMORY would need the database's
+  size in RAM; SQLITE_TMPDIR=/var/lib/hoodride: on the database's own
+  disk), put back after; the log folded in at once (wal_checkpoint
+  TRUNCATE — the file itself rewritten, never left for the daily pass:
+  round B7). Run in the **release phase** (round B7 — Heroku's release
+  phase, Fly's release_command): deploy/switch.sh runs every new
+  release's database changes as their own step — after the database copy,
+  before it starts, no time limit (`/usr/local/sbin/hoodride-migrate`,
+  deploy/migrate.sh, root-owned by sudo_rules.sh, password-free for a
+  release under /opt/hoodride/releases); failing, the copy is put back and
+  the previous release started, the new one never. Run as a unit of its own
+  (round B8 — `systemd-run --unit=hoodride-migrate --wait`, every setting of
+  hoodride.service's: its user, its data folder made by systemd — a fresh
+  install's first deploy; its settings file read by systemd; its
+  protections — DeployRollbackTest keeps the two the same), never tied to
+  the ssh session: the rollback stops it, waited for, before the copy goes
+  back. Not reached: the
+  deploy copies (14 days), the disk's own leftovers (an SSD's wear
+  levelling). The card refreshes itself from GET /admin/stats every
   `admin_stats_refresh_ms` (60 s ±20%), only while its tab is seen, at once
   when seen again (admin.js; Shopify's reports refresh every 60 s); a
   failed or signed-out answer leaves the numbers as they were.
@@ -3977,7 +4145,8 @@ release untouched. Settings and why: `config :esbuild` (config/config.exs).
 - **Source maps** written beside the files (`--sourcemap=external`: no
   link in the JS), never served — not in `HoodrideWeb.static_paths/0` (a
   `.map` address gets the app's page, like any unknown path).
-- **Left alone:** the libraries that come minified, and `sw.js` (the page
+- **Left alone:** the libraries that come minified (except idiomorph —
+  rebuilt: its `||=` is newer than our target), and `sw.js` (the page
   controller rewrites its cache name).
 - **Size:** our JS 242 KB → 103 KB raw, 78 → 32 KB gzipped; live `app.js`
   139 KB → 73 KB, 22 KB on the wire (Brotli).
@@ -4451,7 +4620,10 @@ here say the rest.
 ### The server's own permissions
 - **Deploy steps run root-owned helpers** in `/usr/local/sbin`
   (`deploy/sudo_rules.sh`): the database copy, the site's name, the tunnel
-  check — never a file in the deploy user's folder (editable: it ran
+  check, the release phase's database changes (hoodride-migrate — a release
+  under /opt/hoodride/releases only, run as the app's user in a systemd unit
+  of its own; the deploy user could already run code as the app's user) —
+  never a file in the deploy user's folder (editable: it ran
   anything as root), never open `curl` as cloudflared. The deploy refuses
   when a helper isn't this version's (SudoRulesTest). The catch-all
   `NOPASSWD: ALL` goes only once the account has a password (owner: not yet).

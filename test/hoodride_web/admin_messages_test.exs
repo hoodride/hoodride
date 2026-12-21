@@ -114,7 +114,8 @@ defmodule HoodrideWeb.AdminMessagesTest do
         ],
         do: Admin.record!("google:g-ann", action, nil, note_code)
 
-    [body] = Regex.run(~r{<ul class="admin-activity">.*?</ul>}s, page(ann, "/admin/activity"))
+    [body] =
+      Regex.run(~r{<ul class="admin-activity" data-paged>.*?</ul>}s, page(ann, "/admin/activity"))
 
     for label <- [
           "Ban lifted",

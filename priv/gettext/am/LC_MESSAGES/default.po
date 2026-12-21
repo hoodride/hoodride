@@ -173,6 +173,14 @@ msgstr "ይግባኞች"
 msgid "Apply to be a driver"
 msgstr "ሹፌር ለመሆን ያመልክቱ"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Approval taken back"
+msgstr "ማጽደቁ ተሰርዟል"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Approval taken back."
+msgstr "ማጽደቁ ተሰርዟል።"
+
 #: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Approvals"
 msgstr "ማጽደቂያዎች"
@@ -248,6 +256,10 @@ msgstr "ክልከላው ተነስቷል"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Ban lifted."
 msgstr "ክልከላው ተነስቷል።"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Ban {name}"
+msgstr "ከልክል: {name}"
 
 #: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Banned"
@@ -610,6 +622,10 @@ msgid "Couldn't use that text — check it and save again."
 msgstr "ያንን ጽሑፍ መጠቀም አልተቻለም — ይፈትሹና እንደገና ያስቀምጡ።"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Country of who runs it"
+msgstr "የሚያስተዳድረው አገር"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Currency"
 msgstr "ምንዛሬ"
 
@@ -657,6 +673,10 @@ msgstr "ዝርዝሮች (አማራጭ)"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Dismiss"
 msgstr "ተው"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Dismiss reports: {name}"
+msgstr "ሪፖርቶቹን ተው: {name}"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Dismissed."
@@ -840,6 +860,10 @@ msgstr "ስሙን ብቻ — አገናኞችን፣ መለያዎችን እና ቁ
 msgid "Keep ban"
 msgstr "ክልከላውን አቆይ"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Keep the ban on {name}"
+msgstr "ክልከላውን አቆይ: {name}"
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Kept on this phone until you sign out"
 msgstr "እስኪወጡ ድረስ በዚህ ስልክ ላይ ይቀመጣል"
@@ -863,6 +887,10 @@ msgstr "የሕግ ገጾች"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Lift ban"
 msgstr "ክልከላውን አንሳ"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Lift the ban on {name}"
+msgstr "ክልከላውን አንሳ: {name}"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Link preview line"
@@ -1048,6 +1076,10 @@ msgstr "የምንዛሬ ኮድ አይደለም — ከዝርዝሩ አንዱን 
 msgid "Not a name we can use — at most {n} characters, without < > & ` { }, quote marks or backslashes."
 msgstr "ያንን ስም መጠቀም አይቻልም — ቢበዛ {n} ቁምፊዎች፣ ያለ < > & ` { }፣ የጥቅስ ምልክቶች ወይም የኋላ ሰረዞች።"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Not a time zone — pick one from the list."
+msgstr "የሰዓት ሰቅ አይደለም — ከዝርዝሩ አንዱን ይምረጡ።"
+
 #: priv/static/app.js
 msgid "Not added"
 msgstr "አልተጨመረም"
@@ -1071,6 +1103,10 @@ msgstr "ማስታወሻ (አማራጭ)"
 #: priv/static/app.js
 msgid "Note: too long — at most {n}"
 msgstr "ማስታወሻ: በጣም ረጅም ነው — ቢበዛ {n}"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Nothing was taken back."
+msgstr "ምንም አልተሰረዘም።"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Nothing yet."
@@ -1214,6 +1250,10 @@ msgstr "ከGoogle ያድሱ"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Reject"
 msgstr "ውድቅ አድርግ"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reject {name}"
+msgstr "ውድቅ አድርግ: {name}"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Rejected"
@@ -1381,6 +1421,10 @@ msgstr "ተሳፋሪዎች እርስዎን እንዲያገኙ ይህን ያያ�
 msgid "Riders who leave something in your car can call you. It's sent only to the people you ride with, and never shown on your card."
 msgstr "በመኪናዎ ውስጥ የሆነ ነገር የሚረሱ ተሳፋሪዎች ሊደውሉልዎ ይችላሉ። የሚላከው አብረውት ለሚጓዙት ሰዎች ብቻ ነው፤ በካርድዎ ላይ በጭራሽ አይታይም።"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Rides are counted by the day in this time zone."
+msgstr "ጉዞዎች በዚህ የሰዓት ሰቅ ቀን ይቆጠራሉ።"
+
 #: priv/static/index.html
 msgid "Rides from your neighborhood"
 msgstr "የሰፈርዎ ጉዞዎች"
@@ -1501,7 +1545,7 @@ msgstr "Settings › Privacy & Security › Location Services › {app} › Prec
 msgid "Settings › Privacy & Security › Location Services › {app} › While Using the App, and turn on Precise Location"
 msgstr "Settings › Privacy & Security › Location Services › {app} › While Using the App፣ እና Precise Location ያብሩ"
 
-#: lib/hoodride_web/controllers/admin_people_controller.ex
+#: lib/hoodride_web/admin_lists.ex
 msgid "Show more"
 msgstr "ተጨማሪ አሳይ"
 
@@ -1570,6 +1614,14 @@ msgstr "አሁንም ያሉበትን እየፈለግን ነው — ትንሽ ቆ
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Stop their reports"
 msgstr "ሪፖርቶቻቸውን አቁም"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Take back approval"
+msgstr "ማጽደቁን ሰርዝ"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Take back approval: {name}"
+msgstr "ማጽደቁን ሰርዝ: {name}"
 
 #: priv/static/app.js
 msgid "Tap again to end"
@@ -1648,10 +1700,6 @@ msgid "Their appeal"
 msgstr "የእነሱ ይግባኝ"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Their country"
-msgstr "የአስተዳዳሪው አገር"
-
-#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "These pages are a template. You're responsible for them — check them with a lawyer where you are."
 msgstr "እነዚህ ገጾች አብነት ናቸው። ኃላፊነታቸው የእርስዎ ነው — በአገርዎ ባለ ጠበቃ ያስመርምሯቸው።"
 
@@ -1684,12 +1732,16 @@ msgid "This page doesn't exist."
 msgstr "ይህ ገጽ የለም።"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Time zone for counts"
+msgstr "የቆጠራዎቹ የሰዓት ሰቅ"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "To add an admin, run hoodride-admin-link on the server."
 msgstr "አስተዳዳሪ ለማከል በአገልጋዩ ላይ hoodride-admin-link ያሂዱ።"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Today (UTC)"
-msgstr "ዛሬ (UTC)"
+msgid "Today ({zone})"
+msgstr "ዛሬ ({zone})"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Too dark to read on the app — pick a lighter color."
@@ -1746,6 +1798,10 @@ msgstr "እገዳ አንሳ"
 #: priv/static/app.js
 msgid "Unblock {name}?"
 msgstr "የ{name}ን እገዳ ይነሳ?"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Undo"
+msgstr "ቀልብስ"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Unsafe driving"

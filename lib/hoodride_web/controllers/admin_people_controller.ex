@@ -13,6 +13,9 @@ defmodule HoodrideWeb.AdminPeopleController do
   alias Hoodride.{I18n, Limits, Moderation}
   alias HoodrideWeb.AdminAuth
 
+  import HoodrideWeb.AdminLists,
+    only: [batch_ask: 2, start_of: 3, place: 1, batch: 1, uncursor: 2, more_link: 4]
+
   import HoodrideWeb.AdminPage,
     only: [
       send_admin: 4,
@@ -48,12 +51,6 @@ defmodule HoodrideWeb.AdminPeopleController do
   catch
     {:restart, to} -> redirect(conn, to: to)
   end
-
-  # admin.js's own ask for the next batch (x-hood-batch) — or the page
-  # itself, a new tab's Show more opened later: nothing after its place,
-  # the list's start (round 31: an empty card)
-  defp batch_ask(conn, params),
-    do: Map.put(params, "_batch", get_req_header(conn, "x-hood-batch") == ["1"])
 
   # POST /admin/people/ban — user_id, reason, q (the search, to go back to)
   # (round 19: its look-up of who the id is now reads the database — a busy
@@ -184,19 +181,6 @@ defmodule HoodrideWeb.AdminPeopleController do
   # "/admin/people?q=Bo&" left the separator hanging: round 63)
   defp plain(back), do: String.trim_trailing(back, "&") |> String.trim_trailing("?")
 
-  # the list's start, what came of a save said there too (round 32: a save
-  # that emptied a page after a place went there without its "Dismissed." —
-  # or its "Couldn't save")
-  defp start_of(path, query, params) do
-    query =
-      Enum.to_list(query) ++
-        for k <- ~w(done error),
-            is_binary(params[k]) and params[k] =~ ~r/\A[a-z_]{1,40}\z/,
-            do: {k, params[k]}
-
-    if query == [], do: path, else: path <> "?" <> URI.encode_query(query)
-  end
-
   # (`shown`: how many rows the list showed — admin.js sends it with a save:
   # the page drawn again with as many, never back to the first batch —
   # owner, 2026-12-19)
@@ -209,81 +193,17 @@ defmodule HoodrideWeb.AdminPeopleController do
     end
   end
 
-  # where the list was: a page that started after a place (a new tab's Show
-  # more — round 30: a save went back to the start) and how many showed
-  defp place(params), do: after_part(params) <> shown_part(params)
-
-  defp after_part(%{"after" => a}) when is_binary(a) and byte_size(a) <= 16_384 do
-    if a =~ ~r/\A[A-Za-z0-9_-]+\z/, do: "after=#{a}&", else: ""
-  end
-
-  defp after_part(_), do: ""
-
-  defp shown_part(params) do
-    case int(params["shown"]) do
-      n when is_integer(n) -> "shown=#{min(n, Limits.admin_list_shown_max())}&"
-      _ -> ""
-    end
-  end
-
-  # how many a list's page draws: a batch, or as many as were showing
-  defp batch(params) do
-    case int(params["shown"]) do
-      n when is_integer(n) ->
-        n |> max(Limits.admin_list_page()) |> min(Limits.admin_list_shown_max())
-
-      _ ->
-        Limits.admin_list_page()
-    end
-  end
-
-  # the list's place to go on from: opaque to the page (keyset — the last
-  # row's own sort key, JSON, base64url); anything else read as the start
-  defp cursor(key) when is_tuple(key),
-    do: key |> Tuple.to_list() |> Jason.encode!() |> Base.url_encode64(padding: false)
-
-  # (round 29: a name of many marks — 30 graphemes, hundreds of bytes — read
-  # as "the start" past 400, the list fetched from the start without end)
-  defp uncursor(text, kind) when is_binary(text) and byte_size(text) <= 16_384 do
-    with {:ok, json} <- Base.url_decode64(text, padding: false),
-         {:ok, list} <- Jason.decode(json) do
-      case {kind, list} do
-        {:people, [name, id]} when is_binary(name) and is_integer(id) ->
-          {name, id}
-
-        {:reports, [r, at, id]} when is_integer(r) and is_integer(at) and is_integer(id) ->
-          {r, at, id}
-
-        _ ->
-          nil
-      end
-    else
-      _ -> nil
-    end
-  end
-
-  defp uncursor(_, _), do: nil
-
-  # "Show more" — the next batch's address; admin.js loads it as the admin
-  # nears it, a tap when it can't (owner, 2026-12-19: NN/g's load-more for
-  # lookup lists)
-  defp more_link(_lang, _path, _query, nil), do: ""
-
-  defp more_link(lang, path, query, next) do
-    href = path <> "?" <> URI.encode_query(Map.put(query, "after", cursor(next)))
-
-    ~s(<p class="admin-more"><a class="admin-link" href="#{e(href)}" data-more>#{e(I18n.t(lang, "Show more"))}</a></p>)
-  end
-
   # GET /admin/appeals
   def appeals(conn, params) do
     lang = HoodrideWeb.Lang.pick(conn)
-    send_admin(conn, lang, "/admin/appeals", appeals_page(lang, params))
+    send_admin(conn, lang, "/admin/appeals", appeals_page(lang, batch_ask(conn, params)))
+  catch
+    {:restart, to} -> redirect(conn, to: to)
   end
 
   # POST /admin/appeals/decide — id, decision ("lift" | "keep")
   def decide(conn, params),
-    do: guarded(conn, "/admin/appeals?", fn -> do_decide(conn, params) end)
+    do: guarded(conn, "/admin/appeals?" <> place(params), fn -> do_decide(conn, params) end)
 
   defp do_decide(conn, params) do
     with id when is_integer(id) <- int(params["id"]),
@@ -295,21 +215,31 @@ defmodule HoodrideWeb.AdminPeopleController do
       case Moderation.decide(id, what, AdminAuth.admin_identity(conn)) do
         :ok ->
           redirect(conn,
-            to: "/admin/appeals?done=" <> if(what == :lift, do: "lifted", else: "kept")
+            to:
+              "/admin/appeals?" <>
+                place(params) <> "done=" <> if(what == :lift, do: "lifted", else: "kept")
           )
 
         :none ->
-          redirect(conn, to: "/admin/appeals")
+          redirect(conn, to: plain("/admin/appeals?" <> place(params)))
       end
     else
-      _ -> redirect(conn, to: "/admin/appeals")
+      _ -> redirect(conn, to: plain("/admin/appeals?" <> place(params)))
     end
   end
 
   # GET /admin/approvals — who asked (Hoodride.Approvals)
   def approvals(conn, params) do
     lang = HoodrideWeb.Lang.pick(conn)
-    send_admin(conn, lang, "/admin/approvals", approvals_page(lang, params))
+
+    send_admin(
+      conn,
+      lang,
+      "/admin/approvals",
+      approvals_page(lang, batch_ask(conn, params)) <> undo_offer(lang, params, conn)
+    )
+  catch
+    {:restart, to} -> redirect(conn, to: to)
   end
 
   # POST /admin/approvals/approve — user_id (also from People)
@@ -319,7 +249,7 @@ defmodule HoodrideWeb.AdminPeopleController do
     do: guarded(conn, approve_back(params), fn -> do_approve(conn, params) end)
 
   defp approve_back(%{"from" => "people"} = params), do: back_to(params)
-  defp approve_back(_), do: "/admin/approvals?"
+  defp approve_back(params), do: "/admin/approvals?" <> place(params)
 
   defp do_approve(conn, params) do
     case int(params["user_id"]) do
@@ -330,7 +260,9 @@ defmodule HoodrideWeb.AdminPeopleController do
           # (from People: back there, its place kept — round 31: a long
           # list left for Approvals)
           :ok when from_people -> redirect(conn, to: back_to(params) <> "done=approved")
-          :ok -> redirect(conn, to: "/admin/approvals?done=approved")
+          # (round B6: whom — the page it lands on offers the Undo for that
+          # approval)
+          :ok -> redirect(conn, to: approve_back(params) <> "done=approved&who=#{id}")
           :none -> redirect(conn, to: plain(approve_back(params)))
         end
 
@@ -339,20 +271,63 @@ defmodule HoodrideWeb.AdminPeopleController do
     end
   end
 
+  # POST /admin/approvals/take-back — user_id (owner, 2026-12-19: Approve's
+  # undo — from Approvals' greyed row, or People: back where it came from)
+  def take_back(conn, params),
+    do: guarded(conn, approve_back(params), fn -> do_take_back(conn, params) end)
+
+  # (round B6 — Flutter/Material 3: an action's message stays until acted on;
+  # Fowler's optimistic offline lock) the Undo for the approval just made,
+  # with its stamp: offered only while that approval, this admin's, stands —
+  # the greyed row takes it (admin.js); taken back only if still that one
+  defp undo_offer(lang, %{"done" => "approved", "who" => who}, conn) do
+    with id when is_integer(id) <- int(who),
+         %{approved_at: at, approved_by: by} when is_integer(at) <- Hoodride.Accounts.get_user(id),
+         true <- by == AdminAuth.admin_identity(conn) do
+      ~s(<template class="admin-undo" data-user="#{id}"><form method="post" action="/admin/approvals/take-back" class="admin-undo-form">#{csrf()}<input type="hidden" name="user_id" value="#{id}"><input type="hidden" name="undo" value="1"><input type="hidden" name="at" value="#{at}"><button type="submit" class="admin-link">#{e(I18n.t(lang, "Undo"))}</button></form></template>)
+    else
+      _ -> ""
+    end
+  end
+
+  defp undo_offer(_lang, _params, _conn), do: ""
+
+  defp do_take_back(conn, params) do
+    undo = params["undo"] == "1"
+    at = int(params["at"])
+
+    with id when is_integer(id) <- int(params["user_id"]),
+         :ok <-
+           Hoodride.Approvals.take_back(id, AdminAuth.admin_identity(conn),
+             undo: undo,
+             at: if(is_integer(at), do: at)
+           ) do
+      redirect(conn, to: approve_back(params) <> "done=taken_back")
+    else
+      # (round B4: nothing taken back — approved since by another admin,
+      # turned down, the Undo's moment past: said, never a silent row still
+      # reading "Approved." — NN/g heuristic 9)
+      :none -> redirect(conn, to: approve_back(params) <> "error=changed")
+      _ -> redirect(conn, to: plain(approve_back(params)))
+    end
+  end
+
   # POST /admin/approvals/reject — user_id, reason (optional)
   def reject(conn, params),
-    do: guarded(conn, "/admin/approvals?", fn -> do_reject(conn, params) end)
+    do: guarded(conn, approvals_back(params), fn -> do_reject(conn, params) end)
+
+  defp approvals_back(params), do: "/admin/approvals?" <> place(params)
 
   defp do_reject(conn, params) do
     reason = if is_binary(params["reason"]), do: params["reason"], else: nil
 
     with id when is_integer(id) <- int(params["user_id"]),
          :ok <- Hoodride.Approvals.reject(id, reason, AdminAuth.admin_identity(conn)) do
-      redirect(conn, to: "/admin/approvals?done=rejected")
+      redirect(conn, to: approvals_back(params) <> "done=rejected")
     else
-      {:error, :reason} -> redirect(conn, to: "/admin/approvals?error=reason")
-      {:error, :text} -> redirect(conn, to: "/admin/approvals?error=text")
-      _ -> redirect(conn, to: "/admin/approvals")
+      {:error, :reason} -> redirect(conn, to: approvals_back(params) <> "error=reason")
+      {:error, :text} -> redirect(conn, to: approvals_back(params) <> "error=text")
+      _ -> redirect(conn, to: plain(approvals_back(params)))
     end
   end
 
@@ -400,6 +375,12 @@ defmodule HoodrideWeb.AdminPeopleController do
 
         %{"done" => "approved"} ->
           ok(I18n.t(lang, "Approved."))
+
+        %{"done" => "taken_back"} ->
+          ok(I18n.t(lang, "Approval taken back."))
+
+        %{"error" => "changed"} ->
+          failed(I18n.t(lang, "Nothing was taken back."))
 
         %{"error" => "reason"} ->
           failed(I18n.t(lang, "Write the reason — they'll see it."))
@@ -473,8 +454,8 @@ defmodule HoodrideWeb.AdminPeopleController do
     <section class="admin-card admin-wide">
       <h2>#{e(I18n.t(lang, "People"))}</h2>
       #{note}
-      <form method="get" action="/admin/people" class="admin-search">
-        <input type="search" name="q" class="admin-input" value="#{e(q)}" maxlength="#{Hoodride.Limits.people_search_chars()}" placeholder="#{e(I18n.t(lang, "Search by name"))}" aria-label="#{e(I18n.t(lang, "Search by name"))}" autocomplete="off">
+      <form method="get" action="/admin/people" class="admin-search" id="people-search" data-wait-ms="#{Limits.admin_search_wait_ms()}">
+        <input type="search" name="q" class="admin-input" data-keep value="#{e(q)}" maxlength="#{Hoodride.Limits.people_search_chars()}" placeholder="#{e(I18n.t(lang, "Search by name"))}" aria-label="#{e(I18n.t(lang, "Search by name"))}" autocomplete="off">
         <button type="submit" class="admin-button">#{e(I18n.t(lang, "Search"))}</button>
       </form>
       #{results}
@@ -517,13 +498,16 @@ defmodule HoodrideWeb.AdminPeopleController do
       if p.banned do
         """
         <p class="admin-muted admin-reason">#{e(I18n.t(lang, "Reason"))}: <bdi>#{e(p.reason)}</bdi></p>
-        <form method="post" action="/admin/people/unban">
-          #{csrf()}
-          <input type="hidden" name="user_id" value="#{p.id}">
-          <input type="hidden" name="ban_at" value="#{p.banned_at}">
-          <input type="hidden" name="q" value="#{e(q)}">
-          <button type="submit" class="admin-link">#{e(I18n.t(lang, "Lift ban"))}</button>
-        </form>
+        <details class="admin-confirm" id="unban-fold-#{p.id}">
+          <summary class="admin-link">#{e(I18n.t(lang, "Lift ban"))}</summary>
+          <form method="post" action="/admin/people/unban" class="admin-form">
+            #{csrf()}
+            <input type="hidden" name="user_id" value="#{p.id}">
+            <input type="hidden" name="ban_at" value="#{p.banned_at}">
+            <input type="hidden" name="q" value="#{e(q)}">
+            <button type="submit" class="admin-button">#{fill(I18n.t(lang, "Lift the ban on {name}"), name: name_html(p.name))}</button>
+          </form>
+        </details>
         """
       else
         ride =
@@ -532,7 +516,7 @@ defmodule HoodrideWeb.AdminPeopleController do
             else: ""
 
         """
-        <details class="admin-confirm admin-ban">
+        <details class="admin-confirm admin-ban" id="ban-fold-#{p.id}">
           <summary class="admin-link">#{e(I18n.t(lang, "Ban"))}</summary>
           <form method="post" action="/admin/people/ban" class="admin-form">
             #{csrf()}
@@ -545,7 +529,7 @@ defmodule HoodrideWeb.AdminPeopleController do
             </label>
             <p class="admin-muted">#{e(I18n.t(lang, "Don't name who reported them."))}</p>
             #{dismiss_sent_box(lang, sent[p.id], false, "ban-#{p.id}")}
-            <button type="submit" class="admin-button admin-danger">#{e(I18n.t(lang, "Ban"))}</button>
+            <button type="submit" class="admin-button admin-danger">#{fill(I18n.t(lang, "Ban {name}"), name: name_html(p.name))}</button>
           </form>
         </details>
         """
@@ -564,7 +548,27 @@ defmodule HoodrideWeb.AdminPeopleController do
         </form>
         """
       else
-        ""
+        # (owner, 2026-12-19: Approve's undo — an account an admin approved,
+        # approvals on: one tap, as Approve; it can be approved again)
+        if not p.banned and approvals != "off" and p.approved and
+             not MapSet.member?(admins, "#{p.provider}:#{p.provider_id}") do
+          # (round B4: it stops them at once where approvals are on — their
+          # request, their car: a confirm, as Reject's — NN/g)
+          """
+          <details class="admin-confirm" id="takeback-fold-#{p.id}">
+            <summary class="admin-link">#{e(I18n.t(lang, "Take back approval"))}</summary>
+            <form method="post" action="/admin/approvals/take-back" class="admin-form">
+              #{csrf()}
+              <input type="hidden" name="user_id" value="#{p.id}">
+              <input type="hidden" name="from" value="people">
+              <input type="hidden" name="q" value="#{e(q)}">
+              <button type="submit" class="admin-button admin-danger">#{fill(I18n.t(lang, "Take back approval: {name}"), name: name_html(p.name))}</button>
+            </form>
+          </details>
+          """
+        else
+          ""
+        end
       end
 
     action = approve <> action <> reports_switch
@@ -583,6 +587,12 @@ defmodule HoodrideWeb.AdminPeopleController do
       case params do
         %{"done" => "approved"} ->
           ok(I18n.t(lang, "Approved."))
+
+        %{"done" => "taken_back"} ->
+          ok(I18n.t(lang, "Approval taken back."))
+
+        %{"error" => "changed"} ->
+          failed(I18n.t(lang, "Nothing was taken back."))
 
         %{"done" => "rejected"} ->
           ok(I18n.t(lang, "Rejected."))
@@ -610,8 +620,18 @@ defmodule HoodrideWeb.AdminPeopleController do
           ~s(<p class="admin-muted">#{e(I18n.t(lang, "Approvals are off — turn them on at Home."))}</p>),
         else: ""
 
+    # (owner, 2026-12-19: a batch at a time, oldest first — the queue's
+    # order)
+    last = uncursor(params["after"], :at)
+    {list, next} = Hoodride.Approvals.waiting_page(last, batch(params))
+
     rows =
-      case Hoodride.Approvals.waiting() do
+      case list do
+        [] when last != nil ->
+          if params["_batch"],
+            do: ~s(<ul class="admin-people" data-paged></ul>),
+            else: throw({:restart, start_of("/admin/approvals", %{}, params)})
+
         [] ->
           ~s(<p class="admin-muted" data-empty>#{e(I18n.t(lang, "No one is waiting."))}</p>)
 
@@ -628,7 +648,7 @@ defmodule HoodrideWeb.AdminPeopleController do
                     <input type="hidden" name="user_id" value="#{p.id}">
                     <button type="submit" class="admin-button">#{e(I18n.t(lang, "Approve"))}</button>
                   </form>
-                  <details class="admin-confirm">
+                  <details class="admin-confirm" id="reject-fold-#{p.id}">
                     <summary class="admin-link">#{e(I18n.t(lang, "Reject"))}</summary>
                     <form method="post" action="/admin/approvals/reject" class="admin-form">
                       #{csrf()}
@@ -636,7 +656,7 @@ defmodule HoodrideWeb.AdminPeopleController do
                       <label>#{e(I18n.t(lang, "Reason (optional) — they'll see it"))}
                         <textarea name="reason" id="reject-reason-#{p.id}" class="admin-input" rows="2" maxlength="#{Limits.reject_reason_chars()}"></textarea>
                       </label>
-                      <button type="submit" class="admin-button admin-danger">#{e(I18n.t(lang, "Reject"))}</button>
+                      <button type="submit" class="admin-button admin-danger">#{fill(I18n.t(lang, "Reject {name}"), name: name_html(p.name))}</button>
                     </form>
                   </details>
                 </div>
@@ -644,7 +664,8 @@ defmodule HoodrideWeb.AdminPeopleController do
               """
             end)
 
-          ~s(<ul class="admin-people">#{items}</ul>)
+          ~s(<ul class="admin-people" data-paged>#{items}</ul>) <>
+            more_link(lang, "/admin/approvals", %{}, next)
       end
 
     """
@@ -702,7 +723,7 @@ defmodule HoodrideWeb.AdminPeopleController do
     count =
       fill(I18n.t(lang, "Messages sent with it: {count}"), count: Integer.to_string(length(msgs)))
 
-    ~s(<details class="admin-report-chat" data-report="#{r_id}"><summary class="admin-link">#{count}</summary><ol>#{lines}</ol></details>)
+    ~s(<details class="admin-report-chat" id="report-chat-#{r_id}" data-report="#{r_id}"><summary class="admin-link">#{count}</summary><ol>#{lines}</ol></details>)
   end
 
   defp report_chat(_lang, _r, _target), do: ""
@@ -805,7 +826,7 @@ defmodule HoodrideWeb.AdminPeopleController do
                 if t.banned,
                   do: ~s(<span class="admin-tag">#{e(I18n.t(lang, "Banned"))}</span>),
                   else: """
-                  <details class="admin-confirm admin-ban">
+                  <details class="admin-confirm admin-ban" id="ban-fold-r#{hd(t.reports).id}">
                     <summary class="admin-link">#{e(I18n.t(lang, "Ban"))}</summary>
                     <form method="post" action="/admin/people/ban" class="admin-form">
                       #{csrf()}
@@ -818,7 +839,7 @@ defmodule HoodrideWeb.AdminPeopleController do
                       </label>
                       <p class="admin-muted">#{e(I18n.t(lang, "Don't name who reported them."))}</p>
                       #{if t.deleted, do: "", else: dismiss_sent_box(lang, sent[t.target_id], false, "ban-#{t.target_id}")}
-                      <button type="submit" class="admin-button admin-danger">#{e(I18n.t(lang, "Ban"))}</button>
+                      <button type="submit" class="admin-button admin-danger">#{fill(I18n.t(lang, "Ban {name}"), name: name_html(t.name))}</button>
                     </form>
                   </details>
                   """
@@ -833,12 +854,15 @@ defmodule HoodrideWeb.AdminPeopleController do
                 </div>
                 <div class="admin-person-action admin-decide">
                   #{ban_or_banned}
-                  <form method="post" action="/admin/reports/dismiss">
-                    #{csrf()}
-                    <input type="hidden" name="user_id" value="#{t.target_id}">
-                    <input type="hidden" name="upto" value="#{t.upto}">
-                    <button type="submit" class="admin-link">#{e(I18n.t(lang, "Dismiss"))}</button>
-                  </form>
+                  <details class="admin-confirm" id="dismiss-fold-r#{hd(t.reports).id}">
+                    <summary class="admin-link">#{e(I18n.t(lang, "Dismiss"))}</summary>
+                    <form method="post" action="/admin/reports/dismiss" class="admin-form">
+                      #{csrf()}
+                      <input type="hidden" name="user_id" value="#{t.target_id}">
+                      <input type="hidden" name="upto" value="#{t.upto}">
+                      <button type="submit" class="admin-button">#{fill(I18n.t(lang, "Dismiss reports: {name}"), name: name_html(t.name))}</button>
+                    </form>
+                  </details>
                 </div>
               </li>
               """
@@ -876,8 +900,17 @@ defmodule HoodrideWeb.AdminPeopleController do
     # (the marker before the list — round 66; AdminLists.marker/1)
     bar = HoodrideWeb.AdminLists.bar(lang, "appeals")
 
+    # (owner, 2026-12-19: a batch at a time, oldest first)
+    last = uncursor(params["after"], :at)
+    {list, next} = Moderation.waiting_appeals_page(last, batch(params))
+
     rows =
-      case Moderation.waiting_appeals() do
+      case list do
+        [] when last != nil ->
+          if params["_batch"],
+            do: ~s(<ul class="admin-people" data-paged></ul>),
+            else: throw({:restart, start_of("/admin/appeals", %{}, params)})
+
         [] ->
           ~s(<p class="admin-muted" data-empty>#{e(I18n.t(lang, "No appeals waiting."))}</p>)
 
@@ -893,17 +926,32 @@ defmodule HoodrideWeb.AdminPeopleController do
                   <p><span class="admin-muted">#{e(I18n.t(lang, "Reason"))}:</span> <bdi>#{e(a.reason)}</bdi></p>
                   <p><span class="admin-muted">#{e(I18n.t(lang, "Their appeal"))}:</span> <bdi>#{e(a.message)}</bdi></p>
                 </div>
-                <form method="post" action="/admin/appeals/decide" class="admin-person-action admin-decide">
-                  #{csrf()}
-                  <input type="hidden" name="id" value="#{a.id}">
-                  <button type="submit" name="decision" value="lift" class="admin-button">#{e(I18n.t(lang, "Lift ban"))}</button>
-                  <button type="submit" name="decision" value="keep" class="admin-link">#{e(I18n.t(lang, "Keep ban"))}</button>
-                </form>
+                <div class="admin-person-action admin-decide">
+                  <details class="admin-confirm" id="lift-fold-#{a.id}" name="appeal-#{a.id}">
+                    <summary class="admin-link">#{e(I18n.t(lang, "Lift ban"))}</summary>
+                    <form method="post" action="/admin/appeals/decide" class="admin-form">
+                      #{csrf()}
+                      <input type="hidden" name="id" value="#{a.id}">
+                      <input type="hidden" name="decision" value="lift">
+                      <button type="submit" class="admin-button">#{fill(I18n.t(lang, "Lift the ban on {name}"), name: name_html(a.name))}</button>
+                    </form>
+                  </details>
+                  <details class="admin-confirm" id="keep-fold-#{a.id}" name="appeal-#{a.id}">
+                    <summary class="admin-link">#{e(I18n.t(lang, "Keep ban"))}</summary>
+                    <form method="post" action="/admin/appeals/decide" class="admin-form">
+                      #{csrf()}
+                      <input type="hidden" name="id" value="#{a.id}">
+                      <input type="hidden" name="decision" value="keep">
+                      <button type="submit" class="admin-button admin-danger">#{fill(I18n.t(lang, "Keep the ban on {name}"), name: name_html(a.name))}</button>
+                    </form>
+                  </details>
+                </div>
               </li>
               """
             end)
 
-          ~s(<ul class="admin-people">#{items}</ul>)
+          ~s(<ul class="admin-people" data-paged>#{items}</ul>) <>
+            more_link(lang, "/admin/appeals", %{}, next)
       end
 
     """

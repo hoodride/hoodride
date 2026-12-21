@@ -173,6 +173,14 @@ msgstr "İtirazlar"
 msgid "Apply to be a driver"
 msgstr "Sürücü olmak için başvur"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Approval taken back"
+msgstr "Onay geri alındı"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Approval taken back."
+msgstr "Onay geri alındı."
+
 #: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Approvals"
 msgstr "Onaylar"
@@ -248,6 +256,10 @@ msgstr "Yasak kaldırıldı"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Ban lifted."
 msgstr "Yasak kaldırıldı."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Ban {name}"
+msgstr "Yasakla: {name}"
 
 #: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Banned"
@@ -610,6 +622,10 @@ msgid "Couldn't use that text — check it and save again."
 msgstr "Bu metin kullanılamadı — kontrol edip yeniden kaydedin."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Country of who runs it"
+msgstr "İşletenin ülkesi"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Currency"
 msgstr "Para birimi"
 
@@ -657,6 +673,10 @@ msgstr "Ayrıntılar (isteğe bağlı)"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Dismiss"
 msgstr "Yoksay"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Dismiss reports: {name}"
+msgstr "Şikayetleri yoksay: {name}"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Dismissed."
@@ -840,6 +860,10 @@ msgstr "Yalnızca adı — bağlantıları, kullanıcı adlarını ve numaralar�
 msgid "Keep ban"
 msgstr "Yasağı sürdür"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Keep the ban on {name}"
+msgstr "Yasağı sürdür: {name}"
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Kept on this phone until you sign out"
 msgstr "Çıkış yapana kadar bu telefonda saklanır"
@@ -863,6 +887,10 @@ msgstr "Yasal sayfalar"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Lift ban"
 msgstr "Yasağı kaldır"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Lift the ban on {name}"
+msgstr "Yasağı kaldır: {name}"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Link preview line"
@@ -1048,6 +1076,10 @@ msgstr "Bu bir para birimi kodu değil — listeden birini seçin."
 msgid "Not a name we can use — at most {n} characters, without < > & ` { }, quote marks or backslashes."
 msgstr "Bu ad kullanılamaz — en fazla {n} karakter, < > & ` { }, tırnak işareti veya ters eğik çizgi olmadan."
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Not a time zone — pick one from the list."
+msgstr "Bu bir saat dilimi değil — listeden birini seçin."
+
 #: priv/static/app.js
 msgid "Not added"
 msgstr "Eklenmedi"
@@ -1071,6 +1103,10 @@ msgstr "Not (isteğe bağlı)"
 #: priv/static/app.js
 msgid "Note: too long — at most {n}"
 msgstr "Not: çok uzun — en fazla {n}"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Nothing was taken back."
+msgstr "Hiçbir şey geri alınmadı."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Nothing yet."
@@ -1214,6 +1250,10 @@ msgstr "Google'dan yenile"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Reject"
 msgstr "Reddet"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reject {name}"
+msgstr "Reddet: {name}"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Rejected"
@@ -1381,6 +1421,10 @@ msgstr "Yolcular seni bulabilmek için bunu görür"
 msgid "Riders who leave something in your car can call you. It's sent only to the people you ride with, and never shown on your card."
 msgstr "Arabanda bir şey unutan yolcular seni arayabilir. Yalnızca birlikte yolculuk ettiğin kişilere gönderilir ve kartında asla görünmez."
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Rides are counted by the day in this time zone."
+msgstr "Yolculuklar bu saat dilimindeki güne göre sayılır."
+
 #: priv/static/index.html
 msgid "Rides from your neighborhood"
 msgstr "Mahallenden yolculuklar"
@@ -1501,7 +1545,7 @@ msgstr "Ayarlar › Gizlilik ve Güvenlik › Konum Servisleri › {app} › Tam
 msgid "Settings › Privacy & Security › Location Services › {app} › While Using the App, and turn on Precise Location"
 msgstr "Ayarlar › Gizlilik ve Güvenlik › Konum Servisleri › {app} › Uygulamayı Kullanırken, ardından Tam Konum'u aç"
 
-#: lib/hoodride_web/controllers/admin_people_controller.ex
+#: lib/hoodride_web/admin_lists.ex
 msgid "Show more"
 msgstr "Daha fazla göster"
 
@@ -1570,6 +1614,14 @@ msgstr "Hâlâ nerede olduğun bulunuyor — biraz sonra tekrar dene ya da 📍'
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Stop their reports"
 msgstr "Şikayetlerini durdur"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Take back approval"
+msgstr "Onayı geri al"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Take back approval: {name}"
+msgstr "Onayı geri al: {name}"
 
 #: priv/static/app.js
 msgid "Tap again to end"
@@ -1648,10 +1700,6 @@ msgid "Their appeal"
 msgstr "Kişinin itirazı"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Their country"
-msgstr "İşletenin ülkesi"
-
-#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "These pages are a template. You're responsible for them — check them with a lawyer where you are."
 msgstr "Bu sayfalar bir şablondur. Sorumluluk sizdedir — ülkenizdeki bir avukata kontrol ettirin."
 
@@ -1684,12 +1732,16 @@ msgid "This page doesn't exist."
 msgstr "Bu sayfa mevcut değil."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Time zone for counts"
+msgstr "Sayımların saat dilimi"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "To add an admin, run hoodride-admin-link on the server."
 msgstr "Yönetici eklemek için sunucuda hoodride-admin-link komutunu çalıştırın."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Today (UTC)"
-msgstr "Bugün (UTC)"
+msgid "Today ({zone})"
+msgstr "Bugün ({zone})"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Too dark to read on the app — pick a lighter color."
@@ -1746,6 +1798,10 @@ msgstr "Engeli kaldır"
 #: priv/static/app.js
 msgid "Unblock {name}?"
 msgstr "{name} kişisinin engeli kaldırılsın mı?"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Undo"
+msgstr "Geri al"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Unsafe driving"

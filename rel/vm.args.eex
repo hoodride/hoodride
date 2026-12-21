@@ -11,8 +11,8 @@
 ## Memory and CPU run out long before this.
 +Q 1048576
 
-## The node's own port (for `bin/hoodride rpc` / `remote`) on 127.0.0.1 only —
-## by default it listens on every address. epmd: ERL_EPMD_ADDRESS in env.sh.eex.
+## The node's own port, were distribution ever on (it's off: rel/env.sh.eex)
+## — 127.0.0.1 only; by default it listens on every address.
 -kernel inet_dist_use_interface {127,0,0,1}
 
 ## Tweak GC to run more often

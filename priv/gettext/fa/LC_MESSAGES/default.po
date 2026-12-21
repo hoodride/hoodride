@@ -173,6 +173,14 @@ msgstr "اعتراض‌ها"
 msgid "Apply to be a driver"
 msgstr "درخواست راننده شدن"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Approval taken back"
+msgstr "تأیید پس گرفته شد"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Approval taken back."
+msgstr "تأیید پس گرفته شد."
+
 #: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Approvals"
 msgstr "تأییدها"
@@ -248,6 +256,10 @@ msgstr "تعلیق برداشته شد"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Ban lifted."
 msgstr "تعلیق برداشته شد."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Ban {name}"
+msgstr "تعلیق کن: {name}"
 
 #: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Banned"
@@ -610,6 +622,10 @@ msgid "Couldn't use that text — check it and save again."
 msgstr "از این متن نمی‌شد استفاده کرد — بررسی کنید و دوباره ذخیره کنید."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Country of who runs it"
+msgstr "کشور اداره‌کننده"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Currency"
 msgstr "واحد پول"
 
@@ -657,6 +673,10 @@ msgstr "جزئیات (اختیاری)"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Dismiss"
 msgstr "نادیده بگیر"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Dismiss reports: {name}"
+msgstr "نادیده گرفتن گزارش‌ها: {name}"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Dismissed."
@@ -840,6 +860,10 @@ msgstr "فقط نام — لینک، نام کاربری و شماره را در
 msgid "Keep ban"
 msgstr "تعلیق را نگه دار"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Keep the ban on {name}"
+msgstr "تعلیق را نگه دار: {name}"
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Kept on this phone until you sign out"
 msgstr "تا وقتی خارج شوید روی این گوشی نگه داشته می‌شوند"
@@ -863,6 +887,10 @@ msgstr "صفحه‌های حقوقی"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Lift ban"
 msgstr "تعلیق را بردار"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Lift the ban on {name}"
+msgstr "تعلیق را بردار: {name}"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Link preview line"
@@ -1048,6 +1076,10 @@ msgstr "این کد واحد پول نیست — یکی را از فهرست ا�
 msgid "Not a name we can use — at most {n} characters, without < > & ` { }, quote marks or backslashes."
 msgstr "از این نام نمی‌توان استفاده کرد — حداکثر {n} نویسه، بدون < > & ` { }، علامت نقل‌قول یا بک‌اسلش."
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Not a time zone — pick one from the list."
+msgstr "این منطقهٔ زمانی نیست — یکی را از فهرست انتخاب کنید."
+
 #: priv/static/app.js
 msgid "Not added"
 msgstr "اضافه نشده"
@@ -1071,6 +1103,10 @@ msgstr "یادداشت (اختیاری)"
 #: priv/static/app.js
 msgid "Note: too long — at most {n}"
 msgstr "یادداشت: خیلی طولانی — حداکثر {n}"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Nothing was taken back."
+msgstr "چیزی پس گرفته نشد."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Nothing yet."
@@ -1214,6 +1250,10 @@ msgstr "به‌روزرسانی از Google"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Reject"
 msgstr "رد کن"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reject {name}"
+msgstr "رد کن: {name}"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Rejected"
@@ -1381,6 +1421,10 @@ msgstr "مسافرها این را می‌بینند تا شما را پیدا �
 msgid "Riders who leave something in your car can call you. It's sent only to the people you ride with, and never shown on your card."
 msgstr "مسافرانی که چیزی در ماشینتان جا می‌گذارند می‌توانند با شما تماس بگیرند. فقط برای کسانی فرستاده می‌شود که با آن‌ها سفر می‌کنید و هرگز روی کارت شما نشان داده نمی‌شود."
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Rides are counted by the day in this time zone."
+msgstr "سفرها بر اساس روز در این منطقهٔ زمانی شمرده می‌شوند."
+
 #: priv/static/index.html
 msgid "Rides from your neighborhood"
 msgstr "سفرهایی از محلهٔ شما"
@@ -1501,7 +1545,7 @@ msgstr "Settings › Privacy & Security › Location Services › {app} › Prec
 msgid "Settings › Privacy & Security › Location Services › {app} › While Using the App, and turn on Precise Location"
 msgstr "Settings › Privacy & Security › Location Services › {app} › While Using the App، و Precise Location را روشن کنید"
 
-#: lib/hoodride_web/controllers/admin_people_controller.ex
+#: lib/hoodride_web/admin_lists.ex
 msgid "Show more"
 msgstr "نمایش بیشتر"
 
@@ -1570,6 +1614,14 @@ msgstr "هنوز در حال یافتن مکان شما هستیم — کمی ب
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Stop their reports"
 msgstr "توقف گزارش‌های او"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Take back approval"
+msgstr "پس گرفتن تأیید"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Take back approval: {name}"
+msgstr "پس گرفتن تأیید: {name}"
 
 #: priv/static/app.js
 msgid "Tap again to end"
@@ -1648,10 +1700,6 @@ msgid "Their appeal"
 msgstr "اعتراض او"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Their country"
-msgstr "کشور اداره‌کننده"
-
-#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "These pages are a template. You're responsible for them — check them with a lawyer where you are."
 msgstr "این صفحه‌ها یک الگو هستند. مسئولیتشان با شماست — از یک وکیل در کشورتان بخواهید بررسی‌شان کند."
 
@@ -1684,12 +1732,16 @@ msgid "This page doesn't exist."
 msgstr "این صفحه وجود ندارد."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Time zone for counts"
+msgstr "منطقهٔ زمانی شمارش‌ها"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "To add an admin, run hoodride-admin-link on the server."
 msgstr "برای افزودن مدیر، hoodride-admin-link را روی سرور اجرا کنید."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Today (UTC)"
-msgstr "امروز (UTC)"
+msgid "Today ({zone})"
+msgstr "امروز ({zone})"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Too dark to read on the app — pick a lighter color."
@@ -1746,6 +1798,10 @@ msgstr "رفع مسدودی"
 #: priv/static/app.js
 msgid "Unblock {name}?"
 msgstr "مسدودی {name} برداشته شود؟"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Undo"
+msgstr "واگرد"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Unsafe driving"

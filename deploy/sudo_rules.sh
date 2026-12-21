@@ -7,9 +7,12 @@
 #
 # (setup.sh runs it too.) No password needed only for:
 #   * stopping, starting, restarting the app (exactly those);
-#   * three fixed helpers, copied here root-owned into /usr/local/sbin —
+#   * four fixed helpers, copied here root-owned into /usr/local/sbin —
 #     your account can't edit them:
 #       hoodride-db-copy     the database's copy for each deploy (db_copy.sh)
+#       hoodride-migrate     a release's database changes, the release phase
+#                            (migrate.sh — switch.sh; ours under
+#                            /opt/hoodride/releases only)
 #       hoodride-host        the site's name, nothing else of its settings
 #       hoodride-socket-get  ask the app on its socket, as cloudflared
 #   * reading the app's log: as a member of systemd-journal (no sudo).
@@ -36,6 +39,7 @@ install -o root -g root -m 0755 "$HERE/host.sh" /usr/local/sbin/hoodride-host
 install -o root -g root -m 0755 "$HERE/socket_get.sh" /usr/local/sbin/hoodride-socket-get
 install -o root -g root -m 0755 "$HERE/admin_link.sh" /usr/local/sbin/hoodride-admin-link
 install -o root -g root -m 0755 "$HERE/admin_remove.sh" /usr/local/sbin/hoodride-admin-remove
+install -o root -g root -m 0755 "$HERE/migrate.sh" /usr/local/sbin/hoodride-migrate
 
 echo "== the log: $ADMIN reads it as a member of systemd-journal (from the next login)"
 usermod -aG systemd-journal "$ADMIN"
@@ -44,7 +48,7 @@ echo "== the rules: /etc/sudoers.d/hoodride-deploy"
 tmp="$(mktemp)"
 cat > "$tmp" <<EOF
 $ADMIN ALL=(root) NOPASSWD: /usr/bin/systemctl restart hoodride, /usr/bin/systemctl stop hoodride, /usr/bin/systemctl start hoodride
-$ADMIN ALL=(root) NOPASSWD: /usr/local/sbin/hoodride-db-copy, /usr/local/sbin/hoodride-host
+$ADMIN ALL=(root) NOPASSWD: /usr/local/sbin/hoodride-db-copy, /usr/local/sbin/hoodride-migrate, /usr/local/sbin/hoodride-host
 $ADMIN ALL=(cloudflared) NOPASSWD: /usr/local/sbin/hoodride-socket-get
 EOF
 # checked BEFORE it's put in place: a broken rules file breaks all of sudo

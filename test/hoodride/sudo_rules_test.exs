@@ -40,6 +40,10 @@ defmodule Hoodride.SudoRulesTest do
                  "/usr/bin/systemctl stop hoodride",
                  "/usr/bin/systemctl start hoodride",
                  "/usr/local/sbin/hoodride-db-copy",
+                 # (round B7: the release phase — deploy.sh's switch runs the
+                 # new release's database changes; root-owned, a release
+                 # under /opt/hoodride/releases only)
+                 "/usr/local/sbin/hoodride-migrate",
                  "/usr/local/sbin/hoodride-host",
                  "/usr/local/sbin/hoodride-socket-get"
                ],
@@ -58,7 +62,8 @@ defmodule Hoodride.SudoRulesTest do
           {"socket_get.sh", "hoodride-socket-get"},
           {"host.sh", "hoodride-host"},
           {"admin_link.sh", "hoodride-admin-link"},
-          {"admin_remove.sh", "hoodride-admin-remove"}
+          {"admin_remove.sh", "hoodride-admin-remove"},
+          {"migrate.sh", "hoodride-migrate"}
         ] do
       assert @rules =~ ~s(install -o root -g root -m 0755 "$HERE/#{from}" /usr/local/sbin/#{to}),
              "#{from} isn't installed root-owned"
@@ -67,6 +72,30 @@ defmodule Hoodride.SudoRulesTest do
     # the rules file: checked before it's put in place, never half-written
     assert @rules =~
              ~r/visudo -cf "\$tmp".*\n.*install -o root -g root -m 0440 "\$tmp" \/etc\/sudoers\.d\/hoodride-deploy/
+  end
+
+  # (round B8) every root helper the deploy scripts call through sudo is
+  # one the rules allow — a typo would only show on the server, as a
+  # password prompt with the app already stopped
+  test "every helper the deploy scripts call is one the rules allow" do
+    rules = sudoers(@rules)
+
+    # (round B9: every deploy script, any sudo flags — -n, -u user)
+    called =
+      for f <- Path.wildcard("deploy/*.sh"),
+          [_, helper] <-
+            Regex.scan(
+              ~r{sudo(?: -[a-zA-Z]+(?: \w+)?)* (/usr/local/sbin/hoodride-[a-z-]+)},
+              # (the scripts' code — a usage comment names helpers run by hand,
+              # with a password: admin-link, admin-remove)
+              f |> File.read!() |> String.replace(~r/^\s*#.*$/m, "")
+            ),
+          uniq: true,
+          do: helper
+
+    assert "/usr/local/sbin/hoodride-migrate" in called
+    assert "/usr/local/sbin/hoodride-db-copy" in called
+    for h <- called, do: assert(rules =~ h, "not in the rules: #{h}")
   end
 
   test "the password-free catch-all goes LAST, and only once there's a password" do
@@ -139,6 +168,76 @@ defmodule Hoodride.SudoRulesTest do
              ~s(cmp -s deploy/journald-hoodride.conf /etc/systemd/journald.conf.d/hoodride.conf)
 
     assert before_build =~ "deploy/setup.sh"
+  end
+
+  # (round B9 — security, systemd.exec ProtectProc=) the release cookie is
+  # on the app's command line (Erlang's -setcookie, every release start):
+  # the tunnel's user must never see other users' processes — a hijacked
+  # cloudflared reading it could connect to the app as itself. Hidden by
+  # systemd; a server set up before gets it through setup.sh — the deploy
+  # stops until it has, and setup.sh restarts the tunnel to apply it
+  test "the tunnel never sees the app's processes — installed, checked by deploy, applied" do
+    unit = File.read!("deploy/cloudflared.service")
+    assert unit =~ ~r/^ProtectProc=invisible$/m
+
+    d = File.read!("deploy/deploy.sh")
+    [before_build, _] = String.split(d, "mix release", parts: 2)
+
+    assert before_build =~
+             ~s(cmp -s deploy/cloudflared.service /etc/systemd/system/cloudflared.service)
+
+    setup = File.read!("deploy/setup.sh")
+    assert File.read!("deploy/tunnel_restart.sh") =~ ~s("$SYSTEMCTL" try-restart cloudflared)
+    # (round B11: the file put in place only when it differs — and the
+    # tunnel restarted when the RUNNING one started before its file last
+    # changed: right on a rerun after a run cut off between the two, never
+    # on a run that changed nothing; after daemon-reload — a restart before
+    # it takes the old unit)
+    assert setup =~
+             ~s(cmp -s "$HERE/cloudflared.service" /etc/systemd/system/cloudflared.service ||\n  install -m 0644 "$HERE/cloudflared.service" /etc/systemd/system/cloudflared.service)
+
+    # (round B12: the restart's own script — every branch RUN on Linux in
+    # DeployRollbackTest — called after the LAST daemon-reload, where the
+    # unit was put in place)
+    [before_restart, _] = String.split(setup, ~s(bash "$HERE/tunnel_restart.sh"), parts: 2)
+
+    [_, after_install] =
+      String.split(before_restart, ~s(/etc/systemd/system/cloudflared.service), parts: 2)
+
+    assert after_install =~ "systemctl daemon-reload"
+    restart = File.read!("deploy/tunnel_restart.sh")
+    assert restart =~ "--timestamp=unix"
+    assert restart =~ "unreachable for ~30 s or a little more"
+  end
+
+  # (round B10 — security, Elixir's mix release: RELEASE_DISTRIBUTION=none)
+  # the app runs NO distribution: no node port to connect to, so the
+  # release cookie on its command line (every start passes -setcookie)
+  # opens nothing — whichever user on the server reads it. The server's
+  # tools never need it: eval starts none (admin link, migrate)
+  test "the app runs without distribution — the cookie opens nothing" do
+    env = File.read!("rel/env.sh.eex")
+    # (round B11: the LAST setting is the one that counts — quoted or not)
+    # (round B12: every setting of it must be the plain word none — a
+    # ${…:-name} default or a quoted other value refused)
+    settings = Regex.scan(~r/RELEASE_DISTRIBUTION=(\S*)/, env)
+    assert settings != []
+    for [_, v] <- settings, do: assert(v == "none", "RELEASE_DISTRIBUTION=#{v}")
+
+    # (and nothing calls what needs it: rpc, remote — and stop, restart, pid,
+    # which go through rpc in the release script — however quoted; a unit's
+    # ExecStop included)
+    files =
+      Path.wildcard("deploy/*.sh") ++
+        Path.wildcard("deploy/*.service") ++ Path.wildcard("lib/**/*.ex")
+
+    assert length(files) > 20
+
+    for f <- files do
+      code = f |> File.read!() |> String.replace(~r/^\s*#.*$/m, "")
+      refute code =~ ~r{bin/hoodride["']?\s+(rpc|remote|stop|restart|pid)\b}, f
+      refute code =~ ~r/\b(Node\.connect|:rpc\.|:erpc\.)/, f
+    end
   end
 
   test "the log is read as a member of the log readers, not with sudo — and a missing membership is a FAIL, not 'nothing went wrong'" do

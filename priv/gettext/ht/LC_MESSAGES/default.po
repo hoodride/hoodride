@@ -173,6 +173,14 @@ msgstr "Apèl yo"
 msgid "Apply to be a driver"
 msgstr "Mande pou w vin chofè"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Approval taken back"
+msgstr "Apwobasyon an retire"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Approval taken back."
+msgstr "Apwobasyon an retire."
+
 #: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Approvals"
 msgstr "Apwobasyon"
@@ -248,6 +256,10 @@ msgstr "Entèdiksyon an leve"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Ban lifted."
 msgstr "Entèdiksyon an leve."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Ban {name}"
+msgstr "Entèdi: {name}"
 
 #: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Banned"
@@ -610,6 +622,10 @@ msgid "Couldn't use that text — check it and save again."
 msgstr "Nou pa t ka itilize tèks sa a — tcheke l epi anrejistre ankò."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Country of who runs it"
+msgstr "Peyi moun ki jere l la"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Currency"
 msgstr "Deviz"
 
@@ -657,6 +673,10 @@ msgstr "Detay (si ou vle)"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Dismiss"
 msgstr "Mete sou kote"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Dismiss reports: {name}"
+msgstr "Mete siyalman yo sou kote: {name}"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Dismissed."
@@ -840,6 +860,10 @@ msgstr "Jis non an — pataje lyen, non itilizatè ak nimewo nan chat la"
 msgid "Keep ban"
 msgstr "Kenbe entèdiksyon an"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Keep the ban on {name}"
+msgstr "Kenbe entèdiksyon an: {name}"
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Kept on this phone until you sign out"
 msgstr "Yo rete sou telefòn sa a jiskaske ou dekonekte"
@@ -863,6 +887,10 @@ msgstr "Paj legal"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Lift ban"
 msgstr "Leve entèdiksyon an"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Lift the ban on {name}"
+msgstr "Leve entèdiksyon an: {name}"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Link preview line"
@@ -1048,6 +1076,10 @@ msgstr "Sa a pa yon kòd deviz — chwazi youn nan lis la."
 msgid "Not a name we can use — at most {n} characters, without < > & ` { }, quote marks or backslashes."
 msgstr "Ou pa ka itilize non sa a — {n} karaktè pi plis, san < > & ` { }, gimè oswa ba lanvè."
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Not a time zone — pick one from the list."
+msgstr "Sa a pa yon zòn lè — chwazi youn nan lis la."
+
 #: priv/static/app.js
 msgid "Not added"
 msgstr "Pa ajoute"
@@ -1071,6 +1103,10 @@ msgstr "Nòt (opsyonèl)"
 #: priv/static/app.js
 msgid "Note: too long — at most {n}"
 msgstr "Nòt: twò long — pou pi plis {n}"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Nothing was taken back."
+msgstr "Anyen pa retire."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Nothing yet."
@@ -1214,6 +1250,10 @@ msgstr "Mete ajou ak Google"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Reject"
 msgstr "Refize"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reject {name}"
+msgstr "Refize: {name}"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Rejected"
@@ -1380,6 +1420,10 @@ msgstr "Pasaje yo wè sa pou yo ka jwenn ou"
 msgid "Riders who leave something in your car can call you. It's sent only to the people you ride with, and never shown on your card."
 msgstr "Pasaje ki bliye yon bagay nan machin ou ap ka rele w. Yo voye l sèlman bay moun w ap vwayaje avè yo, epi li pa janm parèt sou kat ou."
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Rides are counted by the day in this time zone."
+msgstr "Woulib yo konte pa jou nan zòn lè sa a."
+
 #: priv/static/index.html
 msgid "Rides from your neighborhood"
 msgstr "Woulib nan katye ou"
@@ -1500,7 +1544,7 @@ msgstr "Settings › Privacy & Security › Location Services › {app} › Prec
 msgid "Settings › Privacy & Security › Location Services › {app} › While Using the App, and turn on Precise Location"
 msgstr "Settings › Privacy & Security › Location Services › {app} › While Using the App, epi limen Precise Location"
 
-#: lib/hoodride_web/controllers/admin_people_controller.ex
+#: lib/hoodride_web/admin_lists.ex
 msgid "Show more"
 msgstr "Montre plis"
 
@@ -1569,6 +1613,14 @@ msgstr "N ap chèche kote w ye toujou — eseye ankò nan yon ti moman, oswa pez
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Stop their reports"
 msgstr "Kanpe siyalman l yo"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Take back approval"
+msgstr "Retire apwobasyon an"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Take back approval: {name}"
+msgstr "Retire apwobasyon an: {name}"
 
 #: priv/static/app.js
 msgid "Tap again to end"
@@ -1647,10 +1699,6 @@ msgid "Their appeal"
 msgstr "Apèl moun nan"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Their country"
-msgstr "Peyi moun ki jere l la"
-
-#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "These pages are a template. You're responsible for them — check them with a lawyer where you are."
 msgstr "Paj sa yo se yon modèl. Se ou ki responsab yo — fè yon avoka nan peyi w tcheke yo."
 
@@ -1683,12 +1731,16 @@ msgid "This page doesn't exist."
 msgstr "Paj sa a pa egziste."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Time zone for counts"
+msgstr "Zòn lè pou kontaj yo"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "To add an admin, run hoodride-admin-link on the server."
 msgstr "Pou ajoute yon administratè, lanse hoodride-admin-link sou sèvè a."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Today (UTC)"
-msgstr "Jodi a (UTC)"
+msgid "Today ({zone})"
+msgstr "Jodi a ({zone})"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Too dark to read on the app — pick a lighter color."
@@ -1745,6 +1797,10 @@ msgstr "Debloke"
 #: priv/static/app.js
 msgid "Unblock {name}?"
 msgstr "Debloke {name}?"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Undo"
+msgstr "Anile"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Unsafe driving"

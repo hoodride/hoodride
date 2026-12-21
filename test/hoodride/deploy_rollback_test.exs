@@ -41,6 +41,17 @@ defmodule Hoodride.DeployRollbackTest do
 
   defp db(ctx, f \\ "hoodride.db"), do: Path.join(ctx.dir, f)
 
+  # (round B15) tunnel_restart.sh leaves "activating" alone: for a
+  # Type=simple unit that's only a crash's restart waiting, no old process
+  # left. A unit that starts slowly would make it a running old tunnel
+  # never restarted — so the unit must stay simple
+  test "the tunnel's unit stays a simple service (tunnel_restart.sh relies on it)" do
+    unit = File.read!(Path.expand("../../deploy/cloudflared.service", __DIR__))
+    type = Regex.run(~r/^Type=(\S+)/m, unit, capture: :all_but_first)
+    assert type in [nil, ["simple"], ["exec"]], "Type=#{inspect(type)}"
+    refute unit =~ ~r/^ExecStart(Pre|Post)=/m
+  end
+
   describe "db_copy.sh" do
     test "snapshot, then a change, then restore: exactly the bytes before; the scratch index dropped",
          ctx do
@@ -180,6 +191,13 @@ defmodule Hoodride.DeployRollbackTest do
 
     test "prune-old with no copies yet: nothing to do", ctx do
       assert {_, 0} = sh(ctx, ["prune-old", "14"])
+    end
+
+    # (round B11) a fresh server's first deploy prunes BEFORE its first copy
+    # (deploy.sh): no copies folder yet — nothing to do, never a failure
+    test "prune with no copies yet (a first deploy): nothing to do", ctx do
+      refute File.exists?(ctx.copies)
+      assert {_, 0} = sh(ctx, ["prune", "2"])
     end
 
     # (round 11 — two reviewers) the folder EXISTS but holds no copy (every
@@ -335,14 +353,34 @@ defmodule Hoodride.DeployRollbackTest do
       esac
       """)
 
+      # (round B7 — the release phase, Heroku/Fly/Northflank: the new
+      # release's database changes run on their own, no time limit, after
+      # the copy and before it starts — a fake changing the database as a
+      # migration would)
+      migrate = Path.join(ctx.root, "migrate.sh")
+
+      File.write!(migrate, """
+      #!/bin/bash
+      if [ "$1" = "--stop" ]; then
+        echo "migrate stop" >> "$FAKE_APP/log"
+        [ -e "$FAKE_APP/migrate_stop_fails" ] && exit 1
+        exit 0
+      fi
+      rel="$(basename "$1")"
+      echo "migrate $rel" >> "$FAKE_APP/log"
+      [ -e "$FAKE_APP/migrate_fails" ] && { echo "migrated half" >> "$FAKE_DB/hoodride.db"; printf "boom: no space left on device"; exit 1; }
+      echo "migrated by $rel" >> "$FAKE_DB/hoodride.db"
+      exit 0
+      """)
+
       dbcopy = Path.join(ctx.root, "dbcopy.sh")
 
       File.write!(
         dbcopy,
-        ~s(#!/bin/bash\nexec bash "#{slash(File.cwd!())}/deploy/db_copy.sh" "$@"\n)
+        ~s(#!/bin/bash\n[ "$1" = restore ] && echo "restore" >> "$FAKE_APP/log"\nexec bash "#{slash(File.cwd!())}/deploy/db_copy.sh" "$@"\n)
       )
 
-      %{app: app, systemctl: systemctl, dbcopy: dbcopy}
+      %{app: app, systemctl: systemctl, dbcopy: dbcopy, migrate: migrate}
     end
 
     # health: a file per release saying it answers; anything else, given
@@ -365,6 +403,7 @@ defmodule Hoodride.DeployRollbackTest do
         {"HOODRIDE_CURRENT_FILE", "1"},
         {"HOODRIDE_SYSTEMCTL", slash(ctx.systemctl)},
         {"HOODRIDE_DBCOPY", slash(ctx.dbcopy)},
+        {"HOODRIDE_MIGRATE", slash(ctx.migrate)},
         {"HOODRIDE_HEALTHY", healthy},
         {"HOODRIDE_DEPLOY_LOG", slash(Path.join(ctx.root, "deploy.log"))},
         {"FAKE_APP", slash(ctx.app)},
@@ -387,7 +426,8 @@ defmodule Hoodride.DeployRollbackTest do
       assert {out, 0} = switch(ctx)
       assert out =~ "live:"
       assert live(ctx) == @new
-      assert log(ctx) == ["stop", "start #{@new}"]
+      assert log(ctx) == ["stop", "migrate #{@new}", "start #{@new}"]
+      assert File.read!(db(ctx)) =~ "migrated by #{@new}"
       assert File.read!(db(ctx)) =~ "changed by the new version"
       assert File.exists?(Path.join([ctx.copies, @new, "complete"]))
     end
@@ -397,7 +437,124 @@ defmodule Hoodride.DeployRollbackTest do
       assert {out, 1} = switch(ctx)
       assert out =~ "switched back"
       assert live(ctx) == @old
-      assert log(ctx) == ["stop", "start #{@new}", "stop", "start #{@old}"]
+
+      assert log(ctx) == [
+               "stop",
+               "migrate #{@new}",
+               "start #{@new}",
+               "stop",
+               "migrate stop",
+               "restore",
+               "start #{@old}"
+             ]
+
+      assert File.read!(db(ctx)) == "accounts v1\n"
+    end
+
+    # (round B8 — systemd-run: the release phase is a unit of its own, never
+    # tied to the ssh session) the connection dropped DURING the database
+    # changes: the deploy's end, but the changes go on (a unit — or, before,
+    # a VM that ignores a hang-up). The rollback stops them FIRST, waiting
+    # for them, then puts the copy back — never a restore under changes
+    # still being written
+    test "the connection dropped during the database changes: stopped first, then the copy back",
+         ctx do
+      healthy!(ctx, @old)
+      late = Path.join(ctx.root, "late_migrate.sh")
+
+      File.write!(late, """
+      #!/bin/bash
+      if [ "$1" = "--stop" ]; then
+        echo "migrate stop" >> "$FAKE_APP/log"
+        if [ -f "$FAKE_APP/mig.pid" ]; then
+          pid="$(cat "$FAKE_APP/mig.pid")"
+          kill "$pid" 2>/dev/null
+          while kill -0 "$pid" 2>/dev/null; do sleep 0.1; done
+        fi
+        exit 0
+      fi
+      echo "migrate $(basename "$1")" >> "$FAKE_APP/log"
+      # (the unit: goes on by itself — writing late unless stopped)
+      ( trap 'exit 0' TERM; while :; do echo "migrated late" >> "$FAKE_DB/hoodride.db"; sleep 0.05; done ) &
+      echo $! > "$FAKE_APP/mig.pid"
+      # (the connection gone: the deploy hung up, this waiter gone with it)
+      kill -HUP $PPID
+      exit 1
+      """)
+
+      env =
+        switch_env(ctx, ~S{[ -e "$FAKE_APP/healthy_$(basename "$(cat "$FAKE_APP/current")")" ]})
+        |> List.keystore("HOODRIDE_MIGRATE", 0, {"HOODRIDE_MIGRATE", slash(late)})
+
+      # (round B10: the writer never outlives a failing test)
+      pid_file = Path.join(ctx.app, "mig.pid")
+
+      on_exit(fn ->
+        with {:ok, p} <- File.read(pid_file),
+             do: System.cmd("bash", ["-c", "kill #{String.trim(p)} 2>/dev/null; true"])
+      end)
+
+      new = slash(Path.join([ctx.app, "releases", @new]))
+      {_, _} = System.cmd("bash", ["deploy/switch.sh", new], env: env, stderr_to_stdout: true)
+      # (round B9: the writer gone — waited for, never a fixed sleep; then
+      # nothing after the restore came from it)
+      pid = ctx.app |> Path.join("mig.pid") |> File.read!() |> String.trim()
+      # (bounded: a stop that broke shows here, with the log — never a hang)
+      {_, waited} =
+        System.cmd("bash", [
+          "-c",
+          "for _ in $(seq 1 100); do kill -0 #{pid} 2>/dev/null || exit 0; sleep 0.1; done; exit 1"
+        ])
+
+      assert waited == 0, "the writer still running: " <> inspect(log(ctx))
+      assert File.read!(db(ctx)) == "accounts v1\n"
+      log = log(ctx)
+      # (stopped BEFORE the copy went back — the order itself)
+      at = fn step -> Enum.find_index(log, &(&1 == step)) end
+      assert at.("migrate stop") < at.("restore"), inspect(log)
+      assert at.("restore") < at.("start #{@old}"), inspect(log)
+      assert live(ctx) == @old
+    end
+
+    # (round B9) the database changes can't be stopped: the copy NOT put back
+    # (it would go under changes still being written) — the app left
+    # STOPPED, nothing started: down beats wrong
+    test "the database changes can't be stopped: nothing put back, left STOPPED", ctx do
+      File.write!(Path.join(ctx.app, "migrate_stop_fails"), "")
+      assert {out, 1} = switch(ctx)
+      assert out =~ "couldn't stop the database changes"
+      assert out =~ "left STOPPED"
+      refute "restore" in log(ctx)
+      refute "start #{@old}" in log(ctx)
+      assert Enum.take(log(ctx), -2) == ["stop", "migrate stop"]
+      assert File.read!(db(ctx)) =~ "migrated by #{@new}"
+    end
+
+    # (round B7) the new release's database changes failing: never started —
+    # the copy put back, the old release started on it
+    test "the new release's database changes fail: never started; the copy back, the old one started",
+         ctx do
+      healthy!(ctx, @old)
+      File.write!(Path.join(ctx.app, "migrate_fails"), "")
+      assert {out, 1} = switch(ctx)
+      assert out =~ "database changes failed"
+      assert out =~ "switched back"
+      refute "start #{@new}" in log(ctx)
+
+      assert log(ctx) == [
+               "stop",
+               "migrate #{@new}",
+               "stop",
+               "migrate stop",
+               "restore",
+               "start #{@old}"
+             ]
+
+      # (round B9: the reason kept — on screen and in the deploy's log, read
+      # after a dropped connection: Heroku's release-phase output)
+      assert out =~ "boom: no space left on device"
+      assert File.read!(Path.join(ctx.root, "deploy.log")) =~ "boom: no space left on device"
+      assert live(ctx) == @old
       assert File.read!(db(ctx)) == "accounts v1\n"
     end
 
@@ -429,7 +586,9 @@ defmodule Hoodride.DeployRollbackTest do
       gone = ~s(rm -f "#{slash(Path.join([ctx.copies, @new, "complete"]))}"; false)
       assert {out, 1} = switch(ctx, healthy: gone)
       assert out =~ "left STOPPED"
-      assert List.last(log(ctx)) == "stop"
+      # (the app stopped, then the database changes — round B8 — and nothing
+      # started after)
+      assert Enum.take(log(ctx), -3) == ["stop", "migrate stop", "restore"]
       refute "start #{@old}" in log(ctx)
     end
 
@@ -487,8 +646,235 @@ defmodule Hoodride.DeployRollbackTest do
 
       out = String.replace(out, "\r", "")
       assert out =~ "live: #{@old}", out
-      assert out =~ "log: stop,start #{@new},stop,start #{@old},", out
+
+      assert out =~
+               "log: stop,migrate #{@new},start #{@new},stop,migrate stop,restore,start #{@old},",
+             out
+
       assert out =~ "db: accounts v1|\n", out
+    end
+
+    # (round B7) the release phase's helper, deploy/migrate.sh, RUN on Linux
+    # for every branch — never only its text read: only with the app
+    # stopped ("inactive"/"failed" — never "activating": systemctl(1)); only
+    # a release of ours, never a path from elsewhere or climbing out; the
+    # newest when none named; said, never silent, when there's none; the
+    # app's settings read (quoted values too), no web server, a cookie of
+    # its own; the temporary copy beside the database (SQLITE_TMPDIR)
+    @tag :wsl
+    if @linux == nil, do: @tag(skip: "no Linux to run it on (install WSL)")
+
+    test "on Linux: hoodride-migrate — every branch run" do
+      {cmd, proj} =
+        case @linux do
+          :native -> {"bash", File.cwd!()}
+          :wsl -> {"wsl.exe", wsl_path(File.cwd!())}
+        end
+
+      args = [proj <> "/test/deploy/migrate_cases.sh", proj]
+      args = if @linux == :wsl, do: ["bash" | args], else: args
+      {out, 0} = System.cmd(cmd, args, stderr_to_stdout: true)
+      out = String.replace(out, "\r", "")
+
+      cases =
+        for line <- String.split(out, "\n", trim: true),
+            [_, name, rest] <- [Regex.run(~r/^case (\w+): (.*)$/, line)],
+            into: %{},
+            do: {name, rest}
+
+      assert cases["none_built"] =~ ~r/^exit 1 \| no release in .*releases — run deploy/, out
+
+      # (each its own state said — round B8)
+      assert cases["running"] =~ ~r/^exit 1 \| the app is active — stop it first/, out
+      assert cases["restarting"] =~ ~r/^exit 1 \| the app is activating — stop it first/, out
+
+      ran =
+        "eval Hoodride.Release.migrate() in=state tmp=state db=hoodride.db key=[abc def] cookie=64 server=unset"
+
+      assert cases["failed_state"] =~ "exit 0 |", out
+      assert cases["newest"] =~ "exit 0 |", out
+      assert cases["newest"] =~ "ran 20261219-100000 " <> ran, out
+      assert cases["named"] =~ "ran 20261101-100000 " <> ran, out
+
+      for name <- ~w(outside climbing_out sibling link_out) do
+        assert cases[name] =~ ~r/^exit 1 \| not a release of ours: /, out
+        refute cases[name] =~ "ran ", out
+      end
+
+      assert cases["no_program"] =~ ~r/^exit 1 \| no release at /, out
+
+      # (round B8: a fresh install's first deploy — no data folder yet)
+      assert cases["fresh_install"] =~ "exit 0 |", out
+      assert cases["fresh_install"] =~ "ran 20261219-100000 " <> ran, out
+
+      # (round B8 — systemd-run: a unit of its own, run as the app is: every
+      # setting of deploy/hoodride.service's but where it starts, restarts,
+      # its own folders and the paths a test moves — the two never drift)
+      [_, args] = Regex.run(~r/^args: (.*)$/m, out)
+      args = args |> String.split("|", trim: true)
+      assert "--unit=hoodride-migrate" in args
+      assert "Type=exec" in args and "UnsetEnvironment=PHX_SERVER" in args
+
+      service =
+        for line <- String.split(File.read!("deploy/hoodride.service"), "\n"),
+            line =~ ~r/^[A-Z][A-Za-z]+=/,
+            [k | _] = String.split(line, "=", parts: 2),
+            k not in ~w(Description After Wants WantedBy ExecStart TimeoutStopSec Restart RestartSec
+                       RuntimeDirectory RuntimeDirectoryMode Environment EnvironmentFile WorkingDirectory),
+            do: line
+
+      assert length(service) > 25
+      for line <- service, do: assert(line in args, "not as the app runs: #{line}")
+      refute Enum.any?(args, &(&1 =~ "RELEASE_COOKIE")), "the cookie never on a command line"
+
+      # (round B9) the database and settings the app's service names — by
+      # default (the test moves them), never another file
+      sh = File.read!("deploy/migrate.sh")
+      svc = File.read!("deploy/hoodride.service")
+      [_, db_path] = Regex.run(~r/^Environment=DATABASE_PATH=(\S+)$/m, svc)
+      [_, env_file] = Regex.run(~r/^EnvironmentFile=(\S+)$/m, svc)
+
+      assert Path.dirname(db_path) == "/var/lib/hoodride" and
+               Path.basename(db_path) == "hoodride.db"
+
+      assert sh =~ ~s|STATE_DIR="${HOODRIDE_STATE_DIR:-#{Path.dirname(db_path)}}"|
+      assert sh =~ ~s|"Environment=DATABASE_PATH=$STATE_DIR/#{Path.basename(db_path)}"|
+      assert sh =~ ~s|ENV_FILE="${HOODRIDE_ENV_FILE:-#{env_file}}"|
+
+      # (the rollback's stop: the unit stopped — still running after: said)
+      assert cases["stop"] =~ "exit 0 |", out
+      # (round B10: both units — the changes and the check after them)
+      assert out =~ "stops: stopped hoodride-migrate hoodride-migrate-check,", out
+
+      assert cases["stop_check_stuck"] =~
+               ~r/^exit 1 \| the database changes are still deactivating/,
+             out
+
+      assert cases["stop_stuck"] =~ ~r/^exit 1 \| the database changes are still deactivating/,
+             out
+
+      # (round B9 — fail-safe: systemctl failing is never "stopped"; a run
+      # stopped from outside, some left: a failure; short of disk: said,
+      # nothing run)
+      assert cases["stop_unknown"] =~
+               ~r/^exit 1 \| couldn't tell whether the database changes stopped/,
+             out
+
+      assert cases["stopped_outside"] =~ ~r/^exit 1 \|.*some of the database changes didn't run/,
+             out
+
+      assert cases["low_disk"] =~ ~r/^exit 1 \| not enough free disk for the database changes/,
+             out
+
+      refute cases["low_disk"] =~ "ran ", out
+
+      # (round B10: room enough — run; nothing to change — no disk asked
+      # for, nothing run: never 3× free on every deploy)
+      assert cases["enough_disk"] =~ "exit 0 |", out
+      assert cases["enough_disk"] =~ "ran 20261219-100000 ", out
+      assert cases["nothing_to_do"] =~ ~r/^exit 0 \| no database changes to run/, out
+      # (round B11 — fail-safe: a check that said nothing is no answer)
+      assert cases["check_silent"] =~ ~r/^exit 1 \| couldn't check the database changes/, out
+      refute cases["check_silent"] =~ "ran ", out
+
+      # (round B12 — fail-safe: a crash or "MIGRATED" with a failure is no
+      # answer, its error shown; a silent check AFTER the changes is never
+      # "done"; a log line beside MIGRATED is still a clear answer)
+      assert cases["check_crash"] =~
+               ~r/^exit 1 \| .*database locked.*couldn't check the database changes/,
+             out
+
+      refute cases["check_crash"] =~ "ran ", out
+
+      assert cases["check_said_but_failed"] =~ ~r/^exit 1 \|.*couldn't check the database changes/,
+             out
+
+      refute cases["check_said_but_failed"] =~ "ran ", out
+      assert cases["post_silent"] =~ ~r/^exit 1 \|.*some of the database changes didn't run/, out
+      assert cases["check_noisy"] =~ ~r/^exit 0 \|.*no database changes to run/, out
+      refute cases["nothing_to_do"] =~ "ran ", out
+
+      # (round B10: each unit its own runtime folder — systemd removes it
+      # when its unit stops; the check runs as the app would too)
+      [_, check_args] = Regex.run(~r/^check_args: (.*)$/m, out)
+      check_args = String.split(check_args, "|", trim: true)
+      assert "--unit=hoodride-migrate-check" in check_args
+
+      # (round B11: both units wait, show what they say, and go when done —
+      # without --wait the check would always "pass")
+      for a <- [args, check_args] do
+        assert "--wait" in a and "--pipe" in a and "--collect" in a
+      end
+
+      assert "RuntimeDirectory=hoodride-migrate" in args
+      assert "Environment=RELEASE_TMP=/run/hoodride-migrate" in args
+      assert "RuntimeDirectory=hoodride-migrate-check" in check_args
+      assert "Environment=RELEASE_TMP=/run/hoodride-migrate-check" in check_args
+      refute "RuntimeDirectory=hoodride-migrate" in check_args
+
+      for line <- service,
+          do: assert(line in check_args, "the check not as the app runs: #{line}")
+    end
+
+    # (round B12) setup.sh's tunnel restart (deploy/tunnel_restart.sh) RUN on
+    # Linux, every branch: not running — left alone; started before its
+    # settings changed — restarted; at or after — left alone; a start time
+    # it can't read — restarted (fail-safe); a restart that fails — said, a
+    # failure
+    @tag :wsl
+    if @linux == nil, do: @tag(skip: "no Linux to run it on (install WSL)")
+
+    test "on Linux: the tunnel restart — every branch run" do
+      {cmd, proj} =
+        case @linux do
+          :native -> {"bash", File.cwd!()}
+          :wsl -> {"wsl.exe", wsl_path(File.cwd!())}
+        end
+
+      args = [proj <> "/test/deploy/tunnel_cases.sh", proj]
+      args = if @linux == :wsl, do: ["bash" | args], else: args
+      {out, 0} = System.cmd(cmd, args, stderr_to_stdout: true)
+      out = String.replace(out, "\r", "")
+
+      cases =
+        for line <- String.split(out, "\n", trim: true),
+            [_, name, rest] <- [Regex.run(~r/^case (\w+): (.*)$/, line)],
+            into: %{},
+            do: {name, rest}
+
+      for name <- ~w(not_running same_second newer) do
+        assert cases[name] =~ ~r/^exit 0 \|  \| $/, "#{name}: #{out}"
+      end
+
+      assert cases["older"] =~ ~r/^exit 0 \|.*its settings changed.*unreachable.*\| restarted,$/,
+             out
+
+      for name <- ~w(unreadable empty) do
+        assert cases[name] =~ ~r/^exit 0 \|.*its start time unreadable.*\| restarted,$/,
+               "#{name}: #{out}"
+      end
+
+      assert cases["restart_fails"] =~ ~r/^exit 1 \|.*couldn't restart the tunnel.*\| restarted,$/,
+             out
+
+      # (round B13 — fail-safe, loud: systemctl failing is never "not
+      # running"; enabled but not running — said; and only the exact
+      # questions a real systemctl answers were asked)
+      assert cases["bus_down"] =~ ~r/^exit 1 \|.*couldn't tell whether the tunnel is running/, out
+
+      assert cases["enabled_not_running"] =~
+               ~r/^exit 0 \|.*the tunnel isn't running.*systemctl status cloudflared/,
+             out
+
+      refute out =~ "unexpected: systemctl", out
+
+      # (round B14: nothing restarted in either — the log column empty;
+      # starting after a crash: quiet; reloading counts as running)
+      assert cases["bus_down"] =~ ~r/\| $/, out
+      assert cases["enabled_not_running"] =~ ~r/\| $/, out
+      assert cases["starting"] =~ ~r/^exit 0 \|  \| $/, out
+      assert cases["stopping"] =~ ~r/^exit 0 \|.*isn't running \(deactivating\).*\| $/, out
+      assert cases["reloading_older"] =~ ~r/^exit 0 \|.*its settings changed.*\| restarted,$/, out
     end
 
     # a deploy log it can't write (another user's file, a read-only disk):
@@ -541,8 +927,10 @@ defmodule Hoodride.DeployRollbackTest do
       d = File.read!("deploy/deploy.sh")
       [_, after_build] = String.split(d, ~s(mix hoodride.minify), parts: 2)
 
+      # (round B10: the older copies pruned to 2 FIRST — a retry after a
+      # failed deploy on a full disk never piles one more copy on)
       assert after_build =~
-               ~r/\A[^\n]*\n\n(#[^\n]*\n)*"\$\(dirname "\$0"\)\/switch\.sh" "\$NEW"\n/
+               ~r/\A[^\n]*\n\n(#[^\n]*\n)*sudo \/usr\/local\/sbin\/hoodride-db-copy prune 2\n\n(#[^\n]*\n)*"\$\(dirname "\$0"\)\/switch\.sh" "\$NEW"\n/
 
       [_, after_switch] = String.split(after_build, ~s(switch.sh" "$NEW"), parts: 2)
       assert after_switch =~ "cloudflare_check.sh"

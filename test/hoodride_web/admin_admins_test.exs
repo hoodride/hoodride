@@ -192,7 +192,7 @@ defmodule HoodrideWeb.AdminAdminsTest do
             {"failed", "Sign-in didn&#39;t work"}
           ] do
         page = ann |> conn_for(11 * 60) |> get("/admin?signin=" <> why) |> html_response(200)
-        assert page =~ "Today (UTC)", why
+        assert page =~ "Today (\u2068UTC\u2069)", why
         assert page =~ says, why
       end
 

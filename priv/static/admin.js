@@ -11,7 +11,7 @@ var hoodAdmin = (function () {
   return {
     // the address's one-time words: what came of the last action, said once
     // (the server's redirects: done, error, saved, removed, which, confirm…)
-    once: ["done", "error", "saved", "removed", "which", "confirmed", "confirm"],
+    once: ["done", "error", "saved", "removed", "which", "confirmed", "confirm", "who"],
     part: function (f) {
       parts.push(f);
     },
@@ -93,7 +93,7 @@ hoodAdmin.part(function () {
       }
     });
   }
-  a.addEventListener("click", function (e) {
+  hoodAdmin.listen(a, "click", function (e) {
     e.preventDefault();
     if (busy) return;
     waiting(true);
@@ -222,7 +222,129 @@ hoodAdmin.part(function () {
 
   // the search: by name or code, in this language (never by country — the
   // euro is many countries')
-  search.addEventListener("input", function () {
+  hoodAdmin.listen(search, "input", function () {
+    fill(search.value.trim().toLowerCase());
+  });
+});
+
+// The time zone the counts go by (owner, 2026-12-19 — one for the app, as
+// Google Analytics' reporting time zone): the browser's own list of zones —
+// Intl.supportedValuesOf("timeZone") (MDN) — each with its offset now
+// ("GMT-8"), with a search box, as the currency picker. Never saved yet: this
+// computer's own zone suggested, picked but not saved (Save saves it). A
+// browser without the list keeps the plain box the page came with.
+hoodAdmin.part(function () {
+  "use strict";
+  var box = document.getElementById("zone-name");
+  var search = document.getElementById("zone-search");
+  if (!box || !search) return;
+  if (typeof Intl.supportedValuesOf !== "function") return;
+  var lang = box.getAttribute("data-lang") || "en";
+  var zones;
+  try {
+    zones = Intl.supportedValuesOf("timeZone");
+  } catch (_) {
+    return;
+  }
+  // (browsers still list a few zones by their old names — CLDR's: Chrome's
+  // "Asia/Calcutta", "Asia/Katmandu": searched for as Kolkata, Kathmandu,
+  // they weren't found. The current IANA name, shown and saved — the
+  // server knows both)
+  var renamed = {
+    "Asia/Calcutta": "Asia/Kolkata",
+    "Asia/Katmandu": "Asia/Kathmandu",
+    "Asia/Saigon": "Asia/Ho_Chi_Minh",
+    "Asia/Rangoon": "Asia/Yangon",
+    "Europe/Kiev": "Europe/Kyiv",
+    "America/Godthab": "America/Nuuk",
+    "Atlantic/Faeroe": "Atlantic/Faroe",
+    "Africa/Asmera": "Africa/Asmara",
+    "Pacific/Truk": "Pacific/Chuuk",
+    "Pacific/Ponape": "Pacific/Pohnpei",
+    "Pacific/Enderbury": "Pacific/Kanton",
+    "America/Coral_Harbour": "America/Atikokan",
+    "America/Buenos_Aires": "America/Argentina/Buenos_Aires",
+    "America/Catamarca": "America/Argentina/Catamarca",
+    "America/Cordoba": "America/Argentina/Cordoba",
+    "America/Jujuy": "America/Argentina/Jujuy",
+    "America/Mendoza": "America/Argentina/Mendoza",
+    "America/Indianapolis": "America/Indiana/Indianapolis",
+    "America/Louisville": "America/Kentucky/Louisville",
+    // (UTC once — the server's default is Etc/UTC, browsers list "UTC":
+    // round B1)
+    "Etc/UTC": "UTC"
+  };
+  var now = function (z) {
+    return renamed[z] || z;
+  };
+  var current = now(box.defaultValue || box.value);
+  var picked = now(box.value);
+  var mine = "";
+  try {
+    mine = now(Intl.DateTimeFormat().resolvedOptions().timeZone || "");
+  } catch (_) {}
+  if (box.hasAttribute("data-unset") && picked === current && mine) picked = mine;
+  // (Etc/GMT+5 is five hours BEHIND — IANA's signs read backwards: picked
+  // for "GMT+5", counts ten hours off. Places only, unless already chosen —
+  // round B1)
+  zones = zones
+    .map(function (z) {
+      return renamed[z] || z;
+    })
+    .filter(function (z, i, all) {
+      // (and Firefox's bare old names — EST, MST, HST: no daylight saving,
+      // a New York pick an hour off all summer: round B2; each once — "UTC"
+      // and "Etc/UTC" both listed came out as UTC twice: round B3)
+      return !/^(Etc\/|GMT)/.test(z) && (z.indexOf("/") > 0 || z === "UTC") && all.indexOf(z) === i;
+    });
+  [current, picked, "UTC"].forEach(function (z) {
+    if (z && zones.indexOf(z) < 0) zones.push(z);
+  });
+  var offset = function (z) {
+    try {
+      var p = new Intl.DateTimeFormat(lang, { timeZone: z, timeZoneName: "shortOffset" }).formatToParts(new Date());
+      for (var i = 0; i < p.length; i++) if (p[i].type === "timeZoneName") return p[i].value;
+    } catch (_) {}
+    return "";
+  };
+  // ("America/Los_Angeles" → "Los Angeles — America (GMT-8)": the place
+  // first, as people look for it; the name and offset isolated —
+  // U+2068…U+2069, as the currency's)
+  var items = zones.map(function (z) {
+    var at = z.split("/");
+    var place = at[at.length - 1].replace(/_/g, " ");
+    var region = at.length > 1 ? at.slice(0, -1).join("/").replace(/_/g, " ") : "";
+    var off = offset(z);
+    var label = "\u2068" + place + (region ? " — " + region : "") + "\u2069" + (off ? " \u2068(" + off + ")\u2069" : "");
+    return { zone: z, label: label, find: (z + " " + place + " " + off).toLowerCase() };
+  });
+  items.sort(function (a, b) {
+    return a.label.localeCompare(b.label, lang);
+  });
+  var select = document.createElement("select");
+  select.name = "zone";
+  select.id = "zone-name";
+  select.className = "admin-input";
+  select.size = 8;
+  select.setAttribute("aria-label", box.getAttribute("aria-label") || "");
+  box.parentNode.replaceChild(select, box);
+  search.hidden = false;
+  function fill(q) {
+    var chosen = select.value || picked;
+    while (select.firstChild) select.removeChild(select.firstChild);
+    items.forEach(function (it) {
+      if (q !== "" && it.find.indexOf(q) < 0 && it.zone !== chosen) return;
+      var o = document.createElement("option");
+      o.value = it.zone;
+      o.textContent = it.label;
+      if (it.zone === chosen) o.selected = true;
+      if (it.zone === current) o.defaultSelected = true;
+      select.appendChild(o);
+    });
+    select.value = chosen;
+  }
+  fill("");
+  hoodAdmin.listen(search, "input", function () {
     fill(search.value.trim().toLowerCase());
   });
 });
@@ -401,7 +523,7 @@ hoodAdmin.part(function () {
     );
   }
   function onPick(input, error, make) {
-    input.addEventListener("change", function () {
+    hoodAdmin.listen(input, "change", function () {
       var file = input.files && input.files[0];
       if (!file) return;
       // (cleared: the same file picked again after a failure fires again —
@@ -473,8 +595,8 @@ hoodAdmin.part(function () {
   var updated = document.getElementById("stats-updated");
   var refreshBtn = document.getElementById("stats-refresh");
   var template = updated.getAttribute("data-template") || "{time}";
-  // (its zone said: the card's day is UTC's, the time this computer's —
-  // never a bare 20:05 under "Today (UTC)": round 37)
+  // (its zone said: the card's day is the counts' zone's, the time this
+  // computer's — never a bare 20:05 under "Today (PST)": round 37)
   var timeFormat;
   var timeParts = { hour: "numeric", minute: "2-digit", timeZoneName: "short" };
   try {
@@ -498,6 +620,11 @@ hoodAdmin.part(function () {
       var n = stats[el.getAttribute("data-stat")];
       if (typeof n === "number") el.textContent = String(n);
     });
+    // (the counts' zone — another admin's change, a daylight-saving one:
+    // the title as the numbers — round B1)
+    var title = card.querySelector("h2");
+    var template = card.getAttribute("data-title");
+    if (template && typeof stats.zone === "string") title.textContent = template.replace("{zone}", "\u2068" + stats.zone + "\u2069");
     stamp();
   }
   function ask() {
@@ -545,7 +672,7 @@ hoodAdmin.part(function () {
     }
   });
   refreshBtn.hidden = false;
-  refreshBtn.addEventListener("click", function () {
+  hoodAdmin.listen(refreshBtn, "click", function () {
     ask().then(schedule);
   });
   // (the page's own numbers are as of its load)
@@ -574,9 +701,10 @@ hoodAdmin.part(function () {
   }
   function follow(sel, show) {
     var input = document.querySelector(sel);
-    if (input) input.addEventListener("input", function () {
-      show(tidy(input.value));
-    });
+    if (input)
+      hoodAdmin.listen(input, "input", function () {
+        show(tidy(input.value));
+      });
   }
   // (a blank name is refused, the saved one kept: shown so — round 39)
   follow('form[action="/admin/look/name"] input[name="name"]', function (v) {
@@ -597,6 +725,211 @@ hoodAdmin.part(function () {
   sync();
   hoodAdmin.listen(window, "pageshow", sync);
 });
+
+// People's search as the admin types (owner, 2026-12-19 — the usual
+// search-as-you-type: asked once they pause, Limits.admin_search_wait_ms;
+// the newest typing always wins: an earlier search on its way is stopped,
+// its answer never shown). Only what's under the box is put in place — the
+// box itself never replaced (round B1: Korean's syllables, Japanese and
+// Chinese, Android's keyboard composing every word — a box swapped under an
+// input method lost or doubled what was typed; iPhone's keyboard kept up).
+// Asked on every change, a word still being composed too (Android composes
+// each English word until a space — never waiting for one). A save on its
+// way: the search after it. Signed out, or the page in another language
+// meanwhile: the browser goes there itself. Search and Enter as before (no
+// script, or no swap: the browser's own). Clearing it: everyone again.
+(function () {
+  "use strict";
+  // (across the part's restarts — a save landing restarts it: the search
+  // on its way is still the one to stop, or to show)
+  var asking = null;
+  // (round B3) a word still being composed — across the part's restarts too:
+  // a save landing mid-syllable restarted it, the wait forgotten, half a
+  // syllable asked for
+  var composingWords = false;
+  // (round B4) Latin letters composed on a Chinese, Japanese or Korean
+  // page: asked after a longer pause — across restarts too (round B5)
+  var slowLatin = false;
+  // (round B2) for the saves' tap guard: a press begun while a search is
+  // on its way is the old list's — and a save starting stops the search
+  hoodAdmin.searching = function () {
+    return !!asking;
+  };
+  hoodAdmin.stopSearch = function () {
+    if (asking) asking.abort();
+    asking = null;
+  };
+  hoodAdmin.part(function () {
+    var form = document.querySelector("form.admin-search");
+    if (!form || !hoodAdmin.inPlace) return;
+    var input = form.querySelector('input[name="q"]');
+    var card = form.parentNode;
+    if (!input || !card) return;
+    var root = document.documentElement;
+    var wait = Number(form.getAttribute("data-wait-ms")) || 300;
+    var timer = null;
+    // (what the page shows: the address's — the box may hold newer typing)
+    var shows = function () {
+      return (new URL(location.href).searchParams.get("q") || "").trim();
+    };
+    // (round B2) a word an input method is composing in Korean, Japanese
+    // or Chinese: asked once it's put in (compositionend) — half a syllable
+    // ("한ㄱ", "たなk") finds no one, the list blinking; Latin letters
+    // composed (Android's keyboard, every word): asked as they come
+    // (round B3: Zhuyin — Bopomofo — and full-width letters too; and on a
+    // Chinese, Japanese or Korean page every composition — pinyin and romaji
+    // compose LATIN letters before converting: Vue's default, hold while
+    // composing)
+    var holdFor = /[\u1100-\u11ff\u3040-\u30ff\u3100-\u312f\u3130-\u318f\u31a0-\u31bf\u3400-\u9fff\uac00-\ud7af\uf900-\ufaff\uff21-\uff5a\uff66-\uff9f]/;
+    var cjkPage = /^(zh|ja|ko)\b/i.test(root.lang || "");
+    var later = function () {
+      clearTimeout(timer);
+      if (composingWords) return;
+      timer = setTimeout(run, slowLatin ? wait * 3 : wait);
+    };
+    // the card's other parts from the answer — its own form left where it
+    // is, never replaced
+    var put = function (doc, url) {
+      // (a save's page landed meanwhile: this card is gone — the restarted
+      // part searches again if the box still differs: round B2)
+      if (!form.isConnected) return true;
+      var got = doc.querySelector("form.admin-search");
+      if (!got || doc.documentElement.lang !== root.lang) return false;
+      // (morphed, idiomorph — the rows that stay are the same elements: a
+      // fold the admin opened stays open, what they typed in it stays —
+      // the server knows neither: owner, 2026-12-19, round B2. The box
+      // itself: never set while it's focused)
+      var keepOwn = function (el) {
+        var tag = el.tagName;
+        if (tag === "TEXTAREA") return el.value !== el.defaultValue;
+        if (tag === "INPUT" && !/^(hidden|file|submit|button)$/.test(el.type))
+          return el.type === "checkbox" || el.type === "radio" ? el.checked !== el.defaultChecked : el.value !== el.defaultValue;
+        return false;
+      };
+      if (typeof Idiomorph !== "undefined")
+        // (its CHILDREN — an element given whole is morphed in as one new
+        // child: a card inside the card, the form moved and, without
+        // Element.moveBefore (Safari), blurred: round B3; Turbo 8's
+        // morphChildren does the same)
+        Idiomorph.morph(card, got.parentNode.childNodes, {
+          morphStyle: "innerHTML",
+          ignoreActiveValue: true,
+          callbacks: {
+            beforeNodeMorphed: function (old) {
+              return !(old.nodeType === 1 && (old === form || keepOwn(old)));
+            },
+            beforeAttributeUpdated: function (name, el, how) {
+              return !(name === "open" && el.tagName === "DETAILS" && how === "remove");
+            }
+          }
+        });
+      else {
+        var kids = [].slice.call(got.parentNode.childNodes);
+        [].slice.call(card.childNodes).forEach(function (n) {
+          if (n !== form) n.remove();
+        });
+        var at = kids.indexOf(got);
+        kids.forEach(function (n, k) {
+          if (n === got) return;
+          var copy = document.importNode(n, true);
+          if (k < at) card.insertBefore(copy, form);
+          else card.appendChild(copy);
+        });
+      }
+      var u = new URL(url);
+      hoodAdmin.once.forEach(function (k) {
+        u.searchParams.delete(k);
+      });
+      history.replaceState(history.state, "", u.href);
+      root.setAttribute("data-swaps", String((Number(root.getAttribute("data-swaps")) || 0) + 1));
+      // (the rows under a pointer changed: a tap now is the old list's —
+      // never another person's Stop or Lift ban: round B2, as a save's)
+      if (hoodAdmin.landed) hoodAdmin.landed();
+      hoodAdmin.start();
+      return true;
+    };
+    var run = function () {
+      clearTimeout(timer);
+      timer = null;
+      if (!input.isConnected) return;
+      var q = input.value.trim();
+      // (back to what's shown: a search still on its way stopped — its
+      // list never drawn under these words: round B2)
+      if (q === shows()) return hoodAdmin.stopSearch();
+      // (a save on its way: its page lands first — then this, typed since)
+      if (root.classList.contains("admin-sending")) return later();
+      if (asking) asking.abort();
+      var stop = new AbortController();
+      asking = stop;
+      if (hoodAdmin.stopMore) hoodAdmin.stopMore();
+      var u = new URL(form.getAttribute("action"), location.href);
+      if (q) u.searchParams.set("q", q);
+      var tooLong = setTimeout(function () {
+        stop.abort();
+      }, 30000);
+      fetch(u.href, { credentials: "same-origin", headers: { accept: "text/html" }, signal: stop.signal })
+        .then(function (r) {
+          if (r.redirected && new URL(r.url).pathname !== location.pathname) {
+            location.assign(r.url);
+            throw new Error("left");
+          }
+          // (busy, or too many at once — 503, 429: the page and the typing
+          // kept; the next change asks again: round B2)
+          if (!r.ok) {
+            if (asking === stop) asking = null;
+            return;
+          }
+          return r.text().then(function (html) {
+            if (asking !== stop) return;
+            asking = null;
+            if (!put(new DOMParser().parseFromString(html, "text/html"), r.url)) location.assign(r.url);
+          });
+        })
+        .catch(function () {
+          if (asking === stop) asking = null;
+        })
+        .then(function () {
+          clearTimeout(tooLong);
+        });
+    };
+    // (round B4: a composition the browser never ended — old Safari, a
+    // focus moved mid-word: an input not composing, or leaving the box,
+    // ends it here too — Vue's vModel; MDN InputEvent.isComposing)
+    hoodAdmin.listen(input, "input", function (e) {
+      if (e && e.isComposing === false) {
+        composingWords = false;
+        slowLatin = false;
+      }
+      later();
+    });
+    hoodAdmin.listen(input, "blur", function () {
+      composingWords = false;
+      slowLatin = false;
+    });
+    hoodAdmin.listen(input, "compositionupdate", function (e) {
+      var cjkText = holdFor.test(e.data || "");
+      composingWords = cjkText;
+      slowLatin = cjkPage && !cjkText;
+      if (composingWords) clearTimeout(timer);
+    });
+    hoodAdmin.listen(input, "compositionend", function () {
+      composingWords = false;
+      slowLatin = false;
+      later();
+    });
+    hoodAdmin.listen(form, "submit", function () {
+      clearTimeout(timer);
+      timer = null;
+      if (asking) asking.abort();
+      asking = null;
+    });
+    hoodAdmin.signal().addEventListener("abort", function () {
+      clearTimeout(timer);
+    });
+    // (typed while the last search was on its way: this one now)
+    if (input.value.trim() !== shows()) later();
+  });
+})();
 
 // The People and Reports lists a batch at a time (owner, 2026-12-19 —
 // NN/g's load-more for lookup lists). The standard pattern (htmx's infinite
@@ -619,7 +952,7 @@ hoodAdmin.part(function () {
 // as many as were showing (the swap, below)
 hoodAdmin.part(function () {
   "use strict";
-  var list = document.querySelector("ul.admin-people[data-paged]");
+  var list = document.querySelector("ul[data-paged]");
   if (!list) return;
   var signal = hoodAdmin.signal();
   var root = document.documentElement;
@@ -647,10 +980,12 @@ hoodAdmin.part(function () {
   };
   var check = function () {
     var a = link();
-    if (a && near && !failed && !inFlight && !saving()) load(a);
+    // (a search on its way: this list is about to go — round B2)
+    var searching = hoodAdmin.searching && hoodAdmin.searching();
+    if (a && near && !failed && !inFlight && !saving() && !searching) load(a);
   };
   var add = function (doc, a) {
-    var got = doc.querySelector("ul.admin-people[data-paged]");
+    var got = doc.querySelector("ul[data-paged]");
     if (!got) throw new Error("no list");
     var live = {};
     var greyed = {};
@@ -832,8 +1167,8 @@ hoodAdmin.part(function () {
 // once, never again on a reload). What came of it in its corner — "Saved."
 // fading (4–10 s: Material; Limits.admin_toast_ms); what didn't happen
 // staying in the page too (errors aren't toast-only: Polaris, Elastic).
-// Swapped, not morphed (Turbo's default; morphing needs a library): what
-// was open elsewhere on the page closes, as the reload did. Another page
+// Morphed (idiomorph, as Turbo 8 — owner, 2026-12-19): the page's elements
+// updated in place, what the admin has open or typed kept. Another page
 // (signed out, sent elsewhere), or a browser without it: the browser's own,
 // as before. One send at a time throughout (web.dev: a form off while it
 // submits — the standard against a double submit: round 53); ready again
@@ -867,6 +1202,8 @@ hoodAdmin.part(function () {
   var sending = null;
   var caret = null;
   var landedAt = -1e9;
+  // (round B6) when each confirm fold was last opened or shut by a click
+  var foldToggledAt = typeof WeakMap === "function" ? new WeakMap() : { get: function () {}, set: function () {} };
   var pressedAt = -1e9;
   // (the press began while a save was on its way — round 7)
   var pressedSending = false;
@@ -943,7 +1280,7 @@ hoodAdmin.part(function () {
   // wiped it). A form is known by where it goes and what it's about (its
   // hidden fields); the form that was sent: the server's page shows it
   // (who or what it's about — identity(), below — never the stale-page
-  // guards beside them: `ride`, `upto`, `dismiss_upto`, `ban_at` change while the page is
+  // guards beside them: `ride`, `upto`, `dismiss_upto`, `ban_at`, `at` change while the page is
   // open, and a Ban reason half typed went when the person's ride began:
   // round 7. AdminInplaceTest keeps every hidden field one or the other)
   function formKey(f) {
@@ -976,7 +1313,9 @@ hoodAdmin.part(function () {
   }
   function identity(f) {
     var about = [].map.call(f.querySelectorAll('input[type="hidden"]'), function (i) {
-      return /^(user_id|what|identity|id|from|q)$/.test(i.name) ? i.name + "=" + i.value : "";
+      // (an appeal's Lift and Keep: one appeal, two forms — told apart by
+      // their decision, never one's open fold carried to the other: round B3)
+      return /^(user_id|what|identity|id|from|q|decision)$/.test(i.name) ? i.name + "=" + i.value : "";
     });
     return f.getAttribute("action") + "?" + about.join("&");
   }
@@ -1023,8 +1362,10 @@ hoodAdmin.part(function () {
           } catch (_) {}
         }
         // (the field as the server has it now: never under the admin's
-        // unsaved change if what it stood on moved)
-        if (!changed(el) || saved(el) !== saved(same)) return;
+        // unsaved change if what it stood on moved — but a field marked
+        // data-keep, People's search: always the admin's, what they typed
+        // while its list was on its way: owner, 2026-12-19)
+        if (!el.hasAttribute("data-keep") && (!changed(el) || saved(el) !== saved(same))) return;
         if (check) same.checked = el.checked;
         else same.value = el.value;
       });
@@ -1052,7 +1393,7 @@ hoodAdmin.part(function () {
   // (its height as it was: the note taller or shorter than the buttons it
   // replaces moved every row below — journey adminapprove, two in a row.
   // Set through the CSSOM, never a style attribute: the CSP)
-  function stillRow(li, words) {
+  function stillRow(li, words, sent, to) {
     var row = li.cloneNode(true);
     row.style.boxSizing = "border-box";
     row.style.height = li.getBoundingClientRect().height + "px";
@@ -1066,6 +1407,17 @@ hoodAdmin.part(function () {
     note.className = "admin-done";
     note.textContent = words;
     row.appendChild(note);
+    // (Approve's undo — owner, 2026-12-19, NN/g/Gmail: one tap, so the row
+    // it greyed says "Approved." with Undo. Round B6: the server's answer
+    // brings the Undo for that very approval — its stamp, Fowler's lock —
+    // and it stays until the next save or leaving the page: no clock
+    // (Flutter/Material 3: a message with an action stays until acted on).
+    // People's "Take back approval" for a change of mind later)
+    var who = sent && sent.querySelector('input[name="user_id"]');
+    var undo = to && who && to.querySelector('template.admin-undo[data-user="' + who.value + '"]');
+    if (undo && /\/admin\/approvals\/approve$/.test(sent.getAttribute("action") || "")) {
+      row.appendChild(document.importNode(undo.content, true));
+    }
     return row;
   }
   // the folds opened that hold no form — a report's chat — still open (a
@@ -1114,13 +1466,18 @@ hoodAdmin.part(function () {
         // live row is the server's, never the greyed one beside it: round 8)
         if (present[li.getAttribute("data-row")]) return;
         var again = li.cloneNode(true);
+        // (round B4: an Undo lasts until the next save — never pressed later
+        // on a page drawn again)
+        again.querySelectorAll(".admin-undo-form").forEach(function (f) {
+          f.remove();
+        });
         again.style.boxSizing = "border-box";
         again.style.height = li.style.height;
         kept.push([i, again]);
         return;
       }
       var k = rowKey(li);
-      if (words && sent && li.contains(sent) && k && !present[k]) kept.push([i, stillRow(li, words)]);
+      if (words && sent && li.contains(sent) && k && !present[k]) kept.push([i, stillRow(li, words, sent, to)]);
     });
     kept.forEach(function (p) {
       list.insertBefore(p[1], list.children[p[0]] || null);
@@ -1149,12 +1506,21 @@ hoodAdmin.part(function () {
     // list as it is)
     var done = fresh.querySelector(".admin-ok");
     if (saving) keepRows(now, fresh, sent, !refused && done ? done.textContent : "");
-    now.replaceWith(fresh);
+    // (in place — morphed, idiomorph: the page's elements updated, never
+    // replaced: the box being typed in kept, an input method's composition
+    // carried on — owner, 2026-12-19, round B2: a save landing mid-syllable
+    // doubled it. What each field and fold should show: decided above, in
+    // `fresh`. A browser without it: replaced, as before)
+    if (typeof Idiomorph !== "undefined") Idiomorph.morph(now, fresh, { morphStyle: "outerHTML" });
+    else now.replaceWith(fresh);
     if (address) history.replaceState(history.state, "", address.href);
     hoodAdmin.start();
     // (a field the script rebuilt — the currency list: found again by its id)
     if (refocus && !refocus.isConnected && refocus.id) refocus = document.getElementById(refocus.id);
-    if (refocus && refocus.isConnected) {
+    // (the field still the one being typed in — morphed, never replaced: left
+    // alone; a caret set by script mid-composition can force it to commit —
+    // Mozilla 1895643: round B3)
+    if (refocus && refocus.isConnected && refocus !== document.activeElement) {
       refocus.focus({ preventScroll: true });
       if (caret && caret[0] != null) {
         try {
@@ -1226,7 +1592,7 @@ hoodAdmin.part(function () {
   // a paged list's rows showing (owner, 2026-12-19): the page drawn again
   // with as many — a save or a Refresh never back to the first batch
   function shown() {
-    var list = document.querySelector("ul.admin-people[data-paged]");
+    var list = document.querySelector("ul[data-paged]");
     // (the live rows only — round 29: the greyed ones counted, each Dismiss
     // drew more rows than were showing)
     return list ? String(list.querySelectorAll(":scope > li:not(.admin-row-done)").length) : null;
@@ -1234,11 +1600,16 @@ hoodAdmin.part(function () {
   function send(f, submitter) {
     var body = new URLSearchParams(new FormData(f));
     if (submitter && submitter.name) body.append(submitter.name, submitter.value);
-    if (shown()) body.set("shown", shown());
+    // (round B7 — an undo puts things back as they were, in place: an Undo
+    // brings its person back into the list, one row more than are live —
+    // never drawn one short, the last row left greyed "Approved." for
+    // someone waiting again)
+    if (shown()) body.set("shown", String(Number(shown()) + (f.classList.contains("admin-undo-form") ? 1 : 0)));
     // (a page after a place keeps it — round 30)
     var after = new URL(location.href).searchParams.get("after");
     if (shown() && after) body.set("after", after);
     if (hoodAdmin.stopMore) hoodAdmin.stopMore();
+    if (hoodAdmin.stopSearch) hoodAdmin.stopSearch();
     return ask(f.action, { method: "POST", body: body }, true, f);
   }
   var next = null;
@@ -1270,11 +1641,20 @@ hoodAdmin.part(function () {
     }
   }
 
+  // (round B12) was the control pressed — or clicked — still a moment
+  // before? (set below, once the page's controls are watched)
+  var unsteady = function () {
+    return false;
+  };
+  var CONTROLS = "button, summary, a[href], input[type=submit]";
+  var pressedUnsteady = false;
+  var clickedUnsteady = false;
   document.addEventListener(
     "pointerdown",
-    function () {
+    function (e) {
       pressedAt = performance.now();
-      pressedSending = !!sending;
+      pressedSending = !!sending || !!(hoodAdmin.searching && hoodAdmin.searching());
+      pressedUnsteady = unsteady(e.target && e.target.closest ? e.target.closest(CONTROLS) : null);
     },
     true
   );
@@ -1283,11 +1663,15 @@ hoodAdmin.part(function () {
   // no press of their own, and an older press (one that became a scroll)
   // never stopped them (round 8). A key's click is detail 0 (UI Events)
   var clicked = false;
+  // (round B8) when that click came — its press may have begun before
+  var clickedAt = -1e9;
   document.addEventListener(
     "click",
     function (e) {
       if (!(e.detail > 0)) return;
       clicked = true;
+      clickedAt = performance.now();
+      clickedUnsteady = unsteady(e.target && e.target.closest ? e.target.closest(CONTROLS) : null);
       setTimeout(function () {
         clicked = false;
       }, 0);
@@ -1307,7 +1691,20 @@ hoodAdmin.part(function () {
     // then — the same Save sent twice, a Lift ban where Ban was. Round 7)
     // (pressed during a save that then FAILED — nothing put in place, the
     // page as it was: the tap is the admin's, sent: round 9)
-    var pressed = clicked && ((pressedSending && landedAt > pressedAt) || (pressedAt >= landedAt && pressedAt - landedAt < settle));
+    // (round B8 — Chromium's InputEventActivationProtector judges the click
+    // by when it COMPLETES: a press begun before the page moved, lifted
+    // just after it — a second finger's — is the old layout's too)
+    // (round B12, owner — Chromium's InputEventActivationProtector,
+    // IntersectionObserver v2's click check: the control itself) the one
+    // pressed, or the one the click landed on, moved on screen in the
+    // settle time before — the old layout's tap
+    var pressed =
+      clicked &&
+      ((pressedSending && landedAt > pressedAt) ||
+        (pressedAt >= landedAt && pressedAt - landedAt < settle) ||
+        (pressedAt < landedAt && clickedAt - landedAt < settle) ||
+        pressedUnsteady ||
+        clickedUnsteady);
     if (sending || pressed) {
       e.preventDefault();
       return;
@@ -1366,6 +1763,7 @@ hoodAdmin.part(function () {
   // a page of the panel asked again (the list's Refresh, a picture saved):
   // in place too
   if (can) {
+    hoodAdmin.inPlace = true;
     hoodAdmin.go = function (href) {
       // (this page again — a Refresh: as many as are showing)
       var u = new URL(href, location.href);
@@ -1397,6 +1795,192 @@ hoodAdmin.part(function () {
     return true;
   };
   hoodAdmin.end = ready;
+  // a list put in place by another part (People's search): a tap within
+  // the settle time, or begun before it landed, taken as the old page's
+  // (round B2)
+  hoodAdmin.landed = function () {
+    landedAt = performance.now();
+  };
+  // a confirm fold opening (Dismiss, Lift ban, Keep ban, Ban, Reject…): its
+  // button appears where the opener was — a double-click's second click, a
+  // double tap's second tap, lands on it. Taken as the old page's, as a
+  // page landing (round B3 — Chromium's InputEventActivationProtector:
+  // input ignored for a double-click's time after a confirm control shows)
+  // (on the opener's own click — before the fold opens: the `toggle` event
+  // comes a task later, a quick second click could beat it)
+  document.addEventListener(
+    "click",
+    function (e) {
+      var sum = e.target && e.target.closest ? e.target.closest("summary") : null;
+      var d = sum && sum.parentNode;
+      if (!d || d.tagName !== "DETAILS") return;
+      // (round B14) ANY fold opened or shut moves what's below it — a
+      // report's chat too, never a confirm fold: the next press is the old
+      // layout's (Chromium's protector: input just after the UI changed)
+      if (!d.classList.contains("admin-confirm")) {
+        if (!e.defaultPrevented) landedAt = performance.now();
+        return;
+      }
+      var now = performance.now();
+      // (round B6 — one rule, the leading-edge guard against double clicks:
+      // the first click acts at once; any other within the settle time of
+      // the last open or shut is dropped, either way — a double-click's or
+      // an iPhone double tap's second click (WebKit: every tap says detail
+      // 1), opening or shutting. As Chromium's
+      // InputEventActivationProtector, by time; a cancelled click doesn't
+      // toggle — HTML <summary>)
+      if (now - (foldToggledAt.get(d) || -1e9) < (Number(said("data-settle-ms")) || 500)) {
+        e.preventDefault();
+        return;
+      }
+      foldToggledAt.set(d, now);
+      // (round B7: opened OR shut, the page moved under the pointer — a
+      // fold shut at the bottom of a page brings the rows above down under
+      // it: the next press is the old layout's either way. Chromium's
+      // InputEventActivationProtector: input just after the UI changed)
+      landedAt = now;
+    },
+    true
+  );
+  // (rounds B8–B12 — the backstop; round B12, owner: Chromium's
+  // InputEventActivationProtector and web.dev's IntersectionObserver v2
+  // click check judge THE CONTROL — a press counts only on one that has
+  // been still on screen a moment, never because something elsewhere moved)
+  // Each control on screen: where it was, and since when it's been there.
+  // Moved = its place on screen changed in a way the admin's own scroll
+  // doesn't explain, and the browser's scroll anchoring didn't keep (W3C
+  // Layout Instability); just put on the page = not still yet. Checked at
+  // most once a frame (the page's size or content changing, a scroll, a
+  // pinch-zoomed view panned) and at once when pressed or clicked — never a
+  // frame late. Without WeakMap, IntersectionObserver or ResizeObserver:
+  // the landing guards above alone
+  // (its own scope: its names never replace this part's own — a `shown`
+  // here once replaced the rows-shown count every save sends)
+  (function () {
+  if (typeof WeakMap !== "function" || typeof IntersectionObserver !== "function" || typeof ResizeObserver !== "function") return;
+  {
+    var place = new WeakMap();
+    var onScreen = [];
+    // (rounds B13/B14 — W3C Layout Instability: a shift is a move from the
+    // previous frame, counted when the control is on screen in either
+    // frame) watched from a screen's height away (rootMargin, as Show
+    // more's loader): a control pushed INTO view by the page is caught —
+    // its place one frame earlier known. Coming within that margin (the
+    // admin scrolling far), its place is taken afresh — never judged
+    // against where it was long before, nor against the empty box of one
+    // not laid out yet (a closed fold's button) — when it moved last kept
+    var shown = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        var c = en.target;
+        var k = onScreen.indexOf(c);
+        if (en.isIntersecting && k < 0) {
+          onScreen.push(c);
+          var p = place.get(c);
+          var r = c.getBoundingClientRect();
+          if (p) {
+            p.top = r.top;
+            p.left = r.left;
+            p.scroll = window.pageYOffset;
+            p.scrollX = window.pageXOffset;
+            p.laidOut = r.width > 0 || r.height > 0;
+          }
+        }
+        if (!en.isIntersecting && k >= 0) onScreen.splice(k, 1);
+      });
+      soon();
+    }, { rootMargin: "100% 0px" });
+    var watch = function (c, fresh) {
+      if (place.has(c)) return;
+      var r = c.getBoundingClientRect();
+      place.set(c, { top: r.top, left: r.left, scroll: window.pageYOffset, scrollX: window.pageXOffset, laidOut: r.width > 0 || r.height > 0, since: fresh ? performance.now() : -1e9 });
+      shown.observe(c);
+    };
+    var check = function () {
+      var now = performance.now();
+      var y = window.pageYOffset;
+      var x = window.pageXOffset;
+      for (var k = onScreen.length - 1; k >= 0; k--) {
+        var c = onScreen[k];
+        if (!c.isConnected) {
+          onScreen.splice(k, 1);
+          continue;
+        }
+        var p = place.get(c);
+        var r = c.getBoundingClientRect();
+        var scrolled = y - p.scroll;
+        var kept = Math.abs(r.top - p.top) <= 1 || Math.abs(r.top - (p.top - scrolled)) <= 1;
+        // (sideways the same — round B13: a sideways scroll is the admin's)
+        var keptX = Math.abs(r.left - p.left) <= 1 || Math.abs(r.left - (p.left - (x - p.scrollX))) <= 1;
+        // (a box not laid out — a closed fold's — is no place to move from)
+        var laidOut = r.width > 0 || r.height > 0;
+        // (on screen in either frame — a move wholly off screen, a row
+        // below shifting while unseen, is no shift: W3C Layout Instability)
+        var h = innerHeight;
+        var seenNow = r.bottom > 0 && r.top < h;
+        var seenBefore = p.top + r.height > 0 && p.top < h;
+        if (laidOut && p.laidOut && (seenNow || seenBefore) && (!kept || !keptX)) p.since = now;
+        p.laidOut = laidOut;
+        p.top = r.top;
+        p.left = r.left;
+        p.scroll = y;
+        p.scrollX = x;
+      }
+    };
+    var queued = false;
+    var soon = function () {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(function () {
+        if (!queued) return;
+        queued = false;
+        check();
+      });
+    };
+    // (round B14 — Chromium's protector decides at the input itself:
+    // measured at every press and click, never only when a check waits)
+    unsteady = function (c) {
+      if (!c || !place.has(c)) return false;
+      queued = false;
+      check();
+      return performance.now() - place.get(c).since < (Number(said("data-settle-ms")) || 500);
+    };
+    [].forEach.call(document.querySelectorAll(CONTROLS), function (c) {
+      watch(c, false);
+    });
+    new ResizeObserver(soon).observe(document.body);
+    new MutationObserver(function (records) {
+      records.forEach(function (rec) {
+        [].forEach.call(rec.addedNodes, function (n) {
+          if (n.nodeType !== 1) return;
+          if (n.matches(CONTROLS)) watch(n, true);
+          [].forEach.call(n.querySelectorAll(CONTROLS), function (c) {
+            watch(c, true);
+          });
+        });
+        // (round B13 — MDN: unobserve what's no longer needed) a control
+        // taken off the page: no longer watched
+        [].forEach.call(rec.removedNodes, function (n) {
+          if (n.nodeType !== 1 || n.isConnected) return;
+          var gone = n.matches(CONTROLS) ? [n] : [];
+          [].push.apply(gone, n.querySelectorAll(CONTROLS));
+          gone.forEach(function (c) {
+            shown.unobserve(c);
+            place.delete(c);
+          });
+        });
+      });
+      soon();
+      // (round B13) a fold opened or shut, something hidden or shown — the
+      // page's size perhaps the same (one appeal's Lift for its Keep):
+      // checked too
+    }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["open", "hidden"] });
+    window.addEventListener("scroll", soon, { passive: true });
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener("scroll", soon, { passive: true });
+      window.visualViewport.addEventListener("resize", soon, { passive: true });
+    }
+  }
+  })();
   hoodAdmin.leaving = function () {
     native = true;
   };
@@ -1495,25 +2079,33 @@ hoodAdmin.part(function () {
         asking = false;
       });
   }
-  function schedule() {
+  // (its next ask kept across the parts' restarts — a search, a save: the
+  // badges never waiting on an admin who keeps typing: round B2)
+  function schedule(fresh) {
     clearTimeout(timer);
     if (document.hidden || live.aborted) return;
+    var now = Date.now();
+    if (fresh === true || !(hoodAdmin.waitingDue > now)) hoodAdmin.waitingDue = now + every * (1 - spread + Math.random() * 2 * spread);
     timer = setTimeout(function () {
-      ask().then(schedule);
-    }, every * (1 - spread + Math.random() * 2 * spread));
+      ask().then(function () {
+        schedule(true);
+      });
+    }, hoodAdmin.waitingDue - now);
   }
   hoodAdmin.listen(document, "visibilitychange", function () {
     if (document.hidden) {
       clearTimeout(timer);
       timer = null;
     } else {
-      ask().then(schedule);
+      ask().then(function () {
+        schedule(true);
+      });
     }
   });
   if (bar) {
     // (round 66) the list as it is now — without the last action's note
     // ("Dismissed.", "Couldn't save…"): said once, never again on Refresh
-    bar.querySelector("button").addEventListener("click", function () {
+    hoodAdmin.listen(bar.querySelector("button"), "click", function () {
       // (in place, as a save — owner, 2026-12-15 — and without the address's
       // one-time words, as round 66: "Approved." said once, never again)
       var u = new URL(location.href);

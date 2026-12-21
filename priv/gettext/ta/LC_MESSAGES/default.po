@@ -173,6 +173,14 @@ msgstr "மேல்முறையீடுகள்"
 msgid "Apply to be a driver"
 msgstr "டிரைவராக விண்ணப்பிக்கவும்"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Approval taken back"
+msgstr "ஒப்புதல் திரும்பப் பெறப்பட்டது"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Approval taken back."
+msgstr "ஒப்புதல் திரும்பப் பெறப்பட்டது."
+
 #: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Approvals"
 msgstr "ஒப்புதல்கள்"
@@ -248,6 +256,10 @@ msgstr "இடைநீக்கம் நீக்கப்பட்டது"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Ban lifted."
 msgstr "இடைநீக்கம் நீக்கப்பட்டது."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Ban {name}"
+msgstr "இடைநீக்கம் செய்: {name}"
 
 #: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Banned"
@@ -610,6 +622,10 @@ msgid "Couldn't use that text — check it and save again."
 msgstr "அந்த உரையைப் பயன்படுத்த முடியவில்லை — சரிபார்த்து மீண்டும் சேமியுங்கள்."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Country of who runs it"
+msgstr "நடத்துபவரின் நாடு"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Currency"
 msgstr "நாணயம்"
 
@@ -657,6 +673,10 @@ msgstr "விவரங்கள் (விருப்பத்தேர்வ�
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Dismiss"
 msgstr "நிராகரி"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Dismiss reports: {name}"
+msgstr "புகார்களை நிராகரி: {name}"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Dismissed."
@@ -840,6 +860,10 @@ msgstr "பெயர் மட்டும் — இணைப்புகள்
 msgid "Keep ban"
 msgstr "இடைநீக்கத்தைத் தொடர்"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Keep the ban on {name}"
+msgstr "இடைநீக்கத்தைத் தொடர்: {name}"
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Kept on this phone until you sign out"
 msgstr "நீங்கள் வெளியேறும் வரை இந்த ஃபோனில் வைக்கப்படும்"
@@ -863,6 +887,10 @@ msgstr "சட்டப் பக்கங்கள்"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Lift ban"
 msgstr "இடைநீக்கத்தை நீக்கு"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Lift the ban on {name}"
+msgstr "இடைநீக்கத்தை நீக்கு: {name}"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Link preview line"
@@ -1048,6 +1076,10 @@ msgstr "இது நாணயக் குறியீடு அல்ல — �
 msgid "Not a name we can use — at most {n} characters, without < > & ` { }, quote marks or backslashes."
 msgstr "அந்தப் பெயரைப் பயன்படுத்த முடியாது — அதிகபட்சம் {n} எழுத்துகள், < > & ` { }, மேற்கோள் குறிகள், பின்சாய்வுக்கோடுகள் இல்லாமல்."
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Not a time zone — pick one from the list."
+msgstr "இது நேர மண்டலம் அல்ல — பட்டியலில் இருந்து ஒன்றைத் தேர்ந்தெடுங்கள்."
+
 #: priv/static/app.js
 msgid "Not added"
 msgstr "சேர்க்கப்படவில்லை"
@@ -1071,6 +1103,10 @@ msgstr "குறிப்பு (விருப்பத்துக்கு�
 #: priv/static/app.js
 msgid "Note: too long — at most {n}"
 msgstr "குறிப்பு: மிக நீளம் — அதிகபட்சம் {n}"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Nothing was taken back."
+msgstr "எதுவும் திரும்பப் பெறப்படவில்லை."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Nothing yet."
@@ -1214,6 +1250,10 @@ msgstr "Google இலிருந்து புதுப்பி"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Reject"
 msgstr "நிராகரி"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reject {name}"
+msgstr "நிராகரி: {name}"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Rejected"
@@ -1381,6 +1421,10 @@ msgstr "பயணிகள் உங்களைக் கண்டறிய இ
 msgid "Riders who leave something in your car can call you. It's sent only to the people you ride with, and never shown on your card."
 msgstr "உங்கள் காரில் ஏதாவது மறந்துவிடும் பயணிகள் உங்களை அழைக்கலாம். இது உங்களுடன் பயணிப்பவர்களுக்கு மட்டுமே அனுப்பப்படும், உங்கள் கார்டில் ஒருபோதும் காட்டப்படாது."
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Rides are counted by the day in this time zone."
+msgstr "பயணங்கள் இந்த நேர மண்டலத்தின் நாளின்படி எண்ணப்படுகின்றன."
+
 #: priv/static/index.html
 msgid "Rides from your neighborhood"
 msgstr "உங்கள் அக்கம்பக்கத்திலிருந்து பயணங்கள்"
@@ -1501,7 +1545,7 @@ msgstr "அமைப்புகள் › தனியுரிமை & பா�
 msgid "Settings › Privacy & Security › Location Services › {app} › While Using the App, and turn on Precise Location"
 msgstr "அமைப்புகள் › தனியுரிமை & பாதுகாப்பு › இருப்பிடச் சேவைகள் › {app} › செயலியைப் பயன்படுத்தும்போது, பிறகு துல்லியமான இருப்பிடத்தை ஆன் செய்யவும்"
 
-#: lib/hoodride_web/controllers/admin_people_controller.ex
+#: lib/hoodride_web/admin_lists.ex
 msgid "Show more"
 msgstr "மேலும் காட்டு"
 
@@ -1570,6 +1614,14 @@ msgstr "நீங்கள் எங்கே இருக்கிறீர்�
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Stop their reports"
 msgstr "அவரின் புகார்களை நிறுத்து"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Take back approval"
+msgstr "ஒப்புதலைத் திரும்பப் பெறு"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Take back approval: {name}"
+msgstr "ஒப்புதலைத் திரும்பப் பெறு: {name}"
 
 #: priv/static/app.js
 msgid "Tap again to end"
@@ -1648,10 +1700,6 @@ msgid "Their appeal"
 msgstr "அவரது மேல்முறையீடு"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Their country"
-msgstr "நடத்துபவரின் நாடு"
-
-#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "These pages are a template. You're responsible for them — check them with a lawyer where you are."
 msgstr "இந்தப் பக்கங்கள் ஒரு வார்ப்புரு. இவற்றுக்கு நீங்களே பொறுப்பு — உங்கள் நாட்டு வழக்கறிஞரிடம் சரிபார்த்துக்கொள்ளுங்கள்."
 
@@ -1684,12 +1732,16 @@ msgid "This page doesn't exist."
 msgstr "இந்தப் பக்கம் இல்லை."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Time zone for counts"
+msgstr "எண்ணிக்கைக்கான நேர மண்டலம்"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "To add an admin, run hoodride-admin-link on the server."
 msgstr "நிர்வாகியைச் சேர்க்க, சேவையகத்தில் hoodride-admin-link-ஐ இயக்குங்கள்."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Today (UTC)"
-msgstr "இன்று (UTC)"
+msgid "Today ({zone})"
+msgstr "இன்று ({zone})"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Too dark to read on the app — pick a lighter color."
@@ -1746,6 +1798,10 @@ msgstr "தடையை நீக்கு"
 #: priv/static/app.js
 msgid "Unblock {name}?"
 msgstr "{name} அவர்களின் தடையை நீக்கவா?"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Undo"
+msgstr "செயல்தவிர்"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Unsafe driving"

@@ -173,6 +173,14 @@ msgstr "अपीलें"
 msgid "Apply to be a driver"
 msgstr "ड्राइवर बनने के लिए आवेदन करें"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Approval taken back"
+msgstr "मंज़ूरी वापस ली गई"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Approval taken back."
+msgstr "मंज़ूरी वापस ली गई।"
+
 #: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Approvals"
 msgstr "मंज़ूरियाँ"
@@ -248,6 +256,10 @@ msgstr "बैन हटाया गया"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Ban lifted."
 msgstr "बैन हटाया गया।"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Ban {name}"
+msgstr "बैन करें: {name}"
 
 #: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Banned"
@@ -610,6 +622,10 @@ msgid "Couldn't use that text — check it and save again."
 msgstr "वह टेक्स्ट इस्तेमाल नहीं हो सका — जाँचें और फिर से सेव करें।"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Country of who runs it"
+msgstr "चलाने वाले का देश"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Currency"
 msgstr "मुद्रा"
 
@@ -657,6 +673,10 @@ msgstr "विवरण (वैकल्पिक)"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Dismiss"
 msgstr "खारिज करें"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Dismiss reports: {name}"
+msgstr "रिपोर्टें खारिज करें: {name}"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Dismissed."
@@ -840,6 +860,10 @@ msgstr "सिर्फ़ नाम — लिंक, हैंडल और �
 msgid "Keep ban"
 msgstr "बैन जारी रखें"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Keep the ban on {name}"
+msgstr "बैन जारी रखें: {name}"
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Kept on this phone until you sign out"
 msgstr "साइन आउट करने तक इस फ़ोन पर रखे जाते हैं"
@@ -863,6 +887,10 @@ msgstr "कानूनी पेज"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Lift ban"
 msgstr "बैन हटाएँ"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Lift the ban on {name}"
+msgstr "बैन हटाएँ: {name}"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Link preview line"
@@ -1048,6 +1076,10 @@ msgstr "यह मुद्रा कोड नहीं है — सूची
 msgid "Not a name we can use — at most {n} characters, without < > & ` { }, quote marks or backslashes."
 msgstr "यह नाम इस्तेमाल नहीं हो सकता — ज़्यादा से ज़्यादा {n} अक्षर, < > & ` { }, उद्धरण चिह्न या बैकस्लैश के बिना।"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Not a time zone — pick one from the list."
+msgstr "यह टाइम ज़ोन नहीं है — सूची में से एक चुनें।"
+
 #: priv/static/app.js
 msgid "Not added"
 msgstr "नहीं जोड़ा गया"
@@ -1071,6 +1103,10 @@ msgstr "नोट (वैकल्पिक)"
 #: priv/static/app.js
 msgid "Note: too long — at most {n}"
 msgstr "नोट: बहुत लंबा — अधिकतम {n}"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Nothing was taken back."
+msgstr "कुछ वापस नहीं लिया गया।"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Nothing yet."
@@ -1214,6 +1250,10 @@ msgstr "Google से रीफ़्रेश करें"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Reject"
 msgstr "अस्वीकार करें"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reject {name}"
+msgstr "अस्वीकार करें: {name}"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Rejected"
@@ -1381,6 +1421,10 @@ msgstr "राइडर इसे देखते हैं ताकि वे 
 msgid "Riders who leave something in your car can call you. It's sent only to the people you ride with, and never shown on your card."
 msgstr "जो सवारियां आपकी कार में कुछ भूल जाएं, वे आपको कॉल कर सकेंगी। यह सिर्फ़ आपके साथ सफ़र करने वालों को भेजा जाता है, और आपके कार्ड पर कभी नहीं दिखता।"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Rides are counted by the day in this time zone."
+msgstr "राइड इस टाइम ज़ोन के दिन के हिसाब से गिनी जाती हैं।"
+
 #: priv/static/index.html
 msgid "Rides from your neighborhood"
 msgstr "आपके पड़ोस की राइड"
@@ -1501,7 +1545,7 @@ msgstr "सेटिंग › गोपनीयता और सुरक्�
 msgid "Settings › Privacy & Security › Location Services › {app} › While Using the App, and turn on Precise Location"
 msgstr "सेटिंग › गोपनीयता और सुरक्षा › स्थान सेवा › {app} › ऐप का उपयोग करते समय, और सटीक स्थान चालू करें"
 
-#: lib/hoodride_web/controllers/admin_people_controller.ex
+#: lib/hoodride_web/admin_lists.ex
 msgid "Show more"
 msgstr "और दिखाएँ"
 
@@ -1570,6 +1614,14 @@ msgstr "अभी भी आपकी जगह ढूँढ़ी जा रह
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Stop their reports"
 msgstr "उनकी रिपोर्ट रोकें"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Take back approval"
+msgstr "मंज़ूरी वापस लें"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Take back approval: {name}"
+msgstr "मंज़ूरी वापस लें: {name}"
 
 #: priv/static/app.js
 msgid "Tap again to end"
@@ -1648,10 +1700,6 @@ msgid "Their appeal"
 msgstr "उनकी अपील"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Their country"
-msgstr "चलाने वाले का देश"
-
-#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "These pages are a template. You're responsible for them — check them with a lawyer where you are."
 msgstr "ये पेज एक टेम्पलेट हैं। इनकी ज़िम्मेदारी आपकी है — अपने देश के किसी वकील से जँचवाएँ।"
 
@@ -1684,12 +1732,16 @@ msgid "This page doesn't exist."
 msgstr "यह पेज मौजूद नहीं है।"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Time zone for counts"
+msgstr "गिनती का टाइम ज़ोन"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "To add an admin, run hoodride-admin-link on the server."
 msgstr "एडमिन जोड़ने के लिए सर्वर पर hoodride-admin-link चलाएँ।"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Today (UTC)"
-msgstr "आज (UTC)"
+msgid "Today ({zone})"
+msgstr "आज ({zone})"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Too dark to read on the app — pick a lighter color."
@@ -1746,6 +1798,10 @@ msgstr "अनब्लॉक करें"
 #: priv/static/app.js
 msgid "Unblock {name}?"
 msgstr "{name} को अनब्लॉक करें?"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Undo"
+msgstr "पहले जैसा करें"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Unsafe driving"

@@ -32,6 +32,8 @@ defmodule Hoodride.OpenSourceTest do
              "Apache License\n                           Version 2.0, January 2004"},
             {"phoenix.min.js", "phoenix.LICENSE.txt", "Copyright (c) 2014 Chris McCord"},
             {"bowser.js", "bowser.LICENSE.txt", "Copyright 2015, Dustin Diaz"},
+            # (the admin panel's in-place updates — owner, 2026-12-19)
+            {"idiomorph.min.js", "idiomorph.LICENSE.txt", "Zero-Clause BSD"},
             {"icons.js", "fluent-emoji.LICENSE.txt", "Copyright (c) Microsoft Corporation."},
             {"translate.svg", "material-symbols.LICENSE.txt", "Apache License"},
             # (round 42: the community links' marks — admin batch 2; round 43:

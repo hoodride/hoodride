@@ -173,6 +173,14 @@ msgstr "申诉"
 msgid "Apply to be a driver"
 msgstr "申请成为司机"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Approval taken back"
+msgstr "已撤销批准"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Approval taken back."
+msgstr "已撤销批准。"
+
 #: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Approvals"
 msgstr "批准"
@@ -248,6 +256,10 @@ msgstr "已解除封禁"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Ban lifted."
 msgstr "已解除封禁。"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Ban {name}"
+msgstr "封禁：{name}"
 
 #: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Banned"
@@ -610,6 +622,10 @@ msgid "Couldn't use that text — check it and save again."
 msgstr "无法使用这段文字——请检查后重新保存。"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Country of who runs it"
+msgstr "运营方所在国家/地区"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Currency"
 msgstr "货币"
 
@@ -657,6 +673,10 @@ msgstr "详细说明（可选）"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Dismiss"
 msgstr "忽略"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Dismiss reports: {name}"
+msgstr "忽略举报：{name}"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Dismissed."
@@ -840,6 +860,10 @@ msgstr "只填名称——链接、用户名和号码请在聊天里发"
 msgid "Keep ban"
 msgstr "维持封禁"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Keep the ban on {name}"
+msgstr "维持封禁：{name}"
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Kept on this phone until you sign out"
 msgstr "保存在这部手机上，直到你退出登录"
@@ -863,6 +887,10 @@ msgstr "法律页面"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Lift ban"
 msgstr "解除封禁"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Lift the ban on {name}"
+msgstr "解除封禁：{name}"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Link preview line"
@@ -1048,6 +1076,10 @@ msgstr "这不是货币代码——请从列表中选择一个。"
 msgid "Not a name we can use — at most {n} characters, without < > & ` { }, quote marks or backslashes."
 msgstr "这个名字不能用——最多 {n} 个字，不能有 < > & ` { }、引号或反斜杠。"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Not a time zone — pick one from the list."
+msgstr "这不是时区——请从列表中选择一个。"
+
 #: priv/static/app.js
 msgid "Not added"
 msgstr "未添加"
@@ -1071,6 +1103,10 @@ msgstr "备注（选填）"
 #: priv/static/app.js
 msgid "Note: too long — at most {n}"
 msgstr "备注：太长了 — 最多 {n}"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Nothing was taken back."
+msgstr "未撤销任何内容。"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Nothing yet."
@@ -1214,6 +1250,10 @@ msgstr "从 Google 刷新"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Reject"
 msgstr "拒绝"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reject {name}"
+msgstr "拒绝：{name}"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Rejected"
@@ -1380,6 +1420,10 @@ msgstr "乘客会看到这些信息，方便找到你"
 msgid "Riders who leave something in your car can call you. It's sent only to the people you ride with, and never shown on your card."
 msgstr "把东西落在你车上的乘客可以打电话给你。号码只发给和你同行的人，绝不会显示在你的名片上。"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Rides are counted by the day in this time zone."
+msgstr "行程按此时区的日期统计。"
+
 #: priv/static/index.html
 msgid "Rides from your neighborhood"
 msgstr "邻里之间的顺路搭车"
@@ -1500,7 +1544,7 @@ msgstr "设置 › 隐私与安全性 › 定位服务 › {app} › 精确位�
 msgid "Settings › Privacy & Security › Location Services › {app} › While Using the App, and turn on Precise Location"
 msgstr "设置 › 隐私与安全性 › 定位服务 › {app} › 使用 App 期间，并打开“精确位置”"
 
-#: lib/hoodride_web/controllers/admin_people_controller.ex
+#: lib/hoodride_web/admin_lists.ex
 msgid "Show more"
 msgstr "显示更多"
 
@@ -1569,6 +1613,14 @@ msgstr "仍在确定你的位置 — 请稍后再试，或点 📍 在地图上�
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Stop their reports"
 msgstr "停止此人的举报"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Take back approval"
+msgstr "撤销批准"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Take back approval: {name}"
+msgstr "撤销批准：{name}"
 
 #: priv/static/app.js
 msgid "Tap again to end"
@@ -1647,10 +1699,6 @@ msgid "Their appeal"
 msgstr "对方的申诉"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Their country"
-msgstr "运营方所在国家/地区"
-
-#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "These pages are a template. You're responsible for them — check them with a lawyer where you are."
 msgstr "这些页面是模板。你需要对它们负责——请让当地律师审阅。"
 
@@ -1683,12 +1731,16 @@ msgid "This page doesn't exist."
 msgstr "此页面不存在。"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Time zone for counts"
+msgstr "统计所用时区"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "To add an admin, run hoodride-admin-link on the server."
 msgstr "要添加管理员，请在服务器上运行 hoodride-admin-link。"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Today (UTC)"
-msgstr "今天（UTC）"
+msgid "Today ({zone})"
+msgstr "今天（{zone}）"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Too dark to read on the app — pick a lighter color."
@@ -1745,6 +1797,10 @@ msgstr "取消屏蔽"
 #: priv/static/app.js
 msgid "Unblock {name}?"
 msgstr "要取消屏蔽 {name} 吗？"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Undo"
+msgstr "撤销"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Unsafe driving"

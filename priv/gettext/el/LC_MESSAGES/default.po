@@ -173,6 +173,14 @@ msgstr "Ενστάσεις"
 msgid "Apply to be a driver"
 msgstr "Αίτηση για να γίνετε οδηγός"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Approval taken back"
+msgstr "Η έγκριση ανακλήθηκε"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Approval taken back."
+msgstr "Η έγκριση ανακλήθηκε."
+
 #: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Approvals"
 msgstr "Εγκρίσεις"
@@ -248,6 +256,10 @@ msgstr "Η αναστολή άρθηκε"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Ban lifted."
 msgstr "Η αναστολή άρθηκε."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Ban {name}"
+msgstr "Αναστολή: {name}"
 
 #: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Banned"
@@ -610,6 +622,10 @@ msgid "Couldn't use that text — check it and save again."
 msgstr "Αυτό το κείμενο δεν μπορεί να χρησιμοποιηθεί — ελέγξτε το και αποθηκεύστε ξανά."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Country of who runs it"
+msgstr "Χώρα αυτού που το διαχειρίζεται"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Currency"
 msgstr "Νόμισμα"
 
@@ -657,6 +673,10 @@ msgstr "Λεπτομέρειες (προαιρετικά)"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Dismiss"
 msgstr "Απόρριψη"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Dismiss reports: {name}"
+msgstr "Απόρριψη αναφορών: {name}"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Dismissed."
@@ -840,6 +860,10 @@ msgstr "Μόνο το όνομα — μοιραστείτε συνδέσμους
 msgid "Keep ban"
 msgstr "Διατήρηση αναστολής"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Keep the ban on {name}"
+msgstr "Διατήρηση αναστολής: {name}"
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Kept on this phone until you sign out"
 msgstr "Αποθηκεύονται σε αυτό το τηλέφωνο μέχρι να αποσυνδεθείς"
@@ -863,6 +887,10 @@ msgstr "Νομικές σελίδες"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Lift ban"
 msgstr "Άρση αναστολής"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Lift the ban on {name}"
+msgstr "Άρση αναστολής: {name}"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Link preview line"
@@ -1048,6 +1076,10 @@ msgstr "Δεν είναι κωδικός νομίσματος — διάλεξε
 msgid "Not a name we can use — at most {n} characters, without < > & ` { }, quote marks or backslashes."
 msgstr "Αυτό το όνομα δεν γίνεται — έως {n} χαρακτήρες, χωρίς < > & ` { }, εισαγωγικά ή ανάποδες καθέτους."
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Not a time zone — pick one from the list."
+msgstr "Δεν είναι ζώνη ώρας — διάλεξε μία από τη λίστα."
+
 #: priv/static/app.js
 msgid "Not added"
 msgstr "Δεν έχει προστεθεί"
@@ -1071,6 +1103,10 @@ msgstr "Σημείωση (προαιρετικό)"
 #: priv/static/app.js
 msgid "Note: too long — at most {n}"
 msgstr "Σημείωση: πολύ μεγάλη — έως {n}"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Nothing was taken back."
+msgstr "Τίποτα δεν ανακλήθηκε."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Nothing yet."
@@ -1214,6 +1250,10 @@ msgstr "Ανανέωση από Google"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Reject"
 msgstr "Απόρριψη"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reject {name}"
+msgstr "Απόρριψη: {name}"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Rejected"
@@ -1381,6 +1421,10 @@ msgstr "Οι επιβάτες το βλέπουν για να σε βρουν"
 msgid "Riders who leave something in your car can call you. It's sent only to the people you ride with, and never shown on your card."
 msgstr "Οι επιβάτες που ξεχνούν κάτι στο αυτοκίνητό σου θα μπορούν να σε καλέσουν. Στέλνεται μόνο σε όσους ταξιδεύουν μαζί σου και δεν εμφανίζεται ποτέ στην κάρτα σου."
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Rides are counted by the day in this time zone."
+msgstr "Οι διαδρομές μετρώνται ανά ημέρα σε αυτή τη ζώνη ώρας."
+
 #: priv/static/index.html
 msgid "Rides from your neighborhood"
 msgstr "Διαδρομές από τη γειτονιά σου"
@@ -1501,7 +1545,7 @@ msgstr "Ρυθμίσεις › Απόρρητο και ασφάλεια › Υπ
 msgid "Settings › Privacy & Security › Location Services › {app} › While Using the App, and turn on Precise Location"
 msgstr "Ρυθμίσεις › Απόρρητο και ασφάλεια › Υπηρεσίες τοποθεσίας › {app} › Κατά τη χρήση της εφαρμογής, και ενεργοποίησε την Ακριβή τοποθεσία"
 
-#: lib/hoodride_web/controllers/admin_people_controller.ex
+#: lib/hoodride_web/admin_lists.ex
 msgid "Show more"
 msgstr "Εμφάνιση περισσότερων"
 
@@ -1570,6 +1614,14 @@ msgstr "Ακόμα εντοπίζουμε πού είσαι — δοκίμασε
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Stop their reports"
 msgstr "Διακοπή των αναφορών του"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Take back approval"
+msgstr "Ανάκληση έγκρισης"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Take back approval: {name}"
+msgstr "Ανάκληση έγκρισης: {name}"
 
 #: priv/static/app.js
 msgid "Tap again to end"
@@ -1648,10 +1700,6 @@ msgid "Their appeal"
 msgstr "Η ένστασή του"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Their country"
-msgstr "Χώρα διαχειριστή της υπηρεσίας"
-
-#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "These pages are a template. You're responsible for them — check them with a lawyer where you are."
 msgstr "Αυτές οι σελίδες είναι πρότυπο. Είστε υπεύθυνοι γι' αυτές — ζητήστε από δικηγόρο της χώρας σας να τις ελέγξει."
 
@@ -1684,12 +1732,16 @@ msgid "This page doesn't exist."
 msgstr "Αυτή η σελίδα δεν υπάρχει."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Time zone for counts"
+msgstr "Ζώνη ώρας για τις μετρήσεις"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "To add an admin, run hoodride-admin-link on the server."
 msgstr "Για να προσθέσετε διαχειριστή, εκτελέστε το hoodride-admin-link στον διακομιστή."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Today (UTC)"
-msgstr "Σήμερα (UTC)"
+msgid "Today ({zone})"
+msgstr "Σήμερα ({zone})"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Too dark to read on the app — pick a lighter color."
@@ -1746,6 +1798,10 @@ msgstr "Άρση αποκλεισμού"
 #: priv/static/app.js
 msgid "Unblock {name}?"
 msgstr "Άρση αποκλεισμού του/της {name};"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Undo"
+msgstr "Αναίρεση"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Unsafe driving"

@@ -13,7 +13,7 @@ defmodule HoodrideWeb.AppNamesTest do
   test "no top-level function is declared twice in a script" do
     for f <- Path.wildcard("priv/static/*.js"),
         not String.starts_with?(Path.basename(f), "i18n-"),
-        Path.basename(f) not in ~w(maplibre-gl.js phoenix.min.js h3-js.umd.js bowser.js) do
+        Path.basename(f) not in ~w(maplibre-gl.js phoenix.min.js h3-js.umd.js bowser.js idiomorph.min.js) do
       names =
         Regex.scan(~r/^(?:async\s+)?function\s*\*?\s*([A-Za-z_$][\w$]*)\s*\(/m, File.read!(f),
           capture: :all_but_first
@@ -28,7 +28,7 @@ defmodule HoodrideWeb.AppNamesTest do
   # (round 8) the page's scripts share ONE scope: a name declared in two of
   # them replaces just as silently
   test "no top-level function is declared in two of the page's scripts" do
-    vendor = ~w(maplibre-gl.js phoenix.min.js h3-js.umd.js bowser.js)
+    vendor = ~w(maplibre-gl.js phoenix.min.js h3-js.umd.js bowser.js idiomorph.min.js)
 
     files =
       Regex.scan(~r/<script[^>]*src="\/?([^"?]+\.js)/, File.read!("priv/static/index.html"),

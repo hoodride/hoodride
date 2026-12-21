@@ -44,7 +44,7 @@ defmodule HoodrideWeb.AdminActivityTest do
         capture: :all_but_first
       )
 
-    assert first == ["Today (UTC)"]
+    assert first == ["Today (\u2068UTC\u2069)"]
     assert body =~ ~r{<span class="admin-stat-n"[^>]*>2</span>\s*<span[^>]*>Accounts</span>}
     assert body =~ ~r{<span class="admin-stat-n"[^>]*>4</span>\s*<span[^>]*>Rides today</span>}
   end
@@ -56,7 +56,7 @@ defmodule HoodrideWeb.AdminActivityTest do
     code = Admin.new_claim_code()
     assert Admin.claim(code, "google:" <> bo.provider_id) == :ok
     body = ann |> admin_conn() |> get("/admin/activity") |> html_response(200)
-    [rows] = Regex.run(~r{<ul class="admin-activity">.*?</ul>}s, body)
+    [rows] = Regex.run(~r{<ul class="admin-activity" data-paged>.*?</ul>}s, body)
     # (round 48: by the server — its one-time link, the owner's grant;
     # "Bo · Made admin · Bo" read as Bo making himself admin)
     assert rows =~ ~r/Server.*Made admin.*Bo/s
@@ -94,7 +94,7 @@ defmodule HoodrideWeb.AdminActivityTest do
     Admin.record!("server", "remove_admin", "google:g-gone")
     body = ann |> admin_conn() |> get("/admin/activity") |> html_response(200)
     assert body =~ ~r{<a href="/admin/admins" aria-current="page"}
-    [rows] = Regex.run(~r{<ul class="admin-activity">.*?</ul>}s, body)
+    [rows] = Regex.run(~r{<ul class="admin-activity" data-paged>.*?</ul>}s, body)
     # newest first: the server's removal, then Ann's ban
     assert rows =~ ~r/Server.*Removed as admin.*Ann.*Banned.*Bo/s
     assert rows =~ "Spam &lt;b&gt;x&lt;/b&gt;"
@@ -192,10 +192,11 @@ defmodule HoodrideWeb.AdminActivityTest do
     assert body =~ "<q><bdi>Everyone</bdi></q>"
   end
 
-  # (round 38: its length a number in Limits, not 100 written in the page —
-  # and Admin.actions/1's own default the same one)
-  test "Activity: the newest admin_activity_rows, newest first", %{ann: ann} do
-    n = Hoodride.Limits.admin_activity_rows()
+  # (round 38: its length a number in Limits, not written in the page — and
+  # Admin.actions/1's own default the same one; owner, 2026-12-19: a batch,
+  # the rest by Show more — HoodrideWeb.AdminPagingQueuesTest)
+  test "Activity: the newest admin_list_page, newest first", %{ann: ann} do
+    n = Hoodride.Limits.admin_list_page()
     at = System.os_time(:second) - 1000
 
     Repo.insert_all(
@@ -207,7 +208,7 @@ defmodule HoodrideWeb.AdminActivityTest do
     )
 
     body = ann |> admin_conn() |> get("/admin/activity") |> html_response(200)
-    [list] = Regex.run(~r{<ul class="admin-activity">.*?</ul>}s, body)
+    [list] = Regex.run(~r{<ul class="admin-activity" data-paged>.*?</ul>}s, body)
     assert length(Regex.scan(~r/<li>/, list)) == n
     assert length(Admin.actions()) == n
     assert hd(Admin.actions()).target == "google:x-#{n}"

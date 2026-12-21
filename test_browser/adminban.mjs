@@ -132,7 +132,7 @@ await journey("adminban: banned with a reason — out at once, only the banned s
   const A = await ann.eval(`(() => {
     const li = document.querySelector(".admin-appeal");
     const text = li.querySelector(".admin-person-text").getBoundingClientRect();
-    const form = li.querySelector("form.admin-decide").getBoundingClientRect();
+    const form = li.querySelector(".admin-decide").getBoundingClientRect();
     return { textW: Math.round(text.width), formTop: Math.round(form.top), textBottom: Math.round(text.bottom) };
   })()`);
   check(A.formTop >= A.textBottom - 1 && A.textW > 250, "phone: the decision below the appeal, the words full width", A);
@@ -141,18 +141,24 @@ await journey("adminban: banned with a reason — out at once, only the banned s
   // it — its 24 px top margin (for a button alone under a form) put its
   // words 12 px low
   const line = await ann.eval(`(() => {
-    const f = document.querySelector(".admin-appeal form.admin-decide");
+    // (owner, 2026-12-19: each behind its fold — the two taps that open them)
+    const f = document.querySelector(".admin-appeal .admin-decide");
     const mid = (e) => { const r = e.getBoundingClientRect(); return r.top + r.height / 2; };
-    return { lift: Math.round(mid(f.querySelector('button[value="lift"]'))), keep: Math.round(mid(f.querySelector('button[value="keep"]'))) };
+    return { lift: Math.round(mid(f.querySelector('[id^="lift-fold-"] > summary'))), keep: Math.round(mid(f.querySelector('[id^="keep-fold-"] > summary'))) };
   })()`);
   check(Math.abs(line.lift - line.keep) <= 2, "Keep ban level with Lift ban", line);
-  // (review round 1) a browser that doesn't say which button was tapped
-  // (Safari 15.0–15.3: SubmitEvent.submitter) — Lift / Keep sent the
-  // browser's own way, never in place without its value. (Its submit stood
-  // in for by an event: not taken over — then the page again)
-  check((await ann.eval(`document.querySelector("form.admin-decide").dispatchEvent(new SubmitEvent("submit", { bubbles: true, cancelable: true }))`)) === true, "no button said: the browser's own submit");
+  // (review round 1: a browser that doesn't say which button was tapped —
+  // Safari 15.0–15.3, SubmitEvent.submitter — sent Lift / Keep its own way.
+  // Round B3: each form now carries its decision itself — a hidden field;
+  // a browser that doesn't say which button was tapped sends the right one
+  // all the same, in place)
+  const decisions = await ann.eval(`[...document.querySelectorAll('form[action="/admin/appeals/decide"]')].map((f) => (f.querySelector('input[type="hidden"][name="decision"]') || {}).value + (f.querySelector('button[name]') ? "+named button" : ""))`);
+  check(JSON.stringify(decisions) === JSON.stringify(["lift", "keep"]), "each form its own decision, in a hidden field", decisions);
   await ann.goto(`${BASE}/admin/appeals`);
-  await submitAndWait(ann, `document.querySelector('.admin-decide button[value="keep"]').click()`, "kept");
+  // (owner, 2026-12-19) Keep ban opens first, its button naming Bo
+  await ann.eval(`(document.querySelector('[id^="keep-fold-"]').open = true, true)`);
+  check((await ann.eval(`document.querySelector('.admin-decide [id^="keep-fold-"] button').textContent`)) === "Keep the ban on BT-BanBo", "Keep ban: Bo named", await ann.eval(`document.querySelector('.admin-decide [id^="keep-fold-"] button').textContent`));
+  await submitAndWait(ann, `document.querySelector('.admin-decide [id^="keep-fold-"] button').click()`, "kept");
 
   // (review round 2) a screen from before the decision (another phone)
   // appealing again: told the decision stands — it said "waiting"
@@ -454,8 +460,9 @@ await journey("adminban: banned with a reason — out at once, only the banned s
   // (round 42) Lift ban, a text button in the row: its 24 px top margin
   // (for one alone under a form) put it 12 px low beside the row, and a
   // gap above it on a phone
-  const lift = await ann.eval(`(() => { const b = document.querySelector('form[action="/admin/people/unban"] .admin-link'), row = b.closest(".admin-person"); const mid = (e) => { const r = e.getBoundingClientRect(); return r.top + r.height / 2; }; const t = row.querySelector(".admin-person-text"); return { lift: Math.round(mid(b)), text: Math.round(mid(t)), margin: getComputedStyle(b).marginTop, wide: innerWidth }; })()`);
+  const lift = await ann.eval(`(() => { const b = document.querySelector('[id^="unban-fold-"] > summary'), row = b.closest(".admin-person"); const mid = (e) => { const r = e.getBoundingClientRect(); return r.top + r.height / 2; }; const t = row.querySelector(".admin-person-text"); return { lift: Math.round(mid(b)), text: Math.round(mid(t)), margin: getComputedStyle(b).marginTop, wide: innerWidth }; })()`);
   check(lift.margin === "0px", "Lift ban: no gap above it for a form it isn't under", lift);
+  await ann.eval(`(document.querySelector('[id^="unban-fold-"]').open = true, true)`);
   await submitAndWait(ann, `document.querySelector('form[action="/admin/people/unban"]').requestSubmit()`, "lifted");
   check((await text(ann)).includes("Ban lifted."), "told", await text(ann));
 
@@ -485,7 +492,8 @@ await journey("adminban: banned with a reason — out at once, only the banned s
   await bo.waitFor(`document.getElementById("appeal-status").textContent.includes("waiting for review")`, "appeal waiting", 15000);
   await ann.goto(`${BASE}/admin/appeals`);
   check((await text(ann)).includes("Please look again."), "the appeal on Appeals", await text(ann));
-  await submitAndWait(ann, `document.querySelector('.admin-decide button[value="lift"]').click()`, "lifted");
+  await ann.eval(`(document.querySelector('[id^="lift-fold-"]').open = true, true)`);
+  await submitAndWait(ann, `document.querySelector('.admin-decide [id^="lift-fold-"] button').click()`, "lifted");
   // (B: the appeal's row stays where it was, greyed, "Ban lifted.", nothing
   // in it to tap — the last one too, above the empty note; gone at Refresh)
   const lifted = await ann.eval(`(() => {

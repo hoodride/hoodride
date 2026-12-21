@@ -23,6 +23,12 @@ NoNewPrivileges=true
 ProtectSystem=strict
 ProtectHome=true
 PrivateTmp=true
+# (rounds B9/B10 — security, a second layer) never other users' processes
+# (systemd.exec: ProtectProc=): the app's command lines — its release
+# cookie among them — unseen by the program most exposed to the internet.
+# The cookie itself opens nothing since round B10 (no distribution:
+# rel/env.sh.eex)
+ProtectProc=invisible
 
 [Install]
 WantedBy=multi-user.target

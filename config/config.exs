@@ -36,6 +36,10 @@ config :logger, :default_formatter,
 # Use Jason for JSON parsing in Phoenix
 config :phoenix, :json_library, Jason
 
+# the world's time-zone rules (the `tz` library — Elixir ships none): the
+# admin's counts per day in the zone they pick (owner, 2026-12-19)
+config :elixir, :time_zone_database, Tz.TimeZoneDatabase
+
 # Our own JS, minified at deploy (and for the browser journeys) —
 # Mix.Tasks.Hoodride.Minify. esbuild without bundling never renames
 # top-level names (the files share globals). The browsers: the minimum for
@@ -66,7 +70,17 @@ config :esbuild,
 # Every connection: delete triggers fire for rows an INSERT OR REPLACE
 # removes too — the account counter's triggers (row_counts) stay exact
 # whatever writes a row (sqlite.org/lang_conflict.html: off by default).
-config :hoodride, Hoodride.Repo, custom_pragmas: [recursive_triggers: true]
+# And deleted rows overwritten with zeros in the file, never left readable
+# in its free pages (owner, 2026-12-19 — sqlite.org/pragma.html
+# secure_delete; Android's and Firefox's SQLite have it on): what the
+# privacy page says is deleted is gone from the database file.
+# The write-ahead log emptied each time it starts over (journal_size_limit
+# 0), so a deleted row's older copies don't linger in its frames; the daily
+# pass folds it in too (TokenPrune.daily — round B1).
+config :hoodride, Hoodride.Repo,
+  custom_pragmas: [recursive_triggers: true],
+  secure_delete: :on,
+  journal_size_limit: 0
 
 config :phoenix, :filter_parameters, [
   "password",

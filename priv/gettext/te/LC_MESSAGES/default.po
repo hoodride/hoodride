@@ -173,6 +173,14 @@ msgstr "అప్పీల్‌లు"
 msgid "Apply to be a driver"
 msgstr "డ్రైవర్‌గా ఉండటానికి దరఖాస్తు చేయండి"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Approval taken back"
+msgstr "ఆమోదం ఉపసంహరించబడింది"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Approval taken back."
+msgstr "ఆమోదం ఉపసంహరించబడింది."
+
 #: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Approvals"
 msgstr "ఆమోదాలు"
@@ -248,6 +256,10 @@ msgstr "బ్యాన్ తొలగించబడింది"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Ban lifted."
 msgstr "బ్యాన్ తొలగించబడింది."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Ban {name}"
+msgstr "బ్యాన్ చేయండి: {name}"
 
 #: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Banned"
@@ -610,6 +622,10 @@ msgid "Couldn't use that text — check it and save again."
 msgstr "ఆ వచనాన్ని ఉపయోగించలేకపోయాం — చూసి మళ్లీ సేవ్ చేయండి."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Country of who runs it"
+msgstr "నడిపేవారి దేశం"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Currency"
 msgstr "కరెన్సీ"
 
@@ -657,6 +673,10 @@ msgstr "వివరాలు (ఐచ్ఛికం)"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Dismiss"
 msgstr "తోసిపుచ్చండి"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Dismiss reports: {name}"
+msgstr "రిపోర్ట్‌లను తోసిపుచ్చండి: {name}"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Dismissed."
@@ -840,6 +860,10 @@ msgstr "పేరు మాత్రమే — లింక్‌లు, హ్�
 msgid "Keep ban"
 msgstr "బ్యాన్ కొనసాగించండి"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Keep the ban on {name}"
+msgstr "బ్యాన్ కొనసాగించండి: {name}"
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Kept on this phone until you sign out"
 msgstr "మీరు సైన్ అవుట్ చేసే వరకు ఈ ఫోన్‌లో ఉంచబడతాయి"
@@ -863,6 +887,10 @@ msgstr "చట్టపరమైన పేజీలు"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Lift ban"
 msgstr "బ్యాన్ తొలగించండి"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Lift the ban on {name}"
+msgstr "బ్యాన్ తొలగించండి: {name}"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Link preview line"
@@ -1048,6 +1076,10 @@ msgstr "ఇది కరెన్సీ కోడ్ కాదు — జాబ�
 msgid "Not a name we can use — at most {n} characters, without < > & ` { }, quote marks or backslashes."
 msgstr "ఆ పేరు ఉపయోగించలేరు — గరిష్ఠంగా {n} అక్షరాలు, < > & ` { }, కొటేషన్ గుర్తులు లేదా బ్యాక్‌స్లాష్‌లు లేకుండా."
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Not a time zone — pick one from the list."
+msgstr "ఇది సమయ మండలం కాదు — జాబితా నుండి ఒకదాన్ని ఎంచుకోండి."
+
 #: priv/static/app.js
 msgid "Not added"
 msgstr "జోడించలేదు"
@@ -1071,6 +1103,10 @@ msgstr "గమనిక (ఐచ్ఛికం)"
 #: priv/static/app.js
 msgid "Note: too long — at most {n}"
 msgstr "గమనిక: చాలా పొడవు — గరిష్ఠంగా {n}"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Nothing was taken back."
+msgstr "ఏదీ ఉపసంహరించబడలేదు."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Nothing yet."
@@ -1214,6 +1250,10 @@ msgstr "Google నుండి రిఫ్రెష్ చేయండి"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Reject"
 msgstr "తిరస్కరించండి"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reject {name}"
+msgstr "తిరస్కరించండి: {name}"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Rejected"
@@ -1381,6 +1421,10 @@ msgstr "ప్రయాణికులు మిమ్మల్ని కను�
 msgid "Riders who leave something in your car can call you. It's sent only to the people you ride with, and never shown on your card."
 msgstr "మీ కారులో ఏదైనా మర్చిపోయిన ప్రయాణికులు మీకు కాల్ చేయగలరు. ఇది మీతో ప్రయాణించేవారికి మాత్రమే పంపబడుతుంది, మీ కార్డ్‌పై ఎప్పుడూ చూపబడదు."
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Rides are counted by the day in this time zone."
+msgstr "రైడ్‌లు ఈ సమయ మండలంలోని రోజు ప్రకారం లెక్కించబడతాయి."
+
 #: priv/static/index.html
 msgid "Rides from your neighborhood"
 msgstr "మీ ఇరుగుపొరుగు వారితో రైడ్‌లు"
@@ -1501,7 +1545,7 @@ msgstr "సెట్టింగ్స్ › గోప్యత, భద్ర�
 msgid "Settings › Privacy & Security › Location Services › {app} › While Using the App, and turn on Precise Location"
 msgstr "సెట్టింగ్స్ › గోప్యత, భద్రత › లొకేషన్ సర్వీస్‌లు › {app} › యాప్‌ను ఉపయోగిస్తున్నప్పుడు, ఆపై ఖచ్చితమైన లొకేషన్‌ను ఆన్ చేయండి"
 
-#: lib/hoodride_web/controllers/admin_people_controller.ex
+#: lib/hoodride_web/admin_lists.ex
 msgid "Show more"
 msgstr "మరిన్ని చూపించు"
 
@@ -1570,6 +1614,14 @@ msgstr "మీరు ఎక్కడ ఉన్నారో ఇంకా కన�
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Stop their reports"
 msgstr "వారి రిపోర్ట్‌లను ఆపండి"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Take back approval"
+msgstr "ఆమోదాన్ని ఉపసంహరించండి"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Take back approval: {name}"
+msgstr "ఆమోదాన్ని ఉపసంహరించండి: {name}"
 
 #: priv/static/app.js
 msgid "Tap again to end"
@@ -1648,10 +1700,6 @@ msgid "Their appeal"
 msgstr "వారి అప్పీల్"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Their country"
-msgstr "నడిపేవారి దేశం"
-
-#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "These pages are a template. You're responsible for them — check them with a lawyer where you are."
 msgstr "ఈ పేజీలు ఒక టెంప్లేట్. వీటి బాధ్యత మీదే — మీ దేశంలోని న్యాయవాదితో చూపించుకోండి."
 
@@ -1684,12 +1732,16 @@ msgid "This page doesn't exist."
 msgstr "ఈ పేజీ లేదు."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Time zone for counts"
+msgstr "లెక్కల సమయ మండలం"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "To add an admin, run hoodride-admin-link on the server."
 msgstr "అడ్మిన్‌ను జోడించడానికి సర్వర్‌లో hoodride-admin-link నడపండి."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Today (UTC)"
-msgstr "ఈరోజు (UTC)"
+msgid "Today ({zone})"
+msgstr "ఈరోజు ({zone})"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Too dark to read on the app — pick a lighter color."
@@ -1746,6 +1798,10 @@ msgstr "అన్‌బ్లాక్ చేయండి"
 #: priv/static/app.js
 msgid "Unblock {name}?"
 msgstr "{name}ని అన్‌బ్లాక్ చేయాలా?"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Undo"
+msgstr "మునుపటిలా చేయండి"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Unsafe driving"

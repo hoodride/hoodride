@@ -1,8 +1,9 @@
 # /etc/systemd/system/hoodride.service — the app (setup.sh installs it).
 #
 # Listens on a Unix socket only (SOCKET_PATH in /etc/hoodride/env); cloudflared
-# reaches it as a member of the hoodride group. Nothing listens on the network
-# but Erlang's own node ports, on 127.0.0.1 (rel/vm.args.eex, rel/env.sh.eex).
+# reaches it as a member of the hoodride group. Nothing listens on the network:
+# no Erlang distribution either — no node ports, no epmd (round B10,
+# rel/env.sh.eex RELEASE_DISTRIBUTION=none).
 [Unit]
 Description=Hood Ride
 # …and the clock synced (with systemd-time-wait-sync on: setup.sh). Cars,
@@ -35,7 +36,8 @@ UMask=0007
 StateDirectory=hoodride
 StateDirectoryMode=0700
 WorkingDirectory=/var/lib/hoodride
-# the release's own scratch files (rpc/remote), off the read-only release
+# the release's own scratch files (its runtime config, written at every
+# start), off the read-only release
 Environment=RELEASE_TMP=/run/hoodride/tmp
 
 # one open file per connected person: pairs with +Q 1048576 (rel/vm.args.eex);
@@ -66,8 +68,8 @@ LockPersonality=true
 RestrictRealtime=true
 RestrictNamespaces=true
 RemoveIPC=true
-# sockets: its own (Unix), the internet (Google sign-in; the node's own
-# ports on 127.0.0.1) and netlink (the BEAM reads its addresses)
+# sockets: its own (Unix), the internet (Google sign-in, Turnstile) and
+# netlink (the BEAM reads its addresses)
 RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
 SystemCallArchitectures=native
 SystemCallFilter=@system-service

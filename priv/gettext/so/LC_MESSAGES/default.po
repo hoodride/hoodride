@@ -173,6 +173,14 @@ msgstr "Racfaannada"
 msgid "Apply to be a driver"
 msgstr "Codso inaad noqoto darawal"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Approval taken back"
+msgstr "Ansixinta waa laga noqday"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Approval taken back."
+msgstr "Ansixinta waa laga noqday."
+
 #: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Approvals"
 msgstr "Ansixinnada"
@@ -248,6 +256,10 @@ msgstr "Mamnuuca waa la qaaday"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Ban lifted."
 msgstr "Mamnuuca waa la qaaday."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Ban {name}"
+msgstr "Mamnuuc: {name}"
 
 #: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Banned"
@@ -610,6 +622,10 @@ msgid "Couldn't use that text — check it and save again."
 msgstr "Qoraalkaas lama isticmaali karin — hubi oo mar kale kaydi."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Country of who runs it"
+msgstr "Dalka cidda maamusha"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Currency"
 msgstr "Nooca lacagta"
 
@@ -657,6 +673,10 @@ msgstr "Faahfaahin (ikhtiyaari)"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Dismiss"
 msgstr "Iska dhaaf"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Dismiss reports: {name}"
+msgstr "Iska dhaaf warbixinnada: {name}"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Dismissed."
@@ -840,6 +860,10 @@ msgstr "Magaca oo keliya — xiriirada, magacyada isticmaalaha iyo lambarrada ku
 msgid "Keep ban"
 msgstr "Sii hay mamnuuca"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Keep the ban on {name}"
+msgstr "Sii hay mamnuuca: {name}"
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Kept on this phone until you sign out"
 msgstr "Taleefankan ayaa lagu hayaa ilaa aad ka baxdo"
@@ -863,6 +887,10 @@ msgstr "Bogagga sharciga"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Lift ban"
 msgstr "Qaad mamnuuca"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Lift the ban on {name}"
+msgstr "Qaad mamnuuca: {name}"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Link preview line"
@@ -1048,6 +1076,10 @@ msgstr "Ma aha koodh lacageed — mid ka dooro liiska."
 msgid "Not a name we can use — at most {n} characters, without < > & ` { }, quote marks or backslashes."
 msgstr "Magacaas lama isticmaali karo — ugu badnaan {n} xaraf, la'aan < > & ` { }, calaamadaha xigashada ama xariiqda dib u jeedda."
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Not a time zone — pick one from the list."
+msgstr "Ma aha aag waqti — mid ka dooro liiska."
+
 #: priv/static/app.js
 msgid "Not added"
 msgstr "Lama darin"
@@ -1071,6 +1103,10 @@ msgstr "Qoraal (ikhtiyaari)"
 #: priv/static/app.js
 msgid "Note: too long — at most {n}"
 msgstr "Qoraal: aad u dheer — ugu badnaan {n}"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Nothing was taken back."
+msgstr "Waxba lagama noqon."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Nothing yet."
@@ -1214,6 +1250,10 @@ msgstr "Ka cusboonaysii Google"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Reject"
 msgstr "Diid"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reject {name}"
+msgstr "Diid: {name}"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Rejected"
@@ -1381,6 +1421,10 @@ msgstr "Rakaabku way arkaan tan si ay kuu helaan"
 msgid "Riders who leave something in your car can call you. It's sent only to the people you ride with, and never shown on your card."
 msgstr "Rakaabka wax ku illoobay gaarigaaga ayaa ku soo wici kara. Waxaa loo diraa oo keliya dadka aad la safarto, weligeedna kaarkaaga kuma muuqato."
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Rides are counted by the day in this time zone."
+msgstr "Safarrada waxaa loo tiriyaa maalin kasta aaggan waqtiga."
+
 #: priv/static/index.html
 msgid "Rides from your neighborhood"
 msgstr "Safarro xaafaddaada ah"
@@ -1501,7 +1545,7 @@ msgstr "Settings › Privacy & Security › Location Services › {app} › Prec
 msgid "Settings › Privacy & Security › Location Services › {app} › While Using the App, and turn on Precise Location"
 msgstr "Settings › Privacy & Security › Location Services › {app} › While Using the App, oo shid Precise Location"
 
-#: lib/hoodride_web/controllers/admin_people_controller.ex
+#: lib/hoodride_web/admin_lists.ex
 msgid "Show more"
 msgstr "Muuji wax badan"
 
@@ -1570,6 +1614,14 @@ msgstr "Weli waxaan raadinaynaa meesha aad joogto — mar kale isku day wax yar 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Stop their reports"
 msgstr "Jooji warbixinnadiisa"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Take back approval"
+msgstr "Ka noqo ansixinta"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Take back approval: {name}"
+msgstr "Ka noqo ansixinta: {name}"
 
 #: priv/static/app.js
 msgid "Tap again to end"
@@ -1648,10 +1700,6 @@ msgid "Their appeal"
 msgstr "Racfaankooda"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Their country"
-msgstr "Dalka maamulaha"
-
-#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "These pages are a template. You're responsible for them — check them with a lawyer where you are."
 msgstr "Boggagani waa qaab diyaarsan. Mas'uuliyaddoodu adiga ayay kuu taal — ha eego qareen dalkaaga jooga."
 
@@ -1684,12 +1732,16 @@ msgid "This page doesn't exist."
 msgstr "Boggan ma jiro."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Time zone for counts"
+msgstr "Aagga waqtiga ee tirinta"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "To add an admin, run hoodride-admin-link on the server."
 msgstr "Si aad maamule ugu darto, ka socodsii hoodride-admin-link server-ka."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Today (UTC)"
-msgstr "Maanta (UTC)"
+msgid "Today ({zone})"
+msgstr "Maanta ({zone})"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Too dark to read on the app — pick a lighter color."
@@ -1746,6 +1798,10 @@ msgstr "Ka qaad xannibaadda"
 #: priv/static/app.js
 msgid "Unblock {name}?"
 msgstr "Ma ka qaadaysaa xannibaadda {name}?"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Undo"
+msgstr "Ka noqo"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Unsafe driving"

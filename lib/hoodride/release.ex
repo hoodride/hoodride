@@ -13,6 +13,26 @@ defmodule Hoodride.Release do
     end
   end
 
+  @doc """
+  Every migration this release has, run — the release phase's check after
+  its database changes (deploy/migrate.sh, round B9): a run stopped from
+  outside (a reboot, a stop) ends "successfully" — the VM stops cleanly on
+  SIGTERM — with some still to run; this says so, and the deploy rolls back
+  rather than start a release on a half-changed database.
+  """
+  def migrated? do
+    load_app()
+
+    Enum.all?(repos(), fn repo ->
+      {:ok, done?, _} =
+        Ecto.Migrator.with_repo(repo, fn r ->
+          Enum.all?(Ecto.Migrator.migrations(r), fn {status, _, _} -> status == :up end)
+        end)
+
+      done?
+    end)
+  end
+
   def rollback(repo, version) do
     load_app()
     {:ok, _, _} = Ecto.Migrator.with_repo(repo, &Ecto.Migrator.run(&1, :down, to: version))

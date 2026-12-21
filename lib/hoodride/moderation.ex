@@ -405,24 +405,46 @@ defmodule Hoodride.Moderation do
   Appeals waiting for a decision, oldest first, with who and the ban:
   `%{id, user_id, name, photo, reason, banned_at, message, at}`.
   """
-  def waiting_appeals do
-    Repo.all(
-      from(a in "appeals",
-        join: u in User,
-        on: u.id == a.user_id,
-        where: is_nil(a.decided_at) and u.banned_at == a.ban_at,
-        order_by: [asc: a.at, asc: a.id],
-        select: %{
-          id: a.id,
-          user_id: u.id,
-          name: u.name,
-          photo: u.photo,
-          reason: u.ban_reason,
-          banned_at: u.banned_at,
-          message: a.message,
-          at: a.at
-        }
-      )
+  def waiting_appeals, do: Repo.all(appeals_query())
+
+  @doc """
+  The Appeals page's batch (owner, 2026-12-19): `n` waiting appeals,
+  oldest first, after `last` (`{at, id}` — the batch before's last; nil:
+  the start) → `{appeals, next}`, `next` nil when none are left.
+  """
+  def waiting_appeals_page(last, n) when is_integer(n) and n > 0 do
+    q = appeals_query() |> limit(^(n + 1))
+
+    q =
+      case last do
+        {at, id} when is_integer(at) and is_integer(id) ->
+          where(q, [a], a.at > ^at or (a.at == ^at and a.id > ^id))
+
+        _ ->
+          q
+      end
+
+    rows = Repo.all(q)
+    page = Enum.take(rows, n)
+    {page, if(length(rows) > n, do: page |> List.last() |> then(&{&1.at, &1.id}))}
+  end
+
+  defp appeals_query do
+    from(a in "appeals",
+      join: u in User,
+      on: u.id == a.user_id,
+      where: is_nil(a.decided_at) and u.banned_at == a.ban_at,
+      order_by: [asc: a.at, asc: a.id],
+      select: %{
+        id: a.id,
+        user_id: u.id,
+        name: u.name,
+        photo: u.photo,
+        reason: u.ban_reason,
+        banned_at: u.banned_at,
+        message: a.message,
+        at: a.at
+      }
     )
   end
 

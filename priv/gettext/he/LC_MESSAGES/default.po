@@ -173,6 +173,14 @@ msgstr "ערעורים"
 msgid "Apply to be a driver"
 msgstr "להגיש בקשה להיות נהג"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Approval taken back"
+msgstr "האישור בוטל"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Approval taken back."
+msgstr "האישור בוטל."
+
 #: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Approvals"
 msgstr "אישורים"
@@ -248,6 +256,10 @@ msgstr "ההשעיה בוטלה"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Ban lifted."
 msgstr "ההשעיה בוטלה."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Ban {name}"
+msgstr "להשעות: {name}"
 
 #: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Banned"
@@ -610,6 +622,10 @@ msgid "Couldn't use that text — check it and save again."
 msgstr "אי אפשר להשתמש בטקסט הזה — בדוק ושמור שוב."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Country of who runs it"
+msgstr "המדינה של המפעיל"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Currency"
 msgstr "מטבע"
 
@@ -657,6 +673,10 @@ msgstr "פרטים (רשות)"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Dismiss"
 msgstr "סמן כמטופל"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Dismiss reports: {name}"
+msgstr "סימון הדיווחים כמטופלים: {name}"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Dismissed."
@@ -840,6 +860,10 @@ msgstr "רק השם — קישורים, שמות משתמש ומספרים שו�
 msgid "Keep ban"
 msgstr "להשאיר את ההשעיה"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Keep the ban on {name}"
+msgstr "להשאיר את ההשעיה: {name}"
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Kept on this phone until you sign out"
 msgstr "נשמרות בטלפון הזה עד שתצא/י מהחשבון"
@@ -863,6 +887,10 @@ msgstr "דפים משפטיים"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Lift ban"
 msgstr "לבטל את ההשעיה"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Lift the ban on {name}"
+msgstr "לבטל את ההשעיה: {name}"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Link preview line"
@@ -1048,6 +1076,10 @@ msgstr "זה לא קוד מטבע — צריך לבחור אחד מהרשימה.
 msgid "Not a name we can use — at most {n} characters, without < > & ` { }, quote marks or backslashes."
 msgstr "אי אפשר להשתמש בשם הזה — עד {n} תווים, בלי < > & ` { }, מירכאות או לוכסנים הפוכים."
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Not a time zone — pick one from the list."
+msgstr "זה לא אזור זמן — צריך לבחור אחד מהרשימה."
+
 #: priv/static/app.js
 msgid "Not added"
 msgstr "לא נוסף"
@@ -1071,6 +1103,10 @@ msgstr "הערה (לא חובה)"
 #: priv/static/app.js
 msgid "Note: too long — at most {n}"
 msgstr "הערה: ארוכה מדי — עד {n}"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Nothing was taken back."
+msgstr "שום דבר לא בוטל."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Nothing yet."
@@ -1214,6 +1250,10 @@ msgstr "רענון מ-Google"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Reject"
 msgstr "לדחות"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reject {name}"
+msgstr "לדחות: {name}"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Rejected"
@@ -1382,6 +1422,10 @@ msgstr "הנוסעים רואים את זה כדי שיוכלו למצוא או�
 msgid "Riders who leave something in your car can call you. It's sent only to the people you ride with, and never shown on your card."
 msgstr "נוסעים שישכחו משהו במכונית שלך יוכלו להתקשר אליך. הוא נשלח רק למי שנוסעים איתך, ואף פעם לא מוצג בכרטיס שלך."
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Rides are counted by the day in this time zone."
+msgstr "הנסיעות נספרות לפי יום באזור הזמן הזה."
+
 #: priv/static/index.html
 msgid "Rides from your neighborhood"
 msgstr "נסיעות עם השכנים"
@@ -1502,7 +1546,7 @@ msgstr "הגדרות › פרטיות ואבטחה › שירותי מיקום �
 msgid "Settings › Privacy & Security › Location Services › {app} › While Using the App, and turn on Precise Location"
 msgstr "הגדרות › פרטיות ואבטחה › שירותי מיקום › {app} › בעת השימוש ביישום, ומפעילים את מיקום מדויק"
 
-#: lib/hoodride_web/controllers/admin_people_controller.ex
+#: lib/hoodride_web/admin_lists.ex
 msgid "Show more"
 msgstr "הצגת עוד"
 
@@ -1571,6 +1615,14 @@ msgstr "עדיין מאתרים איפה אתם — נסו שוב בעוד רג�
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Stop their reports"
 msgstr "לעצור את הדיווחים שלו"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Take back approval"
+msgstr "לבטל את האישור"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Take back approval: {name}"
+msgstr "לבטל את האישור: {name}"
 
 #: priv/static/app.js
 msgid "Tap again to end"
@@ -1649,10 +1701,6 @@ msgid "Their appeal"
 msgstr "הערעור של האדם"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Their country"
-msgstr "המדינה של המפעיל"
-
-#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "These pages are a template. You're responsible for them — check them with a lawyer where you are."
 msgstr "הדפים האלה הם תבנית. האחריות עליהם שלך — בקש מעורך דין במדינה שלך לבדוק אותם."
 
@@ -1685,12 +1733,16 @@ msgid "This page doesn't exist."
 msgstr "הדף הזה לא קיים."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Time zone for counts"
+msgstr "אזור הזמן לספירות"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "To add an admin, run hoodride-admin-link on the server."
 msgstr "כדי להוסיף מנהל, הרץ את hoodride-admin-link בשרת."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Today (UTC)"
-msgstr "היום (UTC)"
+msgid "Today ({zone})"
+msgstr "היום ({zone})"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Too dark to read on the app — pick a lighter color."
@@ -1747,6 +1799,10 @@ msgstr "ביטול חסימה"
 #: priv/static/app.js
 msgid "Unblock {name}?"
 msgstr "לבטל את החסימה של {name}?"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Undo"
+msgstr "ביטול"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Unsafe driving"

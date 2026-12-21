@@ -179,6 +179,7 @@ defmodule HoodrideWeb.Router do
     pipe_through [:admin_page, :admin_only]
 
     post "/currency", AdminController, :currency
+    post "/zone", AdminController, :zone
     get "/log", AdminController, :log
     get "/admins", AdminController, :admins
     get "/activity", AdminController, :activity
@@ -190,6 +191,7 @@ defmodule HoodrideWeb.Router do
     get "/approvals", AdminPeopleController, :approvals
     post "/approvals/approve", AdminPeopleController, :approve
     post "/approvals/reject", AdminPeopleController, :reject
+    post "/approvals/take-back", AdminPeopleController, :take_back
     post "/approval", AdminController, :approval
     post "/links", AdminController, :links
     post "/look/name", AdminBrandController, :name

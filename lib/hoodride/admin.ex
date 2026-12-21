@@ -273,15 +273,39 @@ defmodule Hoodride.Admin do
     n
   end
 
-  @doc "The most recent admin actions (Limits.admin_activity_rows), newest first."
-  def actions(limit \\ Hoodride.Limits.admin_activity_rows()) do
-    Repo.all(
+  @doc "The most recent admin actions (at most `limit`), newest first."
+  def actions(limit \\ Hoodride.Limits.admin_list_page()) do
+    {page, _} = actions_page(nil, limit)
+    Enum.map(page, &Map.delete(&1, :id))
+  end
+
+  @doc """
+  The Activity tab's batch (owner, 2026-12-19): `n` admin actions, newest
+  first, after `last` (`{at, id}` — the batch before's last; nil: the
+  newest) → `{actions, next}`, `next` the place to go on from — nil when
+  none are left. Keyset: an entry written meanwhile is above, never
+  shifting a batch.
+  """
+  def actions_page(last, n) when is_integer(n) and n > 0 do
+    q =
       from(a in "admin_actions",
         order_by: [desc: a.at, desc: a.id],
-        limit: ^limit,
-        select: %{at: a.at, by: a.by, action: a.action, target: a.target, note: a.note}
+        limit: ^(n + 1),
+        select: %{id: a.id, at: a.at, by: a.by, action: a.action, target: a.target, note: a.note}
       )
-    )
+
+    q =
+      case last do
+        {at, id} when is_integer(at) and is_integer(id) ->
+          where(q, [a], a.at < ^at or (a.at == ^at and a.id < ^id))
+
+        _ ->
+          q
+      end
+
+    rows = Repo.all(q)
+    page = Enum.take(rows, n)
+    {page, if(length(rows) > n, do: page |> List.last() |> then(&{&1.at, &1.id}))}
   end
 
   # ===== Settings =====
@@ -360,6 +384,26 @@ defmodule Hoodride.Admin do
   def currency do
     setting("currency") || Application.get_env(:hoodride, :currency, "USD")
   end
+
+  @doc """
+  The time zone the admin's counts go by (owner, 2026-12-19 — one for the
+  whole app, as Stripe's and Google Analytics' reporting time zone): an
+  IANA name ("America/Los_Angeles"); UTC until an admin picks one.
+  """
+  def stats_zone, do: setting("stats_zone") || "UTC"
+
+  @doc "Is this a time zone the rules know (an IANA name, at most 64 characters)?"
+  # (a place's zone — "Region/City" — or UTC: never Etc/GMT+5 (IANA's
+  # signs read backwards: five hours BEHIND) nor EST and the like (no
+  # daylight saving) — round B2)
+  def zone?(zone) when is_binary(zone) and byte_size(zone) <= 64 do
+    (zone in ["UTC", "Etc/UTC"] or
+       (Regex.match?(~r{\A[A-Za-z][A-Za-z0-9_+\-]*(/[A-Za-z0-9_+\-]+)+\z}, zone) and
+          not String.starts_with?(zone, "Etc/"))) and
+      match?({:ok, _}, DateTime.now(zone))
+  end
+
+  def zone?(_), do: false
 
   @doc "Is this a well-formed currency code (three capital letters)?"
   def currency_code?(code) when is_binary(code), do: Regex.match?(~r/\A[A-Z]{3}\z/, code)

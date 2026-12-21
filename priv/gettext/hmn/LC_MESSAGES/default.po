@@ -173,6 +173,14 @@ msgstr "Cov foob rov qab"
 msgid "Apply to be a driver"
 msgstr "Thov ua tus tsav tsheb"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Approval taken back"
+msgstr "Rho kev pom zoo lawm"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Approval taken back."
+msgstr "Rho kev pom zoo lawm."
+
 #: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Approvals"
 msgstr "Kev pom zoo"
@@ -248,6 +256,10 @@ msgstr "Tshem kev txwv lawm"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Ban lifted."
 msgstr "Tshem kev txwv lawm."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Ban {name}"
+msgstr "Txwv: {name}"
 
 #: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Banned"
@@ -610,6 +622,10 @@ msgid "Couldn't use that text — check it and save again."
 msgstr "Siv tsis tau cov ntawv ntawd — xyuas thiab khaws dua."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Country of who runs it"
+msgstr "Lub teb chaws ntawm tus khiav"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Currency"
 msgstr "Hom nyiaj"
 
@@ -657,6 +673,10 @@ msgstr "Ntsiab lus (yog koj xav tau)"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Dismiss"
 msgstr "Tso tseg"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Dismiss reports: {name}"
+msgstr "Tso tseg kev ceeb toom: {name}"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Dismissed."
@@ -840,6 +860,10 @@ msgstr "Tsuas yog lub npe xwb — qhia cov link, handle thiab tus xov tooj hauv 
 msgid "Keep ban"
 msgstr "Tseem txwv"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Keep the ban on {name}"
+msgstr "Tseem txwv: {name}"
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Kept on this phone until you sign out"
 msgstr "Khaws rau hauv lub xov tooj no mus txog thaum koj tawm"
@@ -863,6 +887,10 @@ msgstr "Cov nplooj ntawv kev cai lij choj"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Lift ban"
 msgstr "Tshem kev txwv"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Lift the ban on {name}"
+msgstr "Tshem kev txwv: {name}"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Link preview line"
@@ -1048,6 +1076,10 @@ msgstr "Tsis yog tus lej hom nyiaj — xaiv ib qho ntawm daim ntawv teev."
 msgid "Not a name we can use — at most {n} characters, without < > & ` { }, quote marks or backslashes."
 msgstr "Siv tsis tau lub npe ntawd — ntau tshaj {n} tus ntawv, tsis muaj < > & ` { }, cov cim hais lus lossis backslash."
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Not a time zone — pick one from the list."
+msgstr "Tsis yog lub sij hawm cheeb tsam — xaiv ib qho ntawm daim ntawv teev."
+
 #: priv/static/app.js
 msgid "Not added"
 msgstr "Tsis tau ntxiv"
@@ -1071,6 +1103,10 @@ msgstr "Lus ceeb toom (tsis yuam)"
 #: priv/static/app.js
 msgid "Note: too long — at most {n}"
 msgstr "Lus ceeb toom: ntev dhau — tsis pub dhau {n}"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Nothing was taken back."
+msgstr "Tsis tau rho dab tsi."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Nothing yet."
@@ -1214,6 +1250,10 @@ msgstr "Hloov kho los ntawm Google"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Reject"
 msgstr "Tsis pom zoo"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reject {name}"
+msgstr "Tsis pom zoo: {name}"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Rejected"
@@ -1380,6 +1420,10 @@ msgstr "Cov caij tsheb pom qhov no kom lawv nrhiav tau koj"
 msgid "Riders who leave something in your car can call you. It's sent only to the people you ride with, and never shown on your card."
 msgstr "Cov neeg caij tsheb uas tseg dab tsi hauv koj lub tsheb yuav hu tau rau koj. Nws tsuas xa rau cov neeg koj caij nrog xwb, thiab yeej tsis pom rau ntawm koj daim npav."
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Rides are counted by the day in this time zone."
+msgstr "Kev caij tsheb raug suav raws li hnub hauv lub sij hawm cheeb tsam no."
+
 #: priv/static/index.html
 msgid "Rides from your neighborhood"
 msgstr "Caij tsheb nrog neeg zej zog"
@@ -1500,7 +1544,7 @@ msgstr "Settings › Privacy & Security › Location Services › {app} › Prec
 msgid "Settings › Privacy & Security › Location Services › {app} › While Using the App, and turn on Precise Location"
 msgstr "Settings › Privacy & Security › Location Services › {app} › While Using the App, thiab qhib Precise Location"
 
-#: lib/hoodride_web/controllers/admin_people_controller.ex
+#: lib/hoodride_web/admin_lists.ex
 msgid "Show more"
 msgstr "Qhia ntxiv"
 
@@ -1569,6 +1613,14 @@ msgstr "Tseem tab tom nrhiav koj nyob qhov twg — sim dua ib pliag, los yog nia
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Stop their reports"
 msgstr "Txwv tsis pub nws ceeb toom"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Take back approval"
+msgstr "Rho kev pom zoo"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Take back approval: {name}"
+msgstr "Rho kev pom zoo: {name}"
 
 #: priv/static/app.js
 msgid "Tap again to end"
@@ -1647,10 +1699,6 @@ msgid "Their appeal"
 msgstr "Lawv daim foob rov qab"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Their country"
-msgstr "Lub teb chaws ntawm tus khiav"
-
-#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "These pages are a template. You're responsible for them — check them with a lawyer where you are."
 msgstr "Cov nplooj ntawv no yog ib tug qauv. Koj yog tus lav ris — kom ib tug kws lij choj hauv koj lub teb chaws xyuas."
 
@@ -1683,12 +1731,16 @@ msgid "This page doesn't exist."
 msgstr "Tsis muaj nplooj no."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Time zone for counts"
+msgstr "Lub sij hawm cheeb tsam rau kev suav"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "To add an admin, run hoodride-admin-link on the server."
 msgstr "Yuav ntxiv ib tug tswj, khiav hoodride-admin-link rau ntawm server."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Today (UTC)"
-msgstr "Hnub no (UTC)"
+msgid "Today ({zone})"
+msgstr "Hnub no ({zone})"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Too dark to read on the app — pick a lighter color."
@@ -1745,6 +1797,10 @@ msgstr "Tshem kev thaiv"
 #: priv/static/app.js
 msgid "Unblock {name}?"
 msgstr "Tshem kev thaiv {name}?"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Undo"
+msgstr "Thim rov qab"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Unsafe driving"

@@ -246,16 +246,27 @@ defmodule Hoodride.Approvals do
 
     {:ok, result} =
       Repo.transaction(fn ->
-        case from(u in User, where: u.id == ^user_id)
-             |> Repo.update_all(
-               set: [
-                 approved_at: now,
-                 approved_by: by,
-                 rejected_at: nil,
-                 reject_reason: nil,
-                 applied_at: now
+        # (when they asked kept — an undo puts them back where they were
+        # in the queue, never at its end: round B3; and never made up for
+        # someone who didn't ask, approved from People — an undo leaves
+        # them as before, not "asked": round B5)
+        # (only someone not approved yet — a stale page's Approve of a person
+        # another admin approved meanwhile changes nothing, and so offers no
+        # Undo that would take THAT approval back: round B4, Fowler's
+        # optimistic offline lock)
+        case from(u in User,
+               where: u.id == ^user_id and is_nil(u.approved_at),
+               update: [
+                 set: [
+                   approved_at: ^now,
+                   approved_by: ^by,
+                   rejected_at: nil,
+                   reject_reason: nil,
+                   applied_at: u.applied_at
+                 ]
                ]
-             ) do
+             )
+             |> Repo.update_all([]) do
           {1, _} ->
             Admin.record!(by, "approve", target(user_id))
             :ok
@@ -266,6 +277,77 @@ defmodule Hoodride.Approvals do
       end)
 
     result
+  end
+
+  @doc """
+  An approval taken back (owner, 2026-12-19 — Approve is one tap, so it
+  has an undo: NN/g, Gmail): the account waiting again, in its own place
+  in the queue (when it asked kept); stopped at once where approvals are on, as Reject does. Only an
+  account an admin approved (an admin counts as approved without it) →
+  :ok | :none.
+  """
+  def take_back(user_id, by, opts \\ []) when is_binary(by) do
+    # (round B6) the greyed row's Undo: only the very approval it was
+    # offered for — this admin's, its stamp unchanged — however late; never
+    # another admin's, never one made again since (Fowler's optimistic
+    # offline lock: what was seen, compared with what is; Flutter/Material
+    # 3: an action's message stays until acted on — no clock). People's
+    # "Take back approval": any.
+    undo = opts[:undo] == true
+    at = opts[:at]
+
+    {:ok, result} =
+      Repo.transaction(fn ->
+        # (as it was before — Gmail's undo: when they asked, as approving
+        # kept it, their place in the queue; never asked: still not — round
+        # B5)
+        q = from(u in User, where: u.id == ^user_id and not is_nil(u.approved_at))
+
+        q =
+          cond do
+            undo and is_integer(at) ->
+              from(u in q, where: u.approved_by == ^by and u.approved_at == ^at)
+
+            # (an Undo without its stamp: nothing)
+            undo ->
+              from(u in q, where: false)
+
+            true ->
+              q
+          end
+
+        case from(u in q,
+               update: [
+                 set: [
+                   approved_at: nil,
+                   approved_by: nil,
+                   applied_at: u.applied_at
+                 ]
+               ]
+             )
+             |> Repo.update_all([]) do
+          {1, _} ->
+            Admin.record!(by, "take_back", target(user_id))
+            bump_epoch()
+            :ok
+
+          _ ->
+            :none
+        end
+      end)
+
+    if result == :ok and mode() != "off" and not admin_account?(user_id), do: stop(user_id)
+    result
+  end
+
+  # (round B4: an admin counts as approved without an approval — never
+  # stopped by losing one; OWASP: checked on the server, not only hidden
+  # in the page)
+  defp admin_account?(user_id) do
+    case Accounts.get_user(user_id) do
+      %User{provider: p, provider_id: id} -> Admin.admin?("#{p}:#{id}")
+      _ -> false
+    end
   end
 
   @doc """
@@ -323,8 +405,8 @@ defmodule Hoodride.Approvals do
           end)
 
         # approved before and connected: stopped at once, as turning the
-        # setting on does (review round 1)
-        if result == :ok and mode() != "off", do: stop(user_id)
+        # setting on does (review round 1) — never an admin (round B4)
+        if result == :ok and mode() != "off" and not admin_account?(user_id), do: stop(user_id)
         result
     end
   end
@@ -342,26 +424,48 @@ defmodule Hoodride.Approvals do
   """
   # (an admin who had asked: approved as one — left out, as needing_count
   # does; turning them down disconnected an admin: round 16)
-  def waiting do
-    Repo.all(
-      from(u in User,
-        where:
-          not is_nil(u.applied_at) and is_nil(u.approved_at) and is_nil(u.rejected_at) and
-            is_nil(u.banned_at) and
-            fragment(
-              "NOT EXISTS (SELECT 1 FROM admins a WHERE a.identity = ? || ':' || ?)",
-              u.provider,
-              u.provider_id
-            ),
-        order_by: [asc: u.applied_at, asc: u.id],
-        select: %{
-          id: u.id,
-          name: u.name,
-          photo: u.photo,
-          joined: u.inserted_at,
-          applied_at: u.applied_at
-        }
-      )
+  def waiting, do: Repo.all(waiting_query())
+
+  @doc """
+  The Approvals page's batch (owner, 2026-12-19): `n` of the queue, oldest
+  first, after `last` (`{applied_at, id}` — the batch before's last; nil:
+  the start) → `{people, next}`, `next` nil when none are left.
+  """
+  def waiting_page(last, n) when is_integer(n) and n > 0 do
+    q = waiting_query() |> limit(^(n + 1))
+
+    q =
+      case last do
+        {at, id} when is_integer(at) and is_integer(id) ->
+          where(q, [u], u.applied_at > ^at or (u.applied_at == ^at and u.id > ^id))
+
+        _ ->
+          q
+      end
+
+    rows = Repo.all(q)
+    page = Enum.take(rows, n)
+    {page, if(length(rows) > n, do: page |> List.last() |> then(&{&1.applied_at, &1.id}))}
+  end
+
+  defp waiting_query do
+    from(u in User,
+      where:
+        not is_nil(u.applied_at) and is_nil(u.approved_at) and is_nil(u.rejected_at) and
+          is_nil(u.banned_at) and
+          fragment(
+            "NOT EXISTS (SELECT 1 FROM admins a WHERE a.identity = ? || ':' || ?)",
+            u.provider,
+            u.provider_id
+          ),
+      order_by: [asc: u.applied_at, asc: u.id],
+      select: %{
+        id: u.id,
+        name: u.name,
+        photo: u.photo,
+        joined: u.inserted_at,
+        applied_at: u.applied_at
+      }
     )
   end
 

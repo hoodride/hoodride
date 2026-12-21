@@ -804,6 +804,74 @@ defmodule HoodrideWeb.BrowserJourneysTest do
     "ok"
   end
 
+  # the counts' time zone, as another admin's save would set it (admin:
+  # the Today card's title follows — round B1)
+  defp server("set_zone " <> zone) do
+    :ok = Hoodride.Admin.save_setting("stats_zone", zone, "journey", "stats_zone")
+    "ok"
+  end
+
+  # many waiting for approval, named <prefix>001…, asked in that order
+  # (adminpaging: Approvals a batch at a time — owner, 2026-12-19)
+  defp server("make_waiting " <> args) do
+    [n, prefix] = String.split(args, " ")
+    at = System.os_time(:second) - 100_000
+
+    for i <- 1..String.to_integer(n) do
+      name = prefix <> String.pad_leading("#{i}", 3, "0")
+
+      {:ok, u} =
+        Hoodride.Accounts.upsert_oauth_user(%{provider: "dev", provider_id: name, name: name})
+
+      Hoodride.Repo.query!("UPDATE users SET applied_at = ?1 WHERE id = ?2", [at + i, u.id])
+    end
+
+    "ok"
+  end
+
+  # many banned, each appealing, named <prefix>001…, in that order
+  # (adminpaging: Appeals a batch at a time — owner, 2026-12-19)
+  defp server("make_appeals " <> args) do
+    [n, prefix] = String.split(args, " ")
+    at = System.os_time(:second) - 100_000
+
+    for i <- 1..String.to_integer(n) do
+      name = prefix <> String.pad_leading("#{i}", 3, "0")
+
+      {:ok, u} =
+        Hoodride.Accounts.upsert_oauth_user(%{provider: "dev", provider_id: name, name: name})
+
+      :ok = Hoodride.Moderation.ban(u.id, "spam", "journey")
+      :ok = Hoodride.Moderation.appeal(u.id, "sorry")
+      Hoodride.Repo.query!("UPDATE appeals SET at = ?1 WHERE user_id = ?2", [at + i, u.id])
+    end
+
+    "ok"
+  end
+
+  # many entries in the admins' log, each a ban whose reason is <prefix>001…
+  # — the newest of the log, <prefix>001 the oldest of them (adminpaging:
+  # Activity a batch at a time — owner, 2026-12-19)
+  defp server("make_activity " <> args) do
+    [n, prefix] = String.split(args, " ")
+    at = System.os_time(:second) + 1000
+
+    Hoodride.Repo.insert_all(
+      "admin_actions",
+      for i <- 1..String.to_integer(n) do
+        %{
+          at: at + i,
+          by: "journey",
+          action: "ban",
+          target: "journey",
+          note: prefix <> String.pad_leading("#{i}", 3, "0")
+        }
+      end
+    )
+
+    "ok"
+  end
+
   # many accounts at once, named <prefix>001… (adminpaging: the People
   # list a batch at a time — owner, 2026-12-19)
   defp server("make_people " <> args) do
@@ -858,6 +926,13 @@ defmodule HoodrideWeb.BrowserJourneysTest do
       )
 
     :ok = Hoodride.AccountDeletion.delete(id)
+    "ok"
+  end
+
+  # the approvals setting, as an admin's Save would (adminpaging: People's
+  # Take back approval shows only while approvals are on — round B5)
+  defp server("approvals_mode " <> mode) do
+    :ok = Hoodride.Approvals.set_mode(mode, "journey")
     "ok"
   end
 

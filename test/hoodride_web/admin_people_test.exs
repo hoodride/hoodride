@@ -467,8 +467,8 @@ defmodule HoodrideWeb.AdminPeopleTest do
       assert body =~ "Bo Smith"
       assert body =~ "Spam"
       assert body =~ "I only &lt;i&gt;asked&lt;/i&gt; once"
-      assert body =~ ~s(name="decision" value="lift")
-      assert body =~ ~s(name="decision" value="keep")
+      assert body =~ ~s(<input type="hidden" name="decision" value="lift">)
+      assert body =~ ~s(<input type="hidden" name="decision" value="keep">)
       # under Reports in the menu
       assert body =~ ~r{<a href="/admin/reports" aria-current="page"}
     end

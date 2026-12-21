@@ -247,6 +247,53 @@ await journey("admin: a one-time link makes an admin; currency, log, the live da
   const meta = await ann.eval(`fetch("/").then((r) => r.text()).then((t) => (t.match(/hoodride-currency" content="([A-Z]{3})"/) || [])[1])`);
   check(meta === "EUR", "the app's page: EUR", meta);
 
+  // (owner, 2026-12-19) the time zone the counts go by: never saved — this
+  // computer's own suggested (picked, not saved); saved — the card says it
+  step("the counts' time zone: this computer's suggested, searched, saved — the card says whose day");
+  await ann.timeZone("Asia/Kolkata");
+  // (round B3) a browser's list as Firefox gives it — old bare names, Etc/
+  // zones, UTC both ways — and Chrome's old city names: the picker's own
+  // filtering and renaming tested, whatever this Chrome lists
+  await ann.onEveryPage(`(() => { const real = Intl.supportedValuesOf; Intl.supportedValuesOf = (k) => k === "timeZone" ? ["America/Los_Angeles", "Asia/Calcutta", "Asia/Katmandu", "Asia/Tokyo", "CET", "EST", "Etc/GMT+5", "Etc/UTC", "Factory", "GMT", "MST7MDT", "UTC"] : real.call(Intl, k); })();`);
+  await ann.goto(`${BASE}/admin`);
+  await ann.waitFor(`!!document.querySelector("select#zone-name") && !document.getElementById("zone-search").hidden`, "the zone list, not the plain box");
+  check((await ann.eval(`document.querySelector("#today-card h2").textContent`)) === "Today (\u2068UTC\u2069)", "UTC until one is saved", await ann.eval(`document.querySelector("#today-card h2").textContent`));
+  const suggested = await ann.eval(`document.getElementById("zone-name").value`);
+  // (Chrome says "Asia/Calcutta" — its current name shown and saved)
+  check(suggested === "Asia/Kolkata", "this computer's zone suggested, by its current name", suggested);
+  const zfound = await ann.eval(`(() => {
+    const s = document.getElementById("zone-search");
+    s.value = "kathmandu";
+    s.dispatchEvent(new Event("input"));
+    const shown = [...document.querySelectorAll("#zone-name option")];
+    const k = shown.find((o) => o.value === "Asia/Kathmandu");
+    s.value = "";
+    s.dispatchEvent(new Event("input"));
+    return { shown: shown.length, label: k ? k.textContent : null, all: document.querySelectorAll("#zone-name option").length, kept: document.getElementById("zone-name").value };
+  })()`);
+  check(zfound.label && /Kathmandu/.test(zfound.label) && /5:45/.test(zfound.label) && zfound.shown < 5 && zfound.all >= 5 && zfound.kept === suggested, "searched: Kathmandu, its offset; cleared: the whole list, the pick kept", zfound);
+  // (round B1) UTC once; never Etc/GMT+5 and the like — IANA's signs read
+  // backwards (five hours BEHIND), a pick ten hours off
+  const zlist = await ann.eval(`[...document.querySelectorAll("#zone-name option")].map((o) => o.value)`);
+  check(JSON.stringify([...zlist].sort()) === JSON.stringify(["America/Los_Angeles", "Asia/Kathmandu", "Asia/Kolkata", "Asia/Tokyo", "UTC"]), "places only, by their current names; UTC once — no EST, CET, Etc/GMT+5, Factory", zlist);
+  // (round B2) a pick not saved yet, never saved before: kept when another
+  // card's save lands
+  const keepBefore = await ann.eval(LANDED);
+  await ann.eval(`(document.getElementById("zone-name").value = "Asia/Tokyo", document.querySelector(".admin-currency button").click(), true)`);
+  await ann.waitFor(`${LANDED} !== ${JSON.stringify(keepBefore)}`, "the currency saved", 15000);
+  await ann.waitFor(`!!document.querySelector("select#zone-name")`, "the zone list again", 10000);
+  check((await ann.eval(`document.getElementById("zone-name").value`)) === "Asia/Tokyo", "the unsaved pick kept", await ann.eval(`document.getElementById("zone-name").value`));
+  await ann.eval(`(document.getElementById("zone-name").value = "Asia/Kolkata", true)`);
+  const zbefore = await ann.eval(LANDED);
+  await ann.eval(`(document.querySelector(".admin-zone button").click(), true)`);
+  await ann.waitFor(`${LANDED} !== ${JSON.stringify(zbefore)} && document.querySelector("#today-card h2").textContent === "Today (\u2068Kolkata, IST\u2069)"`, "saved: Today (Kolkata, IST)", 15000);
+  // (round B1) another admin changes it: this card's refresh says so with
+  // its numbers — never the old zone's name over the new zone's counts
+  await server("set_zone America/Los_Angeles");
+  await ann.eval(`(document.getElementById("stats-refresh").click(), true)`);
+  await ann.waitFor(`["Today (\u2068Los Angeles, PST\u2069)", "Today (\u2068Los Angeles, PDT\u2069)"].includes(document.querySelector("#today-card h2").textContent)`, "the title follows: Today (Los Angeles, PST)", 15000);
+  await ann.timeZone("");
+
   step("the error log: a text file, the build named");
   const log = await ann.eval(`fetch("/admin/log").then((r) => r.text().then((t) => ({ ok: r.ok, type: r.headers.get("content-type"), file: r.headers.get("content-disposition"), start: t.slice(0, 19) })))`);
   check(log.ok && log.type.startsWith("text/plain") && /attachment/.test(log.file) && log.start === "Hood Ride error log", "downloaded", log);

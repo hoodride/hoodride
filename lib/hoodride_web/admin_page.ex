@@ -65,6 +65,7 @@ defmodule HoodrideWeb.AdminPage do
       #{body}
       </main>
       <script src="/turnstile.js"></script>
+      <script src="/idiomorph.min.js"></script>
       <script src="/admin.js"></script>
       </body>
       </html>

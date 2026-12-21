@@ -173,6 +173,14 @@ msgstr "Rufaa"
 msgid "Apply to be a driver"
 msgstr "Omba kuwa dereva"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Approval taken back"
+msgstr "Idhini imeondolewa"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Approval taken back."
+msgstr "Idhini imeondolewa."
+
 #: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Approvals"
 msgstr "Idhini"
@@ -248,6 +256,10 @@ msgstr "Marufuku imeondolewa"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Ban lifted."
 msgstr "Marufuku imeondolewa."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Ban {name}"
+msgstr "Piga marufuku: {name}"
 
 #: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Banned"
@@ -610,6 +622,10 @@ msgid "Couldn't use that text — check it and save again."
 msgstr "Maandishi hayo hayakuweza kutumika — yaangalie na uhifadhi tena."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Country of who runs it"
+msgstr "Nchi ya mwendeshaji"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Currency"
 msgstr "Sarafu"
 
@@ -657,6 +673,10 @@ msgstr "Maelezo (si lazima)"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Dismiss"
 msgstr "Puuza"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Dismiss reports: {name}"
+msgstr "Puuza ripoti: {name}"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Dismissed."
@@ -840,6 +860,10 @@ msgstr "Jina tu — shiriki viungo, majina ya mtumiaji na namba kwenye gumzo"
 msgid "Keep ban"
 msgstr "Acha marufuku ibaki"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Keep the ban on {name}"
+msgstr "Acha marufuku ibaki: {name}"
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Kept on this phone until you sign out"
 msgstr "Huhifadhiwa kwenye simu hii hadi utakapoondoka"
@@ -863,6 +887,10 @@ msgstr "Kurasa za kisheria"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Lift ban"
 msgstr "Ondoa marufuku"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Lift the ban on {name}"
+msgstr "Ondoa marufuku: {name}"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Link preview line"
@@ -1048,6 +1076,10 @@ msgstr "Si msimbo wa sarafu — chagua moja kutoka kwenye orodha."
 msgid "Not a name we can use — at most {n} characters, without < > & ` { }, quote marks or backslashes."
 msgstr "Jina hilo haliwezi kutumika — si zaidi ya herufi {n}, bila < > & ` { }, alama za kunukuu au mikwaruzo ya nyuma."
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Not a time zone — pick one from the list."
+msgstr "Si saa za eneo — chagua moja kutoka kwenye orodha."
+
 #: priv/static/app.js
 msgid "Not added"
 msgstr "Haijaongezwa"
@@ -1071,6 +1103,10 @@ msgstr "Dokezo (si lazima)"
 #: priv/static/app.js
 msgid "Note: too long — at most {n}"
 msgstr "Dokezo: refu mno — si zaidi ya {n}"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Nothing was taken back."
+msgstr "Hakuna kilichoondolewa."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Nothing yet."
@@ -1214,6 +1250,10 @@ msgstr "Sasisha kutoka Google"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Reject"
 msgstr "Kataa"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reject {name}"
+msgstr "Kataa: {name}"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Rejected"
@@ -1381,6 +1421,10 @@ msgstr "Abiria wanaona hii ili waweze kukupata"
 msgid "Riders who leave something in your car can call you. It's sent only to the people you ride with, and never shown on your card."
 msgstr "Abiria watakaosahau kitu kwenye gari lako wataweza kukupigia. Hutumwa kwa watu unaosafiri nao pekee, na haionyeshwi kamwe kwenye kadi yako."
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Rides are counted by the day in this time zone."
+msgstr "Safari huhesabiwa kwa siku katika saa za eneo hili."
+
 #: priv/static/index.html
 msgid "Rides from your neighborhood"
 msgstr "Safari kutoka mtaani kwako"
@@ -1501,7 +1545,7 @@ msgstr "Settings › Privacy & Security › Location Services › {app} › Prec
 msgid "Settings › Privacy & Security › Location Services › {app} › While Using the App, and turn on Precise Location"
 msgstr "Settings › Privacy & Security › Location Services › {app} › While Using the App, kisha uwashe Precise Location"
 
-#: lib/hoodride_web/controllers/admin_people_controller.ex
+#: lib/hoodride_web/admin_lists.ex
 msgid "Show more"
 msgstr "Onyesha zaidi"
 
@@ -1570,6 +1614,14 @@ msgstr "Bado tunatafuta ulipo — jaribu tena baada ya muda mfupi, au gusa 📍 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Stop their reports"
 msgstr "Zuia ripoti zake"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Take back approval"
+msgstr "Ondoa idhini"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Take back approval: {name}"
+msgstr "Ondoa idhini: {name}"
 
 #: priv/static/app.js
 msgid "Tap again to end"
@@ -1648,10 +1700,6 @@ msgid "Their appeal"
 msgstr "Rufaa yake"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Their country"
-msgstr "Nchi ya mwendeshaji"
-
-#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "These pages are a template. You're responsible for them — check them with a lawyer where you are."
 msgstr "Kurasa hizi ni kiolezo. Wewe ndiye unayewajibika nazo — mwombe wakili wa nchi yako azikague."
 
@@ -1684,12 +1732,16 @@ msgid "This page doesn't exist."
 msgstr "Ukurasa huu haupo."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Time zone for counts"
+msgstr "Saa za eneo kwa hesabu"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "To add an admin, run hoodride-admin-link on the server."
 msgstr "Ili kuongeza msimamizi, endesha hoodride-admin-link kwenye seva."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Today (UTC)"
-msgstr "Leo (UTC)"
+msgid "Today ({zone})"
+msgstr "Leo ({zone})"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Too dark to read on the app — pick a lighter color."
@@ -1746,6 +1798,10 @@ msgstr "Ondoa kizuizi"
 #: priv/static/app.js
 msgid "Unblock {name}?"
 msgstr "Ungependa kumwondolea {name} kizuizi?"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Undo"
+msgstr "Tendua"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Unsafe driving"

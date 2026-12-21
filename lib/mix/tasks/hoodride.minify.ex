@@ -10,7 +10,8 @@ defmodule Mix.Tasks.Hoodride.Minify do
       mix hoodride.minify --out DIR        # from priv/static
       … --keep DIR                        # the esbuild program, between deploys
 
-  Left alone: the libraries that come minified, and sw.js (the page
+  Left alone: the libraries that come minified (except idiomorph, rebuilt:
+  its `||=` is newer than our target), and sw.js (the page
   controller rewrites its cache name when serving it).
 
   The esbuild program (owner, 2026-10-31): only ever the configured
@@ -23,6 +24,9 @@ defmodule Mix.Tasks.Hoodride.Minify do
   """
   use Mix.Task
 
+  # (idiomorph IS built: npm's file uses `||=` — ES2021 — which Chrome 80,
+  # Firefox 78 and Safari 13.1 can't read; lowered to our target as our own
+  # code is — round B4)
   @skip ~w(maplibre-gl.js phoenix.min.js h3-js.umd.js bowser.js sw.js)
   # minified for older browsers than the rest (see minify/4)
   @for_older_browsers ~w(errors.js loadcheck.js)

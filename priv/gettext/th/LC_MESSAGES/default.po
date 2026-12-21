@@ -173,6 +173,14 @@ msgstr "คำอุทธรณ์"
 msgid "Apply to be a driver"
 msgstr "สมัครเป็นคนขับ"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Approval taken back"
+msgstr "ถอนการอนุมัติแล้ว"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Approval taken back."
+msgstr "ถอนการอนุมัติแล้ว"
+
 #: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Approvals"
 msgstr "การอนุมัติ"
@@ -248,6 +256,10 @@ msgstr "ยกเลิกการแบนแล้ว"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Ban lifted."
 msgstr "ยกเลิกการแบนแล้ว"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Ban {name}"
+msgstr "แบน: {name}"
 
 #: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Banned"
@@ -610,6 +622,10 @@ msgid "Couldn't use that text — check it and save again."
 msgstr "ใช้ข้อความนั้นไม่ได้ — ตรวจสอบแล้วบันทึกอีกครั้ง"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Country of who runs it"
+msgstr "ประเทศของผู้ดำเนินการ"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Currency"
 msgstr "สกุลเงิน"
 
@@ -657,6 +673,10 @@ msgstr "รายละเอียด (ไม่บังคับ)"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Dismiss"
 msgstr "ไม่สนใจ"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Dismiss reports: {name}"
+msgstr "ไม่สนใจรายงาน: {name}"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Dismissed."
@@ -840,6 +860,10 @@ msgstr "ใส่แค่ชื่อ — ส่งลิงก์ ชื่อ
 msgid "Keep ban"
 msgstr "คงการแบนไว้"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Keep the ban on {name}"
+msgstr "คงการแบนไว้: {name}"
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Kept on this phone until you sign out"
 msgstr "เก็บไว้ในโทรศัพท์เครื่องนี้จนกว่าคุณจะออกจากระบบ"
@@ -863,6 +887,10 @@ msgstr "หน้ากฎหมาย"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Lift ban"
 msgstr "ยกเลิกการแบน"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Lift the ban on {name}"
+msgstr "ยกเลิกการแบน: {name}"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Link preview line"
@@ -1048,6 +1076,10 @@ msgstr "ไม่ใช่รหัสสกุลเงิน — เลือ�
 msgid "Not a name we can use — at most {n} characters, without < > & ` { }, quote marks or backslashes."
 msgstr "ใช้ชื่อนี้ไม่ได้ — ไม่เกิน {n} ตัว และไม่มี < > & ` { } เครื่องหมายคำพูด หรือแบ็กสแลช"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Not a time zone — pick one from the list."
+msgstr "ไม่ใช่เขตเวลา — เลือกหนึ่งรายการจากรายการ"
+
 #: priv/static/app.js
 msgid "Not added"
 msgstr "ยังไม่ได้เพิ่ม"
@@ -1071,6 +1103,10 @@ msgstr "บันทึก (ไม่บังคับ)"
 #: priv/static/app.js
 msgid "Note: too long — at most {n}"
 msgstr "บันทึก: ยาวเกินไป — ไม่เกิน {n}"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Nothing was taken back."
+msgstr "ไม่ได้ถอนอะไร"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Nothing yet."
@@ -1214,6 +1250,10 @@ msgstr "รีเฟรชจาก Google"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Reject"
 msgstr "ปฏิเสธ"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reject {name}"
+msgstr "ปฏิเสธ: {name}"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Rejected"
@@ -1380,6 +1420,10 @@ msgstr "ผู้โดยสารจะเห็นข้อมูลนี้
 msgid "Riders who leave something in your car can call you. It's sent only to the people you ride with, and never shown on your card."
 msgstr "ผู้โดยสารที่ลืมของไว้ในรถของคุณจะโทรหาคุณได้ เบอร์จะถูกส่งให้เฉพาะคนที่เดินทางกับคุณ และไม่แสดงบนการ์ดของคุณเลย"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Rides are counted by the day in this time zone."
+msgstr "การเดินทางนับตามวันในเขตเวลานี้"
+
 #: priv/static/index.html
 msgid "Rides from your neighborhood"
 msgstr "เดินทางกับเพื่อนบ้านของคุณ"
@@ -1500,7 +1544,7 @@ msgstr "การตั้งค่า › ความเป็นส่วน�
 msgid "Settings › Privacy & Security › Location Services › {app} › While Using the App, and turn on Precise Location"
 msgstr "การตั้งค่า › ความเป็นส่วนตัวและความปลอดภัย › บริการหาตำแหน่งที่ตั้ง › {app} › ในระหว่างใช้แอป แล้วเปิด ตำแหน่งที่ตั้งจริง"
 
-#: lib/hoodride_web/controllers/admin_people_controller.ex
+#: lib/hoodride_web/admin_lists.ex
 msgid "Show more"
 msgstr "แสดงเพิ่มเติม"
 
@@ -1569,6 +1613,14 @@ msgstr "ยังหาตำแหน่งของคุณอยู่ — �
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Stop their reports"
 msgstr "หยุดการรายงานของคนนี้"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Take back approval"
+msgstr "ถอนการอนุมัติ"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Take back approval: {name}"
+msgstr "ถอนการอนุมัติ: {name}"
 
 #: priv/static/app.js
 msgid "Tap again to end"
@@ -1647,10 +1699,6 @@ msgid "Their appeal"
 msgstr "คำอุทธรณ์ของเขา"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Their country"
-msgstr "ประเทศของผู้ดำเนินการ"
-
-#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "These pages are a template. You're responsible for them — check them with a lawyer where you are."
 msgstr "หน้าเหล่านี้เป็นแม่แบบ คุณต้องรับผิดชอบเนื้อหา — ให้ทนายความในประเทศของคุณตรวจสอบ"
 
@@ -1683,12 +1731,16 @@ msgid "This page doesn't exist."
 msgstr "ไม่มีหน้านี้"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Time zone for counts"
+msgstr "เขตเวลาสำหรับการนับ"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "To add an admin, run hoodride-admin-link on the server."
 msgstr "หากต้องการเพิ่มผู้ดูแลระบบ ให้รัน hoodride-admin-link บนเซิร์ฟเวอร์"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Today (UTC)"
-msgstr "วันนี้ (UTC)"
+msgid "Today ({zone})"
+msgstr "วันนี้ ({zone})"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Too dark to read on the app — pick a lighter color."
@@ -1745,6 +1797,10 @@ msgstr "เลิกบล็อก"
 #: priv/static/app.js
 msgid "Unblock {name}?"
 msgstr "เลิกบล็อก {name} ไหม"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Undo"
+msgstr "เลิกทำ"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Unsafe driving"

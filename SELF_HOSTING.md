@@ -103,7 +103,7 @@ in `deploy/`, tested under systemd on Ubuntu 24.04.
 
 | | |
 |---|---|
-| Update | `cd ~/hoodride && git pull && deploy/deploy.sh` (keeps the last 3 versions). If it stops and says to run `setup.sh` or `sudo_rules.sh` first, run that, then `deploy/deploy.sh` again |
+| Update | `cd ~/hoodride && git pull && deploy/deploy.sh` (keeps the last 3 versions). If it stops and says to run `setup.sh` or `sudo_rules.sh` first, run that, then `deploy/deploy.sh` again. The update that brings this version cleans the database once (SQLite's VACUUM — what was deleted before is wiped from the file): it needs free disk of about 3× the database's size on the disk of `/var/lib/hoodride` (its temporary copy is kept there too). Database changes run as their own step of the update — after the database copy, before the new version starts, with no time limit — so a large database only makes the update take longer. If one fails (short of space, say), the copy is put back and the running version starts again: free some space and run the update again. This version's update also needs `sudo bash deploy/setup.sh` once first — it installs the new helper (hoodride-migrate) and the tunnel's new settings, and restarts the tunnel: the site is unreachable for about 30 s or a little more, so run it at a quiet time; the update stops and says so. Each later update that changes the database needs free disk of about 3× its size (most change nothing, and need none) |
 | Logs | `journalctl -u hoodride` (`-f` to follow, `-p warning` for warnings and errors) |
 | Status / restart | `systemctl status hoodride`, `sudo systemctl restart hoodride` |
 | Tunnel | `journalctl -u cloudflared`, `systemctl status cloudflared` |
@@ -182,7 +182,9 @@ inbox you already have.
 
 ## The admin panel
 
-`https://YOUR-DOMAIN/admin`. **Home:** today's numbers, the server's
+`https://YOUR-DOMAIN/admin`. **Home:** today's numbers (rides are
+counted by the day in the time zone you pick on that card — UTC until
+you do), the server's
 dashboard (Phoenix's LiveDashboard: memory, connections, what the server
 is doing), and the settings above plus approvals and the error log.
 **People:** find anyone by name and ban them, with a reason they see;

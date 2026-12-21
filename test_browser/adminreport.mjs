@@ -85,6 +85,9 @@ await journey("adminreport: a rider reports a driver from his card (and blocks h
   await ann.goto(`${BASE}/admin/reports`);
   const t = await text(ann);
   check(t.includes("BT-RepBo") && t.includes("Reported by 1 person") && t.includes("Unsafe driving") && t.includes("Ran a red light") && t.includes("BT-RepCy"), "the report, whole", t);
+  // (the confirm folds' tap guards — double-clicks, iPhone double taps, a
+  // press just after a fold opens or shuts: journey adminfold, round B7)
+  await ann.eval(`(document.querySelector('[id^="dismiss-fold-"]').open = true, true)`);
   await submitAndWait(ann, `document.querySelector('form[action="/admin/reports/dismiss"] button').click()`, "dismissed");
   check((await text(ann)).includes("No reports waiting."), "none left", await text(ann));
   // (round 6/7) the last one dismissed: the list empty on the new page —

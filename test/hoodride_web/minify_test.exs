@@ -24,7 +24,12 @@ defmodule HoodrideWeb.MinifyTest do
        %{out: out, status: status} do
     assert status == 0
     assert "app.js" in Minify.files()
-    for f <- ~w(maplibre-gl.js phoenix.min.js h3-js.umd.js sw.js), do: refute(f in Minify.files())
+
+    for f <- ~w(maplibre-gl.js phoenix.min.js h3-js.umd.js sw.js),
+        do: refute(f in Minify.files())
+
+    # (round B4) idiomorph built too — lowered to our target
+    assert "idiomorph.min.js" in Minify.files()
     # the languages' catalogs: generated, compact — never minified (it would
     # turn their letters into \u escapes)
     for f <- ~w(i18n-es.js i18n-ja.js i18n-en-XA.js), do: refute(f in Minify.files())
@@ -233,5 +238,72 @@ defmodule HoodrideWeb.MinifyTest do
     bad = Path.join(dir, "bad.js")
     File.write!(bad, "var big = 1n;\n")
     assert Minify.minify([bad], Path.join(dir, "out")) != 0
+  end
+
+  # (round B4) what's shipped reads on our oldest browsers (Chrome 80,
+  # Firefox 78, Safari 13.1 — config :esbuild's target): no ES2021 logical
+  # assignment (`||=` `&&=` `??=`) in anything served — built files and the
+  # libraries left as they are. Vendored idiomorph had one: the panel's
+  # morphing never loaded there
+  test "every script served reads on our oldest browsers: no ||= &&= ??=", %{out: out} do
+    built = for f <- Minify.files(), do: {f, File.read!(Path.join(out, f))}
+
+    left =
+      for f <- HoodrideWeb.static_paths(),
+          String.ends_with?(f, ".js"),
+          f not in Minify.files(),
+          File.exists?(Path.join(@static, f)),
+          do: {f, File.read!(Path.join(@static, f))}
+
+    bad = for {f, js} <- built ++ left, js =~ ~r/(\|\||&&|\?\?)=/, do: f
+    assert bad == []
+  end
+
+  # (round B5 — es-check's idea: read each script at the target, not grep
+  # for one feature) the libraries served as they are — and sw.js, served
+  # by the page controller — need nothing lowered for our oldest browsers:
+  # esbuild, given our target, writes them exactly as it does for the
+  # newest. (Except regex \p{…}: esbuild rewrites it for every browser
+  # target — the set of Unicode names keeps growing — though our oldest
+  # read it: Chrome 64, Firefox 78, Safari 11.1)
+  test "every library served as it is: nothing newer than our oldest browsers" do
+    bin = Esbuild.bin_path()
+
+    target =
+      Application.get_env(:esbuild, :minify)[:args]
+      |> Enum.filter(&String.starts_with?(&1, ["--target=", "--supported:", "--log-override:"]))
+
+    # (round B6: our target really given — else esbuild's default, the
+    # newest, and every file compares equal; BigInt made an error, as at
+    # deploy — esbuild only warns of it)
+    assert Enum.any?(target, &String.starts_with?(&1, "--target="))
+    assert "--log-override:bigint=error" in target
+
+    left =
+      for f <- HoodrideWeb.static_paths() ++ ["sw.js"],
+          String.ends_with?(f, ".js"),
+          f not in Minify.files(),
+          File.exists?(Path.join(@static, f)),
+          do: f
+
+    assert "sw.js" in left
+    assert "maplibre-gl.js" in left
+
+    as = fn f, args ->
+      {out, 0} =
+        System.cmd(bin, [Path.join(@static, f), "--log-level=error" | args],
+          stderr_to_stdout: true
+        )
+
+      out
+    end
+
+    newer =
+      for f <- left,
+          as.(f, target ++ ["--supported:regexp-unicode-property-escapes=true"]) !=
+            as.(f, ["--target=esnext"]),
+          do: f
+
+    assert newer == []
   end
 end

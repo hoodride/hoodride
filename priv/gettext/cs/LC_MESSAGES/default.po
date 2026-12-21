@@ -173,6 +173,14 @@ msgstr "Odvolání"
 msgid "Apply to be a driver"
 msgstr "Požádat o roli řidiče"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Approval taken back"
+msgstr "Schválení odvoláno"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Approval taken back."
+msgstr "Schválení odvoláno."
+
 #: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Approvals"
 msgstr "Schvalování"
@@ -248,6 +256,10 @@ msgstr "Pozastavení zrušeno"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Ban lifted."
 msgstr "Pozastavení zrušeno."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Ban {name}"
+msgstr "Pozastavit: {name}"
 
 #: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Banned"
@@ -610,6 +622,10 @@ msgid "Couldn't use that text — check it and save again."
 msgstr "Ten text nejde použít — zkontrolujte ho a uložte znovu."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Country of who runs it"
+msgstr "Země provozovatele"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Currency"
 msgstr "Měna"
 
@@ -657,6 +673,10 @@ msgstr "Podrobnosti (nepovinné)"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Dismiss"
 msgstr "Zamítnout"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Dismiss reports: {name}"
+msgstr "Zamítnout nahlášení: {name}"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Dismissed."
@@ -840,6 +860,10 @@ msgstr "Jen název – odkazy, přezdívky a čísla sdílejte v chatu"
 msgid "Keep ban"
 msgstr "Ponechat pozastavení"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Keep the ban on {name}"
+msgstr "Ponechat pozastavení: {name}"
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Kept on this phone until you sign out"
 msgstr "Uložené v tomto telefonu, dokud se neodhlásíš"
@@ -863,6 +887,10 @@ msgstr "Právní stránky"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Lift ban"
 msgstr "Zrušit pozastavení"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Lift the ban on {name}"
+msgstr "Zrušit pozastavení: {name}"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Link preview line"
@@ -1048,6 +1076,10 @@ msgstr "To není kód měny — vyber jednu ze seznamu."
 msgid "Not a name we can use — at most {n} characters, without < > & ` { }, quote marks or backslashes."
 msgstr "Toto jméno nejde použít — nejvýš {n} znaků, bez < > & ` { }, uvozovek a zpětných lomítek."
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Not a time zone — pick one from the list."
+msgstr "To není časové pásmo — vyber jedno ze seznamu."
+
 #: priv/static/app.js
 msgid "Not added"
 msgstr "Nepřidáno"
@@ -1071,6 +1103,10 @@ msgstr "Poznámka (nepovinné)"
 #: priv/static/app.js
 msgid "Note: too long — at most {n}"
 msgstr "Poznámka: příliš dlouhá — nejvýš {n}"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Nothing was taken back."
+msgstr "Nic nebylo odvoláno."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Nothing yet."
@@ -1214,6 +1250,10 @@ msgstr "Načíst znovu z účtu Google"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Reject"
 msgstr "Zamítnout"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reject {name}"
+msgstr "Zamítnout: {name}"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Rejected"
@@ -1382,6 +1422,10 @@ msgstr "Spolujezdci ho uvidí, aby tě snadno našli"
 msgid "Riders who leave something in your car can call you. It's sent only to the people you ride with, and never shown on your card."
 msgstr "Cestující, kteří v tvém autě něco zapomenou, ti budou moct zavolat. Posílá se jen lidem, se kterými jedeš, a nikdy se neukazuje na tvé kartě."
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Rides are counted by the day in this time zone."
+msgstr "Jízdy se počítají po dnech v tomto časovém pásmu."
+
 #: priv/static/index.html
 msgid "Rides from your neighborhood"
 msgstr "Jízdy od sousedů"
@@ -1502,7 +1546,7 @@ msgstr "Nastavení › Soukromí a zabezpečení › Polohové služby › {app}
 msgid "Settings › Privacy & Security › Location Services › {app} › While Using the App, and turn on Precise Location"
 msgstr "Nastavení › Soukromí a zabezpečení › Polohové služby › {app} › Při používání aplikace, a zapni Přesnou polohu"
 
-#: lib/hoodride_web/controllers/admin_people_controller.ex
+#: lib/hoodride_web/admin_lists.ex
 msgid "Show more"
 msgstr "Zobrazit další"
 
@@ -1571,6 +1615,14 @@ msgstr "Pořád hledáme, kde jsi — zkus to za chvíli znovu, nebo klepni na �
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Stop their reports"
 msgstr "Zastavit jeho nahlášení"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Take back approval"
+msgstr "Odvolat schválení"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Take back approval: {name}"
+msgstr "Odvolat schválení: {name}"
 
 #: priv/static/app.js
 msgid "Tap again to end"
@@ -1649,10 +1701,6 @@ msgid "Their appeal"
 msgstr "Jeho odvolání"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Their country"
-msgstr "Země provozovatele"
-
-#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "These pages are a template. You're responsible for them — check them with a lawyer where you are."
 msgstr "Tyto stránky jsou šablona. Odpovídáte za ně vy — nechte je zkontrolovat právníkem ve své zemi."
 
@@ -1685,12 +1733,16 @@ msgid "This page doesn't exist."
 msgstr "Tato stránka neexistuje."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Time zone for counts"
+msgstr "Časové pásmo pro počty"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "To add an admin, run hoodride-admin-link on the server."
 msgstr "Chcete-li přidat správce, spusťte na serveru hoodride-admin-link."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Today (UTC)"
-msgstr "Dnes (UTC)"
+msgid "Today ({zone})"
+msgstr "Dnes ({zone})"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Too dark to read on the app — pick a lighter color."
@@ -1747,6 +1799,10 @@ msgstr "Odblokovat"
 #: priv/static/app.js
 msgid "Unblock {name}?"
 msgstr "Odblokovat uživatele {name}?"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Undo"
+msgstr "Zpět"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Unsafe driving"

@@ -12,11 +12,14 @@ import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
 const here = dirname(fileURLToPath(import.meta.url));
-const css = readFileSync(join(here, "..", "priv", "static", "styles.css"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+const read = (f) => readFileSync(join(here, "..", "priv", "static", f), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+const css = read("styles.css");
+// (round B5) the admin panel's stylesheet too — its long names wrap the same
+const admin = read("admin.css");
 
 test("every overflow-wrap: anywhere has the break-word fallback before it", () => {
   const missing = [];
-  for (const m of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+  for (const m of (css + "\n" + admin).matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
     const body = m[2];
     const any = body.search(/overflow-wrap:\s*anywhere/);
     if (any === -1) continue;
@@ -29,11 +32,13 @@ test("every overflow-wrap: anywhere has the break-word fallback before it", () =
 // (round SO review) every `anywhere` in the file sits in a rule the check
 // read — a nested rule (CSS nesting) would be skipped, and pass
 test("the check reads every rule with `anywhere` in it", () => {
-  const total = (css.match(/overflow-wrap:\s*anywhere/g) || []).length;
-  let inRules = 0;
-  for (const m of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) inRules += (m[2].match(/overflow-wrap:\s*anywhere/g) || []).length;
-  assert.ok(total >= 5, `only ${total} found`);
-  assert.equal(inRules, total);
+  for (const [name, text, least] of [["styles.css", css, 5], ["admin.css", admin, 3]]) {
+    const total = (text.match(/overflow-wrap:\s*anywhere/g) || []).length;
+    let inRules = 0;
+    for (const m of text.matchAll(/([^{}]+)\{([^{}]*)\}/g)) inRules += (m[2].match(/overflow-wrap:\s*anywhere/g) || []).length;
+    assert.ok(total >= least, `${name}: only ${total} found`);
+    assert.equal(inRules, total, name);
+  }
 });
 
 // (round 45 — the sign-in screen's footer sits at the bottom of a screen at

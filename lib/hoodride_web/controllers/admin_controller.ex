@@ -28,6 +28,9 @@ defmodule HoodrideWeb.AdminController do
   alias Hoodride.{Admin, I18n}
   alias HoodrideWeb.AdminAuth
 
+  import HoodrideWeb.AdminLists,
+    only: [batch_ask: 2, start_of: 3, batch: 1, uncursor: 2, more_link: 4]
+
   import HoodrideWeb.AdminPage,
     only: [
       name_html: 1,
@@ -170,6 +173,21 @@ defmodule HoodrideWeb.AdminController do
 
   def currency(conn, _params), do: redirect(conn, to: "/admin?error=currency")
 
+  # POST /admin/zone — the time zone the counts go by (owner, 2026-12-19):
+  # an IANA name the rules know (Admin.zone?/1), else refused, nothing saved
+  def zone(conn, %{"zone" => zone}) when is_binary(zone) do
+    zone = String.trim(zone)
+
+    if Admin.zone?(zone) do
+      :ok = Admin.save_setting("stats_zone", zone, AdminAuth.admin_identity(conn), "stats_zone")
+      redirect(conn, to: "/admin?saved=zone")
+    else
+      redirect(conn, to: "/admin?error=zone")
+    end
+  end
+
+  def zone(conn, _params), do: redirect(conn, to: "/admin?error=zone")
+
   # GET /admin/stats — the Today card's numbers, for its own refresh
   # (admin.js; owner, 2026-12-12: every Limits.admin_stats_refresh_ms while
   # the tab is seen) — counts only, nobody named
@@ -287,7 +305,7 @@ defmodule HoodrideWeb.AdminController do
 
     """
     #{failed}<div class="admin-grid">
-    #{today_card(lang)}
+    #{today_card(lang, params)}
     <section class="admin-card">
       <h2>#{e(I18n.t(lang, "Server dashboard"))}</h2>
       <p>#{e(I18n.t(lang, "Memory, connections and what the server is doing, live."))}</p>
@@ -463,7 +481,7 @@ defmodule HoodrideWeb.AdminController do
         #{csrf()}
         <label>#{e(I18n.t(lang, "Who runs it (a person or a company)"))}<input name="operator" class="admin-input" value="#{e(Hoodride.Admin.setting("operator") || "")}" placeholder="#{e(Legal.operator())}" maxlength="#{Hoodride.Limits.operator_chars()}"></label>
         <label>#{e(I18n.t(lang, "Contact email"))}<input type="email" name="email" class="admin-input" value="#{e(Hoodride.Admin.setting("operator_email") || "")}" placeholder="#{e(Legal.email())}" maxlength="#{Hoodride.Limits.email_chars()}"></label>
-        <label>#{e(I18n.t(lang, "Their country"))}<select name="country" class="admin-input">#{options.(Legal.country())}</select></label>
+        <label>#{e(I18n.t(lang, "Country of who runs it"))}<select name="country" class="admin-input">#{options.(Legal.country())}</select></label>
         <label>#{e(I18n.t(lang, "Where the servers are"))}<select name="server_country" class="admin-input">#{options.(Legal.server_country())}</select></label>
         <label>#{e(I18n.t(lang, "Your own Privacy Policy page (optional)"))}<input type="url" name="privacy_url" class="admin-input" value="#{url_value.(Legal.own_page("privacy"))}" maxlength="#{Hoodride.Limits.legal_url_chars()}" placeholder="https://"></label>
         <label>#{e(I18n.t(lang, "Your own Terms of Use page (optional)"))}<input type="url" name="terms_url" class="admin-input" value="#{url_value.(Legal.own_page("terms"))}" maxlength="#{Hoodride.Limits.legal_url_chars()}" placeholder="https://"></label>
@@ -523,8 +541,16 @@ defmodule HoodrideWeb.AdminController do
 
   # "Today" (Hoodride.Stats): counts only, nobody named — first, the most
   # looked at (PatternFly: the most important card first)
-  defp today_card(lang) do
+  defp today_card(lang, params) do
     s = Hoodride.Stats.summary()
+    zone = Admin.stats_zone()
+
+    note =
+      case params do
+        %{"saved" => "zone"} -> ok(I18n.t(lang, "Saved."))
+        %{"error" => "zone"} -> failed(I18n.t(lang, "Not a time zone — pick one from the list."))
+        _ -> ""
+      end
 
     stats =
       for {key, n, label} <- [
@@ -539,30 +565,51 @@ defmodule HoodrideWeb.AdminController do
       end
 
     """
-    <section class="admin-card" id="today-card" data-refresh-ms="#{Hoodride.Limits.admin_stats_refresh_ms()}" data-wait-ms="#{Hoodride.Limits.admin_stats_wait_ms()}" data-spread="#{Hoodride.Limits.admin_stats_spread()}">
-      <h2>#{e(I18n.t(lang, "Today (UTC)"))}</h2>
+    <section class="admin-card" id="today-card" data-title="#{e(I18n.t(lang, "Today ({zone})"))}" data-refresh-ms="#{Hoodride.Limits.admin_stats_refresh_ms()}" data-wait-ms="#{Hoodride.Limits.admin_stats_wait_ms()}" data-spread="#{Hoodride.Limits.admin_stats_spread()}">
+      <h2>#{e(String.replace(I18n.t(lang, "Today ({zone})"), "{zone}", "\u2068" <> s.zone <> "\u2069"))}</h2>
       <div class="admin-stats">#{Enum.join(stats)}</div>
       <p class="admin-stats-foot">
         <span class="admin-muted" id="stats-updated" data-template="#{e(I18n.t(lang, "Updated {time}"))}"></span>
         <button type="button" class="admin-link" id="stats-refresh" hidden>#{e(I18n.t(lang, "Refresh"))}</button>
       </p>
+      #{note}
+      <details class="admin-confirm"#{if note == "", do: "", else: " open"}>
+        <summary class="admin-link">#{e(I18n.t(lang, "Time zone for counts"))}</summary>
+        <p class="admin-muted">#{e(I18n.t(lang, "Rides are counted by the day in this time zone."))}</p>
+        <form method="post" action="/admin/zone" class="admin-zone">
+          #{csrf()}
+          <input type="search" id="zone-search" class="admin-input" hidden placeholder="#{e(I18n.t(lang, "Search"))}" aria-label="#{e(I18n.t(lang, "Search"))}" autocomplete="off">
+          <input id="zone-name" name="zone" class="admin-input" value="#{e(zone)}" maxlength="64" required aria-label="#{e(I18n.t(lang, "Time zone for counts"))}" data-lang="#{lang}"#{if Admin.setting("stats_zone"), do: "", else: " data-unset"}>
+          <button type="submit" class="admin-button">#{e(I18n.t(lang, "Save"))}</button>
+        </form>
+      </details>
     </section>
     """
   end
 
   # GET /admin/activity — what admins did (Hoodride.Admin.actions/1),
   # newest first (OWASP: administrative actions are logged)
-  def activity(conn, _params) do
+  def activity(conn, params) do
     lang = HoodrideWeb.Lang.pick(conn)
-    send_admin(conn, lang, "/admin/activity", activity_page(lang))
+    send_admin(conn, lang, "/admin/activity", activity_page(lang, batch_ask(conn, params)))
+  catch
+    {:restart, to} -> redirect(conn, to: to)
   end
 
-  defp activity_page(lang) do
-    actions = Admin.actions()
+  # (owner, 2026-12-19: a batch at a time, newest first — the next as the
+  # admin nears the bottom, or Show more; every entry of the year reachable)
+  defp activity_page(lang, params) do
+    last = uncursor(params["after"], :at)
+    {actions, next} = Admin.actions_page(last, batch(params))
     names = names_of(Enum.flat_map(actions, &[&1.by, &1.target]))
 
     rows =
       case actions do
+        [] when last != nil ->
+          if params["_batch"],
+            do: ~s(<ul class="admin-activity" data-paged></ul>),
+            else: throw({:restart, start_of("/admin/activity", %{}, params)})
+
         [] ->
           ~s(<p class="admin-muted">#{e(I18n.t(lang, "Nothing yet."))}</p>)
 
@@ -582,7 +629,8 @@ defmodule HoodrideWeb.AdminController do
               """
             end)
 
-          ~s(<ul class="admin-activity">#{items}</ul>)
+          ~s(<ul class="admin-activity" data-paged>#{items}</ul>) <>
+            more_link(lang, "/admin/activity", %{}, next)
       end
 
     """
@@ -604,6 +652,7 @@ defmodule HoodrideWeb.AdminController do
 
   defp note_label(lang, "setting", "legal"), do: I18n.t(lang, "Legal pages")
   defp note_label(lang, "setting", "currency"), do: I18n.t(lang, "Currency")
+  defp note_label(lang, "setting", "stats_zone"), do: I18n.t(lang, "Time zone for counts")
   defp note_label(lang, "setting", "links"), do: I18n.t(lang, "Community links")
   defp note_label(lang, "approval_mode", "off"), do: I18n.t(lang, "Off — no approval needed")
   defp note_label(lang, "approval_mode", "drivers"), do: I18n.t(lang, "Drivers only")
@@ -617,6 +666,7 @@ defmodule HoodrideWeb.AdminController do
   defp action_label(lang, "appeal_lifted"), do: I18n.t(lang, "Appeal: ban lifted")
   defp action_label(lang, "appeal_kept"), do: I18n.t(lang, "Appeal: ban kept")
   defp action_label(lang, "approve"), do: I18n.t(lang, "Approved")
+  defp action_label(lang, "take_back"), do: I18n.t(lang, "Approval taken back")
   defp action_label(lang, "reject"), do: I18n.t(lang, "Rejected")
   defp action_label(lang, "approval_mode"), do: I18n.t(lang, "Approvals set")
   defp action_label(lang, "dismiss_reports"), do: I18n.t(lang, "Reports dismissed")

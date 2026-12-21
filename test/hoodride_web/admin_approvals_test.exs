@@ -141,7 +141,7 @@ defmodule HoodrideWeb.AdminApprovalsTest do
       |> admin_conn()
       |> page_then_post("/admin/approvals", "/admin/approvals/approve", %{"user_id" => "#{bo.id}"})
 
-    assert redirected_to(conn) == "/admin/approvals?done=approved"
+    assert redirected_to(conn) == "/admin/approvals?done=approved&who=#{bo.id}"
     assert Approvals.status(Accounts.get_user(bo.id)) == {:approved, nil}
   end
 

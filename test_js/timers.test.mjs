@@ -85,6 +85,7 @@ const TIMERS = [
   ["admin.js", "var timer = setTimeout(function () {", "stop.abort();", "local", "gives up waiting (no retry)"],
   // the Today card's own refresh: every 60 s ±20%, only while seen (round 37)
   ["admin.js", "timer = setTimeout(function () {", "ask().then(schedule);", "jittered", "Math.random"],
+  ["admin.js", "timer = setTimeout(function () {", "ask().then(function () {", "jittered", "Math.random"],
   // the Today card's ask given up after Limits.admin_stats_wait_ms (round 37)
   ["admin.js", "var giveUp = setTimeout(function () {", "stop.abort();", "local", "gives up waiting (no retry)"],
   // (owner, 2026-12-15: saves in place) a part's error said without
@@ -95,6 +96,8 @@ const TIMERS = [
   ["admin.js", "var limit = setTimeout(function () {", "late = true;", "local", "gives up waiting (no retry)"],
   ["admin.js", "var limit = setTimeout(function () {", "if (stop) stop.abort();", "local", "a list's next batch: gives up waiting (a tap asks again)"],
   ["admin.js", "setTimeout(function () {", "clicked = false;", "local", "a click's mark, for the submit it makes (the same task)"],
+  ["admin.js", "timer = setTimeout(run, slowLatin ? wait * 3 : wait);", "", "own", "People's search: the admin's own typing, once they pause"],
+  ["admin.js", "var tooLong = setTimeout(function () {", "stop.abort();", "local", "People's search: gives up waiting (the next change asks again)"],
   ["sync.js", "settleTimer = deps.setTimeout(flush, SETTLE_MS);", "", "own", "the map settling after the person's own pan or zoom"],
   ["sync.js", "retryTimer = deps.setTimeout(flush, ms);", "", "jittered", "retryIn"],
   ["sync.js", "deps.setTimeout(() => {", "if (joined && !inFlight && !retryPending) flush();", "jittered", "jittered(SAFETY_RESYNC_MS"],

@@ -47,7 +47,7 @@ defmodule HoodrideWeb.AdminPolishTest do
 
   test "the Today card says its day is UTC's and how often it refreshes", %{ann: ann} do
     body = ann |> admin_conn() |> get("/admin") |> html_response(200)
-    assert body =~ "<h2>Today (UTC)</h2>"
+    assert body =~ "<h2>Today (\u2068UTC\u2069)</h2>"
     assert body =~ ~s(data-refresh-ms="#{Hoodride.Limits.admin_stats_refresh_ms()}")
     # (every number the refresh fills, by the key its answer has — one
     # mistyped, that number never refreshed: round 37)
@@ -93,7 +93,8 @@ defmodule HoodrideWeb.AdminPolishTest do
     :ok = Approvals.apply(bo.id)
     body = ann |> admin_conn() |> get("/admin/approvals") |> html_response(200)
     assert body =~ ">Reject</summary>"
-    assert body =~ ">Reject</button>"
+    # (owner, 2026-12-19: the button names whom it's about)
+    assert body =~ ">Reject <bdi>Bo</bdi></button>"
     refute body =~ "Turn down"
 
     :ok = Approvals.reject(bo.id, nil, "google:g-ann")

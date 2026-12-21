@@ -173,6 +173,14 @@ msgstr "Recursos"
 msgid "Apply to be a driver"
 msgstr "Pedir para ser motorista"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Approval taken back"
+msgstr "Aprovação retirada"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Approval taken back."
+msgstr "Aprovação retirada."
+
 #: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Approvals"
 msgstr "Aprovações"
@@ -248,6 +256,10 @@ msgstr "Suspensão retirada"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Ban lifted."
 msgstr "Suspensão retirada."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Ban {name}"
+msgstr "Suspender: {name}"
 
 #: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Banned"
@@ -610,6 +622,10 @@ msgid "Couldn't use that text — check it and save again."
 msgstr "Não deu para usar esse texto — confira e salve de novo."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Country of who runs it"
+msgstr "O país de quem administra"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Currency"
 msgstr "Moeda"
 
@@ -657,6 +673,10 @@ msgstr "Detalhes (opcional)"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Dismiss"
 msgstr "Descartar"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Dismiss reports: {name}"
+msgstr "Descartar denúncias: {name}"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Dismissed."
@@ -840,6 +860,10 @@ msgstr "Só o nome — compartilhe links, usuários e números no chat"
 msgid "Keep ban"
 msgstr "Manter a suspensão"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Keep the ban on {name}"
+msgstr "Manter a suspensão: {name}"
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Kept on this phone until you sign out"
 msgstr "Ficam salvas neste celular até você sair"
@@ -863,6 +887,10 @@ msgstr "Páginas legais"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Lift ban"
 msgstr "Retirar a suspensão"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Lift the ban on {name}"
+msgstr "Retirar a suspensão: {name}"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Link preview line"
@@ -1048,6 +1076,10 @@ msgstr "Não é um código de moeda — escolha uma da lista."
 msgid "Not a name we can use — at most {n} characters, without < > & ` { }, quote marks or backslashes."
 msgstr "Esse nome não serve — no máximo {n} caracteres, sem < > & ` { }, aspas nem barras invertidas."
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Not a time zone — pick one from the list."
+msgstr "Não é um fuso horário — escolha um da lista."
+
 #: priv/static/app.js
 msgid "Not added"
 msgstr "Não adicionado"
@@ -1071,6 +1103,10 @@ msgstr "Observação (opcional)"
 #: priv/static/app.js
 msgid "Note: too long — at most {n}"
 msgstr "Observação: longa demais — no máximo {n}"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Nothing was taken back."
+msgstr "Nada foi retirado."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Nothing yet."
@@ -1214,6 +1250,10 @@ msgstr "Atualizar pelo Google"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Reject"
 msgstr "Recusar"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reject {name}"
+msgstr "Recusar: {name}"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Rejected"
@@ -1382,6 +1422,10 @@ msgstr "Os passageiros veem isso para encontrar você"
 msgid "Riders who leave something in your car can call you. It's sent only to the people you ride with, and never shown on your card."
 msgstr "Passageiros que esquecerem algo no seu carro poderão te ligar. Ele só é enviado para quem viaja com você, e nunca aparece no seu cartão."
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Rides are counted by the day in this time zone."
+msgstr "As caronas são contadas por dia neste fuso horário."
+
 #: priv/static/index.html
 msgid "Rides from your neighborhood"
 msgstr "Caronas no seu bairro"
@@ -1502,7 +1546,7 @@ msgstr "Ajustes › Privacidade e Segurança › Serviços de Localização › 
 msgid "Settings › Privacy & Security › Location Services › {app} › While Using the App, and turn on Precise Location"
 msgstr "Ajustes › Privacidade e Segurança › Serviços de Localização › {app} › Durante o Uso do App, e ative Localização Precisa"
 
-#: lib/hoodride_web/controllers/admin_people_controller.ex
+#: lib/hoodride_web/admin_lists.ex
 msgid "Show more"
 msgstr "Mostrar mais"
 
@@ -1571,6 +1615,14 @@ msgstr "Ainda procurando onde você está — tente de novo em um instante, ou t
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Stop their reports"
 msgstr "Parar as denúncias dessa pessoa"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Take back approval"
+msgstr "Retirar a aprovação"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Take back approval: {name}"
+msgstr "Retirar a aprovação: {name}"
 
 #: priv/static/app.js
 msgid "Tap again to end"
@@ -1649,10 +1701,6 @@ msgid "Their appeal"
 msgstr "O recurso da pessoa"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Their country"
-msgstr "O país de quem administra"
-
-#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "These pages are a template. You're responsible for them — check them with a lawyer where you are."
 msgstr "Estas páginas são um modelo. Você é responsável por elas — revise com um advogado do seu país."
 
@@ -1685,12 +1733,16 @@ msgid "This page doesn't exist."
 msgstr "Esta página não existe."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Time zone for counts"
+msgstr "Fuso horário das contagens"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "To add an admin, run hoodride-admin-link on the server."
 msgstr "Para adicionar um administrador, rode hoodride-admin-link no servidor."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Today (UTC)"
-msgstr "Hoje (UTC)"
+msgid "Today ({zone})"
+msgstr "Hoje ({zone})"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Too dark to read on the app — pick a lighter color."
@@ -1747,6 +1799,10 @@ msgstr "Desbloquear"
 #: priv/static/app.js
 msgid "Unblock {name}?"
 msgstr "Desbloquear {name}?"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Undo"
+msgstr "Desfazer"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Unsafe driving"

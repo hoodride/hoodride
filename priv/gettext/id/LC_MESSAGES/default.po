@@ -173,6 +173,14 @@ msgstr "Banding"
 msgid "Apply to be a driver"
 msgstr "Daftar jadi pengemudi"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Approval taken back"
+msgstr "Persetujuan ditarik"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Approval taken back."
+msgstr "Persetujuan ditarik."
+
 #: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Approvals"
 msgstr "Persetujuan"
@@ -248,6 +256,10 @@ msgstr "Penangguhan dicabut"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Ban lifted."
 msgstr "Penangguhan dicabut."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Ban {name}"
+msgstr "Tangguhkan: {name}"
 
 #: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Banned"
@@ -610,6 +622,10 @@ msgid "Couldn't use that text — check it and save again."
 msgstr "Teks itu tidak bisa dipakai — periksa lalu simpan lagi."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Country of who runs it"
+msgstr "Negara pengelola"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Currency"
 msgstr "Mata uang"
 
@@ -657,6 +673,10 @@ msgstr "Detail (opsional)"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Dismiss"
 msgstr "Abaikan"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Dismiss reports: {name}"
+msgstr "Abaikan laporan: {name}"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Dismissed."
@@ -840,6 +860,10 @@ msgstr "Namanya saja — bagikan tautan, nama pengguna, dan nomor di chat"
 msgid "Keep ban"
 msgstr "Tetap tangguhkan"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Keep the ban on {name}"
+msgstr "Tetap tangguhkan: {name}"
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Kept on this phone until you sign out"
 msgstr "Disimpan di ponsel ini sampai Anda keluar"
@@ -863,6 +887,10 @@ msgstr "Halaman hukum"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Lift ban"
 msgstr "Cabut penangguhan"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Lift the ban on {name}"
+msgstr "Cabut penangguhan: {name}"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Link preview line"
@@ -1048,6 +1076,10 @@ msgstr "Bukan kode mata uang — pilih salah satu dari daftar."
 msgid "Not a name we can use — at most {n} characters, without < > & ` { }, quote marks or backslashes."
 msgstr "Nama itu tidak bisa dipakai — paling banyak {n} karakter, tanpa < > & ` { }, tanda kutip, atau garis miring terbalik."
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Not a time zone — pick one from the list."
+msgstr "Bukan zona waktu — pilih salah satu dari daftar."
+
 #: priv/static/app.js
 msgid "Not added"
 msgstr "Belum ditambahkan"
@@ -1071,6 +1103,10 @@ msgstr "Catatan (opsional)"
 #: priv/static/app.js
 msgid "Note: too long — at most {n}"
 msgstr "Catatan: terlalu panjang — paling banyak {n}"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Nothing was taken back."
+msgstr "Tidak ada yang ditarik."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Nothing yet."
@@ -1214,6 +1250,10 @@ msgstr "Perbarui dari Google"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Reject"
 msgstr "Tolak"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Reject {name}"
+msgstr "Tolak: {name}"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Rejected"
@@ -1380,6 +1420,10 @@ msgstr "Penumpang melihat ini agar bisa menemukan Anda"
 msgid "Riders who leave something in your car can call you. It's sent only to the people you ride with, and never shown on your card."
 msgstr "Penumpang yang meninggalkan barang di mobil Anda bisa menelepon Anda. Nomor ini hanya dikirim ke orang yang bepergian dengan Anda, dan tidak pernah ditampilkan di kartu Anda."
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Rides are counted by the day in this time zone."
+msgstr "Tumpangan dihitung per hari menurut zona waktu ini."
+
 #: priv/static/index.html
 msgid "Rides from your neighborhood"
 msgstr "Tumpangan dari lingkungan Anda"
@@ -1500,7 +1544,7 @@ msgstr "Pengaturan › Privasi & Keamanan › Layanan Lokasi › {app} › Lokas
 msgid "Settings › Privacy & Security › Location Services › {app} › While Using the App, and turn on Precise Location"
 msgstr "Pengaturan › Privasi & Keamanan › Layanan Lokasi › {app} › Saat Menggunakan App, lalu nyalakan Lokasi Tepat"
 
-#: lib/hoodride_web/controllers/admin_people_controller.ex
+#: lib/hoodride_web/admin_lists.ex
 msgid "Show more"
 msgstr "Tampilkan lainnya"
 
@@ -1569,6 +1613,14 @@ msgstr "Masih mencari lokasi Anda — coba lagi sebentar lagi, atau ketuk 📍 d
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Stop their reports"
 msgstr "Hentikan laporannya"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Take back approval"
+msgstr "Tarik persetujuan"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Take back approval: {name}"
+msgstr "Tarik persetujuan: {name}"
 
 #: priv/static/app.js
 msgid "Tap again to end"
@@ -1647,10 +1699,6 @@ msgid "Their appeal"
 msgstr "Banding mereka"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Their country"
-msgstr "Negara pengelola"
-
-#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "These pages are a template. You're responsible for them — check them with a lawyer where you are."
 msgstr "Halaman ini adalah templat. Anda bertanggung jawab atasnya — minta pengacara di negara Anda untuk memeriksanya."
 
@@ -1683,12 +1731,16 @@ msgid "This page doesn't exist."
 msgstr "Halaman ini tidak ada."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Time zone for counts"
+msgstr "Zona waktu untuk hitungan"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "To add an admin, run hoodride-admin-link on the server."
 msgstr "Untuk menambah admin, jalankan hoodride-admin-link di server."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Today (UTC)"
-msgstr "Hari ini (UTC)"
+msgid "Today ({zone})"
+msgstr "Hari ini ({zone})"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Too dark to read on the app — pick a lighter color."
@@ -1745,6 +1797,10 @@ msgstr "Buka blokir"
 #: priv/static/app.js
 msgid "Unblock {name}?"
 msgstr "Buka blokir {name}?"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Undo"
+msgstr "Urungkan"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Unsafe driving"
