@@ -44,6 +44,20 @@ defmodule Hoodride.ServerHardeningTest do
     assert @setup =~ "TimeoutStartSec=180"
   end
 
+  # (2026-12-22) mix.exs ignores CVE-2026-155471 (plug ≤ 1.20.6: uploads in
+  # a temp dir other local users can read) because the app has its own /tmp
+  # and makes nothing others can read: either gone, the ignore is wrong
+  test "uploads: the app's own /tmp, nothing readable by others (mix.exs's plug ignore)" do
+    assert setting?("PrivateTmp=true")
+    assert setting?("UMask=0007")
+    # (Plug.Upload's temp dir: the first of these set, else /tmp)
+    for file <- Path.wildcard("{deploy,rel,config}/**/*"), File.regular?(file) do
+      refute File.read!(file) =~ ~r/(^|[^A-Z_])(PLUG_TMPDIR|TMPDIR|TMP|TEMP)=/, file
+    end
+
+    assert File.read!("mix.exs") =~ ~s(ignore_advisories: ["CVE-2026-155471"])
+  end
+
   test "never MemoryDenyWriteExecute: the BEAM's JIT writes the code it runs" do
     refute @service =~ ~r/^MemoryDenyWriteExecute=true/m
   end
