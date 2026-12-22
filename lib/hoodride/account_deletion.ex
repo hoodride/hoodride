@@ -139,7 +139,7 @@ defmodule Hoodride.AccountDeletion do
           do: pid
 
     refs = Map.new(pids, &{Process.monitor(&1), &1})
-    HoodrideWeb.Endpoint.broadcast("user_socket:#{user_id}", "disconnect", %{})
+    HoodrideWeb.UserSocket.cut_off(user_id)
     deadline = System.monotonic_time(:millisecond) + wait_ms
     left = await_down(refs, deadline)
 
@@ -267,7 +267,7 @@ defmodule Hoodride.AccountDeletion do
     Geo.forget_presence(user_id)
     SessionStamp.forget(user_id)
 
-    HoodrideWeb.Endpoint.broadcast("user_socket:#{user_id}", "disconnect", %{})
+    HoodrideWeb.UserSocket.cut_off(user_id)
     :ok
   end
 

@@ -429,6 +429,48 @@ defmodule Hoodride.Moderation do
     {page, if(length(rows) > n, do: page |> List.last() |> then(&{&1.at, &1.id}))}
   end
 
+  @doc """
+  The Decided view (next batch, owner OK 2026-12-20 — Mastodon's and
+  Discourse's status filters): appeals decided — kept
+  Limits.appeal_keep_ms, then pruned — newest decision first, `n` after
+  `last` (`{decided_at, id}`) → `{appeals, next}`. Each `%{id, user_id,
+  name, photo, message, at, decision, decided_by, decided_at}`. Read-only.
+  """
+  def decided_appeals_page(last, n) when is_integer(n) and n > 0 do
+    q =
+      from(a in "appeals",
+        join: u in User,
+        on: u.id == a.user_id,
+        where: not is_nil(a.decided_at),
+        order_by: [desc: a.decided_at, desc: a.id],
+        limit: ^(n + 1),
+        select: %{
+          id: a.id,
+          user_id: u.id,
+          name: u.name,
+          photo: u.photo,
+          message: a.message,
+          at: a.at,
+          decision: a.decision,
+          decided_by: a.decided_by,
+          decided_at: a.decided_at
+        }
+      )
+
+    q =
+      case last do
+        {at, id} when is_integer(at) and is_integer(id) ->
+          where(q, [a], a.decided_at < ^at or (a.decided_at == ^at and a.id < ^id))
+
+        _ ->
+          q
+      end
+
+    rows = Repo.all(q)
+    page = Enum.take(rows, n)
+    {page, if(length(rows) > n, do: page |> List.last() |> then(&{&1.decided_at, &1.id}))}
+  end
+
   defp appeals_query do
     from(a in "appeals",
       join: u in User,
@@ -532,7 +574,8 @@ defmodule Hoodride.Moderation do
   shifts a row twice or skips one) → `{rows, {name, id} of the last | nil
   when no more}`. Rows as search/1's.
   """
-  def people_page(text, last, n) when is_binary(text) and is_integer(n) and n > 0 do
+  def people_page(text, last, n, filter \\ nil)
+      when is_binary(text) and is_integer(n) and n > 0 do
     text = String.trim(text)
 
     q =
@@ -550,6 +593,9 @@ defmodule Hoodride.Moderation do
           reason: u.ban_reason,
           # (approvals: approved — or an admin, checked by the page)
           approved: not is_nil(u.approved_at),
+          # (turned down — and why: People's Rejected view, next batch)
+          rejected: not is_nil(u.rejected_at),
+          reject_reason: u.reject_reason,
           provider: u.provider,
           provider_id: u.provider_id
         }
@@ -571,6 +617,15 @@ defmodule Hoodride.Moderation do
           end)
 
         where(q, ^matches)
+      end
+
+    # (next batch, owner OK 2026-12-20: approvals history as People filters
+    # — the decision lives on the account; approving clears a turn-down)
+    q =
+      case filter do
+        :approved -> where(q, [u], not is_nil(u.approved_at))
+        :rejected -> where(q, [u], not is_nil(u.rejected_at))
+        _ -> q
       end
 
     q =

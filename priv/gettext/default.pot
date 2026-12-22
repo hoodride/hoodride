@@ -103,6 +103,11 @@ msgid "Admins can't be banned — remove them as admin first."
 msgstr ""
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgctxt "people filter"
+msgid "All"
+msgstr ""
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Allow reports again"
 msgstr ""
 
@@ -199,6 +204,11 @@ msgid "Approved"
 msgstr ""
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgctxt "people filter"
+msgid "Approved"
+msgstr ""
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Approved."
 msgstr ""
 
@@ -243,10 +253,14 @@ msgid "Ban"
 msgstr ""
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Ban kept"
+msgstr ""
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Ban kept."
 msgstr ""
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Ban lifted"
 msgstr ""
 
@@ -386,6 +400,10 @@ msgstr ""
 msgid "Cancel your ride request first."
 msgstr ""
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Car picture"
+msgstr ""
+
 #: priv/static/app.js
 msgid "Cash"
 msgstr ""
@@ -515,6 +533,10 @@ msgid "Couldn't block — try again"
 msgstr ""
 
 #: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
+msgid "Couldn't check right now — try again in a moment"
+msgstr ""
+
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't check your browser — allow challenges.cloudflare.com, or try another browser"
 msgstr ""
 
@@ -631,6 +653,10 @@ msgctxt "the word typed to delete the account"
 msgid "DELETE"
 msgstr ""
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Decided"
+msgstr ""
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Decline"
 msgstr ""
@@ -676,6 +702,12 @@ msgid "Dismiss reports: {name}"
 msgstr ""
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Dismissed"
+msgid_plural "Dismissed"
+msgstr[0] ""
+msgstr[1] ""
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Dismissed."
 msgstr ""
 
@@ -691,7 +723,7 @@ msgstr ""
 msgid "Draft"
 msgstr ""
 
-#: priv/static/app.js, priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js, priv/static/index.html
 msgid "Drive"
 msgstr ""
 
@@ -997,7 +1029,7 @@ msgstr ""
 msgid "Navigation app"
 msgstr ""
 
-#: priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/index.html
 msgid "Need a ride"
 msgstr ""
 
@@ -1017,12 +1049,16 @@ msgstr ""
 msgid "New messages"
 msgstr ""
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No account"
 msgstr ""
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No appeals waiting."
+msgstr ""
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "No decided appeals."
 msgstr ""
 
 #: priv/static/index.html
@@ -1047,6 +1083,10 @@ msgstr ""
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No reports waiting."
+msgstr ""
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "No resolved reports."
 msgstr ""
 
 #: priv/static/app.js
@@ -1105,7 +1145,7 @@ msgstr ""
 msgid "Nothing was taken back."
 msgstr ""
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Nothing yet."
 msgstr ""
 
@@ -1119,6 +1159,10 @@ msgstr ""
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "One of these isn't right — check it and save again."
+msgstr ""
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Open"
 msgstr ""
 
 #: priv/static/index.html
@@ -1146,6 +1190,10 @@ msgstr ""
 #: priv/static/car.js
 msgctxt "car color"
 msgid "Other"
+msgstr ""
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Over {n} KB: WhatsApp may show no picture."
 msgstr ""
 
 #: priv/static/notfound.html
@@ -1210,6 +1258,10 @@ msgctxt "car color, describing a car"
 msgid "Purple"
 msgstr ""
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Raised-hand picture"
+msgstr ""
+
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Reason"
 msgstr ""
@@ -1252,7 +1304,12 @@ msgstr ""
 msgid "Reject {name}"
 msgstr ""
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Rejected"
+msgstr ""
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgctxt "people filter"
 msgid "Rejected"
 msgstr ""
 
@@ -1376,6 +1433,10 @@ msgstr ""
 
 #: priv/static/index.html
 msgid "Requests"
+msgstr ""
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Resolved"
 msgstr ""
 
 #: priv/static/app.js
@@ -1543,11 +1604,19 @@ msgid "Settings › Privacy & Security › Location Services › {app} › While
 msgstr ""
 
 #: lib/hoodride_web/admin_lists.ex
+msgid "Show"
+msgstr ""
+
+#: lib/hoodride_web/admin_lists.ex
 msgid "Show more"
 msgstr ""
 
 #: priv/static/app.js
 msgid "Show or hide the map's credits"
+msgstr ""
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Shown wherever the app shows its car or raised hand — on buttons and the map."
 msgstr ""
 
 #: lib/hoodride_web/controllers/admin_controller.ex
@@ -1818,6 +1887,10 @@ msgstr ""
 
 #: priv/static/app.js
 msgid "Use here"
+msgstr ""
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Waiting"
 msgstr ""
 
 #: priv/static/app.js
@@ -2335,6 +2408,10 @@ msgstr ""
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "{network}: not a link to that site (https only)."
+msgstr ""
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "{n} KB"
 msgstr ""
 
 #: priv/static/distance.js

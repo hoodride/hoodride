@@ -56,7 +56,7 @@ defmodule HoodrideWeb.AdminListsTest do
     :ok = Reports.report(cy.id, bo.id, "other", nil)
     w = waiting(adm)
     assert w["badges"]["/admin/reports"] == 1
-    assert Map.keys(w["markers"]) |> Enum.sort() == ~w(appeals approvals reports)
+    assert Map.keys(w["markers"]) |> Enum.sort() == ~w(activity appeals approvals reports)
   end
 
   test "a list's marker changes when the list does — and only then", %{adm: adm, bo: bo, cy: cy} do
@@ -84,6 +84,20 @@ defmodule HoodrideWeb.AdminListsTest do
     refute waiting(adm)["markers"]["approvals"] == a0
   end
 
+  # (next batch, owner OK 2026-12-20: Activity's bar too — an entry another
+  # admin's action added; the marker: the newest entry)
+  test "Activity's marker changes when an admin action is logged — and only then", %{
+    adm: adm,
+    bo: bo
+  } do
+    m0 = waiting(adm)["markers"]["activity"]
+    assert waiting(adm)["markers"]["activity"] == m0
+    :ok = Moderation.ban(bo.id, "Spam", "google:al-adm")
+    m1 = waiting(adm)["markers"]["activity"]
+    refute m1 == m0
+    assert waiting(adm)["markers"]["activity"] == m1
+  end
+
   test "each list's page carries its marker — the same the poll gives; Home has no bar", %{
     adm: adm,
     bo: bo,
@@ -95,7 +109,8 @@ defmodule HoodrideWeb.AdminListsTest do
     for {path, list} <- [
           {"/admin/reports", "reports"},
           {"/admin/appeals", "appeals"},
-          {"/admin/approvals", "approvals"}
+          {"/admin/approvals", "approvals"},
+          {"/admin/activity", "activity"}
         ] do
       {^list, marker, html} = page_marker(adm, path)
       assert marker == to_string(w["markers"][list]), path
@@ -140,6 +155,23 @@ defmodule HoodrideWeb.AdminListsTest do
     on_exit(fn -> Application.delete_env(:hoodride, :admin_lists_marker_hook) end)
     {"reports", marker, html} = page_marker(adm, "/admin/reports")
     assert html =~ "sent while drawn" or marker != to_string(waiting(adm)["markers"]["reports"])
+  end
+
+  # (the same for Activity: an entry logged while the page is drawn)
+  test "an admin action logged while Activity is drawn: shown, or the bar comes", %{
+    adm: adm,
+    bo: bo
+  } do
+    Application.put_env(:hoodride, :admin_lists_marker_hook, fn "activity" ->
+      Application.delete_env(:hoodride, :admin_lists_marker_hook)
+      :ok = Moderation.ban(bo.id, "logged while drawn", "google:al-adm")
+    end)
+
+    on_exit(fn -> Application.delete_env(:hoodride, :admin_lists_marker_hook) end)
+    {"activity", marker, html} = page_marker(adm, "/admin/activity")
+
+    assert html =~ "logged while drawn" or
+             marker != to_string(waiting(adm)["markers"]["activity"])
   end
 
   # (the same for Approvals' "off" note: approvals switched on while the

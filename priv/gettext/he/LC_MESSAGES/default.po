@@ -106,6 +106,11 @@ msgid "Admins can't be banned — remove them as admin first."
 msgstr "אי אפשר להשעות מנהל — קודם צריך להסיר אותו מהמנהלים."
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgctxt "people filter"
+msgid "All"
+msgstr "כולם"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Allow reports again"
 msgstr "לאפשר דיווחים שוב"
 
@@ -202,6 +207,11 @@ msgid "Approved"
 msgstr "אושר"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgctxt "people filter"
+msgid "Approved"
+msgstr "מאושרים"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Approved."
 msgstr "אושר."
 
@@ -246,10 +256,14 @@ msgid "Ban"
 msgstr "להשעות"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Ban kept"
+msgstr "ההשעיה נשארת"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Ban kept."
 msgstr "ההשעיה נשארת."
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Ban lifted"
 msgstr "ההשעיה בוטלה"
 
@@ -389,6 +403,10 @@ msgstr "קודם צריך לבטל את בקשת הנסיעה"
 msgid "Cancel your ride request first."
 msgstr "קודם צריך לבטל את בקשת הנסיעה."
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Car picture"
+msgstr "תמונת הרכב"
+
 #: priv/static/app.js
 msgid "Cash"
 msgstr "מזומן"
@@ -518,6 +536,10 @@ msgid "Couldn't block — try again"
 msgstr "החסימה נכשלה — כדאי לנסות שוב"
 
 #: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
+msgid "Couldn't check right now — try again in a moment"
+msgstr "לא ניתן היה לבדוק כרגע — כדאי לנסות שוב בעוד רגע"
+
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't check your browser — allow challenges.cloudflare.com, or try another browser"
 msgstr "לא ניתן היה לבדוק את הדפדפן — כדאי לאפשר את challenges.cloudflare.com, או לנסות דפדפן אחר"
 
@@ -634,6 +656,10 @@ msgctxt "the word typed to delete the account"
 msgid "DELETE"
 msgstr "מחיקה"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Decided"
+msgstr "הוכרעו"
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Decline"
 msgstr "דחייה"
@@ -679,6 +705,13 @@ msgid "Dismiss reports: {name}"
 msgstr "סימון הדיווחים כמטופלים: {name}"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Dismissed"
+msgid_plural "Dismissed"
+msgstr[0] "סומן כמטופל"
+msgstr[1] "סומן כמטופל"
+msgstr[2] "סומן כמטופל"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Dismissed."
 msgstr "סומן כמטופל."
 
@@ -694,7 +727,7 @@ msgstr "הורדה"
 msgid "Draft"
 msgstr "טיוטה"
 
-#: priv/static/app.js, priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js, priv/static/index.html
 msgid "Drive"
 msgstr "נהיגה"
 
@@ -1000,7 +1033,7 @@ msgstr "ניווט"
 msgid "Navigation app"
 msgstr "אפליקציית ניווט"
 
-#: priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/index.html
 msgid "Need a ride"
 msgstr "דרושה נסיעה"
 
@@ -1020,13 +1053,17 @@ msgstr "אף פעם לא מוצג בכרטיס שלך. נשמר בטלפון ה�
 msgid "New messages"
 msgstr "הודעות חדשות"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No account"
 msgstr "אין חשבון"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No appeals waiting."
 msgstr "אין ערעורים ממתינים."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "No decided appeals."
+msgstr "אין ערעורים שהוכרעו."
 
 #: priv/static/index.html
 msgid "No languages found"
@@ -1051,6 +1088,10 @@ msgstr "עדיין אין מקומות"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No reports waiting."
 msgstr "אין דיווחים ממתינים."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "No resolved reports."
+msgstr "אין דיווחים שטופלו."
 
 #: priv/static/app.js
 msgid "No ride requests waiting"
@@ -1108,7 +1149,7 @@ msgstr "הערה: ארוכה מדי — עד {n}"
 msgid "Nothing was taken back."
 msgstr "שום דבר לא בוטל."
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Nothing yet."
 msgstr "עוד אין כלום."
 
@@ -1123,6 +1164,10 @@ msgstr "שם או תמונה פוגעניים"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "One of these isn't right — check it and save again."
 msgstr "משהו כאן לא נכון — בדוק ושמור שוב."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Open"
+msgstr "פתוחים"
 
 #: priv/static/index.html
 msgid "Open directions in"
@@ -1150,6 +1195,10 @@ msgstr "כתומה"
 msgctxt "car color"
 msgid "Other"
 msgstr "צבע אחר"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Over {n} KB: WhatsApp may show no picture."
+msgstr "מעל {n} ק״ב: ייתכן ש-WhatsApp לא יציג תמונה."
 
 #: priv/static/notfound.html
 msgid "Page not found"
@@ -1213,6 +1262,10 @@ msgctxt "car color, describing a car"
 msgid "Purple"
 msgstr "סגולה"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Raised-hand picture"
+msgstr "תמונת היד המורמת"
+
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Reason"
 msgstr "סיבה"
@@ -1255,9 +1308,14 @@ msgstr "לדחות"
 msgid "Reject {name}"
 msgstr "לדחות: {name}"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Rejected"
 msgstr "נדחה"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgctxt "people filter"
+msgid "Rejected"
+msgstr "נדחו"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Rejected."
@@ -1381,6 +1439,10 @@ msgstr "שולחים בקשה…"
 #: priv/static/index.html
 msgid "Requests"
 msgstr "בקשות"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Resolved"
+msgstr "טופלו"
 
 #: priv/static/app.js
 msgid "Ride ended"
@@ -1547,12 +1609,20 @@ msgid "Settings › Privacy & Security › Location Services › {app} › While
 msgstr "הגדרות › פרטיות ואבטחה › שירותי מיקום › {app} › בעת השימוש ביישום, ומפעילים את מיקום מדויק"
 
 #: lib/hoodride_web/admin_lists.ex
+msgid "Show"
+msgstr "הצגה"
+
+#: lib/hoodride_web/admin_lists.ex
 msgid "Show more"
 msgstr "הצגת עוד"
 
 #: priv/static/app.js
 msgid "Show or hide the map's credits"
 msgstr "הצגה או הסתרה של הקרדיטים של המפה"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Shown wherever the app shows its car or raised hand — on buttons and the map."
+msgstr "מוצגת בכל מקום שבו האפליקציה מציגה את הרכב או את היד המורמת — בכפתורים ובמפה."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Sign in with Google"
@@ -1823,6 +1893,10 @@ msgstr "עודכן {time}"
 #: priv/static/app.js
 msgid "Use here"
 msgstr "שימוש כאן"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Waiting"
+msgstr "ממתינים"
 
 #: priv/static/app.js
 msgid "Waiting for approval"
@@ -2347,6 +2421,10 @@ msgstr "{name} התנתק/ה — כדאי לנסות נהג אחר"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "{network}: not a link to that site (https only)."
 msgstr "{network}: זה לא קישור לאתר הזה (https בלבד)."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "{n} KB"
+msgstr "{n} ק״ב"
 
 #: priv/static/distance.js
 msgid "{n} h ago"

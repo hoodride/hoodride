@@ -49,6 +49,7 @@ defmodule HoodrideWeb.PageController do
       |> localize_links(lang)
       |> in_language(lang)
       |> with_load_fail(lang)
+      |> with_app_icons()
       |> with_brand(lang)
       |> resuming(signed_in?(conn))
 
@@ -689,12 +690,43 @@ defmodule HoodrideWeb.PageController do
     end
   end
 
+  # The car's or raised hand's picture (kind: "car" | "hand"): the admin's,
+  # else the app's own — the admin's Look card shows it as the app does
+  def app_icon_image(kind) do
+    Hoodride.BrandFiles.app_icon(kind) ||
+      "/" <> versioned(if kind == "car", do: "car.png", else: "hand.svg")
+  end
+
   # an icon's address with its version (as the page's own: StaticVersions)
   defp versioned(file) do
     case StaticVersions.of(file) do
       nil -> file
       v -> file <> "?vsn=" <> v
     end
+  end
+
+  # The admin's own car and raised hand (Hoodride.BrandFiles.app_icon/1 —
+  # next batch, owner OK 2026-12-20), at each request as the currency:
+  # wherever the page shows the app's car or ✋ (its own pictures, stamped
+  # with their versions), and in a meta each for app.js (the pictures it
+  # draws). Before with_brand: the logo's mark is still a mark — the logo
+  # stays the app's own car (a logo may hold words; never the car).
+  defp with_app_icons(html) do
+    Enum.reduce([{"car", "car.png"}, {"hand", "hand.svg"}], html, fn {kind, own}, html ->
+      case Hoodride.BrandFiles.app_icon(kind) do
+        nil ->
+          html
+
+        src ->
+          html
+          |> String.replace(~s(src="#{versioned(own)}"), ~s(src="#{src}"))
+          |> String.replace(
+            "</head>",
+            ~s(  <meta name="hoodride-icon-#{kind}" content="#{src}">\n</head>),
+            global: false
+          )
+      end
+    end)
   end
 
   # The app's name (Hoodride.Brand — the admin's, admin batch 2) and this

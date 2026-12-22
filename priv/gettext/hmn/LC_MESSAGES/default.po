@@ -106,6 +106,11 @@ msgid "Admins can't be banned — remove them as admin first."
 msgstr "Txwv tsis tau ib tug tswj — tshem nws tawm ntawm cov tswj ua ntej."
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgctxt "people filter"
+msgid "All"
+msgstr "Txhua tus"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Allow reports again"
 msgstr "Cia lawv ceeb toom dua"
 
@@ -202,6 +207,11 @@ msgid "Approved"
 msgstr "Pom zoo lawm"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgctxt "people filter"
+msgid "Approved"
+msgstr "Cov tau pom zoo"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Approved."
 msgstr "Pom zoo lawm."
 
@@ -246,10 +256,14 @@ msgid "Ban"
 msgstr "Txwv"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Ban kept"
+msgstr "Tseem txwv"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Ban kept."
 msgstr "Tseem txwv."
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Ban lifted"
 msgstr "Tshem kev txwv lawm"
 
@@ -389,6 +403,10 @@ msgstr "Tso tseg koj kev thov caij tsheb ua ntej"
 msgid "Cancel your ride request first."
 msgstr "Tso tseg koj kev thov caij tsheb ua ntej."
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Car picture"
+msgstr "Daim duab tsheb"
+
 #: priv/static/app.js
 msgid "Cash"
 msgstr "Nyiaj ntsuab"
@@ -518,6 +536,10 @@ msgid "Couldn't block — try again"
 msgstr "Thaiv tsis tau — sim dua"
 
 #: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
+msgid "Couldn't check right now — try again in a moment"
+msgstr "Kuaj tsis tau tam sim no — tos me ntsis ces sim dua"
+
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't check your browser — allow challenges.cloudflare.com, or try another browser"
 msgstr "Kuaj tsis tau koj lub browser — tso cai rau challenges.cloudflare.com, lossis sim lwm lub browser"
 
@@ -634,6 +656,10 @@ msgctxt "the word typed to delete the account"
 msgid "DELETE"
 msgstr "RHO TAWM"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Decided"
+msgstr "Txiav txim lawm"
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Decline"
 msgstr "Tsis txais"
@@ -679,6 +705,11 @@ msgid "Dismiss reports: {name}"
 msgstr "Tso tseg kev ceeb toom: {name}"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Dismissed"
+msgid_plural "Dismissed"
+msgstr[0] "Tso tseg lawm"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Dismissed."
 msgstr "Tso tseg lawm."
 
@@ -694,7 +725,7 @@ msgstr "Rub los"
 msgid "Draft"
 msgstr "Tsab ntawv sau tseg"
 
-#: priv/static/app.js, priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js, priv/static/index.html
 msgid "Drive"
 msgstr "Tsav tsheb"
 
@@ -1000,7 +1031,7 @@ msgstr "Qhia kev"
 msgid "Navigation app"
 msgstr "App qhia kev"
 
-#: priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/index.html
 msgid "Need a ride"
 msgstr "Xav caij tsheb"
 
@@ -1020,13 +1051,17 @@ msgstr "Yeej tsis pom rau ntawm koj daim npav. Khaws rau hauv lub xov tooj no mu
 msgid "New messages"
 msgstr "Cov lus tshiab"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No account"
 msgstr "Tsis muaj account"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No appeals waiting."
 msgstr "Tsis muaj daim foob rov qab tos."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "No decided appeals."
+msgstr "Tsis muaj kev foob rov qab twg txiav txim lawm."
 
 #: priv/static/index.html
 msgid "No languages found"
@@ -1051,6 +1086,10 @@ msgstr "Tseem tsis tau muaj qhov chaw"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No reports waiting."
 msgstr "Tsis muaj kev ceeb toom tos."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "No resolved reports."
+msgstr "Tsis muaj kev ceeb toom twg daws lawm."
 
 #: priv/static/app.js
 msgid "No ride requests waiting"
@@ -1108,7 +1147,7 @@ msgstr "Lus ceeb toom: ntev dhau — tsis pub dhau {n}"
 msgid "Nothing was taken back."
 msgstr "Tsis tau rho dab tsi."
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Nothing yet."
 msgstr "Tseem tsis tau muaj dab tsi."
 
@@ -1123,6 +1162,10 @@ msgstr "Npe los sis duab tsis haum"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "One of these isn't right — check it and save again."
 msgstr "Ib qho ntawm cov no tsis yog — xyuas thiab khaws dua."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Open"
+msgstr "Qhib"
 
 #: priv/static/index.html
 msgid "Open directions in"
@@ -1150,6 +1193,10 @@ msgstr "xim txiv kab ntxwv"
 msgctxt "car color"
 msgid "Other"
 msgstr "Lwm yam"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Over {n} KB: WhatsApp may show no picture."
+msgstr "Ntau tshaj {n} KB: WhatsApp tej zaum yuav tsis qhia daim duab."
 
 #: priv/static/notfound.html
 msgid "Page not found"
@@ -1213,6 +1260,10 @@ msgctxt "car color, describing a car"
 msgid "Purple"
 msgstr "xim ntshav"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Raised-hand picture"
+msgstr "Daim duab tes tsa"
+
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Reason"
 msgstr "Laj thawj"
@@ -1255,9 +1306,14 @@ msgstr "Tsis pom zoo"
 msgid "Reject {name}"
 msgstr "Tsis pom zoo: {name}"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Rejected"
 msgstr "Tsis pom zoo lawm"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgctxt "people filter"
+msgid "Rejected"
+msgstr "Cov tsis pom zoo"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Rejected."
@@ -1379,6 +1435,10 @@ msgstr "Tab tom thov…"
 #: priv/static/index.html
 msgid "Requests"
 msgstr "Kev thov"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Resolved"
+msgstr "Daws lawm"
 
 #: priv/static/app.js
 msgid "Ride ended"
@@ -1545,12 +1605,20 @@ msgid "Settings › Privacy & Security › Location Services › {app} › While
 msgstr "Settings › Privacy & Security › Location Services › {app} › While Using the App, thiab qhib Precise Location"
 
 #: lib/hoodride_web/admin_lists.ex
+msgid "Show"
+msgstr "Qhia"
+
+#: lib/hoodride_web/admin_lists.ex
 msgid "Show more"
 msgstr "Qhia ntxiv"
 
 #: priv/static/app.js
 msgid "Show or hide the map's credits"
 msgstr "Qhia lossis zais daim ntawv qhia chaw cov npe tshaj tawm"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Shown wherever the app shows its car or raised hand — on buttons and the map."
+msgstr "Pom txhua qhov chaw uas app qhia nws lub tsheb lossis tes tsa — ntawm cov nyees khawm thiab ntawm daim ntawv qhia chaw."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Sign in with Google"
@@ -1821,6 +1889,10 @@ msgstr "Hloov tshiab {time}"
 #: priv/static/app.js
 msgid "Use here"
 msgstr "Siv ntawm no"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Waiting"
+msgstr "Tos"
 
 #: priv/static/app.js
 msgid "Waiting for approval"
@@ -2331,6 +2403,10 @@ msgstr "{name} mus offline lawm — sim lwm tus tsav tsheb"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "{network}: not a link to that site (https only)."
 msgstr "{network}: qhov no tsis yog link mus rau lub site ntawd (https xwb)."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "{n} KB"
+msgstr "{n} KB"
 
 #: priv/static/distance.js
 msgid "{n} h ago"

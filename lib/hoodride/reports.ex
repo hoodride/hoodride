@@ -428,6 +428,113 @@ defmodule Hoodride.Reports do
     {page, next}
   end
 
+  @doc """
+  The Resolved view (next batch, owner OK 2026-12-20 — Mastodon's
+  resolved filter, Discourse's review status filter): decided reports —
+  kept Limits.report_keep_ms, then pruned — newest decision first, a group
+  per person and decision, `n` at a time after `last` (`{decided_at, the
+  group's first report id}`): `{groups, that key of the last | nil}`. Each
+  `%{key, target_id, name, photo, deleted, decision, decided_by, decided_at,
+  reporters, reports: [%{reason, details, at, reporter_name}]}`. Read-only;
+  no chats (what was decided, not the evidence again).
+  """
+  def resolved_page(last, n) when is_integer(n) and n > 0 do
+    # (where to go on from — none: the start; every value a parameter, the
+    # query fixed: OWASP's parameterised queries — Sobelow, round N7)
+    {at, gid} =
+      case last do
+        {at, gid} when is_integer(at) and is_integer(gid) -> {at, gid}
+        _ -> {nil, nil}
+      end
+
+    # (a report about a deleted account with no id kept: its own group —
+    # never two people's merged)
+    %{rows: groups} =
+      Repo.query!(
+        """
+        SELECT coalesce(r.target_id, r.deleted_target_id, -r.id) AS who, r.decided_at,
+               r.decision, r.decided_by, min(r.id) AS gid,
+               count(DISTINCT r.reporter_id) AS reporters
+        FROM reports r
+        WHERE r.decided_at IS NOT NULL
+        GROUP BY who, r.decided_at, r.decision, r.decided_by
+        HAVING ?1 IS NULL OR r.decided_at < ?1 OR (r.decided_at = ?1 AND min(r.id) < ?2)
+        ORDER BY r.decided_at DESC, gid DESC
+        LIMIT ?3
+        """,
+        [at, gid, n + 1]
+      )
+
+    page = Enum.take(groups, n)
+
+    next =
+      if length(groups) > n,
+        do: page |> List.last() |> then(fn [_, at, _, _, g, _] -> {at, g} end)
+
+    keys = MapSet.new(page, fn [who, at, d, by | _] -> {who, at, d, by} end)
+    ats = page |> Enum.map(&Enum.at(&1, 1)) |> Enum.uniq()
+
+    rows =
+      if ats == [],
+        do: [],
+        else:
+          Repo.all(
+            from(r in "reports",
+              left_join: t in User,
+              on: t.id == r.target_id,
+              left_join: by in User,
+              on: by.id == r.reporter_id,
+              where: r.decided_at in ^ats,
+              order_by: [asc: r.at, asc: r.id],
+              select: %{
+                who:
+                  fragment(
+                    "coalesce(?, ?, -?)",
+                    r.target_id,
+                    r.deleted_target_id,
+                    r.id
+                  ),
+                decided_at: r.decided_at,
+                decision: r.decision,
+                decided_by: r.decided_by,
+                target_id: r.target_id,
+                name: t.name,
+                photo: t.photo,
+                reason: r.reason,
+                details: r.details,
+                at: r.at,
+                reporter_name: by.name
+              }
+            )
+          )
+
+    by_key =
+      rows
+      |> Enum.filter(&MapSet.member?(keys, {&1.who, &1.decided_at, &1.decision, &1.decided_by}))
+      |> Enum.group_by(&{&1.who, &1.decided_at, &1.decision, &1.decided_by})
+
+    list =
+      Enum.map(page, fn [who, at, d, by, gid, reporters] ->
+        reports = Map.get(by_key, {who, at, d, by}, [])
+        first = List.first(reports) || %{}
+
+        %{
+          key: {at, gid},
+          target_id: first[:target_id],
+          name: first[:name],
+          photo: first[:photo],
+          deleted: is_nil(first[:target_id]),
+          decision: d,
+          decided_by: by,
+          decided_at: at,
+          reporters: reporters,
+          reports: Enum.map(reports, &Map.take(&1, [:reason, :details, :at, :reporter_name]))
+        }
+      end)
+
+    {list, next}
+  end
+
   # the list's order: the most people first, then the longest waiting (its
   # first report), then that report's id — each person's own key
   defp page_key(t), do: {-t.reporters, hd(t.reports).at, hd(t.reports).id}
@@ -808,6 +915,17 @@ defmodule Hoodride.Reports do
   def decide(target, decision, by, upto \\ nil) do
     q = about_target(target) |> where([r], is_nil(r.decided_at))
     q = if is_integer(upto), do: where(q, [r], r.id <= ^upto), else: q
+
+    # (review round N1) about a live account — a report held by the code of
+    # an account of theirs that's gone included: decided on THIS account,
+    # its id recorded on each (the code goes below), so Resolved shows the
+    # one person the admin decided on, never a stranger beside them
+    live? = Repo.exists?(from(u in User, where: u.id == ^target))
+
+    q =
+      if live?,
+        do: update(q, [r], set: [target_id: fragment("coalesce(?, ?)", r.target_id, ^target)]),
+        else: q
 
     {n, _} =
       q

@@ -244,6 +244,7 @@ defmodule HoodrideWeb.AdminController do
     <div id="turnstile-box" class="admin-turnstile"></div>
     <p id="admin-blocked" class="admin-note" role="alert" hidden>#{e(I18n.t(lang, "Couldn't check your browser — allow challenges.cloudflare.com, or try another browser"))}</p>
     <p id="admin-failed" class="admin-note" role="alert" hidden>#{e(I18n.t(lang, "Sign-in didn't work — try again."))}</p>
+    <p id="admin-unavailable" class="admin-note" role="alert" hidden>#{e(I18n.t(lang, "Couldn't check right now — try again in a moment"))}</p>
     """
   end
 
@@ -413,12 +414,15 @@ defmodule HoodrideWeb.AdminController do
         <p class="admin-note" id="logo-error" role="alert" hidden data-picture="#{e(I18n.t(lang, "Couldn't use that picture — try another."))}" data-save="#{e(I18n.t(lang, "Couldn't save that — try again"))}" data-reach="#{e(Hoodride.Brand.fill(I18n.t(lang, "Couldn't reach {brand} — try again"), lang))}">#{e(I18n.t(lang, "Couldn't use that picture — try another."))}</p>
       </div>
       #{reset.("logo")}
-      <div class="admin-form" id="preview-box" data-w="#{Hoodride.Limits.preview_width()}" data-h="#{Hoodride.Limits.preview_height()}" data-quality="#{Hoodride.Limits.preview_jpeg_quality()}">
+      <div class="admin-form" id="preview-box" data-w="#{Hoodride.Limits.preview_width()}" data-h="#{Hoodride.Limits.preview_height()}" data-quality="#{Hoodride.Limits.preview_jpeg_quality()}" data-target="#{Hoodride.Limits.preview_target_bytes()}" data-min-quality="#{Hoodride.Limits.preview_min_quality()}" data-step="#{Hoodride.Limits.preview_quality_step()}">
         <img id="preview-current" src="#{e(preview)}" alt="" class="admin-preview-current" width="#{Hoodride.Limits.preview_width()}" height="#{Hoodride.Limits.preview_height()}">
+        #{preview_size(lang)}
         <label>#{fill(I18n.t(lang, "Link preview picture (cut to {w} × {h})"), w: Integer.to_string(Hoodride.Limits.preview_width()), h: Integer.to_string(Hoodride.Limits.preview_height()))}<input type="file" id="preview-file" accept="image/png,image/jpeg,image/webp"></label>
         <p class="admin-note" id="preview-error" role="alert" hidden data-picture="#{e(I18n.t(lang, "Couldn't use that picture — try another."))}" data-save="#{e(I18n.t(lang, "Couldn't save that — try again"))}" data-reach="#{e(Hoodride.Brand.fill(I18n.t(lang, "Couldn't reach {brand} — try again"), lang))}">#{e(I18n.t(lang, "Couldn't use that picture — try another."))}</p>
       </div>
       #{reset.("preview")}
+      #{app_icon_box(lang, "car", I18n.t(lang, "Car picture"), I18n.t(lang, "Drive"), reset)}
+      #{app_icon_box(lang, "hand", I18n.t(lang, "Raised-hand picture"), I18n.t(lang, "Need a ride"), reset)}
       <form method="post" action="/admin/look/preview-line" class="admin-form">
         #{csrf()}
         <label>#{e(I18n.t(lang, "Link preview line"))}<input name="line" class="admin-input" value="#{e(Hoodride.Brand.preview_line())}" maxlength="#{Hoodride.Limits.preview_chars()}"></label>
@@ -596,12 +600,55 @@ defmodule HoodrideWeb.AdminController do
     {:restart, to} -> redirect(conn, to: to)
   end
 
+  # The admin's preview picture's size (next batch, owner OK 2026-12-20):
+  # in KB (1024 bytes, rounded up); past Limits.preview_target_bytes, said
+  # (WhatsApp reportedly shows no picture past ~300 KB)
+  defp preview_size(lang) do
+    case Hoodride.BrandFiles.preview_bytes() do
+      nil ->
+        ""
+
+      bytes ->
+        kb = fn n -> Integer.to_string(div(n + 1023, 1024)) end
+        target = Hoodride.Limits.preview_target_bytes()
+
+        ~s(<p class="admin-muted" id="preview-size">#{fill(I18n.t(lang, "{n} KB"), n: kb.(bytes))}</p>) <>
+          if bytes > target,
+            do:
+              ~s(<p class="admin-note" id="preview-big">#{fill(I18n.t(lang, "Over {n} KB: WhatsApp may show no picture."), n: kb.(target))}</p>),
+            else: ""
+    end
+  end
+
+  # The admin's own car or raised hand (Hoodride.BrandFiles.app_icon/1 —
+  # next batch, owner OK 2026-12-20): what it looks like in the app — a
+  # button and a map marker — then its picker (admin.js draws it at the
+  # server's size, data-px, its shape kept)
+  defp app_icon_box(lang, kind, label, button, reset) do
+    src = e(HoodrideWeb.PageController.app_icon_image(kind))
+    error = I18n.t(lang, "Couldn't use that picture — try another.")
+
+    """
+    <div class="admin-form admin-icon-box" id="#{kind}-box" data-kind="#{kind}" data-px="#{Hoodride.Limits.brand_icon_px()}">
+      <p class="admin-icon-samples"><span class="admin-icon-sample admin-icon-button">
+        <img src="#{src}" alt="">#{e(button)}</span><span class="admin-icon-sample admin-icon-marker">
+        <img src="#{src}" alt=""></span></p>
+      <label>#{e(label)}<input type="file" id="#{kind}-file" accept="image/png,image/jpeg,image/webp"></label>
+      <p class="admin-muted">#{e(I18n.t(lang, "Shown wherever the app shows its car or raised hand — on buttons and the map."))}</p>
+      <p class="admin-note" id="#{kind}-error" role="alert" hidden data-picture="#{e(error)}" data-save="#{e(I18n.t(lang, "Couldn't save that — try again"))}" data-reach="#{e(Hoodride.Brand.fill(I18n.t(lang, "Couldn't reach {brand} — try again"), lang))}">#{e(error)}</p>
+    </div>
+    #{reset.(kind)}
+    """
+  end
+
   # (owner, 2026-12-19: a batch at a time, newest first — the next as the
   # admin nears the bottom, or Show more; every entry of the year reachable)
   defp activity_page(lang, params) do
+    # (the marker before the list — round 66; AdminLists.marker/1)
+    bar = HoodrideWeb.AdminLists.bar(lang, "activity")
     last = uncursor(params["after"], :at)
     {actions, next} = Admin.actions_page(last, batch(params))
-    names = names_of(Enum.flat_map(actions, &[&1.by, &1.target]))
+    names = HoodrideWeb.AdminLists.names_of(Enum.flat_map(actions, &[&1.by, &1.target]))
 
     rows =
       case actions do
@@ -636,6 +683,7 @@ defmodule HoodrideWeb.AdminController do
     """
     <section class="admin-card admin-wide">
       <h2>#{e(I18n.t(lang, "Activity"))}</h2>
+      #{bar}
       #{rows}
     </section>
     """
@@ -647,8 +695,9 @@ defmodule HoodrideWeb.AdminController do
   defp note_label(lang, "setting", "brand"), do: I18n.t(lang, "Name")
   defp note_label(lang, "setting", "accent"), do: I18n.t(lang, "Color")
 
-  defp note_label(lang, "setting", note) when note in ["logo", "preview_image", "preview_line"],
-    do: I18n.t(lang, "Look")
+  defp note_label(lang, "setting", note)
+       when note in ["logo", "preview_image", "preview_line", "car_icon", "hand_icon"],
+       do: I18n.t(lang, "Look")
 
   defp note_label(lang, "setting", "legal"), do: I18n.t(lang, "Legal pages")
   defp note_label(lang, "setting", "currency"), do: I18n.t(lang, "Currency")
@@ -676,33 +725,6 @@ defmodule HoodrideWeb.AdminController do
   defp action_label(lang, "reports_on"), do: I18n.t(lang, "Reporting turned back on")
   defp action_label(lang, "setting"), do: I18n.t(lang, "Setting changed")
   defp action_label(_lang, other), do: other
-
-  # identities ("google:<sub>") → the accounts' names, in one query each
-  # kind of sign-in
-  defp names_of(identities) do
-    identities
-    |> Enum.filter(&is_binary/1)
-    |> Enum.uniq()
-    |> Enum.flat_map(fn id ->
-      case String.split(id, ":", parts: 2) do
-        [p, sub] -> [{p, sub}]
-        _ -> []
-      end
-    end)
-    |> Enum.group_by(&elem(&1, 0), &elem(&1, 1))
-    |> Enum.flat_map(fn {p, subs} ->
-      import Ecto.Query
-
-      Hoodride.Repo.all(
-        from(u in "users",
-          where: u.provider == ^p and u.provider_id in ^subs,
-          select: {u.provider_id, u.name}
-        )
-      )
-      |> Enum.map(fn {sub, name} -> {p <> ":" <> sub, name} end)
-    end)
-    |> Map.new()
-  end
 
   # Approvals (Hoodride.Approvals): Off / Drivers only / Everyone, the one
   # in force checked; how many accounts it would stop, said before saving

@@ -108,23 +108,28 @@ defmodule Hoodride.ErrorsShTest do
 #{out}")
   end
 
-  # (round AY3 review, 2026-12-07) Cloudflare's check down lets sign-ins
-  # through without it — GOOGLE_SETUP.md says this shows here, and it
-  # didn't. The line as TurnstileTest pins it
-  @tag :tmp_dir
-  test "Cloudflare's sign-in check unavailable: reported", %{tmp_dir: dir} do
-    line = "turnstile: Cloudflare's check unavailable (503) — sign-in let through"
-    path = Path.join(dir, "log.txt")
-    File.write!(path, "12:00:00.000 [warning] #{line}
-")
+  # (round AY3 review, 2026-12-07) Cloudflare's check down — GOOGLE_SETUP.md
+  # says this shows here, and it didn't. (2026-12-20) Down: sign-ins
+  # refused; many failed checks: one warning. The lines as TurnstileTest
+  # pins them
+  for line <- [
+        "turnstile: Cloudflare's check unavailable (503) — sign-ins refused (said once a minute)",
+        "turnstile: 50 checks failed in 10 min — scripts may be trying to sign in (refused; per-address limits apply)"
+      ] do
+    @tag :tmp_dir
+    test "Turnstile: #{String.slice(line, 11, 30)}…: reported", %{tmp_dir: dir} do
+      line = unquote(line)
+      path = Path.join(dir, "log.txt")
+      File.write!(path, "12:00:00.000 [warning] #{line}\n")
 
-    {out, code} =
-      Hoodride.TestHelpers.bash_capture(["deploy/errors.sh"],
-        env: [{"HOODRIDE_LOG_FILE", path}, {"HOODRIDE_HOST", "nobody@invalid.invalid"}]
-      )
+      {out, code} =
+        Hoodride.TestHelpers.bash_capture(["deploy/errors.sh"],
+          env: [{"HOODRIDE_LOG_FILE", path}, {"HOODRIDE_HOST", "nobody@invalid.invalid"}]
+        )
 
-    assert code == 1, out
-    assert out =~ line
+      assert code == 1, out
+      assert out =~ line
+    end
   end
 
   # (owner, 2026-12-06 — round 12) the daily removal of old database copies

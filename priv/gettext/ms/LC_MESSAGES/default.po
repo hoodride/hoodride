@@ -106,6 +106,11 @@ msgid "Admins can't be banned — remove them as admin first."
 msgstr "Pentadbir tidak boleh digantung — buang mereka sebagai pentadbir dahulu."
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgctxt "people filter"
+msgid "All"
+msgstr "Semua"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Allow reports again"
 msgstr "Benarkan melapor semula"
 
@@ -202,6 +207,11 @@ msgid "Approved"
 msgstr "Diluluskan"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgctxt "people filter"
+msgid "Approved"
+msgstr "Diluluskan"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Approved."
 msgstr "Diluluskan."
 
@@ -246,10 +256,14 @@ msgid "Ban"
 msgstr "Gantung"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Ban kept"
+msgstr "Penggantungan kekal"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Ban kept."
 msgstr "Penggantungan kekal."
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Ban lifted"
 msgstr "Penggantungan ditarik balik"
 
@@ -389,6 +403,10 @@ msgstr "Batalkan permintaan tumpangan anda dahulu"
 msgid "Cancel your ride request first."
 msgstr "Batalkan permintaan tumpangan anda dahulu."
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Car picture"
+msgstr "Gambar kereta"
+
 #: priv/static/app.js
 msgid "Cash"
 msgstr "Tunai"
@@ -518,6 +536,10 @@ msgid "Couldn't block — try again"
 msgstr "Tidak dapat menyekat — cuba lagi"
 
 #: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
+msgid "Couldn't check right now — try again in a moment"
+msgstr "Tidak dapat disemak sekarang — cuba lagi sebentar nanti"
+
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't check your browser — allow challenges.cloudflare.com, or try another browser"
 msgstr "Pelayar anda tidak dapat disemak — benarkan challenges.cloudflare.com, atau cuba pelayar lain"
 
@@ -634,6 +656,10 @@ msgctxt "the word typed to delete the account"
 msgid "DELETE"
 msgstr "PADAM"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Decided"
+msgstr "Sudah diputuskan"
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Decline"
 msgstr "Tolak"
@@ -679,6 +705,11 @@ msgid "Dismiss reports: {name}"
 msgstr "Abaikan laporan: {name}"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Dismissed"
+msgid_plural "Dismissed"
+msgstr[0] "Diabaikan"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Dismissed."
 msgstr "Diabaikan."
 
@@ -694,7 +725,7 @@ msgstr "Muat turun"
 msgid "Draft"
 msgstr "Draf"
 
-#: priv/static/app.js, priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js, priv/static/index.html
 msgid "Drive"
 msgstr "Memandu"
 
@@ -1000,7 +1031,7 @@ msgstr "Navigasi"
 msgid "Navigation app"
 msgstr "Apl navigasi"
 
-#: priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/index.html
 msgid "Need a ride"
 msgstr "Perlukan tumpangan"
 
@@ -1020,13 +1051,17 @@ msgstr "Tidak pernah ditunjukkan pada kad anda. Disimpan pada telefon ini sehing
 msgid "New messages"
 msgstr "Mesej baharu"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No account"
 msgstr "Tiada akaun"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No appeals waiting."
 msgstr "Tiada rayuan yang menunggu."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "No decided appeals."
+msgstr "Tiada rayuan yang sudah diputuskan."
 
 #: priv/static/index.html
 msgid "No languages found"
@@ -1051,6 +1086,10 @@ msgstr "Belum ada tempat"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No reports waiting."
 msgstr "Tiada laporan yang menunggu."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "No resolved reports."
+msgstr "Tiada laporan yang sudah diselesaikan."
 
 #: priv/static/app.js
 msgid "No ride requests waiting"
@@ -1108,7 +1147,7 @@ msgstr "Nota: terlalu panjang — paling banyak {n}"
 msgid "Nothing was taken back."
 msgstr "Tiada apa-apa ditarik balik."
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Nothing yet."
 msgstr "Belum ada apa-apa."
 
@@ -1123,6 +1162,10 @@ msgstr "Nama atau foto yang menyinggung"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "One of these isn't right — check it and save again."
 msgstr "Ada yang tidak betul — semak dan simpan semula."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Open"
+msgstr "Terbuka"
 
 #: priv/static/index.html
 msgid "Open directions in"
@@ -1150,6 +1193,10 @@ msgstr "oren"
 msgctxt "car color"
 msgid "Other"
 msgstr "Lain-lain"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Over {n} KB: WhatsApp may show no picture."
+msgstr "Melebihi {n} KB: WhatsApp mungkin tidak menunjukkan gambar."
 
 #: priv/static/notfound.html
 msgid "Page not found"
@@ -1213,6 +1260,10 @@ msgctxt "car color, describing a car"
 msgid "Purple"
 msgstr "ungu"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Raised-hand picture"
+msgstr "Gambar tangan diangkat"
+
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Reason"
 msgstr "Sebab"
@@ -1255,7 +1306,12 @@ msgstr "Tolak"
 msgid "Reject {name}"
 msgstr "Tolak: {name}"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Rejected"
+msgstr "Ditolak"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgctxt "people filter"
 msgid "Rejected"
 msgstr "Ditolak"
 
@@ -1379,6 +1435,10 @@ msgstr "Meminta…"
 #: priv/static/index.html
 msgid "Requests"
 msgstr "Permintaan"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Resolved"
+msgstr "Diselesaikan"
 
 #: priv/static/app.js
 msgid "Ride ended"
@@ -1545,12 +1605,20 @@ msgid "Settings › Privacy & Security › Location Services › {app} › While
 msgstr "Seting › Privasi & Keselamatan › Perkhidmatan Lokasi › {app} › Semasa Menggunakan App, dan hidupkan Lokasi Tepat"
 
 #: lib/hoodride_web/admin_lists.ex
+msgid "Show"
+msgstr "Tunjukkan"
+
+#: lib/hoodride_web/admin_lists.ex
 msgid "Show more"
 msgstr "Tunjukkan lagi"
 
 #: priv/static/app.js
 msgid "Show or hide the map's credits"
 msgstr "Tunjukkan atau sembunyikan kredit peta"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Shown wherever the app shows its car or raised hand — on buttons and the map."
+msgstr "Dipaparkan di mana-mana sahaja aplikasi menunjukkan kereta atau tangan diangkatnya — pada butang dan pada peta."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Sign in with Google"
@@ -1821,6 +1889,10 @@ msgstr "Dikemas kini {time}"
 #: priv/static/app.js
 msgid "Use here"
 msgstr "Guna di sini"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Waiting"
+msgstr "Menunggu"
 
 #: priv/static/app.js
 msgid "Waiting for approval"
@@ -2331,6 +2403,10 @@ msgstr "{name} sudah di luar talian — cuba pemandu lain"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "{network}: not a link to that site (https only)."
 msgstr "{network}: bukan pautan ke laman itu (https sahaja)."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "{n} KB"
+msgstr "{n} KB"
 
 #: priv/static/distance.js
 msgid "{n} h ago"

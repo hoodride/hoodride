@@ -106,6 +106,11 @@ msgid "Admins can't be banned — remove them as admin first."
 msgstr "አስተዳዳሪን መከልከል አይቻልም — መጀመሪያ ከአስተዳዳሪነት ያስወግዷቸው።"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgctxt "people filter"
+msgid "All"
+msgstr "ሁሉም"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Allow reports again"
 msgstr "እንደገና ሪፖርት እንዲያደርጉ ፍቀድ"
 
@@ -202,6 +207,11 @@ msgid "Approved"
 msgstr "ጸድቋል"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgctxt "people filter"
+msgid "Approved"
+msgstr "የጸደቁ"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Approved."
 msgstr "ጸድቋል።"
 
@@ -246,10 +256,14 @@ msgid "Ban"
 msgstr "ከልክል"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Ban kept"
+msgstr "ክልከላው ይቀጥላል"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Ban kept."
 msgstr "ክልከላው ይቀጥላል።"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Ban lifted"
 msgstr "ክልከላው ተነስቷል"
 
@@ -389,6 +403,10 @@ msgstr "መጀመሪያ የጉዞ ጥያቄዎን ይሰርዙ"
 msgid "Cancel your ride request first."
 msgstr "መጀመሪያ የጉዞ ጥያቄዎን ይሰርዙ።"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Car picture"
+msgstr "የመኪና ምስል"
+
 #: priv/static/app.js
 msgid "Cash"
 msgstr "ጥሬ ገንዘብ"
@@ -518,6 +536,10 @@ msgid "Couldn't block — try again"
 msgstr "ማገድ አልተቻለም — እንደገና ይሞክሩ"
 
 #: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
+msgid "Couldn't check right now — try again in a moment"
+msgstr "አሁን ማረጋገጥ አልተቻለም — ትንሽ ቆይተው እንደገና ይሞክሩ"
+
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't check your browser — allow challenges.cloudflare.com, or try another browser"
 msgstr "አሳሽዎን ማረጋገጥ አልተቻለም — challenges.cloudflare.com ን ይፍቀዱ፣ ወይም ሌላ አሳሽ ይሞክሩ"
 
@@ -634,6 +656,10 @@ msgctxt "the word typed to delete the account"
 msgid "DELETE"
 msgstr "ሰርዝ"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Decided"
+msgstr "የተወሰኑ"
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Decline"
 msgstr "ውድቅ ያድርጉ"
@@ -679,6 +705,12 @@ msgid "Dismiss reports: {name}"
 msgstr "ሪፖርቶቹን ተው: {name}"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Dismissed"
+msgid_plural "Dismissed"
+msgstr[0] "ተትቷል"
+msgstr[1] "ተትቷል"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Dismissed."
 msgstr "ተትቷል።"
 
@@ -694,7 +726,7 @@ msgstr "አውርድ"
 msgid "Draft"
 msgstr "ረቂቅ"
 
-#: priv/static/app.js, priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js, priv/static/index.html
 msgid "Drive"
 msgstr "ማሽከርከር"
 
@@ -1000,7 +1032,7 @@ msgstr "አቅጣጫ"
 msgid "Navigation app"
 msgstr "የአቅጣጫ መተግበሪያ"
 
-#: priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/index.html
 msgid "Need a ride"
 msgstr "ጉዞ እፈልጋለሁ"
 
@@ -1020,13 +1052,17 @@ msgstr "በካርድዎ ላይ በጭራሽ አይታይም። እስኪወጡ �
 msgid "New messages"
 msgstr "አዲስ መልእክቶች"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No account"
 msgstr "መለያ የለም"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No appeals waiting."
 msgstr "በመጠባበቅ ላይ ያለ ይግባኝ የለም።"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "No decided appeals."
+msgstr "የተወሰኑ ይግባኞች የሉም።"
 
 #: priv/static/index.html
 msgid "No languages found"
@@ -1051,6 +1087,10 @@ msgstr "እስካሁን ቦታ የለም"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No reports waiting."
 msgstr "በመጠባበቅ ላይ ያለ ሪፖርት የለም።"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "No resolved reports."
+msgstr "የተፈቱ ሪፖርቶች የሉም።"
 
 #: priv/static/app.js
 msgid "No ride requests waiting"
@@ -1108,7 +1148,7 @@ msgstr "ማስታወሻ: በጣም ረጅም ነው — ቢበዛ {n}"
 msgid "Nothing was taken back."
 msgstr "ምንም አልተሰረዘም።"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Nothing yet."
 msgstr "እስካሁን ምንም የለም።"
 
@@ -1123,6 +1163,10 @@ msgstr "አጸያፊ ስም ወይም ፎቶ"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "One of these isn't right — check it and save again."
 msgstr "ከእነዚህ አንዱ ትክክል አይደለም — ይፈትሹና እንደገና ያስቀምጡ።"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Open"
+msgstr "ክፍት"
 
 #: priv/static/index.html
 msgid "Open directions in"
@@ -1150,6 +1194,10 @@ msgstr "ብርቱካናማ"
 msgctxt "car color"
 msgid "Other"
 msgstr "ሌላ"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Over {n} KB: WhatsApp may show no picture."
+msgstr "ከ{n} ኪባ በላይ፦ WhatsApp ምስል ላያሳይ ይችላል።"
 
 #: priv/static/notfound.html
 msgid "Page not found"
@@ -1213,6 +1261,10 @@ msgctxt "car color, describing a car"
 msgid "Purple"
 msgstr "ወይንጠጅ"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Raised-hand picture"
+msgstr "የተነሳ እጅ ምስል"
+
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Reason"
 msgstr "ምክንያት"
@@ -1255,9 +1307,14 @@ msgstr "ውድቅ አድርግ"
 msgid "Reject {name}"
 msgstr "ውድቅ አድርግ: {name}"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Rejected"
 msgstr "ውድቅ ተደርጓል"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgctxt "people filter"
+msgid "Rejected"
+msgstr "ውድቅ የተደረጉ"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Rejected."
@@ -1380,6 +1437,10 @@ msgstr "በመጠየቅ ላይ…"
 #: priv/static/index.html
 msgid "Requests"
 msgstr "ጥያቄዎች"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Resolved"
+msgstr "የተፈቱ"
 
 #: priv/static/app.js
 msgid "Ride ended"
@@ -1546,12 +1607,20 @@ msgid "Settings › Privacy & Security › Location Services › {app} › While
 msgstr "Settings › Privacy & Security › Location Services › {app} › While Using the App፣ እና Precise Location ያብሩ"
 
 #: lib/hoodride_web/admin_lists.ex
+msgid "Show"
+msgstr "አሳይ"
+
+#: lib/hoodride_web/admin_lists.ex
 msgid "Show more"
 msgstr "ተጨማሪ አሳይ"
 
 #: priv/static/app.js
 msgid "Show or hide the map's credits"
 msgstr "የካርታውን ምንጮች ያሳዩ ወይም ይደብቁ"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Shown wherever the app shows its car or raised hand — on buttons and the map."
+msgstr "መተግበሪያው መኪናውን ወይም የተነሳ እጁን በሚያሳይበት ሁሉ ይታያል — በአዝራሮች እና በካርታው ላይ።"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Sign in with Google"
@@ -1822,6 +1891,10 @@ msgstr "የዘመነው {time}"
 #: priv/static/app.js
 msgid "Use here"
 msgstr "እዚህ ይጠቀሙ"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Waiting"
+msgstr "በመጠባበቅ ላይ"
 
 #: priv/static/app.js
 msgid "Waiting for approval"
@@ -2339,6 +2412,10 @@ msgstr "{name} ከመስመር ወጥተዋል — ሌላ ሹፌር ይሞክሩ
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "{network}: not a link to that site (https only)."
 msgstr "{network}፦ ይህ የዚያ ጣቢያ ሊንክ አይደለም (https ብቻ)።"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "{n} KB"
+msgstr "{n} ኪባ"
 
 #: priv/static/distance.js
 msgid "{n} h ago"

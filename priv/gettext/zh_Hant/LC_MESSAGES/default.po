@@ -106,6 +106,11 @@ msgid "Admins can't be banned — remove them as admin first."
 msgstr "不能將管理員停權——請先撤銷其管理員身分。"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgctxt "people filter"
+msgid "All"
+msgstr "全部"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Allow reports again"
 msgstr "重新允許檢舉"
 
@@ -202,6 +207,11 @@ msgid "Approved"
 msgstr "已核准"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgctxt "people filter"
+msgid "Approved"
+msgstr "已核准"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Approved."
 msgstr "已核准。"
 
@@ -246,10 +256,14 @@ msgid "Ban"
 msgstr "停權"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Ban kept"
+msgstr "維持停權"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Ban kept."
 msgstr "維持停權。"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Ban lifted"
 msgstr "已解除停權"
 
@@ -389,6 +403,10 @@ msgstr "請先取消你的搭車請求"
 msgid "Cancel your ride request first."
 msgstr "請先取消你的搭車請求。"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Car picture"
+msgstr "車的圖片"
+
 #: priv/static/app.js
 msgid "Cash"
 msgstr "現金"
@@ -518,6 +536,10 @@ msgid "Couldn't block — try again"
 msgstr "無法封鎖，請再試一次"
 
 #: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
+msgid "Couldn't check right now — try again in a moment"
+msgstr "暫時無法檢查，請稍後再試"
+
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't check your browser — allow challenges.cloudflare.com, or try another browser"
 msgstr "無法檢查你的瀏覽器，請允許 challenges.cloudflare.com，或改用其他瀏覽器"
 
@@ -634,6 +656,10 @@ msgctxt "the word typed to delete the account"
 msgid "DELETE"
 msgstr "刪除"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Decided"
+msgstr "已決定"
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Decline"
 msgstr "拒絕"
@@ -679,6 +705,11 @@ msgid "Dismiss reports: {name}"
 msgstr "略過檢舉：{name}"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Dismissed"
+msgid_plural "Dismissed"
+msgstr[0] "已略過"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Dismissed."
 msgstr "已略過。"
 
@@ -694,7 +725,7 @@ msgstr "下載"
 msgid "Draft"
 msgstr "草稿"
 
-#: priv/static/app.js, priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js, priv/static/index.html
 msgid "Drive"
 msgstr "開車"
 
@@ -1000,7 +1031,7 @@ msgstr "導航"
 msgid "Navigation app"
 msgstr "導航應用程式"
 
-#: priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/index.html
 msgid "Need a ride"
 msgstr "我要搭車"
 
@@ -1020,13 +1051,17 @@ msgstr "絕不會顯示在你的名片上。保存在這支手機上，直到你
 msgid "New messages"
 msgstr "新訊息"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No account"
 msgstr "無帳號"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No appeals waiting."
 msgstr "沒有待處理的申訴。"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "No decided appeals."
+msgstr "沒有已決定的申訴。"
 
 #: priv/static/index.html
 msgid "No languages found"
@@ -1051,6 +1086,10 @@ msgstr "還沒有地點"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No reports waiting."
 msgstr "沒有待處理的檢舉。"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "No resolved reports."
+msgstr "沒有已處理的檢舉。"
 
 #: priv/static/app.js
 msgid "No ride requests waiting"
@@ -1108,7 +1147,7 @@ msgstr "備註：太長了 — 最多 {n}"
 msgid "Nothing was taken back."
 msgstr "未撤銷任何內容。"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Nothing yet."
 msgstr "目前沒有內容。"
 
@@ -1123,6 +1162,10 @@ msgstr "冒犯性的名稱或大頭貼"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "One of these isn't right — check it and save again."
 msgstr "其中有一項不對——請檢查後重新儲存。"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Open"
+msgstr "未處理"
 
 #: priv/static/index.html
 msgid "Open directions in"
@@ -1150,6 +1193,10 @@ msgstr "橘色"
 msgctxt "car color"
 msgid "Other"
 msgstr "其他"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Over {n} KB: WhatsApp may show no picture."
+msgstr "超過 {n} KB：WhatsApp 可能不顯示圖片。"
 
 #: priv/static/notfound.html
 msgid "Page not found"
@@ -1213,6 +1260,10 @@ msgctxt "car color, describing a car"
 msgid "Purple"
 msgstr "紫色"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Raised-hand picture"
+msgstr "舉手的圖片"
+
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Reason"
 msgstr "原因"
@@ -1255,7 +1306,12 @@ msgstr "拒絕"
 msgid "Reject {name}"
 msgstr "拒絕：{name}"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Rejected"
+msgstr "已拒絕"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgctxt "people filter"
 msgid "Rejected"
 msgstr "已拒絕"
 
@@ -1379,6 +1435,10 @@ msgstr "正在請求…"
 #: priv/static/index.html
 msgid "Requests"
 msgstr "請求"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Resolved"
+msgstr "已處理"
 
 #: priv/static/app.js
 msgid "Ride ended"
@@ -1545,12 +1605,20 @@ msgid "Settings › Privacy & Security › Location Services › {app} › While
 msgstr "設定 › 隱私權與安全性 › 定位服務 › {app} › 使用 App 期間，並開啟「準確位置」"
 
 #: lib/hoodride_web/admin_lists.ex
+msgid "Show"
+msgstr "顯示"
+
+#: lib/hoodride_web/admin_lists.ex
 msgid "Show more"
 msgstr "顯示更多"
 
 #: priv/static/app.js
 msgid "Show or hide the map's credits"
 msgstr "顯示或隱藏地圖版權資訊"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Shown wherever the app shows its car or raised hand — on buttons and the map."
+msgstr "顯示在應用程式顯示車或舉手的所有地方——按鈕上和地圖上。"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Sign in with Google"
@@ -1821,6 +1889,10 @@ msgstr "{time} 更新"
 #: priv/static/app.js
 msgid "Use here"
 msgstr "在這裡使用"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Waiting"
+msgstr "待處理"
 
 #: priv/static/app.js
 msgid "Waiting for approval"
@@ -2331,6 +2403,10 @@ msgstr "{name}已下線，請換一位司機"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "{network}: not a link to that site (https only)."
 msgstr "{network}：不是指向該網站的連結（僅限 https）。"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "{n} KB"
+msgstr "{n} KB"
 
 #: priv/static/distance.js
 msgid "{n} h ago"

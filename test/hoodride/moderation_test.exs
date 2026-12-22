@@ -455,4 +455,79 @@ defmodule Hoodride.ModerationTest do
       assert length(Moderation.search("same")) == n
     end
   end
+
+  # (next batch, owner OK 2026-12-20) the Decided view: decided appeals,
+  # newest decision first, n at a time — never a waiting one
+  describe "decided_appeals_page/2" do
+    test "decided only, newest decision first, with what and who; paged without gaps" do
+      {:ok, a} =
+        Hoodride.Accounts.upsert_oauth_user(%{
+          provider: "google",
+          provider_id: "d-a",
+          name: "Ada"
+        })
+
+      {:ok, b} =
+        Hoodride.Accounts.upsert_oauth_user(%{
+          provider: "google",
+          provider_id: "d-b",
+          name: "Ben"
+        })
+
+      {:ok, c} =
+        Hoodride.Accounts.upsert_oauth_user(%{
+          provider: "google",
+          provider_id: "d-c",
+          name: "Cal"
+        })
+
+      for u <- [a, b, c] do
+        :ok = Moderation.ban(u.id, "spam", "google:g-admin")
+        :ok = Moderation.appeal(u.id, "sorry " <> u.name)
+      end
+
+      [ida, idb, _] =
+        Enum.map(
+          [a, b, c],
+          &Repo.one(from(x in "appeals", where: x.user_id == ^&1.id, select: x.id))
+        )
+
+      Repo.query!(
+        "UPDATE appeals SET decided_at = 1000, decision = 'lifted', decided_by = 'google:g-admin' WHERE id = ?1",
+        [ida]
+      )
+
+      Repo.query!(
+        "UPDATE appeals SET decided_at = 2000, decision = 'kept', decided_by = 'google:g-admin' WHERE id = ?1",
+        [idb]
+      )
+
+      # (Cal's waits: never in it)
+
+      {page, nil} = Moderation.decided_appeals_page(nil, 50)
+      assert Enum.map(page, &{&1.name, &1.decision}) == [{"Ben", "kept"}, {"Ada", "lifted"}]
+      assert hd(page).message == "sorry Ben" and hd(page).decided_by == "google:g-admin"
+
+      {[first], next} = Moderation.decided_appeals_page(nil, 1)
+      {[second], nil} = Moderation.decided_appeals_page(next, 1)
+      assert {first.name, second.name} == {"Ben", "Ada"}
+    end
+
+    # (review round N1 test gap) each decision made the real way —
+    # Moderation.decide/3, as the Appeals page's Lift and Keep — then shown
+    # as made: never a word the page doesn't know
+    test "lifted and kept by the real decision: shown as each" do
+      for {sub, how, word} <- [{"d-l", :lift, "lifted"}, {"d-k", :keep, "kept"}] do
+        {:ok, u} =
+          Hoodride.Accounts.upsert_oauth_user(%{provider: "google", provider_id: sub, name: sub})
+
+        :ok = Moderation.ban(u.id, "spam", "google:g-admin")
+        :ok = Moderation.appeal(u.id, "please")
+        id = Repo.one(from(a in "appeals", where: a.user_id == ^u.id, select: a.id))
+        assert Moderation.decide(id, how, "google:g-admin") == :ok
+        {page, _} = Moderation.decided_appeals_page(nil, 50)
+        assert Enum.find(page, &(&1.name == sub)).decision == word
+      end
+    end
+  end
 end

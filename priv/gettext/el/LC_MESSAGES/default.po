@@ -106,6 +106,11 @@ msgid "Admins can't be banned — remove them as admin first."
 msgstr "Δεν γίνεται αναστολή διαχειριστή — αφαιρέστε τον πρώτα από τους διαχειριστές."
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgctxt "people filter"
+msgid "All"
+msgstr "Όλοι"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Allow reports again"
 msgstr "Να επιτρέπονται ξανά οι αναφορές"
 
@@ -202,6 +207,11 @@ msgid "Approved"
 msgstr "Εγκρίθηκε"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgctxt "people filter"
+msgid "Approved"
+msgstr "Με έγκριση"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Approved."
 msgstr "Εγκρίθηκε."
 
@@ -246,10 +256,14 @@ msgid "Ban"
 msgstr "Αναστολή"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Ban kept"
+msgstr "Η αναστολή παραμένει"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Ban kept."
 msgstr "Η αναστολή παραμένει."
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Ban lifted"
 msgstr "Η αναστολή άρθηκε"
 
@@ -389,6 +403,10 @@ msgstr "Ακύρωσε πρώτα το αίτημα διαδρομής σου"
 msgid "Cancel your ride request first."
 msgstr "Ακύρωσε πρώτα το αίτημα διαδρομής σου."
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Car picture"
+msgstr "Εικόνα αυτοκινήτου"
+
 #: priv/static/app.js
 msgid "Cash"
 msgstr "Μετρητά"
@@ -518,6 +536,10 @@ msgid "Couldn't block — try again"
 msgstr "Δεν ήταν δυνατός ο αποκλεισμός — δοκίμασε ξανά"
 
 #: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
+msgid "Couldn't check right now — try again in a moment"
+msgstr "Δεν ήταν δυνατός ο έλεγχος αυτή τη στιγμή — δοκίμασε ξανά σε λίγο"
+
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't check your browser — allow challenges.cloudflare.com, or try another browser"
 msgstr "Δεν ήταν δυνατός ο έλεγχος του προγράμματος περιήγησής σου — επίτρεψε το challenges.cloudflare.com ή δοκίμασε άλλο πρόγραμμα περιήγησης"
 
@@ -634,6 +656,10 @@ msgctxt "the word typed to delete the account"
 msgid "DELETE"
 msgstr "ΔΙΑΓΡΑΦΗ"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Decided"
+msgstr "Αποφασισμένες"
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Decline"
 msgstr "Απόρριψη"
@@ -679,6 +705,12 @@ msgid "Dismiss reports: {name}"
 msgstr "Απόρριψη αναφορών: {name}"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Dismissed"
+msgid_plural "Dismissed"
+msgstr[0] "Η αναφορά απορρίφθηκε"
+msgstr[1] "Οι αναφορές απορρίφθηκαν"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Dismissed."
 msgstr "Απορρίφθηκε."
 
@@ -694,7 +726,7 @@ msgstr "Λήψη"
 msgid "Draft"
 msgstr "Πρόχειρο"
 
-#: priv/static/app.js, priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js, priv/static/index.html
 msgid "Drive"
 msgstr "Οδήγηση"
 
@@ -1000,7 +1032,7 @@ msgstr "Πλοήγηση"
 msgid "Navigation app"
 msgstr "Εφαρμογή πλοήγησης"
 
-#: priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/index.html
 msgid "Need a ride"
 msgstr "Χρειάζομαι διαδρομή"
 
@@ -1020,13 +1052,17 @@ msgstr "Δεν εμφανίζεται ποτέ στην κάρτα σου. Απ�
 msgid "New messages"
 msgstr "Νέα μηνύματα"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No account"
 msgstr "Χωρίς λογαριασμό"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No appeals waiting."
 msgstr "Καμία ένσταση σε αναμονή."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "No decided appeals."
+msgstr "Δεν υπάρχουν αποφασισμένες ενστάσεις."
 
 #: priv/static/index.html
 msgid "No languages found"
@@ -1051,6 +1087,10 @@ msgstr "Κανένα μέρος ακόμα"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No reports waiting."
 msgstr "Καμία αναφορά σε αναμονή."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "No resolved reports."
+msgstr "Δεν υπάρχουν επιλυμένες αναφορές."
 
 #: priv/static/app.js
 msgid "No ride requests waiting"
@@ -1108,7 +1148,7 @@ msgstr "Σημείωση: πολύ μεγάλη — έως {n}"
 msgid "Nothing was taken back."
 msgstr "Τίποτα δεν ανακλήθηκε."
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Nothing yet."
 msgstr "Τίποτα ακόμη."
 
@@ -1123,6 +1163,10 @@ msgstr "Προσβλητικό όνομα ή φωτογραφία"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "One of these isn't right — check it and save again."
 msgstr "Κάτι από αυτά δεν είναι σωστό — ελέγξτε και αποθηκεύστε ξανά."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Open"
+msgstr "Ανοιχτές"
 
 #: priv/static/index.html
 msgid "Open directions in"
@@ -1150,6 +1194,10 @@ msgstr "πορτοκαλί"
 msgctxt "car color"
 msgid "Other"
 msgstr "Άλλο"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Over {n} KB: WhatsApp may show no picture."
+msgstr "Πάνω από {n} KB: το WhatsApp ίσως δεν δείξει εικόνα."
 
 #: priv/static/notfound.html
 msgid "Page not found"
@@ -1213,6 +1261,10 @@ msgctxt "car color, describing a car"
 msgid "Purple"
 msgstr "μωβ"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Raised-hand picture"
+msgstr "Εικόνα σηκωμένου χεριού"
+
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Reason"
 msgstr "Λόγος"
@@ -1255,9 +1307,14 @@ msgstr "Απόρριψη"
 msgid "Reject {name}"
 msgstr "Απόρριψη: {name}"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Rejected"
 msgstr "Απορρίφθηκε"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgctxt "people filter"
+msgid "Rejected"
+msgstr "Απορριφθέντες"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Rejected."
@@ -1380,6 +1437,10 @@ msgstr "Αίτημα…"
 #: priv/static/index.html
 msgid "Requests"
 msgstr "Αιτήματα"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Resolved"
+msgstr "Επιλυμένες"
 
 #: priv/static/app.js
 msgid "Ride ended"
@@ -1546,12 +1607,20 @@ msgid "Settings › Privacy & Security › Location Services › {app} › While
 msgstr "Ρυθμίσεις › Απόρρητο και ασφάλεια › Υπηρεσίες τοποθεσίας › {app} › Κατά τη χρήση της εφαρμογής, και ενεργοποίησε την Ακριβή τοποθεσία"
 
 #: lib/hoodride_web/admin_lists.ex
+msgid "Show"
+msgstr "Εμφάνιση"
+
+#: lib/hoodride_web/admin_lists.ex
 msgid "Show more"
 msgstr "Εμφάνιση περισσότερων"
 
 #: priv/static/app.js
 msgid "Show or hide the map's credits"
 msgstr "Εμφάνιση ή απόκρυψη των αναφορών του χάρτη"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Shown wherever the app shows its car or raised hand — on buttons and the map."
+msgstr "Εμφανίζεται όπου η εφαρμογή δείχνει το αυτοκίνητο ή το σηκωμένο χέρι — σε κουμπιά και στον χάρτη."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Sign in with Google"
@@ -1822,6 +1891,10 @@ msgstr "Ενημερώθηκε {time}"
 #: priv/static/app.js
 msgid "Use here"
 msgstr "Χρήση εδώ"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Waiting"
+msgstr "Σε αναμονή"
 
 #: priv/static/app.js
 msgid "Waiting for approval"
@@ -2339,6 +2412,10 @@ msgstr "{name} βγήκε εκτός υπηρεσίας — δοκίμασε ά�
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "{network}: not a link to that site (https only)."
 msgstr "{network}: δεν είναι σύνδεσμος προς αυτόν τον ιστότοπο (μόνο https)."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "{n} KB"
+msgstr "{n} KB"
 
 #: priv/static/distance.js
 msgid "{n} h ago"

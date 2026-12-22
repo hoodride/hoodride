@@ -162,6 +162,24 @@ await journey("turnstile: sign-in passes Cloudflare's check first; without it, n
   check(!(await bot.eval(`document.querySelector("#btn-google span").textContent.includes("challenges.cloudflare.com")`)), "no blocker named");
   await bot.waitFor(`!document.getElementById("btn-google").disabled`, "the button back", 10000);
 
+  // (owner, 2026-12-20) the pass ready, but the SERVER can't reach
+  // Cloudflare to check it — asked twice, then refused: said as that, and
+  // nobody goes on to Google without a check
+  step("the server can't reach Cloudflare: refused — told to try again in a moment");
+  await server("turnstile_down");
+  const down = await browser.visitor("BT-Down");
+  const heldDown = await down.holdRequests(["https://accounts.google.com/*", "https://challenges.cloudflare.com/*"]);
+  await down.goto(`${BASE}/`);
+  await down.eval(REAL_SITE("pass"));
+  await down.eval(`(window.__go = true, true)`);
+  await down.click("btn-google");
+  await down.waitFor(`document.querySelector("#btn-google span").textContent === "Couldn't check right now — try again in a moment"`, "the message: couldn't check right now", 15000);
+  check(heldDown.count("https://accounts.google.com/") === 0, "never on to Google without the check");
+  check((await down.eval(`fetch("/auth/google").then((r) => new URL(r.url).pathname)`)) === "/", "no start allowed");
+  await down.waitFor(`!document.getElementById("btn-google").disabled`, "the button back", 10000);
+  await down.close();
+  await server("turnstile_on");
+
   step("Cloudflare's script can't load in her browser (a blocker): she's told what to do");
   await bot.eval(`(delete window.turnstile, HoodTurnstile.load = () => Promise.reject(new Error("blocked")), true)`);
   await bot.click("btn-google");

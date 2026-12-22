@@ -133,6 +133,36 @@ defmodule HoodrideWeb.AdminApprovalsTest do
     assert body =~ "Couldn&#39;t save right now — try again in a moment."
   end
 
+  # (review round N6 test gap — GDPR minimisation, through the real form)
+  # approved from People: no Undo offered there, the earlier turn-down not
+  # kept; from Approvals: kept for its Undo
+  test "approved from People keeps no turn-down; from Approvals, kept for its Undo", %{
+    ann: ann,
+    bo: bo
+  } do
+    for {from, kept?} <- [{"people", false}, {nil, true}] do
+      import Ecto.Query
+
+      Repo.update_all(from(u in Accounts.User, where: u.id == ^bo.id),
+        set: [approved_at: nil, approved_by: nil, undo_rejected_at: nil, undo_reject_reason: nil]
+      )
+
+      :ok = Approvals.reject(bo.id, "Blurry", "google:g-ann")
+      fields = %{"user_id" => "#{bo.id}"}
+      fields = if from, do: Map.put(fields, "from", from), else: fields
+      page = if from, do: "/admin/people", else: "/admin/approvals"
+      _ = ann |> admin_conn() |> page_then_post(page, "/admin/approvals/approve", fields)
+      u = Repo.get!(Accounts.User, bo.id)
+      assert is_integer(u.approved_at), inspect(from)
+
+      assert u.undo_reject_reason == "Blurry" == kept?,
+             "from #{inspect(from)}: #{inspect(u.undo_reject_reason)}"
+
+      assert is_integer(u.undo_rejected_at) == kept?,
+             "from #{inspect(from)}: #{inspect(u.undo_rejected_at)}"
+    end
+  end
+
   test "approve: out of the queue, told", %{ann: ann, bo: bo} do
     :ok = Approvals.apply(bo.id)
 

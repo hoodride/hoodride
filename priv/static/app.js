@@ -147,9 +147,61 @@ const auth = {
 // never the emoji, which every phone draws its own way (and red). Text
 // that starts with CAR shows the picture, then the words (setIconText).
 const CAR = "\u{1F697} ";
+// (the admin's own car and raised hand, when set — Hoodride.BrandFiles,
+// next batch: the page's meta; else the app's own pictures)
+const appIcon = (kind) => (document.querySelector(`meta[name="hoodride-icon-${kind}"]`) || {}).content || null;
+const CAR_SRC = appIcon("car") || "car.png";
+const HAND_SRC = appIcon("hand") || "hand.svg";
+// The admin's car or hand that fails to load — offline, the phone's copy
+// gone — shows the app's own (kept by the offline copy), wherever it is.
+// On EACH picture (review round N3 — the HTML spec: an image's error is a
+// task fired at the image and its ancestors only: a picture not on the page
+// yet — a marker drawn before it's shown — never reached a listener on the
+// document); where a photo would be, the app's own ROUND car or hand. Never
+// a loop: the app's own picture isn't the admin's address
+function brandKind(img) {
+  let path = "";
+  try {
+    path = new URL(img.getAttribute("src") || "", location.href).pathname;
+  } catch (_) {
+    return null;
+  }
+  return path.startsWith("/brand/car") ? "car" : path.startsWith("/brand/hand") ? "hand" : null;
+}
+// (review round N5 — negative caching) her picture failed: remembered a
+// while — a car or ✋ drawn meanwhile is the app's own at once, never asked
+// for again and blank till it fails too
+const OWN_PICTURE_FOR_MS = 60_000;
+const ownSince = {};
+// (the page's own steady clock — a phone's clock set back never stretches
+// it: round N6)
+const ownFor = (kind) => performance.now() - (ownSince[kind] ?? -Infinity) < OWN_PICTURE_FOR_MS;
+function ownPicture(img) {
+  const kind = brandKind(img);
+  if (!kind) return;
+  ownSince[kind] = performance.now();
+  if (img.classList.contains("avatar-icon")) {
+    img.classList.remove("avatar-icon");
+    img.src = kind === "car" ? "car-avatar.png" : "hand-avatar.svg";
+  } else img.src = kind === "car" ? "car.png" : "hand.svg";
+}
+function watchOwnPicture(img) {
+  img.addEventListener("error", () => ownPicture(img), { once: true });
+  return img;
+}
+// the page's own (the server's: Drive, Need a ride, I'm here, Your car) —
+// one that failed before this script ran (its error long gone: complete,
+// no size — the HTML spec) put right now; the rest watched
+document.querySelectorAll("img").forEach((img) => {
+  if (!brandKind(img)) return;
+  if (img.complete && img.naturalWidth === 0) ownPicture(img);
+  else watchOwnPicture(img);
+});
 function carIcon(cls = "car-icon") {
   const i = document.createElement("img");
-  i.src = "car.png";
+  const src = ownFor("car") ? "car.png" : CAR_SRC;
+  if (src !== "car.png") watchOwnPicture(i);
+  i.src = src;
   i.alt = "";
   i.className = cls;
   return i;
@@ -160,7 +212,9 @@ function carIcon(cls = "car-icon") {
 function iconImg({ emoji, src }) {
   if (src === "car.png") return carIcon();
   const i = document.createElement("img");
-  i.src = src;
+  const hand = ownFor("hand") ? "hand.svg" : HAND_SRC;
+  if (src === "hand.svg" && hand !== "hand.svg") watchOwnPicture(i);
+  i.src = src === "hand.svg" ? hand : src;
   i.alt = "";
   i.className = "emoji-icon";
   i.dataset.emoji = emoji;
@@ -564,6 +618,14 @@ function holdBanner(b) {
   const was = $("banner-was");
   if (!was || !was.classList.contains("hidden") || b.classList.contains("hidden") || b.classList.contains("fitting")) return;
   was.replaceChildren(...[...b.childNodes].map((n) => n.cloneNode(true)));
+  // (a copy never carries listeners — the DOM standard: the admin's car or
+  // ✋ in it gets its own fallback, or its own picture if it failed already:
+  // review round N4)
+  was.querySelectorAll("img").forEach((img) => {
+    if (!brandKind(img)) return;
+    if (img.complete && img.naturalWidth === 0) ownPicture(img);
+    else watchOwnPicture(img);
+  });
   was.style.width = b.style.width;
   was.style.textWrap = b.style.textWrap;
   was.classList.remove("hidden");
@@ -800,9 +862,15 @@ async function handleLogin(provider, button) {
     const result = await auth.signIn(provider);
     if (result.real) {
       await startSignedIn(result.state);
-    } else if (result.reason === "blocked") {
-      // Cloudflare's script couldn't load here (a blocker, a strict privacy setting)
-      label.textContent = t("Couldn't check your browser — allow challenges.cloudflare.com, or try another browser");
+    } else if (result.reason === "blocked" || result.reason === "unavailable") {
+      // "blocked": Cloudflare's script couldn't load here (a blocker, a
+      // strict privacy setting); "unavailable": the server couldn't reach
+      // Cloudflare to check, twice — refused, said as what happened (owner,
+      // 2026-12-20)
+      label.textContent =
+        result.reason === "blocked"
+          ? t("Couldn't check your browser — allow challenges.cloudflare.com, or try another browser")
+          : t("Couldn't check right now — try again in a moment");
       await new Promise((r) => setTimeout(r, 5000));
     } else {
       label.textContent = t("Couldn't sign in — try again");
@@ -832,6 +900,9 @@ document.addEventListener(
     const img = e.target;
     if (!(img instanceof HTMLImageElement)) return;
     if (!img.classList.contains("avatar") && !img.classList.contains("account-photo")) return;
+    // (the admin's car or hand where a photo would be: its own fallback —
+    // the app's round car or hand, never the initial: watchOwnPicture)
+    if (img.classList.contains("avatar-icon")) return;
     // the same <img> is reused (the peer card): no sticky flag — but never
     // swap the fallback for itself (no loop, even if it failed)
     const failed = img.src;
@@ -4236,6 +4307,8 @@ const steppedAside = () => !!document.getElementById("session-moved");
 // cleared: an abort after the answer has been read does nothing, and one
 // mid-body (a body still trickling in at the limit) is a failure too.
 const API_TIMEOUT_MS = 15_000;
+// the ask after "access changed" spread over up to this long (its handler)
+const ACCESS_CHANGED_SPREAD_MS = 1000;
 // …but deleting the account: it shuts the account down before erasing it,
 // and waits on each step (deleteAccount)
 const DELETE_TIMEOUT_MS = 30_000;
@@ -4353,6 +4426,8 @@ let socketToken = null;
 let socketTokenAt = -Infinity;
 // failed connects since the socket was last open (onError)
 let failsSinceOpen = 0;
+// "access changed"'s one timed ask for a pass, while it waits
+let accessAskTimer = null;
 // {min, max} ms after the server says "restarting" (a deploy), until connected
 // — or "busy" at a join (memory short, or the sign-in couldn't be checked
 // just now — HoodrideWeb.SessionGate): the next reconnect lands inside it
@@ -4460,8 +4535,28 @@ async function connectSocket() {
   // an older one, joined without it, has them counted delivered on push)
   userChannel = ownNews(socket.channel(`user:${state.realUser.id}`, { v: PROTOCOL }));
 
-  // the server deleted a conversation (the other person has been gone past
-  // grace): clear it here too, instead of leaving a chat that can't be used
+  // (next batch, owner OK 2026-12-20) the server says this account's access
+  // changed — banned, deleted, signed out elsewhere, or no longer allowed by
+  // the approvals setting — just before it closes the connection: ask at
+  // once whether it may still connect (the refusal shows its screen), never
+  // retry the pass it was told is stale. The outage rule in onError (a
+  // fresh pass retried, then once a minute) stays for every other close
+  // (review round N1 — AWS's backoff and jitter: approvals turned on cuts
+  // off many at once — each asks a random moment later, up to
+  // ACCESS_CHANGED_SPREAD_MS, never all at the same instant)
+  // (review round N2 — single flight: ONE ask, the timed one) marked asked
+  // now: the close's own failed reconnect leaves it to this (onError's
+  // rule: a pass just asked for isn't asked again at once); more words
+  // meanwhile add no second ask
+  userChannel.on("access_changed", () => {
+    if (accessAskTimer) return;
+    socketTokenAt = performance.now();
+    accessAskTimer = setTimeout(() => {
+      accessAskTimer = null;
+      refreshSocketToken();
+    }, Math.random() * ACCESS_CHANGED_SPREAD_MS);
+  });
+
   // the server is about to restart (a deploy): reconnect inside its window
   userChannel.on("restarting", ({ min_ms, max_ms }) => {
     restartNotice = { min: min_ms, max: max_ms };
@@ -6753,7 +6848,12 @@ function renderPileSheet() {
     img.className = "avatar avatar-mini";
     img.alt = "";
     img.dataset.name = peer.name || "";
-    img.src = peer.photo || (pm.type === "driver" ? "car-avatar.png" : "hand-avatar.svg");
+    // (no photo: the app's own round picture — or the admin's car or hand,
+    // in the round as the map's markers: styles.css .avatar-icon)
+    const own = ownFor(pm.type === "driver" ? "car" : "hand") ? null : pm.type === "driver" ? appIcon("car") : appIcon("hand");
+    if (!peer.photo && own) watchOwnPicture(img);
+    img.src = peer.photo || own || (pm.type === "driver" ? "car-avatar.png" : "hand-avatar.svg");
+    img.classList.toggle("avatar-icon", !peer.photo && !!own);
     const name = document.createElement("span");
     name.className = "pile-name";
     name.textContent = peer.revealGone ? t("Not available") : peer.name;

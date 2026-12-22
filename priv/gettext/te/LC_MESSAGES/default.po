@@ -106,6 +106,11 @@ msgid "Admins can't be banned — remove them as admin first."
 msgstr "అడ్మిన్‌ను బ్యాన్ చేయలేరు — ముందుగా వారిని అడ్మిన్ నుండి తీసేయండి."
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgctxt "people filter"
+msgid "All"
+msgstr "అందరూ"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Allow reports again"
 msgstr "మళ్లీ రిపోర్ట్ చేయనివ్వండి"
 
@@ -202,6 +207,11 @@ msgid "Approved"
 msgstr "ఆమోదించబడింది"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgctxt "people filter"
+msgid "Approved"
+msgstr "ఆమోదించబడినవారు"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Approved."
 msgstr "ఆమోదించబడింది."
 
@@ -246,10 +256,14 @@ msgid "Ban"
 msgstr "బ్యాన్ చేయండి"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Ban kept"
+msgstr "బ్యాన్ కొనసాగుతుంది"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Ban kept."
 msgstr "బ్యాన్ కొనసాగుతుంది."
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Ban lifted"
 msgstr "బ్యాన్ తొలగించబడింది"
 
@@ -389,6 +403,10 @@ msgstr "ముందుగా మీ రైడ్ రిక్వెస్ట్
 msgid "Cancel your ride request first."
 msgstr "ముందుగా మీ రైడ్ రిక్వెస్ట్‌ను రద్దు చేయండి."
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Car picture"
+msgstr "కారు చిత్రం"
+
 #: priv/static/app.js
 msgid "Cash"
 msgstr "నగదు"
@@ -518,6 +536,10 @@ msgid "Couldn't block — try again"
 msgstr "బ్లాక్ చేయడం సాధ్యపడలేదు. మళ్లీ ట్రై చేయండి"
 
 #: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
+msgid "Couldn't check right now — try again in a moment"
+msgstr "ఇప్పుడు తనిఖీ చేయడం సాధ్యపడలేదు. కొద్దిసేపటి తర్వాత మళ్లీ ప్రయత్నించండి"
+
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't check your browser — allow challenges.cloudflare.com, or try another browser"
 msgstr "మీ బ్రౌజర్‌ను తనిఖీ చేయడం సాధ్యపడలేదు. challenges.cloudflare.com‌ను అనుమతించండి, లేదా వేరే బ్రౌజర్ ట్రై చేయండి"
 
@@ -634,6 +656,10 @@ msgctxt "the word typed to delete the account"
 msgid "DELETE"
 msgstr "తొలగించు"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Decided"
+msgstr "నిర్ణయించినవి"
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Decline"
 msgstr "తిరస్కరించండి"
@@ -679,6 +705,12 @@ msgid "Dismiss reports: {name}"
 msgstr "రిపోర్ట్‌లను తోసిపుచ్చండి: {name}"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Dismissed"
+msgid_plural "Dismissed"
+msgstr[0] "తోసిపుచ్చబడింది"
+msgstr[1] "తోసిపుచ్చబడింది"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Dismissed."
 msgstr "తోసిపుచ్చబడింది."
 
@@ -694,7 +726,7 @@ msgstr "డౌన్‌లోడ్ చేయండి"
 msgid "Draft"
 msgstr "డ్రాఫ్ట్"
 
-#: priv/static/app.js, priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js, priv/static/index.html
 msgid "Drive"
 msgstr "డ్రైవ్ చేయండి"
 
@@ -1000,7 +1032,7 @@ msgstr "నావిగేట్ చేయండి"
 msgid "Navigation app"
 msgstr "నావిగేషన్ యాప్"
 
-#: priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/index.html
 msgid "Need a ride"
 msgstr "రైడ్ కావాలి"
 
@@ -1020,13 +1052,17 @@ msgstr "మీ కార్డ్‌పై ఎప్పుడూ చూపబడ
 msgid "New messages"
 msgstr "కొత్త మెసేజ్‌లు"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No account"
 msgstr "ఖాతా లేదు"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No appeals waiting."
 msgstr "వేచి ఉన్న అప్పీల్‌లు లేవు."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "No decided appeals."
+msgstr "నిర్ణయించిన అప్పీల్‌లు లేవు."
 
 #: priv/static/index.html
 msgid "No languages found"
@@ -1051,6 +1087,10 @@ msgstr "ఇంకా స్థలాలు లేవు"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No reports waiting."
 msgstr "వేచి ఉన్న రిపోర్ట్‌లు లేవు."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "No resolved reports."
+msgstr "పరిష్కరించిన రిపోర్ట్‌లు లేవు."
 
 #: priv/static/app.js
 msgid "No ride requests waiting"
@@ -1108,7 +1148,7 @@ msgstr "గమనిక: చాలా పొడవు — గరిష్ఠం�
 msgid "Nothing was taken back."
 msgstr "ఏదీ ఉపసంహరించబడలేదు."
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Nothing yet."
 msgstr "ఇంకా ఏమీ లేదు."
 
@@ -1123,6 +1163,10 @@ msgstr "అభ్యంతరకరమైన పేరు లేదా ఫోట
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "One of these isn't right — check it and save again."
 msgstr "వీటిలో ఒకటి సరిగ్గా లేదు — చూసి మళ్లీ సేవ్ చేయండి."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Open"
+msgstr "తెరిచినవి"
 
 #: priv/static/index.html
 msgid "Open directions in"
@@ -1150,6 +1194,10 @@ msgstr "నారింజ రంగు"
 msgctxt "car color"
 msgid "Other"
 msgstr "ఇతర"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Over {n} KB: WhatsApp may show no picture."
+msgstr "{n} KB కంటే ఎక్కువ: WhatsApp చిత్రాన్ని చూపకపోవచ్చు."
 
 #: priv/static/notfound.html
 msgid "Page not found"
@@ -1213,6 +1261,10 @@ msgctxt "car color, describing a car"
 msgid "Purple"
 msgstr "ఊదా రంగు"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Raised-hand picture"
+msgstr "ఎత్తిన చేయి చిత్రం"
+
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Reason"
 msgstr "కారణం"
@@ -1255,9 +1307,14 @@ msgstr "తిరస్కరించండి"
 msgid "Reject {name}"
 msgstr "తిరస్కరించండి: {name}"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Rejected"
 msgstr "తిరస్కరించబడింది"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgctxt "people filter"
+msgid "Rejected"
+msgstr "తిరస్కరించబడినవారు"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Rejected."
@@ -1380,6 +1437,10 @@ msgstr "రిక్వెస్ట్ చేస్తోంది…"
 #: priv/static/index.html
 msgid "Requests"
 msgstr "రిక్వెస్ట్‌లు"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Resolved"
+msgstr "పరిష్కరించినవి"
 
 #: priv/static/app.js
 msgid "Ride ended"
@@ -1546,12 +1607,20 @@ msgid "Settings › Privacy & Security › Location Services › {app} › While
 msgstr "సెట్టింగ్స్ › గోప్యత, భద్రత › లొకేషన్ సర్వీస్‌లు › {app} › యాప్‌ను ఉపయోగిస్తున్నప్పుడు, ఆపై ఖచ్చితమైన లొకేషన్‌ను ఆన్ చేయండి"
 
 #: lib/hoodride_web/admin_lists.ex
+msgid "Show"
+msgstr "చూపించు"
+
+#: lib/hoodride_web/admin_lists.ex
 msgid "Show more"
 msgstr "మరిన్ని చూపించు"
 
 #: priv/static/app.js
 msgid "Show or hide the map's credits"
 msgstr "మ్యాప్ క్రెడిట్‌లను చూపించండి లేదా దాచండి"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Shown wherever the app shows its car or raised hand — on buttons and the map."
+msgstr "యాప్ తన కారు లేదా ఎత్తిన చేయిని చూపే ప్రతిచోటా కనిపిస్తుంది — బటన్‌లపై మరియు మ్యాప్‌లో."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Sign in with Google"
@@ -1822,6 +1891,10 @@ msgstr "అప్‌డేట్ {time}"
 #: priv/static/app.js
 msgid "Use here"
 msgstr "ఇక్కడ ఉపయోగించండి"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Waiting"
+msgstr "వేచి ఉన్నవి"
 
 #: priv/static/app.js
 msgid "Waiting for approval"
@@ -2339,6 +2412,10 @@ msgstr "{name} ఆఫ్‌లైన్‌కు వెళ్లారు. వ�
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "{network}: not a link to that site (https only)."
 msgstr "{network}: ఇది ఆ సైట్‌కు లింక్ కాదు (https మాత్రమే)."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "{n} KB"
+msgstr "{n} KB"
 
 #: priv/static/distance.js
 msgid "{n} h ago"

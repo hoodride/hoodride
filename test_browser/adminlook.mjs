@@ -253,13 +253,34 @@ await journey("adminlook: name, color (a dark one refused), logo — a visitor's
   })()`);
   check(bigIcon.src && bigIcon.src.includes("/brand/icon-512.png?v=") && bigIcon.bytes > 64000, "kept: its 512 px size alone over 64 KB", { photoBytes, bigIcon });
   const previewAt = await ann.eval(LANDED);
+  // (next batch, owner OK 2026-12-20: WhatsApp reportedly shows no picture
+  // past ~300 KB) the JPEG's quality stepped down here until it fits — a
+  // photo of pure noise never does: the least quality, its size said
+  await ann.eval(`(() => {
+    sessionStorage.setItem("__q", "[]");
+    const real = HTMLCanvasElement.prototype.toBlob;
+    HTMLCanvasElement.prototype.toBlob = function (cb, type, q) {
+      return real.call(this, (b) => { if (type === "image/jpeg") sessionStorage.setItem("__q", JSON.stringify([...JSON.parse(sessionStorage.getItem("__q")), { q, size: b.size }])); cb(b); }, type, q);
+    };
+    return true;
+  })()`);
   await noisy("preview-file", 1200, 630);
   await ann.waitFor(`${LANDED} !== ${JSON.stringify(previewAt)} && document.body.innerText.includes("Saved.")`, "the photo preview saved", 20000);
   const bigPreview = await ann.eval(`(async () => {
     const src = document.getElementById("preview-current").getAttribute("src");
-    return { src, bytes: (await (await fetch(src)).blob()).size };
+    const box = document.getElementById("preview-box");
+    return { src, bytes: (await (await fetch(src)).blob()).size, made: JSON.parse(sessionStorage.getItem("__q")), target: Number(box.dataset.target), least: Number(box.dataset.minQuality), first: Number(box.dataset.quality), size: (document.getElementById("preview-size") || {}).textContent, big: (document.getElementById("preview-big") || {}).textContent };
   })()`);
   check(bigPreview.src.startsWith("/brand/preview.jpg?v=") && bigPreview.bytes > 64000, "kept: the preview picture over 64 KB", bigPreview);
+  const qs = bigPreview.made.map((m) => m.q);
+  check(qs.length > 1 && qs[0] === bigPreview.first && qs.every((q, i) => i === 0 || q < qs[i - 1]) && qs.at(-1) >= bigPreview.least, "too big: the quality stepped down, never below the least", qs);
+  check(bigPreview.made.at(-1).size === bigPreview.bytes, "the one kept: the last made", { made: bigPreview.made, bytes: bigPreview.bytes });
+  // (round N3) it stops as soon as one fits — every one before was too big;
+  // none fits: the last at the least quality
+  check(bigPreview.made.slice(0, -1).every((m) => m.size > bigPreview.target), "stepped down only while too big", bigPreview.made);
+  check(bigPreview.bytes <= bigPreview.target || qs.at(-1) === bigPreview.least, "never fits: ended at the least quality", qs);
+  check(bigPreview.size === `${Math.ceil(bigPreview.bytes / 1024)} KB`, "the card: its size", bigPreview.size);
+  check(bigPreview.bytes <= bigPreview.target ? !bigPreview.big : bigPreview.big === "Over 300 KB: WhatsApp may show no picture.", "past 300 KB: said; within: nothing", bigPreview);
 
   // (round 40: a wide one, see-through around it — the 180 px size is the
   // iPhone's home-screen icon, and iOS shows see-through as black)

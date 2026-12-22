@@ -165,7 +165,7 @@ defmodule Hoodride.Approvals do
         Hoodride.Requests.cancel(user_id)
       end
 
-      HoodrideWeb.Endpoint.broadcast("user_socket:#{user_id}", "disconnect", %{})
+      HoodrideWeb.UserSocket.cut_off(user_id)
     end
   end
 
@@ -241,8 +241,12 @@ defmodule Hoodride.Approvals do
   end
 
   @doc "Approves `user_id` (asked or not; turned down before too) → :ok | :none."
-  def approve(user_id, by) when is_binary(by) do
+  def approve(user_id, by, opts \\ []) when is_binary(by) do
     now = System.os_time(:second)
+    # (review round N5 — GDPR's data minimisation) the turn-down kept only
+    # where an Undo is offered (the Approvals list); People's Approve offers
+    # none: nothing kept
+    keep = Keyword.get(opts, :undo, true)
 
     {:ok, result} =
       Repo.transaction(fn ->
@@ -266,6 +270,17 @@ defmodule Hoodride.Approvals do
                  ]
                ]
              )
+             # (a turn-down before it, kept for its Undo: next batch, owner OK
+             # 2026-12-20 — only where one is offered; SQL reads it from the
+             # row before this update)
+             |> then(fn q ->
+               if keep,
+                 do:
+                   update(q, [u],
+                     set: [undo_rejected_at: u.rejected_at, undo_reject_reason: u.reject_reason]
+                   ),
+                 else: update(q, [u], set: [undo_rejected_at: nil, undo_reject_reason: nil])
+             end)
              |> Repo.update_all([]) do
           {1, _} ->
             Admin.record!(by, "approve", target(user_id))
@@ -316,18 +331,43 @@ defmodule Hoodride.Approvals do
               q
           end
 
+        # (next batch, owner OK 2026-12-20) the greyed row's Undo: as it was
+        # before the approval — turned down again, with its reason, if it
+        # was; People's Take back approval is a new decision: waiting
         case from(u in q,
                update: [
                  set: [
                    approved_at: nil,
                    approved_by: nil,
+                   undo_rejected_at: nil,
+                   undo_reject_reason: nil,
                    applied_at: u.applied_at
                  ]
                ]
              )
+             # (SQL reads every SET's values from the row before it: the
+             # kept turn-down restored as it's cleared)
+             |> then(fn uq ->
+               if undo,
+                 do:
+                   update(uq, [u],
+                     set: [rejected_at: u.undo_rejected_at, reject_reason: u.undo_reject_reason]
+                   ),
+                 else: uq
+             end)
+             # (the turn-down as it is now — an Undo's, brought back — and its
+             # reason, if it had one: SQLite's RETURNING gives the row after)
+             |> select([u], {u.rejected_at, u.reject_reason})
              |> Repo.update_all([]) do
-          {1, _} ->
-            Admin.record!(by, "take_back", target(user_id))
+          {1, [{rejected_at, reason}]} ->
+            # (review round N2 — OWASP's logging: what was done) an Undo that
+            # brought a turn-down back is logged as that — rejected, with its
+            # reason if it had one (round N3: a reason is optional) — never
+            # only "approval taken back"
+            if undo and is_integer(rejected_at),
+              do: Admin.record!(by, "reject", target(user_id), reason),
+              else: Admin.record!(by, "take_back", target(user_id))
+
             bump_epoch()
             :ok
 
@@ -391,7 +431,10 @@ defmodule Hoodride.Approvals do
                      rejected_at: now,
                      reject_reason: reason,
                      approved_at: nil,
-                     approved_by: nil
+                     approved_by: nil,
+                     # (a new decision: no older turn-down kept for an Undo)
+                     undo_rejected_at: nil,
+                     undo_reject_reason: nil
                    ]
                  ) do
               {1, _} ->

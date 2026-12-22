@@ -106,6 +106,11 @@ msgid "Admins can't be banned — remove them as admin first."
 msgstr "แบนผู้ดูแลระบบไม่ได้ — ถอดออกจากผู้ดูแลระบบก่อน"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgctxt "people filter"
+msgid "All"
+msgstr "ทั้งหมด"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Allow reports again"
 msgstr "อนุญาตให้รายงานอีกครั้ง"
 
@@ -202,6 +207,11 @@ msgid "Approved"
 msgstr "อนุมัติแล้ว"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgctxt "people filter"
+msgid "Approved"
+msgstr "อนุมัติแล้ว"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Approved."
 msgstr "อนุมัติแล้ว"
 
@@ -246,10 +256,14 @@ msgid "Ban"
 msgstr "แบน"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Ban kept"
+msgstr "ยังคงแบนต่อไป"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Ban kept."
 msgstr "ยังคงแบนต่อไป"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Ban lifted"
 msgstr "ยกเลิกการแบนแล้ว"
 
@@ -389,6 +403,10 @@ msgstr "ยกเลิกคำขอเดินทางก่อน"
 msgid "Cancel your ride request first."
 msgstr "โปรดยกเลิกคำขอเดินทางก่อน"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Car picture"
+msgstr "รูปรถ"
+
 #: priv/static/app.js
 msgid "Cash"
 msgstr "เงินสด"
@@ -518,6 +536,10 @@ msgid "Couldn't block — try again"
 msgstr "บล็อกไม่ได้ โปรดลองอีกครั้ง"
 
 #: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
+msgid "Couldn't check right now — try again in a moment"
+msgstr "ตรวจสอบไม่ได้ในขณะนี้ โปรดลองอีกครั้งในอีกสักครู่"
+
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't check your browser — allow challenges.cloudflare.com, or try another browser"
 msgstr "ตรวจสอบเบราว์เซอร์ของคุณไม่ได้ โปรดอนุญาต challenges.cloudflare.com หรือลองใช้เบราว์เซอร์อื่น"
 
@@ -634,6 +656,10 @@ msgctxt "the word typed to delete the account"
 msgid "DELETE"
 msgstr "ลบ"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Decided"
+msgstr "ตัดสินแล้ว"
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Decline"
 msgstr "ปฏิเสธ"
@@ -679,6 +705,11 @@ msgid "Dismiss reports: {name}"
 msgstr "ไม่สนใจรายงาน: {name}"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Dismissed"
+msgid_plural "Dismissed"
+msgstr[0] "ไม่สนใจแล้ว"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Dismissed."
 msgstr "ไม่สนใจแล้ว"
 
@@ -694,7 +725,7 @@ msgstr "ดาวน์โหลด"
 msgid "Draft"
 msgstr "ฉบับร่าง"
 
-#: priv/static/app.js, priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js, priv/static/index.html
 msgid "Drive"
 msgstr "ขับรถ"
 
@@ -1000,7 +1031,7 @@ msgstr "นำทาง"
 msgid "Navigation app"
 msgstr "แอปนำทาง"
 
-#: priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/index.html
 msgid "Need a ride"
 msgstr "ต้องการติดรถ"
 
@@ -1020,13 +1051,17 @@ msgstr "ไม่แสดงบนการ์ดของคุณเลย �
 msgid "New messages"
 msgstr "ข้อความใหม่"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No account"
 msgstr "ไม่มีบัญชี"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No appeals waiting."
 msgstr "ไม่มีคำอุทธรณ์ที่รออยู่"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "No decided appeals."
+msgstr "ไม่มีคำอุทธรณ์ที่ตัดสินแล้ว"
 
 #: priv/static/index.html
 msgid "No languages found"
@@ -1051,6 +1086,10 @@ msgstr "ยังไม่มีสถานที่"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No reports waiting."
 msgstr "ไม่มีรายงานที่รออยู่"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "No resolved reports."
+msgstr "ไม่มีรายงานที่จัดการแล้ว"
 
 #: priv/static/app.js
 msgid "No ride requests waiting"
@@ -1108,7 +1147,7 @@ msgstr "บันทึก: ยาวเกินไป — ไม่เกิ�
 msgid "Nothing was taken back."
 msgstr "ไม่ได้ถอนอะไร"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Nothing yet."
 msgstr "ยังไม่มี"
 
@@ -1123,6 +1162,10 @@ msgstr "ชื่อหรือรูปภาพที่ไม่เหมา
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "One of these isn't right — check it and save again."
 msgstr "มีบางช่องไม่ถูกต้อง — ตรวจสอบแล้วบันทึกอีกครั้ง"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Open"
+msgstr "เปิดอยู่"
 
 #: priv/static/index.html
 msgid "Open directions in"
@@ -1150,6 +1193,10 @@ msgstr "ส้ม"
 msgctxt "car color"
 msgid "Other"
 msgstr "อื่นๆ"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Over {n} KB: WhatsApp may show no picture."
+msgstr "เกิน {n} KB: WhatsApp อาจไม่แสดงรูป"
 
 #: priv/static/notfound.html
 msgid "Page not found"
@@ -1213,6 +1260,10 @@ msgctxt "car color, describing a car"
 msgid "Purple"
 msgstr "ม่วง"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Raised-hand picture"
+msgstr "รูปมือที่ยกขึ้น"
+
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Reason"
 msgstr "เหตุผล"
@@ -1255,7 +1306,12 @@ msgstr "ปฏิเสธ"
 msgid "Reject {name}"
 msgstr "ปฏิเสธ: {name}"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Rejected"
+msgstr "ปฏิเสธแล้ว"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgctxt "people filter"
 msgid "Rejected"
 msgstr "ปฏิเสธแล้ว"
 
@@ -1379,6 +1435,10 @@ msgstr "กำลังส่งคำขอ…"
 #: priv/static/index.html
 msgid "Requests"
 msgstr "คำขอ"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Resolved"
+msgstr "จัดการแล้ว"
 
 #: priv/static/app.js
 msgid "Ride ended"
@@ -1545,12 +1605,20 @@ msgid "Settings › Privacy & Security › Location Services › {app} › While
 msgstr "การตั้งค่า › ความเป็นส่วนตัวและความปลอดภัย › บริการหาตำแหน่งที่ตั้ง › {app} › ในระหว่างใช้แอป แล้วเปิด ตำแหน่งที่ตั้งจริง"
 
 #: lib/hoodride_web/admin_lists.ex
+msgid "Show"
+msgstr "แสดง"
+
+#: lib/hoodride_web/admin_lists.ex
 msgid "Show more"
 msgstr "แสดงเพิ่มเติม"
 
 #: priv/static/app.js
 msgid "Show or hide the map's credits"
 msgstr "แสดงหรือซ่อนเครดิตของแผนที่"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Shown wherever the app shows its car or raised hand — on buttons and the map."
+msgstr "แสดงทุกที่ที่แอปแสดงรถหรือมือที่ยกขึ้น — บนปุ่มและบนแผนที่"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Sign in with Google"
@@ -1821,6 +1889,10 @@ msgstr "อัปเดตเมื่อ {time}"
 #: priv/static/app.js
 msgid "Use here"
 msgstr "ใช้ตรงนี้"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Waiting"
+msgstr "รอดำเนินการ"
 
 #: priv/static/app.js
 msgid "Waiting for approval"
@@ -2331,6 +2403,10 @@ msgstr "{name} ออฟไลน์แล้ว ลองคนขับคน�
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "{network}: not a link to that site (https only)."
 msgstr "{network}: ไม่ใช่ลิงก์ไปยังเว็บไซต์นั้น (https เท่านั้น)"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "{n} KB"
+msgstr "{n} KB"
 
 #: priv/static/distance.js
 msgid "{n} h ago"

@@ -420,6 +420,38 @@ await journey("adminfold: a confirm fold's opener and button — double clicks, 
   await ann.release(hNow.x, hNow.y);
   await ann.waitFor(`${LANDED} !== ${JSON.stringify(landedH)} && document.readyState !== "loading"`, "approved once settled (plain fold)", 15000);
   check(approves.count() === sentH + 1, "once settled after a plain fold: sent", approves.count() - sentH);
+  // (review round N1 — round B7's case) a fold shut at the very bottom of a
+  // page: the page gets shorter, the browser pulls the view up, the rows
+  // above come down under the finger — the browser's move, not the
+  // admin's scroll: a press at once is the old layout's, nothing sent
+  step("a fold shut at the bottom of the page — the rows come down under the finger: nothing sent");
+  await ann.goto(`${BASE}/admin/approvals`);
+  await ann.eval(`(document.querySelector("nav.admin-nav").setAttribute("data-settle-ms", "3000"), true)`);
+  await ann.eval(`(() => { const d = document.createElement("details"); d.id = "bt-end-fold"; d.open = true; d.innerHTML = "<summary>more</summary>" + "<p>details</p>".repeat(12); document.querySelector("main").append(d); return true; })()`);
+  await ann.eval(`(scrollTo(0, document.documentElement.scrollHeight), true)`);
+  await new Promise((r) => setTimeout(r, 3500));
+  const kSum = await ann.eval(`(() => { const r = document.querySelector("#bt-end-fold > summary").getBoundingClientRect(); return { x: Math.round(r.left + r.width / 2), y: Math.round(r.top + r.height / 2) }; })()`);
+  const kRow = `[...document.querySelectorAll('ul.admin-people[data-paged] > li form[action="/admin/approvals/approve"] button')].filter((b) => { const r = b.getBoundingClientRect(); return r.top > 0 && r.bottom < innerHeight; }).pop()`;
+  check(await ann.eval(`!!${kRow}`), "an Approve on screen above the fold (else this proves nothing)");
+  await ann.eval(`(window.__kBtn = ${kRow}, window.__kTop = Math.round(window.__kBtn.getBoundingClientRect().top), true)`);
+  await ann.eval(PAGEPOSTS("/admin/approvals/approve"));
+  const sentK = approves.count();
+  await ann.eval(`(window.__kFold = 0, window.__kPress = 0, addEventListener("pointerdown", (e) => { if (!window.__kFold) window.__kFold = performance.now(); else if (!window.__kPress) window.__kPress = performance.now(); }, { capture: true }), true)`);
+  await ann.press(kSum.x, kSum.y);
+  await ann.release(kSum.x, kSum.y);
+  check(!(await ann.eval(`document.getElementById("bt-end-fold").open`)), "the fold shut");
+  // (the button the finger now finds: one that came down there)
+  const kNow = await ann.eval(`(() => { const r = window.__kBtn.getBoundingClientRect(); return { x: Math.round(r.left + r.width / 2), y: Math.round(r.top + r.height / 2), top: Math.round(r.top) }; })()`);
+  check(kNow.top > (await ann.eval(`window.__kTop`)), "it came down (else this proves nothing)", { kNow, before: await ann.eval(`window.__kTop`) });
+  // (the press lands on it — on screen, the top element there: else a
+  // press on nothing sends nothing and proves nothing — review round N2)
+  check(await ann.eval(`(() => { const e = document.elementFromPoint(${kNow.x}, ${kNow.y}); return ${kNow.y} > 0 && ${kNow.y} < innerHeight && !!e && window.__kBtn.contains(e); })()`), "an Approve under the finger (else this proves nothing)", kNow);
+  await ann.press(kNow.x, kNow.y);
+  await ann.release(kNow.x, kNow.y);
+  await new Promise((r) => setTimeout(r, 600));
+  const kGap = await ann.eval(`Math.round(window.__kPress - window.__kFold)`);
+  check(kGap > 0 && kGap < 3000, "the press came within the settle time of the shut (else this proves nothing)", kGap);
+  check(approves.count() === sentK && (await ann.eval(`window.__posted`)) === 0, "pressed as the rows came down: nothing sent", { net: approves.count() - sentK, page: await ann.eval(`window.__posted`) });
   approves.stop();
   await ann.eval(`(document.querySelector("nav.admin-nav").setAttribute("data-settle-ms", ${JSON.stringify(settle)}), true)`);
 });

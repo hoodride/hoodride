@@ -106,6 +106,11 @@ msgid "Admins can't be banned — remove them as admin first."
 msgstr "No es pot suspendre un administrador: primer treu-li el rol d'administrador."
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgctxt "people filter"
+msgid "All"
+msgstr "Tothom"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Allow reports again"
 msgstr "Permet tornar a denunciar"
 
@@ -202,6 +207,11 @@ msgid "Approved"
 msgstr "Aprovat"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgctxt "people filter"
+msgid "Approved"
+msgstr "Aprovats"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Approved."
 msgstr "Aprovat."
 
@@ -246,10 +256,14 @@ msgid "Ban"
 msgstr "Suspendre"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Ban kept"
+msgstr "Suspensió mantinguda"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Ban kept."
 msgstr "Suspensió mantinguda."
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Ban lifted"
 msgstr "Suspensió aixecada"
 
@@ -389,6 +403,10 @@ msgstr "Primer cancel·la la teva sol·licitud de viatge"
 msgid "Cancel your ride request first."
 msgstr "Primer cancel·la la teva sol·licitud de viatge."
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Car picture"
+msgstr "Imatge del cotxe"
+
 #: priv/static/app.js
 msgid "Cash"
 msgstr "Efectiu"
@@ -518,6 +536,10 @@ msgid "Couldn't block — try again"
 msgstr "No s'ha pogut bloquejar. Torna-ho a provar"
 
 #: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
+msgid "Couldn't check right now — try again in a moment"
+msgstr "Ara no s'ha pogut comprovar. Torna-ho a provar d'aquí a una estona"
+
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't check your browser — allow challenges.cloudflare.com, or try another browser"
 msgstr "No s'ha pogut comprovar el teu navegador. Permet challenges.cloudflare.com o prova un altre navegador"
 
@@ -634,6 +656,10 @@ msgctxt "the word typed to delete the account"
 msgid "DELETE"
 msgstr "SUPRIMEIX"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Decided"
+msgstr "Decidits"
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Decline"
 msgstr "Rebutja"
@@ -679,6 +705,13 @@ msgid "Dismiss reports: {name}"
 msgstr "Descarta les denúncies: {name}"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Dismissed"
+msgid_plural "Dismissed"
+msgstr[0] "Descartat"
+msgstr[1] "Descartat"
+msgstr[2] "Descartat"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Dismissed."
 msgstr "Descartat."
 
@@ -694,7 +727,7 @@ msgstr "Baixa"
 msgid "Draft"
 msgstr "Esborrany"
 
-#: priv/static/app.js, priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js, priv/static/index.html
 msgid "Drive"
 msgstr "Condueix"
 
@@ -1000,7 +1033,7 @@ msgstr "Navega"
 msgid "Navigation app"
 msgstr "App de navegació"
 
-#: priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/index.html
 msgid "Need a ride"
 msgstr "Necessito un viatge"
 
@@ -1020,13 +1053,17 @@ msgstr "Mai no es mostra a la teva targeta. Es guarda en aquest telèfon fins qu
 msgid "New messages"
 msgstr "Missatges nous"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No account"
 msgstr "Sense compte"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No appeals waiting."
 msgstr "No hi ha recursos pendents."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "No decided appeals."
+msgstr "Cap recurs decidit."
 
 #: priv/static/index.html
 msgid "No languages found"
@@ -1051,6 +1088,10 @@ msgstr "Encara cap lloc"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No reports waiting."
 msgstr "No hi ha denúncies pendents."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "No resolved reports."
+msgstr "Cap denúncia resolta."
 
 #: priv/static/app.js
 msgid "No ride requests waiting"
@@ -1108,7 +1149,7 @@ msgstr "Nota: massa llarga — com a màxim {n}"
 msgid "Nothing was taken back."
 msgstr "No s'ha retirat res."
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Nothing yet."
 msgstr "Encara res."
 
@@ -1123,6 +1164,10 @@ msgstr "Nom o foto ofensius"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "One of these isn't right — check it and save again."
 msgstr "Alguna cosa no és correcta: revisa-ho i torna a desar."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Open"
+msgstr "Obertes"
 
 #: priv/static/index.html
 msgid "Open directions in"
@@ -1150,6 +1195,10 @@ msgstr "taronja"
 msgctxt "car color"
 msgid "Other"
 msgstr "Un altre"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Over {n} KB: WhatsApp may show no picture."
+msgstr "Més de {n} kB: és possible que WhatsApp no mostri cap imatge."
 
 #: priv/static/notfound.html
 msgid "Page not found"
@@ -1213,6 +1262,10 @@ msgctxt "car color, describing a car"
 msgid "Purple"
 msgstr "lila"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Raised-hand picture"
+msgstr "Imatge de la mà alçada"
+
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Reason"
 msgstr "Motiu"
@@ -1255,9 +1308,14 @@ msgstr "Rebutja"
 msgid "Reject {name}"
 msgstr "Rebutja: {name}"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Rejected"
 msgstr "Rebutjat"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgctxt "people filter"
+msgid "Rejected"
+msgstr "Rebutjats"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Rejected."
@@ -1381,6 +1439,10 @@ msgstr "S'està demanant…"
 #: priv/static/index.html
 msgid "Requests"
 msgstr "Sol·licituds"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Resolved"
+msgstr "Resoltes"
 
 #: priv/static/app.js
 msgid "Ride ended"
@@ -1547,12 +1609,20 @@ msgid "Settings › Privacy & Security › Location Services › {app} › While
 msgstr "Configuració › Privacitat i seguretat › Localització › {app} › Mentre s'utilitza l'app, i activa Ubicació exacta"
 
 #: lib/hoodride_web/admin_lists.ex
+msgid "Show"
+msgstr "Mostra"
+
+#: lib/hoodride_web/admin_lists.ex
 msgid "Show more"
 msgstr "Mostra'n més"
 
 #: priv/static/app.js
 msgid "Show or hide the map's credits"
 msgstr "Mostra o amaga els crèdits del mapa"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Shown wherever the app shows its car or raised hand — on buttons and the map."
+msgstr "Es mostra allà on l'app mostra el cotxe o la mà alçada: als botons i al mapa."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Sign in with Google"
@@ -1823,6 +1893,10 @@ msgstr "Actualitzat a les {time}"
 #: priv/static/app.js
 msgid "Use here"
 msgstr "Fes servir aquí"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Waiting"
+msgstr "Pendents"
 
 #: priv/static/app.js
 msgid "Waiting for approval"
@@ -2347,6 +2421,10 @@ msgstr "{name} s'ha desconnectat. Prova amb un altre conductor"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "{network}: not a link to that site (https only)."
 msgstr "{network}: no és un enllaç a aquest lloc (només https)."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "{n} KB"
+msgstr "{n} kB"
 
 #: priv/static/distance.js
 msgid "{n} h ago"

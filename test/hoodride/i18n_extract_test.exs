@@ -245,6 +245,24 @@ defmodule Hoodride.I18n.ExtractTest do
     end
   end
 
+  # (review round N6 — gettext's msgctxt, as the app's tc) the same English
+  # word for a different idea: its own context — `I18n.tc(lang, "ctx", "…")`
+  test "the server's words with a context: found with it; a built one refused" do
+    src = """
+    I18n.tc(lang, "people filter", "Approved")
+    """
+
+    {:ok, [m]} = Extract.scan_ex(src, "s.ex")
+    assert {m.context, m.msgid, m.line} == {"people filter", "Approved", 1}
+    # (and into the list as the app's own contexted words are)
+    assert Extract.pot([m]) =~ ~s(msgctxt "people filter"\nmsgid "Approved")
+
+    for bad <- [~S|I18n.tc(lang, ctx, "a")|, ~S|I18n.tc(lang, "c", "a #{x}")|] do
+      assert {:error, [problem]} = Extract.scan_ex("\n" <> bad, "s.ex"), bad
+      assert problem =~ "s.ex:2:"
+    end
+  end
+
   # (round 37) counted words: I18n.tn(lang, "one", "many", n) — both forms
   # collected as one message; a form built at run time refused
   test "the server's counted messages: both forms, one message" do

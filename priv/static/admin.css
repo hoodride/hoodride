@@ -171,6 +171,20 @@ a { color: var(--link); }
 .admin-logo-current { width: 64px; height: 64px; border-radius: 14px; object-fit: cover; }
 /* (their shape from the img's width/height — Limits.preview_width/height:
    the browser's own aspect ratio from those) */
+/* the admin's car or raised hand, as the app shows it (next batch): on a
+   button at the text's height, its shape kept; in a round map marker, at
+   most 30 px either way (the app's own: styles.css .car-icon,
+   .marker-bubble) */
+.admin-icon-samples { display: flex; align-items: center; gap: 16px; margin: 0 0 8px; }
+.admin-icon-button { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 14px; background: #1d1d1f; color: #fff; font-weight: 600; }
+.admin-icon-button img { height: 1.15em; width: auto; max-width: 2.3em; }
+/* (the ✋ as the app's: a square box, her hand whole inside — styles.css
+   .emoji-icon: review round N5) */
+.admin-icon-box[data-kind="hand"] .admin-icon-button img { width: 1.2em; height: 1.2em; max-width: none; object-fit: contain; }
+/* (…and in the marker, 26 px as the map's ✋ — styles.css .marker-icon: round N6) */
+.admin-icon-box[data-kind="hand"] .admin-icon-marker img { width: 26px; height: 26px; }
+.admin-icon-marker { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; background: #1d1d1f; border: 2px solid var(--accent, #ffc107); box-shadow: 0 2px 8px rgba(0,0,0,0.5); box-sizing: border-box; }
+.admin-icon-marker img { width: 30px; height: 30px; object-fit: contain; }
 .admin-preview-current { width: 240px; max-width: 100%; height: auto; object-fit: cover; border-radius: 8px; }
 .admin-share { border: 1px solid var(--line, #ccc); border-radius: 12px; overflow: hidden; max-width: 420px; }
 .admin-share img { display: block; width: 100%; height: auto; object-fit: cover; }

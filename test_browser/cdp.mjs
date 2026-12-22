@@ -528,6 +528,9 @@ function page(cdp, sessionId, name, browserContextId) {
         async stop() {
           done = true;
           await send("Fetch.disable", {}).catch(() => {});
+          // (the offline worker back in the way too — a later step on this
+          // page sees what a phone sees: review round N6)
+          await send("Network.setBypassServiceWorker", { bypass: false }).catch(() => {});
         },
       };
     },
@@ -582,6 +585,8 @@ function page(cdp, sessionId, name, browserContextId) {
         async stop() {
           done = true;
           await send("Fetch.disable", {}).catch(() => {});
+          // (as failRequests: the offline worker back in the way — round N7)
+          await send("Network.setBypassServiceWorker", { bypass: false }).catch(() => {});
         },
       };
     },

@@ -160,12 +160,15 @@ own wording reviewed; the privacy page exists in every language you offer.)
   browser blocks Cloudflare's check (an ad blocker, a strict privacy
   setting). Allowing `challenges.cloudflare.com`, or another browser, fixes it.
 - *Sign-in goes back to the sign-in screen every time*: the hostname in the
-  widget doesn't match your site (step 1), or the secret key is wrong. The
-  server's log says nothing in that case (a failed check isn't an error);
-  check both keys.
-- *Cloudflare's check itself is down*: sign-in is let through, and the log
-  says `turnstile: Cloudflare's check unavailable` (`deploy/errors.sh`
-  shows it). It never locks people out.
+  widget doesn't match your site (step 1), or the secret key is wrong. Check
+  both keys. Many failed checks bring one warning, `turnstile: N checks
+  failed` (`deploy/errors.sh` shows it) — scripts trying to sign in, or
+  keys that don't match.
+- *Cloudflare's check itself is down*: the server asks once more, then
+  refuses the sign-in ("Couldn't check right now — try again in a moment")
+  and the log says `turnstile: Cloudflare's check unavailable … sign-ins
+  refused` (once a minute while it lasts) (`deploy/errors.sh` shows it). People already signed in aren't
+  affected; new sign-ins work again as soon as Cloudflare answers.
 
 **For tests:** Cloudflare publishes test keys: site key
 `1x00000000000000000000AA` with secret `1x0000000000000000000000000000000AA`

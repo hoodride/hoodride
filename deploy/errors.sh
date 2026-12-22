@@ -10,7 +10,8 @@
 #                           or its last run failed (a state NOW, not "since")
 #   sign-in: …              sign-ins that couldn't be read or deleted (the
 #                           privacy page: expired ones gone within a day)
-#   turnstile: …            Cloudflare's check down: sign-ins let through
+#   turnstile: …            Cloudflare's check down (sign-ins refused), or
+#                           many failed checks (scripts trying to sign in)
 # Run from this machine:
 #   deploy/errors.sh                  the last 24 hours
 #   deploy/errors.sh "2 hours ago"    any journalctl --since

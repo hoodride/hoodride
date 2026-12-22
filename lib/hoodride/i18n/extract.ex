@@ -302,6 +302,33 @@ defmodule Hoodride.I18n.Extract do
         end
       end)
 
+    # with a context: `I18n.tc(lang, "people filter", "Approved")` (review
+    # round N6 — gettext's msgctxt, as the app's tc)
+    {found, problems} =
+      Regex.scan(~r/(?<![\w.])(?:Hoodride\.)?I18n\.tc\(\s*[\w.]+\s*,\s*/, source, return: :index)
+      |> Enum.reduce({found, problems}, fn [{start, len}], {found, problems} ->
+        line = line_of(source, start)
+        rest = binary_part(source, start + len, byte_size(source) - start - len)
+
+        case Regex.run(
+               ~r/^"((?:[^"\\#]|\\.|#(?!\{))*)"\s*,\s*"((?:[^"\\#]|\\.|#(?!\{))*)"\s*\)/,
+               rest
+             ) do
+          [_, ctx, id] ->
+            un = &Regex.replace(~r/\\(.)/, &1, "\\1")
+
+            {[%{context: un.(ctx), msgid: un.(id), plural: nil, file: file, line: line} | found],
+             problems}
+
+          nil ->
+            {found,
+             [
+               "#{file}:#{line}: I18n.tc(…) needs plain \"text\" for its context and message — a message must be written out to be translated"
+               | problems
+             ]}
+        end
+      end)
+
     # counted ones: `I18n.tn(lang, "{count} person", "{count} people", n)`
     # (round 37 — CLDR's forms per language, as the app's tn)
     {found, problems} =

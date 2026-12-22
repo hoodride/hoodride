@@ -14,7 +14,16 @@ defmodule HoodrideWeb.AdminPeopleController do
   alias HoodrideWeb.AdminAuth
 
   import HoodrideWeb.AdminLists,
-    only: [batch_ask: 2, start_of: 3, place: 1, batch: 1, uncursor: 2, more_link: 4]
+    only: [
+      batch_ask: 2,
+      start_of: 3,
+      place: 1,
+      batch: 1,
+      uncursor: 2,
+      more_link: 4,
+      names_of: 1,
+      view_switch: 4
+    ]
 
   import HoodrideWeb.AdminPage,
     only: [
@@ -187,11 +196,40 @@ defmodule HoodrideWeb.AdminPeopleController do
   defp back_to(%{"from" => "reports"} = params), do: "/admin/reports?" <> place(params)
 
   defp back_to(params) do
-    case text(params["q"]) do
-      "" -> "/admin/people?" <> place(params)
-      q -> "/admin/people?" <> URI.encode_query(%{"q" => q}) <> "&" <> place(params)
+    case people_query(text(params["q"]), people_view(params)) do
+      query when query == %{} -> "/admin/people?" <> place(params)
+      query -> "/admin/people?" <> URI.encode_query(query) <> "&" <> place(params)
     end
   end
+
+  # (next batch, owner OK 2026-12-20) People's filters — the approvals
+  # history: All, Approved, Rejected; anything else: All
+  defp people_view(%{"view" => v}) when v in ["approved", "rejected"], do: v
+  defp people_view(_), do: nil
+
+  defp view_filter("approved"), do: :approved
+  defp view_filter("rejected"), do: :rejected
+  defp view_filter(_), do: nil
+
+  # (review round N6 — gettext's msgctxt) words for groups of people, their
+  # own — never the Activity entry's "Approved" (one thing done) beside
+  # them: in Spanish "Todos | Aprobados | Rechazados"
+  defp people_views(lang),
+    do: [
+      {nil, I18n.tc(lang, "people filter", "All")},
+      {"approved", I18n.tc(lang, "people filter", "Approved")},
+      {"rejected", I18n.tc(lang, "people filter", "Rejected")}
+    ]
+
+  defp people_query(q, view) do
+    %{}
+    |> then(&if(q == "", do: &1, else: Map.put(&1, "q", q)))
+    |> then(&if(view, do: Map.put(&1, "view", view), else: &1))
+  end
+
+  # (the filter carried by a form: the search, and each save's way back)
+  defp view_field(nil), do: ""
+  defp view_field(view), do: ~s(<input type="hidden" name="view" value="#{e(view)}">)
 
   # GET /admin/appeals
   def appeals(conn, params) do
@@ -256,7 +294,8 @@ defmodule HoodrideWeb.AdminPeopleController do
       id when is_integer(id) ->
         from_people = params["from"] == "people"
 
-        case Hoodride.Approvals.approve(id, AdminAuth.admin_identity(conn)) do
+        # (no Undo offered from People: nothing kept for one — round N5)
+        case Hoodride.Approvals.approve(id, AdminAuth.admin_identity(conn), undo: not from_people) do
           # (from People: back there, its place kept — round 31: a long
           # list left for Approvals)
           :ok when from_people -> redirect(conn, to: back_to(params) <> "done=approved")
@@ -417,7 +456,8 @@ defmodule HoodrideWeb.AdminPeopleController do
     # (owner, 2026-12-19: everyone A→Z, or those by that name — a batch at
     # a time, the next as the admin nears the bottom)
     last = uncursor(params["after"], :people)
-    {found, next} = Moderation.people_page(q, last, batch(params))
+    view = people_view(params)
+    {found, next} = Moderation.people_page(q, last, batch(params), view_filter(view))
 
     results =
       case found do
@@ -426,11 +466,12 @@ defmodule HoodrideWeb.AdminPeopleController do
         [] when last != nil ->
           if params["_batch"],
             do: ~s(<ul class="admin-people" data-paged></ul>),
-            else:
-              throw(
-                {:restart,
-                 start_of("/admin/people", if(q == "", do: %{}, else: %{"q" => q}), params)}
-              )
+            else: throw({:restart, start_of("/admin/people", people_query(q, view), params)})
+
+        # (a filter with no one in it, nothing searched: said as that —
+        # never "by that name" for a name never typed: review round N7)
+        [] when q == "" and view != nil ->
+          ~s(<p class="admin-muted">#{e(I18n.t(lang, "Nothing yet."))}</p>)
 
         [] ->
           ~s(<p class="admin-muted">#{e(I18n.t(lang, "No one by that name."))}</p>)
@@ -441,10 +482,11 @@ defmodule HoodrideWeb.AdminPeopleController do
           ctx = %{
             sent: Hoodride.Reports.sent_open(),
             admins: MapSet.new(Hoodride.Admin.identities()),
-            approvals: Hoodride.Approvals.mode()
+            approvals: Hoodride.Approvals.mode(),
+            view: view
           }
 
-          query = if q == "", do: %{}, else: %{"q" => q}
+          query = people_query(q, view)
 
           ~s(<ul class="admin-people" data-paged>#{Enum.map_join(found, &person(lang, &1, q, ctx))}</ul>) <>
             more_link(lang, "/admin/people", query, next)
@@ -453,8 +495,9 @@ defmodule HoodrideWeb.AdminPeopleController do
     """
     <section class="admin-card admin-wide">
       <h2>#{e(I18n.t(lang, "People"))}</h2>
+      #{view_switch(lang, "/admin/people", people_views(lang), view)}
       #{note}
-      <form method="get" action="/admin/people" class="admin-search" id="people-search" data-wait-ms="#{Limits.admin_search_wait_ms()}">
+      <form method="get" action="/admin/people" class="admin-search" id="people-search" data-wait-ms="#{Limits.admin_search_wait_ms()}">#{view_field(view)}
         <input type="search" name="q" class="admin-input" data-keep value="#{e(q)}" maxlength="#{Hoodride.Limits.people_search_chars()}" placeholder="#{e(I18n.t(lang, "Search by name"))}" aria-label="#{e(I18n.t(lang, "Search by name"))}" autocomplete="off">
         <button type="submit" class="admin-button">#{e(I18n.t(lang, "Search"))}</button>
       </form>
@@ -463,13 +506,24 @@ defmodule HoodrideWeb.AdminPeopleController do
     """
   end
 
-  defp person(lang, p, q, %{sent: sent, admins: admins, approvals: approvals}) do
+  defp person(lang, p, q, %{sent: sent, admins: admins, approvals: approvals} = ctx) do
     status =
       if(p.banned, do: ~s(<span class="admin-tag">#{e(I18n.t(lang, "Banned"))}</span>), else: "") <>
         if(p.reports_off and not p.banned,
           do: ~s( <span class="admin-tag">#{e(I18n.t(lang, "Can't report"))}</span>),
           else: ""
+        ) <>
+        if(p[:rejected],
+          do: ~s( <span class="admin-tag">#{e(I18n.t(lang, "Rejected"))}</span>),
+          else: ""
         )
+
+    # (turned down: why, as a ban's reason — next batch, owner OK 2026-12-20)
+    rejected_why =
+      if p[:rejected] and is_binary(p[:reject_reason]),
+        do:
+          ~s(<p class="admin-muted admin-reason">#{e(I18n.t(lang, "Reason"))}: <bdi>#{e(p.reject_reason)}</bdi></p>),
+        else: ""
 
     # (their reporting off, or on again — someone who misuses it: owner,
     # 2026-12-12; not for a banned account, which can't report at all)
@@ -487,7 +541,7 @@ defmodule HoodrideWeb.AdminPeopleController do
           #{csrf()}
           <input type="hidden" name="user_id" value="#{p.id}">
           <input type="hidden" name="what" value="#{what}">
-          <input type="hidden" name="q" value="#{e(q)}">
+          <input type="hidden" name="q" value="#{e(q)}">#{view_field(ctx[:view])}
           #{if what == "off", do: dismiss_sent_box(lang, sent[p.id], true, "stop-#{p.id}"), else: ""}
           <button type="submit" class="admin-link">#{e(label)}</button>
         </form>
@@ -504,7 +558,7 @@ defmodule HoodrideWeb.AdminPeopleController do
             #{csrf()}
             <input type="hidden" name="user_id" value="#{p.id}">
             <input type="hidden" name="ban_at" value="#{p.banned_at}">
-            <input type="hidden" name="q" value="#{e(q)}">
+            <input type="hidden" name="q" value="#{e(q)}">#{view_field(ctx[:view])}
             <button type="submit" class="admin-button">#{fill(I18n.t(lang, "Lift the ban on {name}"), name: name_html(p.name))}</button>
           </form>
         </details>
@@ -521,7 +575,7 @@ defmodule HoodrideWeb.AdminPeopleController do
           <form method="post" action="/admin/people/ban" class="admin-form">
             #{csrf()}
             <input type="hidden" name="user_id" value="#{p.id}">
-            <input type="hidden" name="q" value="#{e(q)}">
+            <input type="hidden" name="q" value="#{e(q)}">#{view_field(ctx[:view])}
             <input type="hidden" name="ride" value="#{if ride == "", do: 0, else: 1}">
             #{ride}
             <label>#{e(I18n.t(lang, "Reason — they'll see it"))}
@@ -543,7 +597,7 @@ defmodule HoodrideWeb.AdminPeopleController do
           #{csrf()}
           <input type="hidden" name="user_id" value="#{p.id}">
           <input type="hidden" name="from" value="people">
-          <input type="hidden" name="q" value="#{e(q)}">
+          <input type="hidden" name="q" value="#{e(q)}">#{view_field(ctx[:view])}
           <button type="submit" class="admin-link">#{e(I18n.t(lang, "Approve"))}</button>
         </form>
         """
@@ -561,7 +615,7 @@ defmodule HoodrideWeb.AdminPeopleController do
               #{csrf()}
               <input type="hidden" name="user_id" value="#{p.id}">
               <input type="hidden" name="from" value="people">
-              <input type="hidden" name="q" value="#{e(q)}">
+              <input type="hidden" name="q" value="#{e(q)}">#{view_field(ctx[:view])}
               <button type="submit" class="admin-button admin-danger">#{fill(I18n.t(lang, "Take back approval: {name}"), name: name_html(p.name))}</button>
             </form>
           </details>
@@ -576,7 +630,7 @@ defmodule HoodrideWeb.AdminPeopleController do
     """
     <li class="admin-person">
       #{avatar(p.photo, p.name)}
-      <div class="admin-person-text"><strong>#{name_html(p.name)}</strong> #{status}<span>#{fill(I18n.t(lang, "Joined {date}"), date: date(p.joined))}</span></div>
+      <div class="admin-person-text"><strong>#{name_html(p.name)}</strong> #{status}<span>#{fill(I18n.t(lang, "Joined {date}"), date: date(p.joined))}</span>#{rejected_why}</div>
       <div class="admin-person-action">#{action}</div>
     </li>
     """
@@ -743,6 +797,82 @@ defmodule HoodrideWeb.AdminPeopleController do
   defp reason_label(lang, "offensive"), do: I18n.t(lang, "Offensive name or photo")
   defp reason_label(lang, _), do: I18n.t(lang, "Something else")
 
+  # (next batch, owner OK 2026-12-20) the Reports view switch — Open, the
+  # list to work through; Resolved, what was decided (read-only)
+  defp reports_views(lang),
+    do: [{nil, I18n.t(lang, "Open")}, {"resolved", I18n.t(lang, "Resolved")}]
+
+  defp reports_page(lang, %{"view" => "resolved"} = params) do
+    last = uncursor(params["after"], :at)
+    {list, next} = Hoodride.Reports.resolved_page(last, batch(params))
+    names = names_of(Enum.map(list, & &1.decided_by))
+
+    rows =
+      case list do
+        [] when last != nil ->
+          if params["_batch"],
+            do: ~s(<ul class="admin-people" data-paged></ul>),
+            else: throw({:restart, "/admin/reports?view=resolved"})
+
+        [] ->
+          ~s(<p class="admin-muted" data-empty>#{e(I18n.t(lang, "No resolved reports."))}</p>)
+
+        list ->
+          items =
+            Enum.map_join(list, fn g ->
+              reports =
+                Enum.map_join(g.reports, fn r ->
+                  by = r.reporter_name || I18n.t(lang, "No account")
+
+                  """
+                  <li><strong>#{e(reason_label(lang, r.reason))}</strong> · #{name_html(by)} · #{date(r.at)}#{if r.details, do: ~s(<p dir="auto">#{e(r.details)}</p>), else: ""}</li>
+                  """
+                end)
+
+              decision =
+                if g.decision == "banned",
+                  do: I18n.t(lang, "Banned"),
+                  # (review round N2 — gettext's plural forms: a card of one
+                  # report says so in languages that mark it; English the same)
+                  # (round N5: with no number shown, the singular only for
+                  # ONE — 21 is Russian's "one" category)
+                  else:
+                    I18n.tn(
+                      lang,
+                      "Dismissed",
+                      "Dismissed",
+                      if(length(g.reports) == 1, do: 1, else: 2)
+                    )
+
+              who = Map.get(names, g.decided_by) || I18n.t(lang, "No account")
+              name = g.name || I18n.t(lang, "Deleted account")
+
+              """
+              <li class="admin-person admin-appeal admin-history">
+                #{avatar(g.photo, name)}
+                <div class="admin-person-text">
+                  <strong>#{name_html(name)}</strong>#{deleted_tag(lang, g)}
+                  <span><span class="admin-tag">#{e(decision)}</span> · #{name_html(who)} · #{date(g.decided_at)}</span>
+                  <span>#{reported_by(lang, g.reporters)}</span>
+                  <ul class="admin-reports">#{reports}</ul>
+                </div>
+              </li>
+              """
+            end)
+
+          ~s(<ul class="admin-people" data-paged>#{items}</ul>) <>
+            more_link(lang, "/admin/reports", %{"view" => "resolved"}, next)
+      end
+
+    """
+    <section class="admin-card admin-wide">
+      <h2>#{e(I18n.t(lang, "Reports"))}</h2>
+      #{view_switch(lang, "/admin/reports", reports_views(lang), "resolved")}
+      #{rows}
+    </section>
+    """
+  end
+
   defp reports_page(lang, params) do
     note =
       case params do
@@ -875,7 +1005,62 @@ defmodule HoodrideWeb.AdminPeopleController do
     """
     <section class="admin-card admin-wide">
       <h2>#{e(I18n.t(lang, "Reports"))}</h2>
+      #{view_switch(lang, "/admin/reports", reports_views(lang), nil)}
       #{bar}#{note}
+      #{rows}
+    </section>
+    """
+  end
+
+  # (next batch, owner OK 2026-12-20) the Appeals view switch
+  defp appeals_views(lang),
+    do: [{nil, I18n.t(lang, "Waiting")}, {"decided", I18n.t(lang, "Decided")}]
+
+  defp appeals_page(lang, %{"view" => "decided"} = params) do
+    last = uncursor(params["after"], :at)
+    {list, next} = Moderation.decided_appeals_page(last, batch(params))
+    names = names_of(Enum.map(list, & &1.decided_by))
+
+    rows =
+      case list do
+        [] when last != nil ->
+          if params["_batch"],
+            do: ~s(<ul class="admin-people" data-paged></ul>),
+            else: throw({:restart, "/admin/appeals?view=decided"})
+
+        [] ->
+          ~s(<p class="admin-muted" data-empty>#{e(I18n.t(lang, "No decided appeals."))}</p>)
+
+        list ->
+          items =
+            Enum.map_join(list, fn a ->
+              decision =
+                if a.decision == "lifted",
+                  do: I18n.t(lang, "Ban lifted"),
+                  else: I18n.t(lang, "Ban kept")
+
+              who = Map.get(names, a.decided_by) || I18n.t(lang, "No account")
+
+              """
+              <li class="admin-person admin-appeal admin-history">
+                #{avatar(a.photo, a.name)}
+                <div class="admin-person-text">
+                  <strong>#{name_html(a.name)}</strong>
+                  <span><span class="admin-tag">#{e(decision)}</span> · #{name_html(who)} · #{date(a.decided_at)}</span>
+                  <p dir="auto">#{e(a.message)}</p>
+                </div>
+              </li>
+              """
+            end)
+
+          ~s(<ul class="admin-people" data-paged>#{items}</ul>) <>
+            more_link(lang, "/admin/appeals", %{"view" => "decided"}, next)
+      end
+
+    """
+    <section class="admin-card admin-wide">
+      <h2>#{e(I18n.t(lang, "Appeals"))}</h2>
+      #{view_switch(lang, "/admin/appeals", appeals_views(lang), "decided")}
       #{rows}
     </section>
     """
@@ -957,6 +1142,7 @@ defmodule HoodrideWeb.AdminPeopleController do
     """
     <section class="admin-card admin-wide">
       <h2>#{e(I18n.t(lang, "Appeals"))}</h2>
+      #{view_switch(lang, "/admin/appeals", appeals_views(lang), nil)}
       #{bar}#{note}
       #{rows}
     </section>

@@ -843,8 +843,8 @@ Design notes:
     the sockets' and the static files' answers, which came before it (round
     43: a POST to `/socket/websocket` with a body). The admin panel's forms:
     read by its own pipeline, up to `Limits.admin_form_bytes`, and closed
-    after like any other non-JSON body; its two picture uploads (`/admin/look/logo`,
-    `/admin/look/preview` — matched by their path segments, as the router
+    after like any other non-JSON body; its picture uploads (`/admin/look/logo`,
+    `/admin/look/preview`, `/admin/look/icon` — matched by their path segments, as the router
     reads them: a trailing or doubled slash too, round 46) up to
     `Limits.brand_upload_bytes`, read only after
     the admin check, and always closed after (round 41: refused at 64 KB, a
@@ -3201,8 +3201,17 @@ standard (the owner's rule: no wheels reinvented):
   page is put in place, or after ANY fold is opened or shut (a confirm fold
   since B7, a report's chat too since B14), every press is dropped — a
   quick tap elsewhere then needs a retap (Chromium's protector: input just
-  after the UI changed). Narrowing that to the controls that moved: next
-  batch. The page reads its marker before its list (round 66): an item
+  after the UI changed). Narrowing that to the controls a fold showed or
+  moved was tried (next batch) and undone in review round N1: a confirm
+  fold's button keeps its box while closed (::details-content's
+  content-visibility — Chromium, and current Safari and Firefox), so it was
+  never "just shown"; and a fold shut at the page's end has the browser
+  pull the view up — the rows come down under the finger, read as the
+  admin's own scroll (journey adminfold, "a fold shut at the bottom").
+  "On screen" is the layout viewport's height
+  (documentElement.clientHeight), as the boxes' own coordinates —
+  innerHeight is the pinch-zoomed part in Safari and Firefox (MDN's
+  viewport concepts; Firefox bug 1598487). The page reads its marker before its list (round 66): an item
   arriving in between brings the bar on the next ask, never lost. Stale
   actions are guarded by the server, not the bar: Dismiss decides only up
   to the newest report shown (`upto`), Lift ban only the ban shown
@@ -3650,6 +3659,37 @@ adminlook (Today and Activity: page tests).
   same way). A preview whose file is gone counts as none (BrandFiles.preview).
   A renamed app without a logo gets the car-alone icons on the home screen
   too.
+- **The link picture's size** (next batch, owner 2026-12-20): WhatsApp
+  reportedly shows no picture past ~300 KB (not official; Facebook takes
+  8 MB), so admin.js steps the JPEG's quality down from
+  `preview_jpeg_quality` by `preview_quality_step` until it's within
+  `preview_target_bytes`, never below `preview_min_quality`; the Look card
+  shows the kept file's size and, past the target, says so.
+- **The car and raised hand** (BrandFiles.app_icon/1 — next batch, owner
+  2026-12-20): the admin may upload their own, one picture each, separate
+  from the logo (a logo may hold words; the logo's fallback stays the app's
+  car). Drawn in the admin's browser with its shape kept — longest side
+  `brand_icon_px` (192), the other at least half, see-through PNG — and
+  checked by its bytes (signature + IHDR, `brand_icon_bytes`, 256 KB:
+  Discord's emoji limit; a 192 px RGBA PNG is ~148 KB at worst). The page
+  names it wherever the app showed car.png or hand.svg (PageController's
+  with_app_icons, before the logo's mark is filled) and in a meta each for
+  app.js (buttons, text, map markers; where a photo would be, the picture
+  whole in the round). The Look card shows it on a button and in a marker.
+  Her picture failing to load (offline, the phone's copy gone — the
+  offline copy keeps the app's own, never /brand/): the app's own instead,
+  wherever it was — a fallback on EACH picture (the HTML spec: an image's
+  error is fired at it and its ancestors only — a page-wide listener missed
+  a marker drawn before it was shown: review round N3), and the page's own
+  pictures checked when app.js starts (one that failed before it ran:
+  complete, no size); where a photo would be, the app's own round car or
+  hand. Offline the stand-ins come from the offline copy under their
+  versioned addresses (sw.js OWN_PICTURES — the Cache API's ignoreSearch,
+  each deploy's cache holding only its own build; a pattern, never quoted
+  names, which the server stamps with versions: review round N5). A failure
+  remembered a minute: a car or ✋ drawn meanwhile is the app's own at once
+  (negative caching). The kept turn-down for an Undo: only where one is
+  offered (the Approvals list) — GDPR's data minimisation. The server takes a PNG only with IHDR's length 13.
 - **Look previews**: the logo and link picture in use beside their pickers
   (Shopify, WordPress Site Icon), and "Roughly how a shared link looks" —
   one generic card (the picture shared — 1.91:1, or square when it's the
@@ -4594,9 +4634,36 @@ here say the rest.
   tap POSTs the pass as JSON to `/auth/start`; the server checks it with
   Cloudflare (hostname, the `signin` action, the visitor's address, an
   idempotency key; junk refused unasked) and allows ONE start for a minute.
-  Cloudflare unreachable: let through, logged; a failed check: never. Not on
+  Cloudflare unreachable: asked once more (`turnstile_retry_ms`, the same
+  idempotency key), then REFUSED — "Couldn't check right now — try again in
+  a moment" — and logged (owner, 2026-12-20: it used to let the sign-in
+  through; Cloudflare's docs retry, and every example rejects). Both asks
+  and the pause within ONE deadline set at the start (`turnstile_total_ms`,
+  10 s — each ask gets the smaller of `turnstile_verify_ms` and what's
+  left, connecting and answering together; a retry that can't fit isn't
+  made — at least half an ask's limit left, round N2), well inside the
+  app's and the admin page's 15 s (review round N1:
+  a slow connect then a slow answer ran to ~17 s, the app gave up first
+  and said something else). Never counted as a failed check. A failed
+  check: refused, counted site-wide — one warning past the mark
+  (`SignInFailures.check_failed`), never a block. Not on
   the live connection or the API — a pass is single-use per action, and a
   sign-in already guards those (TurnstileTest, journey `turnstile`).
+- **Cut off — told, then closed** (next batch, UserSocket.cut_off/1: a
+  ban, a deletion, a sign-out, approvals): each device in use gets
+  "access_changed" from its own channel, then the close (one sender, in
+  order); it asks for a fresh pass a random moment later (up to 1 s —
+  AWS's backoff and jitter: approvals turned on cuts off many at once) —
+  ONE ask: the close's own failed reconnect leaves it to that one (single
+  flight, round N2) — and
+  shows its screen in seconds. A device JOINING as the cut came (its
+  channel subscribed only once join/3 returned) misses the word: every
+  connection there at the cut and still open `cut_off_close_ms` later is
+  closed then (none there: no timer — round N2); one made after the cut is
+  left alone (review round N1;
+  AccessChangedTest, journey `accesschanged`). A phone told it's signed
+  out wipes what it kept of the account when it reloads (boot's
+  onSignedOut — journey `signedout`).
   **On since 2026-11-14**, with its privacy-policy line (all 51 pages).
   The box sits out of the layout under the buttons and shows only when
   Cloudflare wants a click (before/after-interactive callbacks — even
@@ -4629,6 +4696,19 @@ here say the rest.
   `NOPASSWD: ALL` goes only once the account has a password (owner: not yet).
 - **The secrets file is root's alone** (0600; the tunnel's group could read
   every secret) (ServerHardeningTest).
+- **One deploy at a time** (next batch): deploy.sh holds a lock
+  (`flock -n` on /opt/hoodride/.deploy.lock, flock(1)'s own pattern) for its
+  whole run — a second one started meanwhile stops, saying so.
+- **The settings systemd RUNS are checked before a build** (next batch,
+  `deploy/units_check.sh`): the app's unit installed as this version's;
+  both units read by systemd (NeedDaemonReload "no" — anything else, an
+  unreadable answer included, stops it); the running tunnel started after
+  its settings changed (`tunnel_restart.sh --check`; a start time it can't
+  read is said, not a stop — setup.sh restarts on that, and a check that
+  could never pass would stop every deploy). Each stop says to run
+  setup.sh, which always restarts the tunnel when that run changed its
+  unit (`--changed`). Its settings file dated later than now (the clock set
+  back): said, never a stop — GNU make's "clock skew detected" (round N2). Every branch run on Linux (DeployRollbackTest).
 
 ### The app
 - The map is made BEFORE the connection (it was blank for as long as the

@@ -104,6 +104,29 @@ defmodule Hoodride.TranslationsTest do
     end
   end
 
+  # (review round N1) one word per idea: the history views' tags — a
+  # report dismissed (Reports, Resolved) and a person turned down (People,
+  # Rejected) — never the same words in any language (10 had one word for
+  # both: an admin couldn't tell them apart)
+  test "the history tags: Dismissed and Rejected never the same words" do
+    # (round N2: Dismissed counted — each of its forms)
+    for lang <- languages() do
+      ps = pairs(lang)
+      rejected = for {"Rejected", tr} <- ps, do: tr
+      dismissed = for {"Dismissed", tr} <- ps, do: tr
+      assert rejected != [] and dismissed != [], lang
+
+      # (never the same — nor nearly: Polish had Odrzucone / Odrzucono, one
+      # letter apart — round N3)
+      for d <- dismissed, r <- rejected do
+        refute d == r, "#{lang}: both #{inspect(d)}"
+
+        assert String.jaro_distance(d, r) < 0.9,
+               "#{lang}: #{inspect(d)} and #{inspect(r)} nearly the same"
+      end
+    end
+  end
+
   test "the glossary's never-words" do
     for lang <- languages(), {_en, tr} <- pairs(lang), re <- Map.get(@never, lang, []) do
       refute tr =~ re, "#{lang}: #{inspect(tr)}"

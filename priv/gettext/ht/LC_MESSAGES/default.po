@@ -106,6 +106,11 @@ msgid "Admins can't be banned — remove them as admin first."
 msgstr "Ou pa ka entèdi yon administratè — retire l nan administratè anvan."
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgctxt "people filter"
+msgid "All"
+msgstr "Tout moun"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Allow reports again"
 msgstr "Kite l siyale ankò"
 
@@ -202,6 +207,11 @@ msgid "Approved"
 msgstr "Apwouve"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgctxt "people filter"
+msgid "Approved"
+msgstr "Apwouve"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Approved."
 msgstr "Apwouve."
 
@@ -246,10 +256,14 @@ msgid "Ban"
 msgstr "Entèdi"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Ban kept"
+msgstr "Entèdiksyon an rete"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Ban kept."
 msgstr "Entèdiksyon an rete."
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Ban lifted"
 msgstr "Entèdiksyon an leve"
 
@@ -389,6 +403,10 @@ msgstr "Anile demann woulib ou a anvan"
 msgid "Cancel your ride request first."
 msgstr "Anile demann woulib ou a anvan."
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Car picture"
+msgstr "Imaj machin nan"
+
 #: priv/static/app.js
 msgid "Cash"
 msgstr "Kach"
@@ -518,6 +536,10 @@ msgid "Couldn't block — try again"
 msgstr "Pa t ka bloke — eseye ankò"
 
 #: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
+msgid "Couldn't check right now — try again in a moment"
+msgstr "Nou pa t ka verifye kounye a — eseye ankò nan yon ti moman"
+
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't check your browser — allow challenges.cloudflare.com, or try another browser"
 msgstr "Nou pa t ka verifye navigatè w la — otorize challenges.cloudflare.com, oswa eseye yon lòt navigatè"
 
@@ -634,6 +656,10 @@ msgctxt "the word typed to delete the account"
 msgid "DELETE"
 msgstr "EFASE"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Decided"
+msgstr "Deside"
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Decline"
 msgstr "Refize"
@@ -679,6 +705,11 @@ msgid "Dismiss reports: {name}"
 msgstr "Mete siyalman yo sou kote: {name}"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Dismissed"
+msgid_plural "Dismissed"
+msgstr[0] "Mete sou kote"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Dismissed."
 msgstr "Mete sou kote."
 
@@ -694,7 +725,7 @@ msgstr "Telechaje"
 msgid "Draft"
 msgstr "Bouyon"
 
-#: priv/static/app.js, priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js, priv/static/index.html
 msgid "Drive"
 msgstr "Kondui"
 
@@ -1000,7 +1031,7 @@ msgstr "Navige"
 msgid "Navigation app"
 msgstr "Aplikasyon navigasyon"
 
-#: priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/index.html
 msgid "Need a ride"
 msgstr "Bezwen woulib"
 
@@ -1020,13 +1051,17 @@ msgstr "Li pa janm parèt sou kat ou. Li rete sou telefòn sa a jiskaske ou deko
 msgid "New messages"
 msgstr "Nouvo mesaj"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No account"
 msgstr "Pa gen kont"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No appeals waiting."
 msgstr "Pa gen apèl k ap tann."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "No decided appeals."
+msgstr "Pa gen apèl ki deside."
 
 #: priv/static/index.html
 msgid "No languages found"
@@ -1051,6 +1086,10 @@ msgstr "Poko gen kote"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No reports waiting."
 msgstr "Pa gen siyalman k ap tann."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "No resolved reports."
+msgstr "Pa gen siyalman ki regle."
 
 #: priv/static/app.js
 msgid "No ride requests waiting"
@@ -1108,7 +1147,7 @@ msgstr "Nòt: twò long — pou pi plis {n}"
 msgid "Nothing was taken back."
 msgstr "Anyen pa retire."
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Nothing yet."
 msgstr "Poko gen anyen."
 
@@ -1123,6 +1162,10 @@ msgstr "Non oswa foto ki ofansan"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "One of these isn't right — check it and save again."
 msgstr "Youn nan sa yo pa bon — tcheke epi anrejistre ankò."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Open"
+msgstr "Louvri"
 
 #: priv/static/index.html
 msgid "Open directions in"
@@ -1150,6 +1193,10 @@ msgstr "oranj"
 msgctxt "car color"
 msgid "Other"
 msgstr "Lòt"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Over {n} KB: WhatsApp may show no picture."
+msgstr "Plis pase {n} KB: WhatsApp ka pa montre okenn imaj."
 
 #: priv/static/notfound.html
 msgid "Page not found"
@@ -1213,6 +1260,10 @@ msgctxt "car color, describing a car"
 msgid "Purple"
 msgstr "vyolèt"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Raised-hand picture"
+msgstr "Imaj men leve a"
+
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Reason"
 msgstr "Rezon"
@@ -1255,7 +1306,12 @@ msgstr "Refize"
 msgid "Reject {name}"
 msgstr "Refize: {name}"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Rejected"
+msgstr "Refize"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgctxt "people filter"
 msgid "Rejected"
 msgstr "Refize"
 
@@ -1379,6 +1435,10 @@ msgstr "N ap mande…"
 #: priv/static/index.html
 msgid "Requests"
 msgstr "Demann"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Resolved"
+msgstr "Regle"
 
 #: priv/static/app.js
 msgid "Ride ended"
@@ -1545,12 +1605,20 @@ msgid "Settings › Privacy & Security › Location Services › {app} › While
 msgstr "Settings › Privacy & Security › Location Services › {app} › While Using the App, epi limen Precise Location"
 
 #: lib/hoodride_web/admin_lists.ex
+msgid "Show"
+msgstr "Montre"
+
+#: lib/hoodride_web/admin_lists.ex
 msgid "Show more"
 msgstr "Montre plis"
 
 #: priv/static/app.js
 msgid "Show or hide the map's credits"
 msgstr "Montre oswa kache kredi kat la"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Shown wherever the app shows its car or raised hand — on buttons and the map."
+msgstr "Li parèt tout kote aplikasyon an montre machin li oswa men leve li — sou bouton yo ak sou kat la."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Sign in with Google"
@@ -1821,6 +1889,10 @@ msgstr "Mete ajou {time}"
 #: priv/static/app.js
 msgid "Use here"
 msgstr "Sèvi isit"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Waiting"
+msgstr "Ap tann"
 
 #: priv/static/app.js
 msgid "Waiting for approval"
@@ -2331,6 +2403,10 @@ msgstr "{name} soti an liy — eseye yon lòt chofè"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "{network}: not a link to that site (https only)."
 msgstr "{network}: sa a se pa yon lyen pou sit sa a (https sèlman)."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "{n} KB"
+msgstr "{n} KB"
 
 #: priv/static/distance.js
 msgid "{n} h ago"

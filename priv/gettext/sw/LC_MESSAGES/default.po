@@ -106,6 +106,11 @@ msgid "Admins can't be banned — remove them as admin first."
 msgstr "Msimamizi hawezi kupigwa marufuku — mwondoe kwanza kama msimamizi."
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgctxt "people filter"
+msgid "All"
+msgstr "Wote"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Allow reports again"
 msgstr "Ruhusu kuripoti tena"
 
@@ -202,6 +207,11 @@ msgid "Approved"
 msgstr "Imeidhinishwa"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgctxt "people filter"
+msgid "Approved"
+msgstr "Walioidhinishwa"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Approved."
 msgstr "Imeidhinishwa."
 
@@ -246,10 +256,14 @@ msgid "Ban"
 msgstr "Piga marufuku"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Ban kept"
+msgstr "Marufuku inabaki"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Ban kept."
 msgstr "Marufuku inabaki."
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Ban lifted"
 msgstr "Marufuku imeondolewa"
 
@@ -389,6 +403,10 @@ msgstr "Ghairi kwanza ombi lako la safari"
 msgid "Cancel your ride request first."
 msgstr "Ghairi kwanza ombi lako la safari."
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Car picture"
+msgstr "Picha ya gari"
+
 #: priv/static/app.js
 msgid "Cash"
 msgstr "Pesa taslimu"
@@ -518,6 +536,10 @@ msgid "Couldn't block — try again"
 msgstr "Imeshindwa kuzuia — jaribu tena"
 
 #: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
+msgid "Couldn't check right now — try again in a moment"
+msgstr "Imeshindwa kukagua sasa hivi — jaribu tena baada ya muda mfupi"
+
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't check your browser — allow challenges.cloudflare.com, or try another browser"
 msgstr "Imeshindwa kukagua kivinjari chako — ruhusu challenges.cloudflare.com, au jaribu kivinjari kingine"
 
@@ -634,6 +656,10 @@ msgctxt "the word typed to delete the account"
 msgid "DELETE"
 msgstr "FUTA"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Decided"
+msgstr "Zilizoamuliwa"
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Decline"
 msgstr "Kataa"
@@ -679,6 +705,12 @@ msgid "Dismiss reports: {name}"
 msgstr "Puuza ripoti: {name}"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Dismissed"
+msgid_plural "Dismissed"
+msgstr[0] "Imepuuzwa"
+msgstr[1] "Imepuuzwa"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Dismissed."
 msgstr "Imepuuzwa."
 
@@ -694,7 +726,7 @@ msgstr "Pakua"
 msgid "Draft"
 msgstr "Rasimu"
 
-#: priv/static/app.js, priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js, priv/static/index.html
 msgid "Drive"
 msgstr "Endesha"
 
@@ -1000,7 +1032,7 @@ msgstr "Elekeza njia"
 msgid "Navigation app"
 msgstr "Programu ya maelekezo"
 
-#: priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/index.html
 msgid "Need a ride"
 msgstr "Nahitaji safari"
 
@@ -1020,13 +1052,17 @@ msgstr "Haionyeshwi kamwe kwenye kadi yako. Huhifadhiwa kwenye simu hii hadi uta
 msgid "New messages"
 msgstr "Ujumbe mpya"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No account"
 msgstr "Hakuna akaunti"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No appeals waiting."
 msgstr "Hakuna rufaa zinazosubiri."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "No decided appeals."
+msgstr "Hakuna rufaa zilizoamuliwa."
 
 #: priv/static/index.html
 msgid "No languages found"
@@ -1051,6 +1087,10 @@ msgstr "Bado hakuna maeneo"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No reports waiting."
 msgstr "Hakuna ripoti zinazosubiri."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "No resolved reports."
+msgstr "Hakuna ripoti zilizoshughulikiwa."
 
 #: priv/static/app.js
 msgid "No ride requests waiting"
@@ -1108,7 +1148,7 @@ msgstr "Dokezo: refu mno — si zaidi ya {n}"
 msgid "Nothing was taken back."
 msgstr "Hakuna kilichoondolewa."
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Nothing yet."
 msgstr "Bado hakuna kitu."
 
@@ -1123,6 +1163,10 @@ msgstr "Jina au picha ya kuudhi"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "One of these isn't right — check it and save again."
 msgstr "Kimoja kati ya hivi si sahihi — kiangalie na uhifadhi tena."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Open"
+msgstr "Zilizo wazi"
 
 #: priv/static/index.html
 msgid "Open directions in"
@@ -1150,6 +1194,10 @@ msgstr "ya rangi ya chungwa"
 msgctxt "car color"
 msgid "Other"
 msgstr "Nyingine"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Over {n} KB: WhatsApp may show no picture."
+msgstr "Zaidi ya KB {n}: huenda WhatsApp isionyeshe picha."
 
 #: priv/static/notfound.html
 msgid "Page not found"
@@ -1213,6 +1261,10 @@ msgctxt "car color, describing a car"
 msgid "Purple"
 msgstr "ya zambarau"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Raised-hand picture"
+msgstr "Picha ya mkono ulioinuliwa"
+
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Reason"
 msgstr "Sababu"
@@ -1255,9 +1307,14 @@ msgstr "Kataa"
 msgid "Reject {name}"
 msgstr "Kataa: {name}"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Rejected"
 msgstr "Imekataliwa"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgctxt "people filter"
+msgid "Rejected"
+msgstr "Waliokataliwa"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Rejected."
@@ -1380,6 +1437,10 @@ msgstr "Inaomba…"
 #: priv/static/index.html
 msgid "Requests"
 msgstr "Maombi"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Resolved"
+msgstr "Zilizoshughulikiwa"
 
 #: priv/static/app.js
 msgid "Ride ended"
@@ -1546,12 +1607,20 @@ msgid "Settings › Privacy & Security › Location Services › {app} › While
 msgstr "Settings › Privacy & Security › Location Services › {app} › While Using the App, kisha uwashe Precise Location"
 
 #: lib/hoodride_web/admin_lists.ex
+msgid "Show"
+msgstr "Onyesha"
+
+#: lib/hoodride_web/admin_lists.ex
 msgid "Show more"
 msgstr "Onyesha zaidi"
 
 #: priv/static/app.js
 msgid "Show or hide the map's credits"
 msgstr "Onyesha au ficha wachangiaji wa ramani"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Shown wherever the app shows its car or raised hand — on buttons and the map."
+msgstr "Huonyeshwa popote programu inapoonyesha gari lake au mkono ulioinuliwa — kwenye vitufe na kwenye ramani."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Sign in with Google"
@@ -1822,6 +1891,10 @@ msgstr "Imesasishwa {time}"
 #: priv/static/app.js
 msgid "Use here"
 msgstr "Tumia hapa"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Waiting"
+msgstr "Zinazosubiri"
 
 #: priv/static/app.js
 msgid "Waiting for approval"
@@ -2339,6 +2412,10 @@ msgstr "{name} hayupo mtandaoni tena — jaribu dereva mwingine"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "{network}: not a link to that site (https only)."
 msgstr "{network}: si kiungo cha tovuti hiyo (https pekee)."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "{n} KB"
+msgstr "KB {n}"
 
 #: priv/static/distance.js
 msgid "{n} h ago"

@@ -273,6 +273,9 @@ defmodule Hoodride.Admin do
     n
   end
 
+  @doc "The newest admin action's id (nil: none) — Activity's marker (HoodrideWeb.AdminLists)."
+  def newest_action_id, do: Repo.one(from(a in "admin_actions", select: max(a.id)))
+
   @doc "The most recent admin actions (at most `limit`), newest first."
   def actions(limit \\ Hoodride.Limits.admin_list_page()) do
     {page, _} = actions_page(nil, limit)

@@ -21,10 +21,7 @@ defmodule HoodrideWeb.BrandController do
          {which, path, {:ok, bytes}} <- read_or_own(name, which, path) do
       conn
       # (a picture's type alone: no "charset", which only text has — round 38)
-      |> put_resp_content_type(
-        if(String.ends_with?(path, ".jpg"), do: "image/jpeg", else: "image/png"),
-        nil
-      )
+      |> put_resp_content_type(type(path), nil)
       |> put_resp_header("cache-control", cache(which))
       |> put_resp_header("x-content-type-options", "nosniff")
       |> send_resp(200, bytes)
@@ -44,7 +41,10 @@ defmodule HoodrideWeb.BrandController do
     "icon-180.png" => "icon-plain-180.png",
     "icon-32.png" => "icon-plain-192.png",
     "preview.png" => "og.png",
-    "preview.jpg" => "og.png"
+    "preview.jpg" => "og.png",
+    # (the admin's car or raised hand gone: the app's own)
+    "car.png" => "car.png",
+    "hand.png" => "hand.svg"
   }
   defp own(name) do
     case @own[name] do
@@ -72,7 +72,7 @@ defmodule HoodrideWeb.BrandController do
   # request). A version's file never changes (its version in its name), so
   # its path is its key. In an ETS table (not persistent_term: two versions
   # on disk, asked in turn, would replace it at every ask — each a pass over
-  # every process). Bounded: only the six names, only paths on disk when
+  # every process). Bounded: only the eight names, only paths on disk when
   # read (the current, the one before — BrandFiles' pruning — and the app's
   # own); at a name's next new path its entries whose file is gone are
   # dropped — until then one may outlive its file (a preview gone from PNG
@@ -101,6 +101,15 @@ defmodule HoodrideWeb.BrandController do
           :ets.insert(@table, {{name, path}, bytes})
           {:ok, bytes}
         end
+    end
+  end
+
+  defp type(path) do
+    case Path.extname(path) do
+      ".jpg" -> "image/jpeg"
+      # (the app's own raised hand, when the admin's is gone)
+      ".svg" -> "image/svg+xml"
+      _ -> "image/png"
     end
   end
 

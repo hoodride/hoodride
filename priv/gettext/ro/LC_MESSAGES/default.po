@@ -106,6 +106,11 @@ msgid "Admins can't be banned — remove them as admin first."
 msgstr "Administratorii nu pot fi suspendați — scoate-i întâi din administratori."
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgctxt "people filter"
+msgid "All"
+msgstr "Toți"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Allow reports again"
 msgstr "Permite din nou raportările"
 
@@ -202,6 +207,11 @@ msgid "Approved"
 msgstr "Aprobat"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgctxt "people filter"
+msgid "Approved"
+msgstr "Aprobați"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Approved."
 msgstr "Aprobat."
 
@@ -246,10 +256,14 @@ msgid "Ban"
 msgstr "Suspendă"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Ban kept"
+msgstr "Suspendarea rămâne"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Ban kept."
 msgstr "Suspendarea rămâne."
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Ban lifted"
 msgstr "Suspendare ridicată"
 
@@ -389,6 +403,10 @@ msgstr "Mai întâi anulează-ți cererea de cursă"
 msgid "Cancel your ride request first."
 msgstr "Mai întâi anulează-ți cererea de cursă."
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Car picture"
+msgstr "Imaginea mașinii"
+
 #: priv/static/app.js
 msgid "Cash"
 msgstr "Numerar"
@@ -518,6 +536,10 @@ msgid "Couldn't block — try again"
 msgstr "Nu s-a putut bloca – încearcă din nou"
 
 #: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
+msgid "Couldn't check right now — try again in a moment"
+msgstr "Nu am putut verifica acum – încearcă din nou peste puțin timp"
+
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't check your browser — allow challenges.cloudflare.com, or try another browser"
 msgstr "Nu ți-am putut verifica browserul – permite challenges.cloudflare.com sau încearcă alt browser"
 
@@ -634,6 +656,10 @@ msgctxt "the word typed to delete the account"
 msgid "DELETE"
 msgstr "ȘTERGE"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Decided"
+msgstr "Decise"
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Decline"
 msgstr "Refuză"
@@ -679,6 +705,13 @@ msgid "Dismiss reports: {name}"
 msgstr "Respinge raportările: {name}"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Dismissed"
+msgid_plural "Dismissed"
+msgstr[0] "Raportare respinsă"
+msgstr[1] "Raportări respinse"
+msgstr[2] "Raportări respinse"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Dismissed."
 msgstr "Respins."
 
@@ -694,7 +727,7 @@ msgstr "Descarcă"
 msgid "Draft"
 msgstr "Ciornă"
 
-#: priv/static/app.js, priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js, priv/static/index.html
 msgid "Drive"
 msgstr "Conduc"
 
@@ -1000,7 +1033,7 @@ msgstr "Navighează"
 msgid "Navigation app"
 msgstr "Aplicație de navigare"
 
-#: priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/index.html
 msgid "Need a ride"
 msgstr "Am nevoie de o cursă"
 
@@ -1020,13 +1053,17 @@ msgstr "Nu apare niciodată pe cardul tău. Păstrat pe acest telefon până te 
 msgid "New messages"
 msgstr "Mesaje noi"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No account"
 msgstr "Fără cont"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No appeals waiting."
 msgstr "Nicio contestație în așteptare."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "No decided appeals."
+msgstr "Nicio contestație decisă."
 
 #: priv/static/index.html
 msgid "No languages found"
@@ -1051,6 +1088,10 @@ msgstr "Niciun loc încă"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No reports waiting."
 msgstr "Nicio raportare în așteptare."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "No resolved reports."
+msgstr "Nicio raportare rezolvată."
 
 #: priv/static/app.js
 msgid "No ride requests waiting"
@@ -1108,7 +1149,7 @@ msgstr "Notă: prea lungă — cel mult {n}"
 msgid "Nothing was taken back."
 msgstr "Nu s-a retras nimic."
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Nothing yet."
 msgstr "Nimic deocamdată."
 
@@ -1123,6 +1164,10 @@ msgstr "Nume sau fotografie ofensatoare"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "One of these isn't right — check it and save again."
 msgstr "Ceva nu e corect — verifică și salvează din nou."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Open"
+msgstr "Deschise"
 
 #: priv/static/index.html
 msgid "Open directions in"
@@ -1150,6 +1195,10 @@ msgstr "portocaliu"
 msgctxt "car color"
 msgid "Other"
 msgstr "Alta"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Over {n} KB: WhatsApp may show no picture."
+msgstr "Peste {n} KB: WhatsApp s-ar putea să nu arate nicio imagine."
 
 #: priv/static/notfound.html
 msgid "Page not found"
@@ -1213,6 +1262,10 @@ msgctxt "car color, describing a car"
 msgid "Purple"
 msgstr "mov"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Raised-hand picture"
+msgstr "Imaginea mâinii ridicate"
+
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Reason"
 msgstr "Motiv"
@@ -1255,9 +1308,14 @@ msgstr "Respinge"
 msgid "Reject {name}"
 msgstr "Respinge: {name}"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Rejected"
 msgstr "Respins"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgctxt "people filter"
+msgid "Rejected"
+msgstr "Respinși"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Rejected."
@@ -1381,6 +1439,10 @@ msgstr "Se trimite…"
 #: priv/static/index.html
 msgid "Requests"
 msgstr "Cereri"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Resolved"
+msgstr "Rezolvate"
 
 #: priv/static/app.js
 msgid "Ride ended"
@@ -1547,12 +1609,20 @@ msgid "Settings › Privacy & Security › Location Services › {app} › While
 msgstr "Configurări › Intimitate și securitate › Servicii de localizare › {app} › La utilizarea aplicației, și activează Localizare precisă"
 
 #: lib/hoodride_web/admin_lists.ex
+msgid "Show"
+msgstr "Afișează"
+
+#: lib/hoodride_web/admin_lists.ex
 msgid "Show more"
 msgstr "Afișează mai multe"
 
 #: priv/static/app.js
 msgid "Show or hide the map's credits"
 msgstr "Afișează sau ascunde sursele hărții"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Shown wherever the app shows its car or raised hand — on buttons and the map."
+msgstr "Apare oriunde aplicația își arată mașina sau mâna ridicată — pe butoane și pe hartă."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Sign in with Google"
@@ -1823,6 +1893,10 @@ msgstr "Actualizat la {time}"
 #: priv/static/app.js
 msgid "Use here"
 msgstr "Folosește aici"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Waiting"
+msgstr "În așteptare"
 
 #: priv/static/app.js
 msgid "Waiting for approval"
@@ -2347,6 +2421,10 @@ msgstr "{name} a ieșit offline – încearcă alt șofer"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "{network}: not a link to that site (https only)."
 msgstr "{network}: nu e un link către acel site (doar https)."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "{n} KB"
+msgstr "{n} KB"
 
 #: priv/static/distance.js
 msgid "{n} h ago"

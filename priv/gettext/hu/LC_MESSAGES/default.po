@@ -106,6 +106,11 @@ msgid "Admins can't be banned — remove them as admin first."
 msgstr "Adminisztrátort nem lehet felfüggeszteni — előbb vedd el tőle az adminisztrátori jogot."
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgctxt "people filter"
+msgid "All"
+msgstr "Mindenki"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Allow reports again"
 msgstr "Jelentések újra engedélyezése"
 
@@ -202,6 +207,11 @@ msgid "Approved"
 msgstr "Jóváhagyva"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgctxt "people filter"
+msgid "Approved"
+msgstr "Jóváhagyottak"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Approved."
 msgstr "Jóváhagyva."
 
@@ -246,10 +256,14 @@ msgid "Ban"
 msgstr "Felfüggesztés"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Ban kept"
+msgstr "A felfüggesztés marad"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Ban kept."
 msgstr "A felfüggesztés marad."
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Ban lifted"
 msgstr "Felfüggesztés feloldva"
 
@@ -389,6 +403,10 @@ msgstr "Előbb vond vissza a fuvarkérésedet"
 msgid "Cancel your ride request first."
 msgstr "Előbb vond vissza a fuvarkérésedet."
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Car picture"
+msgstr "Az autó képe"
+
 #: priv/static/app.js
 msgid "Cash"
 msgstr "Készpénz"
@@ -518,6 +536,10 @@ msgid "Couldn't block — try again"
 msgstr "Nem sikerült letiltani – próbáld újra"
 
 #: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
+msgid "Couldn't check right now — try again in a moment"
+msgstr "Most nem sikerült ellenőrizni – próbáld újra egy kicsit később"
+
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't check your browser — allow challenges.cloudflare.com, or try another browser"
 msgstr "Nem sikerült ellenőrizni a böngésződet – engedélyezd a challenges.cloudflare.com oldalt, vagy próbálj ki egy másik böngészőt"
 
@@ -634,6 +656,10 @@ msgctxt "the word typed to delete the account"
 msgid "DELETE"
 msgstr "TÖRLÉS"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Decided"
+msgstr "Eldöntött"
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Decline"
 msgstr "Elutasítás"
@@ -679,6 +705,12 @@ msgid "Dismiss reports: {name}"
 msgstr "Jelentések elvetése: {name}"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Dismissed"
+msgid_plural "Dismissed"
+msgstr[0] "Elvetve"
+msgstr[1] "Elvetve"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Dismissed."
 msgstr "Elvetve."
 
@@ -694,7 +726,7 @@ msgstr "Letöltés"
 msgid "Draft"
 msgstr "Piszkozat"
 
-#: priv/static/app.js, priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js, priv/static/index.html
 msgid "Drive"
 msgstr "Vezetés"
 
@@ -1000,7 +1032,7 @@ msgstr "Navigálás"
 msgid "Navigation app"
 msgstr "Navigációs app"
 
-#: priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/index.html
 msgid "Need a ride"
 msgstr "Fuvar kell"
 
@@ -1020,13 +1052,17 @@ msgstr "Soha nem jelenik meg a kártyádon. Ezen a telefonon marad, amíg ki nem
 msgid "New messages"
 msgstr "Új üzenetek"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No account"
 msgstr "Nincs fiók"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No appeals waiting."
 msgstr "Nincs várakozó fellebbezés."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "No decided appeals."
+msgstr "Nincs eldöntött fellebbezés."
 
 #: priv/static/index.html
 msgid "No languages found"
@@ -1051,6 +1087,10 @@ msgstr "Még nincs mentett hely"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No reports waiting."
 msgstr "Nincs várakozó jelentés."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "No resolved reports."
+msgstr "Nincs lezárt jelentés."
 
 #: priv/static/app.js
 msgid "No ride requests waiting"
@@ -1108,7 +1148,7 @@ msgstr "Megjegyzés: túl hosszú — legfeljebb {n}"
 msgid "Nothing was taken back."
 msgstr "Semmi sem lett visszavonva."
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Nothing yet."
 msgstr "Még semmi."
 
@@ -1123,6 +1163,10 @@ msgstr "Sértő név vagy fotó"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "One of these isn't right — check it and save again."
 msgstr "Valami nem stimmel — ellenőrizd, és mentsd újra."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Open"
+msgstr "Nyitott"
 
 #: priv/static/index.html
 msgid "Open directions in"
@@ -1150,6 +1194,10 @@ msgstr "narancssárga"
 msgctxt "car color"
 msgid "Other"
 msgstr "Egyéb"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Over {n} KB: WhatsApp may show no picture."
+msgstr "{n} KB fölött: a WhatsApp lehet, hogy nem mutat képet."
 
 #: priv/static/notfound.html
 msgid "Page not found"
@@ -1213,6 +1261,10 @@ msgctxt "car color, describing a car"
 msgid "Purple"
 msgstr "lila"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Raised-hand picture"
+msgstr "A felemelt kéz képe"
+
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Reason"
 msgstr "Ok"
@@ -1255,9 +1307,14 @@ msgstr "Elutasítás"
 msgid "Reject {name}"
 msgstr "Elutasítás: {name}"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Rejected"
 msgstr "Elutasítva"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgctxt "people filter"
+msgid "Rejected"
+msgstr "Elutasítottak"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Rejected."
@@ -1380,6 +1437,10 @@ msgstr "Küldés…"
 #: priv/static/index.html
 msgid "Requests"
 msgstr "Kérések"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Resolved"
+msgstr "Lezárt"
 
 #: priv/static/app.js
 msgid "Ride ended"
@@ -1546,12 +1607,20 @@ msgid "Settings › Privacy & Security › Location Services › {app} › While
 msgstr "Beállítások › Adatvédelem és biztonság › Helymeghatározás › {app} › Az app használata közben, és kapcsold be a Pontos helyzet beállítást"
 
 #: lib/hoodride_web/admin_lists.ex
+msgid "Show"
+msgstr "Megjelenítés"
+
+#: lib/hoodride_web/admin_lists.ex
 msgid "Show more"
 msgstr "Több megjelenítése"
 
 #: priv/static/app.js
 msgid "Show or hide the map's credits"
 msgstr "Térképforrások megjelenítése vagy elrejtése"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Shown wherever the app shows its car or raised hand — on buttons and the map."
+msgstr "Mindenhol megjelenik, ahol az app az autóját vagy a felemelt kezet mutatja — a gombokon és a térképen."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Sign in with Google"
@@ -1822,6 +1891,10 @@ msgstr "Frissítve: {time}"
 #: priv/static/app.js
 msgid "Use here"
 msgstr "Használat itt"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Waiting"
+msgstr "Várakozó"
 
 #: priv/static/app.js
 msgid "Waiting for approval"
@@ -2339,6 +2412,10 @@ msgstr "{name} offline lett – próbálj másik sofőrt"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "{network}: not a link to that site (https only)."
 msgstr "{network}: nem link arra az oldalra (csak https)."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "{n} KB"
+msgstr "{n} KB"
 
 #: priv/static/distance.js
 msgid "{n} h ago"

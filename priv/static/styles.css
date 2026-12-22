@@ -122,7 +122,10 @@ a.btn { text-decoration: none; }
    width in all (owner, 2026-10-31: "Drive" was too wide) */
 .btn .car-icon { margin-inline-end: calc(0.35em - 10px); }
 /* the other icons (✋ 📍 🧭 💬 — icons.js): square pictures, the same way */
-.emoji-icon { height: 1.2em; width: 1.2em; vertical-align: -0.25em; margin-inline-end: 0.35em; }
+/* (its square kept before the picture loads — nothing moves as it does:
+   web.dev's CLS; the admin's ✋, up to 2:1, whole inside it, its shape kept
+   — review round N4) */
+.emoji-icon { height: 1.2em; width: 1.2em; object-fit: contain; vertical-align: -0.25em; margin-inline-end: 0.35em; }
 .btn .emoji-icon { margin-inline-end: calc(0.35em - 10px); }
 .brand h1 {
   font-size: 40px;
@@ -822,8 +825,12 @@ body.picking .topbar button:disabled { cursor: default; }
 .marker-bubble img.pile-icon, .marker-bubble .marker-car { width: 30px; height: auto; }
 .marker-bubble.pile img.pile-icon { width: 26px; }
 /* a ✋ is square: a little narrower than a car to look the same size */
-.marker-bubble img.pile-icon[src^="hand"], .marker-bubble .marker-icon { width: 26px; }
-.marker-bubble.pile img.pile-icon[src^="hand"] { width: 22px; }
+.marker-bubble img.pile-icon[data-emoji="✋"], .marker-bubble .marker-icon { width: 26px; }
+.marker-bubble.pile img.pile-icon[data-emoji="✋"] { width: 22px; }
+/* (the admin's own car or hand — next batch — may be up to 2:1 tall: never
+   taller than it is wide here, its shape kept inside) */
+.marker-bubble img.pile-icon, .marker-bubble .marker-car, .marker-bubble .marker-icon { max-height: 30px; object-fit: contain; }
+.marker-bubble.pile img.pile-icon { max-height: 26px; }
 .marker-bubble.pile .pile-icon-0 { left: 26%; }
 .marker-bubble.pile .pile-icon-1 { left: 50%; }
 .marker-bubble.pile .pile-icon-2 { left: 74%; }
@@ -1289,6 +1296,9 @@ body.picking #chat { visibility: hidden !important; }
 /* the list's last row while older chats are still to come (owner, 2026-11-14) */
 .chat-more { padding: 14px 10px; text-align: center; font-size: 13px; cursor: pointer; }
 .avatar-mini { width: 40px; height: 40px; border-width: 2px; flex-shrink: 0; }
+/* the admin's own car or hand where a photo would be: whole, in the round
+   (the app's own come drawn so: car-avatar.png, hand-avatar.svg) */
+.avatar.avatar-icon { object-fit: contain; padding: 6px; box-sizing: border-box; }
 /* a Report / Block sheet's title with the person's avatar beside it (owner, 2026-12-18) */
 .sheet-who { display: flex; align-items: center; gap: 10px; }
 .sheet-who h2 { min-width: 0; }

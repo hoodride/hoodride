@@ -238,6 +238,31 @@ defmodule HoodrideWeb.AdminBrandTest do
              ~s(<meta property="og:image" content="#{HoodrideWeb.Endpoint.url() <> path}">)
   end
 
+  # (next batch, owner OK 2026-12-20: WhatsApp reportedly shows no picture
+  # past ~300 KB — not official) the preview picture's size on the card;
+  # past Limits.preview_target_bytes, said; the browser's quality steps
+  # (admin.js) on its box
+  test "the preview picture's size on the card; past the target, said", %{ann: ann} do
+    target = Hoodride.Limits.preview_target_bytes()
+    body = ann |> admin_conn() |> get("/admin") |> html_response(200)
+    refute body =~ ~s(id="preview-size")
+    assert body =~ ~s(data-target="#{target}")
+    assert body =~ ~s(data-min-quality="#{Hoodride.Limits.preview_min_quality()}")
+
+    small = png(1200, 630) <> :binary.copy(<<0>>, 50_000)
+    :ok = BrandFiles.save_preview(small, "google:g-ann")
+    body = ann |> admin_conn() |> get("/admin") |> html_response(200)
+    kb = div(byte_size(small) + 1023, 1024)
+    assert body =~ ~r/id="preview-size"[^>]*>#{kb} KB</
+    refute body =~ ~s(id="preview-big")
+
+    big = png(1200, 630) <> :binary.copy(<<0>>, target)
+    :ok = BrandFiles.save_preview(big, "google:g-ann")
+    body = ann |> admin_conn() |> get("/admin") |> html_response(200)
+    assert body =~ ~s(id="preview-big")
+    assert body =~ "WhatsApp may show no picture."
+  end
+
   describe "Legal pages (Hoodride.Legal)" do
     test "the card: who runs it, email, both countries (named in the admin's language), own pages — and the note",
          %{ann: ann} do

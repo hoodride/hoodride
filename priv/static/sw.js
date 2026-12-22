@@ -8,6 +8,11 @@ const CACHE = "hoodride-dev";
 // (not "./": the home page can be a redirect to the visitor's language,
 // /ja — a saved redirect can't be shown offline. The home page the person
 // opens is saved as it's used, below; index.html is the English fallback)
+// the app's own car and hand — the admin's pictures' stand-ins offline. (A
+// pattern, never quoted names: the server stamps every quoted file name in
+// this file with its version — "/car.png" became "/car.png?vsn=…" and
+// matched nothing: review round N5)
+const OWN_PICTURES = /^\/(car\.png|hand\.svg|car-avatar\.png|hand-avatar\.svg)$/;
 const ASSETS = [
   "index.html",
   "styles.css",
@@ -178,12 +183,42 @@ self.addEventListener("fetch", (e) => {
   // phone kept them past "Sign out of admin"; offline, a stale panel —
   // review round 3, 2026-12-10)
   if (path === "/admin" || path.startsWith("/admin/")) return;
-  // the admin's logo and preview picture (/brand/…): versioned addresses
+  // the admin's logo, preview picture, car and hand (/brand/…): versioned addresses
   // the browser's own cache keeps — a copy here kept the app's own stand-in
   // picture under a picture's address (round 4). (/brand.css, the color, is
   // kept as the app's files are: a stylesheet every page waits for — passed
   // by, a weak signal held the saved app on a white screen until it gave
   // up, minutes: round 37, weaksignal)
+  // (review round N6 — Workbox's NetworkFirst networkTimeoutSeconds) the
+  // admin's car and hand: the network, as before — but on a weak or dead
+  // signal, after the same wait, the app's own from the offline copy
+  // (never saved here under her picture's address: round 4). (The names
+  // in backticks: the server stamps quoted ones with their versions)
+  const mine = path.match(/^\/brand\/(car|hand)/);
+  // (asked from the admin panel — her Look card shows what she saved:
+  // never the app's own in its place, whatever the signal — round N7)
+  const fromAdmin = (() => {
+    try {
+      const p = new URL(e.request.referrer || "", url.origin).pathname;
+      return p === "/admin" || p.startsWith("/admin/");
+    } catch {
+      return false;
+    }
+  })();
+  if (mine && fromAdmin) return;
+  if (mine) {
+    const own = () => caches.match(url.origin + (mine[1] === "car" ? `/car.png` : `/hand.svg`), { ignoreSearch: true });
+    const net = fetch(e.request);
+    let wait;
+    const late = new Promise((r) => (wait = setTimeout(r, NETWORK_WAIT_MS))).then(own).then((hit) => hit || net);
+    net.then(() => clearTimeout(wait), () => clearTimeout(wait));
+    const answered = net.then(
+      (res) => (res.ok ? res : own().then((hit) => hit || res)),
+      () => own()
+    );
+    e.respondWith(Promise.race([answered, late]).then((res) => res || Response.error()));
+    return;
+  }
   if (path.startsWith("/brand/")) return;
 
   // the home page in a language (/, /ja, /pt-BR): "/" sends a visitor to
@@ -192,6 +227,12 @@ self.addEventListener("fetch", (e) => {
   const home = path === "/" || /^\/[A-Za-z]{2,3}(-[A-Za-z0-9]+)?$/.test(path);
   const saved = () =>
     caches.match(e.request).then((hit) => {
+      // (the app's own car and hand, asked for by name — the admin's own
+      // failed offline, app.js ownPicture: its saved copy is under its
+      // versioned address — found by the Cache API's ignoreSearch. Each
+      // deploy's cache holds only its own build: never an older picture.
+      // Review round N5)
+      if (!hit && OWN_PICTURES.test(path)) return caches.match(e.request, { ignoreSearch: true });
       if (hit || e.request.mode !== "navigate") return hit;
       return caches.match(new Request(url.origin + "/")).then((h) => h || caches.match(new Request(url.origin + "/index.html")));
     });

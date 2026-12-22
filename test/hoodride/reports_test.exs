@@ -892,4 +892,191 @@ defmodule Hoodride.ReportsTest do
       assert Repo.aggregate(from(r in "reports", where: not is_nil(r.chat)), :count) == 1
     end
   end
+
+  # (next batch, owner OK 2026-12-20 — Mastodon's resolved filter on
+  # reports, Discourse's review status filter) the Resolved view: what was
+  # decided — kept Limits.report_keep_ms — newest decision first, a group
+  # per person and decision, read-only, n at a time
+  describe "resolved_page/2" do
+    defp decided_at(target_id, at) do
+      import Ecto.Query
+
+      Repo.update_all(from(r in "reports", where: r.target_id == ^target_id),
+        set: [decided_at: at]
+      )
+    end
+
+    test "decided only — newest first — each with its decision, who, when and its reports", %{
+      ann: ann,
+      bo: bo,
+      cy: cy
+    } do
+      dee = user("g-dee", "Dee")
+      :ok = Reports.report(ann.id, bo.id, "harassment", "Rude")
+      :ok = Reports.report(cy.id, bo.id, "scam", nil)
+      :ok = Reports.dismiss(bo.id, "google:g-admin")
+      decided_at(bo.id, 1_000)
+      :ok = Reports.report(ann.id, cy.id, "offensive", nil)
+      :ok = Hoodride.Moderation.ban(cy.id, "spam", "google:g-admin")
+      decided_at(cy.id, 2_000)
+      # still open: never in it
+      :ok = Reports.report(ann.id, dee.id, "other", nil)
+
+      {page, next} = Reports.resolved_page(nil, 50)
+      assert next == nil
+      assert Enum.map(page, &{&1.name, &1.decision}) == [{"Cy", "banned"}, {"Bo", "dismissed"}]
+      [cy_row, bo_row] = page
+      assert cy_row.decided_by == "google:g-admin" and cy_row.decided_at == 2_000
+      assert bo_row.reporters == 2
+      assert Enum.map(bo_row.reports, & &1.reason) |> Enum.sort() == ["harassment", "scam"]
+      assert Enum.find(bo_row.reports, &(&1.reason == "harassment")).details == "Rude"
+    end
+
+    test "n at a time, on from the last shown — never a row twice, none skipped", %{
+      ann: ann,
+      bo: bo,
+      cy: cy
+    } do
+      for {t, at} <- [{bo, 1_000}, {cy, 1_000}] do
+        :ok = Reports.report(ann.id, t.id, "other", nil)
+        :ok = Reports.dismiss(t.id, "google:g-admin")
+        decided_at(t.id, at)
+      end
+
+      {first, next} = Reports.resolved_page(nil, 1)
+      assert length(first) == 1 and next != nil
+      {second, last} = Reports.resolved_page(next, 1)
+      assert length(second) == 1 and last == nil
+      assert Enum.sort(Enum.map(first ++ second, & &1.name)) == ["Bo", "Cy"]
+    end
+
+    # (the privacy page: a deleted account's DECIDED reports go with it;
+    # open ones stay until an admin decides them — keep_about_deleted/1)
+    test "a deleted person: decided before — gone with the account; decided after — shown, marked deleted, no name",
+         %{ann: ann, bo: bo, cy: cy} do
+      :ok = Reports.report(ann.id, bo.id, "scam", nil)
+      :ok = Reports.dismiss(bo.id, "google:g-admin")
+      :ok = Hoodride.AccountDeletion.delete(bo.id)
+      assert Reports.resolved_page(nil, 50) == {[], nil}
+
+      :ok = Reports.report(ann.id, cy.id, "scam", nil)
+      :ok = Hoodride.AccountDeletion.delete(cy.id)
+      :ok = Reports.dismiss(cy.id, "google:g-admin")
+      {[row], nil} = Reports.resolved_page(nil, 50)
+      assert row.deleted
+      assert row.name == nil
+      assert row.decision == "dismissed"
+    end
+
+    # (review round N1 test gap) one person, two decisions (dismissed, then
+    # later banned): two cards, one a page — each once, never merged
+    test "one person decided twice: a card each, paged without gaps", %{ann: ann, bo: bo, cy: cy} do
+      import Ecto.Query
+      :ok = Reports.report(ann.id, bo.id, "other", "first")
+      :ok = Reports.dismiss(bo.id, "google:g-admin")
+      Repo.update_all(from(r in "reports", where: r.details == "first"), set: [decided_at: 1_000])
+      :ok = Reports.report(cy.id, bo.id, "scam", "second")
+      :ok = Hoodride.Moderation.ban(bo.id, "spam", "google:g-admin")
+
+      Repo.update_all(from(r in "reports", where: r.details == "second"),
+        set: [decided_at: 2_000]
+      )
+
+      {[a], next} = Reports.resolved_page(nil, 1)
+      {[b], nil} = Reports.resolved_page(next, 1)
+      assert {a.decision, hd(a.reports).details} == {"banned", "second"}
+      assert {b.decision, hd(b.reports).details} == {"dismissed", "first"}
+      assert a.name == "Bo" and b.name == "Bo"
+    end
+
+    # (review round N5) two people decided in the same second: one a page,
+    # each once — the keyset's own tie-break (the group's first report id)
+    test "two decided in the same second: one a page, each once", %{ann: ann, bo: bo, cy: cy} do
+      import Ecto.Query
+      :ok = Reports.report(ann.id, bo.id, "other", "b")
+      :ok = Reports.report(ann.id, cy.id, "other", "c")
+      :ok = Reports.dismiss(bo.id, "google:g-admin")
+      :ok = Reports.dismiss(cy.id, "google:g-admin")
+      Repo.update_all(from(r in "reports"), set: [decided_at: 5_000])
+
+      {[a], next} = Reports.resolved_page(nil, 1)
+      {[b], nil} = Reports.resolved_page(next, 1)
+      assert Enum.sort([a.name, b.name]) == ["Bo", "Cy"]
+    end
+
+    # (review round N6) three people decided in one second, and one earlier:
+    # one a page — each once, the earlier last
+    test "three decided in one second and one earlier: one a page, each once", %{
+      ann: ann,
+      bo: bo,
+      cy: cy
+    } do
+      import Ecto.Query
+      dee = user("g-dee", "Dee")
+
+      for {t, d} <- [{bo, "b"}, {cy, "c"}, {dee, "d"}] do
+        :ok = Reports.report(ann.id, t.id, "other", d)
+        :ok = Reports.dismiss(t.id, "google:g-admin")
+      end
+
+      Repo.update_all(from(r in "reports"), set: [decided_at: 5_000])
+      ed = user("g-ed", "Ed")
+      :ok = Reports.report(ann.id, ed.id, "other", "e")
+      :ok = Reports.dismiss(ed.id, "google:g-admin")
+      Repo.update_all(from(r in "reports", where: r.details == "e"), set: [decided_at: 4_000])
+
+      names =
+        Stream.unfold(:start, fn
+          nil -> nil
+          :start -> Reports.resolved_page(nil, 1) |> then(fn {[g], n} -> {g.name, n} end)
+          next -> Reports.resolved_page(next, 1) |> then(fn {[g], n} -> {g.name, n} end)
+        end)
+        |> Enum.to_list()
+
+      assert length(names) == 4
+      assert Enum.sort(Enum.take(names, 3)) == ["Bo", "Cy", "Dee"]
+      assert List.last(names) == "Ed"
+    end
+
+    # (review round N5) a report held by a gone account's code, decided on
+    # the account made again (and so linked to it): gone with THAT account
+    # when it's deleted too — the privacy page
+    test "decided on the account made again: gone when that account is deleted", %{
+      ann: ann,
+      cy: cy
+    } do
+      :ok = Reports.report(ann.id, cy.id, "scam", "before")
+      :ok = Hoodride.AccountDeletion.delete(cy.id)
+      cy2 = user("g-cy", "Cy")
+      :ok = Reports.dismiss(cy2.id, "google:g-admin")
+      {[_], nil} = Reports.resolved_page(nil, 50)
+      :ok = Hoodride.AccountDeletion.delete(cy2.id)
+      assert Reports.resolved_page(nil, 50) == {[], nil}
+    end
+
+    # (review round N1) reported, the account deleted, the same person
+    # signed up again — Open shows ONE card (matched by the sign-in code);
+    # decided there: Resolved shows that one card too, under their name —
+    # the decision recorded on the account it was about (the code itself
+    # never kept past the decision: the privacy page)
+    test "reported, deleted, signed up again, then decided: one Resolved card, their name", %{
+      ann: ann,
+      bo: bo,
+      cy: cy
+    } do
+      :ok = Reports.report(ann.id, cy.id, "scam", "before")
+      :ok = Hoodride.AccountDeletion.delete(cy.id)
+      cy2 = user("g-cy", "Cy")
+      :ok = Reports.report(bo.id, cy2.id, "other", "after")
+      :ok = Reports.dismiss(cy2.id, "google:g-admin")
+
+      {[row], nil} = Reports.resolved_page(nil, 50)
+      assert row.name == "Cy" and row.target_id == cy2.id
+      refute row.deleted
+      assert row.reporters == 2
+      assert Enum.sort(Enum.map(row.reports, & &1.details)) == ["after", "before"]
+      # (the code itself: gone, as every decided report's)
+      assert Repo.all(from(r in "reports", select: r.target_hash)) == [nil, nil]
+    end
+  end
 end

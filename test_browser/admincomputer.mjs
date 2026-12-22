@@ -74,6 +74,23 @@ await journey("admincomputer: signed out on /admin (a computer): Sign in with Go
   await dev.click("admin-google");
   await dev.waitFor(`!document.getElementById("admin-blocked").hidden`, "told: allow challenges.cloudflare.com, or another browser");
   check((await dev.eval(`document.getElementById("admin-google").getAttribute("aria-disabled")`)) !== "true", "blocked: the button ready again");
+  // (owner, 2026-12-20) the check passed in his browser, but the SERVER can't
+  // reach Cloudflare: refused — told to try again in a moment, never on to
+  // Google, the button ready again
+  await server("turnstile_down");
+  const ads = await browser.visitor("BT-AdminDown");
+  const heldDown = await ads.holdRequests(["https://accounts.google.com/*", "https://challenges.cloudflare.com/*"]);
+  await ads.onEveryPage(STAND_IN("pass"));
+  await ads.goto(`${BASE}/admin`);
+  await ads.waitFor(`window.__answered === true`, "the early check passed", 10000);
+  await ads.click("admin-google");
+  await ads.waitFor(`!document.getElementById("admin-unavailable").hidden`, "told: Couldn't check right now — try again in a moment", 15000);
+  check(await ads.eval(`document.getElementById("admin-failed").hidden && document.getElementById("admin-blocked").hidden`), "only that message");
+  check(heldDown.count("https://accounts.google.com/") === 0, "never on to Google without the check");
+  check((await ads.eval(`document.getElementById("admin-google").getAttribute("aria-disabled")`)) !== "true", "unavailable: the button ready again");
+  await ads.close();
+  await server("turnstile_on");
+
   // (round 47) on to Google, the page kept by the back/forward cache: shown
   // again, the button ready (its answer stood in by one that never comes)
   const kept = await dev.eval(`(() => {

@@ -267,6 +267,54 @@ defmodule HoodrideWeb.UserSocket do
 
   defp socket_topic(user_id), do: "user_socket:#{user_id}"
 
+  @doc """
+  The account cut off — banned, deleted, signed out, or no longer allowed
+  by the approvals setting: every connection of theirs TOLD, then closed
+  (next batch, owner OK 2026-12-20). A device in use (its user channel
+  joined) gets "access_changed" and is then closed by its own channel —
+  one sender, so the word always arrives before the close; the app asks at
+  once whether it may still connect and shows its screen in seconds (it
+  used to retry a fresh pass and wait up to a minute: app.js onError).
+  Standard: the server says why it closes; a client never reconnects on a
+  pass it was told is stale. A socket that never joined one: closed, as
+  before. And every connection there at the cut that is still open
+  Limits.cut_off_close_ms later is closed then (review round N1: a device
+  JOINING as the cut came — its channel subscribed only once join/3
+  returned — missed the word and stayed open); one made after the cut — a
+  device still signed in, reconnecting — is left alone.
+  """
+  def cut_off(user_id) do
+    topic = socket_topic(user_id)
+    there = for {pid, _} <- Registry.lookup(Hoodride.PubSub, topic), do: pid
+    HoodrideWeb.Endpoint.broadcast("user:#{user_id}", "access_changed", %{})
+    close_strays(user_id)
+
+    # (no connection at the cut — approvals turned on stops thousands, most
+    # not connected: no timer for nothing — review round N2)
+    if there != [] do
+      # (tests: told when the backstop is set)
+      if hook = Application.get_env(:hoodride, :cut_off_hook), do: hook.()
+
+      {:ok, _} =
+        :timer.apply_after(Hoodride.Limits.cut_off_close_ms(), __MODULE__, :close_still_open, [
+          topic,
+          there
+        ])
+    end
+
+    :ok
+  end
+
+  @doc false
+  # (cut_off/1's backstop: the connections there at the cut, still open)
+  def close_still_open(topic, pids) do
+    for pid <- pids,
+        Process.alive?(pid),
+        do: send(pid, %Phoenix.Socket.Broadcast{topic: topic, event: "disconnect", payload: %{}})
+
+    :ok
+  end
+
   # Close the account's older sockets that never joined a user channel
   # (idle, or a script's). One that DID join — a device in use — is left
   # alone here: it is handed over when this socket joins (UserChannel

@@ -17,11 +17,22 @@
 # the site is unreachable: cloudflared stops taking requests and lets the
 # open ones finish (its 30 s grace period), then reconnects.
 #
+# --changed (setup.sh, when it put a new unit in place THIS run — next
+# batch): restarted if running, whatever the times say (a start in the same
+# second as the change, or a clock set back, never skips it).
+# --check (deploy.sh, through units_check.sh — next batch): nothing
+# restarted; exit 1, saying so, when a restart is due — the running tunnel
+# older than its settings. Its start time unreadable: said, not a stop —
+# setup.sh restarts on that, and a check that could never pass would stop
+# every deploy for good.
+#
 # (Its outside pieces can be replaced, for the tests: HOODRIDE_SYSTEMCTL,
 #  HOODRIDE_UNIT_FILE.)
 set -euo pipefail
 SYSTEMCTL="${HOODRIDE_SYSTEMCTL:-systemctl}"
 UNIT_FILE="${HOODRIDE_UNIT_FILE:-/etc/systemd/system/cloudflared.service}"
+MODE="${1:-}"
+case "$MODE" in "" | --changed | --check) ;; *) echo "usage: tunnel_restart.sh [--changed | --check]"; exit 2 ;; esac
 
 # (round B13 — fail-safe defaults, as migrate.sh: only an answer counts;
 # systemctl itself failing is never "not running")
@@ -36,6 +47,14 @@ case "$state" in
     # the new settings as it starts: nothing to do, nothing to say)
     exit 0
     ;;
+  deactivating)
+    # (caught stopping — someone's stop, or a crash: it starts again, if at
+    # all, with the new settings; said when it's meant to run)
+    if "$SYSTEMCTL" is-enabled --quiet cloudflared; then
+      echo "   the tunnel is stopping — see: systemctl status cloudflared"
+    fi
+    exit 0
+    ;;
   *)
     # (enabled, yet not running — a restart that failed before, say: said)
     if "$SYSTEMCTL" is-enabled --quiet cloudflared; then
@@ -44,16 +63,38 @@ case "$state" in
     exit 0
     ;;
 esac
-started="$("$SYSTEMCTL" show --timestamp=unix -p ActiveEnterTimestamp --value cloudflared 2>/dev/null || true)"
-started="${started#@}"
-changed="$(stat -c %Y "$UNIT_FILE")"
-case "$started" in
-  "" | *[!0-9]*) why="its start time unreadable" ;;
-  *)
-    [ "$started" -lt "$changed" ] || exit 0
-    why="its settings changed"
-    ;;
-esac
+if [ "$MODE" = --changed ]; then
+  why="its settings changed"
+else
+  started="$("$SYSTEMCTL" show --timestamp=unix -p ActiveEnterTimestamp --value cloudflared 2>/dev/null || true)"
+  started="${started#@}"
+  changed="$(stat -c %Y "$UNIT_FILE")"
+  # (review round N2 — as GNU make's "clock skew detected": a warning,
+  # never a stop) the settings dated later than now — the clock set back
+  # after they were written: no start can ever be later; said, the deploy
+  # goes on
+  if [ "$MODE" = --check ] && [ "$changed" -gt "$(date +%s)" ]; then
+    echo "   the tunnel's settings file is dated later than now — not checked"
+    exit 0
+  fi
+  case "$started" in
+    "" | *[!0-9]*)
+      if [ "$MODE" = --check ]; then
+        echo "   couldn't read when the tunnel started — setup.sh restarts it when its settings change"
+        exit 0
+      fi
+      why="its start time unreadable"
+      ;;
+    *)
+      [ "$started" -lt "$changed" ] || exit 0
+      why="its settings changed"
+      ;;
+  esac
+fi
+if [ "$MODE" = --check ]; then
+  echo "   the running tunnel started before its settings changed — not restarted yet"
+  exit 1
+fi
 echo "   restarting the tunnel ($why): the site is unreachable for ~30 s or a little more"
 "$SYSTEMCTL" try-restart cloudflared || {
   echo "   couldn't restart the tunnel — see: systemctl status cloudflared"

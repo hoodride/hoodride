@@ -162,8 +162,10 @@
       .then((turnstile) => (turnstile && siteKey ? (warmWith({ turnstile, siteKey, container, lang }), turnstile) : null))
       .catch(() => null);
 
-  // → { url } where to go, or { error: "blocked" | "failed" } — "blocked":
-  // Cloudflare's script couldn't load; "failed": anything after that
+  // → { url } where to go, or { error: "blocked" | "unavailable" | "failed" }
+  // — "blocked": Cloudflare's script couldn't load; "unavailable": the
+  // server couldn't reach Cloudflare to check the pass (refused — owner,
+  // 2026-12-20); "failed": anything else after that
   async function start(provider, { siteKey, getTurnstile, container, lang, post, setTimer = setTimeout }) {
     const fallback = `/auth/${provider === "facebook" ? "facebook" : "google"}`;
     if (!siteKey) return { url: fallback };
@@ -203,6 +205,7 @@
     try {
       const r = await post({ provider, token });
       if (r && r.go) return { url: r.go };
+      if (r && r.error === "check_unavailable") return { error: "unavailable" };
     } catch (_) {}
     return { error: "failed" };
   }

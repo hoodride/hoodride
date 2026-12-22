@@ -106,6 +106,11 @@ msgid "Admins can't be banned — remove them as admin first."
 msgstr "Správcovi nemožno pozastaviť účet — najprv ho odoberte zo správcov."
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgctxt "people filter"
+msgid "All"
+msgstr "Všetci"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Allow reports again"
 msgstr "Znova povoliť nahlasovanie"
 
@@ -202,6 +207,11 @@ msgid "Approved"
 msgstr "Schválené"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgctxt "people filter"
+msgid "Approved"
+msgstr "Schválení"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Approved."
 msgstr "Schválené."
 
@@ -246,10 +256,14 @@ msgid "Ban"
 msgstr "Pozastaviť"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Ban kept"
+msgstr "Pozastavenie trvá"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Ban kept."
 msgstr "Pozastavenie trvá."
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Ban lifted"
 msgstr "Pozastavenie zrušené"
 
@@ -389,6 +403,10 @@ msgstr "Najprv zruš svoju žiadosť o jazdu"
 msgid "Cancel your ride request first."
 msgstr "Najprv zruš svoju žiadosť o jazdu."
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Car picture"
+msgstr "Obrázok auta"
+
 #: priv/static/app.js
 msgid "Cash"
 msgstr "Hotovosť"
@@ -518,6 +536,10 @@ msgid "Couldn't block — try again"
 msgstr "Zablokovanie zlyhalo – skús to znova"
 
 #: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
+msgid "Couldn't check right now — try again in a moment"
+msgstr "Teraz sa to nepodarilo overiť – skús to o chvíľu znova"
+
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't check your browser — allow challenges.cloudflare.com, or try another browser"
 msgstr "Tvoj prehliadač sa nepodarilo overiť – povoľ challenges.cloudflare.com, alebo skús iný prehliadač"
 
@@ -634,6 +656,10 @@ msgctxt "the word typed to delete the account"
 msgid "DELETE"
 msgstr "VYMAZAŤ"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Decided"
+msgstr "Rozhodnuté"
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Decline"
 msgstr "Odmietnuť"
@@ -679,6 +705,13 @@ msgid "Dismiss reports: {name}"
 msgstr "Zamietnuť nahlásenia: {name}"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Dismissed"
+msgid_plural "Dismissed"
+msgstr[0] "Nahlásenie zamietnuté"
+msgstr[1] "Nahlásenia zamietnuté"
+msgstr[2] "Nahlásenia zamietnuté"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Dismissed."
 msgstr "Zamietnuté."
 
@@ -694,7 +727,7 @@ msgstr "Stiahnuť"
 msgid "Draft"
 msgstr "Koncept"
 
-#: priv/static/app.js, priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js, priv/static/index.html
 msgid "Drive"
 msgstr "Šoférovať"
 
@@ -1000,7 +1033,7 @@ msgstr "Navigovať"
 msgid "Navigation app"
 msgstr "Navigačná aplikácia"
 
-#: priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/index.html
 msgid "Need a ride"
 msgstr "Hľadám jazdu"
 
@@ -1020,13 +1053,17 @@ msgstr "Nikdy sa nezobrazuje na tvojej karte. Uložené v tomto telefóne, kým 
 msgid "New messages"
 msgstr "Nové správy"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No account"
 msgstr "Bez účtu"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No appeals waiting."
 msgstr "Žiadne odvolania nečakajú."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "No decided appeals."
+msgstr "Žiadne rozhodnuté odvolania."
 
 #: priv/static/index.html
 msgid "No languages found"
@@ -1051,6 +1088,10 @@ msgstr "Zatiaľ žiadne miesta"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No reports waiting."
 msgstr "Žiadne nahlásenia nečakajú."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "No resolved reports."
+msgstr "Žiadne vyriešené nahlásenia."
 
 #: priv/static/app.js
 msgid "No ride requests waiting"
@@ -1108,7 +1149,7 @@ msgstr "Poznámka: príliš dlhá — najviac {n}"
 msgid "Nothing was taken back."
 msgstr "Nič nebolo odvolané."
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Nothing yet."
 msgstr "Zatiaľ nič."
 
@@ -1123,6 +1164,10 @@ msgstr "Urážlivé meno alebo fotka"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "One of these isn't right — check it and save again."
 msgstr "Niečo z toho nesedí — skontrolujte to a uložte znova."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Open"
+msgstr "Otvorené"
 
 #: priv/static/index.html
 msgid "Open directions in"
@@ -1150,6 +1195,10 @@ msgstr "oranžový"
 msgctxt "car color"
 msgid "Other"
 msgstr "Iné"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Over {n} KB: WhatsApp may show no picture."
+msgstr "Viac ako {n} kB: WhatsApp nemusí obrázok zobraziť."
 
 #: priv/static/notfound.html
 msgid "Page not found"
@@ -1213,6 +1262,10 @@ msgctxt "car color, describing a car"
 msgid "Purple"
 msgstr "fialový"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Raised-hand picture"
+msgstr "Obrázok zdvihnutej ruky"
+
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Reason"
 msgstr "Dôvod"
@@ -1255,9 +1308,14 @@ msgstr "Zamietnuť"
 msgid "Reject {name}"
 msgstr "Zamietnuť: {name}"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Rejected"
 msgstr "Zamietnuté"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgctxt "people filter"
+msgid "Rejected"
+msgstr "Zamietnutí"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Rejected."
@@ -1381,6 +1439,10 @@ msgstr "Odosielanie…"
 #: priv/static/index.html
 msgid "Requests"
 msgstr "Žiadosti"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Resolved"
+msgstr "Vyriešené"
 
 #: priv/static/app.js
 msgid "Ride ended"
@@ -1547,12 +1609,20 @@ msgid "Settings › Privacy & Security › Location Services › {app} › While
 msgstr "Nastavenia › Súkromie a bezpečnosť › Lokalizačné služby › {app} › Povoliť len pri používaní apky, a zapni Presnú polohu"
 
 #: lib/hoodride_web/admin_lists.ex
+msgid "Show"
+msgstr "Zobraziť"
+
+#: lib/hoodride_web/admin_lists.ex
 msgid "Show more"
 msgstr "Zobraziť viac"
 
 #: priv/static/app.js
 msgid "Show or hide the map's credits"
 msgstr "Zobraziť alebo skryť zdroje mapy"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Shown wherever the app shows its car or raised hand — on buttons and the map."
+msgstr "Zobrazí sa všade, kde aplikácia ukazuje auto alebo zdvihnutú ruku — na tlačidlách aj na mape."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Sign in with Google"
@@ -1823,6 +1893,10 @@ msgstr "Aktualizované {time}"
 #: priv/static/app.js
 msgid "Use here"
 msgstr "Používať tu"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Waiting"
+msgstr "Čakajúce"
 
 #: priv/static/app.js
 msgid "Waiting for approval"
@@ -2347,6 +2421,10 @@ msgstr "{name} je offline – skús iného vodiča"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "{network}: not a link to that site (https only)."
 msgstr "{network}: toto nie je odkaz na túto stránku (len https)."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "{n} KB"
+msgstr "{n} kB"
 
 #: priv/static/distance.js
 msgid "{n} h ago"

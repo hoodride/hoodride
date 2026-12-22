@@ -4,8 +4,8 @@ defmodule HoodrideWeb.AdminLists do
   as the app's own update bar, priv/static/update.js): every admin page
   asks `GET /admin/waiting` now and then (admin.js — paused while hidden;
   Limits.admin_stats_refresh_ms, as the Today card). The answer: the
-  menu's badges, and each list's marker — Reports, Appeals, Approvals — a
-  fingerprint of the items it shows. A list's page carries the marker it
+  menu's badges, and each list's marker — Reports, Appeals, Approvals,
+  Activity — a fingerprint of the items it shows. A list's page carries the marker it
   was drawn with; when the poll's differs, a bar says "This list has
   changed." with Refresh — never a reload under the admin's hands (a
   reason half typed, a tap landing on another row). "Changed", not "new":
@@ -15,7 +15,7 @@ defmodule HoodrideWeb.AdminLists do
   import HoodrideWeb.AdminPage, only: [e: 1, int: 1]
   alias Hoodride.{I18n, Limits}
 
-  @lists ~w(reports appeals approvals)
+  @lists ~w(reports appeals approvals activity)
 
   @doc "The poll's answer: `%{badges: %{place => n}, markers: %{list => marker}}`."
   def state,
@@ -40,6 +40,10 @@ defmodule HoodrideWeb.AdminLists do
   # what it shows — Drivers only or Everyone isn't: round 66)
   defp ids("approvals"),
     do: {Hoodride.Approvals.mode() == "off", Hoodride.Approvals.waiting_ids()}
+
+  # (next batch, owner OK 2026-12-20: Activity's newest entry — entries are
+  # only ever added at the top; the yearly prune takes the oldest)
+  defp ids("activity"), do: Hoodride.Admin.newest_action_id()
 
   defp fingerprint(term), do: :erlang.phash2(term)
 
@@ -156,6 +160,52 @@ defmodule HoodrideWeb.AdminLists do
     do: n >= -9_223_372_036_854_775_808 and n <= 9_223_372_036_854_775_807
 
   defp fits?(_), do: true
+
+  @doc """
+  Admins' and accounts' names by sign-in identity ("google:123" → "Ann"):
+  the name shown where an identity is kept (Activity, the history views) —
+  never the identity itself.
+  """
+  def names_of(identities) do
+    identities
+    |> Enum.filter(&is_binary/1)
+    |> Enum.uniq()
+    |> Enum.flat_map(fn id ->
+      case String.split(id, ":", parts: 2) do
+        [p, sub] -> [{p, sub}]
+        _ -> []
+      end
+    end)
+    |> Enum.group_by(&elem(&1, 0), &elem(&1, 1))
+    |> Enum.flat_map(fn {p, subs} ->
+      import Ecto.Query
+
+      Hoodride.Repo.all(
+        from(u in "users",
+          where: u.provider == ^p and u.provider_id in ^subs,
+          select: {u.provider_id, u.name}
+        )
+      )
+      |> Enum.map(fn {sub, name} -> {p <> ":" <> sub, name} end)
+    end)
+    |> Map.new()
+  end
+
+  @doc """
+  A list's view switch (next batch, owner OK 2026-12-20 — Mastodon's and
+  Discourse's status filters): links, the one shown marked aria-current.
+  `views`: `[{view or nil, label}]`; nil the list's own (no `view=`).
+  """
+  def view_switch(lang, path, views, shown) do
+    links =
+      Enum.map_join(views, fn {view, label} ->
+        href = if view, do: path <> "?view=" <> view, else: path
+        current = if view == shown, do: ~s( aria-current="page"), else: ""
+        ~s(<a href="#{e(href)}"#{current}>#{e(label)}</a>)
+      end)
+
+    ~s(<nav class="admin-tabs admin-views" aria-label="#{e(I18n.t(lang, "Show"))}">#{links}</nav>)
+  end
 
   # "Show more" — the next batch's address; admin.js loads it as the admin
   # nears it, a tap when it can't (owner, 2026-12-19: NN/g's load-more for

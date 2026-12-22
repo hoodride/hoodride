@@ -416,6 +416,18 @@ defmodule HoodrideWeb.BrowserJourneysTest do
     "ok"
   end
 
+  # (owner, 2026-12-20) Cloudflare's check unreachable from the server — its
+  # 5xx, every time: asked twice (the second at once here), then refused
+  defp server("turnstile_down") do
+    Application.put_env(:hoodride, :turnstile_retry_ms, 0)
+
+    Application.put_env(:hoodride, :turnstile_req,
+      plug: fn conn -> conn |> Plug.Conn.put_status(503) |> Req.Test.json(%{}) end
+    )
+
+    "ok"
+  end
+
   defp server("turnstile_off") do
     turnstile_off()
     "ok"
@@ -929,6 +941,74 @@ defmodule HoodrideWeb.BrowserJourneysTest do
     "ok"
   end
 
+  # (adminhistory — next batch, owner OK 2026-12-20) what the history views
+  # show: a dismissed report about `prefix`Bo, a kept appeal by `prefix`Kim,
+  # `prefix`Amy approved, `prefix`Ted rejected
+  defp server("history " <> prefix) do
+    mk = fn name ->
+      {:ok, u} =
+        Hoodride.Accounts.upsert_oauth_user(%{provider: "dev", provider_id: name, name: name})
+
+      u
+    end
+
+    [rae, bo, kim, amy, ted] = Enum.map(~w(Rae Bo Kim Amy Ted), &mk.(prefix <> &1))
+    :ok = Hoodride.Reports.report(rae.id, bo.id, "harassment", "Rude in chat")
+    :ok = Hoodride.Reports.dismiss(bo.id, "journey")
+    :ok = Hoodride.Moderation.ban(kim.id, "spam", "journey")
+    :ok = Hoodride.Moderation.appeal(kim.id, "I'm sorry")
+    import Ecto.Query
+
+    appeal =
+      Hoodride.Repo.one(from(a in "appeals", where: a.user_id == ^kim.id, select: a.id))
+
+    _ = Hoodride.Moderation.decide(appeal, :keep, "journey")
+    now = System.os_time(:second)
+
+    Hoodride.Repo.update_all(from(u in Hoodride.Accounts.User, where: u.id == ^amy.id),
+      set: [approved_at: now]
+    )
+
+    Hoodride.Repo.update_all(from(u in Hoodride.Accounts.User, where: u.id == ^ted.id),
+      set: [rejected_at: now]
+    )
+
+    "ok"
+  end
+
+  # (adminhistory) another admin's turn-down, by name — with its reason
+  defp server("reject_named " <> args) do
+    [name, reason] = String.split(args, " ", parts: 2)
+    import Ecto.Query
+
+    id =
+      Hoodride.Repo.one(
+        from(u in Hoodride.Accounts.User, where: u.provider_id == ^name, select: u.id)
+      )
+
+    :ok = Hoodride.Approvals.reject(id, reason, "journey")
+    "ok"
+  end
+
+  # (accesschanged) a ban or an account's deletion by its id, as the admin
+  # panel's would
+  defp server("ban_user " <> id) do
+    :ok = Hoodride.Moderation.ban(String.to_integer(id), "spam", "journey")
+    "ok"
+  end
+
+  # (review round N3) told "access changed" and closed — yet still allowed
+  # (as a rider when approvals turn to Drivers only)
+  defp server("cut_off " <> id) do
+    :ok = HoodrideWeb.UserSocket.cut_off(String.to_integer(id))
+    "ok"
+  end
+
+  defp server("delete_user " <> id) do
+    :ok = Hoodride.AccountDeletion.delete(String.to_integer(id))
+    "ok"
+  end
+
   # the approvals setting, as an admin's Save would (adminpaging: People's
   # Take back approval shows only while approvals are on — round B5)
   defp server("approvals_mode " <> mode) do
@@ -1032,7 +1112,8 @@ defmodule HoodrideWeb.BrowserJourneysTest do
 
     Hoodride.Repo.query!(
       "UPDATE users SET banned_at = NULL, ban_reason = NULL, banned_by = NULL, " <>
-        "applied_at = NULL, approved_at = NULL, approved_by = NULL, rejected_at = NULL, reject_reason = NULL"
+        "applied_at = NULL, approved_at = NULL, approved_by = NULL, rejected_at = NULL, reject_reason = NULL, " <>
+        "undo_rejected_at = NULL, undo_reject_reason = NULL"
     )
 
     Hoodride.Repo.query!("DELETE FROM settings")
@@ -1240,6 +1321,7 @@ defmodule HoodrideWeb.BrowserJourneysTest do
           :turnstile_site_key,
           :turnstile_secret,
           :turnstile_req,
+          :turnstile_retry_ms,
           :google_client_id,
           :google_client_secret
         ],

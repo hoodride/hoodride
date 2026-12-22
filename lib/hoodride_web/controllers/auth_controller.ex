@@ -88,16 +88,24 @@ defmodule HoodrideWeb.AuthController do
       not HoodrideWeb.Turnstile.on?() ->
         json(conn, %{go: "/auth/" <> p})
 
-      HoodrideWeb.Turnstile.verify(params["token"], conn.remote_ip) == :ok ->
-        conn
-        |> put_session(
-          :turnstile_ok,
-          System.os_time(:second) + div(Hoodride.Limits.sign_in_check_ms(), 1000)
-        )
-        |> json(%{go: "/auth/" <> p})
-
       true ->
-        conn |> put_status(403) |> json(%{error: "check_failed"})
+        case HoodrideWeb.Turnstile.verify(params["token"], conn.remote_ip) do
+          :ok ->
+            conn
+            |> put_session(
+              :turnstile_ok,
+              System.os_time(:second) + div(Hoodride.Limits.sign_in_check_ms(), 1000)
+            )
+            |> json(%{go: "/auth/" <> p})
+
+          # (Cloudflare couldn't answer, twice: refused — said as that, the
+          # app's "Couldn't check right now — try again in a moment")
+          :unavailable ->
+            conn |> put_status(503) |> json(%{error: "check_unavailable"})
+
+          :error ->
+            conn |> put_status(403) |> json(%{error: "check_failed"})
+        end
     end
   end
 
@@ -1381,7 +1389,7 @@ defmodule HoodrideWeb.AuthController do
           # already gone, and every action checks it (HoodrideWeb.UserChannel)
           Hoodride.Geo.driver_offline(user.id)
           Hoodride.Geo.hand_down(user.id)
-          HoodrideWeb.Endpoint.broadcast("user_socket:#{user.id}", "disconnect", %{})
+          HoodrideWeb.UserSocket.cut_off(user.id)
         end
 
         conn |> configure_session(drop: true) |> json(%{ok: true})

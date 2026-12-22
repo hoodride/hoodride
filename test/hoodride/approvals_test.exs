@@ -458,4 +458,158 @@ defmodule Hoodride.ApprovalsTest do
       refute_receive %Phoenix.Socket.Broadcast{event: "disconnect"}, 100
     end
   end
+
+  # (next batch, owner OK 2026-12-20 — an undo puts things back as they
+  # were: the command pattern's undo, NN/g's user control) an approval of
+  # someone turned down before, undone: turned down again, with the same
+  # reason — never left "waiting" as if never decided. People's Take back
+  # approval (a new decision, not an undo): waiting, as before
+  describe "undo of an approval after a turn-down" do
+    defp rejected_then_approved(name) do
+      {:ok, u} =
+        Hoodride.Accounts.upsert_oauth_user(%{provider: "dev", provider_id: name, name: name})
+
+      :ok = Approvals.reject(u.id, "Photo unclear", "google:g-ann")
+      :ok = Approvals.approve(u.id, "google:g-ann")
+      at = Repo.get!(Hoodride.Accounts.User, u.id).approved_at
+      {u, at}
+    end
+
+    test "Undo: turned down again, with its reason — the same turn-down, its time too" do
+      {:ok, u} =
+        Hoodride.Accounts.upsert_oauth_user(%{
+          provider: "dev",
+          provider_id: "Und-1",
+          name: "Und-1"
+        })
+
+      :ok = Approvals.reject(u.id, "Photo unclear", "google:g-ann")
+      # (its own time, an hour back: an Undo writing "now" can't pass)
+      Repo.update_all(from(x in Hoodride.Accounts.User, where: x.id == ^u.id),
+        set: [rejected_at: System.os_time(:second) - 3600]
+      )
+
+      was = Repo.get!(Hoodride.Accounts.User, u.id).rejected_at
+      :ok = Approvals.approve(u.id, "google:g-ann")
+      at = Repo.get!(Hoodride.Accounts.User, u.id).approved_at
+      assert Approvals.take_back(u.id, "google:g-ann", undo: true, at: at) == :ok
+      back = Repo.get!(Hoodride.Accounts.User, u.id)
+      assert back.rejected_at == was
+      assert back.reject_reason == "Photo unclear"
+      assert is_nil(back.approved_at)
+      # (what Undo kept: forgotten once used)
+      assert is_nil(back.undo_rejected_at) and is_nil(back.undo_reject_reason)
+    end
+
+    # (review round N1 test gap) another admin decided after the approval:
+    # the first admin's Undo — its approval no longer the one there — does
+    # nothing; the newer turn-down stands
+    test "Undo after another admin's newer Reject: nothing undone, the newer turn-down kept" do
+      {u, at} = rejected_then_approved("Und-6")
+      :ok = Approvals.reject(u.id, "Newer look", "google:g-bob")
+      refute Approvals.take_back(u.id, "google:g-ann", undo: true, at: at) == :ok
+      back = Repo.get!(Hoodride.Accounts.User, u.id)
+      assert back.reject_reason == "Newer look"
+      assert is_integer(back.rejected_at) and is_nil(back.approved_at)
+    end
+
+    # (review round N2 — OWASP's logging: what was done, as it was done)
+    # the Undo that brought the turn-down back: Activity says rejected,
+    # with that reason — never only "approval taken back" while the person
+    # shows as rejected; an Undo with nothing to bring back: taken back
+    test "Undo bringing a turn-down back: Activity says rejected, with its reason" do
+      {u, at} = rejected_then_approved("Und-7")
+      :ok = Approvals.take_back(u.id, "google:g-ann", undo: true, at: at)
+
+      assert [%{action: "reject", note: "Photo unclear", by: "google:g-ann"} | _] =
+               Hoodride.Admin.actions()
+
+      {:ok, w} =
+        Hoodride.Accounts.upsert_oauth_user(%{
+          provider: "dev",
+          provider_id: "Und-8",
+          name: "Und-8"
+        })
+
+      :ok = Approvals.approve(w.id, "google:g-ann")
+      at2 = Repo.get!(Hoodride.Accounts.User, w.id).approved_at
+      :ok = Approvals.take_back(w.id, "google:g-ann", undo: true, at: at2)
+      assert [%{action: "take_back", note: nil} | _] = Hoodride.Admin.actions()
+    end
+
+    # (review round N3) a turn-down without a reason (it's optional) brought
+    # back by Undo: Activity says rejected too — what came back is the
+    # turn-down, not its reason
+    test "Undo bringing back a turn-down without a reason: Activity says rejected" do
+      {:ok, u} =
+        Hoodride.Accounts.upsert_oauth_user(%{
+          provider: "dev",
+          provider_id: "Und-9",
+          name: "Und-9"
+        })
+
+      :ok = Approvals.reject(u.id, "", "google:g-ann")
+      :ok = Approvals.approve(u.id, "google:g-ann")
+      at = Repo.get!(Hoodride.Accounts.User, u.id).approved_at
+      :ok = Approvals.take_back(u.id, "google:g-ann", undo: true, at: at)
+      assert is_integer(Repo.get!(Hoodride.Accounts.User, u.id).rejected_at)
+      assert [%{action: "reject", note: nil} | _] = Hoodride.Admin.actions()
+    end
+
+    # (review round N5 — GDPR's data minimisation: nothing kept "just in
+    # case") approved where no Undo is offered (People): the earlier
+    # turn-down not kept at all
+    test "approved without an Undo offered (People): the earlier turn-down not kept" do
+      {:ok, u} =
+        Hoodride.Accounts.upsert_oauth_user(%{
+          provider: "dev",
+          provider_id: "Und-10",
+          name: "Und-10"
+        })
+
+      :ok = Approvals.reject(u.id, "Blurry", "google:g-ann")
+      :ok = Approvals.approve(u.id, "google:g-ann", undo: false)
+      back = Repo.get!(Hoodride.Accounts.User, u.id)
+      assert is_integer(back.approved_at)
+      assert is_nil(back.undo_rejected_at) and is_nil(back.undo_reject_reason)
+    end
+
+    test "Take back approval (People): waiting, the old turn-down not brought back" do
+      {u, _at} = rejected_then_approved("Und-2")
+      assert Approvals.take_back(u.id, "google:g-ann") == :ok
+      back = Repo.get!(Hoodride.Accounts.User, u.id)
+      assert is_nil(back.rejected_at) and is_nil(back.reject_reason)
+    end
+
+    test "approved without a turn-down before: Undo leaves them waiting" do
+      {:ok, u} =
+        Hoodride.Accounts.upsert_oauth_user(%{
+          provider: "dev",
+          provider_id: "Und-3",
+          name: "Und-3"
+        })
+
+      :ok = Approvals.approve(u.id, "google:g-ann")
+      at = Repo.get!(Hoodride.Accounts.User, u.id).approved_at
+      assert Approvals.take_back(u.id, "google:g-ann", undo: true, at: at) == :ok
+      back = Repo.get!(Hoodride.Accounts.User, u.id)
+      assert is_nil(back.rejected_at) and is_nil(back.reject_reason)
+    end
+
+    test "a Reject after: the older turn-down forgotten (only the new one kept)" do
+      {u, _at} = rejected_then_approved("Und-5")
+      :ok = Approvals.reject(u.id, "Second look", "google:g-ann")
+      back = Repo.get!(Hoodride.Accounts.User, u.id)
+      assert back.reject_reason == "Second look"
+      assert is_nil(back.undo_rejected_at) and is_nil(back.undo_reject_reason)
+    end
+
+    test "while approved, no turn-down shows (the Rejected filter, the person's status)" do
+      {u, _at} = rejected_then_approved("Und-4")
+      back = Repo.get!(Hoodride.Accounts.User, u.id)
+      assert is_nil(back.rejected_at) and is_nil(back.reject_reason)
+      {rows, _} = Hoodride.Moderation.people_page("Und-4", nil, 50, :rejected)
+      assert rows == []
+    end
+  end
 end

@@ -39,6 +39,9 @@ defmodule Hoodride.Accounts.User do
     field :approved_by, :string
     field :rejected_at, :integer
     field :reject_reason, :string
+    # (an approval's Undo puts a turn-down before it back — Hoodride.Approvals)
+    field :undo_rejected_at, :integer
+    field :undo_reject_reason, :string
 
     timestamps()
   end

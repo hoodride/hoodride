@@ -106,6 +106,11 @@ msgid "Admins can't be banned — remove them as admin first."
 msgstr "ನಿರ್ವಾಹಕರನ್ನು ನಿಷೇಧಿಸಲು ಆಗುವುದಿಲ್ಲ — ಮೊದಲು ಅವರನ್ನು ನಿರ್ವಾಹಕ ಸ್ಥಾನದಿಂದ ತೆಗೆಯಿರಿ."
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgctxt "people filter"
+msgid "All"
+msgstr "ಎಲ್ಲರೂ"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Allow reports again"
 msgstr "ಮತ್ತೆ ವರದಿ ಮಾಡಲು ಅನುಮತಿಸಿ"
 
@@ -202,6 +207,11 @@ msgid "Approved"
 msgstr "ಅನುಮೋದಿಸಲಾಗಿದೆ"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgctxt "people filter"
+msgid "Approved"
+msgstr "ಅನುಮೋದಿತರು"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Approved."
 msgstr "ಅನುಮೋದಿಸಲಾಗಿದೆ."
 
@@ -246,10 +256,14 @@ msgid "Ban"
 msgstr "ನಿಷೇಧಿಸಿ"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Ban kept"
+msgstr "ನಿಷೇಧ ಮುಂದುವರಿದಿದೆ"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Ban kept."
 msgstr "ನಿಷೇಧ ಮುಂದುವರಿಸಲಾಗಿದೆ."
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Ban lifted"
 msgstr "ನಿಷೇಧ ತೆಗೆಯಲಾಗಿದೆ"
 
@@ -389,6 +403,10 @@ msgstr "ಮೊದಲು ನಿಮ್ಮ ರೈಡ್ ವಿನಂತಿಯನ್
 msgid "Cancel your ride request first."
 msgstr "ಮೊದಲು ನಿಮ್ಮ ರೈಡ್ ವಿನಂತಿಯನ್ನು ರದ್ದುಮಾಡಿ."
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Car picture"
+msgstr "ಕಾರಿನ ಚಿತ್ರ"
+
 #: priv/static/app.js
 msgid "Cash"
 msgstr "ನಗದು"
@@ -518,6 +536,10 @@ msgid "Couldn't block — try again"
 msgstr "ನಿರ್ಬಂಧಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ — ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ"
 
 #: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
+msgid "Couldn't check right now — try again in a moment"
+msgstr "ಈಗ ಪರಿಶೀಲಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ — ಸ್ವಲ್ಪ ಸಮಯದ ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ"
+
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't check your browser — allow challenges.cloudflare.com, or try another browser"
 msgstr "ನಿಮ್ಮ ಬ್ರೌಸರ್ ಅನ್ನು ಪರಿಶೀಲಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ — challenges.cloudflare.com ಅನ್ನು ಅನುಮತಿಸಿ, ಅಥವಾ ಬೇರೆ ಬ್ರೌಸರ್ ಪ್ರಯತ್ನಿಸಿ"
 
@@ -634,6 +656,10 @@ msgctxt "the word typed to delete the account"
 msgid "DELETE"
 msgstr "ಅಳಿಸಿ"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Decided"
+msgstr "ನಿರ್ಧರಿಸಲಾಗಿದೆ"
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Decline"
 msgstr "ನಿರಾಕರಿಸಿ"
@@ -679,6 +705,12 @@ msgid "Dismiss reports: {name}"
 msgstr "ವರದಿಗಳನ್ನು ತಳ್ಳಿಹಾಕಿ: {name}"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Dismissed"
+msgid_plural "Dismissed"
+msgstr[0] "ತಳ್ಳಿಹಾಕಲಾಗಿದೆ"
+msgstr[1] "ತಳ್ಳಿಹಾಕಲಾಗಿದೆ"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Dismissed."
 msgstr "ತಳ್ಳಿಹಾಕಲಾಗಿದೆ."
 
@@ -694,7 +726,7 @@ msgstr "ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ"
 msgid "Draft"
 msgstr "ಡ್ರಾಫ್ಟ್"
 
-#: priv/static/app.js, priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js, priv/static/index.html
 msgid "Drive"
 msgstr "ಡ್ರೈವ್ ಮಾಡಿ"
 
@@ -1000,7 +1032,7 @@ msgstr "ನ್ಯಾವಿಗೇಟ್ ಮಾಡಿ"
 msgid "Navigation app"
 msgstr "ನ್ಯಾವಿಗೇಶನ್ ಆ್ಯಪ್"
 
-#: priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/index.html
 msgid "Need a ride"
 msgstr "ರೈಡ್ ಬೇಕು"
 
@@ -1020,13 +1052,17 @@ msgstr "ನಿಮ್ಮ ಕಾರ್ಡ್‌ನಲ್ಲಿ ಎಂದೂ ತೋ
 msgid "New messages"
 msgstr "ಹೊಸ ಸಂದೇಶಗಳು"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No account"
 msgstr "ಖಾತೆ ಇಲ್ಲ"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No appeals waiting."
 msgstr "ಕಾಯುತ್ತಿರುವ ಮೇಲ್ಮನವಿಗಳಿಲ್ಲ."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "No decided appeals."
+msgstr "ನಿರ್ಧರಿಸಿದ ಮೇಲ್ಮನವಿಗಳಿಲ್ಲ."
 
 #: priv/static/index.html
 msgid "No languages found"
@@ -1051,6 +1087,10 @@ msgstr "ಇನ್ನೂ ಯಾವುದೇ ಸ್ಥಳಗಳಿಲ್ಲ"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No reports waiting."
 msgstr "ಕಾಯುತ್ತಿರುವ ವರದಿಗಳಿಲ್ಲ."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "No resolved reports."
+msgstr "ಪರಿಹರಿಸಿದ ವರದಿಗಳಿಲ್ಲ."
 
 #: priv/static/app.js
 msgid "No ride requests waiting"
@@ -1108,7 +1148,7 @@ msgstr "ಟಿಪ್ಪಣಿ: ತುಂಬಾ ಉದ್ದ — ಗರಿಷ್�
 msgid "Nothing was taken back."
 msgstr "ಏನನ್ನೂ ಹಿಂಪಡೆಯಲಾಗಿಲ್ಲ."
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Nothing yet."
 msgstr "ಇನ್ನೂ ಏನೂ ಇಲ್ಲ."
 
@@ -1123,6 +1163,10 @@ msgstr "ಆಕ್ಷೇಪಾರ್ಹ ಹೆಸರು ಅಥವಾ ಫೋಟೋ
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "One of these isn't right — check it and save again."
 msgstr "ಇವುಗಳಲ್ಲಿ ಒಂದು ಸರಿಯಿಲ್ಲ — ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಉಳಿಸಿ."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Open"
+msgstr "ತೆರೆದಿರುವ"
 
 #: priv/static/index.html
 msgid "Open directions in"
@@ -1150,6 +1194,10 @@ msgstr "ಕಿತ್ತಳೆ ಬಣ್ಣದ"
 msgctxt "car color"
 msgid "Other"
 msgstr "ಇತರೆ"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Over {n} KB: WhatsApp may show no picture."
+msgstr "{n} KB ಮೀರಿದರೆ: WhatsApp ಚಿತ್ರವನ್ನು ತೋರಿಸದಿರಬಹುದು."
 
 #: priv/static/notfound.html
 msgid "Page not found"
@@ -1213,6 +1261,10 @@ msgctxt "car color, describing a car"
 msgid "Purple"
 msgstr "ನೇರಳೆ ಬಣ್ಣದ"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Raised-hand picture"
+msgstr "ಎತ್ತಿದ ಕೈಯ ಚಿತ್ರ"
+
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Reason"
 msgstr "ಕಾರಣ"
@@ -1255,9 +1307,14 @@ msgstr "ತಿರಸ್ಕರಿಸಿ"
 msgid "Reject {name}"
 msgstr "ತಿರಸ್ಕರಿಸಿ: {name}"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Rejected"
 msgstr "ತಿರಸ್ಕರಿಸಲಾಗಿದೆ"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgctxt "people filter"
+msgid "Rejected"
+msgstr "ತಿರಸ್ಕೃತರು"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Rejected."
@@ -1380,6 +1437,10 @@ msgstr "ವಿನಂತಿಸಲಾಗುತ್ತಿದೆ…"
 #: priv/static/index.html
 msgid "Requests"
 msgstr "ವಿನಂತಿಗಳು"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Resolved"
+msgstr "ಪರಿಹರಿಸಲಾಗಿದೆ"
 
 #: priv/static/app.js
 msgid "Ride ended"
@@ -1546,12 +1607,20 @@ msgid "Settings › Privacy & Security › Location Services › {app} › While
 msgstr "ಸೆಟ್ಟಿಂಗ್ಸ್ › ಗೌಪ್ಯತೆ ಮತ್ತು ಭದ್ರತೆ › ಸ್ಥಳ ಸೇವೆಗಳು › {app} › ಆ್ಯಪ್ ಅನ್ನು ಬಳಸುತ್ತಿರುವಾಗ, ಮತ್ತು ನಿಖರವಾದ ಸ್ಥಳ ಆನ್ ಮಾಡಿ"
 
 #: lib/hoodride_web/admin_lists.ex
+msgid "Show"
+msgstr "ತೋರಿಸಿ"
+
+#: lib/hoodride_web/admin_lists.ex
 msgid "Show more"
 msgstr "ಇನ್ನಷ್ಟು ತೋರಿಸಿ"
 
 #: priv/static/app.js
 msgid "Show or hide the map's credits"
 msgstr "ನಕ್ಷೆಯ ಕ್ರೆಡಿಟ್‌ಗಳನ್ನು ತೋರಿಸಿ ಅಥವಾ ಮರೆಮಾಡಿ"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Shown wherever the app shows its car or raised hand — on buttons and the map."
+msgstr "ಆ್ಯಪ್ ತನ್ನ ಕಾರು ಅಥವಾ ಎತ್ತಿದ ಕೈಯನ್ನು ತೋರಿಸುವ ಎಲ್ಲೆಡೆ ಕಾಣಿಸುತ್ತದೆ — ಬಟನ್‌ಗಳಲ್ಲಿ ಮತ್ತು ನಕ್ಷೆಯಲ್ಲಿ."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Sign in with Google"
@@ -1822,6 +1891,10 @@ msgstr "ನವೀಕರಿಸಲಾಗಿದೆ {time}"
 #: priv/static/app.js
 msgid "Use here"
 msgstr "ಇಲ್ಲಿ ಬಳಸಿ"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Waiting"
+msgstr "ಕಾಯುತ್ತಿರುವ"
 
 #: priv/static/app.js
 msgid "Waiting for approval"
@@ -2339,6 +2412,10 @@ msgstr "{name} ಆಫ್‌ಲೈನ್ ಆಗಿದ್ದಾರೆ — ಬೇ�
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "{network}: not a link to that site (https only)."
 msgstr "{network}: ಇದು ಆ ಸೈಟ್‌ಗೆ ಲಿಂಕ್ ಅಲ್ಲ (https ಮಾತ್ರ)."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "{n} KB"
+msgstr "{n} KB"
 
 #: priv/static/distance.js
 msgid "{n} h ago"

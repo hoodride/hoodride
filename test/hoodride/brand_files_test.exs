@@ -66,7 +66,14 @@ defmodule Hoodride.BrandFilesTest do
           Map.put(icons(), 192, png(191, 192)),
           Map.put(icons(), 180, "GIF89a" <> :binary.copy(<<0>>, 100)),
           Map.put(icons(), 512, jpeg(512, 512)),
-          Map.put(icons(), 512, png(512, 512, Hoodride.Limits.brand_file_bytes()))
+          Map.put(icons(), 512, png(512, 512, Hoodride.Limits.brand_file_bytes())),
+          # (IHDR's length isn't 13: not a PNG we take — round N3)
+          Map.put(
+            icons(),
+            192,
+            <<137, 80, 78, 71, 13, 10, 26, 10, 0, 0, 0, 14, "IHDR", 192::32, 192::32>> <>
+              :binary.copy(<<0>>, 100)
+          )
         ] do
       assert BrandFiles.save_logo(bad, "google:a") == {:error, :logo}
     end

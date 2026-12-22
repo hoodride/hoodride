@@ -106,6 +106,11 @@ msgid "Admins can't be banned — remove them as admin first."
 msgstr "അഡ്മിനെ വിലക്കാനാവില്ല — ആദ്യം അവരെ അഡ്മിൻ സ്ഥാനത്തുനിന്ന് മാറ്റുക."
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgctxt "people filter"
+msgid "All"
+msgstr "എല്ലാവരും"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Allow reports again"
 msgstr "വീണ്ടും റിപ്പോർട്ട് ചെയ്യാൻ അനുവദിക്കുക"
 
@@ -202,6 +207,11 @@ msgid "Approved"
 msgstr "അംഗീകരിച്ചു"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgctxt "people filter"
+msgid "Approved"
+msgstr "അംഗീകരിച്ചവർ"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Approved."
 msgstr "അംഗീകരിച്ചു."
 
@@ -246,10 +256,14 @@ msgid "Ban"
 msgstr "വിലക്കുക"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Ban kept"
+msgstr "വിലക്ക് തുടരുന്നു"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Ban kept."
 msgstr "വിലക്ക് തുടരുന്നു."
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Ban lifted"
 msgstr "വിലക്ക് നീക്കി"
 
@@ -389,6 +403,10 @@ msgstr "ആദ്യം നിങ്ങളുടെ റൈഡ് അഭ്യർ
 msgid "Cancel your ride request first."
 msgstr "ആദ്യം നിങ്ങളുടെ റൈഡ് അഭ്യർത്ഥന റദ്ദാക്കുക."
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Car picture"
+msgstr "കാറിന്റെ ചിത്രം"
+
 #: priv/static/app.js
 msgid "Cash"
 msgstr "പണം"
@@ -518,6 +536,10 @@ msgid "Couldn't block — try again"
 msgstr "ബ്ലോക്ക് ചെയ്യാനായില്ല — വീണ്ടും ശ്രമിക്കുക"
 
 #: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
+msgid "Couldn't check right now — try again in a moment"
+msgstr "ഇപ്പോൾ പരിശോധിക്കാനായില്ല — അൽപ്പസമയത്തിനു ശേഷം വീണ്ടും ശ്രമിക്കുക"
+
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't check your browser — allow challenges.cloudflare.com, or try another browser"
 msgstr "നിങ്ങളുടെ ബ്രൗസർ പരിശോധിക്കാനായില്ല — challenges.cloudflare.com അനുവദിക്കുക, അല്ലെങ്കിൽ മറ്റൊരു ബ്രൗസർ ശ്രമിക്കുക"
 
@@ -634,6 +656,10 @@ msgctxt "the word typed to delete the account"
 msgid "DELETE"
 msgstr "ഇല്ലാതാക്കുക"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Decided"
+msgstr "തീരുമാനിച്ചവ"
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Decline"
 msgstr "നിരസിക്കുക"
@@ -679,6 +705,12 @@ msgid "Dismiss reports: {name}"
 msgstr "റിപ്പോർട്ടുകൾ തള്ളിക്കളയുക: {name}"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Dismissed"
+msgid_plural "Dismissed"
+msgstr[0] "തള്ളിക്കളഞ്ഞു"
+msgstr[1] "തള്ളിക്കളഞ്ഞു"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Dismissed."
 msgstr "തള്ളിക്കളഞ്ഞു."
 
@@ -694,7 +726,7 @@ msgstr "ഡൗൺലോഡ് ചെയ്യുക"
 msgid "Draft"
 msgstr "ഡ്രാഫ്റ്റ്"
 
-#: priv/static/app.js, priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js, priv/static/index.html
 msgid "Drive"
 msgstr "ഡ്രൈവ് ചെയ്യുക"
 
@@ -1000,7 +1032,7 @@ msgstr "നാവിഗേറ്റ് ചെയ്യുക"
 msgid "Navigation app"
 msgstr "നാവിഗേഷൻ ആപ്പ്"
 
-#: priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/index.html
 msgid "Need a ride"
 msgstr "റൈഡ് വേണം"
 
@@ -1020,13 +1052,17 @@ msgstr "നിങ്ങളുടെ കാർഡിൽ ഒരിക്കലു�
 msgid "New messages"
 msgstr "പുതിയ സന്ദേശങ്ങൾ"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No account"
 msgstr "അക്കൗണ്ട് ഇല്ല"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No appeals waiting."
 msgstr "കാത്തിരിക്കുന്ന അപ്പീലുകൾ ഇല്ല."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "No decided appeals."
+msgstr "തീരുമാനിച്ച അപ്പീലുകളില്ല."
 
 #: priv/static/index.html
 msgid "No languages found"
@@ -1051,6 +1087,10 @@ msgstr "ഇതുവരെ സ്ഥലങ്ങളൊന്നുമില്�
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No reports waiting."
 msgstr "കാത്തിരിക്കുന്ന റിപ്പോർട്ടുകൾ ഇല്ല."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "No resolved reports."
+msgstr "പരിഹരിച്ച റിപ്പോർട്ടുകളില്ല."
 
 #: priv/static/app.js
 msgid "No ride requests waiting"
@@ -1108,7 +1148,7 @@ msgstr "കുറിപ്പ്: വളരെ നീളം — പരമാവ�
 msgid "Nothing was taken back."
 msgstr "ഒന്നും പിൻവലിച്ചില്ല."
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Nothing yet."
 msgstr "ഇതുവരെ ഒന്നുമില്ല."
 
@@ -1123,6 +1163,10 @@ msgstr "അധിക്ഷേപകരമായ പേര് അല്ലെങ�
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "One of these isn't right — check it and save again."
 msgstr "ഇവയിലൊന്ന് ശരിയല്ല — പരിശോധിച്ച് വീണ്ടും സേവ് ചെയ്യുക."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Open"
+msgstr "തുറന്നവ"
 
 #: priv/static/index.html
 msgid "Open directions in"
@@ -1150,6 +1194,10 @@ msgstr "ഓറഞ്ച്"
 msgctxt "car color"
 msgid "Other"
 msgstr "മറ്റുള്ളവ"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Over {n} KB: WhatsApp may show no picture."
+msgstr "{n} KB-ൽ കൂടുതൽ: WhatsApp ചിത്രം കാണിക്കാതിരിക്കാം."
 
 #: priv/static/notfound.html
 msgid "Page not found"
@@ -1213,6 +1261,10 @@ msgctxt "car color, describing a car"
 msgid "Purple"
 msgstr "പർപ്പിൾ"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Raised-hand picture"
+msgstr "ഉയർത്തിയ കൈയുടെ ചിത്രം"
+
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Reason"
 msgstr "കാരണം"
@@ -1255,9 +1307,14 @@ msgstr "നിരസിക്കുക"
 msgid "Reject {name}"
 msgstr "നിരസിക്കുക: {name}"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Rejected"
 msgstr "നിരസിച്ചു"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgctxt "people filter"
+msgid "Rejected"
+msgstr "നിരസിച്ചവർ"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Rejected."
@@ -1380,6 +1437,10 @@ msgstr "അഭ്യർത്ഥിക്കുന്നു…"
 #: priv/static/index.html
 msgid "Requests"
 msgstr "അഭ്യർത്ഥനകൾ"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Resolved"
+msgstr "പരിഹരിച്ചവ"
 
 #: priv/static/app.js
 msgid "Ride ended"
@@ -1546,12 +1607,20 @@ msgid "Settings › Privacy & Security › Location Services › {app} › While
 msgstr "ക്രമീകരണം › സ്വകാര്യതയും സുരക്ഷയും › ലൊക്കേഷൻ സേവനങ്ങൾ › {app} › ആപ്പ് ഉപയോഗിക്കുമ്പോൾ, തുടർന്ന് കൃത്യമായ ലൊക്കേഷൻ ഓണാക്കുക"
 
 #: lib/hoodride_web/admin_lists.ex
+msgid "Show"
+msgstr "കാണിക്കുക"
+
+#: lib/hoodride_web/admin_lists.ex
 msgid "Show more"
 msgstr "കൂടുതൽ കാണിക്കുക"
 
 #: priv/static/app.js
 msgid "Show or hide the map's credits"
 msgstr "മാപ്പിന്റെ ക്രെഡിറ്റുകൾ കാണിക്കുക അല്ലെങ്കിൽ മറയ്ക്കുക"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Shown wherever the app shows its car or raised hand — on buttons and the map."
+msgstr "ആപ്പ് കാറോ ഉയർത്തിയ കൈയോ കാണിക്കുന്ന എല്ലായിടത്തും കാണിക്കും — ബട്ടണുകളിലും മാപ്പിലും."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Sign in with Google"
@@ -1822,6 +1891,10 @@ msgstr "അപ്‌ഡേറ്റ് ചെയ്തത് {time}"
 #: priv/static/app.js
 msgid "Use here"
 msgstr "ഇവിടെ ഉപയോഗിക്കുക"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Waiting"
+msgstr "കാത്തിരിക്കുന്നവ"
 
 #: priv/static/app.js
 msgid "Waiting for approval"
@@ -2339,6 +2412,10 @@ msgstr "{name} ഓഫ്‌ലൈനായി — മറ്റൊരു ഡ്�
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "{network}: not a link to that site (https only)."
 msgstr "{network}: ഇത് ആ സൈറ്റിലേക്കുള്ള ലിങ്ക് അല്ല (https മാത്രം)."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "{n} KB"
+msgstr "{n} KB"
 
 #: priv/static/distance.js
 msgid "{n} h ago"

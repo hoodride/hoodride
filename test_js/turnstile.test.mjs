@@ -202,6 +202,18 @@ test("the server refuses the pass, or can't be reached: 'failed'", async () => {
   assert.deepEqual(down, { error: "failed" });
 });
 
+// (owner, 2026-12-20) Cloudflare couldn't answer the SERVER, twice: the
+// sign-in refused, said as that — "Couldn't check right now — try again in
+// a moment" — never "didn't work" (facts: the check wasn't done)
+test("the server couldn't reach Cloudflare: 'unavailable', nothing else", async () => {
+  const r = await T.start("google", {
+    siteKey: "k",
+    getTurnstile: async () => fakeTurnstile("pass"),
+    post: async () => ({ error: "check_unavailable" }),
+  });
+  assert.deepEqual(r, { error: "unavailable" });
+});
+
 test("Cloudflare's script: loaded once, from Cloudflare only, explicit rendering", async () => {
   assert.equal(T.SCRIPT, "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit");
   const already = { turnstile: { id: 1 } };

@@ -84,8 +84,11 @@ echo "== services"
 install -m 0644 "$HERE/hoodride.service" /etc/systemd/system/hoodride.service
 # (round B11) put in place only when it differs: its file's time then says
 # when its settings last changed (the restart below goes by it)
-cmp -s "$HERE/cloudflared.service" /etc/systemd/system/cloudflared.service ||
+tunnel_changed=""
+if ! cmp -s "$HERE/cloudflared.service" /etc/systemd/system/cloudflared.service; then
   install -m 0644 "$HERE/cloudflared.service" /etc/systemd/system/cloudflared.service
+  tunnel_changed=1
+fi
 install -d -o root -g cloudflared -m 0750 /etc/cloudflared
 [ -e /etc/cloudflared/config.yml ] || install -o root -g cloudflared -m 0640 "$HERE/cloudflared-config.yml" /etc/cloudflared/config.yml
 # the deploys' database copies removed once older than 13 days, daily — none
@@ -94,9 +97,11 @@ install -m 0644 "$HERE/hoodride-copies-prune.service" /etc/systemd/system/hoodri
 install -m 0644 "$HERE/hoodride-copies-prune.timer" /etc/systemd/system/hoodride-copies-prune.timer
 systemctl daemon-reload
 # (rounds B9–B13) a running tunnel takes its unit's new settings only when
-# restarted: restarted when its running copy is older than its settings
-# (deploy/tunnel_restart.sh — every branch run by the tests)
-bash "$HERE/tunnel_restart.sh"
+# restarted: restarted when its running copy is older than its settings —
+# and always when this run changed them (next batch: a start in the same
+# second, or a clock set back, never skips it) (deploy/tunnel_restart.sh —
+# every branch run by the tests)
+bash "$HERE/tunnel_restart.sh" ${tunnel_changed:+--changed}
 systemctl enable hoodride >/dev/null 2>&1
 echo "   hoodride enabled (starts at boot once a release is deployed)"
 echo "   cloudflared: enable after the tunnel is set up — systemctl enable --now cloudflared"

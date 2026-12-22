@@ -220,6 +220,8 @@ defmodule HoodrideWeb.Router do
 
     post "/look/logo", AdminBrandController, :logo
     post "/look/preview", AdminBrandController, :preview
+    # the admin's own car and raised hand (next batch, owner OK 2026-12-20)
+    post "/look/icon", AdminBrandController, :icon
   end
 
   # the server dashboard: the Phoenix team's LiveDashboard — its page behind

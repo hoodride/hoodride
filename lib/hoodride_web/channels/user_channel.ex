@@ -15,9 +15,23 @@ defmodule HoodrideWeb.UserChannel do
   # sent" — the app then showed "Requested…" for a request already gone.
   # Intercepted, each waits for the reply being made. (One for an OLDER
   # request was broadcast before the new push came in: still ahead of it.)
-  intercept ["request_declined", "request_expired", "ride_started"]
+  intercept ["request_declined", "request_expired", "ride_started", "access_changed"]
 
   @impl true
+  # (HoodrideWeb.UserSocket.cut_off) told, THEN closed — both from this
+  # process to its connection, so in that order
+  def handle_out("access_changed", _payload, socket) do
+    push(socket, "access_changed", %{})
+
+    send(socket.transport_pid, %Phoenix.Socket.Broadcast{
+      topic: "user_socket:#{socket.assigns.user_id}",
+      event: "disconnect",
+      payload: %{}
+    })
+
+    {:noreply, socket}
+  end
+
   def handle_out(event, payload, socket) do
     push(socket, event, payload)
     {:noreply, socket}

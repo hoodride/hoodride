@@ -193,8 +193,17 @@ defmodule Hoodride.SudoRulesTest do
     # changed: right on a rerun after a run cut off between the two, never
     # on a run that changed nothing; after daemon-reload — a restart before
     # it takes the old unit)
+    # (next batch: …and a change made THIS run marked, the restart then
+    # whatever the times say — tunnel_restart.sh --changed)
     assert setup =~
-             ~s(cmp -s "$HERE/cloudflared.service" /etc/systemd/system/cloudflared.service ||\n  install -m 0644 "$HERE/cloudflared.service" /etc/systemd/system/cloudflared.service)
+             ~s(tunnel_changed=""\nif ! cmp -s "$HERE/cloudflared.service" /etc/systemd/system/cloudflared.service; then\n  install -m 0644 "$HERE/cloudflared.service" /etc/systemd/system/cloudflared.service\n  tunnel_changed=1\nfi)
+
+    assert setup =~ ~s(bash "$HERE/tunnel_restart.sh" ${tunnel_changed:+--changed}\n)
+
+    # (next batch: the deploy asks before it builds — the app's unit, both
+    # units read by systemd, the running tunnel's settings: units_check.sh,
+    # every branch RUN on Linux in DeployRollbackTest)
+    assert before_build =~ ~s|"$(dirname "$0")/units_check.sh"\n|
 
     # (round B12: the restart's own script — every branch RUN on Linux in
     # DeployRollbackTest — called after the LAST daemon-reload, where the

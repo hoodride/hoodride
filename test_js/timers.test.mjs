@@ -39,6 +39,9 @@ const TIMERS = [
   ["app.js", "setTimeout(() => stop.abort(), API_TIMEOUT_MS);", "signal = stop.signal;", "local", "gives up waiting (no retry)"],
   ["app.js", "setTimeout: (fn, ms) => setTimeout(fn, ms),", "clearTimeout", "plumbing", "the map sync's timers (sync.js)"],
   ["app.js", "reloadRetry = setTimeout(softReload, HoodSync.reconnectBackoff", "return;", "jittered", "reconnectBackoff"],
+  // (review round N1) "access changed": approvals turned on cuts off many
+  // at once — each asks a random moment later (AWS's backoff and jitter)
+  ["app.js", "accessAskTimer = setTimeout(() => {", "accessAskTimer = null;", "jittered", "Math.random() * ACCESS_CHANGED_SPREAD_MS"],
   ["app.js", 'if (reason === "busy") return void setTimeout(again', "again();", "jittered", "retry_ms"],
   ["app.js", "arrivedTimer = setTimeout(() => {", 'state.ride.status === "arrived"', "local", "the arrived banner"],
   ["app.js", "toastTimer = setTimeout(() => $(\"toast\").classList.add(\"hidden\"), 2000);", "}", "local", "a copy's word, 2 s on screen"],
@@ -81,6 +84,8 @@ const TIMERS = [
   ["locator.js", "setTimer = (fn, ms) => setTimeout(fn, ms),", "", "plumbing", "GPS: the phone only"],
   ["reveal_queue.js", "setTimer = setTimer || ((f, ms) => setTimeout(f, ms));", "", "plumbing", "its own wait: jittered below"],
   ["sw.js", "timer = setTimeout(r, NETWORK_WAIT_MS)", "", "local", "gives up waiting for the network (no retry)"],
+  // (review round N6) the admin's car and hand: the same wait, then the app's own
+  ["sw.js", "wait = setTimeout(r, NETWORK_WAIT_MS)", "", "local", "her car or hand: gives up waiting for the network (no retry)"],
   // an admin picture's upload: given up after the page's limit (round 25)
   ["admin.js", "var timer = setTimeout(function () {", "stop.abort();", "local", "gives up waiting (no retry)"],
   // the Today card's own refresh: every 60 s ±20%, only while seen (round 37)

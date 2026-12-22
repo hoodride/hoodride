@@ -23,7 +23,7 @@ defmodule HoodrideWeb.AdminBrandController do
 
         # (the logo and preview uploads are fetch()es: a refusal they read —
         # a redirect, followed, read as "saved": round 10)
-        action_name(conn) in [:logo, :preview] ->
+        action_name(conn) in [:logo, :preview, :icon] ->
           # (when to try again: 2 or 3 s, as every "busy" — round 43)
           conn
           |> put_resp_header("retry-after", HoodrideWeb.CurrentUser.retry_after())
@@ -78,6 +78,8 @@ defmodule HoodrideWeb.AdminBrandController do
       "accent" -> Brand.reset_accent(by)
       "logo" -> BrandFiles.reset_logo(by)
       "preview" -> BrandFiles.reset_preview(by)
+      "car" -> BrandFiles.reset_icon("car", by)
+      "hand" -> BrandFiles.reset_icon("hand", by)
       _ -> :ok
     end
 
@@ -104,6 +106,18 @@ defmodule HoodrideWeb.AdminBrandController do
     case BrandFiles.save_preview(bytes(params["image"]), AdminAuth.admin_identity(conn)) do
       :ok -> json(conn, %{ok: true})
       _ -> conn |> put_status(422) |> json(%{error: "preview"})
+    end
+  end
+
+  # POST /admin/look/icon — kind (car | hand), image (a PNG, its longest
+  # side Limits.brand_icon_px) → JSON (next batch, owner OK 2026-12-20)
+  def icon(conn, params) do
+    kind = params["kind"]
+    by = AdminAuth.admin_identity(conn)
+
+    case BrandFiles.save_icon(kind, bytes(params["image"]), by) do
+      :ok -> json(conn, %{ok: true})
+      _ -> conn |> put_status(422) |> json(%{error: "icon"})
     end
   end
 

@@ -13,6 +13,13 @@ APP=/opt/hoodride
 . "$HOME/beam/env.sh"   # Erlang + Elixir (deploy/install_beam.sh)
 cd "$(dirname "$0")/.."
 
+# (the deploy lock) one deploy at a time (next batch — flock(1)'s own
+# pattern: a second one started meanwhile, from another window, stops here
+# instead of building and switching under the first). Let go when this
+# script ends, however it ends — the lock is the open file, not the file
+exec 9>"$APP/.deploy.lock"
+flock -n 9 || { echo "deploy: another deploy is running — wait for it to finish"; exit 1; }
+
 # the daily removal of old database copies must be on (the privacy page:
 # copies kept up to 14 days) — a server set up before it existed hasn't got
 # it: setup.sh installs it, and the helpers below too — so this is asked
@@ -41,6 +48,11 @@ if ! cmp -s deploy/cloudflared.service /etc/systemd/system/cloudflared.service; 
   echo "  sudo bash $PWD/deploy/setup.sh"
   exit 1
 fi
+
+# the services' settings systemd RUNS must be this version's — the app's
+# unit installed, both units read by systemd, the running tunnel started
+# after its settings changed (next batch: units_check.sh)
+"$(dirname "$0")/units_check.sh"
 
 # the root-owned helpers (sudo_rules.sh) must be THIS version's — an old
 # database copy step with a new deploy could copy the wrong files. Stopped

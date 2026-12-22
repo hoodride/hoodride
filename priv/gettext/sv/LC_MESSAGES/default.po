@@ -106,6 +106,11 @@ msgid "Admins can't be banned — remove them as admin first."
 msgstr "Administratörer kan inte stängas av – ta först bort dem som administratör."
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgctxt "people filter"
+msgid "All"
+msgstr "Alla"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Allow reports again"
 msgstr "Tillåt anmälningar igen"
 
@@ -202,6 +207,11 @@ msgid "Approved"
 msgstr "Godkänd"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgctxt "people filter"
+msgid "Approved"
+msgstr "Godkända"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Approved."
 msgstr "Godkänd."
 
@@ -246,10 +256,14 @@ msgid "Ban"
 msgstr "Stäng av"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Ban kept"
+msgstr "Avstängningen kvarstår"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Ban kept."
 msgstr "Avstängningen kvarstår."
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Ban lifted"
 msgstr "Avstängningen hävd"
 
@@ -389,6 +403,10 @@ msgstr "Avbryt din förfrågan om skjuts först"
 msgid "Cancel your ride request first."
 msgstr "Avbryt din förfrågan om skjuts först."
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Car picture"
+msgstr "Bild på bilen"
+
 #: priv/static/app.js
 msgid "Cash"
 msgstr "Kontanter"
@@ -518,6 +536,10 @@ msgid "Couldn't block — try again"
 msgstr "Det gick inte att blockera. Försök igen"
 
 #: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
+msgid "Couldn't check right now — try again in a moment"
+msgstr "Det gick inte att kontrollera just nu. Försök igen om en stund"
+
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't check your browser — allow challenges.cloudflare.com, or try another browser"
 msgstr "Det gick inte att kontrollera din webbläsare. Tillåt challenges.cloudflare.com eller prova en annan webbläsare"
 
@@ -634,6 +656,10 @@ msgctxt "the word typed to delete the account"
 msgid "DELETE"
 msgstr "RADERA"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Decided"
+msgstr "Avgjorda"
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Decline"
 msgstr "Avböj"
@@ -679,6 +705,12 @@ msgid "Dismiss reports: {name}"
 msgstr "Avfärda anmälningarna: {name}"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Dismissed"
+msgid_plural "Dismissed"
+msgstr[0] "Avfärdat"
+msgstr[1] "Avfärdat"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Dismissed."
 msgstr "Avfärdat."
 
@@ -694,7 +726,7 @@ msgstr "Ladda ner"
 msgid "Draft"
 msgstr "Utkast"
 
-#: priv/static/app.js, priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js, priv/static/index.html
 msgid "Drive"
 msgstr "Kör"
 
@@ -1000,7 +1032,7 @@ msgstr "Navigera"
 msgid "Navigation app"
 msgstr "Navigeringsapp"
 
-#: priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/index.html
 msgid "Need a ride"
 msgstr "Behöver skjuts"
 
@@ -1020,13 +1052,17 @@ msgstr "Visas aldrig på ditt kort. Sparas på den här telefonen tills du logga
 msgid "New messages"
 msgstr "Nya meddelanden"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No account"
 msgstr "Inget konto"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No appeals waiting."
 msgstr "Inga överklaganden väntar."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "No decided appeals."
+msgstr "Inga avgjorda överklaganden."
 
 #: priv/static/index.html
 msgid "No languages found"
@@ -1051,6 +1087,10 @@ msgstr "Inga platser än"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No reports waiting."
 msgstr "Inga anmälningar väntar."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "No resolved reports."
+msgstr "Inga hanterade anmälningar."
 
 #: priv/static/app.js
 msgid "No ride requests waiting"
@@ -1108,7 +1148,7 @@ msgstr "Anteckning: för lång — högst {n}"
 msgid "Nothing was taken back."
 msgstr "Inget drogs tillbaka."
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Nothing yet."
 msgstr "Inget än."
 
@@ -1123,6 +1163,10 @@ msgstr "Stötande namn eller bild"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "One of these isn't right — check it and save again."
 msgstr "Något av detta stämmer inte – kontrollera och spara igen."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Open"
+msgstr "Öppna"
 
 #: priv/static/index.html
 msgid "Open directions in"
@@ -1150,6 +1194,10 @@ msgstr "orange"
 msgctxt "car color"
 msgid "Other"
 msgstr "Annan"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Over {n} KB: WhatsApp may show no picture."
+msgstr "Över {n} kB: WhatsApp kanske inte visar någon bild."
 
 #: priv/static/notfound.html
 msgid "Page not found"
@@ -1213,6 +1261,10 @@ msgctxt "car color, describing a car"
 msgid "Purple"
 msgstr "lila"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Raised-hand picture"
+msgstr "Bild på den uppräckta handen"
+
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Reason"
 msgstr "Anledning"
@@ -1255,9 +1307,14 @@ msgstr "Avvisa"
 msgid "Reject {name}"
 msgstr "Avvisa: {name}"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Rejected"
 msgstr "Avvisad"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgctxt "people filter"
+msgid "Rejected"
+msgstr "Avvisade"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Rejected."
@@ -1380,6 +1437,10 @@ msgstr "Skickar förfrågan…"
 #: priv/static/index.html
 msgid "Requests"
 msgstr "Förfrågningar"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Resolved"
+msgstr "Hanterade"
 
 #: priv/static/app.js
 msgid "Ride ended"
@@ -1546,12 +1607,20 @@ msgid "Settings › Privacy & Security › Location Services › {app} › While
 msgstr "Inställningar › Integritet och säkerhet › Platstjänster › {app} › Medan appen används, och slå på Exakt plats"
 
 #: lib/hoodride_web/admin_lists.ex
+msgid "Show"
+msgstr "Visa"
+
+#: lib/hoodride_web/admin_lists.ex
 msgid "Show more"
 msgstr "Visa fler"
 
 #: priv/static/app.js
 msgid "Show or hide the map's credits"
 msgstr "Visa eller dölj kartans källhänvisningar"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Shown wherever the app shows its car or raised hand — on buttons and the map."
+msgstr "Visas överallt där appen visar sin bil eller uppräckta hand – på knappar och på kartan."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Sign in with Google"
@@ -1822,6 +1891,10 @@ msgstr "Uppdaterad {time}"
 #: priv/static/app.js
 msgid "Use here"
 msgstr "Använd här"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Waiting"
+msgstr "Väntande"
 
 #: priv/static/app.js
 msgid "Waiting for approval"
@@ -2339,6 +2412,10 @@ msgstr "{name} har gått offline. Prova en annan förare"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "{network}: not a link to that site (https only)."
 msgstr "{network}: ingen länk till den webbplatsen (bara https)."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "{n} KB"
+msgstr "{n} kB"
 
 #: priv/static/distance.js
 msgid "{n} h ago"

@@ -19,12 +19,20 @@ defmodule Hoodride.BrandFiles do
   only ever names its own bytes. Never set (or reset): the app's own
   icons and preview.
 
+  The admin's own car and raised-hand pictures (next batch, owner OK
+  2026-12-20) the same way: one each, drawn in the admin's browser with
+  its shape kept — the longest side Limits.brand_icon_px, the other at
+  least half of it — a see-through PNG within Limits.brand_icon_bytes;
+  shown wherever the app shows its car or ✋ (the app's own: car.png,
+  hand.svg). Separate from the logo: a logo may hold words — never the car.
+
   Served by HoodrideWeb.BrandController (only these names).
   """
   alias Hoodride.{Admin, Limits}
 
   @sizes [512, 192, 180, 32]
-  @names ~w(icon-512.png icon-192.png icon-180.png icon-32.png preview.png preview.jpg)
+  @names ~w(icon-512.png icon-192.png icon-180.png icon-32.png preview.png preview.jpg car.png hand.png)
+  @app_icons ~w(car hand)
 
   @doc "The logo's sizes in pixels (square) — admin.js draws each (the page's data-sizes)."
   def sizes, do: @sizes
@@ -81,6 +89,9 @@ defmodule Hoodride.BrandFiles do
     end
   end
 
+  def current_version(name) when name in ["car.png", "hand.png"],
+    do: Admin.setting(Path.basename(name, ".png") <> "_icon")
+
   def current_version(_), do: nil
 
   @doc "The tab icon, when the admin set a logo (else the app's favicon.ico)."
@@ -98,6 +109,16 @@ defmodule Hoodride.BrandFiles do
     with {name, v} <- preview_file(Admin.setting("preview_image")),
          true <- File.regular?(Path.join(dir(), stored_name(name, v))) do
       "/brand/" <> name <> "?v=" <> v
+    else
+      _ -> nil
+    end
+  end
+
+  @doc "The admin's preview picture's size in bytes, or nil (the app's own, or its file gone)."
+  def preview_bytes do
+    with {name, v} <- preview_file(Admin.setting("preview_image")),
+         {:ok, %{size: size}} <- File.stat(Path.join(dir(), stored_name(name, v))) do
+      size
     else
       _ -> nil
     end
@@ -141,6 +162,69 @@ defmodule Hoodride.BrandFiles do
 
     :ok
   end
+
+  @doc """
+  The admin's own car or raised-hand picture (`kind`: "car" | "hand"): its
+  address (versioned), or nil — the app's own. Nil too when its file is
+  gone (the database restored without the brand folder — as preview/0).
+  """
+  def app_icon(kind) when kind in @app_icons do
+    name = kind <> ".png"
+
+    with v when is_binary(v) <- current_version(name),
+         true <- File.regular?(Path.join(dir(), stored_name(name, v))) do
+      "/brand/" <> name <> "?v=" <> v
+    else
+      _ -> nil
+    end
+  end
+
+  @doc """
+  Saves the car or raised-hand picture → :ok | {:error, :icon}: a PNG, by
+  its bytes, its longest side Limits.brand_icon_px and the other at least
+  half of it, within Limits.brand_icon_bytes. Recorded.
+  """
+  def save_icon(kind, bytes, by) when kind in @app_icons and is_binary(bytes) and is_binary(by) do
+    if app_icon_png?(bytes) do
+      name = kind <> ".png"
+      v = version([bytes])
+
+      one_at_a_time(fn ->
+        old = current_version(name)
+        :ok = put(stored_name(name, v), bytes)
+        hook(:written)
+        :ok = Admin.save_setting(kind <> "_icon", v, by, kind <> "_icon")
+        prune(name, [v, old])
+      end)
+
+      :ok
+    else
+      {:error, :icon}
+    end
+  end
+
+  def save_icon(_kind, _bytes, _by), do: {:error, :icon}
+
+  @doc "Back to the app's own car or raised hand (its files deleted)."
+  def reset_icon(kind, by) when kind in @app_icons do
+    one_at_a_time(fn ->
+      :ok = Admin.save_setting(kind <> "_icon", nil, by, kind <> "_icon")
+      prune(kind <> ".png", [])
+    end)
+
+    :ok
+  end
+
+  # a PNG whose longest side is the icon's, the other at least half of it
+  defp app_icon_png?(
+         <<137, 80, 78, 71, 13, 10, 26, 10, 13::32, "IHDR", w::32, h::32, _::binary>> = b
+       ) do
+    px = Limits.brand_icon_px()
+
+    max(w, h) == px and min(w, h) * 2 >= px and byte_size(b) <= Limits.brand_icon_bytes()
+  end
+
+  defp app_icon_png?(_), do: false
 
   @doc "Saves the preview picture (1200×630 PNG or JPEG) → :ok | {:error, :preview}."
   def save_preview(bytes, by) when is_binary(bytes) and is_binary(by) do
@@ -272,9 +356,10 @@ defmodule Hoodride.BrandFiles do
     :ok
   end
 
-  # PNG: its signature, then the IHDR chunk's width and height
+  # PNG: its signature, then the IHDR chunk — its length always 13 (the PNG
+  # spec; review round N2) — with its width and height
   defp png_of?(
-         <<137, 80, 78, 71, 13, 10, 26, 10, _len::32, "IHDR", w::32, h::32, _::binary>> = b,
+         <<137, 80, 78, 71, 13, 10, 26, 10, 13::32, "IHDR", w::32, h::32, _::binary>> = b,
          w,
          h
        ),

@@ -106,6 +106,11 @@ msgid "Admins can't be banned — remove them as admin first."
 msgstr "Beheerders kunnen niet geschorst worden — haal ze eerst weg als beheerder."
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgctxt "people filter"
+msgid "All"
+msgstr "Iedereen"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Allow reports again"
 msgstr "Melden weer toestaan"
 
@@ -202,6 +207,11 @@ msgid "Approved"
 msgstr "Goedgekeurd"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgctxt "people filter"
+msgid "Approved"
+msgstr "Goedgekeurd"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Approved."
 msgstr "Goedgekeurd."
 
@@ -246,10 +256,14 @@ msgid "Ban"
 msgstr "Schorsen"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Ban kept"
+msgstr "Schorsing blijft"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Ban kept."
 msgstr "Schorsing blijft."
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Ban lifted"
 msgstr "Schorsing opgeheven"
 
@@ -389,6 +403,10 @@ msgstr "Annuleer eerst je ritverzoek"
 msgid "Cancel your ride request first."
 msgstr "Annuleer eerst je ritverzoek."
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Car picture"
+msgstr "Afbeelding van de auto"
+
 #: priv/static/app.js
 msgid "Cash"
 msgstr "Contant"
@@ -518,6 +536,10 @@ msgid "Couldn't block — try again"
 msgstr "Blokkeren lukt niet. Probeer het opnieuw"
 
 #: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
+msgid "Couldn't check right now — try again in a moment"
+msgstr "Controleren lukte nu niet. Probeer het zo opnieuw"
+
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't check your browser — allow challenges.cloudflare.com, or try another browser"
 msgstr "Je browser kon niet worden gecontroleerd. Sta challenges.cloudflare.com toe of probeer een andere browser"
 
@@ -634,6 +656,10 @@ msgctxt "the word typed to delete the account"
 msgid "DELETE"
 msgstr "VERWIJDEREN"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Decided"
+msgstr "Beslist"
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Decline"
 msgstr "Weigeren"
@@ -679,6 +705,12 @@ msgid "Dismiss reports: {name}"
 msgstr "Meldingen negeren: {name}"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Dismissed"
+msgid_plural "Dismissed"
+msgstr[0] "Genegeerd"
+msgstr[1] "Genegeerd"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Dismissed."
 msgstr "Genegeerd."
 
@@ -694,7 +726,7 @@ msgstr "Downloaden"
 msgid "Draft"
 msgstr "Concept"
 
-#: priv/static/app.js, priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js, priv/static/index.html
 msgid "Drive"
 msgstr "Rijden"
 
@@ -1000,7 +1032,7 @@ msgstr "Navigeren"
 msgid "Navigation app"
 msgstr "Navigatie-app"
 
-#: priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/index.html
 msgid "Need a ride"
 msgstr "Rit nodig"
 
@@ -1020,13 +1052,17 @@ msgstr "Nooit te zien op je kaart. Bewaard op deze telefoon tot je uitlogt."
 msgid "New messages"
 msgstr "Nieuwe berichten"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No account"
 msgstr "Geen account"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No appeals waiting."
 msgstr "Geen bezwaren open."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "No decided appeals."
+msgstr "Geen beslist bezwaren."
 
 #: priv/static/index.html
 msgid "No languages found"
@@ -1051,6 +1087,10 @@ msgstr "Nog geen plekken"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No reports waiting."
 msgstr "Geen meldingen open."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "No resolved reports."
+msgstr "Geen afgehandelde meldingen."
 
 #: priv/static/app.js
 msgid "No ride requests waiting"
@@ -1108,7 +1148,7 @@ msgstr "Notitie: te lang — hoogstens {n}"
 msgid "Nothing was taken back."
 msgstr "Er is niets ingetrokken."
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Nothing yet."
 msgstr "Nog niets."
 
@@ -1123,6 +1163,10 @@ msgstr "Aanstootgevende naam of foto"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "One of these isn't right — check it and save again."
 msgstr "Een van deze klopt niet — controleer het en sla opnieuw op."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Open"
+msgstr "Open"
 
 #: priv/static/index.html
 msgid "Open directions in"
@@ -1150,6 +1194,10 @@ msgstr "oranje"
 msgctxt "car color"
 msgid "Other"
 msgstr "Anders"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Over {n} KB: WhatsApp may show no picture."
+msgstr "Meer dan {n} kB: WhatsApp toont misschien geen afbeelding."
 
 #: priv/static/notfound.html
 msgid "Page not found"
@@ -1213,6 +1261,10 @@ msgctxt "car color, describing a car"
 msgid "Purple"
 msgstr "paarse"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Raised-hand picture"
+msgstr "Afbeelding van de opgestoken hand"
+
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Reason"
 msgstr "Reden"
@@ -1255,7 +1307,12 @@ msgstr "Afwijzen"
 msgid "Reject {name}"
 msgstr "Afwijzen: {name}"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Rejected"
+msgstr "Afgewezen"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgctxt "people filter"
 msgid "Rejected"
 msgstr "Afgewezen"
 
@@ -1380,6 +1437,10 @@ msgstr "Aanvragen…"
 #: priv/static/index.html
 msgid "Requests"
 msgstr "Verzoeken"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Resolved"
+msgstr "Afgehandeld"
 
 #: priv/static/app.js
 msgid "Ride ended"
@@ -1546,12 +1607,20 @@ msgid "Settings › Privacy & Security › Location Services › {app} › While
 msgstr "Instellingen › Privacy en beveiliging › Locatievoorzieningen › {app} › Bij gebruik van app, en zet Exacte locatie aan"
 
 #: lib/hoodride_web/admin_lists.ex
+msgid "Show"
+msgstr "Tonen"
+
+#: lib/hoodride_web/admin_lists.ex
 msgid "Show more"
 msgstr "Meer tonen"
 
 #: priv/static/app.js
 msgid "Show or hide the map's credits"
 msgstr "Bronvermelding van de kaart tonen of verbergen"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Shown wherever the app shows its car or raised hand — on buttons and the map."
+msgstr "Overal te zien waar de app zijn auto of opgestoken hand toont — op knoppen en op de kaart."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Sign in with Google"
@@ -1822,6 +1891,10 @@ msgstr "Bijgewerkt om {time}"
 #: priv/static/app.js
 msgid "Use here"
 msgstr "Hier gebruiken"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Waiting"
+msgstr "Wachtend"
 
 #: priv/static/app.js
 msgid "Waiting for approval"
@@ -2339,6 +2412,10 @@ msgstr "{name} is offline gegaan. Probeer een andere chauffeur"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "{network}: not a link to that site (https only)."
 msgstr "{network}: geen link naar die site (alleen https)."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "{n} KB"
+msgstr "{n} kB"
 
 #: priv/static/distance.js
 msgid "{n} h ago"

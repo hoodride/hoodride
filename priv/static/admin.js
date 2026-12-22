@@ -99,6 +99,7 @@ hoodAdmin.part(function () {
     waiting(true);
     document.getElementById("admin-blocked").hidden = true;
     document.getElementById("admin-failed").hidden = true;
+    document.getElementById("admin-unavailable").hidden = true;
     HoodTurnstile.start("google", {
       siteKey: key,
       getTurnstile: function () {
@@ -138,7 +139,9 @@ hoodAdmin.part(function () {
         return;
       }
       waiting(false);
-      document.getElementById(go.error === "blocked" ? "admin-blocked" : "admin-failed").hidden = false;
+      document.getElementById(
+        go.error === "blocked" ? "admin-blocked" : go.error === "unavailable" ? "admin-unavailable" : "admin-failed"
+      ).hidden = false;
     });
   });
 });
@@ -411,8 +414,10 @@ hoodAdmin.part(function () {
   // "Back to the default" forms still work: round 35)
   if (typeof createImageBitmap !== "function" || !HTMLCanvasElement.prototype.toBlob) {
     box.hidden = true;
-    var pv = document.getElementById("preview-box");
-    if (pv) pv.hidden = true;
+    ["preview-box", "car-box", "hand-box"].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.hidden = true;
+    });
     return;
   }
   var csrf = box.getAttribute("data-csrf");
@@ -457,7 +462,7 @@ hoodAdmin.part(function () {
   // sent at once, either could be kept, "Saved." said for the first (round
   // 23); a save moves to the next page, so only a failure turns them on
   function pickers(on) {
-    ["logo-file", "preview-file"].forEach(function (id) {
+    ["logo-file", "preview-file", "car-file", "hand-file"].forEach(function (id) {
       var el = document.getElementById(id);
       if (el) el.disabled = !on;
     });
@@ -466,7 +471,7 @@ hoodAdmin.part(function () {
     document.querySelectorAll('form[action="/admin/look/reset"]').forEach(function (f) {
       var what = f.querySelector('input[name="what"]');
       var b = f.querySelector("button");
-      if (b && what && (what.value === "logo" || what.value === "preview")) b.disabled = !on;
+      if (b && what && ["logo", "preview", "car", "hand"].indexOf(what.value) >= 0) b.disabled = !on;
     });
   }
   // (Back to this page after a save: the browser's back/forward cache gives
@@ -570,14 +575,68 @@ hoodAdmin.part(function () {
     var pbox = document.getElementById("preview-box");
     var w = Number(pbox.getAttribute("data-w"));
     var h = Number(pbox.getAttribute("data-h"));
-    // (its quality the server's too — Limits.preview_jpeg_quality: round 38)
-    return blob(draw(img, w, h, true), "image/jpeg", Number(pbox.getAttribute("data-quality"))).then(function (b) {
+    // (its quality the server's too — Limits.preview_jpeg_quality: round 38;
+    // stepped down to fit its target — next batch, owner OK 2026-12-20)
+    var canvas = draw(img, w, h, true);
+    var make = function (q) {
+      return blob(canvas, "image/jpeg", q);
+    };
+    var num = function (a) {
+      return Number(pbox.getAttribute(a));
+    };
+    return hoodAdminSmallEnough(make, num("data-quality"), num("data-min-quality"), num("data-step"), num("data-target")).then(function (b) {
       var form = new FormData();
       form.append("image", b, "preview.jpg");
       return send("/admin/look/preview", form, "preview-error");
     });
   });
+
+  // The admin's own car and raised hand (BrandFiles.app_icon — next batch,
+  // owner OK 2026-12-20): one picture each, its shape kept — the longest
+  // side the server's (data-px), the other at least half of it (a picture
+  // wider or taller than 2:1 sits in the middle, the rest see-through), a
+  // see-through PNG
+  document.querySelectorAll(".admin-icon-box[data-kind]").forEach(function (ibox) {
+    var kind = ibox.getAttribute("data-kind");
+    onPick(document.getElementById(kind + "-file"), kind + "-error", function (img) {
+      var px = Number(ibox.getAttribute("data-px"));
+      var s = hoodAdminIconSize(img.width, img.height, px);
+      return blob(draw(img, s.w, s.h, false), "image/png").then(function (b) {
+        var form = new FormData();
+        form.append("kind", kind);
+        form.append("image", b, kind + ".png");
+        return send("/admin/look/icon", form, kind + "-error");
+      });
+    });
+  });
 });
+
+// The link preview's JPEG, small enough (WhatsApp reportedly shows no
+// picture past ~300 KB — Limits.preview_target_bytes): made at quality q0,
+// then stepped down by `step` until within `target` bytes — never below
+// qmin (the smallest made then; the Look card says its size)
+function hoodAdminSmallEnough(make, q0, qmin, step, target) {
+  function at(q) {
+    return make(q).then(function (b) {
+      if (b.size <= target || !(q > qmin) || !(step > 0)) return b;
+      var next = Math.max(qmin, Math.round((q - step) * 100) / 100);
+      // (a step too small to change the quality at its rounding: the one
+      // made — never a loop that never ends: review round N2)
+      return next < q ? at(next) : b;
+    });
+  }
+  return at(q0);
+}
+
+// a car or raised hand's canvas (w × h) for a picture of iw × ih: the
+// longest side px, the other the picture's own at that scale — at least
+// half of px (Limits.brand_icon_px; the server's own rule)
+function hoodAdminIconSize(iw, ih, px) {
+  var half = Math.ceil(px / 2);
+  if (!(iw > 0 && ih > 0)) return { w: px, h: px };
+  if (iw >= ih) return { w: px, h: Math.min(px, Math.max(half, Math.round((ih * px) / iw))) };
+  return { w: Math.min(px, Math.max(half, Math.round((iw * px) / ih))), h: px };
+}
 
 // The Today card refreshes itself (owner, 2026-12-12; Shopify's reports: every
 // 60 s): its numbers from GET /admin/stats every Limits.admin_stats_refresh_ms
@@ -864,6 +923,9 @@ hoodAdmin.part(function () {
       if (hoodAdmin.stopMore) hoodAdmin.stopMore();
       var u = new URL(form.getAttribute("action"), location.href);
       if (q) u.searchParams.set("q", q);
+      // (a filter shown — People's Approved, Turned down: kept as you type)
+      var view = form.querySelector('input[name="view"]');
+      if (view && view.value) u.searchParams.set("view", view.value);
       var tooLong = setTimeout(function () {
         stop.abort();
       }, 30000);
@@ -1817,6 +1879,11 @@ hoodAdmin.part(function () {
       // (round B14) ANY fold opened or shut moves what's below it — a
       // report's chat too, never a confirm fold: the next press is the old
       // layout's (Chromium's protector: input just after the UI changed)
+      // (review round N1: kept page-wide — narrowed to the controls a fold
+      // showed or moved, a confirm fold's own button went unguarded (its
+      // box kept while closed: ::details-content's content-visibility) and
+      // rows the browser pulled down under the finger, a fold shut at the
+      // page's end, read as the admin's own scroll)
       if (!d.classList.contains("admin-confirm")) {
         if (!e.defaultPrevented) landedAt = performance.now();
         return;
@@ -1915,7 +1982,14 @@ hoodAdmin.part(function () {
         var laidOut = r.width > 0 || r.height > 0;
         // (on screen in either frame — a move wholly off screen, a row
         // below shifting while unseen, is no shift: W3C Layout Instability)
-        var h = innerHeight;
+        // (next batch: the layout viewport's height, as the boxes' own —
+        // innerHeight is the pinch-zoomed part on screen in Safari and
+        // Firefox: MDN's viewport concepts, Firefox bug 1598487 — and, as
+        // its toolbars hide, a phone's screen is taller than that layout
+        // height: Chrome keeps it as if they showed (Chrome's URL bar
+        // resizing). The larger: never a part on screen taken for off it —
+        // review round N1)
+        var h = Math.max(document.documentElement.clientHeight, window.innerHeight);
         var seenNow = r.bottom > 0 && r.top < h;
         var seenBefore = p.top + r.height > 0 && p.top < h;
         if (laidOut && p.laidOut && (seenNow || seenBefore) && (!kept || !keptX)) p.since = now;

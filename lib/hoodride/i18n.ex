@@ -469,6 +469,20 @@ defmodule Hoodride.I18n do
     end
   end
 
+  @doc """
+  The server's message with a context (`tc(lang, "people filter",
+  "Approved")`, as the app's HoodI18n.tc — gettext's msgctxt): the same
+  English word for another idea, translated on its own (review round N6).
+  """
+  def tc(lang, context, msgid) do
+    key = context <> "\u0004" <> msgid
+
+    case messages(lang) do
+      %{^key => text} when is_binary(text) and text != "" -> text
+      _ -> msgid
+    end
+  end
+
   defp messages("en"), do: %{}
 
   defp messages(lang) do

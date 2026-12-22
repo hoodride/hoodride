@@ -106,6 +106,11 @@ msgid "Admins can't be banned — remove them as admin first."
 msgstr "ਐਡਮਿਨ 'ਤੇ ਪਾਬੰਦੀ ਨਹੀਂ ਲਾਈ ਜਾ ਸਕਦੀ — ਪਹਿਲਾਂ ਉਨ੍ਹਾਂ ਨੂੰ ਐਡਮਿਨ ਤੋਂ ਹਟਾਓ।"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgctxt "people filter"
+msgid "All"
+msgstr "ਸਾਰੇ"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Allow reports again"
 msgstr "ਮੁੜ ਰਿਪੋਰਟ ਕਰਨ ਦਿਓ"
 
@@ -202,6 +207,11 @@ msgid "Approved"
 msgstr "ਮਨਜ਼ੂਰ"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgctxt "people filter"
+msgid "Approved"
+msgstr "ਮਨਜ਼ੂਰਸ਼ੁਦਾ"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Approved."
 msgstr "ਮਨਜ਼ੂਰ ਕੀਤਾ ਗਿਆ।"
 
@@ -246,10 +256,14 @@ msgid "Ban"
 msgstr "ਪਾਬੰਦੀ ਲਾਓ"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Ban kept"
+msgstr "ਪਾਬੰਦੀ ਜਾਰੀ"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Ban kept."
 msgstr "ਪਾਬੰਦੀ ਜਾਰੀ ਹੈ।"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Ban lifted"
 msgstr "ਪਾਬੰਦੀ ਹਟਾਈ ਗਈ"
 
@@ -389,6 +403,10 @@ msgstr "ਪਹਿਲਾਂ ਆਪਣੀ ਰਾਈਡ ਬੇਨਤੀ ਰੱਦ �
 msgid "Cancel your ride request first."
 msgstr "ਪਹਿਲਾਂ ਆਪਣੀ ਰਾਈਡ ਬੇਨਤੀ ਰੱਦ ਕਰੋ।"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Car picture"
+msgstr "ਕਾਰ ਦੀ ਤਸਵੀਰ"
+
 #: priv/static/app.js
 msgid "Cash"
 msgstr "ਨਕਦ"
@@ -518,6 +536,10 @@ msgid "Couldn't block — try again"
 msgstr "ਬਲੌਕ ਨਹੀਂ ਹੋ ਸਕਿਆ — ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ"
 
 #: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
+msgid "Couldn't check right now — try again in a moment"
+msgstr "ਹੁਣੇ ਜਾਂਚ ਨਹੀਂ ਹੋ ਸਕੀ — ਥੋੜ੍ਹੀ ਦੇਰ ਬਾਅਦ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ"
+
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't check your browser — allow challenges.cloudflare.com, or try another browser"
 msgstr "ਤੁਹਾਡੇ ਬ੍ਰਾਊਜ਼ਰ ਦੀ ਜਾਂਚ ਨਹੀਂ ਹੋ ਸਕੀ — challenges.cloudflare.com ਨੂੰ ਇਜਾਜ਼ਤ ਦਿਓ, ਜਾਂ ਕੋਈ ਹੋਰ ਬ੍ਰਾਊਜ਼ਰ ਅਜ਼ਮਾਓ"
 
@@ -634,6 +656,10 @@ msgctxt "the word typed to delete the account"
 msgid "DELETE"
 msgstr "ਮਿਟਾਓ"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Decided"
+msgstr "ਫ਼ੈਸਲਾ ਹੋ ਚੁੱਕਾ"
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Decline"
 msgstr "ਅਸਵੀਕਾਰ ਕਰੋ"
@@ -679,6 +705,12 @@ msgid "Dismiss reports: {name}"
 msgstr "ਰਿਪੋਰਟਾਂ ਖਾਰਜ ਕਰੋ: {name}"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Dismissed"
+msgid_plural "Dismissed"
+msgstr[0] "ਖਾਰਜ ਕੀਤਾ ਗਿਆ"
+msgstr[1] "ਖਾਰਜ ਕੀਤਾ ਗਿਆ"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Dismissed."
 msgstr "ਖਾਰਜ ਕੀਤਾ ਗਿਆ।"
 
@@ -694,7 +726,7 @@ msgstr "ਡਾਊਨਲੋਡ ਕਰੋ"
 msgid "Draft"
 msgstr "ਡਰਾਫਟ"
 
-#: priv/static/app.js, priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js, priv/static/index.html
 msgid "Drive"
 msgstr "ਡਰਾਈਵ ਕਰੋ"
 
@@ -1000,7 +1032,7 @@ msgstr "ਨੈਵੀਗੇਟ ਕਰੋ"
 msgid "Navigation app"
 msgstr "ਨੈਵੀਗੇਸ਼ਨ ਐਪ"
 
-#: priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/index.html
 msgid "Need a ride"
 msgstr "ਰਾਈਡ ਚਾਹੀਦੀ ਹੈ"
 
@@ -1020,13 +1052,17 @@ msgstr "ਤੁਹਾਡੇ ਕਾਰਡ 'ਤੇ ਕਦੇ ਨਹੀਂ ਦਿਖ
 msgid "New messages"
 msgstr "ਨਵੇਂ ਸੁਨੇਹੇ"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No account"
 msgstr "ਕੋਈ ਖਾਤਾ ਨਹੀਂ"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No appeals waiting."
 msgstr "ਕੋਈ ਅਪੀਲ ਬਾਕੀ ਨਹੀਂ।"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "No decided appeals."
+msgstr "ਫ਼ੈਸਲਾ ਹੋਈ ਕੋਈ ਅਪੀਲ ਨਹੀਂ।"
 
 #: priv/static/index.html
 msgid "No languages found"
@@ -1051,6 +1087,10 @@ msgstr "ਅਜੇ ਕੋਈ ਸੰਭਾਲੀ ਥਾਂ ਨਹੀਂ"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No reports waiting."
 msgstr "ਕੋਈ ਰਿਪੋਰਟ ਬਾਕੀ ਨਹੀਂ।"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "No resolved reports."
+msgstr "ਨਿਪਟਾਈ ਕੋਈ ਰਿਪੋਰਟ ਨਹੀਂ।"
 
 #: priv/static/app.js
 msgid "No ride requests waiting"
@@ -1108,7 +1148,7 @@ msgstr "ਨੋਟ: ਬਹੁਤ ਲੰਮਾ — ਵੱਧ ਤੋਂ ਵੱਧ {
 msgid "Nothing was taken back."
 msgstr "ਕੁਝ ਵਾਪਸ ਨਹੀਂ ਲਿਆ ਗਿਆ।"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Nothing yet."
 msgstr "ਅਜੇ ਕੁਝ ਨਹੀਂ।"
 
@@ -1123,6 +1163,10 @@ msgstr "ਇਤਰਾਜ਼ਯੋਗ ਨਾਮ ਜਾਂ ਫ਼ੋਟੋ"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "One of these isn't right — check it and save again."
 msgstr "ਇਨ੍ਹਾਂ ਵਿੱਚੋਂ ਕੁਝ ਠੀਕ ਨਹੀਂ — ਜਾਂਚ ਕੇ ਦੁਬਾਰਾ ਸੇਵ ਕਰੋ।"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Open"
+msgstr "ਖੁੱਲ੍ਹੀਆਂ"
 
 #: priv/static/index.html
 msgid "Open directions in"
@@ -1150,6 +1194,10 @@ msgstr "ਸੰਤਰੀ"
 msgctxt "car color"
 msgid "Other"
 msgstr "ਹੋਰ"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Over {n} KB: WhatsApp may show no picture."
+msgstr "{n} KB ਤੋਂ ਵੱਧ: WhatsApp ਸ਼ਾਇਦ ਕੋਈ ਤਸਵੀਰ ਨਾ ਦਿਖਾਏ।"
 
 #: priv/static/notfound.html
 msgid "Page not found"
@@ -1213,6 +1261,10 @@ msgctxt "car color, describing a car"
 msgid "Purple"
 msgstr "ਜਾਮਨੀ"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Raised-hand picture"
+msgstr "ਉੱਠੇ ਹੱਥ ਦੀ ਤਸਵੀਰ"
+
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Reason"
 msgstr "ਕਾਰਨ"
@@ -1255,7 +1307,12 @@ msgstr "ਨਾਮਨਜ਼ੂਰ ਕਰੋ"
 msgid "Reject {name}"
 msgstr "ਨਾਮਨਜ਼ੂਰ ਕਰੋ: {name}"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Rejected"
+msgstr "ਨਾਮਨਜ਼ੂਰ"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgctxt "people filter"
 msgid "Rejected"
 msgstr "ਨਾਮਨਜ਼ੂਰ"
 
@@ -1380,6 +1437,10 @@ msgstr "ਮੰਗੀ ਜਾ ਰਹੀ ਹੈ…"
 #: priv/static/index.html
 msgid "Requests"
 msgstr "ਬੇਨਤੀਆਂ"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Resolved"
+msgstr "ਨਿਪਟਾਈਆਂ"
 
 #: priv/static/app.js
 msgid "Ride ended"
@@ -1546,12 +1607,20 @@ msgid "Settings › Privacy & Security › Location Services › {app} › While
 msgstr "ਸੈਟਿੰਗਾਂ › ਪਰਦੇਦਾਰੀ ਅਤੇ ਸੁਰੱਖਿਆ › ਟਿਕਾਣਾ ਸੇਵਾਵਾਂ › {app} › ਐਪ ਦੀ ਵਰਤੋਂ ਕਰਨ ਵੇਲੇ, ਅਤੇ ਸਟੀਕ ਟਿਕਾਣਾ ਚਾਲੂ ਕਰੋ"
 
 #: lib/hoodride_web/admin_lists.ex
+msgid "Show"
+msgstr "ਦਿਖਾਓ"
+
+#: lib/hoodride_web/admin_lists.ex
 msgid "Show more"
 msgstr "ਹੋਰ ਦਿਖਾਓ"
 
 #: priv/static/app.js
 msgid "Show or hide the map's credits"
 msgstr "ਨਕਸ਼ੇ ਦੇ ਕ੍ਰੈਡਿਟ ਦਿਖਾਓ ਜਾਂ ਲੁਕਾਓ"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Shown wherever the app shows its car or raised hand — on buttons and the map."
+msgstr "ਐਪ ਜਿੱਥੇ ਵੀ ਆਪਣੀ ਕਾਰ ਜਾਂ ਉੱਠਿਆ ਹੱਥ ਦਿਖਾਉਂਦੀ ਹੈ, ਉੱਥੇ ਦਿਖਦੀ ਹੈ — ਬਟਨਾਂ 'ਤੇ ਅਤੇ ਨਕਸ਼ੇ 'ਤੇ।"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Sign in with Google"
@@ -1822,6 +1891,10 @@ msgstr "ਅੱਪਡੇਟ {time}"
 #: priv/static/app.js
 msgid "Use here"
 msgstr "ਇੱਥੇ ਵਰਤੋ"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Waiting"
+msgstr "ਉਡੀਕ ਵਿੱਚ"
 
 #: priv/static/app.js
 msgid "Waiting for approval"
@@ -2339,6 +2412,10 @@ msgstr "{name} ਔਫਲਾਈਨ ਹੋ ਗਏ ਹਨ — ਕੋਈ ਹੋਰ �
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "{network}: not a link to that site (https only)."
 msgstr "{network}: ਇਹ ਉਸ ਸਾਈਟ ਦਾ ਲਿੰਕ ਨਹੀਂ ਹੈ (ਸਿਰਫ਼ https)।"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "{n} KB"
+msgstr "{n} KB"
 
 #: priv/static/distance.js
 msgid "{n} h ago"

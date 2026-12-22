@@ -169,6 +169,10 @@ defmodule HoodrideWeb.AdminInplaceTest do
     # (round B4: `undo` — the greyed row's Undo, held to the approval it made)
     # (round B6: `at` — the approval an Undo belongs to, Fowler's lock stamp)
     guards = ~w(ride upto dismiss_upto ban_at undo at _csrf_token)
+    # (next batch: `view` — the list's view to go back to, People's
+    # Approved / Rejected: the same on every form of a page, never which
+    # form it is — kept out of admin.js's identity on purpose)
+    context = ~w(view)
 
     js = File.read!("priv/static/admin.js")
 
@@ -189,7 +193,9 @@ defmodule HoodrideWeb.AdminInplaceTest do
           do: n
 
     assert names != []
-    assert Enum.sort(names -- (about ++ guards)) == [], "a hidden field admin.js doesn't know"
+
+    assert Enum.sort(names -- (about ++ guards ++ context)) == [],
+           "a hidden field admin.js doesn't know"
   end
 
   # (round 6/7) an empty list's note is marked, so the row just acted on

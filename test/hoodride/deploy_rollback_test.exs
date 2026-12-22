@@ -873,8 +873,113 @@ defmodule Hoodride.DeployRollbackTest do
       assert cases["bus_down"] =~ ~r/\| $/, out
       assert cases["enabled_not_running"] =~ ~r/\| $/, out
       assert cases["starting"] =~ ~r/^exit 0 \|  \| $/, out
-      assert cases["stopping"] =~ ~r/^exit 0 \|.*isn't running \(deactivating\).*\| $/, out
+      # (next batch: caught stopping — said as that, not "isn't running")
+      assert cases["stopping"] =~
+               ~r/^exit 0 \| {4}the tunnel is stopping — see: systemctl status cloudflared \| $/,
+             out
+
       assert cases["reloading_older"] =~ ~r/^exit 0 \|.*its settings changed.*\| restarted,$/, out
+
+      # (next batch) --changed — setup.sh changed the unit this run:
+      # restarted if running, whatever the times; not running: left alone
+      for name <- ~w(changed_same_second changed_newer) do
+        assert cases[name] =~ ~r/^exit 0 \|.*its settings changed.*\| restarted,$/,
+               "#{name}: #{out}"
+      end
+
+      assert cases["changed_not_running"] =~ ~r/^exit 0 \|  \| $/, out
+      assert cases["changed_starting"] =~ ~r/^exit 0 \|  \| $/, out
+
+      assert cases["changed_bus_down"] =~
+               ~r/^exit 1 \|.*couldn't tell whether the tunnel is running.*\| $/,
+             out
+
+      # (next batch) --check — deploy.sh asking: never restarted; a stop only
+      # when a restart is due; unreadable: said, not a stop
+      assert cases["check_older"] =~
+               ~r/^exit 1 \| {4}the running tunnel started before its settings changed — not restarted yet \| $/,
+             out
+
+      for name <- ~w(check_same_second check_newer check_not_running) do
+        assert cases[name] =~ ~r/^exit 0 \|  \| $/, "#{name}: #{out}"
+      end
+
+      assert cases["check_unreadable"] =~
+               ~r/^exit 0 \|.*couldn't read when the tunnel started.*\| $/,
+             out
+
+      assert cases["check_bus_down"] =~
+               ~r/^exit 1 \|.*couldn't tell whether the tunnel is running.*\| $/,
+             out
+
+      assert cases["bad_mode"] =~ ~r/^exit 2 \|.*usage.*\| $/, out
+      # (review round N2) the unit dated later than now: said, not a stop
+      assert cases["check_future"] =~ ~r/^exit 0 \|.*dated later than now.*\| $/, out
+    end
+
+    # (next batch) deploy.sh's check of the settings systemd RUNS
+    # (deploy/units_check.sh) RUN on Linux, every branch: the app's unit as
+    # this version's; both units read by systemd (NeedDaemonReload "no" —
+    # anything else, a failure included, a stop); the running tunnel
+    # started after its settings changed. Each stop says to run setup.sh
+    @tag :wsl
+    if @linux == nil, do: @tag(skip: "no Linux to run it on (install WSL)")
+
+    test "on Linux: the units check before a deploy — every branch run" do
+      cases = linux_cases("units_cases.sh")
+      assert cases["all_current"] =~ ~r/^exit 0 \| $/, inspect(cases)
+
+      for {name, says} <- [
+            {"hoodride_unread", "systemd hasn't read hoodride's settings"},
+            {"cloudflared_unread", "systemd hasn't read cloudflared's settings"},
+            {"cloudflared_unanswered", "systemd hasn't read cloudflared's settings"},
+            {"systemctl_fails", "systemd hasn't read hoodride's settings"},
+            {"tunnel_older", "the tunnel isn't confirmed running with these settings"},
+            {"app_unit_differs", "the app's service settings aren't this version's"},
+            {"app_unit_missing", "the app's service settings aren't this version's"},
+            {"tunnel_unit_missing", "the tunnel isn't confirmed running with these settings"}
+          ] do
+        assert cases[name] =~
+                 ~r/^exit 1 \|.*deploy: #{Regex.escape(says)}.*run first:\|  sudo bash .*\/deploy\/setup\.sh$/,
+               "#{name}: #{inspect(cases)}"
+      end
+
+      refute inspect(cases) =~ "unexpected: systemctl"
+    end
+
+    # (next batch) deploy.sh's lock RUN on Linux: its own lines; a deploy
+    # already running — the second stops, saying so; none, or the first
+    # ended — it goes on
+    @tag :wsl
+    if @linux == nil, do: @tag(skip: "no Linux to run it on (install WSL)")
+
+    test "on Linux: one deploy at a time — the lock" do
+      cases = linux_cases("lock_cases.sh")
+      assert cases["free"] =~ ~r/^exit 0 \| went-on$/, inspect(cases)
+
+      assert cases["held"] =~
+               ~r/^exit 1 \| deploy: another deploy is running — wait for it to finish$/,
+             inspect(cases)
+
+      assert cases["released"] =~ ~r/^exit 0 \| went-on$/, inspect(cases)
+    end
+
+    # a test/deploy/*.sh case runner, run on Linux: %{case name => the rest}
+    defp linux_cases(script) do
+      {cmd, proj} =
+        case @linux do
+          :native -> {"bash", File.cwd!()}
+          :wsl -> {"wsl.exe", wsl_path(File.cwd!())}
+        end
+
+      args = [proj <> "/test/deploy/" <> script, proj]
+      args = if @linux == :wsl, do: ["bash" | args], else: args
+      {out, 0} = System.cmd(cmd, args, stderr_to_stdout: true)
+
+      for line <- String.split(String.replace(out, "\r", ""), "\n", trim: true),
+          [_, name, rest] <- [Regex.run(~r/^case (\w+): (.*)$/, line)],
+          into: %{},
+          do: {name, rest}
     end
 
     # a deploy log it can't write (another user's file, a read-only disk):

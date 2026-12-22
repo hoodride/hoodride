@@ -30,7 +30,8 @@ function worker({ network, saved = {} }) {
   const listeners = {};
   // the worker's timers, fired only when a test says so (`fire()`)
   const timers = [];
-  const full = (r) => (typeof r === "string" ? (r.startsWith("/") ? ORIGIN + r : ORIGIN + "/" + r) : r.url);
+  // (a whole address as written, as the Cache API takes it — round N6)
+  const full = (r) => (typeof r === "string" ? (/^https?:/.test(r) ? r : r.startsWith("/") ? ORIGIN + r : ORIGIN + "/" + r) : r.url);
   const cache = {
     put: async (req, res) => void store.set(req.url, res),
     // (as the browser's: every file fetched and saved, or none — one failing)
@@ -55,7 +56,13 @@ function worker({ network, saved = {} }) {
     },
     caches: {
       open: async () => cache,
-      match: async (req) => store.get(req.url),
+      // (and the Cache API's ignoreSearch: the address without its query)
+      match: async (req, opts) => {
+        const u = full(req);
+        if (store.has(u) || !(opts && opts.ignoreSearch)) return store.get(u);
+        for (const [k, v] of store) if (k.split("?")[0] === u.split("?")[0]) return v;
+        return undefined;
+      },
       keys: async () => [],
       delete: async () => true,
     },
@@ -84,10 +91,10 @@ function worker({ network, saved = {} }) {
     return res;
   }
   // the answer's promise itself, not waited for (null: left to the browser)
-  function start(path, method = "GET", mode = "cors") {
+  function start(path, method = "GET", mode = "cors", referrer = "") {
     let responded = null;
     listeners.fetch({
-      request: { url: ORIGIN + path, method, mode },
+      request: { url: ORIGIN + path, method, mode, referrer },
       respondWith: (p) => (responded = p),
       waitUntil: () => {},
     });
@@ -141,6 +148,21 @@ test("no signal at all: the saved copy (as before)", async () => {
     saved: { "/": "saved app" },
   });
   assert.equal((await w.get("/")).body, "saved app");
+});
+
+// (review round N5) offline, the app's own car or hand asked for by name —
+// the admin's own failed (app.js ownPicture): its saved copy, under its
+// versioned address. Only those: any other file stays an exact match
+test("no signal: the app's own car and hand by name — their versioned saved copies; nothing else so", async () => {
+  const w = worker({
+    network: () => {
+      throw new TypeError("Failed to fetch");
+    },
+    saved: { "/car.png?vsn=abc": "CAR", "/hand-avatar.svg?vsn=def": "HAND", "/pin.svg?vsn=x": "PIN" },
+  });
+  assert.equal((await w.get("/car.png")).body, "CAR");
+  assert.equal((await w.get("/hand-avatar.svg")).body, "HAND");
+  assert.equal((await w.get("/pin.svg")).type, "error");
 });
 
 // (owner, 2026-11-19: one phone's sendfilter.js never arrived) "nothing" is
@@ -391,3 +413,72 @@ test("the admin's pictures (/brand/…) are left to the browser", async () => {
   assert.equal(await w.get("/brand/icon-192.png?v=1"), null);
 });
 
+
+// ----- (review round N6 — Workbox's NetworkFirst networkTimeoutSeconds)
+// the admin's car and hand (/brand/car…, /brand/hand…): the browser's own
+// cache keeps them, never this one — but on a weak or dead signal the
+// app's own stands in after the same wait, never a minute's blank; never
+// saved here under her picture's address (round 4). Her logo and preview:
+// left to the browser as before -----
+test("her car on a weak signal: after the wait, the app's own — never saved as hers", async () => {
+  let answerLate;
+  const w = worker({ network: () => new Promise((r) => (answerLate = r)), saved: { "/car.png?vsn=x": "CAR" } });
+  const res = w.start("/brand/car.png?v=abc123abc123");
+  assert.equal(await settled(res), "pending", "answered before the network had its chance");
+  w.fire();
+  assert.equal((await res).body, "CAR");
+  answerLate(answer(200, "HERS"));
+  await new Promise((r) => setImmediate(r));
+  await new Promise((r) => setImmediate(r));
+  assert.equal(w.savedBody("/brand/car.png?v=abc123abc123"), undefined, "never kept here");
+});
+
+test("her hand with no signal: the app's own at once; her answer when it comes: hers, not saved", async () => {
+  const off = worker({
+    network: () => {
+      throw new TypeError("Failed to fetch");
+    },
+    saved: { "/hand.svg?vsn=y": "HAND" },
+  });
+  assert.equal((await off.get("/brand/hand.png?v=abc123abc123")).body, "HAND");
+  const on = worker({ network: (u) => answer(200, "HERS " + u), saved: { "/hand.svg?vsn=y": "HAND" } });
+  assert.equal((await on.get("/brand/hand.png?v=abc123abc123")).body, "HERS " + ORIGIN + "/brand/hand.png?v=abc123abc123");
+  assert.equal(on.savedBody("/brand/hand.png?v=abc123abc123"), undefined);
+});
+
+test("her logo and preview picture: still left to the browser", async () => {
+  const w = worker({ network: () => answer(200, "x") });
+  assert.equal(w.start("/brand/icon-192.png?v=abc123abc123"), null);
+  assert.equal(w.start("/brand/preview.jpg?v=abc123abc123"), null);
+});
+
+// (review round N7) asked from the admin panel — her Look card, which shows
+// what she saved: never the app's own in its place, whatever the signal
+test("her car asked from the admin panel: left to the browser — the card shows the truth", async () => {
+  const w = worker({ network: () => new Promise(() => {}), saved: { "/car.png?vsn=x": "CAR" } });
+  assert.equal(w.start("/brand/car.png?v=abc123abc123", "GET", "no-cors", ORIGIN + "/admin"), null);
+  assert.equal(w.start("/brand/hand.png?v=abc123abc123", "GET", "no-cors", ORIGIN + "/admin/approvals"), null);
+  // (from the app: the worker's, as before)
+  assert.notEqual(w.start("/brand/car.png?v=abc123abc123", "GET", "no-cors", ORIGIN + "/"), null);
+});
+
+// (review round N7) her picture answered badly (a 404 after a reset, a 5xx):
+// the app's own; nothing saved and no signal: an error, said; a weak
+// signal and nothing saved: still waiting for the network
+test("her car: a bad answer → the app's own; nothing saved → an error, or still waiting", async () => {
+  const bad = worker({ network: () => answer(503, "down"), saved: { "/car.png?vsn=x": "CAR" } });
+  assert.equal((await bad.get("/brand/car.png?v=abc123abc123")).body, "CAR");
+  const none = worker({
+    network: () => {
+      throw new TypeError("Failed to fetch");
+    },
+  });
+  assert.equal((await none.get("/brand/car.png?v=abc123abc123")).type, "error");
+  let late;
+  const weak = worker({ network: () => new Promise((r) => (late = r)) });
+  const res = weak.start("/brand/car.png?v=abc123abc123");
+  weak.fire();
+  assert.equal(await settled(res), "pending", "gave up with nothing to show");
+  late(answer(200, "HERS"));
+  assert.equal((await res).body, "HERS");
+});

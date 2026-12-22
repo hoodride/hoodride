@@ -106,6 +106,11 @@ msgid "Admins can't be banned — remove them as admin first."
 msgstr "Skrbnika ni mogoče suspendirati — najprej ga odstranite izmed skrbnikov."
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgctxt "people filter"
+msgid "All"
+msgstr "Vsi"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Allow reports again"
 msgstr "Znova dovoli prijave"
 
@@ -202,6 +207,11 @@ msgid "Approved"
 msgstr "Odobreno"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgctxt "people filter"
+msgid "Approved"
+msgstr "Odobreni"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Approved."
 msgstr "Odobreno."
 
@@ -246,10 +256,14 @@ msgid "Ban"
 msgstr "Suspendiraj"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Ban kept"
+msgstr "Suspenz ostaja"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Ban kept."
 msgstr "Suspenz ostaja."
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Ban lifted"
 msgstr "Suspenz preklican"
 
@@ -389,6 +403,10 @@ msgstr "Najprej prekliči svojo prošnjo za prevoz"
 msgid "Cancel your ride request first."
 msgstr "Najprej prekliči svojo prošnjo za prevoz."
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Car picture"
+msgstr "Slika avta"
+
 #: priv/static/app.js
 msgid "Cash"
 msgstr "Gotovina"
@@ -518,6 +536,10 @@ msgid "Couldn't block — try again"
 msgstr "Blokiranje ni uspelo – poskusi znova"
 
 #: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
+msgid "Couldn't check right now — try again in a moment"
+msgstr "Trenutno ni bilo mogoče preveriti – poskusi znova čez trenutek"
+
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't check your browser — allow challenges.cloudflare.com, or try another browser"
 msgstr "Tvojega brskalnika ni bilo mogoče preveriti – dovoli challenges.cloudflare.com ali poskusi drug brskalnik"
 
@@ -634,6 +656,10 @@ msgctxt "the word typed to delete the account"
 msgid "DELETE"
 msgstr "IZBRIŠI"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Decided"
+msgstr "Odločene"
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Decline"
 msgstr "Zavrni"
@@ -679,6 +705,14 @@ msgid "Dismiss reports: {name}"
 msgstr "Zavrzi prijave: {name}"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Dismissed"
+msgid_plural "Dismissed"
+msgstr[0] "Zavrženo"
+msgstr[1] "Zavrženo"
+msgstr[2] "Zavrženo"
+msgstr[3] "Zavrženo"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Dismissed."
 msgstr "Zavrženo."
 
@@ -694,7 +728,7 @@ msgstr "Prenesi"
 msgid "Draft"
 msgstr "Osnutek"
 
-#: priv/static/app.js, priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js, priv/static/index.html
 msgid "Drive"
 msgstr "Vozi"
 
@@ -1000,7 +1034,7 @@ msgstr "Navigiraj"
 msgid "Navigation app"
 msgstr "Aplikacija za navigacijo"
 
-#: priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/index.html
 msgid "Need a ride"
 msgstr "Potrebujem prevoz"
 
@@ -1020,13 +1054,17 @@ msgstr "Nikoli ni prikazana na tvoji kartici. Shranjena v tem telefonu, dokler s
 msgid "New messages"
 msgstr "Nova sporočila"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No account"
 msgstr "Brez računa"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No appeals waiting."
 msgstr "Ni pritožb, ki čakajo."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "No decided appeals."
+msgstr "Ni odločenih pritožb."
 
 #: priv/static/index.html
 msgid "No languages found"
@@ -1051,6 +1089,10 @@ msgstr "Še ni krajev"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No reports waiting."
 msgstr "Ni prijav, ki čakajo."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "No resolved reports."
+msgstr "Ni rešenih prijav."
 
 #: priv/static/app.js
 msgid "No ride requests waiting"
@@ -1108,7 +1150,7 @@ msgstr "Opomba: predolga — največ {n}"
 msgid "Nothing was taken back."
 msgstr "Nič ni bilo preklicano."
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Nothing yet."
 msgstr "Še nič."
 
@@ -1123,6 +1165,10 @@ msgstr "Žaljivo ime ali fotografija"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "One of these isn't right — check it and save again."
 msgstr "Nekaj od tega ni pravilno — preverite in znova shranite."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Open"
+msgstr "Odprte"
 
 #: priv/static/index.html
 msgid "Open directions in"
@@ -1150,6 +1196,10 @@ msgstr "oranžni"
 msgctxt "car color"
 msgid "Other"
 msgstr "Drugo"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Over {n} KB: WhatsApp may show no picture."
+msgstr "Več kot {n} kB: WhatsApp morda ne bo prikazal slike."
 
 #: priv/static/notfound.html
 msgid "Page not found"
@@ -1213,6 +1263,10 @@ msgctxt "car color, describing a car"
 msgid "Purple"
 msgstr "vijolični"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Raised-hand picture"
+msgstr "Slika dvignjene roke"
+
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Reason"
 msgstr "Razlog"
@@ -1255,9 +1309,14 @@ msgstr "Zavrni"
 msgid "Reject {name}"
 msgstr "Zavrni: {name}"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Rejected"
 msgstr "Zavrnjeno"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgctxt "people filter"
+msgid "Rejected"
+msgstr "Zavrnjeni"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Rejected."
@@ -1382,6 +1441,10 @@ msgstr "Pošiljanje …"
 #: priv/static/index.html
 msgid "Requests"
 msgstr "Prošnje"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Resolved"
+msgstr "Rešene"
 
 #: priv/static/app.js
 msgid "Ride ended"
@@ -1548,12 +1611,20 @@ msgid "Settings › Privacy & Security › Location Services › {app} › While
 msgstr "Nastavitve › Zasebnost in varnost › Lokacijske storitve › {app} › Med uporabo aplikacije, in vklopi Natančno lokacijo"
 
 #: lib/hoodride_web/admin_lists.ex
+msgid "Show"
+msgstr "Prikaži"
+
+#: lib/hoodride_web/admin_lists.ex
 msgid "Show more"
 msgstr "Pokaži več"
 
 #: priv/static/app.js
 msgid "Show or hide the map's credits"
 msgstr "Pokaži ali skrij vire zemljevida"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Shown wherever the app shows its car or raised hand — on buttons and the map."
+msgstr "Prikaže se povsod, kjer aplikacija prikazuje avto ali dvignjeno roko — na gumbih in na zemljevidu."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Sign in with Google"
@@ -1824,6 +1895,10 @@ msgstr "Posodobljeno {time}"
 #: priv/static/app.js
 msgid "Use here"
 msgstr "Uporabi tukaj"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Waiting"
+msgstr "Čakajoče"
 
 #: priv/static/app.js
 msgid "Waiting for approval"
@@ -2355,6 +2430,10 @@ msgstr "{name} ni več na spletu – poskusi drugega voznika"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "{network}: not a link to that site (https only)."
 msgstr "{network}: to ni povezava na to spletno mesto (samo https)."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "{n} KB"
+msgstr "{n} kB"
 
 #: priv/static/distance.js
 msgid "{n} h ago"

@@ -62,7 +62,7 @@ defmodule HoodrideWeb.BodyGate do
   @limit Hoodride.Limits.http_body_bytes()
   # (as the router reads an address: its segments, empty ones dropped —
   # "/admin/look/logo/" is the upload too: round 46)
-  @uploads [["admin", "look", "logo"], ["admin", "look", "preview"]]
+  @uploads [["admin", "look", "logo"], ["admin", "look", "preview"], ["admin", "look", "icon"]]
 
   @impl true
   def init(opts), do: opts

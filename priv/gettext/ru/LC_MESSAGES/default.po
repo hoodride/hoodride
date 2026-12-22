@@ -106,6 +106,11 @@ msgid "Admins can't be banned — remove them as admin first."
 msgstr "Администратору нельзя закрыть доступ — сначала уберите его из администраторов."
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgctxt "people filter"
+msgid "All"
+msgstr "Все"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Allow reports again"
 msgstr "Снова разрешить жалобы"
 
@@ -202,6 +207,11 @@ msgid "Approved"
 msgstr "Одобрено"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgctxt "people filter"
+msgid "Approved"
+msgstr "Одобренные"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Approved."
 msgstr "Одобрено."
 
@@ -246,10 +256,14 @@ msgid "Ban"
 msgstr "Закрыть доступ"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Ban kept"
+msgstr "Доступ остаётся закрытым"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Ban kept."
 msgstr "Доступ остаётся закрытым."
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Ban lifted"
 msgstr "Доступ возвращён"
 
@@ -389,6 +403,10 @@ msgstr "Сначала отмените запрос на поездку"
 msgid "Cancel your ride request first."
 msgstr "Сначала отмените запрос на поездку."
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Car picture"
+msgstr "Изображение машины"
+
 #: priv/static/app.js
 msgid "Cash"
 msgstr "Наличные"
@@ -518,6 +536,10 @@ msgid "Couldn't block — try again"
 msgstr "Не удалось заблокировать. Попробуйте ещё раз"
 
 #: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
+msgid "Couldn't check right now — try again in a moment"
+msgstr "Сейчас не удалось проверить. Попробуйте ещё раз чуть позже"
+
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't check your browser — allow challenges.cloudflare.com, or try another browser"
 msgstr "Не удалось проверить ваш браузер. Разрешите challenges.cloudflare.com или попробуйте другой браузер"
 
@@ -634,6 +656,10 @@ msgctxt "the word typed to delete the account"
 msgid "DELETE"
 msgstr "УДАЛИТЬ"
 
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Decided"
+msgstr "Рассмотренные"
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Decline"
 msgstr "Отклонить"
@@ -679,6 +705,13 @@ msgid "Dismiss reports: {name}"
 msgstr "Отклонить жалобы: {name}"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Dismissed"
+msgid_plural "Dismissed"
+msgstr[0] "Жалоба отклонена"
+msgstr[1] "Жалобы отклонены"
+msgstr[2] "Жалобы отклонены"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Dismissed."
 msgstr "Отклонено."
 
@@ -694,7 +727,7 @@ msgstr "Скачать"
 msgid "Draft"
 msgstr "Черновик"
 
-#: priv/static/app.js, priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js, priv/static/index.html
 msgid "Drive"
 msgstr "Подвозить"
 
@@ -1000,7 +1033,7 @@ msgstr "Маршрут"
 msgid "Navigation app"
 msgstr "Приложение для навигации"
 
-#: priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/index.html
 msgid "Need a ride"
 msgstr "Нужна поездка"
 
@@ -1020,13 +1053,17 @@ msgstr "Никогда не показывается в вашей карточ�
 msgid "New messages"
 msgstr "Новые сообщения"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No account"
 msgstr "Нет аккаунта"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No appeals waiting."
 msgstr "Нет обжалований, ждущих решения."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "No decided appeals."
+msgstr "Нет рассмотренных обжалований."
 
 #: priv/static/index.html
 msgid "No languages found"
@@ -1051,6 +1088,10 @@ msgstr "Пока нет мест"
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No reports waiting."
 msgstr "Нет жалоб, ждущих решения."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "No resolved reports."
+msgstr "Нет рассмотренных жалоб."
 
 #: priv/static/app.js
 msgid "No ride requests waiting"
@@ -1108,7 +1149,7 @@ msgstr "Заметка: слишком длинная — не больше {n}"
 msgid "Nothing was taken back."
 msgstr "Ничего не отозвано."
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Nothing yet."
 msgstr "Пока ничего."
 
@@ -1123,6 +1164,10 @@ msgstr "Оскорбительное имя или фото"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "One of these isn't right — check it and save again."
 msgstr "Что-то из этого неверно — проверьте и сохраните ещё раз."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Open"
+msgstr "Открытые"
 
 #: priv/static/index.html
 msgid "Open directions in"
@@ -1150,6 +1195,10 @@ msgstr "оранжевый"
 msgctxt "car color"
 msgid "Other"
 msgstr "Другой"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Over {n} KB: WhatsApp may show no picture."
+msgstr "Больше {n} КБ: WhatsApp может не показать изображение."
 
 #: priv/static/notfound.html
 msgid "Page not found"
@@ -1213,6 +1262,10 @@ msgctxt "car color, describing a car"
 msgid "Purple"
 msgstr "фиолетовый"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Raised-hand picture"
+msgstr "Изображение поднятой руки"
+
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Reason"
 msgstr "Причина"
@@ -1255,9 +1308,14 @@ msgstr "Отклонить"
 msgid "Reject {name}"
 msgstr "Отклонить: {name}"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Rejected"
 msgstr "Отклонено"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgctxt "people filter"
+msgid "Rejected"
+msgstr "Отклонённые"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Rejected."
@@ -1381,6 +1439,10 @@ msgstr "Отправляем запрос…"
 #: priv/static/index.html
 msgid "Requests"
 msgstr "Запросы"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Resolved"
+msgstr "Рассмотренные"
 
 #: priv/static/app.js
 msgid "Ride ended"
@@ -1547,12 +1609,20 @@ msgid "Settings › Privacy & Security › Location Services › {app} › While
 msgstr "Настройки › Конфиденциальность и безопасность › Службы геолокации › {app} › При использовании приложения, и включите «Точная геопозиция»"
 
 #: lib/hoodride_web/admin_lists.ex
+msgid "Show"
+msgstr "Показать"
+
+#: lib/hoodride_web/admin_lists.ex
 msgid "Show more"
 msgstr "Показать ещё"
 
 #: priv/static/app.js
 msgid "Show or hide the map's credits"
 msgstr "Показать или скрыть авторов карты"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Shown wherever the app shows its car or raised hand — on buttons and the map."
+msgstr "Показывается везде, где приложение показывает машину или поднятую руку, — на кнопках и на карте."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Sign in with Google"
@@ -1823,6 +1893,10 @@ msgstr "Обновлено в {time}"
 #: priv/static/app.js
 msgid "Use here"
 msgstr "Использовать здесь"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Waiting"
+msgstr "Ожидают"
 
 #: priv/static/app.js
 msgid "Waiting for approval"
@@ -2347,6 +2421,10 @@ msgstr "{name} больше не на линии. Попробуйте друг�
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "{network}: not a link to that site (https only)."
 msgstr "{network}: это не ссылка на этот сайт (только https)."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "{n} KB"
+msgstr "{n} КБ"
 
 #: priv/static/distance.js
 msgid "{n} h ago"

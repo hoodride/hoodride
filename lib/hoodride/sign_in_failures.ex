@@ -60,6 +60,58 @@ defmodule Hoodride.SignInFailures do
   end
 
   @doc """
+  A Turnstile check failed (HoodrideWeb.Turnstile): counted the same way,
+  site-wide, in its own count — one warning when it reaches the mark, never
+  a block (Cloudflare: "log failed validations and unusual patterns"; a
+  site-wide count that refused would be an off switch anyone could flip).
+  No token, no address in the log.
+  """
+  def check_failed(now \\ now()) do
+    check_failed_at(now)
+  end
+
+  @doc """
+  Cloudflare's check unreachable, twice — the sign-in refused: said in the
+  log at most once a minute (the log is capped: an outage under a flood of
+  sign-ins mustn't push the older lines out), never counted as a failure.
+  Off (no config: dev, most tests): said every time.
+  """
+  def check_unavailable(why, now \\ now()) do
+    first =
+      case conf() do
+        nil -> true
+        _ -> bump(:unavailable_log, now, Hoodride.Limits.turnstile_unavailable_log_ms()) == 1
+      end
+
+    if first,
+      do:
+        Logger.warning(
+          "turnstile: Cloudflare's check unavailable (#{why}) — sign-ins refused (said once a minute)"
+        )
+
+    :ok
+  end
+
+  defp check_failed_at(now) do
+    case conf() do
+      nil ->
+        :ok
+
+      c ->
+        recent = bump(:check_alert, now, c[:alert_window_ms])
+
+        if recent == c[:alert],
+          do:
+            Logger.warning(
+              "turnstile: #{recent} checks failed in #{div(c[:alert_window_ms], 60_000)} min — " <>
+                "scripts may be trying to sign in (refused; per-address limits apply)"
+            )
+
+        :ok
+    end
+  end
+
+  @doc """
   A provider throttling us: paused for its Retry-After (ms) if it gave one,
   else the next step of truncated exponential backoff with jitter
   (Google's rule: 1 s, 2 s, 4 s… at most 32 s).

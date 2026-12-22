@@ -15,11 +15,19 @@ defmodule HoodrideWeb.Turnstile do
   `turnstile_token_bytes`, not text) is refused without asking Cloudflare.
 
   Cloudflare itself unreachable — a network error, its 5xx, its
-  "internal-error" — lets the sign-in through, logged ("have fallback
-  behavior": a bot check that's down mustn't lock every person out). A
-  FAILED check never does.
+  "internal-error" — is asked ONCE more after `turnstile_retry_ms`, with
+  the same idempotency key (Cloudflare: "Implement retry logic"; an
+  intentional retry with the key isn't a reused pass); still unreachable,
+  the sign-in is REFUSED — `:unavailable`, logged (owner, 2026-12-20: it
+  used to let the sign-in through, reading "have fallback behavior" as
+  "skip the check" — every one of Cloudflare's examples rejects, and a
+  check skipped on an error is skipped by anyone who can cause one). The
+  people already signed in never need a check.
+
+  A FAILED check — refused by Cloudflare, another site's or action's, junk
+  — is counted site-wide (Hoodride.SignInFailures.check_failed): one
+  warning past the mark, never a block ("log failed validations").
   """
-  require Logger
 
   @verify "https://challenges.cloudflare.com/turnstile/v0/siteverify"
   @action "signin"
@@ -35,16 +43,25 @@ defmodule HoodrideWeb.Turnstile do
   defp present(v) when is_binary(v) and v != "", do: v
   defp present(_), do: nil
 
-  @doc "The browser's pass, checked with Cloudflare: `:ok` or `:error`."
+  @doc """
+  The browser's pass, checked with Cloudflare: `:ok`, `:error` (failed —
+  counted), or `:unavailable` (Cloudflare couldn't answer, twice).
+  """
   def verify(token, remote_ip) do
-    if is_binary(token) and byte_size(token) in 1..Hoodride.Limits.turnstile_token_bytes(),
-      do: ask(token, remote_ip),
-      else: :error
+    result =
+      if is_binary(token) and byte_size(token) in 1..Hoodride.Limits.turnstile_token_bytes(),
+        do: check(token, remote_ip),
+        else: :error
+
+    if result == :error, do: Hoodride.SignInFailures.check_failed()
+    result
   end
 
-  defp ask(token, remote_ip) do
-    wait = Hoodride.Limits.turnstile_verify_ms()
-
+  # asked; unreachable, asked once more with the same key; still, refused —
+  # all within ONE deadline set here (review round N1: each ask gets what's
+  # left; a retry that can't fit isn't made — deadline budgets, gRPC's
+  # deadline propagation)
+  defp check(token, remote_ip) do
     form = [
       secret: secret(),
       response: token,
@@ -52,6 +69,67 @@ defmodule HoodrideWeb.Turnstile do
       idempotency_key: uuid()
     ]
 
+    deadline = now() + setting(:turnstile_total_ms)
+
+    case ask(form, deadline) do
+      {:unavailable, why} ->
+        # (the tests set their own: `:turnstile_retry_ms`)
+        pause = setting(:turnstile_retry_ms)
+
+        # (review round N2 — a retry only with time for a useful one: at
+        # least half an ask's own limit left after the pause; less, and it
+        # could only run out — deadline budgets: an attempt that can't fit
+        # isn't made)
+        answer =
+          if deadline - now() - pause >= div(setting(:turnstile_verify_ms), 2) do
+            Process.sleep(pause)
+            ask(form, deadline)
+          else
+            {:unavailable, why}
+          end
+
+        case answer do
+          {:unavailable, why} ->
+            Hoodride.SignInFailures.check_unavailable(why)
+            :unavailable
+
+          answer ->
+            answer
+        end
+
+      answer ->
+        answer
+    end
+  end
+
+  defp now, do: System.monotonic_time(:millisecond)
+
+  # a limit — the tests may set their own (`:turnstile_verify_ms`, …)
+  defp setting(key),
+    do: Application.get_env(:hoodride, key, apply(Hoodride.Limits, key, []))
+
+  # one ask, connecting and answering together within the smaller of its
+  # own limit and what's left of the deadline — cut off there: unavailable
+  defp ask(form, deadline) do
+    wait = min(setting(:turnstile_verify_ms), deadline - now())
+
+    if wait <= 0 do
+      {:unavailable, "timeout"}
+    else
+      # (unlinked, under the app's task supervisor — the ride lookups' own:
+      # the check itself crashing is "unavailable", never the sign-in's crash
+      # — review round N6, Task.Supervisor.async_nolink)
+      task = Task.Supervisor.async_nolink(Hoodride.Rides.Lookups, fn -> ask_now(form, wait) end)
+
+      case Task.yield(task, wait) || Task.shutdown(task, :brutal_kill) do
+        {:ok, answer} -> answer
+        {:exit, _} -> {:unavailable, "crashed"}
+        nil -> {:unavailable, "timeout"}
+      end
+    end
+  end
+
+  defp ask_now(form, wait) do
     opts =
       [form: form, retry: false, receive_timeout: wait, connect_options: [timeout: wait]] ++
         Application.get_env(:hoodride, :turnstile_req, [])
@@ -64,22 +142,17 @@ defmodule HoodrideWeb.Turnstile do
 
       {:ok, %{status: 200, body: %{"success" => false, "error-codes" => codes}}}
       when is_list(codes) ->
-        if "internal-error" in codes, do: let_through("internal-error"), else: :error
+        if "internal-error" in codes, do: {:unavailable, "internal-error"}, else: :error
 
       {:ok, %{status: status}} when status >= 500 ->
-        let_through("#{status}")
+        {:unavailable, "#{status}"}
 
       {:error, e} ->
-        let_through(inspect(e.__struct__))
+        {:unavailable, inspect(e.__struct__)}
 
       _ ->
         :error
     end
-  end
-
-  defp let_through(why) do
-    Logger.warning("turnstile: Cloudflare's check unavailable (#{why}) — sign-in let through")
-    :ok
   end
 
   defp ip(nil), do: ""

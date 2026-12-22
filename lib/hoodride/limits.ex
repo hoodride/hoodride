@@ -204,9 +204,19 @@ defmodule Hoodride.Limits do
     {:sizes, :brand_upload_bytes, 3_000_000,
      "The admin's logo or link-preview picture: one upload (all its sizes), at most this many bytes."},
     # (a busy photo's 512 px PNG can't be smaller than its pixels,
-    # 512×512×4 = 1,048,576 bytes, plus PNG's overhead: never refused —
-    # review round 2)
+    # 512×512×4 = 1,048,576 bytes, plus PNG's overhead — a filter byte a
+    # row, deflate's framing: ~1.05 MB at worst: never refused, ~15% to
+    # spare — review round 2. The preview, a 1200×630 JPEG at
+    # preview_jpeg_quality: ~1 MB at worst)
     {:sizes, :brand_file_bytes, 1_200_000, "Each of those pictures, at most this many bytes."},
+    # (next batch, owner OK 2026-12-20: the admin's own car and raised-hand
+    # pictures — kept shape, the longest side this, the other at least half)
+    {:sizes, :brand_icon_px, 192,
+     "The admin's car or raised-hand picture: its longest side, in pixels (the other at least half of it)."},
+    # (Discord's emoji limit; a 192 px see-through PNG is ~148 KB at worst:
+    # one the browser made is never refused)
+    {:sizes, :brand_icon_bytes, 256 * 1024,
+     "The admin's car or raised-hand picture, at most this many bytes."},
     {:admin, :operator_chars, 80,
      "Who runs the site (the legal pages' operator), at most this many characters."},
     {:admin, :email_chars, 254,
@@ -221,6 +231,14 @@ defmodule Hoodride.Limits do
     {:admin, :preview_height, 630, "The link preview picture's height in pixels."},
     {:admin, :preview_jpeg_quality, 0.88,
      "The link preview picture, made a JPEG in the admin's browser at this quality (0–1)."},
+    # (next batch, owner OK 2026-12-20: WhatsApp reportedly shows no
+    # picture past ~300 KB — guides say 300 or 600, none official;
+    # Facebook takes 8 MB) the browser steps the quality down to fit
+    {:admin, :preview_target_bytes, 300 * 1024,
+     "The link preview picture: its quality stepped down in the admin's browser until it's at most this many bytes (past it, the Look card says so)."},
+    {:admin, :preview_min_quality, 0.5,
+     "…but never below this quality (0–1): the smallest made then, its size said."},
+    {:admin, :preview_quality_step, 0.08, "…stepped down this much at a time."},
     {:admin, :preview_chars, 160,
      "The link preview's description, at most this many characters."},
     {:admin, :people_search_results, 50, "The admin's People search shows at most this many."},
@@ -271,8 +289,22 @@ defmodule Hoodride.Limits do
      "A sign-in's state is good this long from its start (each used once: Hoodride.SignInStates)."},
     {:sign_in, :sign_in_check_ms, @minute,
      "A passed Turnstile check allows ONE sign-in start, within this long (HoodrideWeb.Turnstile)."},
+    # (review round N1) a device joining as its account is cut off misses
+    # the word (subscribed only after joining): every connection there at
+    # the cut is closed this long after — the told ones are long gone
+    {:sign_in, :cut_off_close_ms, 2 * @second,
+     "An account cut off (ban, deletion, sign-out, approvals): its connections still open this long after are closed."},
+    {:sign_in, :turnstile_retry_ms, @second,
+     "Cloudflare's Turnstile check unreachable: asked once more after this long (the same idempotency key), then the sign-in is refused (HoodrideWeb.Turnstile)."},
     {:sign_in, :turnstile_verify_ms, 4 * @second,
-     "Waiting for Cloudflare's check at most this long (then the sign-in is let through, logged)."},
+     "Waiting for Cloudflare's check at most this long, each time it's asked — connecting and answering together (unreachable twice: the sign-in is refused, logged)."},
+    # (review round N1 — one deadline, set once, each ask getting what's
+    # left: two asks and the pause fit; well inside the app's and the admin
+    # page's 15 s — past it, they gave up first and said something else)
+    {:sign_in, :turnstile_unavailable_log_ms, @minute,
+     "Cloudflare's check unavailable: said in the log at most once in this long (the log is capped — a flood of sign-ins in an outage never pushes older lines out)."},
+    {:sign_in, :turnstile_total_ms, 10 * @second,
+     "Cloudflare's check, both asks and the pause between: done within this long (a retry that can't fit isn't made)."},
     {:sign_in, :sign_in_states_max, 5_000,
      "Used sign-in states remembered at most (about 500 KB): full, a sign-in is asked to try again in a moment."},
     {:budgets, :refresh_budget, [per_minute: 0.5, burst: 4],
