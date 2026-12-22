@@ -1,4 +1,6 @@
 #!/bin/bash
+# (round D1) run with sh (dash: no BASH_SOURCE) — handed to bash first
+[ -n "${BASH_VERSION:-}" ] || exec bash "$0" "$@"
 # What your server account may do as root without a password (sudo review,
 # 2026-11-13). Run once, as root, from your own account — and again after a
 # deploy says a helper is out of date:
@@ -31,7 +33,8 @@
 set -euo pipefail
 [ "$(id -u)" = 0 ] || { echo "run with sudo: sudo bash $0"; exit 1; }
 ADMIN="${SUDO_USER:?run with sudo from your own account}"
-HERE="$(cd "$(dirname "$0")" && pwd)"
+# (cleanup batch — BashFAQ/028, bug-bash: absolute, CDPATH cleared)
+HERE="$(CDPATH='' cd -- "$(dirname -- "${BASH_SOURCE[0]}")" >/dev/null && pwd)"
 
 echo "== helpers: root-owned copies in /usr/local/sbin"
 install -o root -g root -m 0755 "$HERE/db_copy.sh" /usr/local/sbin/hoodride-db-copy

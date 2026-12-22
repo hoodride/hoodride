@@ -51,6 +51,9 @@ defmodule Hoodride.BrandFiles do
   def file_name(name) when name in @names, do: name
   def file_name(_), do: nil
 
+  @doc "The admin's logo at `size`, by its version (`Admin.setting(\"logo\")`)."
+  def icon_at(v, size) when is_binary(v) and size in @sizes, do: "/brand/icon-#{size}.png?v=" <> v
+
   @doc """
   The icon of `size` px: the admin's (versioned) or the app's own — Hood
   Ride's, "HOOD RIDE" lettered under the car, while the app keeps its own
@@ -68,7 +71,7 @@ defmodule Hoodride.BrandFiles do
         "icon-plain-192.png"
 
       v ->
-        "/brand/icon-#{size}.png?v=" <> v
+        icon_at(v, size)
     end
   end
 
@@ -177,6 +180,30 @@ defmodule Hoodride.BrandFiles do
     else
       _ -> nil
     end
+  end
+
+  @doc """
+  The admin's own car or raised hand's width and height, read from its PNG
+  (cleanup batch — web.dev: an image's own size on its tag, so its box is
+  kept before it loads), or nil — none set, or unreadable.
+  """
+  def app_icon_size(kind) when kind in @app_icons do
+    name = kind <> ".png"
+
+    with v when is_binary(v) <- current_version(name),
+         {:ok, f} <- :file.open(Path.join(dir(), stored_name(name, v)), [:read, :binary, :raw]),
+         {:ok, head} <- read_and_close(f, 24),
+         <<137, 80, 78, 71, 13, 10, 26, 10, 13::32, "IHDR", w::32, h::32>> <- head do
+      {w, h}
+    else
+      _ -> nil
+    end
+  end
+
+  defp read_and_close(f, n) do
+    head = :file.read(f, n)
+    :file.close(f)
+    head
   end
 
   @doc """

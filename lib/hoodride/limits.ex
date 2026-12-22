@@ -284,7 +284,7 @@ defmodule Hoodride.Limits do
        backoff_ms: @second,
        backoff_max_ms: 32 * @second
      ],
-     "Sign-in codes the providers refuse, SITE-WIDE, watched only: past alert in its window, a warning in the log (never a block — anyone could flip it). A provider throttling us: its Retry-After, else backoff from backoff_ms doubling to backoff_max_ms (Google's rule)."},
+     "Sign-in codes the providers refuse, SITE-WIDE, watched only: past alert in its window, a warning in the log (never a block — anyone could flip it). A provider throttling us: its Retry-After, else backoff from backoff_ms doubling to backoff_max_ms (Google's rule). The SAME steps pace Cloudflare's check when it's down (the Turnstile circuit breaker, cleanup batch): changing them changes both."},
     {:sign_in, :sign_in_state_ms, 15 * @minute,
      "A sign-in's state is good this long from its start (each used once: Hoodride.SignInStates)."},
     {:sign_in, :sign_in_check_ms, @minute,
@@ -295,7 +295,7 @@ defmodule Hoodride.Limits do
     {:sign_in, :cut_off_close_ms, 2 * @second,
      "An account cut off (ban, deletion, sign-out, approvals): its connections still open this long after are closed."},
     {:sign_in, :turnstile_retry_ms, @second,
-     "Cloudflare's Turnstile check unreachable: asked once more after this long (the same idempotency key), then the sign-in is refused (HoodrideWeb.Turnstile)."},
+     "Cloudflare's Turnstile check unreachable: asked once more after this long (the same idempotency key), then the sign-in is refused (HoodrideWeb.Turnstile) — never asked again at once when it said \"too many\" (429, or a 503 with Retry-After), nor at all while its check is paused (the circuit breaker)."},
     {:sign_in, :turnstile_verify_ms, 4 * @second,
      "Waiting for Cloudflare's check at most this long, each time it's asked — connecting and answering together (unreachable twice: the sign-in is refused, logged)."},
     # (review round N1 — one deadline, set once, each ask getting what's
@@ -304,7 +304,9 @@ defmodule Hoodride.Limits do
     {:sign_in, :turnstile_unavailable_log_ms, @minute,
      "Cloudflare's check unavailable: said in the log at most once in this long (the log is capped — a flood of sign-ins in an outage never pushes older lines out)."},
     {:sign_in, :turnstile_total_ms, 10 * @second,
-     "Cloudflare's check, both asks and the pause between: done within this long (a retry that can't fit isn't made)."},
+     "Cloudflare's check, both asks and the pause between: done within this long (a retry that can't fit isn't made). With turnstile_verify_ms, also how long the circuit breaker's one trial is its own before another may try (SignInFailures — changing either changes that)."},
+    {:sign_in, :turnstile_retry_after_max_ms, 10 * @minute,
+     "Cloudflare's Retry-After honored at most this long (RFC 9110 sets no upper bound): its check paused, every sign-in refused at once meanwhile."},
     {:sign_in, :sign_in_states_max, 5_000,
      "Used sign-in states remembered at most (about 500 KB): full, a sign-in is asked to try again in a moment."},
     {:budgets, :refresh_budget, [per_minute: 0.5, burst: 4],

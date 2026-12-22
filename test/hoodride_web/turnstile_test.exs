@@ -233,6 +233,377 @@ defmodule HoodrideWeb.TurnstileTest do
       refute_received {:asked, _}
     end
 
+    # (cleanup batch — Azure's Circuit Breaker, RFC 9110's Retry-After:
+    # Cloudflare down or saying "too many", every sign-in waits — refused at
+    # once, never asked, for a pause (its Retry-After, else backoff that
+    # doubles, at most 32 s, with jitter); then ONE trial ask: answered —
+    # closed; not — paused again, longer)
+    defp breaker_on do
+      Application.put_env(:hoodride, :sign_in_failures,
+        alert: 50,
+        alert_window_ms: 600_000,
+        # (a pause far longer than the test's own requests: none can
+        # land after it under load — round D1)
+        backoff_ms: 10_000,
+        backoff_max_ms: 320_000
+      )
+
+      on_exit(fn -> Application.put_env(:hoodride, :sign_in_failures, nil) end)
+    end
+
+    defp drain_asks(n \\ 0) do
+      receive do
+        {:asked, _} -> drain_asks(n + 1)
+      after
+        0 -> n
+      end
+    end
+
+    test "Cloudflare unreachable: the next sign-ins refused at once, Cloudflare not asked, during the pause" do
+      breaker_on()
+      cloudflare(&(&1 |> Plug.Conn.put_status(500) |> Req.Test.json(%{})))
+
+      log =
+        capture_log(fn ->
+          assert json_response(
+                   start(build_conn(), %{"provider" => "google", "token" => "t"}),
+                   503
+                 )
+        end)
+
+      assert drain_asks() == 2
+      assert log =~ "Cloudflare's check paused"
+      assert Hoodride.SignInFailures.check_wait_ms() > 0
+
+      for _ <- 1..3 do
+        conn = start(build_conn(), %{"provider" => "google", "token" => "t"})
+        assert json_response(conn, 503) == %{"error" => "check_unavailable"}
+      end
+
+      assert drain_asks() == 0, "never asked while paused"
+    end
+
+    # (round D2 — RFC 9110 §10.2.3: Retry-After in seconds, on a 429 or a
+    # 503; a date or junk: the backoff's own step; at most 10 minutes. Each
+    # wait chosen outside the backoff's first step — 10–20 s here — so a
+    # Retry-After ignored can never pass)
+    defp say(status, retry_after) do
+      fn c ->
+        c =
+          if retry_after,
+            do: Plug.Conn.put_resp_header(c, "retry-after", retry_after),
+            else: c
+
+        c |> Plug.Conn.put_status(status) |> Req.Test.json(%{})
+      end
+    end
+
+    test "Cloudflare's 429 or 503 with Retry-After: asked once, paused that long" do
+      for status <- [429, 503] do
+        breaker_on()
+        :ets.delete_all_objects(:sign_in_failures)
+        cloudflare(say(status, "60"))
+        capture_log(fn -> start(build_conn(), %{"provider" => "google", "token" => "t"}) end)
+        assert drain_asks() == 1, "#{status}: never asked again at once"
+        wait = Hoodride.SignInFailures.check_wait_ms()
+        assert wait > 55_000 and wait <= 60_000, "#{status}: #{wait}"
+      end
+    end
+
+    test "a 503 without Retry-After: asked once more, as before; then the backoff's step" do
+      breaker_on()
+      cloudflare(say(503, nil))
+      capture_log(fn -> start(build_conn(), %{"provider" => "google", "token" => "t"}) end)
+      assert drain_asks() == 2
+      wait = Hoodride.SignInFailures.check_wait_ms()
+      assert wait >= 9_000 and wait < 20_000, inspect(wait)
+    end
+
+    test "Retry-After past 10 minutes: 10 minutes; a date or junk: the backoff's step" do
+      # (round D8 — RFC 9110 §10.2.3: delay-seconds is 1*DIGIT — never a
+      # sign, a fraction, or digits with junk after)
+      for {value, lo, hi} <- [
+            # (round D10: the cap itself, exact — never 599)
+            {"99999", 599_000, 600_000},
+            {"600", 599_000, 600_000},
+            # (round D11: mid-range, exact — seconds to ms, never ×999)
+            {"500", 499_600, 500_000},
+            # (an empty one: none; spaces around: the number)
+            {"", 9_000, 20_000},
+            {" 60 ", 55_000, 60_000},
+            # (round D9 — RFC 9110: 1*DIGIT, no upper bound: a long one capped)
+            {"86400000000", 599_000, 600_000},
+            # (leading zeros: still the number they spell)
+            {"0060", 55_000, 60_000},
+            {"Wed, 21 Oct 2026 07:28:00 GMT", 9_000, 20_000},
+            {"soon", 9_000, 20_000},
+            {"-5", 9_000, 20_000},
+            {"+60", 9_000, 20_000},
+            {"120abc", 9_000, 20_000},
+            {"1.5", 9_000, 20_000}
+          ] do
+        breaker_on()
+        :ets.delete_all_objects(:sign_in_failures)
+        cloudflare(say(429, value))
+        capture_log(fn -> start(build_conn(), %{"provider" => "google", "token" => "t"}) end)
+        # (a 429 is never asked again at once — whatever its Retry-After says)
+        assert drain_asks() == 1, value
+        wait = Hoodride.SignInFailures.check_wait_ms()
+        assert wait >= lo and wait <= hi, "#{value}: #{wait}"
+      end
+    end
+
+    # (round D11) the cap is the setting's (Limits' 10 minutes, a test's own):
+    # read through it, never a number of its own
+    test "Retry-After capped by the setting: a test's 30 s" do
+      breaker_on()
+      Application.put_env(:hoodride, :turnstile_retry_after_max_ms, 30_000)
+      on_exit(fn -> Application.delete_env(:hoodride, :turnstile_retry_after_max_ms) end)
+      cloudflare(say(429, "99999"))
+      capture_log(fn -> start(build_conn(), %{"provider" => "google", "token" => "t"}) end)
+      wait = Hoodride.SignInFailures.check_wait_ms()
+      assert wait >= 29_000 and wait <= 30_000, inspect(wait)
+    end
+
+    # (round D3) a 503's unreadable Retry-After: as none — asked once more,
+    # then the backoff's step; Retry-After 0: no pause — the next sign-in
+    # is the trial at once
+    test "a 503 with an unreadable Retry-After: as none; Retry-After 0: the next is the trial" do
+      breaker_on()
+      cloudflare(say(503, "soon"))
+      capture_log(fn -> start(build_conn(), %{"provider" => "google", "token" => "t"}) end)
+      assert drain_asks() == 2
+      wait = Hoodride.SignInFailures.check_wait_ms()
+      assert wait >= 9_000 and wait < 20_000, inspect(wait)
+
+      :ets.delete_all_objects(:sign_in_failures)
+      cloudflare(say(429, "0"))
+      capture_log(fn -> start(build_conn(), %{"provider" => "google", "token" => "t"}) end)
+      assert drain_asks() == 1
+      assert Hoodride.SignInFailures.check_trial() == :trial
+    end
+
+    test "the pause over: ONE trial asks — answered, the breaker closes; others meanwhile refused unasked" do
+      breaker_on()
+      cloudflare(&(&1 |> Plug.Conn.put_status(500) |> Req.Test.json(%{})))
+      capture_log(fn -> start(build_conn(), %{"provider" => "google", "token" => "t"}) end)
+      drain_asks()
+
+      # (the pause over — its time come)
+      Hoodride.SignInFailures.check_pause_over()
+      assert Hoodride.SignInFailures.check_wait_ms() == 0
+
+      # a trial taken (another sign-in's, still on its way): this one refused unasked
+      assert Hoodride.SignInFailures.check_trial() == :trial
+      conn = start(build_conn(), %{"provider" => "google", "token" => "t"})
+      assert json_response(conn, 503) == %{"error" => "check_unavailable"}
+      assert drain_asks() == 0
+
+      # its answer: Cloudflare answering again — closed; every sign-in asks
+      capture_log(fn -> Hoodride.SignInFailures.check_answered() end)
+      cloudflare(&passes/1)
+
+      for _ <- 1..2 do
+        assert json_response(start(build_conn(), %{"provider" => "google", "token" => "t"}), 200)
+      end
+
+      assert drain_asks() == 2
+    end
+
+    # (round D1 — the trial's own answer closes it, a pass or a failed
+    # check alike: Cloudflare answered)
+    test "the pause over: a real trial answered — closed, every sign-in asks again" do
+      breaker_on()
+
+      for {answer, code} <- [
+            {&passes/1, 200},
+            {&Req.Test.json(&1, %{"success" => false, "error-codes" => ["invalid-input-response"]}),
+             403}
+          ] do
+        cloudflare(&(&1 |> Plug.Conn.put_status(500) |> Req.Test.json(%{})))
+        capture_log(fn -> start(build_conn(), %{"provider" => "google", "token" => "t"}) end)
+        drain_asks()
+        Hoodride.SignInFailures.check_pause_over()
+
+        cloudflare(answer)
+
+        capture_log(fn ->
+          assert start(build_conn(), %{"provider" => "google", "token" => "t"}).status == code
+        end)
+
+        assert drain_asks() == 1
+        assert Hoodride.SignInFailures.check_wait_ms() == 0
+        assert Hoodride.SignInFailures.check_trial() == :closed
+
+        for _ <- 1..2,
+            do:
+              assert(
+                start(build_conn(), %{"provider" => "google", "token" => "t"}).status == code
+              )
+
+        assert drain_asks() == 2
+      end
+    end
+
+    # (round D4 — sony/gobreaker, end to end: a sign-in's check notes the
+    # generation it started in; the breaker opening or closing meanwhile
+    # makes its answer count for nothing)
+    test "a pass from a check that started before the breaker opened: dropped — it waits for its trial" do
+      breaker_on()
+
+      cloudflare(fn c ->
+        capture_log(fn -> Hoodride.SignInFailures.check_down("timeout", nil, false) end)
+        passes(c)
+      end)
+
+      capture_log(fn ->
+        assert start(build_conn(), %{"provider" => "google", "token" => "t"}).status == 200
+      end)
+
+      assert Hoodride.SignInFailures.check_wait_ms() > 0, "still open, for its trial"
+    end
+
+    test "a failure from a check that started before it opened and closed: dropped — never re-opens it" do
+      breaker_on()
+      first = :counters.new(1, [])
+
+      cloudflare(fn c ->
+        if :counters.get(first, 1) == 0 do
+          :counters.add(first, 1, 1)
+          Hoodride.SignInFailures.check_down("timeout", nil, false)
+          Hoodride.SignInFailures.check_answered()
+        end
+
+        c |> Plug.Conn.put_status(500) |> Req.Test.json(%{})
+      end)
+
+      log =
+        capture_log(fn ->
+          assert start(build_conn(), %{"provider" => "google", "token" => "t"}).status == 503
+        end)
+
+      assert Hoodride.SignInFailures.check_trial() == :closed
+      assert length(Regex.scan(~r/Cloudflare's check paused/, log)) == 1, log
+    end
+
+    # (round D5 — one record, changed by compare-and-swap: Resilience4j's
+    # AtomicReference) many sign-ins failing at once: it opens ONCE — one
+    # line, the first step
+    test "fifty failures at once: opened once, one line, the first step" do
+      breaker_on()
+      gen = Hoodride.SignInFailures.check_generation()
+
+      log =
+        capture_log(fn ->
+          1..50
+          |> Task.async_stream(
+            fn _ -> Hoodride.SignInFailures.check_down("timeout", nil, false, 1_000_000, gen) end,
+            max_concurrency: 50,
+            timeout: :infinity
+          )
+          |> Stream.run()
+        end)
+
+      assert length(Regex.scan(~r/Cloudflare's check paused/, log)) == 1, log
+      assert Hoodride.SignInFailures.check_generation() == gen + 1
+      wait = Hoodride.SignInFailures.check_wait_ms(1_000_000)
+      assert wait >= 10_000 and wait < 20_000, inspect(wait)
+    end
+
+    # (round D8 — the trial owns the trial by when IT began: verify passes
+    # that mark, never "any trial") taken over while its ask runs, its late
+    # failure counts for nothing — the new trial still its own
+    test "a trial taken over while its ask runs: its failure no step — the new trial still its own" do
+      breaker_on()
+      capture_log(fn -> Hoodride.SignInFailures.check_down("timeout", nil, false) end)
+      Hoodride.SignInFailures.check_pause_over()
+      first = :counters.new(1, [])
+
+      cloudflare(fn c ->
+        if :counters.get(first, 1) == 0 do
+          :counters.add(first, 1, 1)
+          # (another sign-in, far later: this trial stale — taken over)
+          assert Hoodride.SignInFailures.check_trial(System.monotonic_time(:millisecond) + 60_000) ==
+                   :trial
+        end
+
+        c |> Plug.Conn.put_status(500) |> Req.Test.json(%{})
+      end)
+
+      capture_log(fn -> start(build_conn(), %{"provider" => "google", "token" => "t"}) end)
+      assert Hoodride.SignInFailures.check_trial() == :busy
+    end
+
+    test "the trial not answered either: paused again, longer" do
+      breaker_on()
+      cloudflare(&(&1 |> Plug.Conn.put_status(500) |> Req.Test.json(%{})))
+      capture_log(fn -> start(build_conn(), %{"provider" => "google", "token" => "t"}) end)
+      first = Hoodride.SignInFailures.check_wait_ms()
+      Hoodride.SignInFailures.check_pause_over()
+      capture_log(fn -> start(build_conn(), %{"provider" => "google", "token" => "t"}) end)
+      assert drain_asks() == 4, "the first sign-in's two asks, then the trial's two"
+      second = Hoodride.SignInFailures.check_wait_ms()
+      assert second > first, inspect({first, second})
+      # (round D7: the second level's floor — never by chance of the jitter)
+      assert second >= 20_000, inspect(second)
+    end
+
+    # (cleanup batch) the sign-in check's own cost bounded per ADDRESS,
+    # before Cloudflare is asked (the sign-in budget on /auth/*: OWASP's
+    # rate-limit on authentication): past it, refused unasked
+    test "one address past the sign-in budget: refused before Cloudflare is asked" do
+      Application.put_env(:hoodride, :sign_in_budget, per_minute: 60, burst: 3)
+      on_exit(fn -> Application.put_env(:hoodride, :sign_in_budget, nil) end)
+      cloudflare(&passes/1)
+
+      codes =
+        for _ <- 1..6, do: start(build_conn(), %{"provider" => "google", "token" => "tok"}).status
+
+      assert 429 in codes
+
+      asked =
+        Enum.count(1..6, fn _ ->
+          receive do
+            {:asked, _} -> true
+          after
+            0 -> false
+          end
+        end)
+
+      # (round C3: the burst let through and asked — never all refused; the
+      # budget refills one a second, so a slow run lets one more through)
+      assert 200 in codes, inspect(codes)
+
+      assert asked == Enum.count(codes, &(&1 == 200)),
+             "Cloudflare asked only for the starts let through"
+    end
+
+    # (cleanup batch — a 429 means "slow down", temporary: never retried at
+    # once — Nylas, DigitalOcean, Docebo on 429s — and never a failed check)
+    # Cloudflare limiting our asks: unavailable, asked ONCE, not counted
+    test "Cloudflare answering 429: unavailable at once — no quick retry, never a failed check" do
+      Application.put_env(:hoodride, :sign_in_failures,
+        alert: 1,
+        alert_window_ms: 600_000,
+        backoff_ms: 1000,
+        backoff_max_ms: 32_000
+      )
+
+      on_exit(fn -> Application.put_env(:hoodride, :sign_in_failures, nil) end)
+      cloudflare(&(&1 |> Plug.Conn.put_status(429) |> Req.Test.json(%{})))
+
+      log =
+        capture_log(fn ->
+          conn = start(build_conn(), %{"provider" => "google", "token" => "tok"})
+          assert json_response(conn, 503) == %{"error" => "check_unavailable"}
+        end)
+
+      assert_received {:asked, _}
+      refute_received {:asked, _}
+      refute log =~ "checks failed"
+      assert log =~ "Cloudflare's check unavailable (429)"
+    end
+
     # (review round N6 — the check's own task unlinked, under a supervisor:
     # Task.Supervisor.async_nolink) the check itself crashing — a bug, a
     # bad setting: unavailable, said as that — never an error page
@@ -300,6 +671,39 @@ defmodule HoodrideWeb.TurnstileTest do
         end)
 
       assert [_] = Regex.scan(~r/turnstile: Cloudflare's check unavailable/, log)
+    end
+
+    # (round C1) the retry answered "too many": unavailable as well — never
+    # a third ask, never a failed check
+    test "Cloudflare failing once, then answering 429: unavailable, two asks, not counted" do
+      Application.put_env(:hoodride, :sign_in_failures,
+        alert: 1,
+        alert_window_ms: 600_000,
+        backoff_ms: 1000,
+        backoff_max_ms: 32_000
+      )
+
+      on_exit(fn -> Application.put_env(:hoodride, :sign_in_failures, nil) end)
+      calls = :counters.new(1, [])
+
+      cloudflare(fn c ->
+        :counters.add(calls, 1, 1)
+        status = if :counters.get(calls, 1) == 1, do: 503, else: 429
+        # (round D5 gap: the retry's own Retry-After honored too)
+        c = if status == 429, do: Plug.Conn.put_resp_header(c, "retry-after", "60"), else: c
+        c |> Plug.Conn.put_status(status) |> Req.Test.json(%{})
+      end)
+
+      log =
+        capture_log(fn ->
+          conn = start(build_conn(), %{"provider" => "google", "token" => "tok"})
+          assert json_response(conn, 503) == %{"error" => "check_unavailable"}
+        end)
+
+      assert :counters.get(calls, 1) == 2
+      refute log =~ "checks failed"
+      wait = Hoodride.SignInFailures.check_wait_ms()
+      assert wait > 55_000 and wait <= 60_000, inspect(wait)
     end
 
     test "Cloudflare unreachable once, then answering: the second answer decides" do

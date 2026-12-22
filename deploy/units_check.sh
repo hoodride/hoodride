@@ -1,4 +1,6 @@
 #!/bin/bash
+# (round D1) run with sh (dash: no BASH_SOURCE) — handed to bash first
+[ -n "${BASH_VERSION:-}" ] || exec bash "$0" "$@"
 # Before a deploy builds anything (deploy.sh — next batch): the services'
 # settings systemd RUNS are this version's, else stop and say to run
 # setup.sh (which puts them in place, has systemd read them, and restarts
@@ -15,7 +17,8 @@
 # (Its outside pieces can be replaced, for the tests: HOODRIDE_SYSTEMCTL,
 #  HOODRIDE_UNITS_DIR.)
 set -euo pipefail
-HERE="$(cd "$(dirname "$0")" && pwd)"
+# (cleanup batch — BashFAQ/028, bug-bash: absolute, CDPATH cleared)
+HERE="$(CDPATH='' cd -- "$(dirname -- "${BASH_SOURCE[0]}")" >/dev/null && pwd)"
 SYSTEMCTL="${HOODRIDE_SYSTEMCTL:-systemctl}"
 UNITS="${HOODRIDE_UNITS_DIR:-/etc/systemd/system}"
 

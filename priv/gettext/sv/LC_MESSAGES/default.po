@@ -119,6 +119,10 @@ msgid "Already added"
 msgstr "Redan tillagt"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Already approved."
+msgstr "Redan godkänd."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Already banned — their ban stays as it is."
 msgstr "Redan avstängd — avstängningen står kvar som den är."
 
@@ -1131,6 +1135,10 @@ msgstr "Inte godkänd"
 #: priv/static/app.js
 msgid "Not approved to drive"
 msgstr "Inte godkänd att köra"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Not approved — they were rejected meanwhile."
+msgstr "Inte godkänd — avvisad under tiden."
 
 #: priv/static/app.js
 msgid "Not available"

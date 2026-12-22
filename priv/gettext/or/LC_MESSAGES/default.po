@@ -119,6 +119,10 @@ msgid "Already added"
 msgstr "ପୂର୍ବରୁ ଯୋଡାଯାଇଛି"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Already approved."
+msgstr "ପୂର୍ବରୁ ଅନୁମୋଦିତ।"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Already banned — their ban stays as it is."
 msgstr "ପୂର୍ବରୁ ନିଷେଧିତ — ତାଙ୍କ ନିଷେଧ ଯେମିତି ଅଛି ସେମିତି ରହେ।"
 
@@ -1131,6 +1135,10 @@ msgstr "ଅନୁମୋଦିତ ନୁହେଁ"
 #: priv/static/app.js
 msgid "Not approved to drive"
 msgstr "ଗାଡ଼ି ଚଳାଇବାକୁ ଅନୁମୋଦିତ ନୁହେଁ"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Not approved — they were rejected meanwhile."
+msgstr "ଅନୁମୋଦିତ ନୁହେଁ — ଏହି ମଧ୍ୟରେ ପ୍ରତ୍ୟାଖ୍ୟାନ କରାଗଲା।"
 
 #: priv/static/app.js
 msgid "Not available"

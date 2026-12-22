@@ -14,7 +14,9 @@
    search of a few names) never shifts the centred layout sideways (owner,
    2026-12-19 — MDN scrollbar-gutter, Baseline 2024; phones' scrollbars
    float over the page, nothing reserved there) */
-html { scrollbar-gutter: stable; }
+/* (cleanup batch — Apple's "Adjusting the Text Size", WebKit 178383) an
+   iPhone turned sideways enlarges text unless told 100%: still zoomable */
+html { scrollbar-gutter: stable; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, Ebrima, Nyala, Kefa, sans-serif; }
 /* The layout (AdminController.page — owner, 2026-12-11): the page fills
    the window up to 1400 px, then centres (PatternFly's dashboards fill

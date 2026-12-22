@@ -10,8 +10,10 @@
 #                           or its last run failed (a state NOW, not "since")
 #   sign-in: …              sign-ins that couldn't be read or deleted (the
 #                           privacy page: expired ones gone within a day)
-#   turnstile: …            Cloudflare's check down (sign-ins refused), or
-#                           many failed checks (scripts trying to sign in)
+#   turnstile: …            Cloudflare's check down: "paused" as sign-ins
+#                           start being refused, "answered again" as it ends
+#                           (how long, and why, under the details); or many
+#                           failed checks (scripts trying to sign in)
 # Run from this machine:
 #   deploy/errors.sh                  the last 24 hours
 #   deploy/errors.sh "2 hours ago"    any journalctl --since
@@ -54,9 +56,10 @@ lines=$(printf '%s\n' "$log" |
   grep -E 'client error:|repair: |sweep step .* failed|sign-in: |turnstile: |memory: (refusing|accepting) |^copies cleanup: |error log: ' |
   sed -E 's/^.*\[(warning|error)\] //; s/ build=[0-9a-f]+//')
 
-# a load report's facts ([how: …; after 3s] — loadcheck.js) differ phone to
-# phone: grouped WITHOUT them (else ten alike were ten lines of 1), and the
-# facts counted on their own below
+# a line's facts ([how: …] — a load report's, loadcheck.js; Cloudflare's
+# check's reason and how long it was out, round D3) differ line to line:
+# grouped WITHOUT them (else ten alike were ten lines of 1), and the facts
+# counted on their own below
 found=$(printf '%s\n' "$lines" | sed -E 's/ \[how: [^]]*\]//' | grep -v '^$' |
   sort | uniq -c | sort -rn | head -50)
 facts=$(printf '%s\n' "$lines" | grep -oE '\[how: [^]]*\]' | sed -E 's/^\[//; s/\]$//' |
@@ -70,7 +73,7 @@ fi
 echo "since $SINCE (count, what):"
 echo "$found"
 if [ -n "$facts" ]; then
-  echo "the load reports' facts (count, facts):"
+  echo "the details (count, details):"
   echo "$facts"
 fi
 exit 1

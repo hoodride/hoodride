@@ -30,6 +30,7 @@ defmodule HoodrideWeb.AdminPeopleController do
       send_admin: 4,
       warn: 1,
       failed: 1,
+      failed_row: 1,
       ok: 1,
       avatar: 2,
       avatar_mini: 2,
@@ -286,6 +287,25 @@ defmodule HoodrideWeb.AdminPeopleController do
   def approve(conn, params),
     do: guarded(conn, approve_back(params), fn -> do_approve(conn, params) end)
 
+  # what the Approve's page saw: the person's decision count (digits, one
+  # the database can hold — round C1, OWASP: a range checked before use);
+  # anything else — empty, past it, a list or a map (cleanup batch) —
+  # matches nothing: refused, never an error page; missing (a page from
+  # before it): unchecked
+  defp seen(nil), do: []
+
+  # (round D8 — OWASP's allow-list: digits only, never a sign)
+  defp seen(v) when is_binary(v) do
+    with true <- v =~ ~r/\A[0-9]{1,19}\z/,
+         n when n <= 9_223_372_036_854_775_807 <- String.to_integer(v) do
+      [seen: n]
+    else
+      _ -> [seen: :none]
+    end
+  end
+
+  defp seen(_), do: [seen: :none]
+
   defp approve_back(%{"from" => "people"} = params), do: back_to(params)
   defp approve_back(params), do: "/admin/approvals?" <> place(params)
 
@@ -295,7 +315,9 @@ defmodule HoodrideWeb.AdminPeopleController do
         from_people = params["from"] == "people"
 
         # (no Undo offered from People: nothing kept for one — round N5)
-        case Hoodride.Approvals.approve(id, AdminAuth.admin_identity(conn), undo: not from_people) do
+        opts = [undo: not from_people] ++ seen(params["seen"])
+
+        case Hoodride.Approvals.approve(id, AdminAuth.admin_identity(conn), opts) do
           # (from People: back there, its place kept — round 31: a long
           # list left for Approvals)
           :ok when from_people -> redirect(conn, to: back_to(params) <> "done=approved")
@@ -303,6 +325,11 @@ defmodule HoodrideWeb.AdminPeopleController do
           # approval)
           :ok -> redirect(conn, to: approve_back(params) <> "done=approved&who=#{id}")
           :none -> redirect(conn, to: plain(approve_back(params)))
+          # (rejected meanwhile by another admin: said, the turn-down kept —
+          # cleanup batch, optimistic offline lock)
+          :rejected -> redirect(conn, to: approve_back(params) <> "error=rejected")
+          # (cleanup batch: another admin approved them first — said as it is)
+          :already -> redirect(conn, to: approve_back(params) <> "done=already")
         end
 
       _ ->
@@ -415,11 +442,19 @@ defmodule HoodrideWeb.AdminPeopleController do
         %{"done" => "approved"} ->
           ok(I18n.t(lang, "Approved."))
 
+        # (cleanup batch: another admin approved them first)
+        %{"done" => "already"} ->
+          ok(I18n.t(lang, "Already approved."))
+
         %{"done" => "taken_back"} ->
           ok(I18n.t(lang, "Approval taken back."))
 
         %{"error" => "changed"} ->
           failed(I18n.t(lang, "Nothing was taken back."))
+
+        # (cleanup batch: another admin's turn-down came first)
+        %{"error" => "rejected"} ->
+          failed_row(I18n.t(lang, "Not approved — they were rejected meanwhile."))
 
         %{"error" => "reason"} ->
           failed(I18n.t(lang, "Write the reason — they'll see it."))
@@ -597,6 +632,7 @@ defmodule HoodrideWeb.AdminPeopleController do
           #{csrf()}
           <input type="hidden" name="user_id" value="#{p.id}">
           <input type="hidden" name="from" value="people">
+          <input type="hidden" name="seen" value="#{p.decision_version}">
           <input type="hidden" name="q" value="#{e(q)}">#{view_field(ctx[:view])}
           <button type="submit" class="admin-link">#{e(I18n.t(lang, "Approve"))}</button>
         </form>
@@ -642,11 +678,19 @@ defmodule HoodrideWeb.AdminPeopleController do
         %{"done" => "approved"} ->
           ok(I18n.t(lang, "Approved."))
 
+        # (cleanup batch: another admin approved them first)
+        %{"done" => "already"} ->
+          ok(I18n.t(lang, "Already approved."))
+
         %{"done" => "taken_back"} ->
           ok(I18n.t(lang, "Approval taken back."))
 
         %{"error" => "changed"} ->
           failed(I18n.t(lang, "Nothing was taken back."))
+
+        # (cleanup batch: another admin's turn-down came first)
+        %{"error" => "rejected"} ->
+          failed_row(I18n.t(lang, "Not approved — they were rejected meanwhile."))
 
         %{"done" => "rejected"} ->
           ok(I18n.t(lang, "Rejected."))
@@ -700,6 +744,7 @@ defmodule HoodrideWeb.AdminPeopleController do
                   <form method="post" action="/admin/approvals/approve">
                     #{csrf()}
                     <input type="hidden" name="user_id" value="#{p.id}">
+                    <input type="hidden" name="seen" value="#{p.decision_version}">
                     <button type="submit" class="admin-button">#{e(I18n.t(lang, "Approve"))}</button>
                   </form>
                   <details class="admin-confirm" id="reject-fold-#{p.id}">

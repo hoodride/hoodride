@@ -119,6 +119,10 @@ msgid "Already added"
 msgstr "Đã thêm rồi"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Already approved."
+msgstr "Đã được phê duyệt rồi."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Already banned — their ban stays as it is."
 msgstr "Đã bị cấm rồi — lệnh cấm vẫn giữ nguyên."
 
@@ -1130,6 +1134,10 @@ msgstr "Chưa được phê duyệt"
 #: priv/static/app.js
 msgid "Not approved to drive"
 msgstr "Chưa được phê duyệt lái xe"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Not approved — they were rejected meanwhile."
+msgstr "Chưa được phê duyệt — trong lúc đó đã bị từ chối."
 
 #: priv/static/app.js
 msgid "Not available"

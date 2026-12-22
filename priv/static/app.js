@@ -184,6 +184,13 @@ function ownPicture(img) {
     img.classList.remove("avatar-icon");
     img.src = kind === "car" ? "car-avatar.png" : "hand-avatar.svg";
   } else img.src = kind === "car" ? "car.png" : "hand.svg";
+  // (round D2 — web.dev: an image's own width and height: the app's car's,
+  // never the admin's left on it)
+  if (kind === "car" && img.hasAttribute("width")) {
+    const own = img.getAttribute("src") === "car.png" ? [384, 213] : [96, 96];
+    img.width = own[0];
+    img.height = own[1];
+  }
 }
 function watchOwnPicture(img) {
   img.addEventListener("error", () => ownPicture(img), { once: true });
@@ -197,10 +204,18 @@ document.querySelectorAll("img").forEach((img) => {
   if (img.complete && img.naturalWidth === 0) ownPicture(img);
   else watchOwnPicture(img);
 });
+// (cleanup batch — web.dev: an image's own width and height, so its box is
+// kept before it loads: the admin's, from the page's meta; the app's own,
+// 384 × 213)
+const carMeta = document.querySelector('meta[name="hoodride-icon-car"]');
+const CAR_SIZE = carMeta && carMeta.dataset.width ? [Number(carMeta.dataset.width), Number(carMeta.dataset.height)] : null;
 function carIcon(cls = "car-icon") {
   const i = document.createElement("img");
   const src = ownFor("car") ? "car.png" : CAR_SRC;
   if (src !== "car.png") watchOwnPicture(i);
+  const [w, h] = src !== "car.png" && CAR_SIZE ? CAR_SIZE : [384, 213];
+  i.width = w;
+  i.height = h;
   i.src = src;
   i.alt = "";
   i.className = cls;
@@ -865,7 +880,9 @@ async function handleLogin(provider, button) {
     } else if (result.reason === "blocked" || result.reason === "unavailable") {
       // "blocked": Cloudflare's script couldn't load here (a blocker, a
       // strict privacy setting); "unavailable": the server couldn't reach
-      // Cloudflare to check, twice — refused, said as what happened (owner,
+      // Cloudflare to check (twice, or once when it said "too many"), or
+      // Cloudflare's check is paused for a moment after it failed (the
+      // circuit breaker) — refused, said as what happened (owner,
       // 2026-12-20)
       label.textContent =
         result.reason === "blocked"

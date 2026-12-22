@@ -164,11 +164,22 @@ own wording reviewed; the privacy page exists in every language you offer.)
   both keys. Many failed checks bring one warning, `turnstile: N checks
   failed` (`deploy/errors.sh` shows it) — scripts trying to sign in, or
   keys that don't match.
-- *Cloudflare's check itself is down*: the server asks once more, then
-  refuses the sign-in ("Couldn't check right now — try again in a moment")
-  and the log says `turnstile: Cloudflare's check unavailable … sign-ins
-  refused` (once a minute while it lasts) (`deploy/errors.sh` shows it). People already signed in aren't
-  affected; new sign-ins work again as soon as Cloudflare answers.
+- *Cloudflare's check itself is down*: the server asks once more (never
+  when Cloudflare says "too many" — a 429, or a 503 with a Retry-After),
+  then refuses the sign-in ("Couldn't check right now — try again in a
+  moment"). From then on every sign-in is refused at once, without asking
+  Cloudflare, for a short pause — Cloudflare's own Retry-After if it gave
+  one (at most 10 minutes), else 1 s doubling up to 32 s (plus up to 1 s
+  at random) — then ONE
+  sign-in tries again: answered, everything is back; not, paused again
+  (its Retry-After, else a longer step).
+  The log (`deploy/errors.sh` shows it) says
+  `turnstile: Cloudflare's check paused …` as it starts and
+  `turnstile: Cloudflare's check answered again …` as it ends (how long it
+  lasted under "the details"), and `turnstile: Cloudflare's check unavailable …`
+  as it starts, then at most once a minute when a sign-in tries again. A restart or deploy during it ends the
+  pause with no "answered again" line. People already signed in aren't
+  affected.
 
 **For tests:** Cloudflare publishes test keys: site key
 `1x00000000000000000000AA` with secret `1x0000000000000000000000000000000AA`

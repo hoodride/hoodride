@@ -119,6 +119,10 @@ msgid "Already added"
 msgstr "เพิ่มแล้ว"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Already approved."
+msgstr "อนุมัติแล้ว"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Already banned — their ban stays as it is."
 msgstr "ถูกแบนอยู่แล้ว — การแบนยังคงเหมือนเดิม"
 
@@ -1130,6 +1134,10 @@ msgstr "ไม่ได้รับการอนุมัติ"
 #: priv/static/app.js
 msgid "Not approved to drive"
 msgstr "ไม่ได้รับการอนุมัติให้ขับ"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Not approved — they were rejected meanwhile."
+msgstr "ไม่ได้รับการอนุมัติ — ระหว่างนั้นถูกปฏิเสธแล้ว"
 
 #: priv/static/app.js
 msgid "Not available"

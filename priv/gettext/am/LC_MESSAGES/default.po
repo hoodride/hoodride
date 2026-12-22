@@ -119,6 +119,10 @@ msgid "Already added"
 msgstr "አስቀድሞ ታክሏል"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Already approved."
+msgstr "አስቀድሞ ጸድቋል።"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Already banned — their ban stays as it is."
 msgstr "አስቀድሞ ታግዷል — ክልከላው እንዳለ ይቆያል።"
 
@@ -1131,6 +1135,10 @@ msgstr "አልጸደቀም"
 #: priv/static/app.js
 msgid "Not approved to drive"
 msgstr "ለማሽከርከር አልጸደቀም"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Not approved — they were rejected meanwhile."
+msgstr "አልጸደቀም — እስከዚያው ውድቅ ተደርጓል።"
 
 #: priv/static/app.js
 msgid "Not available"

@@ -1,4 +1,6 @@
 #!/bin/bash
+# (round D1) run with sh (dash: no BASH_SOURCE) — handed to bash first
+[ -n "${BASH_VERSION:-}" ] || exec bash "$0" "$@"
 # What does Cloudflare ADD to our pages on the way out? (run by deploy.sh;
 # also by hand: deploy/cloudflare_check.sh)
 #
@@ -12,7 +14,8 @@
 # (owner, 2026-10-29), whose one real catch was exactly that.
 # Never fails the deploy: it warns.
 set -uo pipefail
-HERE="$(cd "$(dirname "$0")" && pwd)"
+# (cleanup batch — BashFAQ/028, bug-bash: absolute, CDPATH cleared)
+HERE="$(CDPATH='' cd -- "$(dirname -- "${BASH_SOURCE[0]}")" >/dev/null && pwd)"
 # (the site's name only — never the rest of that file: sudo_rules.sh)
 HOST="$(sudo -n /usr/local/sbin/hoodride-host 2>/dev/null)"
 [ -n "$HOST" ] || { echo "cloudflare check: no PHX_HOST — skipped"; exit 0; }

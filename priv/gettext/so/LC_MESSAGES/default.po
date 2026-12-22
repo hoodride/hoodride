@@ -119,6 +119,10 @@ msgid "Already added"
 msgstr "Horey ayaa loo daray"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Already approved."
+msgstr "Horey ayaa loo ansixiyay."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Already banned — their ban stays as it is."
 msgstr "Horay ayaa loo mamnuucay — mamnuucoodu sidiisa ayuu ahaanayaa."
 
@@ -1131,6 +1135,10 @@ msgstr "Lama ansixin"
 #: priv/static/app.js
 msgid "Not approved to drive"
 msgstr "Looma ansixin wadista"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Not approved — they were rejected meanwhile."
+msgstr "Lama ansixin — inta u dhexeysa waa la diiday."
 
 #: priv/static/app.js
 msgid "Not available"

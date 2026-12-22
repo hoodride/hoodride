@@ -27,7 +27,10 @@ defmodule Hoodride.SignInFailures do
 
   `config :hoodride, :sign_in_failures, alert:, alert_window_ms:,
   backoff_ms:, backoff_max_ms:`; nil = off (dev, tests). Monotonic ms.
-  Rows: `{:alert, count, start}`, `{:backoff, level}`, `{:paused, until}`.
+  Rows: `{:alert, count, start}`, `{:backoff, level}`, `{:paused, until}`;
+  Cloudflare's check as a circuit breaker (cleanup batch): ONE record,
+  `{:cf, generation, opened_at, level, paused_until, trial_since}`, changed
+  by compare-and-swap — its own, never Google's.
   """
   require Logger
 
@@ -127,6 +130,243 @@ defmodule Hoodride.SignInFailures do
         wait = retry_after_ms || step + :rand.uniform(c[:backoff_ms]) - 1
         pause(wait, "#{provider} is throttling us", now)
     end
+  end
+
+  # ── Cloudflare's check as a circuit breaker (cleanup batch — Azure's
+  # Circuit Breaker pattern, RFC 9110's Retry-After) ──
+  #
+  # (round D5 — Resilience4j's AtomicReference, a Clojure atom: the WHOLE
+  # state in ONE record; every change reads it, works out the next, and
+  # swaps it in only if it is still what was read — else reads again. No
+  # moment where one part has changed and another not: rounds D1–D5 each
+  # found a race in such a gap between separate rows.)
+  #
+  #   {:cf, generation, opened_at | nil (closed), level, paused_until,
+  #    trial_since | nil}
+  #
+  # The generation (sony/gobreaker): noted as a check starts; opening and
+  # closing each begin a new one — an answer from an older one counts for
+  # nothing. The trial: ONE sign-in's ask once the pause is over, owning the
+  # record's trial_since by when it began (gobreaker: under its lock).
+  @closed {:cf, 0, nil, 0, 0, nil}
+
+  defp cf do
+    case :ets.lookup(@table, :cf) do
+      [state] -> state
+      [] -> @closed
+    end
+  end
+
+  # read → next → swapped in only if unchanged (compare-and-swap); lost —
+  # read again. `fun.(state)` → {result, next | :same}
+  defp cf_change(fun) do
+    old = cf()
+
+    case fun.(old) do
+      {result, :same} ->
+        result
+
+      {result, new} ->
+        # (tests only: a competing change made here, before the swap lands
+        # — the race, every time; nil in the app — round D6)
+        if hook = Application.get_env(:hoodride, :cf_race_hook), do: hook.()
+
+        swapped =
+          case :ets.lookup(@table, :cf) do
+            [] -> old == @closed and :ets.insert_new(@table, new)
+            [^old] -> :ets.select_replace(@table, [{old, [], [{:const, new}]}]) == 1
+            _ -> false
+          end
+
+        if swapped, do: result, else: cf_change(fun)
+    end
+  end
+
+  # a trial older than a whole check (and one ask's time more — it can run a
+  # moment past its own limit: round D2) is given up: another may try
+  defp stale_ms do
+    Application.get_env(:hoodride, :turnstile_total_ms, Hoodride.Limits.turnstile_total_ms()) +
+      Application.get_env(:hoodride, :turnstile_verify_ms, Hoodride.Limits.turnstile_verify_ms())
+  end
+
+  # its Retry-After if Cloudflare gave one, else backoff that doubles (1 s,
+  # 2 s, 4 s… at most 32 s) with jitter
+  defp cf_wait(c, level, retry_after_ms) do
+    retry_after_ms ||
+      min(c[:backoff_max_ms], c[:backoff_ms] * Integer.pow(2, min(level - 1, 30))) +
+        :rand.uniform(c[:backoff_ms]) - 1
+  end
+
+  @doc """
+  The gate for a sign-in's check: `:closed` — ask; `:paused` — Cloudflare
+  down or saying "too many" moments ago: refused at once, never asked;
+  the pause over, ONE sign-in's ask is the trial (`:trial` — it owns the
+  record's trial, `now` its mark), the others meanwhile `:busy`. Its own
+  record: a Google pause never stops Cloudflare's checks, nor the other way
+  round. Off (no config): always `:closed`.
+  """
+  def check_trial(now \\ now()), do: now |> check_gate() |> elem(0)
+
+  @doc """
+  The gate and the generation it was given in — from ONE read of the
+  record (round D6 — sony/gobreaker reads both under one lock): what a
+  sign-in's check notes as it starts.
+  """
+  def check_gate(now \\ now()) do
+    if conf() == nil do
+      {:closed, check_generation()}
+    else
+      stale = now - stale_ms()
+
+      cf_change(fn
+        {:cf, g, nil, _, _, _} ->
+          {{:closed, g}, :same}
+
+        {:cf, g, _, _, until, _} when until > now ->
+          {{:paused, g}, :same}
+
+        {:cf, g, _, _, _, since} when is_integer(since) and since >= stale ->
+          {{:busy, g}, :same}
+
+        {:cf, g, opened, level, until, _} ->
+          {{:trial, g}, {:cf, g, opened, level, until, now}}
+      end)
+    end
+  end
+
+  @doc """
+  The breaker's generation (round D3 — sony/gobreaker): noted as a check
+  starts; every opening and closing begins a new one, and an answer from
+  an older one counts for nothing.
+  """
+  def check_generation, do: elem(cf(), 1)
+
+  @doc """
+  Cloudflare down, or saying "too many" — `trial`: the mark check_trial
+  gave (its owner), true (tests: whatever trial there is), or false.
+  Closed: it opens — paused for Cloudflare's Retry-After, else the first
+  step of backoff — said once. Open: the trial's failure steps the backoff
+  and pauses again (its Retry-After, else a longer step). An answer from an
+  older generation (a sign-in on its way as it opened), or a lost trial's
+  (taken over as stale): counts for nothing — but its Retry-After, while
+  open, still makes the pause longer (RFC 9110), never a step; a trial's
+  own mark given back. (A failure with no generation — tests only — the
+  same outage: the pause only ever made longer.)
+  """
+  def check_down(why, retry_after_ms \\ nil, trial \\ false, now \\ now(), gen \\ nil) do
+    case conf() do
+      nil ->
+        :ok
+
+      c ->
+        result =
+          cf_change(fn {:cf, g, opened, level, until, since} = state ->
+            cond do
+              # (an older sign-in's answer counts for nothing — but
+              # Cloudflare's own Retry-After, while it's open, still makes
+              # the pause longer: RFC 9110; never a step — round D6)
+              gen != nil and gen != g ->
+                {:dropped, honor_wait(give_back(state, trial), state, now, retry_after_ms)}
+
+              opened == nil ->
+                {:opened, {:cf, g + 1, now, 1, now + cf_wait(c, 1, retry_after_ms), nil}}
+
+              trial == true or (is_integer(trial) and trial == since) ->
+                next = level + 1
+
+                {:stepped,
+                 {:cf, g, opened, next, max(until, now + cf_wait(c, next, retry_after_ms)), nil}}
+
+              # (a lost trial — taken over as stale: counts for nothing, but
+              # Cloudflare's Retry-After still makes the pause longer, as an
+              # older sign-in's — RFC 9110: round D7)
+              is_integer(trial) ->
+                {:dropped, honor_wait(:same, state, now, retry_after_ms)}
+
+              true ->
+                later = now + cf_wait(c, max(level, 1), retry_after_ms)
+
+                {:extended,
+                 if(later > until, do: {:cf, g, opened, level, later, since}, else: :same)}
+            end
+          end)
+
+        # (a constant line, its facts in [how: …] — as deploy/errors.sh
+        # groups them: round D3, Microsoft CA2254, Serilog)
+        if result == :opened,
+          do:
+            Logger.warning(
+              "turnstile: Cloudflare's check paused — sign-ins refused at once until it answers again [how: #{why}]"
+            )
+
+        :ok
+    end
+  end
+
+  # (an answer dropped for its generation: a trial's own mark given back —
+  # round D4; never another's)
+  defp give_back({:cf, g, opened, level, until, since}, trial)
+       when is_integer(trial) and trial == since,
+       do: {:cf, g, opened, level, until, nil}
+
+  defp give_back(_state, _trial), do: :same
+
+  # (round D6) an older answer's Retry-After on an open breaker: the pause
+  # only ever made longer
+  defp honor_wait(next, {:cf, _, opened, _, until, _} = state, now, ms)
+       when opened != nil and is_integer(ms) and now + ms > until do
+    {:cf, g, o, l, _, since} = if next == :same, do: state, else: next
+    {:cf, g, o, l, now + ms, since}
+  end
+
+  defp honor_wait(next, _state, _now, _ms), do: next
+
+  @doc """
+  Cloudflare answered (a pass or a refusal): the breaker closes — said
+  once, with how long it was out (round D2 — log every transition,
+  BEE-12001, Polly's OnClosed). An answer from an older generation counts
+  for nothing (its trial's mark given back); any other — a lost trial's
+  late one too — is Cloudflare answering: it closes.
+  """
+  def check_answered(now \\ now(), gen \\ nil, trial \\ false) do
+    result =
+      cf_change(fn {:cf, g, opened, _, _, _} = state ->
+        cond do
+          gen != nil and gen != g -> {:dropped, give_back(state, trial)}
+          opened == nil -> {:closed_already, :same}
+          true -> {{:closed, opened}, {:cf, g + 1, nil, 0, 0, nil}}
+        end
+      end)
+
+    case result do
+      {:closed, opened} ->
+        Logger.warning(
+          "turnstile: Cloudflare's check answered again — sign-ins checked as before [how: out #{div(max(now - opened, 0), 1000)} s]"
+        )
+
+      _ ->
+        :ok
+    end
+
+    :ok
+  end
+
+  @doc "How long Cloudflare's pause still runs (ms), 0 when none."
+  def check_wait_ms(now \\ now()) do
+    case conf() != nil and cf() do
+      {:cf, _, opened, _, until, _} when opened != nil and until > now -> until - now
+      _ -> 0
+    end
+  end
+
+  @doc "The pause's time come (tests: a pause's end without waiting it out)."
+  def check_pause_over do
+    t = now() - 1
+
+    cf_change(fn
+      {:cf, _, nil, _, _, _} -> {:ok, :same}
+      {:cf, g, opened, level, _, since} -> {:ok, {:cf, g, opened, level, t, since}}
+    end)
   end
 
   @doc "A provider answered: the backoff starts over."

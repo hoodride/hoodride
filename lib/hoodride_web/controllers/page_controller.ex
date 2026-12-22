@@ -623,6 +623,15 @@ defmodule HoodrideWeb.PageController do
       else: versioned("car.png")
   end
 
+  # the logo and its own size (web.dev: its box kept before it loads): the
+  # admin's square one, else the app's car — from ONE read of the setting
+  defp logo_tag do
+    case Hoodride.Admin.setting("logo") do
+      nil -> {versioned("car.png"), ~s(width="384" height="213")}
+      v -> {Hoodride.BrandFiles.icon_at(v, 192), ~s(width="192" height="192")}
+    end
+  end
+
   # an icon: the admin's (versioned already) or the app's own, versioned
   defp icon(size) do
     case Hoodride.BrandFiles.icon(size) do
@@ -711,6 +720,10 @@ defmodule HoodrideWeb.PageController do
   # with their versions), and in a meta each for app.js (the pictures it
   # draws). Before with_brand: the logo's mark is still a mark — the logo
   # stays the app's own car (a logo may hold words; never the car).
+  # (cleanup batch — web.dev: an image's own width and height on its tag,
+  # so its box is kept before it loads — the words beside it never move:
+  # the app's car's own, 384 × 213, in index.html; the admin's, read from
+  # its picture, here — and in the meta, for the cars app.js draws)
   defp with_app_icons(html) do
     Enum.reduce([{"car", "car.png"}, {"hand", "hand.svg"}], html, fn {kind, own}, html ->
       case Hoodride.BrandFiles.app_icon(kind) do
@@ -718,11 +731,24 @@ defmodule HoodrideWeb.PageController do
           html
 
         src ->
+          {dims, size} =
+            case kind == "car" && Hoodride.BrandFiles.app_icon_size("car") do
+              {w, h} ->
+                {~s( data-width="#{w}" data-height="#{h}"), ~s( width="#{w}" height="#{h}")}
+
+              _ ->
+                {"", ""}
+            end
+
           html
+          |> String.replace(
+            ~s(src="#{versioned(own)}" width="384" height="213"),
+            ~s(src="#{src}") <> if(size == "", do: ~s( width="384" height="213"), else: size)
+          )
           |> String.replace(~s(src="#{versioned(own)}"), ~s(src="#{src}"))
           |> String.replace(
             "</head>",
-            ~s(  <meta name="hoodride-icon-#{kind}" content="#{src}">\n</head>),
+            ~s(  <meta name="hoodride-icon-#{kind}" content="#{src}"#{dims}>\n</head>),
             global: false
           )
       end
@@ -761,7 +787,17 @@ defmodule HoodrideWeb.PageController do
       |> lang_room()
       # the logo (Hoodride.BrandFiles — the admin's, else the app's car),
       # the tab and home-screen icons
-      |> String.replace("__HOODRIDE_LOGO__", logo())
+      # (round D1 — web.dev: an image's own width and height, its box kept
+      # before it loads: the app's car 384 × 213, the admin's square logo)
+      |> then(fn html ->
+        # (round D2: the setting read once — the picture and its size never
+        # from two different logos)
+        {src, size} = logo_tag()
+
+        html
+        # (every place it's drawn is an img's src — round D8: no other)
+        |> String.replace(~s(src="__HOODRIDE_LOGO__"), ~s(src="#{src}" #{size}))
+      end)
       |> String.replace(
         "__HOODRIDE_FAVICON__",
         Hoodride.BrandFiles.favicon() || versioned("favicon.ico")

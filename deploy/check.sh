@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# (round D1) run with sh (dash: no BASH_SOURCE) — handed to bash first
+[ -n "${BASH_VERSION:-}" ] || exec bash "$0" "$@"
 # After every deploy (owner, 2026-11-10): is the live site well?
 #   - the home page answers, and names the build it is
 #   - the app's own files are served (app.js, errors.js)
@@ -12,6 +14,8 @@
 #     the daily removal of old database copies is on, its last run fine
 # Prints each check; exits non-zero if one fails.
 set -uo pipefail
+# (cleanup batch — BashFAQ/028, bug-bash: absolute, CDPATH cleared)
+HERE="$(CDPATH='' cd -- "$(dirname -- "${BASH_SOURCE[0]}")" >/dev/null && pwd)"
 
 SITE="${HOODRIDE_SITE:-https://hoodride.app}"
 SINCE="${1:-10 minutes ago}"
@@ -55,11 +59,11 @@ if [ "$health" = "200" ]; then ok "database writable: 200"; else bad "database: 
 # judges its headers (DeployCookieCheckTest)
 hdr=$(mktemp)
 curl -s -o /dev/null -D "$hdr" "$SITE/auth/google"
-bash "$(dirname "$0")/cookie_check.sh" "$hdr" || fail=1
+bash "$HERE/cookie_check.sh" "$hdr" || fail=1
 rm -f "$hdr"
 
 echo "what went wrong since $SINCE:"
-report=$("$(dirname "$0")/errors.sh" "$SINCE")
+report=$("$HERE/errors.sh" "$SINCE")
 status=$?
 printf '%s\n' "$report" | sed 's/^/  /'
 case $status in

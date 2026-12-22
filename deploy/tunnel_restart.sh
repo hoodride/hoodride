@@ -20,6 +20,8 @@
 # --changed (setup.sh, when it put a new unit in place THIS run — next
 # batch): restarted if running, whatever the times say (a start in the same
 # second as the change, or a clock set back, never skips it).
+# Without it, the unit dated later than now (a clock set back): said, not
+# restarted — every rerun would restart it (cleanup batch).
 # --check (deploy.sh, through units_check.sh — next batch): nothing
 # restarted; exit 1, saying so, when a restart is due — the running tunnel
 # older than its settings. Its start time unreadable: said, not a stop —
@@ -72,9 +74,16 @@ else
   # (review round N2 — as GNU make's "clock skew detected": a warning,
   # never a stop) the settings dated later than now — the clock set back
   # after they were written: no start can ever be later; said, the deploy
-  # goes on
-  if [ "$MODE" = --check ] && [ "$changed" -gt "$(date +%s)" ]; then
-    echo "   the tunnel's settings file is dated later than now — not checked"
+  # goes on. (Cleanup batch) setup.sh's rerun likewise: said, never
+  # restarted — every run would be, ~30 s offline each time (acting on such
+  # a date "triggers unnecessary builds"; the standard fix is the clock).
+  # One that changed it this run (--changed) restarted it above
+  if [ "$changed" -gt "$(date +%s)" ]; then
+    if [ "$MODE" = --check ]; then
+      echo "   the tunnel's settings file is dated later than now — not checked"
+    else
+      echo "   the tunnel's settings file is dated later than now — not restarted; check the server's clock (timedatectl), then if its settings changed: sudo systemctl restart cloudflared"
+    fi
     exit 0
   fi
   case "$started" in

@@ -149,23 +149,89 @@ defmodule HoodrideWeb.BrandIconsWebTest do
     assert conn.resp_body =~ "<svg"
   end
 
-  # (review round N5) the offline copy's stand-ins for her car and hand: a
-  # pattern the server's stamping leaves alone — quoted names in sw.js are
-  # rewritten with their versions ("/car.png" became "/car.png?vsn=…" and
-  # matched nothing)
-  test "the served offline worker keeps the app's own pictures' pattern as written" do
+  # (review round N5; cleanup batch) the offline copy finds the app's own
+  # files by name — read from its saved list, which the server stamps with
+  # the versions ("/car.png" in a list of its own became "/car.png?vsn=…"
+  # and matched nothing): the list's names come out stamped, the rule reads
+  # their paths
+  test "the served offline worker finds its saved files by name, from its own (stamped) list" do
     sw = build_conn() |> get("/sw.js") |> response(200)
 
     assert sw =~
-             ~S"const OWN_PICTURES = /^\/(car\.png|hand\.svg|car-avatar\.png|hand-avatar\.svg)$/;"
+             "const SAVED_PATHS = new Set(ASSETS.map((a) => new URL(a, self.location.origin).pathname));"
+
+    assert sw =~ ~r/"car\.png\?vsn=[0-9a-f]+"/
+    assert sw =~ ~r/"pin\.svg\?vsn=[0-9a-f]+"/
   end
 
   test "the app's page: none set — its own pictures, no meta" do
     page = build_conn() |> get("/") |> html_response(200)
     assert page =~ ~r/<img class="car-icon" src="car\.png\?vsn=/
+    # (cleanup batch — web.dev: an image's own width and height, so its box
+    # is kept before it loads: the words beside it never move)
+    assert page =~
+             ~r/<img class="car-icon" src="car\.png\?vsn=[^"]*" width="384" height="213" alt="" \/>Drive/
+
+    # (round D1: the logo — the app's car unless the admin set one — its
+    # size too, in each of its places)
+    assert length(
+             Regex.scan(~r/src="car\.png\?vsn=[^"]*" width="384" height="213" alt="" \/>/, page)
+           ) >= 7
+
+    assert page =~
+             ~r/<span class="topbar-title"><img class="car-icon" src="car\.png\?vsn=[^"]*" width="384" height="213"/
+
     assert page =~ ~r/<img class="emoji-icon" src="hand\.svg\?vsn=/
     refute page =~ "hoodride-icon-car"
     refute page =~ "hoodride-icon-hand"
+  end
+
+  # (round D2) the admin's own logo — square, 192 — its size on its tags;
+  # and no car tag ever left without its size
+  test "the app's page: the admin's logo, its own size; no car tag without one" do
+    page = build_conn() |> get("/") |> html_response(200)
+    # (round D3: every car tag sized — counted, whatever its attributes' order)
+    assert length(Regex.scan(~r/src="car\.png\?vsn=/, page)) ==
+             length(Regex.scan(~r/src="car\.png\?vsn=[^"]*" width="384" height="213"/, page))
+
+    :ok = Hoodride.Admin.save_setting("logo", "abc123def456", "google:bi-ann", "logo")
+    on_exit(fn -> Hoodride.Admin.forget_settings() end)
+    page = build_conn() |> get("/") |> html_response(200)
+
+    assert page =~
+             ~s(<span class="topbar-title"><img class="car-icon" src="/brand/icon-192.png?v=abc123def456" width="192" height="192" alt="" />)
+
+    assert length(
+             Regex.scan(
+               ~r/src="\/brand\/icon-192\.png\?v=abc123def456" width="192" height="192"/,
+               page
+             )
+           ) == 4
+
+    assert length(Regex.scan(~r/src="\/brand\/icon-192\.png\?v=abc123def456"/, page)) == 4
+  end
+
+  # (round D5 gap) her car's size unreadable (its file cut short): its tags
+  # keep the app's car's size — never none
+  test "the app's page: her car's size unreadable — the tags keep a size" do
+    :ok = BrandFiles.save_icon("car", png(192, 96), "google:bi-ann")
+    v = Hoodride.Admin.setting("car_icon")
+    File.write!(Path.join(BrandFiles.dir(), BrandFiles.stored_name("car.png", v)), "short")
+    car = BrandFiles.app_icon("car")
+    page = build_conn() |> get("/") |> html_response(200)
+    assert page =~ ~s(<img class="car-icon" src="#{car}" width="384" height="213" alt="" />Drive)
+  end
+
+  # (round D8) her car's stored file not a PNG at all (its header gone):
+  # the tags keep the app's car's size — never a size read from junk
+  test "the app's page: her car's file not a PNG — the tags keep a size" do
+    :ok = BrandFiles.save_icon("car", png(192, 96), "google:bi-ann")
+    v = Hoodride.Admin.setting("car_icon")
+    junk = String.duplicate("x", 16) <> <<0, 0, 1, 0, 0, 0, 1, 0>>
+    File.write!(Path.join(BrandFiles.dir(), BrandFiles.stored_name("car.png", v)), junk)
+    car = BrandFiles.app_icon("car")
+    page = build_conn() |> get("/") |> html_response(200)
+    assert page =~ ~s(<img class="car-icon" src="#{car}" width="384" height="213" alt="" />Drive)
   end
 
   test "the app's page: the admin's car and hand wherever they show — the logo still the app's car" do
@@ -176,10 +242,18 @@ defmodule HoodrideWeb.BrandIconsWebTest do
     page = build_conn() |> get("/") |> html_response(200)
 
     refute page =~ ~r/src="car\.png\?vsn=[^"]*" alt="" \/>(Drive|I'm here|Your car)/
-    assert page =~ ~s(<img class="car-icon" src="#{car}" alt="" />Drive)
-    assert page =~ ~s(<img class="car-icon" src="#{car}" alt="" />I'm here)
+    # (cleanup batch — web.dev: its own width and height, read from the
+    # picture: its box kept before it loads)
+    assert page =~ ~s(<img class="car-icon" src="#{car}" width="192" height="96" alt="" />Drive)
+
+    assert page =~
+             ~s(<img class="car-icon" src="#{car}" width="192" height="96" alt="" />I'm here)
+
     assert page =~ ~s(<img class="emoji-icon" src="#{hand}")
-    assert page =~ ~s(<meta name="hoodride-icon-car" content="#{car}">)
+
+    assert page =~
+             ~s(<meta name="hoodride-icon-car" content="#{car}" data-width="192" data-height="96">)
+
     assert page =~ ~s(<meta name="hoodride-icon-hand" content="#{hand}">)
     # (the logo: the app's own car — a car picture never becomes the logo)
     assert page =~ ~r/<img class="brand-car" src="car\.png\?vsn=/

@@ -119,6 +119,10 @@ msgid "Already added"
 msgstr "Jo lisätty"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Already approved."
+msgstr "Jo hyväksytty."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Already banned — their ban stays as it is."
 msgstr "Jo käyttökiellossa — kielto pysyy ennallaan."
 
@@ -1131,6 +1135,10 @@ msgstr "Ei hyväksytty"
 #: priv/static/app.js
 msgid "Not approved to drive"
 msgstr "Ei hyväksytty kuljettajaksi"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Not approved — they were rejected meanwhile."
+msgstr "Ei hyväksytty — hänet hylättiin sillä välin."
 
 #: priv/static/app.js
 msgid "Not available"

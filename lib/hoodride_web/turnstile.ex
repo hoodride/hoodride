@@ -24,6 +24,12 @@ defmodule HoodrideWeb.Turnstile do
   check skipped on an error is skipped by anyone who can cause one). The
   people already signed in never need a check.
 
+  Cloudflare saying "too many" (429, or a 503 with Retry-After) is never
+  asked again at once. And a circuit breaker (cleanup batch — Azure's
+  pattern, Hoodride.SignInFailures `check_*`): after Cloudflare failed to
+  answer, every sign-in is refused at once, unasked, for a pause (its
+  Retry-After, else backoff), then ONE trial; answered — closed.
+
   A FAILED check — refused by Cloudflare, another site's or action's, junk
   — is counted site-wide (Hoodride.SignInFailures.check_failed): one
   warning past the mark, never a block ("log failed validations").
@@ -45,13 +51,29 @@ defmodule HoodrideWeb.Turnstile do
 
   @doc """
   The browser's pass, checked with Cloudflare: `:ok`, `:error` (failed —
-  counted), or `:unavailable` (Cloudflare couldn't answer, twice).
+  counted), or `:unavailable` (Cloudflare couldn't answer, twice — or once
+  with "too many", 429, never asked again at once).
   """
   def verify(token, remote_ip) do
     result =
-      if is_binary(token) and byte_size(token) in 1..Hoodride.Limits.turnstile_token_bytes(),
-        do: check(token, remote_ip),
-        else: :error
+      if is_binary(token) and byte_size(token) in 1..Hoodride.Limits.turnstile_token_bytes() do
+        # (cleanup batch — Azure's Circuit Breaker) Cloudflare down or
+        # saying "too many" moments ago: refused at once, never asked —
+        # every sign-in, not each its own wait (an outage held each ~9 s).
+        # Junk is refused before this: it never takes the trial
+        # (round D3 — sony/gobreaker: its generation noted as the check
+        # starts; an answer from an older one counts for nothing)
+        # (round D4: a trial owns the trial by when it began; round D6 —
+        # gobreaker: the gate and its generation from one read)
+        began = now()
+
+        case Hoodride.SignInFailures.check_gate(began) do
+          {gate, _gen} when gate in [:paused, :busy] -> :unavailable
+          {gate, gen} -> breaker(check(token, remote_ip), gate == :trial && began, gen)
+        end
+      else
+        :error
+      end
 
     if result == :error, do: Hoodride.SignInFailures.check_failed()
     result
@@ -72,6 +94,10 @@ defmodule HoodrideWeb.Turnstile do
     deadline = now() + setting(:turnstile_total_ms)
 
     case ask(form, deadline) do
+      {:slow_down, why, retry_after} ->
+        Hoodride.SignInFailures.check_unavailable(why)
+        {:unavailable, why, retry_after}
+
       {:unavailable, why} ->
         # (the tests set their own: `:turnstile_retry_ms`)
         pause = setting(:turnstile_retry_ms)
@@ -91,7 +117,11 @@ defmodule HoodrideWeb.Turnstile do
         case answer do
           {:unavailable, why} ->
             Hoodride.SignInFailures.check_unavailable(why)
-            :unavailable
+            {:unavailable, why, nil}
+
+          {:slow_down, why, retry_after} ->
+            Hoodride.SignInFailures.check_unavailable(why)
+            {:unavailable, why, retry_after}
 
           answer ->
             answer
@@ -100,6 +130,18 @@ defmodule HoodrideWeb.Turnstile do
       answer ->
         answer
     end
+  end
+
+  # the breaker told of the check's end: unavailable — paused (its
+  # Retry-After, if Cloudflare gave one); answered — closed
+  defp breaker({:unavailable, why, retry_after_ms}, trial, gen) do
+    Hoodride.SignInFailures.check_down(why, retry_after_ms, trial, now(), gen)
+    :unavailable
+  end
+
+  defp breaker(answer, trial, gen) do
+    Hoodride.SignInFailures.check_answered(now(), gen, trial)
+    answer
   end
 
   defp now, do: System.monotonic_time(:millisecond)
@@ -144,6 +186,19 @@ defmodule HoodrideWeb.Turnstile do
       when is_list(codes) ->
         if "internal-error" in codes, do: {:unavailable, "internal-error"}, else: :error
 
+      # (cleanup batch) Cloudflare limiting our asks: "slow down" — never
+      # asked again at once (every guide on 429s), never a failed check
+      # (cleanup batch — RFC 9110: its Retry-After, in seconds, honored)
+      {:ok, %{status: 429} = resp} ->
+        {:slow_down, "429", retry_after(resp)}
+
+      # (round D1 — RFC 9110: a 503's Retry-After honored too)
+      {:ok, %{status: 503} = resp} ->
+        case retry_after(resp) do
+          nil -> {:unavailable, "503"}
+          ms -> {:slow_down, "503", ms}
+        end
+
       {:ok, %{status: status}} when status >= 500 ->
         {:unavailable, "#{status}"}
 
@@ -152,6 +207,23 @@ defmodule HoodrideWeb.Turnstile do
 
       _ ->
         :error
+    end
+  end
+
+  # Retry-After in seconds (RFC 9110 §10.2.3), at most 10 minutes; a date
+  # or junk: none (the backoff's own steps)
+  # (round D8 — RFC 9110 §10.2.3: delay-seconds is 1*DIGIT: never a sign, a
+  # fraction or junk after the digits; any number of them — past 10 minutes,
+  # 10 minutes: round D9)
+  defp retry_after(resp) do
+    with [v | _] <- Req.Response.get_header(resp, "retry-after"),
+         v = String.trim(v),
+         true <- v =~ ~r/\A[0-9]+\z/ do
+      # (Elixir's integers have no limit; the header's own length is the
+      # HTTP client's to bound)
+      min(String.to_integer(v) * 1000, setting(:turnstile_retry_after_max_ms))
+    else
+      _ -> nil
     end
   end
 

@@ -46,6 +46,46 @@ defmodule Hoodride.ErrorsShTest do
     assert out =~ ~r/^\s*1 repair: online without a channel$/m
   end
 
+  # (round D4) Cloudflare's check opening and closing: constant lines,
+  # grouped without their [how: …] facts (Microsoft CA2254, Serilog's
+  # templates) — the reasons and how long counted under "the details"
+  @tag :tmp_dir
+  test "Cloudflare's check paused / answered again: grouped; reasons and durations under the details",
+       %{tmp_dir: dir} do
+    paused =
+      "turnstile: Cloudflare's check paused — sign-ins refused at once until it answers again"
+
+    back = "turnstile: Cloudflare's check answered again — sign-ins checked as before"
+
+    log =
+      Enum.join(
+        [
+          "12:00:00.000 [warning] #{paused} [how: 500]",
+          "12:05:00.000 [warning] #{paused} [how: 500]",
+          "12:09:00.000 [warning] #{paused} [how: timeout]",
+          "12:01:00.000 [warning] #{back} [how: out 42 s]",
+          "12:06:00.000 [warning] #{back} [how: out 7 s]"
+        ],
+        "\n"
+      )
+
+    path = Path.join(dir, "log.txt")
+    File.write!(path, log <> "\n")
+
+    {out, code} =
+      Hoodride.TestHelpers.bash_capture(["deploy/errors.sh"],
+        env: [{"HOODRIDE_LOG_FILE", path}, {"HOODRIDE_HOST", "nobody@invalid.invalid"}]
+      )
+
+    assert code == 1, out
+    assert out =~ ~r/^\s*3 #{Regex.escape(paused)}$/m, out
+    assert out =~ ~r/^\s*2 #{Regex.escape(back)}$/m, out
+    assert out =~ ~r/^the details \(count, details\):$/m, out
+    assert out =~ ~r/^\s*2 how: 500$/m, out
+    assert out =~ ~r/^\s*1 how: timeout$/m, out
+    assert out =~ ~r/^\s*1 how: out 42 s$/m, out
+  end
+
   # (admin panel review round 4, 2026-12-10) the admin's error log file not
   # writable: the Download has nothing — said by the app at start, and it
   # must reach this report

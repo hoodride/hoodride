@@ -203,7 +203,7 @@ defmodule Hoodride.SudoRulesTest do
     # (next batch: the deploy asks before it builds — the app's unit, both
     # units read by systemd, the running tunnel's settings: units_check.sh,
     # every branch RUN on Linux in DeployRollbackTest)
-    assert before_build =~ ~s|"$(dirname "$0")/units_check.sh"\n|
+    assert before_build =~ ~s|"$HERE/units_check.sh"\n|
 
     # (round B12: the restart's own script — every branch RUN on Linux in
     # DeployRollbackTest — called after the LAST daemon-reload, where the

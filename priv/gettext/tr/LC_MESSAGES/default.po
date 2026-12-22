@@ -119,6 +119,10 @@ msgid "Already added"
 msgstr "Zaten eklendi"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Already approved."
+msgstr "Zaten onaylandı."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Already banned — their ban stays as it is."
 msgstr "Zaten yasaklı — yasak olduğu gibi kalır."
 
@@ -1131,6 +1135,10 @@ msgstr "Onaylanmadı"
 #: priv/static/app.js
 msgid "Not approved to drive"
 msgstr "Araç kullanmak için onaylanmadı"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Not approved — they were rejected meanwhile."
+msgstr "Onaylanmadı — bu arada reddedildi."
 
 #: priv/static/app.js
 msgid "Not available"

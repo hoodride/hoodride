@@ -119,6 +119,10 @@ msgid "Already added"
 msgstr "Tayari imeongezwa"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Already approved."
+msgstr "Tayari imeidhinishwa."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Already banned — their ban stays as it is."
 msgstr "Tayari amepigwa marufuku — marufuku yake inabaki kama ilivyo."
 
@@ -1131,6 +1135,10 @@ msgstr "Haijaidhinishwa"
 #: priv/static/app.js
 msgid "Not approved to drive"
 msgstr "Hajaidhinishwa kuendesha"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Not approved — they were rejected meanwhile."
+msgstr "Haijaidhinishwa — wakati huo imekataliwa."
 
 #: priv/static/app.js
 msgid "Not available"

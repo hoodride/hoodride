@@ -12,7 +12,7 @@ defmodule HoodrideWeb.CloudflareCheckTest do
   test "deploy.sh runs the check once the new release answers" do
     deploy = File.read!("deploy/deploy.sh")
     [_, after_live] = String.split(deploy, ~s(/switch.sh" "$NEW"\n), parts: 2)
-    assert after_live =~ ~r/\A\s*#.*\n\s*"\$\(dirname "\$0"\)\/cloudflare_check\.sh"/
+    assert after_live =~ ~r/\A\s*#.*\n\s*"\$HERE\/cloudflare_check\.sh"/
     assert deploy =~ "set -euo pipefail"
   end
 

@@ -107,7 +107,10 @@ await journey("map: a pile, zoomed-out counts, where the map opens", async (brow
   // answer can land after the view moved on: its data is kept (the server
   // holds it), but never drawn — no count hexes over the cars of a view
   // zoomed in meanwhile, no cars under the hexes of one zoomed out.
-  // (the hexes actually drawn: what the map's count layer was last given)
+  // (the hexes actually drawn: what the map's count layer was last given —
+  // added once the map's tiles have loaded (isStyleLoaded), so on a slow
+  // tile server it isn't there yet: waited for, 2026-12-22)
+  await rita.waitFor(`!!map.getSource("agg-src")`, "the map's count layer added");
   await rita.eval(`(() => { const src = map.getSource("agg-src"); const set = src.setData.bind(src); src.setData = (d) => { window.__hexes = d.features.map((f) => f.properties.total); return set(d); }; window.__hexes = []; return true; })()`);
   step("zoomed out, its answer held back: the cars no longer drawn at once — their data kept");
   await rita.waitFor(`worldSync.settled() && !map.isMoving()`, "settled on the pile");

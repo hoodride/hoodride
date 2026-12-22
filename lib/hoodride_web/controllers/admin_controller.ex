@@ -812,7 +812,7 @@ defmodule HoodrideWeb.AdminController do
   defp confirm_first(lang) do
     """
     #{failed(I18n.t(lang, "Confirm it's you with Google, then tap Remove again."))}
-    <p><a class="admin-button" href="/auth/google?admin=1">#{e(I18n.t(lang, "Continue with Google"))}</a></p>
+    <p data-asks><a class="admin-button" href="/auth/google?admin=1">#{e(I18n.t(lang, "Continue with Google"))}</a></p>
     """
   end
 

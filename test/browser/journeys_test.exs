@@ -976,6 +976,19 @@ defmodule HoodrideWeb.BrowserJourneysTest do
     "ok"
   end
 
+  # (adminhistory, round C2) another admin's approval, by name
+  defp server("approve_named " <> name) do
+    import Ecto.Query
+
+    id =
+      Hoodride.Repo.one(
+        from(u in Hoodride.Accounts.User, where: u.provider_id == ^name, select: u.id)
+      )
+
+    :ok = Hoodride.Approvals.approve(id, "journey")
+    "ok"
+  end
+
   # (adminhistory) another admin's turn-down, by name — with its reason
   defp server("reject_named " <> args) do
     [name, reason] = String.split(args, " ", parts: 2)

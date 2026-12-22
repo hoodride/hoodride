@@ -633,7 +633,7 @@ defmodule HoodrideWeb.AdminPagingQueuesTest do
     test "Approve and its Undo held to their own approval — however late", %{ann: ann} do
       [a] = waiting(1)
       :ok = Approvals.approve(a.id, "google:g-ann")
-      assert Approvals.approve(a.id, "google:g-bob") == :none
+      assert Approvals.approve(a.id, "google:g-bob") == :already
       assert Accounts.get_user(a.id).approved_by == "google:g-ann"
 
       # (the page Approve lands on carries the Undo for that approval)
@@ -787,8 +787,9 @@ defmodule HoodrideWeb.AdminPagingQueuesTest do
     end
 
     # (round B5 gaps) a stale Approve — approved already, by another: no
-    # "Approved." said, no greyed row to undo
-    test "a second Approve: nothing said done", %{ann: ann} do
+    # "Approved." said, nothing to undo. (Cleanup batch: the state as it
+    # is said — "Already approved." — never silence)
+    test "a second Approve: 'Already approved.' — never 'Approved.', no Undo", %{ann: ann} do
       [a] = waiting(1)
       :ok = Approvals.approve(a.id, "google:g-bob")
 
@@ -797,8 +798,12 @@ defmodule HoodrideWeb.AdminPagingQueuesTest do
         |> admin_conn()
         |> post("/admin/approvals/approve", %{"user_id" => "#{a.id}", "shown" => "60"})
 
-      assert redirected_to(conn) == "/admin/approvals?shown=60"
+      assert redirected_to(conn) == "/admin/approvals?shown=60&done=already"
       assert Accounts.get_user(a.id).approved_by == "google:g-bob"
+      page = ann |> admin_conn() |> get(redirected_to(conn)) |> html_response(200)
+      assert page =~ ">Already approved.</p>"
+      refute page =~ ">Approved.</p>"
+      refute page =~ "admin-undo"
     end
 
     # (round B5 gaps) no Take back approval for an admin, or a banned account

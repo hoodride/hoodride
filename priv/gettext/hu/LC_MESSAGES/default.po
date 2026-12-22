@@ -119,6 +119,10 @@ msgid "Already added"
 msgstr "Már hozzáadtad"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Already approved."
+msgstr "Már jóváhagyva."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Already banned — their ban stays as it is."
 msgstr "Már fel van függesztve — a felfüggesztés marad, ahogy van."
 
@@ -1131,6 +1135,10 @@ msgstr "Nincs jóváhagyva"
 #: priv/static/app.js
 msgid "Not approved to drive"
 msgstr "Vezetésre nincs jóváhagyva"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Not approved — they were rejected meanwhile."
+msgstr "Nincs jóváhagyva — közben elutasították."
 
 #: priv/static/app.js
 msgid "Not available"

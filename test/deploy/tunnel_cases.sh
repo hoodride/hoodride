@@ -11,7 +11,8 @@ R="$(mktemp -d)"
 trap 'rm -rf "$R"' EXIT
 UNIT="$R/cloudflared.service"
 echo "[Service]" > "$UNIT"
-touch -d @2000000000 "$UNIT"
+# (dated in the past: one later than now is its own case — cleanup batch)
+touch -d @1500000000 "$UNIT"
 
 # (round B13: answers only what real systemctl would be asked — its exact
 # arguments; anything else is a slip in the script, said)
@@ -53,8 +54,8 @@ touch "$R/enabled"; echo deactivating > "$R/state"; run stopping
 rm -f "$R/enabled"
 echo active > "$R/state"
 echo "@1000000000" > "$R/started"; run older
-echo "@2000000000" > "$R/started"; run same_second
-echo "@3000000000" > "$R/started"; run newer
+echo "@1500000000" > "$R/started"; run same_second
+echo "@1600000000" > "$R/started"; run newer
 echo "Sun 2026-12-20 10:00:00 AEDT" > "$R/started"; run unreadable
 : > "$R/started"; run empty
 echo "@1000000000" > "$R/started"; touch "$R/restart_fails"; run restart_fails
@@ -64,8 +65,8 @@ rm -f "$R/restart_fails"
 # running, whatever the times say; not running: left as it is
 MODE=--changed
 echo active > "$R/state"
-echo "@2000000000" > "$R/started"; run changed_same_second
-echo "@3000000000" > "$R/started"; run changed_newer
+echo "@1500000000" > "$R/started"; run changed_same_second
+echo "@1600000000" > "$R/started"; run changed_newer
 echo inactive > "$R/state"; run changed_not_running
 touch "$R/enabled"; echo activating > "$R/state"; run changed_starting
 rm -f "$R/enabled"
@@ -93,5 +94,12 @@ MODE=--check
 echo active > "$R/state"
 touch -d "@$(( $(date +%s) + 100000 ))" "$UNIT"
 echo "@1000000000" > "$R/started"; run check_future
+# (cleanup batch — make's clock skew: warn, fix the clock; acting on such a
+# date "triggers unnecessary builds") a setup.sh rerun, the unit dated later
+# than now: said, NOT restarted (every run would be: no start is ever
+# later); one that changed it this run (--changed): restarted all the same
+MODE=
+echo "@1000000000" > "$R/started"; run future
+MODE=--changed; run changed_future
 touch -d @1500000000 "$UNIT"
 MODE=--bogus; run bad_mode

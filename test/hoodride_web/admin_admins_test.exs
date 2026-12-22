@@ -250,7 +250,7 @@ defmodule HoodrideWeb.AdminAdminsTest do
       assert page =~ "Confirm it&#39;s you with Google, then tap Remove again."
 
       assert page =~
-               ~s(<a class="admin-button" href="/auth/google?admin=1">Continue with Google</a>)
+               ~s(<p data-asks><a class="admin-button" href="/auth/google?admin=1">Continue with Google</a>)
 
       refute ann |> conn_for(11 * 60) |> get("/admin/admins") |> html_response(200) =~
                "Continue with Google"

@@ -96,6 +96,24 @@ await journey("adminicons: the admin's own car and raised hand — drawn here, k
   const bo = await browser.person("BT-IcoBo");
   await bo.goto(`${BASE}/`);
   await bo.waitFor(`!!state.realUser`, "Bo's app");
+  // (cleanup batch — web.dev: an image's own width and height on its tag,
+  // its box kept before it loads) her wide car: 192 × 96 on the page's tags
+  // and on a car the app draws, its box twice as wide as tall — never 0
+  // wide until it arrives
+  const sized = await bo.eval(`(() => {
+    const tag = document.querySelector("#btn-mode img.car-icon");
+    const drawn = carIcon();
+    const off = Object.assign(document.createElement("span"), { style: "font-size:20px" });
+    const blank = Object.assign(document.createElement("img"), { className: "car-icon" });
+    blank.setAttribute("width", drawn.getAttribute("width"));
+    blank.setAttribute("height", drawn.getAttribute("height"));
+    off.append(blank);
+    document.body.append(off);
+    const b = blank.getBoundingClientRect();
+    off.remove();
+    return { tag: [tag.getAttribute("width"), tag.getAttribute("height")], drawn: [drawn.getAttribute("width"), drawn.getAttribute("height")], blankRatio: Math.round((b.width / b.height) * 10) / 10 };
+  })()`);
+  check(JSON.stringify(sized.tag) === '["192","96"]' && JSON.stringify(sized.drawn) === '["192","96"]' && sized.blankRatio === 2, "her car's own size on its tags: its box kept before it loads", sized);
   const app = await bo.eval(`(async () => {
     const src = (q) => (document.querySelector(q) || {}).getAttribute?.("src") || null;
     const bubble = makeBubbleMarker(CAR, () => {}).getElement();
@@ -148,11 +166,15 @@ await journey("adminicons: the admin's own car and raised hand — drawn here, k
     here.src = "/brand/car-missing.png"; yours.src = "/brand/car-missing.png";
     const settled = (i, want) => new Promise((ok) => { const t = setInterval(() => { if (i.getAttribute("src") === want) { clearInterval(t); ok(want); } }, 50); setTimeout(() => { clearInterval(t); ok(i.getAttribute("src")); }, 5000); });
     const out = { car: await settled(car, "car.png"), hand: await settled(hand, "hand.svg"), here: await settled(here, "car.png"), yours: await settled(yours, "car.png"), avatar: await settled(av, "car-avatar.png"), avatarRound: !av.classList.contains("avatar-icon") };
+    // (round D2 — web.dev: its own width and height: the app's car's, never
+    // hers left on it — its box right before it loads)
+    out.sizes = [car, here, yours].map((i) => i.getAttribute("width") + "x" + i.getAttribute("height"));
     car.remove(); hand.remove(); av.remove();
     return out;
   })()`);
   check(fb.car === "car.png" && fb.hand === "hand.svg", "drawn by the app: the app's own", fb);
   check(fb.here === "car.png" && fb.yours === "car.png", "built into the page (I'm here, Your car): the app's own", fb);
+  check(fb.sizes.every((x) => x === "384x213"), "the app's car with its own size, never hers", fb.sizes);
   check(fb.avatar === "car-avatar.png" && fb.avatarRound, "where a photo would be: the app's own round car", fb);
 
   // (review round N4 — the DOM standard: a copy never carries listeners)
@@ -239,24 +261,39 @@ await journey("adminicons: the admin's own car and raised hand — drawn here, k
   // (the stand-ins saved only under their versioned addresses — so the
   // name alone is found only by ignoreSearch: else this proves nothing)
   check(await zoe.eval(`caches.match("/car.png").then((r) => !r)`), "no unversioned car saved (else this proves nothing)");
+  // (round C1: the pin likewise — the app drew it online, so the worker
+  // kept it under its plain name too; a deploy's new cache holds only the
+  // list's versioned copies: that copy dropped, as after a deploy — then
+  // found offline only by ignoreSearch)
+  await zoe.eval(`caches.keys().then((ks) => Promise.all(ks.map((k) => caches.open(k).then((c) => c.delete("/pin.svg")))))`);
+  check(await zoe.eval(`caches.match("/pin.svg").then((r) => !r)`), "no unversioned pin saved (else this proves nothing)");
+  check(await zoe.eval(`caches.match("/pin.svg", { ignoreSearch: true }).then((r) => !!r)`), "its versioned copy saved");
   await zoe.clearHttpCache();
   await zoe.offline(true);
   try {
     await zoe.goto(`${BASE}/`);
     await zoe.waitFor(`document.readyState === "complete"`, "the page, offline");
+    // (round C2: still no plain copy now it's offline — else the pin below
+    // proves nothing)
+    check(await zoe.eval(`caches.match("/pin.svg").then((r) => !r)`), "no unversioned pin saved, offline (else this proves nothing)");
     const offl = await zoe.eval(`(async () => {
       // (and the round ones, where a photo would be)
       const round = ["car-avatar.png", "hand-avatar.svg"].map((s) => Object.assign(document.createElement("img"), { src: s }));
+      // (cleanup batch) an icon the app draws by its plain name — the pin
+      const pin = Object.assign(document.createElement("img"), { src: "pin.svg" });
+      document.body.append(pin);
       round.forEach((i) => document.body.append(i));
       const imgs = [document.querySelector("#btn-arrived img"), document.querySelector(".settings-label img.car-icon"), document.querySelector("#btn-hand img"), ...round];
       const ok = () => imgs.every((i) => i.complete && i.naturalWidth > 0);
       for (let k = 0; k < 100 && !ok(); k++) await new Promise((r) => setTimeout(r, 50));
-      return imgs.map((i) => ({ src: i.getAttribute("src"), w: i.naturalWidth }));
+      for (let k = 0; k < 60 && !(pin.complete && pin.naturalWidth > 0); k++) await new Promise((r) => setTimeout(r, 50));
+      return [...imgs.map((i) => ({ src: i.getAttribute("src"), w: i.naturalWidth })), { src: "pin.svg", w: pin.naturalWidth }];
     })()`);
     // (the offline worker answers her picture's address with the app's own
     // — or the page's fallback names it: either way the app's own, LOADED:
     // its car 384 wide, its ✋ 32 — round N6)
     check(offl.every((i) => i.w > 0) && offl[0].w === 384 && offl[1].w === 384 && offl[2].w === 32, "I'm here, Your car, Need a ride, the round ones: the app's own pictures, loaded", offl);
+    check(offl.at(-1).w > 0, "an icon the app draws by name (the pin): loaded offline", offl.at(-1));
     // (the offline worker's own answer, under her picture's address — no
     // error ever reached the page's fallback: round N7)
     check(offl[0].src.startsWith("/brand/car.png") && offl[2].src.startsWith("/brand/hand.png"), "answered by the offline worker", offl);

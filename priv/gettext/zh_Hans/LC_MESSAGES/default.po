@@ -119,6 +119,10 @@ msgid "Already added"
 msgstr "已添加"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Already approved."
+msgstr "已批准。"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Already banned — their ban stays as it is."
 msgstr "已被封禁 — 封禁保持不变。"
 
@@ -1130,6 +1134,10 @@ msgstr "未批准"
 #: priv/static/app.js
 msgid "Not approved to drive"
 msgstr "未批准开车"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Not approved — they were rejected meanwhile."
+msgstr "未批准——在此期间已被拒绝。"
 
 #: priv/static/app.js
 msgid "Not available"

@@ -42,6 +42,9 @@ defmodule Hoodride.Accounts.User do
     # (an approval's Undo puts a turn-down before it back — Hoodride.Approvals)
     field :undo_rejected_at, :integer
     field :undo_reject_reason, :string
+    # (cleanup batch) approval decisions counted — an Approve's stale-page
+    # check (Rails' lock_version)
+    field :decision_version, :integer, default: 0
 
     timestamps()
   end

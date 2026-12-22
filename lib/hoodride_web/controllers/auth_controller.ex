@@ -98,7 +98,9 @@ defmodule HoodrideWeb.AuthController do
             )
             |> json(%{go: "/auth/" <> p})
 
-          # (Cloudflare couldn't answer, twice: refused — said as that, the
+          # (Cloudflare couldn't answer — twice, or once with "too many"
+          # (429), never asked again at once; or its check paused a moment
+          # after it failed, the circuit breaker: refused — said as that, the
           # app's "Couldn't check right now — try again in a moment")
           :unavailable ->
             conn |> put_status(503) |> json(%{error: "check_unavailable"})

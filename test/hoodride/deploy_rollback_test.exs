@@ -915,6 +915,13 @@ defmodule Hoodride.DeployRollbackTest do
       assert cases["bad_mode"] =~ ~r/^exit 2 \|.*usage.*\| $/, out
       # (review round N2) the unit dated later than now: said, not a stop
       assert cases["check_future"] =~ ~r/^exit 0 \|.*dated later than now.*\| $/, out
+      # (cleanup batch) setup.sh's rerun: said, never restarted (every run
+      # would be); changed this run: restarted
+      assert cases["future"] =~
+               ~r/^exit 0 \|.*dated later than now.*check the server's clock.*\| $/,
+             out
+
+      assert cases["changed_future"] =~ ~r/^exit 0 \|.*its settings changed.*\| restarted,$/, out
     end
 
     # (next batch) deploy.sh's check of the settings systemd RUNS
@@ -962,6 +969,92 @@ defmodule Hoodride.DeployRollbackTest do
              inspect(cases)
 
       assert cases["released"] =~ ~r/^exit 0 \| went-on$/, inspect(cases)
+    end
+
+    # (cleanup batch — BashFAQ/028) deploy.sh run any way: ./deploy.sh from
+    # inside deploy/, deploy/deploy.sh from the project, its full path —
+    # each lands in the project and finds every helper it calls
+    @tag :wsl
+    if @linux == nil, do: @tag(skip: "no Linux to run it on (install WSL)")
+
+    test "on Linux: deploy.sh finds its helpers however it's started" do
+      cases = linux_cases("path_cases.sh")
+
+      assert cases["lines"] =~ ~r/folder=yes to_project=yes helpers=\S.* dirname0=0$/,
+             inspect(cases)
+
+      assert cases["lines"] =~ "units_check.sh", inspect(cases)
+
+      # (round C1) the folder worked out BEFORE the first cd — the test's
+      # own copy runs the lines in its order; and every helper called
+      # through it, never another spelling of the script's folder
+      d = File.read!("deploy/deploy.sh")
+      {here_at, _} = :binary.match(d, "\nHERE=")
+      {cd_at, _} = Regex.run(~r/\ncd /, d, return: :index) |> hd()
+      assert here_at < cd_at
+
+      # (round C2: any spelling — a call is any line, not a comment, an echo
+      # or a sudo, naming a helper .sh; at least the three it has)
+      # (round C3: only comments, echoes, sudo and the `. env.sh` source line
+      # left out — an `if`/`!`/`bash` before a call is looked past, never
+      # skipping it)
+      calls =
+        for line <- String.split(d, "\n"),
+            t = String.trim_leading(line),
+            t = Regex.replace(~r/^(if |! |bash |then |&& )+/, t, ""),
+            t =~ ~r/\/[a-z_]+\.sh"?(\s|;|$)/,
+            not String.starts_with?(t, ["#", "echo", "sudo", ". "]),
+            not (t =~ ~r/^cmp /),
+            do: t
+
+      assert length(calls) >= 3, inspect(calls)
+      for t <- calls, do: assert(t =~ ~r/^"\$HERE\//, t)
+
+      # (round D6: the guard read out of deploy.sh, and bash running it)
+      assert cases["dash"] == "exit 0 | guard=yes bash=yes", inspect(cases)
+
+      for name <- ["inside", "project", "full", "cdpath"] do
+        assert cases[name] == "exit 0 | at proj", "#{name}: #{inspect(cases)}"
+      end
+    end
+
+    # (cleanup batch — BashFAQ/028, bug-bash on CDPATH) every deploy script
+    # finds its own folder one way: absolute, CDPATH cleared, cd's own output
+    # dropped — never a relative "$(dirname "$0")/x.sh", which a cd before
+    # it, or CDPATH, sends elsewhere
+    test "every deploy script finds its own folder the one safe way" do
+      safe = ~s|HERE="$(CDPATH='' cd -- "$(dirname -- "${BASH_SOURCE[0]}")" >/dev/null && pwd)"|
+
+      # (a script's own place: $0 or BASH_SOURCE — never a data folder's)
+      own = ~r/\$0\b|\$\{0[%#]|BASH_SOURCE/
+
+      looked =
+        for f <- Path.wildcard("deploy/*.sh"),
+            line <- String.split(File.read!(f), "\n"),
+            line =~ own,
+            line =~ ~r/dirname|\bcd\b|\$\{0[%#]/,
+            not (String.trim_leading(line) =~ ~r/^#/),
+            do: {f, String.trim(line)}
+
+      assert length(looked) >= 7, inspect(looked)
+      for {f, line} <- looked, do: assert(line == safe, "#{f}: #{line}")
+
+      # (round D1 — run with sh, dash has no BASH_SOURCE: each such script
+      # hands itself to bash first, before its HERE line)
+      guard = ~s|[ -n "${BASH_VERSION:-}" ] \|\| exec bash "$0" "$@"|
+
+      # (round D2: the FIRST line that runs — before `set -o pipefail`, which
+      # an old dash refuses)
+      for f <- looked |> Enum.map(&elem(&1, 0)) |> Enum.uniq() do
+        first =
+          f
+          |> File.read!()
+          |> String.split("\n")
+          |> Enum.drop(1)
+          |> Enum.find(&(String.trim(&1) != "" and not String.starts_with?(String.trim(&1), "#")))
+
+        assert first == guard, "#{f}: #{first}"
+      end
     end
 
     # a test/deploy/*.sh case runner, run on Linux: %{case name => the rest}
@@ -1035,7 +1128,7 @@ defmodule Hoodride.DeployRollbackTest do
       # (round B10: the older copies pruned to 2 FIRST — a retry after a
       # failed deploy on a full disk never piles one more copy on)
       assert after_build =~
-               ~r/\A[^\n]*\n\n(#[^\n]*\n)*sudo \/usr\/local\/sbin\/hoodride-db-copy prune 2\n\n(#[^\n]*\n)*"\$\(dirname "\$0"\)\/switch\.sh" "\$NEW"\n/
+               ~r/\A[^\n]*\n\n(#[^\n]*\n)*sudo \/usr\/local\/sbin\/hoodride-db-copy prune 2\n\n(#[^\n]*\n)*"\$HERE\/switch\.sh" "\$NEW"\n/
 
       [_, after_switch] = String.split(after_build, ~s(switch.sh" "$NEW"), parts: 2)
       assert after_switch =~ "cloudflare_check.sh"

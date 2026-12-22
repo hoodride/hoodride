@@ -151,7 +151,8 @@ defmodule HoodrideWeb.AdminInplaceTest do
             Regex.scan(~r/(%\{"error" => [^}]*\} ->)(?:\s*#[^\n]*)*\s*(\w+)\(/, src,
               capture: :all_but_first
             ) do
-        assert call == "failed", "#{f}: #{clause} #{call}("
+        # (round C2: failed_row — a result too, saying what became of its row)
+        assert call in ["failed", "failed_row"], "#{f}: #{clause} #{call}("
       end
     end
   end
@@ -168,7 +169,9 @@ defmodule HoodrideWeb.AdminInplaceTest do
     # round 19)
     # (round B4: `undo` — the greyed row's Undo, held to the approval it made)
     # (round B6: `at` — the approval an Undo belongs to, Fowler's lock stamp)
-    guards = ~w(ride upto dismiss_upto ban_at undo at _csrf_token)
+    # (cleanup batch: `seen` — the decision count Approve's page saw,
+    # decision_version — Fowler's lock stamp, Rails' lock_version)
+    guards = ~w(ride upto dismiss_upto ban_at undo at seen _csrf_token)
     # (next batch: `view` — the list's view to go back to, People's
     # Approved / Rejected: the same on every form of a page, never which
     # form it is — kept out of admin.js's identity on purpose)

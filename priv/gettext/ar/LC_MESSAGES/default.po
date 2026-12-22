@@ -119,6 +119,10 @@ msgid "Already added"
 msgstr "مضافة بالفعل"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Already approved."
+msgstr "تمت الموافقة بالفعل."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Already banned — their ban stays as it is."
 msgstr "معلق بالفعل — يبقى تعليقه كما هو."
 
@@ -1135,6 +1139,10 @@ msgstr "لم تتم الموافقة"
 #: priv/static/app.js
 msgid "Not approved to drive"
 msgstr "لم تتم الموافقة على القيادة"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Not approved — they were rejected meanwhile."
+msgstr "لم تتم الموافقة — تم رفضه في الأثناء."
 
 #: priv/static/app.js
 msgid "Not available"

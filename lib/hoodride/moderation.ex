@@ -595,6 +595,8 @@ defmodule Hoodride.Moderation do
           approved: not is_nil(u.approved_at),
           # (turned down — and why: People's Rejected view, next batch)
           rejected: not is_nil(u.rejected_at),
+          # (the decision count its Approve was seen with: cleanup batch)
+          decision_version: u.decision_version,
           reject_reason: u.reject_reason,
           provider: u.provider,
           provider_id: u.provider_id

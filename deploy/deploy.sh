@@ -1,4 +1,6 @@
 #!/bin/bash
+# (round D1) run with sh (dash: no BASH_SOURCE) — handed to bash first
+[ -n "${BASH_VERSION:-}" ] || exec bash "$0" "$@"
 # Build and switch to a new release (run from the project, as your own user,
 # after `git pull`):
 #
@@ -10,8 +12,14 @@
 # and switches back to the previous one. Keeps the last 3 of each.
 set -euo pipefail
 APP=/opt/hoodride
+# (cleanup batch — BashFAQ/028) its own folder, made absolute BEFORE any
+# cd: run as ./deploy.sh from inside deploy/, a relative folder name
+# read after the cd missed its helpers
+# (round C1 — bug-bash: with CDPATH set, cd prints the folder it found,
+# captured here as a second line: cleared, and cd's own output dropped)
+HERE="$(CDPATH='' cd -- "$(dirname -- "${BASH_SOURCE[0]}")" >/dev/null && pwd)"
 . "$HOME/beam/env.sh"   # Erlang + Elixir (deploy/install_beam.sh)
-cd "$(dirname "$0")/.."
+cd "$HERE/.."
 
 # (the deploy lock) one deploy at a time (next batch — flock(1)'s own
 # pattern: a second one started meanwhile, from another window, stops here
@@ -52,7 +60,7 @@ fi
 # the services' settings systemd RUNS must be this version's — the app's
 # unit installed, both units read by systemd, the running tunnel started
 # after its settings changed (next batch: units_check.sh)
-"$(dirname "$0")/units_check.sh"
+"$HERE/units_check.sh"
 
 # the root-owned helpers (sudo_rules.sh) must be THIS version's — an old
 # database copy step with a new deploy could copy the wrong files. Stopped
@@ -87,9 +95,9 @@ sudo /usr/local/sbin/hoodride-db-copy prune 2
 # stop, copy the database, its database changes (the release phase), switch,
 # start, check — or put the database AND
 # the code back as they were (switch.sh). Not live: stop here.
-"$(dirname "$0")/switch.sh" "$NEW"
+"$HERE/switch.sh" "$NEW"
 # anything Cloudflare adds to the pages that the CSP doesn't know (warns only)
-"$(dirname "$0")/cloudflare_check.sh"
+"$HERE/cloudflare_check.sh"
 # the automatic 10:00 UTC restart (apt-auto-reboot.conf), visible here
 echo "server: up since $(uptime -s)$([ -f /var/run/reboot-required ] && echo ' · a security fix needs a restart: at 10:00 UTC')"
 

@@ -102,7 +102,10 @@ defmodule HoodrideWeb.BrandTest do
     index = served("/")
     assert index =~ "<h1>Hood Ride</h1>"
     assert index =~ "<title>Hood Ride</title>"
-    assert index =~ ~r{<img class="brand-car" src="car\.png\?vsn=[0-9a-f]+" alt="" />}
+    # (round D1: its own size too — its box kept before it loads)
+    assert index =~
+             ~r{<img class="brand-car" src="car\.png\?vsn=[0-9a-f]+" width="384" height="213" alt="" />}
+
     # (round 57) the Terms screen's picture: the same as the sign-in's
     [_, sign_in] = Regex.run(~r{<img class="brand-car" src="([^"]+)"}, index)
     [_, terms] = Regex.run(~r{<img class="terms-car" src="([^"]+)"}, index)

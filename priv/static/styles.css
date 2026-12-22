@@ -38,6 +38,9 @@
 }
 
 html, body { height: 100%; }
+/* (cleanup batch — Apple's "Adjusting the Text Size", WebKit 178383) an
+   iPhone turned sideways enlarges text unless told 100%: still zoomable */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 /* a drag down never reloads the page — the drawer out, one did (owner,
    2026-12-10). On BOTH: Chrome 140+ reads it from the root (html: the
    spec, other browsers), older Chrome from body — Google's advice for the

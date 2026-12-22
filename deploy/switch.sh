@@ -1,4 +1,6 @@
 #!/bin/bash
+# (round D1) run with sh (dash: no BASH_SOURCE) — handed to bash first
+[ -n "${BASH_VERSION:-}" ] || exec bash "$0" "$@"
 # Switch the live app to a built release — or, if it fails, put everything
 # back as it was: the database AND the code (owner, 2026-11-11). Run by
 # deploy.sh as your own user (it uses sudo for each step):
@@ -36,7 +38,8 @@ set -euo pipefail
 
 NEW="${1:?usage: switch.sh RELEASE_DIR}"
 APP="${HOODRIDE_APP:-/opt/hoodride}"
-HERE="$(cd "$(dirname "$0")" && pwd)"
+# (cleanup batch — BashFAQ/028, bug-bash: absolute, CDPATH cleared)
+HERE="$(CDPATH='' cd -- "$(dirname -- "${BASH_SOURCE[0]}")" >/dev/null && pwd)"
 SYSTEMCTL=(sudo /usr/bin/systemctl)
 # (root-owned copies the server's sudo rules name exactly — sudo_rules.sh;
 # never a file in your own folder: editable, it would run anything as root)

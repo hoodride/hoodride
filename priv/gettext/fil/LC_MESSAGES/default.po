@@ -119,6 +119,10 @@ msgid "Already added"
 msgstr "Naidagdag na"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Already approved."
+msgstr "Naaprubahan na."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Already banned — their ban stays as it is."
 msgstr "Naka-ban na — mananatili ang ban gaya ng dati."
 
@@ -1131,6 +1135,10 @@ msgstr "Hindi naaprubahan"
 #: priv/static/app.js
 msgid "Not approved to drive"
 msgstr "Hindi naaprubahang magmaneho"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Not approved — they were rejected meanwhile."
+msgstr "Hindi naaprubahan — tinanggihan na sila sa pagitan nito."
 
 #: priv/static/app.js
 msgid "Not available"

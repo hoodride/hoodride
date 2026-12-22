@@ -119,6 +119,10 @@ msgid "Already added"
 msgstr "Già aggiunto"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Already approved."
+msgstr "Già approvato."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Already banned — their ban stays as it is."
 msgstr "Già sospeso — la sospensione resta com'è."
 
@@ -1132,6 +1136,10 @@ msgstr "Non approvato"
 #: priv/static/app.js
 msgid "Not approved to drive"
 msgstr "Non approvato per guidare"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Not approved — they were rejected meanwhile."
+msgstr "Non approvato — nel frattempo è stato rifiutato."
 
 #: priv/static/app.js
 msgid "Not available"

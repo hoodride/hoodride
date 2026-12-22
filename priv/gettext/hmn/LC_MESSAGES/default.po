@@ -119,6 +119,10 @@ msgid "Already added"
 msgstr "Twb ntxiv lawm"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Already approved."
+msgstr "Twb pom zoo lawm."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Already banned — their ban stays as it is."
 msgstr "Twb raug txwv lawm — kev txwv tseem zoo li qub."
 
@@ -1130,6 +1134,10 @@ msgstr "Tsis tau pom zoo"
 #: priv/static/app.js
 msgid "Not approved to drive"
 msgstr "Tsis tau pom zoo kom tsav tsheb"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Not approved — they were rejected meanwhile."
+msgstr "Tsis tau pom zoo — lub sijhawm ntawd lawv twb raug tsis pom zoo lawm."
 
 #: priv/static/app.js
 msgid "Not available"

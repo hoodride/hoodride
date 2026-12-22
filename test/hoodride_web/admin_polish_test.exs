@@ -45,6 +45,19 @@ defmodule HoodrideWeb.AdminPolishTest do
     init_test_session(build_conn(), session)
   end
 
+  # (cleanup batch — Apple's "Adjusting the Text Size", WebKit 178383:
+  # iPhone Safari enlarges text on turning sideways unless told 100% — still
+  # zoomable) the panel and the app both lock it at 100%
+  test "text kept at its own size on a phone turned sideways (text-size-adjust 100%)" do
+    for f <- ["priv/static/admin.css", "priv/static/styles.css"] do
+      css = File.read!(f)
+
+      assert css =~
+               ~r/html\s*\{[^}]*-webkit-text-size-adjust:\s*100%;[^}]*text-size-adjust:\s*100%;/,
+             f
+    end
+  end
+
   test "the Today card says its day is UTC's and how often it refreshes", %{ann: ann} do
     body = ann |> admin_conn() |> get("/admin") |> html_response(200)
     assert body =~ "<h2>Today (\u2068UTC\u2069)</h2>"

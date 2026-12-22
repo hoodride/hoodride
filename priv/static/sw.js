@@ -4,15 +4,12 @@ const CACHE = "hoodride-dev";
 // phoenix and maplibre are load-bearing, not optional (found by the
 // offline-cache audit; maplibre is vendored so this list is complete).
 // Served as "app.js?vsn=<fingerprint>" — the page's exact addresses
-// (HoodrideWeb.StaticVersions): offline, only an exact match is found.
+// (HoodrideWeb.StaticVersions): offline, only an exact match is found — or,
+// for one of the list's own files asked for by its name alone, its saved
+// copy (SAVED_PATHS below).
 // (not "./": the home page can be a redirect to the visitor's language,
 // /ja — a saved redirect can't be shown offline. The home page the person
 // opens is saved as it's used, below; index.html is the English fallback)
-// the app's own car and hand — the admin's pictures' stand-ins offline. (A
-// pattern, never quoted names: the server stamps every quoted file name in
-// this file with its version — "/car.png" became "/car.png?vsn=…" and
-// matched nothing: review round N5)
-const OWN_PICTURES = /^\/(car\.png|hand\.svg|car-avatar\.png|hand-avatar\.svg)$/;
 const ASSETS = [
   "index.html",
   "styles.css",
@@ -86,6 +83,17 @@ const ASSETS = [
   "icon-plain-180.png",
   "icon-plain-192.png",
 ];
+// The saved list's own files by their names alone (cleanup batch — round N5
+// for the car and hand): one asked for by name, NO version of its own — an
+// icon the app draws, the admin's car or hand failed — is found offline
+// under its versioned address (the Cache API's ignoreSearch — the first
+// saved copy: icons only are asked for by name). One asked for
+// under a version is never given another version's file (round C3: a newer
+// page on a slow signal, an older worker's copy, would run old code in a
+// new page — a missing file is caught and said, HoodLoadCheck). (Read from
+// the list itself, which the server stamps with the versions — never a
+// second list of names that could miss one)
+const SAVED_PATHS = new Set(ASSETS.map((a) => new URL(a, self.location.origin).pathname));
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS).then(() => keepFallback(c)).then(() => keepHome(c))));
@@ -227,12 +235,13 @@ self.addEventListener("fetch", (e) => {
   const home = path === "/" || /^\/[A-Za-z]{2,3}(-[A-Za-z0-9]+)?$/.test(path);
   const saved = () =>
     caches.match(e.request).then((hit) => {
-      // (the app's own car and hand, asked for by name — the admin's own
-      // failed offline, app.js ownPicture: its saved copy is under its
-      // versioned address — found by the Cache API's ignoreSearch. Each
-      // deploy's cache holds only its own build: never an older picture.
-      // Review round N5)
-      if (!hit && OWN_PICTURES.test(path)) return caches.match(e.request, { ignoreSearch: true });
+      // (any file of the saved list asked for by name — an icon the app
+      // draws, the admin's car or hand failed offline (app.js ownPicture):
+      // its saved copy is under its versioned address — found by the Cache
+      // API's ignoreSearch. Each deploy's cache holds its own build (a page
+      // still open from before may add its older copies — only icons are
+      // asked for by name: harmless). Review round N5; cleanup batch)
+      if (!hit && !url.search && SAVED_PATHS.has(path)) return caches.match(e.request, { ignoreSearch: true });
       if (hit || e.request.mode !== "navigate") return hit;
       return caches.match(new Request(url.origin + "/")).then((h) => h || caches.match(new Request(url.origin + "/index.html")));
     });

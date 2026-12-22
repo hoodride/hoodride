@@ -3096,9 +3096,35 @@ standard (the owner's rule: no wheels reinvented):
   stopped where approvals are on, recorded; admins are never stopped.
   Approve changes nothing for someone already approved; an Undo or take
   back that finds nothing to undo says "Nothing was taken back." (a fact,
-  not a reason). Not yet: someone turned down, approved, then undone comes
-  back waiting, not turned down (next batch — restoring the earlier
-  state). Lift/Keep of one appeal share `name="appeal-<id>"` (one open at a
+  not a reason). The turn-down kept for an Undo comes back with it (next
+  batch) — since the cleanup batch only for a page drawn before it: today's
+  Approvals Approve is refused for anyone turned down. Approve carries what
+  its page saw (`seen`: the person's `decision_version`, a count every
+  approve, turn-down and take-back adds one to — Fowler's optimistic
+  offline lock, Rails' lock_version, HTTP's If-Match; never a time: two
+  turn-downs in one second told apart): a turn-down the page didn't see
+  (another admin's, meanwhile) refuses it — "Not approved — they were
+  rejected meanwhile." (on Approvals the row kept greyed saying so — only
+  a refusal saying what became of that row keeps it, `data-row-said`,
+  round C2; on People the row stays, shown turned down, its Approve now
+  for that one); the one it saw, or that one taken back meanwhile, lets it
+  through (a conflict only when the same thing changed: round C1); a value
+  no page draws (empty, out of range, a list or a map): nothing changes,
+  never "meanwhile"; none (a page from before it): unchecked; approved
+  meanwhile by another admin: "Already approved." — the state as it is, a
+  calm note, never silence (cleanup batch). After any save, the form that
+  was pressed stays where it was on screen — a note drawn above it moves
+  nothing in view (admin.js; CSS Scroll Anchoring's aim, its anchor the
+  pressed control, as the spec's priority candidates; the browsers' own
+  does nothing at the page's very top, Safari's none before 27): measured
+  once the done note went to its corner, the browser's own adjustment
+  applied first (reading scrollY), so never moved twice; never while the
+  admin scrolls (a scroll in the last 150 ms — a script's scroll ends an
+  iPhone's flick) nor when the answer asks something of them (`data-asks`,
+  "Continue with Google" must be seen) (rounds D1–D2). Not yet: "in view"
+  under a pinch-zoom on iPhone (innerHeight there follows the zoomed view;
+  unproven in Chromium, whose emulated pinch leaves it — next batch, on a
+  real iPhone). Lift/Keep of one appeal share `name="appeal-<id>"` (one open at a
   time); one rule for every confirm fold's opener (round B6 — the
   leading-edge guard against double clicks): the first click acts at once,
   another within the settle time of the last open or shut is cancelled,
@@ -3684,12 +3710,25 @@ adminlook (Today and Activity: page tests).
   pictures checked when app.js starts (one that failed before it ran:
   complete, no size); where a photo would be, the app's own round car or
   hand. Offline the stand-ins come from the offline copy under their
-  versioned addresses (sw.js OWN_PICTURES — the Cache API's ignoreSearch,
-  each deploy's cache holding only its own build; a pattern, never quoted
-  names, which the server stamps with versions: review round N5). A failure
+  versioned addresses (sw.js SAVED_PATHS — the Cache API's ignoreSearch for
+  any file of the saved list asked for by name alone, icons the app draws
+  too — one asked for under a version of its own never given another
+  version's file, round C3 — each deploy's cache holding only its own
+  build; read from the list
+  itself, whose names the server stamps with versions: review round N5,
+  cleanup batch). A failure
   remembered a minute: a car or ✋ drawn meanwhile is the app's own at once
   (negative caching). The kept turn-down for an Undo: only where one is
   offered (the Approvals list) — GDPR's data minimisation. The server takes a PNG only with IHDR's length 13.
+  The car's tags carry its own width and height (web.dev: its box kept
+  before it loads, the words beside it never move) — the app's car
+  384 × 213 in index.html, the admin's read from its PNG at each page
+  (BrandFiles.app_icon_size) and in the meta for the cars app.js draws; a
+  failed one falls back with the app car's own size. The logo's tags too:
+  the app's car, or the admin's square logo 192 × 192 — from one read of
+  its setting (round D1–D2).
+  Both stylesheets keep text at its own size on a phone turned sideways
+  (text-size-adjust 100% — Apple, WebKit 178383; zoom still works).
 - **Look previews**: the logo and link picture in use beside their pickers
   (Shopify, WordPress Site Icon), and "Roughly how a shared link looks" —
   one generic card (the picture shared — 1.91:1, or square when it's the
@@ -4637,7 +4676,40 @@ here say the rest.
   Cloudflare unreachable: asked once more (`turnstile_retry_ms`, the same
   idempotency key), then REFUSED — "Couldn't check right now — try again in
   a moment" — and logged (owner, 2026-12-20: it used to let the sign-in
-  through; Cloudflare's docs retry, and every example rejects). Both asks
+  through; Cloudflare's docs retry, and every example rejects). Cloudflare
+  saying "too many" (HTTP 429): refused at once the same way, never asked
+  again right away (every guide on 429s), never counted (cleanup batch).
+  And a circuit breaker (Azure's pattern; SignInFailures `check_*`):
+  Cloudflare down or saying "too many", every sign-in after it is refused
+  at once, Cloudflare not asked — paused for its Retry-After (seconds, at
+  most 10 min), else backoff that doubles (1 s … 32 s, jitter), said once;
+  the pause over, ONE sign-in's check is the trial (the others meanwhile
+  refused at once): answered — closed; not — paused again (its Retry-After,
+  else a longer step). An
+  outage costs the sign-ins already under way their wait; every later one
+  is refused at once. A step of backoff only for the first failure or a
+  failed trial; a pause only ever made longer (Retry-After kept); a 503's
+  Retry-After honored too; said once as it opens, once as it closes with
+  how long it was out — log every transition (rounds D1–D2), each a
+  constant line with its facts in `[how: …]` so deploy/errors.sh groups
+  them (round D3 — Microsoft CA2254, Serilog's templates). Each check
+  notes the breaker's generation as it starts; every opening and closing
+  begins a new one, and an answer from an older one counts for nothing — a
+  sign-in already waiting when it closed can't re-open it (round D3 —
+  sony/gobreaker). The one trial owns the trial by when it began (gobreaker
+  runs it under a lock): taken over as stale, its late FAILURE counts for
+  nothing (any real answer still closes it — Cloudflare answered), and an
+  answer dropped for its generation gives the trial back (round D4). The
+  whole state is ONE record — generation, opened at, level, paused until,
+  trial since — every change a compare-and-swap of the whole (round D5 —
+  Resilience4j's AtomicReference, a Clojure atom: rounds D1–D5 each found
+  a race between separate rows; fifty failures at once open it once — a
+  test makes the race happen inside a swap, every time). A check's gate and
+  its generation come from that one read (round D6 — gobreaker's one
+  lock); an older sign-in's answer — or a lost trial's — counts for
+  nothing, but its Retry-After, while open, still makes the pause longer
+  (RFC 9110 — never a step; rounds D6–D7). Its own keys: Google's
+  pause never stops Cloudflare's checks. Both asks
   and the pause within ONE deadline set at the start (`turnstile_total_ms`,
   10 s — each ask gets the smaller of `turnstile_verify_ms` and what's
   left, connecting and answering together; a retry that can't fit isn't
@@ -4708,7 +4780,17 @@ here say the rest.
   could never pass would stop every deploy). Each stop says to run
   setup.sh, which always restarts the tunnel when that run changed its
   unit (`--changed`). Its settings file dated later than now (the clock set
-  back): said, never a stop — GNU make's "clock skew detected" (round N2). Every branch run on Linux (DeployRollbackTest).
+  back): said, never a stop — GNU make's "clock skew detected" (round N2);
+  setup.sh's rerun likewise says it and doesn't restart (every rerun would:
+  the fix is the clock — cleanup batch).
+- deploy.sh works out its own folder before any `cd` (cleanup batch —
+  BashFAQ/028, CDPATH cleared): run as `./deploy.sh` from inside `deploy/`,
+  as `deploy/deploy.sh`, or by its full path, it finds its helpers
+  (test/deploy/path_cases.sh, run on Linux). Every deploy script finds its
+  folder the same way (absolute, CDPATH cleared, cd's output dropped —
+  DeployRollbackTest checks each), and each, run with `sh` (dash: no
+  BASH_SOURCE), hands itself to bash as its first line (`exec bash "$0"`,
+  the Autoconf manual's BASH_VERSION test — round D1). Every branch run on Linux (DeployRollbackTest).
 
 ### The app
 - The map is made BEFORE the connection (it was blank for as long as the

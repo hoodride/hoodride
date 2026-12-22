@@ -119,6 +119,10 @@ msgid "Already added"
 msgstr "이미 추가했어요"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Already approved."
+msgstr "이미 승인했어요."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Already banned — their ban stays as it is."
 msgstr "이미 정지되었어요 — 정지는 그대로 유지돼요."
 
@@ -1130,6 +1134,10 @@ msgstr "승인 안 됨"
 #: priv/static/app.js
 msgid "Not approved to drive"
 msgstr "운전 승인 안 됨"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Not approved — they were rejected meanwhile."
+msgstr "승인 안 됨 — 그사이에 거절되었어요."
 
 #: priv/static/app.js
 msgid "Not available"

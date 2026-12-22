@@ -1342,7 +1342,7 @@ hoodAdmin.part(function () {
   // wiped it). A form is known by where it goes and what it's about (its
   // hidden fields); the form that was sent: the server's page shows it
   // (who or what it's about — identity(), below — never the stale-page
-  // guards beside them: `ride`, `upto`, `dismiss_upto`, `ban_at`, `at` change while the page is
+  // guards beside them: `ride`, `upto`, `dismiss_upto`, `ban_at`, `undo`, `at`, `seen` change while the page is
   // open, and a Ban reason half typed went when the person's ride began:
   // round 7. AdminInplaceTest keeps every hidden field one or the other)
   function formKey(f) {
@@ -1546,6 +1546,17 @@ hoodAdmin.part(function () {
     });
     if (empty && list.children.length) empty.parentNode.insertBefore(list, empty);
   }
+  // (round D1) when the admin last scrolled — a save landing mid-scroll
+  // holds nothing still (put, below)
+  var SCROLLING_MS = 150;
+  var lastScrollAt = -1e9;
+  window.addEventListener(
+    "scroll",
+    function () {
+      lastScrollAt = performance.now();
+    },
+    { passive: true }
+  );
   // the server's page put in place of this one — a panel page in the same
   // language only (else false: the browser goes there itself)
   function put(html, address, saving, sent) {
@@ -1561,13 +1572,33 @@ hoodAdmin.part(function () {
       if (a && b && a.getAttribute("href") !== b.getAttribute("href")) a.setAttribute("href", b.getAttribute("href"));
     });
     var fresh = document.importNode(next, true);
+    // (cleanup batch — CSS Scroll Anchoring: what's in view kept still when
+    // something above it changes; the browsers' own does nothing at the
+    // page's very top) where the sent form's row sat on screen, before
+    // (round D1: the pressed form's own place — in a tall row, an open
+    // fold, its top can be off screen while the button is under the thumb;
+    // held by its offset from its row's top)
+    var anchorRow = saving && sent && sent.closest ? sent.closest("ul.admin-people > li") : null;
+    var anchorKey = anchorRow ? rowKey(anchorRow) : "";
+    var sentBox = anchorRow ? sent.getBoundingClientRect() : null;
+    var anchorTop = sentBox ? sentBox.top : 0;
+    var anchorOffset = anchorRow ? sentBox.top - anchorRow.getBoundingClientRect().top : 0;
+    var anchorSeen = !!sentBox && sentBox.bottom > 0 && sentBox.top < window.innerHeight;
     var refused = !!fresh.querySelector("[data-result]");
     var refocus = keepWork(now, fresh, sent, refused);
     keepOpen(now, fresh);
     // (a save's own: what it said, its row kept in place — a Refresh, the
     // list as it is)
     var done = fresh.querySelector(".admin-ok");
-    if (saving) keepRows(now, fresh, sent, !refused && done ? done.textContent : "");
+    // (round C1 — web.dev: hold the space when a server's answer changes the
+    // page) a refused save whose row left the list kept greyed too — only a
+    // refusal saying what became of THAT row (data-row-said: Approve
+    // refused, turned down meanwhile); any other ("Couldn't save right
+    // now", a reason too long) is no fact about it: round C2
+    var rowSaid = fresh.querySelector("[data-result][data-row-said]");
+    // (round D4: never `said` — the helper of that name, hoisted over)
+    var rowWords = refused ? (rowSaid ? rowSaid.textContent : "") : done ? done.textContent : "";
+    if (saving) keepRows(now, fresh, sent, rowWords);
     // (in place — morphed, idiomorph: the page's elements updated, never
     // replaced: the box being typed in kept, an input method's composition
     // carried on — owner, 2026-12-19, round B2: a save landing mid-syllable
@@ -1594,6 +1625,29 @@ hoodAdmin.part(function () {
     // now under the pointer, never acts — review round 5)
     landedAt = performance.now();
     announce(saving);
+    // (that row — live, or kept greyed — back where it was on screen, if
+    // it was in view: a note drawn above it moves nothing under the thumb.
+    // Measured once announce() has taken a done note to its corner — round
+    // D: measured before, a note about to go moved every row. Never when
+    // the answer asks something of the admin — `data-asks`, "Continue with
+    // Google": that must be seen, NN/g's errors easy to find)
+    // (round D1) never while the admin is scrolling — a scroll in the last
+    // moments: nothing sits still under the thumb then, and on an iPhone a
+    // script's scroll during a flick was ignored, jittering (WebKit 187449,
+    // fixed 2026-03; WebKit 310358 still open). The scroll position
+    // read first: the browser's own pending adjustment made before
+    // measuring (CSS Scroll Anchoring; Chromium applies it on that read)
+    // (Firefox likewise. Safari, which anchors since 27: its timing on that
+    // read unverified — round D10; a real iPhone check is the owner's)
+    void window.scrollY;
+    var scrolling = performance.now() - lastScrollAt < SCROLLING_MS;
+    if (anchorKey && anchorSeen && !scrolling && !document.querySelector("main.admin-menu [data-asks]")) {
+      var again = [].filter.call(document.querySelectorAll("ul.admin-people > li"), function (li) {
+        return (li.getAttribute("data-row") || rowKey(li)) === anchorKey;
+      })[0];
+      var moved = again ? again.getBoundingClientRect().top + anchorOffset - anchorTop : 0;
+      if (Math.abs(moved) >= 1) window.scrollBy(0, moved);
+    }
     // (for the browser journeys: one more page put in place)
     var root = document.documentElement;
     root.setAttribute("data-swaps", String((Number(root.getAttribute("data-swaps")) || 0) + 1));

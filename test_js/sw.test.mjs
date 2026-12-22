@@ -150,19 +150,29 @@ test("no signal at all: the saved copy (as before)", async () => {
   assert.equal((await w.get("/")).body, "saved app");
 });
 
-// (review round N5) offline, the app's own car or hand asked for by name —
-// the admin's own failed (app.js ownPicture): its saved copy, under its
-// versioned address. Only those: any other file stays an exact match
-test("no signal: the app's own car and hand by name — their versioned saved copies; nothing else so", async () => {
+// (review round N5; cleanup batch) offline, any of the app's own saved files
+// asked for by name — the admin's car or hand failed (app.js ownPicture),
+// an icon the app draws (pin, flag, phone…): its saved copy, under its
+// versioned address (the Cache API's ignoreSearch). Only the saved list's
+// own files: anything else stays an exact match
+test("no signal: the app's own files by name — their versioned saved copies; nothing else so", async () => {
   const w = worker({
     network: () => {
       throw new TypeError("Failed to fetch");
     },
-    saved: { "/car.png?vsn=abc": "CAR", "/hand-avatar.svg?vsn=def": "HAND", "/pin.svg?vsn=x": "PIN" },
+    saved: { "/car.png?vsn=abc": "CAR", "/hand-avatar.svg?vsn=def": "HAND", "/pin.svg?vsn=x": "PIN", "/phone.svg?vsn=y": "PHONE", "/other.svg?vsn=z": "OTHER" },
   });
   assert.equal((await w.get("/car.png")).body, "CAR");
   assert.equal((await w.get("/hand-avatar.svg")).body, "HAND");
-  assert.equal((await w.get("/pin.svg")).type, "error");
+  assert.equal((await w.get("/pin.svg")).body, "PIN");
+  assert.equal((await w.get("/phone.svg")).body, "PHONE");
+  // (not in the saved list: never matched by name)
+  assert.equal((await w.get("/other.svg")).type, "error");
+  // (round C3 — one asked for under a version of its own is never given
+  // another build's file: a newer page on a slow signal, an older worker's
+  // copy, would run old code in a new page)
+  assert.equal((await w.get("/pin.svg?vsn=other")).type, "error");
+  assert.equal((await w.get("/car.png?vsn=other")).type, "error");
 });
 
 // (owner, 2026-11-19: one phone's sendfilter.js never arrived) "nothing" is

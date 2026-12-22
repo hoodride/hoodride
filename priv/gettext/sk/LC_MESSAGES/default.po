@@ -119,6 +119,10 @@ msgid "Already added"
 msgstr "Už je pridané"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Already approved."
+msgstr "Už schválené."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Already banned — their ban stays as it is."
 msgstr "Už je pozastavený — pozastavenie zostáva, ako je."
 
@@ -1132,6 +1136,10 @@ msgstr "Neschválené"
 #: priv/static/app.js
 msgid "Not approved to drive"
 msgstr "Neschválené na šoférovanie"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Not approved — they were rejected meanwhile."
+msgstr "Neschválené — medzitým zamietnuté."
 
 #: priv/static/app.js
 msgid "Not available"

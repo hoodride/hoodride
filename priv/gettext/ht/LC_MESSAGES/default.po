@@ -119,6 +119,10 @@ msgid "Already added"
 msgstr "Li deja ajoute"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Already approved."
+msgstr "Li deja apwouve."
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Already banned — their ban stays as it is."
 msgstr "Deja entèdi — entèdiksyon an rete jan l ye a."
 
@@ -1130,6 +1134,10 @@ msgstr "Pa apwouve"
 #: priv/static/app.js
 msgid "Not approved to drive"
 msgstr "Pa apwouve pou kondui"
+
+#: lib/hoodride_web/controllers/admin_people_controller.ex
+msgid "Not approved — they were rejected meanwhile."
+msgstr "Pa apwouve — yo te refize l pandan tan sa a."
 
 #: priv/static/app.js
 msgid "Not available"

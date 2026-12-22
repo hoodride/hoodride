@@ -1,4 +1,6 @@
 #!/bin/bash
+# (round D1) run with sh (dash: no BASH_SOURCE) — handed to bash first
+[ -n "${BASH_VERSION:-}" ] || exec bash "$0" "$@"
 # One-time server setup (Ubuntu 24.04), run with sudo from the project:
 #
 #   sudo deploy/setup.sh            # users, folders, settings, services
@@ -13,7 +15,8 @@
 set -euo pipefail
 [ "$(id -u)" = 0 ] || { echo "run with sudo"; exit 1; }
 ADMIN="${SUDO_USER:?run with sudo from your own account}"
-HERE="$(cd "$(dirname "$0")" && pwd)"
+# (cleanup batch — BashFAQ/028, bug-bash: absolute, CDPATH cleared)
+HERE="$(CDPATH='' cd -- "$(dirname -- "${BASH_SOURCE[0]}")" >/dev/null && pwd)"
 
 echo "== users: hoodride (the app), cloudflared (the tunnel, in group hoodride)"
 id hoodride >/dev/null 2>&1 || useradd --system --home-dir /var/lib/hoodride --shell /usr/sbin/nologin hoodride
@@ -99,7 +102,8 @@ systemctl daemon-reload
 # (rounds B9–B13) a running tunnel takes its unit's new settings only when
 # restarted: restarted when its running copy is older than its settings —
 # and always when this run changed them (next batch: a start in the same
-# second, or a clock set back, never skips it) (deploy/tunnel_restart.sh —
+# second, or a clock set back, never skips it); a rerun with its settings
+# dated later than now: said, not restarted (cleanup batch) (deploy/tunnel_restart.sh —
 # every branch run by the tests)
 bash "$HERE/tunnel_restart.sh" ${tunnel_changed:+--changed}
 systemctl enable hoodride >/dev/null 2>&1

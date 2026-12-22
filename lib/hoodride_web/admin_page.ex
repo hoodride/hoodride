@@ -227,6 +227,16 @@ defmodule HoodrideWeb.AdminPage do
   """
   def failed(text), do: ~s(<p class="admin-note" role="alert" data-result>#{e(text)}</p>)
 
+  @doc """
+  A refusal that says what became of the row it was sent from ("Not
+  approved — they were rejected meanwhile."): admin.js keeps that row,
+  greyed, saying it, when it has left the list (round C2 — every other
+  refusal, "Couldn't save right now", is no fact about that row: the row
+  goes as before, the words said in the page and its corner).
+  """
+  def failed_row(text),
+    do: ~s(<p class="admin-note" role="alert" data-result data-row-said>#{e(text)}</p>)
+
   @doc "A done line (\"Saved.\")."
   def ok(text), do: ~s(<p class="admin-ok" role="status">#{e(text)}</p>)
 

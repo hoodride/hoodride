@@ -240,13 +240,22 @@ defmodule Hoodride.Approvals do
     :ok
   end
 
-  @doc "Approves `user_id` (asked or not; turned down before too) → :ok | :none."
+  @doc """
+  Approves `user_id` (asked or not; turned down before too) → :ok | :none |
+  :rejected | :already (approved already — another admin's, meanwhile). `seen:` the decision count (`decision_version`) the admin's
+  page showed: turned down now by a decision the page didn't see (another
+  admin's, meanwhile) refuses it, `:rejected`, nothing changed (cleanup
+  batch — Fowler's optimistic offline lock, Rails' lock_version, HTTP's
+  If-Match). `:none` (a value no page draws): nothing changes. Not given:
+  unchecked.
+  """
   def approve(user_id, by, opts \\ []) when is_binary(by) do
     now = System.os_time(:second)
     # (review round N5 — GDPR's data minimisation) the turn-down kept only
     # where an Undo is offered (the Approvals list); People's Approve offers
     # none: nothing kept
     keep = Keyword.get(opts, :undo, true)
+    seen = Keyword.fetch(opts, :seen)
 
     {:ok, result} =
       Repo.transaction(fn ->
@@ -267,7 +276,8 @@ defmodule Hoodride.Approvals do
                    rejected_at: nil,
                    reject_reason: nil,
                    applied_at: u.applied_at
-                 ]
+                 ],
+                 inc: [decision_version: 1]
                ]
              )
              # (a turn-down before it, kept for its Undo: next batch, owner OK
@@ -281,13 +291,53 @@ defmodule Hoodride.Approvals do
                    ),
                  else: update(q, [u], set: [undo_rejected_at: nil, undo_reject_reason: nil])
              end)
+             |> then(fn q ->
+               case seen do
+                 # (round C1 — a conflict only when the same thing changed,
+                 # Hibernate/OpenEdge: not turned down now, or the very
+                 # decision the page saw — its count, Rails' lock_version:
+                 # two turn-downs in one second told apart, cleanup batch)
+                 {:ok, v} when is_integer(v) ->
+                   where(q, [u], is_nil(u.rejected_at) or u.decision_version == ^v)
+
+                 # (a 'seen' no turn-down can have: nothing matches)
+                 {:ok, :none} ->
+                   where(q, false)
+
+                 :error ->
+                   q
+               end
+             end)
              |> Repo.update_all([]) do
           {1, _} ->
             Admin.record!(by, "approve", target(user_id))
             :ok
 
           _ ->
-            :none
+            now_row =
+              Repo.one(
+                from(u in User,
+                  where: u.id == ^user_id,
+                  select: {not is_nil(u.approved_at), not is_nil(u.rejected_at)}
+                )
+              )
+
+            cond do
+              # (cleanup batch — another admin approved them first: said as
+              # the state it is, "Already approved.", never silence)
+              match?({true, _}, now_row) ->
+                :already
+
+              # (still not approved, yet not changed: a turn-down now that the
+              # page didn't see — said only when it IS turned down: facts,
+              # not reasons, round C1; a value no page draws — `:none` — saw
+              # nothing: never "meanwhile", round C2)
+              match?({false, true}, now_row) and match?({:ok, v} when v != :none, seen) ->
+                :rejected
+
+              true ->
+                :none
+            end
         end
       end)
 
@@ -342,7 +392,8 @@ defmodule Hoodride.Approvals do
                    undo_rejected_at: nil,
                    undo_reject_reason: nil,
                    applied_at: u.applied_at
-                 ]
+                 ],
+                 inc: [decision_version: 1]
                ]
              )
              # (SQL reads every SET's values from the row before it: the
@@ -435,7 +486,8 @@ defmodule Hoodride.Approvals do
                      # (a new decision: no older turn-down kept for an Undo)
                      undo_rejected_at: nil,
                      undo_reject_reason: nil
-                   ]
+                   ],
+                   inc: [decision_version: 1]
                  ) do
               {1, _} ->
                 Admin.record!(by, "reject", target(user_id), reason)
@@ -507,7 +559,9 @@ defmodule Hoodride.Approvals do
         name: u.name,
         photo: u.photo,
         joined: u.inserted_at,
-        applied_at: u.applied_at
+        applied_at: u.applied_at,
+        # (the decision count its Approve was seen with: cleanup batch)
+        decision_version: u.decision_version
       }
     )
   end
