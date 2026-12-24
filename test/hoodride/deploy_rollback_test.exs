@@ -298,11 +298,13 @@ defmodule Hoodride.DeployRollbackTest do
 
       {at, _} = :binary.match(deploy, check)
       {helpers, _} = :binary.match(deploy, "for pair in db_copy.sh")
-      {fetch, _} = :binary.match(deploy, "mix deps.get")
+      # (wizard part 1) the release, downloaded or built, comes after
+      {fetch, _} = :binary.match(deploy, ~s(NEW="$APP/releases/))
       assert at < helpers and at < fetch
 
       run = fn enabled ->
         fake = """
+        HERE_Q=/home/me/hoodride/deploy
         systemctl() {
           [ "$*" = "is-enabled --quiet hoodride-copies-prune.timer" ] || return 0
           return #{if enabled, do: 0, else: 1}
@@ -314,7 +316,7 @@ defmodule Hoodride.DeployRollbackTest do
 
       assert {out, 1} = run.(false)
       assert out =~ "isn't on"
-      assert out =~ "deploy/setup.sh"
+      assert out =~ "sudo bash /home/me/hoodride/deploy/setup.sh"
       refute out =~ "went-on"
 
       assert {out, 0} = run.(true)
@@ -694,6 +696,8 @@ defmodule Hoodride.DeployRollbackTest do
       assert cases["failed_state"] =~ "exit 0 |", out
       assert cases["newest"] =~ "exit 0 |", out
       assert cases["newest"] =~ "ran 20261219-100000 " <> ran, out
+      # (round E14) a FOLDER.part beside it, newer by name: never taken
+      refute cases["newest"] =~ ".part", out
       assert cases["named"] =~ "ran 20261101-100000 " <> ran, out
 
       for name <- ~w(outside climbing_out sibling link_out) do
@@ -997,14 +1001,16 @@ defmodule Hoodride.DeployRollbackTest do
       # or a sudo, naming a helper .sh; at least the three it has)
       # (round C3: only comments, echoes, sudo and the `. env.sh` source line
       # left out — an `if`/`!`/`bash` before a call is looked past, never
-      # skipping it)
+      # skipping it; a `case` branch's `*)` too — wizard part 1)
       calls =
         for line <- String.split(d, "\n"),
             t = String.trim_leading(line),
-            t = Regex.replace(~r/^(if |! |bash |then |&& )+/, t, ""),
+            t = Regex.replace(~r/^(if |! |bash |then |&& |\*\) |\{ )+/, t, ""),
             t =~ ~r/\/[a-z_]+\.sh"?(\s|;|$)/,
             not String.starts_with?(t, ["#", "echo", "sudo", ". "]),
             not (t =~ ~r/^cmp /),
+            # (round E12) a file only checked for, never run: `[ -r FILE ]`
+            not (t =~ ~r/^\[ -r "[^"]+" \] \|\|$/),
             do: t
 
       assert length(calls) >= 3, inspect(calls)
@@ -1123,7 +1129,8 @@ defmodule Hoodride.DeployRollbackTest do
   describe "deploy.sh" do
     test "switches through switch.sh — stopping there if it isn't live — then checks and prunes" do
       d = File.read!("deploy/deploy.sh")
-      [_, after_build] = String.split(d, ~s(mix hoodride.minify), parts: 2)
+      # (wizard part 1) after the release is downloaded or built
+      [_, after_build] = String.split(d, ~s(mv -T "$NEW.part" "$NEW"\nfi), parts: 2)
 
       # (round B10: the older copies pruned to 2 FIRST — a retry after a
       # failed deploy on a full disk never piles one more copy on)

@@ -1,0 +1,204 @@
+# A release: started only by a version tag (v2026.12.0 — YEAR.MONTH.COUNT,
+# owner 2026-12-22), which only the owner may push (the repository's tag
+# rule). Three steps:
+#
+#   checks   the commit's checks (checks.yml)
+#   build    the app, built on Ubuntu 24.04 (deploy/build_release.sh) and
+#            packed into one file — read-only, no secrets
+#   publish  waits for the owner's Approve (the "release" environment: its
+#            reviewer, version tags only). Only this step can read the
+#            signing key and write to the repository: it signs the file
+#            (minisign; the signature names the version, the file and the
+#            commit), checks the signature against the project's key in
+#            the repository (deploy/release.pub), and publishes the release.
+#
+# Servers accept a release only if it's signed with that key
+# (deploy/fetch_release.sh, with root's copy of the key).
+#
+# Hardening (GitHub's secure-use guide): no permissions unless a job
+# names them, every action pinned to a full commit, no caches, values from
+# GitHub only through environment variables (never pasted into scripts).
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions: {}
+
+# every script: bash with -o pipefail (round E1)
+defaults:
+  run:
+    shell: bash
+
+# one run per tag (round E1: one group for all would cancel a tag's run
+# queued behind another still waiting for the owner's Approve)
+concurrency:
+  group: release-${{ github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  checks:
+    uses: ./.github/workflows/checks.yml
+    permissions:
+      contents: read
+
+  build:
+    needs: checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    # the packed file's SHA-256: publish signs only that file (round E1)
+    outputs:
+      sha256: ${{ steps.pack.outputs.sha256 }}
+      # the commit built (git's own answer, as a server asks it — round E2)
+      commit: ${{ steps.pack.outputs.commit }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: The tag is a version, and mix.exs's
+        run: |
+          v="${GITHUB_REF_NAME#v}"
+          [[ "$GITHUB_REF_NAME" =~ ^v20[0-9]{2}\.(1[0-2]|[1-9])\.(0|[1-9][0-9]*)$ ]] ||
+            { echo "$GITHUB_REF_NAME isn't a version tag (like v2026.12.0)"; exit 1; }
+          grep -qxF "      version: \"$v\"," mix.exs ||
+            { echo "mix.exs's version isn't $v"; exit 1; }
+          echo "VERSION=$v" >> "$GITHUB_ENV"
+
+      - name: Erlang and Elixir (the servers' versions)
+        run: |
+          deploy/install_beam.sh
+          echo "$HOME/beam/otp/bin" >> "$GITHUB_PATH"
+          echo "$HOME/beam/elixir/bin" >> "$GITHUB_PATH"
+
+      - name: Build
+        run: |
+          mix local.hex --force --if-missing
+          deploy/build_release.sh "$RUNNER_TEMP/app" "$RUNNER_TEMP/esbuild"
+
+      # packed the same way every time (reproducible-builds.org, GNU tar's
+      # manual): names sorted, the commit's time, owner 0, modes readable by
+      # all and written only by the owner — never the runner's own umask
+      - name: Pack
+        id: pack
+        run: |
+          mkdir dist
+          f="dist/hoodride-$VERSION.tar.gz"
+          tar --format=posix --sort=name --mtime="@$(git log -1 --format=%ct)" \
+            --owner=0 --group=0 --numeric-owner --mode=u+rwX,go+rX,go-w \
+            --pax-option=exthdr.name=%d/PaxHeaders/%f,delete=atime,delete=ctime \
+            -cf - -C "$RUNNER_TEMP/app" . | gzip -n > "$f"
+          sha="$(sha256sum "$f" | cut -d' ' -f1)"
+          echo "sha256=$sha" >> "$GITHUB_OUTPUT"
+          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          echo "hoodride-$VERSION.tar.gz SHA-256: \`$sha\`" >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dist
+          path: dist/
+          if-no-files-found: error
+          # (round E3) as long as the owner's Approve may take: GitHub fails a
+          # job waiting for approval after 30 days
+          retention-days: 30
+
+  publish:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: release
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: dist
+          path: dist
+
+      - name: minisign
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq minisign
+
+      - name: Sign, and check it against the project's key
+        env:
+          MINISIGN_KEY: ${{ secrets.MINISIGN_KEY }}
+          BUILT_SHA256: ${{ needs.build.outputs.sha256 }}
+          BUILT_COMMIT: ${{ needs.build.outputs.commit }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          v="${GITHUB_REF_NAME#v}"
+          f="hoodride-$v.tar.gz"
+          # only the file the build packed (its SHA-256, handed over by GitHub)
+          echo "$BUILT_SHA256  dist/$f" | sha256sum -c -
+          # (round E3) the tag's commit and the project's key, asked of GitHub
+          # itself — never taken from the build's own files: a build step
+          # gone wrong can't name another commit or bring another key
+          [[ "$BUILT_COMMIT" =~ ^[0-9a-f]{40}$ ]]
+          # (round E4) the cleanup set before the first temp file (help-bash:
+          # all traps first, empty names skipped) — removed however it ends
+          key=""; pub=""
+          trap 'rm -f "$key" "$pub"' EXIT
+          # the TAG's commit — refs/tags/…, never a branch of the same name
+          # (bare and refs/tags/ both turn an annotated tag into its commit;
+          # tags/… is refused: tested live on git/git v2.43.0, 2026-12-23)
+          tagged="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_REF" --jq .sha)"
+          [ "$tagged" = "$BUILT_COMMIT" ] ||
+            { echo "built $BUILT_COMMIT, but $GITHUB_REF_NAME is $tagged"; exit 1; }
+          pub="$(mktemp)"
+          gh api "repos/$GITHUB_REPOSITORY/contents/deploy/release.pub?ref=$BUILT_COMMIT" \
+            -H "Accept: application/vnd.github.raw" > "$pub"
+          key="$(umask 077 && mktemp)"
+          printf '%s\n' "$MINISIGN_KEY" > "$key"
+          # the comment, signed too: the version, the file and the commit built
+          # (a server installs it only with that commit's own scripts)
+          minisign -S -s "$key" -m "dist/$f" -t "hoodride $v $f $BUILT_COMMIT"
+          # (round E10 — grep -q under pipefail can end the pipe early: its
+          # output kept first, then checked)
+          verified="$(minisign -V -p "$pub" -m "dist/$f")"
+          grep -qxF "Trusted comment: hoodride $v $f $BUILT_COMMIT" <<<"$verified"
+          (cd dist && sha256sum "$f" > "$f.sha256")
+
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          v="${GITHUB_REF_NAME#v}"
+          f="hoodride-$v.tar.gz"
+          # (round E4 — GitHub: with immutable releases, make the release a
+          # DRAFT, attach every file, then publish; a published one can never
+          # change, and its tag can't be used again) these three files, by
+          # name — never anything else the build left — checked all there
+          # before it's published.
+          # (round E6 — GitHub REST: "get a release by tag" returns a
+          # PUBLISHED release only; "list releases" shows drafts to push
+          # access; a release is deleted by its id) Already published: nothing
+          # to do. Any other answer than "not found": stop, change nothing.
+          want="$(printf '%s\n' "$f" "$f.minisig" "$f.sha256" | sort)"
+          if said="$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$GITHUB_REF_NAME" --jq '.assets[].name' 2>&1)"; then
+            # (round E7) and it is this release: its three files, no others
+            [ "$(sort <<<"$said")" = "$want" ] ||
+              { echo "$GITHUB_REF_NAME is published, but its files are: ${said:-none}"; exit 1; }
+            echo "$GITHUB_REF_NAME is already published: nothing to do"
+            exit 0
+          fi
+          grep -q "HTTP 404" <<<"$said" || { echo "GitHub didn't answer: $said"; exit 1; }
+          # drafts a failed run left on this tag removed, each by its id — a
+          # published release can never be one of them (gh by tag name could
+          # pick either when both exist: round E6)
+          # (every draft as "id tag", the tag compared here — never put in the
+          # jq expression)
+          gh api --paginate "repos/$GITHUB_REPOSITORY/releases" \
+            --jq '.[] | select(.draft) | "\(.id) \(.tag_name)"' > "$RUNNER_TEMP/drafts"
+          while read -r id tag; do
+            [ "$tag" = "$GITHUB_REF_NAME" ] || continue
+            gh api -X DELETE "repos/$GITHUB_REPOSITORY/releases/$id"
+          done < "$RUNNER_TEMP/drafts"
+          gh release create "$GITHUB_REF_NAME" "dist/$f" "dist/$f.minisig" "dist/$f.sha256" \
+            --repo "$GITHUB_REPOSITORY" --draft \
+            --verify-tag --title "Hood Ride $v" \
+            --notes "Signed with the project's key (deploy/release.pub, key C5154E483301C36F). On a server, in ~/hoodride: git fetch --tags && git checkout v$v && deploy/deploy.sh $v — it says when setup.sh must run first (SELF_HOSTING.md, Update)"
+          have="$(gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' | sort)"
+          [ "$have" = "$want" ] || { echo "the draft's files: $have"; exit 1; }
+          gh release edit "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --draft=false

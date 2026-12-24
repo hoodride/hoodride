@@ -135,7 +135,7 @@ defmodule Hoodride.SudoRulesTest do
 
   test "a deploy stops if the installed helpers aren't this version's" do
     d = File.read!("deploy/deploy.sh")
-    [before_build, _] = String.split(d, "mix release", parts: 2)
+    [before_build, _] = String.split(d, ~s(NEW="$APP/releases/), parts: 2)
     assert before_build =~ "cmp -s"
     assert before_build =~ "sudo_rules.sh"
 
@@ -162,12 +162,13 @@ defmodule Hoodride.SudoRulesTest do
   # it in place, and a deploy never asked for it
   test "a deploy stops if the installed journal settings aren't this version's — before building" do
     d = File.read!("deploy/deploy.sh")
-    [before_build, _] = String.split(d, "mix release", parts: 2)
+    [before_build, _] = String.split(d, ~s(NEW="$APP/releases/), parts: 2)
 
     assert before_build =~
              ~s(cmp -s deploy/journald-hoodride.conf /etc/systemd/journald.conf.d/hoodride.conf)
 
-    assert before_build =~ "deploy/setup.sh"
+    # (round E3: the folder said quoted, as a command takes it)
+    assert before_build =~ ~s(sudo bash $HERE_Q/setup.sh)
   end
 
   # (round B9 — security, systemd.exec ProtectProc=) the release cookie is
@@ -181,7 +182,7 @@ defmodule Hoodride.SudoRulesTest do
     assert unit =~ ~r/^ProtectProc=invisible$/m
 
     d = File.read!("deploy/deploy.sh")
-    [before_build, _] = String.split(d, "mix release", parts: 2)
+    [before_build, _] = String.split(d, ~s(NEW="$APP/releases/), parts: 2)
 
     assert before_build =~
              ~s(cmp -s deploy/cloudflared.service /etc/systemd/system/cloudflared.service)

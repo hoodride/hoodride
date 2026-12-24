@@ -48,7 +48,7 @@ fails, unless you skip it on purpose with `HOODRIDE_SKIP_SECRETS=1`).
 
 ## Run your own
 
-Hood Ride runs on one server (Ubuntu 24.04) behind a free Cloudflare
+Hood Ride runs on one server (Ubuntu 24.04 on x86-64) behind a free Cloudflare
 Tunnel, which means no open ports and no certificates to manage.
 **[SELF_HOSTING.md](SELF_HOSTING.md)** walks through it step by step, and
 **[GOOGLE_SETUP.md](GOOGLE_SETUP.md)** covers the Google sign-in keys (and

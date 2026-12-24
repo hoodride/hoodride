@@ -1,0 +1,195 @@
+#!/bin/bash
+# deploy/setup.sh's first lines RUN on Linux (round E3 — a line used $HERE
+# before it was set, and set -u stopped every run, while a test read only
+# its text): a stand-in `id` says root, so setup.sh goes as far as its first
+# change — a real one, which fails for this ordinary user — and the release
+# key in test mode (deploy/release_key.sh). Each case prints
+# "case NAME: exit N | reached=yes|no | what it said".
+# Usage: setup_cases.sh PROJECT
+set -u
+PROJ="$1"
+# never as root: past its first lines, setup.sh changes the machine
+[ "$(id -u)" != 0 ] || { echo "case setup: run as root — not run"; exit 0; }
+R="$(mktemp -d)"
+trap 'rm -rf "$R"' EXIT
+mkdir -p "$R/deploy" "$R/bin" "$R/installed"
+cp "$PROJ/deploy/setup.sh" "$PROJ/deploy/release_key.sh" "$R/deploy/"
+# a folder name with a space, as a real one may have
+mv "$R/deploy" "$R/my deploy"
+D="$R/my deploy"
+printf '#!/bin/sh\n[ "$1" = "-u" ] && { echo 0; exit 0; }\nexit 0\n' > "$R/bin/id"
+chmod +x "$R/bin/id"
+M="$(command -v minisign || echo "$HOME/.local/minisign/usr/bin/minisign")"
+"$M" -G -W -p "$R/a.pub" -s "$R/a.key" >/dev/null
+"$M" -G -W -p "$R/b.pub" -s "$R/b.key" >/dev/null
+cp "$R/a.pub" "$D/release.pub"
+
+run() {
+  local name="$1" out code; shift
+  out="$(PATH="$R/bin:$PATH" SUDO_USER=someone HOODRIDE_TEST=1 HOODRIDE_KEY_TO="$R/installed/release.pub" \
+    bash "$D/setup.sh" "$@" 2>&1)"; code=$?
+  local reached=no
+  grep -q '^== users:' <<<"$out" && reached=yes
+  echo "case $name: exit $code | reached=$reached | $(head -n 3 <<<"$out" | tr '\n' '|')"
+}
+
+run a_typo --hardn
+run no_key_yet
+run harden_no_key_yet --harden
+cp "$R/a.pub" "$R/installed/release.pub"
+run same_key
+cp "$R/b.pub" "$R/installed/release.pub"
+run other_key
+run other_key_told --new-release-key
+run other_key_told_harden --harden --new-release-key
+echo "case installed_after: $(cmp -s "$R/installed/release.pub" "$R/b.pub" && echo b-unchanged || echo changed)"
+
+# (round E9) setup.sh's own flag-reading lines RUN with each set of flags:
+# --harden must turn hardening on (a test read only its text before)
+loop="$(sed -n '/^HARDEN=""; NEW_KEY=""$/,/^done$/p' "$D/setup.sh")"
+flags() { local name="$1"; shift; out="$(bash -c "set -u; $loop"$'\n''echo "harden=[$HARDEN] new_key=[$NEW_KEY]"' _ "$@" 2>&1)"; echo "case flags_$name: exit $? | $(printf '%s' "$out" | tr '\n' '|')"; }
+flags none
+flags harden --harden
+flags both --harden --new-release-key
+flags key_only --new-release-key
+flags typo --hardn
+
+# (round E10) setup.sh's own "released versions" lines RUN, with each set of
+# flags and a stand-in apt-get: root's key is installed with no flag too
+# (a test read only their text before — a condition around them went unseen)
+section="$(sed -n '/^echo "== released versions/,/^echo "== security fixes/p' "$D/setup.sh" | sed '$d')"
+mkdir -p "$R/apt-ok" "$R/apt-bad"
+printf '#!/bin/sh\necho "apt-get $*" >> "%s/apt.log"\n' "$R" > "$R/apt-ok/apt-get"
+printf '#!/bin/sh\necho "E: Unable to locate package minisign" >&2; exit 100\n' > "$R/apt-bad/apt-get"
+chmod +x "$R/apt-ok/apt-get" "$R/apt-bad/apt-get"
+released() {
+  local name="$1" apt="$2" start="$3"; shift 3
+  rm -f "$R/installed/release.pub" "$R/apt.log"
+  [ "$start" = none ] || cp "$R/$start.pub" "$R/installed/release.pub"
+  out="$(PATH="$R/$apt:$PATH" HOODRIDE_TEST=1 HOODRIDE_KEY_TO="$R/installed/release.pub" \
+    bash -c "set -euo pipefail; HERE=\"\$1\"; NEW_KEY=\"\$2\"; HARDEN=\"\$3\"; $section" _ "$D" "$@" 2>&1)"; code=$?
+  local got=none
+  cmp -s "$R/installed/release.pub" "$R/a.pub" && got=a
+  cmp -s "$R/installed/release.pub" "$R/b.pub" && got=b
+  echo "case released_$name: exit $code | installed=$got | apt=$(grep -c minisign "$R/apt.log" 2>/dev/null || echo 0) | $(tail -n 1 <<<"$out")"
+}
+released plain apt-ok none "" ""
+released harden apt-ok none "" 1
+released same apt-ok a "" ""
+released new_key apt-ok b --new-release-key ""
+released apt_fails apt-bad none "" ""
+
+# (round E10) deploy.sh's own key-check lines RUN, root's key path pointed
+# at a test file: the message fits what is installed (a text check let the
+# two be swapped)
+cp "$PROJ/deploy/deploy.sh" "$R/deploy.sh.copy"
+block="$(sed -n '/^if \[ -n "\$VERSION" \] && ! cmp -s deploy\/release.pub/,/^fi$/p' "$R/deploy.sh.copy" | sed "s|/usr/local/share/hoodride/release.pub|$R/installed/release.pub|g")"
+mkdir -p "$R/proj/deploy"; cp "$R/a.pub" "$R/proj/deploy/release.pub"
+keymsg() {
+  local name="$1" start="$2"
+  rm -f "$R/installed/release.pub"
+  [ "$start" = none ] || cp "$R/$start.pub" "$R/installed/release.pub"
+  out="$(cd "$R/proj" && bash -c "set -euo pipefail; VERSION=2026.12.0; HERE_Q=D; $(grep '^key_id()' "$R/deploy.sh.copy")"$'\n'"$block"$'\n''echo passed' 2>&1)"; code=$?
+  echo "case keymsg_$name: exit $code | $(printf '%s' "$out" | tr '\n' '|')"
+}
+keymsg none none
+keymsg other b
+keymsg same a
+
+# (round E11) a key's id is the one IN the key (bytes 2-9 of its second line,
+# minisign's format), not its first line's comment, which is free text and
+# drops leading zeros: the ids expected, from minisign's comment zero-padded
+idof() { local x; x="0000000000000000$(sed -n 's/^untrusted comment: minisign public key //p' "$1")"; echo "${x: -16}"; }
+echo "case key_ids: $(idof "$R/a.pub") $(idof "$R/b.pub")"
+# a key file whose comment names another key than the one in it
+{ sed -n 1p "$R/a.pub"; sed -n 2p "$R/b.pub"; } > "$R/lying.pub"
+eval "$(grep '^key_id()' "$D/release_key.sh")"
+echo "case key_id_lying: $(key_id "$R/lying.pub")"
+keymsg_file() {
+  local name="$1" file="$2"
+  cp "$file" "$R/installed/release.pub"
+  out="$(cd "$R/proj" && bash -c "set -euo pipefail; VERSION=2026.12.0; HERE_Q=D; $(grep '^key_id()' "$R/deploy.sh.copy")"$'\n'"$block"$'\n''echo passed' 2>&1)"; code=$?
+  echo "case keymsg_$name: exit $code | $(printf '%s' "$out" | tr '\n' '|')"
+}
+keymsg_file lying "$R/lying.pub"
+
+# (round E11) deploy.sh's own pruning lines RUN: the newest 3 releases kept —
+# a FOLDER.part a killed download left (newest of all) never counted as one
+# (from its comment through the second loop's end: the leftover notice too)
+prune="$(awk '/^# keep the newest 3/{on=1} on{print} /a stopped download or build left/{told=1} told&&/^done$/{exit}' "$R/deploy.sh.copy")"
+A="$R/app"; mkdir -p "$A/releases"
+for r in 20261201-000001 20261202-000001 20261203-000001 20261204-000001 20261205-000001.part; do mkdir -p "$A/releases/$r"; done
+ln -s "$A/releases/20261204-000001" "$A/current"
+said="$(APP="$A"; eval "$prune" 2>&1)"; code=$?
+echo "case prune_left: $(ls "$A/releases" | tr '\n' ' ')"
+# (round E12) the leftover is only told about, never removed by a deploy
+echo "case prune_said: exit $code | $(printf '%s' "$said" | sed "s|$A|A|g" | tr '\n' '|')"
+# (round E12) after a rollback the live release can be older than the
+# newest 3: it is never removed
+rm -rf "$A"; mkdir -p "$A/releases"
+for r in 20261201-000001 20261202-000001 20261203-000001 20261204-000001 20261205-000001; do mkdir -p "$A/releases/$r"; done
+ln -s "$A/releases/20261201-000001" "$A/current"
+(APP="$A"; eval "$prune")
+echo "case prune_rolled_back: $(ls "$A/releases" | tr '\n' ' ')"
+
+# (round E12) no release folder at all: pruning does nothing, and fails nothing
+rm -rf "$A"; mkdir -p "$A/releases"
+said="$(set -euo pipefail; APP="$A"; eval "$prune" 2>&1)"; echo "case prune_none: exit $? | $said"
+
+# (round E12) a key file that can't be read: "unreadable", and nothing else said
+: > "$R/empty.pub"; echo "only one line" > "$R/oneline.pub"
+eval "$(grep '^key_id()' "$D/release_key.sh")"
+echo "case key_id_bad: [$(key_id "$R/empty.pub" 2>&1)] [$(key_id "$R/oneline.pub" 2>&1)] [$(key_id "$R/missing.pub" 2>&1)]"
+eval "$(grep '^key_id()' "$R/deploy.sh.copy")"
+echo "case key_id_bad_deploy: [$(key_id "$R/empty.pub" 2>&1)] [$(key_id "$R/missing.pub" 2>&1)]"
+
+# (round E12) deploy.sh's own build-or-fetch lines RUN without a version and
+# without Erlang/Elixir (~/beam, install_beam.sh): told what to run, nothing built
+build="$(sed -n '/^NEW="\$APP\/releases/,/^fi$/p' "$R/deploy.sh.copy" | sed 1d)"
+mkdir -p "$R/stub" "$R/home-nobeam" "$R/home-beam/beam"
+# (it makes the folder it's given, as mix release does; BUILD_FAILS: it stops half way)
+printf '#!/bin/sh\nmkdir -p "$1"; echo "built $*"\n[ -z "${BUILD_FAILS:-}" ] || exit 1\n' > "$R/stub/build_release.sh"; chmod +x "$R/stub/build_release.sh"
+echo 'echo "env loaded"' > "$R/home-beam/beam/env.sh"
+for h in nobeam beam fails; do
+  rm -rf "$R/N" "$R/N.part"
+  out="$(set -euo pipefail; VERSION=""; NEW="$R/N"; HERE="$R/stub"; HERE_Q=D; HOME="$R/home-${h/fails/beam}"; [ "$h" != fails ] || export BUILD_FAILS=1; eval "$build" 2>&1)"; code=$?
+  # (round E13) a build that stopped half way leaves FOLDER.part, never a FOLDER counted as a release
+  echo "case build_$h: exit $code | $(printf '%s' "$out" | sed "s|$R|R|g" | tr '\n' '|') | N=$([ -d "$R/N" ] && echo yes || echo no) part=$([ -d "$R/N.part" ] && echo yes || echo no)"
+done
+
+# (round E13) the app folder reached through a link (/opt moved to another
+# disk, say), the live release the oldest after a rollback: still kept
+rm -rf "$R/realdisk" "$R/linked"; mkdir -p "$R/realdisk/app/releases"
+for r in 20261201-000001 20261202-000001 20261203-000001 20261204-000001 20261205-000001; do mkdir -p "$R/realdisk/app/releases/$r"; done
+ln -s "$R/realdisk" "$R/linked"
+ln -s "$R/linked/app/releases/20261201-000001" "$R/realdisk/app/current"
+said="$(set -euo pipefail; APP="$R/linked/app"; eval "$prune" 2>&1)"
+echo "case prune_linked_app: $(ls "$R/realdisk/app/releases" | tr '\n' ' ')| current=$([ -d "$R/realdisk/app/current/" ] && echo ok || echo GONE)"
+
+# (round E13) a folder name with a line break in it: nothing else removed
+A="$R/app"; rm -rf "$A"; mkdir -p "$A/releases"
+for r in 20261201-000001 20261202-000001 20261203-000001 20261204-000001 20261205-000001; do mkdir -p "$A/releases/$r"; done
+# ("+" sorts before "/" in C order: the stray "+lib" line comes first, as one to remove)
+mkdir -p "$A/releases/0odd"$'\n'"+lib" "$A/+lib"; touch "$A/+lib/keep"
+ln -s "$A/releases/20261205-000001" "$A/current"
+said="$(set -euo pipefail; export LC_ALL=C; APP="$A"; cd "$A"; eval "$prune" 2>&1)"
+echo "case prune_newline: lib=$([ -e "$A/+lib/keep" ] && echo kept || echo GONE) left=$(ls "$A/releases" | wc -l)"
+
+# (round E14) folders parked in releases/ by hand (not a deploy's name):
+# never counted, never removed
+A="$R/app"; rm -rf "$A"; mkdir -p "$A/releases"
+for r in 20261201-000001 20261202-000001 20261203-000001 20261204-000001 20261205-000001 backup "old copy"; do mkdir -p "$A/releases/$r"; done
+ln -s "$A/releases/20261205-000001" "$A/current"
+said="$(set -euo pipefail; APP="$A"; eval "$prune" 2>&1)"
+echo "case prune_parked: $(ls "$A/releases" | tr '\n' ' ')"
+
+# (round E14) an old release that can't be removed (a folder only its owner
+# may read, made read-only): said — the deploy, already live, not failed
+A="$R/app"; rm -rf "$A"; mkdir -p "$A/releases"
+for r in 20261201-000001 20261202-000001 20261203-000001 20261204-000001; do mkdir -p "$A/releases/$r"; done
+mkdir -p "$A/releases/20261201-000001/ro"; touch "$A/releases/20261201-000001/ro/f"; chmod 0500 "$A/releases/20261201-000001/ro"
+ln -s "$A/releases/20261204-000001" "$A/current"
+said="$(set -euo pipefail; APP="$A"; eval "$prune" 2>&1)"; code=$?
+# (round E15) rm's own reason shown, then the command to remove it
+echo "case prune_rm_fails: exit $code | $(printf '%s' "$said" | sed "s|$A|A|g" | tr '\n' '|')"
+chmod -R u+rwX "$A"

@@ -43,7 +43,8 @@ defmodule Mix.Tasks.Hoodride.Secrets do
   end
 
   @doc """
-  No gitleaks: the check FAILS — it's the only secret scan (no CI), and a
+  No gitleaks: the check FAILS — the PC's precommit and GitHub's checks
+  (checks.yml installs it) both need it, and a
   skip that still passed left it quietly off (bug list, 2026-11-13).
   Skipped only when asked by name, `HOODRIDE_SKIP_SECRETS=1`: then
   `{:skip, note}`.

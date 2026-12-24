@@ -110,7 +110,11 @@ run restarting
 echo failed > "$R/state_now"
 run failed_state
 echo inactive > "$R/state_now"
+# (round E14) a build or download that stopped half way (FOLDER.part) sorts
+# after its own name: never the one taken
+release 20261219-100000.part
 run newest
+rm -rf "$REL/20261219-100000.part"
 run named "$REL/20261101-100000"
 mkdir -p "$R/elsewhere/bin"
 cp "$REL/20261101-100000/bin/hoodride" "$R/elsewhere/bin/"

@@ -4197,9 +4197,10 @@ sandbox; per-address budgets off) and runs each journey script in
 ## Minified JS at deploy (2026-10-30, BUILT)
 
 Our own JS is minified with esbuild in the **release copy only** (the repo
-and the server's source stay readable): `deploy/deploy.sh` runs `mix
+and the server's source stay readable): `deploy/build_release.sh` runs `mix
 hoodride.minify --in-place` on the new release's `priv/static` after `mix
-release`, before the switch — a failure stops the deploy with the running
+release` (on GitHub for a released version, on the server for a build
+there), before the switch — a failure stops the deploy with the running
 release untouched. Settings and why: `config :esbuild` (config/config.exs).
 
 - **The Phoenix team's `esbuild` package (0.10.0)**, program pinned to
@@ -4791,6 +4792,146 @@ here say the rest.
   DeployRollbackTest checks each), and each, run with `sh` (dash: no
   BASH_SOURCE), hands itself to bash as its first line (`exec bash "$0"`,
   the Autoconf manual's BASH_VERSION test — round D1). Every branch run on Linux (DeployRollbackTest).
+- **Signed releases** (wizard part 1, owner 2026-12-22). A version tag
+  (`v2026.12.0`: YEAR.MONTH.COUNT — CalVer YYYY.MM.MICRO, calver.org;
+  Elixir's Version needs three numbers) starts
+  `.github/workflows/release.yml`: the checks (`checks.yml` =
+  `mix checks.ci`, precommit's list without the browser journeys, which
+  run on the owner's PC before every commit), the build on Ubuntu 24.04
+  (`deploy/build_release.sh` — the one build, also deploy.sh's without a
+  version; the release carries its own Erlang), packed the same way every
+  time (reproducible-builds.org, GNU tar: names sorted, the commit's time,
+  owner 0, modes `u+rwX,go+rX,go-w`, `gzip -n`) with its SHA-256 handed to
+  **publish** — which waits for the owner's Approve (the `release`
+  environment: the owner as reviewer, version tags only), signs only a file
+  with that SHA-256, and is the only job that can read the key or write to
+  the repository: it signs (the trusted comment names the version and the
+  file and the commit built — handed from build like the SHA-256, `git
+  rev-parse HEAD`, never GITHUB_SHA, whose value for an annotated tag isn't
+  documented), checks the signature against `deploy/release.pub`, and
+  publishes the three files by name (`--verify-tag`).
+  GitHub's secure-use guide: actions pinned to full commits, exact
+  permissions per job (release.yml: none at the top; checks.yml:
+  read-only), no caches, GitHub's values reach
+  scripts only as environment variables, no `secrets: inherit`,
+  credentials not kept by the checkout, every script `bash` with pipefail,
+  apt's lists updated before installing, one queue per tag (a run waiting
+  for Approve never cancels another tag's); Erlang, Elixir (both checksums
+  pinned in install_beam.sh) and gitleaks (pinned checksum) installed
+  without third-party actions. The tag rule lets only the owner push
+  version tags.
+- **Keeping releases** (rounds E11–E15, owner: a deploy never removes a
+  leftover itself). deploy.sh keeps the newest 3 of its OWN folders in
+  releases/ — named YYYYMMDD-HHMMSS, from a glob, never ls's lines, each
+  compared fully resolved with the live one, which is never removed. Any
+  other folder (parked by hand) is never counted nor removed; a FOLDER.part
+  a stopped download or build left (both build beside the folder and
+  rename it once whole) is only reported, with the command; an old folder
+  that can't be removed is said, with rm's own reason and the command —
+  the deploy, already live, doesn't fail. migrate.sh with no argument takes
+  only those folders too (Capistrano's keep_releases works the same way).
+- **Deploying a released version** (`deploy.sh VERSION [--downgrade]`).
+  First, under the deploy lock, `deploy/version_check.sh` (round E1 — TUF's
+  mix-and-match: never newer or older scripts with a release): the project
+  here must be a git copy at exactly tag vVERSION (`git tag --points-at`:
+  one commit can carry two tags) with no file of it changed, and VERSION
+  not older than the running one (start_erl.data; `sort -V`) unless
+  `--downgrade` — an older version may not read a database a newer one
+  changed (OpenStack: no downward migrations). Then root's copy of the key
+  must be this version's: a DIFFERENT installed key is said with both ids,
+  and replaced only by `setup.sh --new-release-key` (`deploy/release_key.sh`;
+  apt pins one key per source — a key changes only when the project
+  announces it). Then `deploy/fetch_release.sh` downloads the file and its
+  signature (HTTPS only, redirects included; 30 s to connect, a download
+  under 1 KB/s for a minute given up — curl's own advice; never a deploy
+  hanging while it holds the lock), unpacks only if minisign verifies it
+  with root's key (/usr/local/share/hoodride/release.pub — never one from
+  the download, and in production nothing set in the environment changes
+  that: overrides work only with HOODRIDE_TEST), the signed comment is
+  exactly this version, file and the commit the project here is at — kept
+  in the release as COMMIT (a release built here too: build_release.sh),
+  and the NEXT deploy refuses unless the running release's commit is in
+  this version's history (`git merge-base --is-ancestor`, as GitLab's
+  deploys check; a release built here from a later commit carries the same
+  version number) or `--downgrade` (round E4) — `deploy/commit_check.sh`,
+  also before a build here (round E5: a build skipped it); in a SHALLOW
+  copy it steps aside (git answers "not an ancestor" past the cut: tested,
+  git 2.43) and the version numbers decide (round E6: also when the copy
+  isn't its own git copy; a build then compares mix.exs's version with the
+  running one; said in one line when the commits couldn't tell). (Round
+  E2: a release from another commit is never installed by this one's
+  scripts — TUF's mix-and-match, closed by the commit, not only the tag's
+  name.) And it is Hood Ride of that version —
+  into FOLDER.part, made readable by all and written only by its owner
+  (`chmod -R u+rwX,go+rX,go-w`: GNU tar keeps the file's modes), renamed
+  into place last: an interrupted run leaves no half release. Next batch: a
+  build here from uncommitted changes records only its base commit (round
+  E5). Changed code of a self-hoster's own: a branch of theirs, built here
+  (SELF_HOSTING "Changing the code itself" — round E6). Run on Linux:
+  test/deploy/release_cases.sh, version_cases.sh, setup_cases.sh,
+  downloads_cases.sh (ReleasePipelineTest,
+  which also RUNS the workflow's tag check and signing step).
+- **The release key** (maintainers). Made with `minisign -G -W` (no
+  password: publish signs unattended; GitHub keeps the secret encrypted
+  and the Approve guards it), kept in the owner's WSL
+  (`~/hoodride-release-key/`) and an offline backup. It is stored ONLY as
+  the `release` environment's secret `MINISIGN_KEY` — never a repository
+  secret, which any workflow on any branch could read. A new key: a new
+  pair, `deploy/release.pub` replaced in a release announced beforehand,
+  and each server runs `sudo bash deploy/setup.sh --new-release-key`.
+  Lost key: the same, after the announcement. Ids are printed as 16
+  digits read from the key itself (minisign's own comment line drops
+  leading zeros). Its id, `C5154E483301C36F`,
+  is in SELF_HOSTING.md step 4 for a first install to compare (round E10 —
+  trust on first use is only as good as that comparison; a copy off GitHub,
+  on hoodride.app, is on the next-batch list). The publish job installs
+  minisign from Ubuntu's signed package lists, unpinned, before the key is
+  in reach (round E10: kept — pinning would break on every Ubuntu fix). **What it covers** (round
+  E2, said plainly in SELF_HOSTING): a changed or swapped download, a
+  release from another commit, and anyone who can push but isn't the
+  owner publishing a release on their own — what is pushed is in the
+  owner's next release, so only the owner pushes (version tags: the
+  owner's alone while they're the repository's
+  only admin — the ruleset's bypass is the admin role; signing: the
+  owner's Approve). Servers: Ubuntu 24.04 on x86-64 (the release is built
+  on GitHub's ubuntu-24.04 runner, which is x64).
+  Not someone holding the owner's GitHub account — its two-factor login
+  guards that; the scripts doing the checking come from the git copy, so
+  part 2's updater (installed once by root, checking a version before
+  running any of it) closes that fully. Trust on first use, as SSH, and
+  apt for a third-party source.
+  **Making a release** (the owner says "release"): set `version:` in
+  mix.exs to YEAR.MONTH.COUNT, commit, push (the checks run); then
+  `git tag vYEAR.MONTH.COUNT && git push origin vYEAR.MONTH.COUNT`; the
+  owner Approves publish. Tag only commits that contain the previous
+  release (`git merge-base --is-ancestor vPREVIOUS HEAD`): servers refuse
+  a release whose history doesn't hold the running one's commit. Publish
+  first removes a DRAFT a failed run left on the tag (never a published
+  release), then makes the release a DRAFT, checks its
+  three files are all there, then publishes it (GitHub: with immutable
+  releases, a published one never changes and its tag can't be used again
+  — so a release found wrong AFTER it's published takes the next COUNT;
+  a run that failed before publishing is simply re-run on the same tag,
+  unless the fix is new code: a new commit, so the next COUNT).
+  **Setting it up again** (a new repository, the owner's steps on GitHub):
+  two-factor login on; environment `release` — required reviewer: the
+  owner, "Prevent self-review" OFF (the owner approves their own tags),
+  deployment branches and tags: Selected, one rule of type **Tag**,
+  pattern `v*`; environment secret `MINISIGN_KEY` = the key file's two
+  lines (never a repository secret); a tag ruleset `version tags`, Active,
+  target `v*`, bypass: Repository admin, rules: restrict creations,
+  updates, deletions, block force pushes; Releases: release immutability
+  on (published files and tags can't change); Actions → General → Actions
+  permissions: "Allow hoodride, and select non-hoodride, actions and
+  reusable workflows" with "Allow actions created by GitHub" ticked and
+  nothing listed (the repository's own reusable workflow is the owner's),
+  and "Require actions to be pinned to a full-length commit SHA" ticked;
+  environment `release`: "Allow administrators to bypass" unticked;
+  `deploy/release.pub` = the
+  public half. A run waiting for Approve fails after 30 days (GitHub); the
+  built file is kept 30 days to match. Planned (part 2): signed
+  "latest" information with an expiry for the Update button (TUF's freeze
+  attack); build provenance (artifact attestations) later.
 
 ### The app
 - The map is made BEFORE the connection (it was blank for as long as the

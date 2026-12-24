@@ -1,7 +1,7 @@
 #!/bin/bash
 # (round D1) run with sh (dash: no BASH_SOURCE) — handed to bash first
 [ -n "${BASH_VERSION:-}" ] || exec bash "$0" "$@"
-# Before a deploy builds anything (deploy.sh — next batch): the services'
+# Before a deploy builds or downloads anything (deploy.sh): the services'
 # settings systemd RUNS are this version's, else stop and say to run
 # setup.sh (which puts them in place, has systemd read them, and restarts
 # the tunnel to apply its own):

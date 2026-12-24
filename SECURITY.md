@@ -20,12 +20,17 @@ Anything that could let someone:
 
 - see a person's exact location when they shouldn't,
 - see another person's messages, name or photo when they shouldn't,
-- sign in as someone else, or
-- take the service down for everyone.
+- sign in as someone else,
+- take the service down for everyone, or
+- get a server to install a version the project didn't sign.
 
 Please only test against your own copy of Hood Ride (see the README), never
 against hoodride.app or its users.
 
 ## Supported versions
 
-Only the latest code on the main branch gets security fixes.
+Only the newest release on the
+[releases page](https://github.com/hoodride/hoodride/releases) (and the
+main branch) gets security fixes: update to it (SELF_HOSTING.md, Update).
+A new release key is only ever announced there, on the releases page,
+before a release signed with it.

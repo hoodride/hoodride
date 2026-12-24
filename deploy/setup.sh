@@ -7,16 +7,33 @@
 #   sudo deploy/setup.sh --harden   # also: firewall (SSH only), SSH keys
 #                                   # only, automatic security updates,
 #                                   # clock sync, swap
+#   sudo deploy/setup.sh --new-release-key
+#                                   # replaces a DIFFERENT installed release
+#                                   # key (only when the project announced a
+#                                   # new one — deploy/release_key.sh)
 #
 # Safe to run again: the settings file keeps its secrets and the tunnel's
 # config stays; Hood Ride's own system files (units, sudo/log/update
 # settings) are reinstalled as in the project (hand edits to them are lost). Then: fill in /etc/hoodride/env, set up the tunnel
-# (SELF_HOSTING.md, step 6), and run deploy/deploy.sh.
+# (SELF_HOSTING.md, step 6), and run deploy/deploy.sh VERSION (step 7).
 set -euo pipefail
+# (cleanup batch — BashFAQ/028, bug-bash: absolute, CDPATH cleared) —
+# FIRST: every line below may use it (round E3: one used it before it was
+# set, and set -u stopped every run)
+HERE="$(CDPATH='' cd -- "$(dirname -- "${BASH_SOURCE[0]}")" >/dev/null && pwd)"
 [ "$(id -u)" = 0 ] || { echo "run with sudo"; exit 1; }
 ADMIN="${SUDO_USER:?run with sudo from your own account}"
-# (cleanup batch — BashFAQ/028, bug-bash: absolute, CDPATH cleared)
-HERE="$(CDPATH='' cd -- "$(dirname -- "${BASH_SOURCE[0]}")" >/dev/null && pwd)"
+HARDEN=""; NEW_KEY=""
+for arg in "$@"; do
+  case "$arg" in
+    --harden) HARDEN=1 ;;
+    --new-release-key) NEW_KEY=--new-release-key ;;
+    *) echo "usage: sudo deploy/setup.sh [--harden] [--new-release-key]"; exit 2 ;;
+  esac
+done
+# (round E2) a different release key installed stops setup HERE, before
+# anything is changed — never halfway through
+bash "$HERE/release_key.sh" --check ${NEW_KEY:+"$NEW_KEY"}
 
 echo "== users: hoodride (the app), cloudflared (the tunnel, in group hoodride)"
 id hoodride >/dev/null 2>&1 || useradd --system --home-dir /var/lib/hoodride --shell /usr/sbin/nologin hoodride
@@ -57,6 +74,17 @@ cat > /etc/apt/apt.conf.d/51hoodride-cloudflared <<'APT'
 Unattended-Upgrade::Origins-Pattern:: "origin=cloudflared,codename=any";
 APT
 /usr/bin/cloudflared --version | head -1
+
+echo "== released versions: minisign (Ubuntu's own), and the project's key it checks them with"
+# deploy.sh VERSION downloads a release and accepts it only if it's signed
+# with this key (fetch_release.sh) — root's copy, never one that came with
+# a download
+# (round E9) minisign is in Ubuntu's "universe" section: a trimmed image
+# without it is told how to turn it on (round E10: apt's own message, above
+# it, says why — it may be something else)
+DEBIAN_FRONTEND=noninteractive apt-get install -y -qq minisign >/dev/null ||
+  { echo "couldn't install minisign (apt's message above). If apt couldn't find it: it's in Ubuntu's \"universe\" section — sudo add-apt-repository universe && sudo apt update, then run setup.sh again"; exit 1; }
+bash "$HERE/release_key.sh" ${NEW_KEY:+"$NEW_KEY"}
 
 echo "== security fixes: install ~09:00 UTC, restart at 10:00 UTC only if one needs it (overnight in the US)"
 timedatectl set-timezone Etc/UTC
@@ -123,7 +151,7 @@ systemctl enable --now hoodride-copies-prune.timer >/dev/null 2>&1 ||
   { echo "couldn't switch on hoodride-copies-prune.timer (systemctl status hoodride-copies-prune.timer)"; exit 1; }
 echo "   old database copies removed daily (hoodride-copies-prune.timer)"
 
-if [ "${1:-}" = "--harden" ]; then
+if [ -n "$HARDEN" ]; then
   echo "== firewall: SSH in, nothing else (the tunnel needs no open port)"
   apt-get install -y ufw >/dev/null
   ufw default deny incoming >/dev/null; ufw default allow outgoing >/dev/null

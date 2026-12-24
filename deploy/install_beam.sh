@@ -1,7 +1,9 @@
 #!/bin/bash
 # Erlang/OTP + Elixir for building releases, into ~/beam — the same versions
 # as development. No sudo, nothing system-wide (`rm -rf ~/beam` undoes it).
-# Each download is checked against its published SHA-256 before use.
+# Only for a build: GitHub's release build, and `deploy/deploy.sh` with no
+# version (a released version carries its own Erlang). Each download is
+# checked against a SHA-256 pinned here before use.
 #
 #   deploy/install_beam.sh      (then deploy.sh finds them via ~/beam/env.sh)
 set -euo pipefail
@@ -9,6 +11,10 @@ B="$HOME/beam"; mkdir -p "$B/dl"; cd "$B/dl"
 
 OTP=29.1.2; ELIXIR=1.20.4
 OTP_SHA=2cfca446976fc61962585a1c77e5d11ddb6f5fed83e84668a2c4acfaad60d22e  # builds.hex.pm builds.txt
+# (2026-12-22: releases are built with these) pinned here too, not read
+# from beside the download — a changed file AND its checksum file would
+# pass that check
+ELIXIR_SHA=7863c546cda13fecc949e562e326042451dacf8fd8698a36783cb71eeb223b46  # elixir-otp-29.zip.sha256sum
 
 echo "== Erlang/OTP $OTP (builds.hex.pm, ubuntu-24.04)"
 curl -fsSL -o otp.tar.gz "https://builds.hex.pm/builds/otp/ubuntu-24.04/OTP-$OTP.tar.gz"
@@ -19,8 +25,7 @@ rm -rf "$B/otp" && mkdir "$B/otp" && tar xzf otp.tar.gz -C "$B/otp" --strip-comp
 
 echo "== Elixir $ELIXIR (github.com/elixir-lang/elixir)"
 curl -fsSL -o elixir.zip "https://github.com/elixir-lang/elixir/releases/download/v$ELIXIR/elixir-otp-29.zip"
-curl -fsSL -o elixir.zip.sha256sum "https://github.com/elixir-lang/elixir/releases/download/v$ELIXIR/elixir-otp-29.zip.sha256sum"
-echo "$(cut -d' ' -f1 elixir.zip.sha256sum)  elixir.zip" | sha256sum -c -
+echo "$ELIXIR_SHA  elixir.zip" | sha256sum -c -
 rm -rf "$B/elixir" && python3 -m zipfile -e elixir.zip "$B/elixir" && chmod +x "$B/elixir/bin/"*
 
 cat > "$B/env.sh" <<EOF

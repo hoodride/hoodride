@@ -103,11 +103,15 @@ defmodule HoodrideWeb.MinifyTest do
   end
 
   # without --keep every deploy downloads the program again (below)
-  test "deploy.sh minifies with the esbuild program kept in ~/.cache/hoodride" do
-    deploy = File.read!("deploy/deploy.sh")
-
-    assert deploy =~
-             ~r/^mix hoodride\.minify --in-place "\$STATIC" --keep "\$HOME\/\.cache\/hoodride"$/m
+  # (wizard part 1) the build moved to build_release.sh: CACHE is its second
+  # argument, ~/.cache/hoodride when none is given (deploy.sh gives none)
+  test "the build minifies with the esbuild program kept in ~/.cache/hoodride" do
+    build = File.read!("deploy/build_release.sh")
+    assert build =~ ~r/^mix hoodride\.minify --in-place "\$STATIC" --keep "\$CACHE"$/m
+    assert build =~ ~s(\nCACHE="${2:-$HOME/.cache/hoodride}"\n)
+    # (round E13) built into FOLDER.part, renamed once whole
+    assert File.read!("deploy/deploy.sh") =~
+             ~s(\n  "$HERE/build_release.sh" "$NEW.part"\n  mv -T "$NEW.part" "$NEW"\n)
   end
 
   # the esbuild program (owner, 2026-10-31): a deploy builds from a fresh

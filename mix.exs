@@ -4,7 +4,7 @@ defmodule Hoodride.MixProject do
   def project do
     [
       app: :hoodride,
-      version: "0.1.0",
+      version: "2026.12.0",
       elixir: "~> 1.17",
       elixirc_paths: elixirc_paths(Mix.env()),
       start_permanent: Mix.env() == :prod,
@@ -40,7 +40,7 @@ defmodule Hoodride.MixProject do
 
   def cli do
     [
-      preferred_envs: [precommit: :test]
+      preferred_envs: [precommit: :test, "checks.ci": :test]
     ]
   end
 
@@ -104,38 +104,50 @@ defmodule Hoodride.MixProject do
       "ecto.setup": ["ecto.create", "ecto.migrate", "run priv/repo/seeds.exs"],
       "ecto.reset": ["ecto.drop", "ecto.setup"],
       test: ["ecto.create --quiet", "ecto.migrate --quiet", "test"],
-      precommit: [
-        # FIRST, before anything compiles (compiling a library runs its
-        # code): no library with a known security advisory, none withdrawn
-        # by its authors (Hex 2.5+, built in; the registry asked live, never
-        # a cache). An advisory that truly doesn't affect us: listed under
-        # `hex: [ignore_advisories: [...]]` in project/0, with why
-        # (owner, 2026-11-05)
-        "hex.audit",
-        "compile --warnings-as-errors",
-        "deps.unlock --unused",
-        "format",
-        # every message in the translators' list (priv/gettext/default.pot)
-        "hoodride.i18n.extract --check",
-        # each language's catalog script up to date with its translations
-        "hoodride.i18n.build --check",
-        # security scan: fails on any finding not reviewed in place (a
-        # `# sobelow_skip [...]` above the function — survives line shifts)
-        "sobelow --config",
-        # no database change the version before couldn't run on — removing,
-        # renaming or retyping a column, dropping or renaming a table (owner,
-        # 2026-11-11: expand, then contract — the old column goes in a LATER
-        # release than the one that stops using it). A deploy that fails
-        # switches back to the version before: it must still read the
-        # database. Settings: config :excellent_migrations (config.exs)
-        "excellent_migrations.check_safety",
-        # no secrets in anything git would publish (gitleaks; skipped, with a
-        # note, where it isn't installed) — .gitleaks.toml lists the harmless
-        "hoodride.secrets",
-        "test",
-        # client viewport logic (priv/static/viewport.js) against the pinned h3-js
-        ~s(cmd node --test "test_js/*.test.mjs")
-      ]
+      precommit: checks(false),
+      # the same checks on GitHub (.github/workflows/checks.yml): reported,
+      # never fixed in place; no browser journeys
+      "checks.ci": checks(true)
+    ]
+  end
+
+  # what must pass before a commit (precommit, on the PC) and before a
+  # release (checks.ci, on GitHub) — one list, so they can't drift apart
+  defp checks(ci?) do
+    [
+      # FIRST, before anything compiles (compiling a library runs its
+      # code): no library with a known security advisory, none withdrawn
+      # by its authors (Hex 2.5+, built in; the registry asked live, never
+      # a cache). An advisory that truly doesn't affect us: listed under
+      # `hex: [ignore_advisories: [...]]` in project/0, with why
+      # (owner, 2026-11-05)
+      "hex.audit",
+      "compile --warnings-as-errors",
+      if(ci?, do: "deps.unlock --check-unused", else: "deps.unlock --unused"),
+      if(ci?, do: "format --check-formatted", else: "format"),
+      # every message in the translators' list (priv/gettext/default.pot)
+      "hoodride.i18n.extract --check",
+      # each language's catalog script up to date with its translations
+      "hoodride.i18n.build --check",
+      # security scan: fails on any finding not reviewed in place (a
+      # `# sobelow_skip [...]` above the function — survives line shifts)
+      "sobelow --config",
+      # no database change the version before couldn't run on — removing,
+      # renaming or retyping a column, dropping or renaming a table (owner,
+      # 2026-11-11: expand, then contract — the old column goes in a LATER
+      # release than the one that stops using it). A deploy that fails
+      # switches back to the version before: it must still read the
+      # database. Settings: config :excellent_migrations (config.exs)
+      "excellent_migrations.check_safety",
+      # no secrets in anything git would publish (gitleaks: fails where it
+      # isn't installed, unless HOODRIDE_SKIP_SECRETS=1) — .gitleaks.toml lists the harmless
+      "hoodride.secrets",
+      # the browser journeys (test/browser — Chrome, real map tiles, over
+      # an hour) run on the owner's PC before every commit; GitHub runs
+      # the rest (owner, 2026-12-22)
+      if(ci?, do: "test --exclude browser", else: "test"),
+      # client viewport logic (priv/static/viewport.js) against the pinned h3-js
+      ~s(cmd node --test "test_js/*.test.mjs")
     ]
   end
 end

@@ -114,8 +114,10 @@ defmodule HoodrideWeb.NoCommentsTest do
     refute out =~ "<!--"
   end
 
-  test "deploy.sh builds the release's files in place: JS, CSS and pages" do
-    sh = File.read!("deploy/deploy.sh")
+  # (wizard part 1) the one build — GitHub's and deploy.sh's — is
+  # deploy/build_release.sh
+  test "the release is built with its files in place: JS, CSS and pages" do
+    sh = File.read!("deploy/build_release.sh")
     assert sh =~ ~s(mix hoodride.minify --in-place "$STATIC")
   end
 end

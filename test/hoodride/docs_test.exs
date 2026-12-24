@@ -209,6 +209,17 @@ defmodule Hoodride.DocsTest do
 
     for {path, mode} <- scripts,
         do: assert(mode == "100755", "#{path} is stored #{mode}: not executable on a Linux clone")
+
+    # (round E1) a new script not yet in git: added on Windows (no file
+    # modes, core.filemode false) it would be stored 644 — said now, with how
+    {new, 0} = System.cmd("git", ~w(ls-files --others --exclude-standard))
+
+    for path <- String.split(new, "\n", trim: true),
+        not String.ends_with?(path, ".eex"),
+        File.regular?(path),
+        match?("#!" <> _, File.read!(path)) do
+      flunk("#{path} isn't in git yet — add it executable: git add --chmod=+x #{path}")
+    end
   end
 
   # a NUL character in a text file makes git treat it as binary (no diffs,

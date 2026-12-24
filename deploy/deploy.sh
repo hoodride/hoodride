@@ -1,15 +1,26 @@
 #!/bin/bash
 # (round D1) run with sh (dash: no BASH_SOURCE) — handed to bash first
 [ -n "${BASH_VERSION:-}" ] || exec bash "$0" "$@"
-# Build and switch to a new release (run from the project, as your own user,
-# after `git pull`):
+# Switch to a new release (run from the project, as your own user):
 #
-#   deploy/deploy.sh
+#   deploy/deploy.sh 2026.12.0   a released version, the project here checked
+#                                out at its tag (git checkout v2026.12.0):
+#                                downloaded from GitHub, checked it's signed
+#                                with the project's key (fetch_release.sh)
+#   deploy/deploy.sh 2026.11.0 --downgrade
+#                                an older version than the running one
+#   deploy/deploy.sh             built here instead (deploy/build_release.sh;
+#                                needs Erlang + Elixir: install_beam.sh —
+#                                said, before anything is built, if missing)
+#   deploy/deploy.sh --downgrade built here, from older code than the running
+#                                one
 #
-# Builds next to the running one, switches /opt/hoodride/current, restarts,
+# Puts it next to the running one, switches /opt/hoodride/current, restarts,
 # and checks the app answers on its socket the way cloudflared reaches it —
 # if not, puts the database back as it was (its copy, made just before)
-# and switches back to the previous one. Keeps the last 3 of each.
+# and switches back to the previous one. Keeps the newest 3 database copies
+# and the newest 3 of its own release folders (YYYYMMDD-HHMMSS): any other
+# folder there is left alone, and a FOLDER.part is only reported.
 set -euo pipefail
 APP=/opt/hoodride
 # (cleanup batch — BashFAQ/028) its own folder, made absolute BEFORE any
@@ -18,8 +29,18 @@ APP=/opt/hoodride
 # (round C1 — bug-bash: with CDPATH set, cd prints the folder it found,
 # captured here as a second line: cleared, and cd's own output dropped)
 HERE="$(CDPATH='' cd -- "$(dirname -- "${BASH_SOURCE[0]}")" >/dev/null && pwd)"
-. "$HOME/beam/env.sh"   # Erlang + Elixir (deploy/install_beam.sh)
 cd "$HERE/.."
+# (round E3) the folder as a command can take it (a space in it: quoted),
+# for the commands said below
+HERE_Q="$(printf '%q' "$HERE")"
+VERSION="${1:-}"; DOWNGRADE="${2:-}"
+# (round E5) built here from older code than the running release: asked for
+if [ "$#" = 1 ] && [ "$VERSION" = --downgrade ]; then VERSION=""; DOWNGRADE=--downgrade; fi
+# (round E3) an empty version ("$V" unset) is a mistake, never "build here"
+case "$#:${1:+x}:${2:-}" in
+  0:: | 1:x: | 2:x:--downgrade) ;;
+  *) echo "usage: deploy/deploy.sh [VERSION] [--downgrade]"; exit 2 ;;
+esac
 
 # (the deploy lock) one deploy at a time (next batch — flock(1)'s own
 # pattern: a second one started meanwhile, from another window, stops here
@@ -28,13 +49,28 @@ cd "$HERE/.."
 exec 9>"$APP/.deploy.lock"
 flock -n 9 || { echo "deploy: another deploy is running — wait for it to finish"; exit 1; }
 
+# (round E1) a released version is installed by its own scripts — the
+# project here at exactly its tag, unchanged — and is never older than the
+# running one unless asked (deploy/version_check.sh). FIRST: every check
+# after this one is this version's
+running_commit="$(cat "$APP/current/COMMIT" 2>/dev/null || true)"
+running="$(cut -d' ' -f2 "$APP/current/releases/start_erl.data" 2>/dev/null || true)"
+if [ -n "$VERSION" ]; then
+  "$HERE/version_check.sh" "$VERSION" "$running" "$running_commit" "$DOWNGRADE"
+else
+  # (round E5) built here: never from older code than the running release
+  # unless asked — the same commit check, and (round E6) when the commits
+  # can't tell, this copy's version against the running one
+  "$HERE/commit_check.sh" "$running_commit" "$DOWNGRADE" "" "$running"
+fi
+
 # the daily removal of old database copies must be on (the privacy page:
 # copies kept up to 14 days) — a server set up before it existed hasn't got
 # it: setup.sh installs it, and the helpers below too — so this is asked
 # FIRST: one setup.sh run, not two stops (round 12). Before anything is built
 if ! systemctl is-enabled --quiet hoodride-copies-prune.timer 2>/dev/null; then
   echo "deploy: the daily removal of old database copies isn't on — run first:"
-  echo "  sudo bash $PWD/deploy/setup.sh"
+  echo "  sudo bash $HERE_Q/setup.sh"
   exit 1
 fi
 
@@ -43,7 +79,7 @@ fi
 # days: a daily file's oldest line is then 14 at most)
 if ! cmp -s deploy/journald-hoodride.conf /etc/systemd/journald.conf.d/hoodride.conf; then
   echo "deploy: the journal's settings aren't this version's — run first:"
-  echo "  sudo bash $PWD/deploy/setup.sh"
+  echo "  sudo bash $HERE_Q/setup.sh"
   exit 1
 fi
 
@@ -53,7 +89,7 @@ fi
 # apply it
 if ! cmp -s deploy/cloudflared.service /etc/systemd/system/cloudflared.service; then
   echo "deploy: the tunnel's settings aren't this version's — run first:"
-  echo "  sudo bash $PWD/deploy/setup.sh"
+  echo "  sudo bash $HERE_Q/setup.sh"
   exit 1
 fi
 
@@ -62,30 +98,53 @@ fi
 # after its settings changed (next batch: units_check.sh)
 "$HERE/units_check.sh"
 
+# a released version: the project's key (setup.sh installs it) must be
+# THIS version's — checked before anything is downloaded. A different key
+# installed is said loudly (round E1): it changes only when the project
+# announces it, and setup.sh replaces it only when told to
+# (round E11 — minisign's format) a key's id is IN the key: bytes 2-9 of
+# its second line, stored lowest first; the first line is free text.
+# (Round E12) A file it can't be read from: "unreadable"
+key_id() { local id; id="$(sed -n 2p "$1" 2>/dev/null | base64 -d 2>/dev/null | od -An -tx1 -j2 -N8 2>/dev/null | tr -d ' \n' | fold -w2 | tac | tr -d '\n' | tr a-f A-F)" || true; [ "${#id}" = 16 ] || id=unreadable; echo "$id"; }
+if [ -n "$VERSION" ] && ! cmp -s deploy/release.pub /usr/local/share/hoodride/release.pub; then
+  if [ -e /usr/local/share/hoodride/release.pub ]; then
+    echo "deploy: this version is signed with ANOTHER key than the one installed ($(key_id /usr/local/share/hoodride/release.pub) → $(key_id deploy/release.pub))."
+    echo "  Only if the project announced a new key: sudo bash $HERE_Q/setup.sh --new-release-key"
+    # (round E16 — TUF: a key change nobody announced is never trusted)
+    echo "  Otherwise — no new key announced on the releases page: don't install it, report it (SECURITY.md)."
+  else
+    echo "deploy: the project's release key isn't installed — run first:"
+    echo "  sudo bash $HERE_Q/setup.sh"
+  fi
+  exit 1
+fi
+
 # the root-owned helpers (sudo_rules.sh) must be THIS version's — an old
 # database copy step with a new deploy could copy the wrong files. Stopped
 # before anything is built: reinstalling them asks for your password.
 for pair in db_copy.sh:hoodride-db-copy host.sh:hoodride-host socket_get.sh:hoodride-socket-get admin_link.sh:hoodride-admin-link admin_remove.sh:hoodride-admin-remove migrate.sh:hoodride-migrate; do
   if ! cmp -s "deploy/${pair%%:*}" "/usr/local/sbin/${pair#*:}"; then
     echo "deploy: /usr/local/sbin/${pair#*:} isn't this version's deploy/${pair%%:*} — run first:"
-    echo "  sudo bash $PWD/deploy/sudo_rules.sh"
+    echo "  sudo bash $HERE_Q/sudo_rules.sh"
     exit 1
   fi
 done
 
 NEW="$APP/releases/$(date -u +%Y%m%d-%H%M%S)"
-export MIX_ENV=prod
-mix deps.get --only prod
-mix release --overwrite --path "$NEW"
-# the cookie is RELEASE_COOKIE in /etc/hoodride/env; this copy anyone could read
-rm -f "$NEW/releases/COOKIE"
-# our own JS minified in the RELEASE only (the source here stays readable):
-# esbuild, settings in config :esbuild — Mix.Tasks.Hoodride.Minify. Before
-# the switch: a failure stops here, the running release untouched. The
-# esbuild program is kept in ~/.cache/hoodride between deploys (this folder
-# may be a fresh copy): no download unless the configured version changed
-STATIC="$(ls -d "$NEW"/lib/hoodride-*/priv/static)"
-mix hoodride.minify --in-place "$STATIC" --keep "$HOME/.cache/hoodride"
+# before the switch: a failure stops here, the running release untouched
+if [ -n "$VERSION" ]; then
+  "$HERE/fetch_release.sh" "$VERSION" "$NEW" "$(git rev-parse HEAD)"
+else
+  # (round E12) built here: Erlang + Elixir needed (SELF_HOSTING.md step 3)
+  [ -r "$HOME/beam/env.sh" ] ||
+    { echo "deploy: building here needs Erlang and Elixir — run first: $HERE_Q/install_beam.sh (SELF_HOSTING.md, step 3)"; exit 1; }
+  . "$HOME/beam/env.sh"   # Erlang + Elixir (deploy/install_beam.sh)
+  # (round E13) built beside the folder (FOLDER.part, as a download is) and
+  # renamed once whole: a build that stops half way is never counted as a
+  # release when the newest 3 are kept
+  "$HERE/build_release.sh" "$NEW.part"
+  mv -T "$NEW.part" "$NEW"
+fi
 
 # (round B10) the older database copies pruned to the newest 2 FIRST: this
 # deploy's own copy makes 3 — and a retry after one that failed (short of
@@ -107,8 +166,30 @@ echo "server: up since $(uptime -s)$([ -f /var/run/reboot-required ] && echo ' �
 sudo /usr/local/sbin/hoodride-db-copy prune 3
 sudo /usr/local/sbin/hoodride-db-copy prune-old 13
 
-# keep the newest 3 (never the live one)
+# keep the newest 3 (never the live one) — (round E11) a FOLDER.part a
+# killed download left isn't one of them. (Round E13) The folders from a
+# glob, never ls's lines (a name with a line break in it named another
+# folder), in order; each compared fully resolved, as the live one is
+# (the app folder may be reached through a link)
 live="$(readlink -f "$APP/current")"
-ls -1d "$APP"/releases/*/ 2>/dev/null | sed 's:/$::' | sort | head -n -3 | while read -r old; do
-  [ "$old" = "$live" ] || rm -rf "$old"
+# (round E14) Only a deploy's own folders (its name: YYYYMMDD-HHMMSS) —
+# one parked here by hand is never counted, never removed. One that can't
+# be removed is said: the new release is live all the same
+releases=()
+for d in "$APP"/releases/*/; do
+  [ -d "$d" ] || continue
+  d="${d%/}"
+  [[ "${d##*/}" =~ ^[0-9]{8}-[0-9]{6}$ ]] && releases+=("$d")
+done
+for ((i = 0; i < ${#releases[@]} - 3; i++)); do
+  old="${releases[$i]}"
+  # (round E15) rm's own reason shown above, and the command to finish it
+  [ "$(readlink -f -- "$old")" = "$live" ] || rm -rf -- "$old" ||
+    echo "deploy: couldn't remove the old release $old — the new release is live. To remove it: chmod -R u+rwX $(printf '%q' "$old") && rm -rf $(printf '%q' "$old")"
+done
+# (round E12, owner: a deploy never removes it itself) a FOLDER.part a
+# killed download or a stopped build left: only told about
+for part in "$APP"/releases/*.part; do
+  [ -d "$part" ] || continue
+  echo "deploy: a stopped download or build left $part — it isn't used. To free its space: chmod -R u+rwX $(printf '%q' "$part") && rm -rf $(printf '%q' "$part")"
 done

@@ -23,9 +23,10 @@ in `deploy/`, tested under systemd on Ubuntu 24.04.
 
 ## What you need
 
-- **A server** running **Ubuntu 24.04**, that you reach with an SSH key.
-  hoodride.app runs on 2 CPUs and 4 GB of memory; it builds the app on the
-  server, so we'd suggest at least 2 GB. Pick a provider with basic DDoS
+- **A server** running **Ubuntu 24.04** on an **x86-64 (amd64)** processor —
+  releases are built for it (not ARM) — that you reach with an SSH key.
+  hoodride.app runs on 2 CPUs and 4 GB of memory; a released version is
+  downloaded ready-built (building on the server yourself needs about 2 GB). Pick a provider with basic DDoS
   protection.
 - **A domain on Cloudflare** (the free plan is enough).
 - **Google sign-in keys**: [GOOGLE_SETUP.md](GOOGLE_SETUP.md), about 10
@@ -34,16 +35,30 @@ in `deploy/`, tested under systemd on Ubuntu 24.04.
 ## Setting it up
 
 1. **Log in with your SSH key** as a normal user with `sudo` (not root).
-2. **Get the code:**
+2. **Get the code**, at the newest version on the
+   [releases page](https://github.com/hoodride/hoodride/releases) — VERSION
+   below is that number, like `2026.12.0`:
    ```
    git clone https://github.com/hoodride/hoodride.git ~/hoodride
    cd ~/hoodride
+   git checkout vVERSION
    ```
-3. **Erlang and Elixir**, the same versions Hood Ride is tested on, with
-   their checksums verified: `deploy/install_beam.sh`
+   The copy now sits at that version, not on a branch: to update, check
+   out the next version (see Update below) — never `git pull`.
+3. **Erlang and Elixir**, only to build the app on the server yourself
+   (step 7 without a version): the same versions Hood Ride is tested on,
+   with their checksums verified: `deploy/install_beam.sh`. A released
+   version carries its own Erlang and needs neither.
 4. **Server setup:** `sudo deploy/setup.sh --harden`
    - creates the app's user, folders and settings file, and installs
      `cloudflared` from Cloudflare's own package source;
+   - installs `minisign` (Ubuntu's own package) and the project's release
+     key (`deploy/release.pub`), which every version you install must be
+     signed with. It prints `release key: C5154E483301C36F` — the project's
+     key. If it prints another, stop: that copy isn't the project's — delete
+     `~/hoodride`, clone it again from https://github.com/hoodride/hoodride
+     (step 2), and run `sudo bash deploy/setup.sh --new-release-key`; if it
+     prints another again, report it (SECURITY.md);
    - `--harden` also turns on the firewall (SSH only, rate-limited), turns
      off root and password logins over SSH, installs security fixes
      automatically (restarting at 10:00 UTC only when one needs it), keeps
@@ -81,12 +96,19 @@ in `deploy/`, tested under systemd on Ubuntu 24.04.
    need it again. (`tunnel login` also adds a "Cloudflare Tunnel" API token
    to your Cloudflare account; you can delete it there once the tunnel is
    set up.)
-7. **Start it:** `deploy/deploy.sh`, then
-   `sudo systemctl enable --now cloudflared`
+7. **Start it:** `deploy/deploy.sh VERSION` — the version you checked out
+   in step 2, like `2026.12.0` — then `sudo systemctl enable --now cloudflared`
 
-   `deploy.sh` builds the app, switches to the new version, restarts it and
-   checks it answers the way `cloudflared` reaches it. If it doesn't, it
-   switches back to the previous version.
+   `deploy.sh` downloads that version and checks it's signed with the
+   project's key (`deploy/release.pub`, installed by `setup.sh`): anything
+   else — another key, a changed or cut-off file, another version's file —
+   is refused before anything changes. It also stops, saying how, when the
+   project here isn't exactly that version (its scripts install it). Then it switches to the new version,
+   restarts it and checks it answers the way `cloudflared` reaches it. If it
+   doesn't, it switches back to the previous version. (`deploy/deploy.sh`
+   with no version builds the app here instead: step 3 first. It too
+   refuses code older than the running release's, unless
+   `deploy/deploy.sh --downgrade`.)
 8. **Check it:**
    - `https://YOUR-DOMAIN` opens, with no redirect loop;
    - Google sign-in works, and the map connects;
@@ -103,10 +125,38 @@ in `deploy/`, tested under systemd on Ubuntu 24.04.
 
 | | |
 |---|---|
-| Update | `cd ~/hoodride && git pull && deploy/deploy.sh` (keeps the last 3 versions). If it stops and says to run `setup.sh` or `sudo_rules.sh` first, run that, then `deploy/deploy.sh` again. The update that brings this version cleans the database once (SQLite's VACUUM — what was deleted before is wiped from the file): it needs free disk of about 3× the database's size on the disk of `/var/lib/hoodride` (its temporary copy is kept there too). Database changes run as their own step of the update — after the database copy, before the new version starts, with no time limit — so a large database only makes the update take longer. If one fails (short of space, say), the copy is put back and the running version starts again: free some space and run the update again. This version's update also needs `sudo bash deploy/setup.sh` once first — it installs the new helper (hoodride-migrate) and the tunnel's new settings, and restarts the tunnel: the site is unreachable for about 30 s or a little more, so run it at a quiet time; the update stops and says so. Each later update that changes the database needs free disk of about 3× its size (most change nothing, and need none) |
+| Update | `cd ~/hoodride && git fetch --tags && git checkout vVERSION && deploy/deploy.sh VERSION`, VERSION the newest on the [releases page](https://github.com/hoodride/hoodride/releases), like `2026.12.1`. It keeps the newest 3 deploys' folders in `/opt/hoodride/releases` (a redeploy or a deploy that switched back counts as one); a folder you put there yourself under another name than a deploy's (YYYYMMDD-HHMMSS) is left alone, and a leftover `….part` from a stopped download or build is only reported, with the command to remove it. Changed files of your own: see "Changing the code itself" under Make it yours. **An install from before releases:** see "Updating an install from before releases" below the table. It stops, saying how, when the project here isn't exactly that version. It stops when VERSION is older than the running one, or the running one was built from code this version doesn't contain (built here from newer code, say): to go back anyway, `deploy/deploy.sh VERSION --downgrade`. And it stops when `setup.sh` or `sudo_rules.sh` must run first: run that, then the same command again. If a version is signed with another key than the one installed, it stops and says so: that happens only when the project announces a new key on the [releases page](https://github.com/hoodride/hoodride/releases) — then `sudo bash deploy/setup.sh --new-release-key`; with no such announcement, don't install it: report it (SECURITY.md). Database changes run as their own step of the update — after the database copy, before the new version starts, with no time limit — so a large database only makes the update take longer. If one fails (short of space, say), the copy is put back and the running version starts again: free some space and run the update again. An update that changes the database needs free disk of about 3× its size on the disk of `/var/lib/hoodride` (most change nothing, and need none) |
 | Logs | `journalctl -u hoodride` (`-f` to follow, `-p warning` for warnings and errors) |
 | Status / restart | `systemctl status hoodride`, `sudo systemctl restart hoodride` |
 | Tunnel | `journalctl -u cloudflared`, `systemctl status cloudflared` |
+
+**Updating an install from before releases** (once; after that, the
+Update row above). Files you changed yourself: first commit them on a
+branch of yours, as in "Changing the code itself" below (from a copy that
+isn't a git clone: bring them over from `~/hoodride.old`).
+- a git clone (updated with `git pull`): `cd ~/hoodride && git fetch --tags && git checkout vVERSION`,
+  then `sudo bash deploy/setup.sh` (this version's: it installs minisign
+  and the project's key), then `deploy/deploy.sh VERSION`;
+- a copy that isn't a git clone: `cd && mv ~/hoodride ~/hoodride.old && git clone https://github.com/hoodride/hoodride.git ~/hoodride && cd ~/hoodride && git checkout vVERSION`,
+  then `sudo bash deploy/setup.sh` and `deploy/deploy.sh VERSION` (your
+  settings live in `/etc/hoodride/env`, not in that folder; delete
+  `~/hoodride.old` once it runs).
+
+**What the signature covers:** a version is installed only if it was
+signed with the project's key, for that version, file and commit, and the
+scripts installing it are that same commit's. It protects against a
+changed or swapped download, and it stops anyone who can push to the
+project but isn't its owner from publishing a release on their own (only
+the owner — the repository's only admin — can create version tags and
+approve a signing; a change pushed to the project is in the owner's next
+release, so only the owner pushes). It can't protect against someone who takes over the
+owner's GitHub account — that account's two-factor login is what guards
+it. The scripts doing these checks come from your git copy, as GitHub
+serves it: a later updater, installed once by root, will check each
+version before running any of it. The first install trusts the key it
+gets from GitHub, as SSH does, and as apt does for a third-party source.
+`minisign` comes from Ubuntu's "universe" section: its security fixes come
+with Ubuntu Pro (free for personal use).
 
 **Backups:** accounts live in one SQLite file, `/var/lib/hoodride/hoodride.db`,
 with profile photos beside it in `avatars/` and the admin's logo and
@@ -175,6 +225,26 @@ inviting anyone, set these in the admin panel (below), on its Home page:
 
 The settings are kept in the database; the logo and preview picture in a
 `brand` folder beside it.
+
+**Changing the code itself** (the terms version, the legal pages' text, a
+`config/config.exs` line — anything above that's a file, not a panel
+setting): a released version is installed only from a copy of the project
+exactly as released, so keep your changes on a branch of your own and build
+on the server — install Erlang and Elixir first (step 3):
+```
+cd ~/hoodride && git switch -c mine        # once, from the version you run
+git config user.name "Your name" && git config user.email "you@example.com"   # once
+# edit, then: git add -A && git commit -m "our terms"
+deploy/deploy.sh                           # builds this copy here
+```
+To update: `git fetch --tags && git merge --no-edit vVERSION` (on your
+branch; fix any clash) — if the merge changed `deploy/install_beam.sh`, run
+it again first (a newer Erlang or Elixir) — then `deploy/deploy.sh` again. It refuses older code
+than the running release's, as an update does (to go back anyway:
+`deploy/deploy.sh --downgrade`). To return to released versions (your
+changes left behind):
+`git checkout vVERSION && deploy/deploy.sh VERSION --downgrade` — your
+branch's commit isn't in the release's history.
 
 **Your contact email:** a free way to have an address at your own domain:
 Cloudflare **Email Routing** (Email → Email Routing) forwards it to an

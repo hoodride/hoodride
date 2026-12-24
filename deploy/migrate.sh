@@ -75,7 +75,12 @@ esac
 # from elsewhere would run as the app's user whatever it holds
 # (no release at all: said so, never a silent exit — BashFAQ 004)
 shopt -s nullglob
-rels=("$RELEASES"/*/)
+rels=()
+# (round E14) only a deploy's own folders (YYYYMMDD-HHMMSS): never a
+# FOLDER.part a stopped build or download left, which sorts after its name
+for d in "$RELEASES"/*/; do
+  [[ "$(basename "$d")" =~ ^[0-9]{8}-[0-9]{6}$ ]] && rels+=("$d")
+done
 shopt -u nullglob
 if [ -n "${1:-}" ]; then
   rel="$(readlink -f -- "$1")"
