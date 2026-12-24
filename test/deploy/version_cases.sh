@@ -139,6 +139,15 @@ chmod +x "$R/fakegit/git"
 out="$(PATH="$R/fakegit:$PATH" bash "$R/repo/deploy/version_check.sh" 2026.12.0 "" 2>&1)"
 echo "case dubious: exit $? | $(printf '%s' "$out" | tr '\n' '|')"
 
+# a .git pointing nowhere, as newer git says it (2026: "gitfile does not
+# point to a valid repository" — GitHub's runner, git 2.56): still how to
+# make one, not git's raw words (a stand-in git: this machine's is older)
+mkdir -p "$R/newgit"
+printf '#!/bin/sh\necho "fatal: gitfile does not point to a valid repository: $PWD/.git" >&2\nexit 128\n' > "$R/newgit/git"
+chmod +x "$R/newgit/git"
+out="$(PATH="$R/newgit:$PATH" bash "$R/repo/deploy/version_check.sh" 2026.12.0 "" 2>&1)"
+echo "case broken_git_new: exit $? | $(printf '%s' "$out" | tr '\n' '|')"
+
 # --- release_key.sh: root's copy of the project's key
 mkdir -p "$R/k/deploy"; cp "$PROJ/deploy/release_key.sh" "$R/k/deploy/"
 M="$(command -v minisign || echo "$HOME/.local/minisign/usr/bin/minisign")"

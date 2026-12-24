@@ -770,6 +770,8 @@ defmodule Hoodride.ReleasePipelineTest do
             # (round E3, git's own answer) a .git pointing nowhere, and a plain
             # copy inside another git copy: not this folder's own
             {"broken_git", "isn't a git copy of the project — make one in its place:"},
+            # (GitHub's git 2.56) the same, in newer git's words
+            {"broken_git_new", "isn't a git copy of the project — make one in its place:"},
             {"inside_other_repo", "/home/hoodride isn't a git copy of the project"},
             # git refusing the folder: its own words
             {"dubious", "git can't read "}
@@ -930,7 +932,7 @@ defmodule Hoodride.ReleasePipelineTest do
 
       # (round E14 — git-restore(1)) the hint undoes staged changes too
       assert cases["staged"] =~ "git restore --source=HEAD --staged --worktree ."
-      assert map_size(cases) == 78, out
+      assert map_size(cases) == 79, out
     end
 
     defp run_cases(out) do

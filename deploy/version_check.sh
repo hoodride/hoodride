@@ -45,7 +45,10 @@ errors="$(mktemp)"
 trap 'rm -f "$errors"' EXIT
 if ! top="$(LC_ALL=C git rev-parse --show-toplevel 2>"$errors")"; then
   said="$(cat "$errors")"
-  grep -q "not a git repository" <<<"$said" && not_git
+  # (a .git pointing nowhere: "not a git repository" until 2026, then
+  # "gitfile does not point to a valid repository" — git's patch
+  # read_gitfile_gently(): return non-repo path on error; GitHub's git 2.56)
+  grep -qE "not a git repository|gitfile does not point to a valid repository" <<<"$said" && not_git
   echo "deploy: git can't read $PWD: $said"
   exit 1
 fi
