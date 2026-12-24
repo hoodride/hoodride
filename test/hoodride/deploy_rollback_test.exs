@@ -355,6 +355,10 @@ defmodule Hoodride.DeployRollbackTest do
       esac
       """)
 
+      # (GitHub's Linux: switch.sh runs these stand-ins itself — they must be
+      # executable; WSL's /mnt/c shows every file executable, /tmp doesn't)
+      File.chmod!(systemctl, 0o755)
+
       # (round B7 — the release phase, Heroku/Fly/Northflank: the new
       # release's database changes run on their own, no time limit, after
       # the copy and before it starts — a fake changing the database as a
@@ -375,12 +379,16 @@ defmodule Hoodride.DeployRollbackTest do
       exit 0
       """)
 
+      File.chmod!(migrate, 0o755)
+
       dbcopy = Path.join(ctx.root, "dbcopy.sh")
 
       File.write!(
         dbcopy,
         ~s(#!/bin/bash\n[ "$1" = restore ] && echo "restore" >> "$FAKE_APP/log"\nexec bash "#{slash(File.cwd!())}/deploy/db_copy.sh" "$@"\n)
       )
+
+      File.chmod!(dbcopy, 0o755)
 
       %{app: app, systemctl: systemctl, dbcopy: dbcopy, migrate: migrate}
     end
@@ -483,6 +491,8 @@ defmodule Hoodride.DeployRollbackTest do
       kill -HUP $PPID
       exit 1
       """)
+
+      File.chmod!(late, 0o755)
 
       env =
         switch_env(ctx, ~S{[ -e "$FAKE_APP/healthy_$(basename "$(cat "$FAKE_APP/current")")" ]})
@@ -1117,6 +1127,7 @@ defmodule Hoodride.DeployRollbackTest do
     test "cut off during the copy: the running release starts again, nothing switched", ctx do
       stop_then_die = Path.join(ctx.root, "dbcopy_dies.sh")
       File.write!(stop_then_die, "#!/bin/bash\nkill -TERM $PPID\nsleep 1\nexit 1\n")
+      File.chmod!(stop_then_die, 0o755)
       env_ctx = %{ctx | dbcopy: stop_then_die}
       assert {_, code} = switch(env_ctx)
       assert code != 0
