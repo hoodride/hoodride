@@ -4896,10 +4896,10 @@ here say the rest.
   owner's Approve). Servers: Ubuntu 24.04 on x86-64 (the release is built
   on GitHub's ubuntu-24.04 runner, which is x64).
   Not someone holding the owner's GitHub account — its two-factor login
-  guards that; the scripts doing the checking come from the git copy, so
-  part 2's updater (installed once by root, checking a version before
-  running any of it) closes that fully. Trust on first use, as SSH, and
-  apt for a third-party source.
+  guards that. A deploy by hand runs the checking scripts from the git
+  copy; the updater (below) runs root's own, and installs each version
+  with the scripts inside its signed download. Trust on first use, as SSH,
+  and apt for a third-party source.
   **Making a release** (the owner says "release"): set `version:` in
   mix.exs to YEAR.MONTH.COUNT, commit, push (the checks run); then
   `git tag vYEAR.MONTH.COUNT && git push origin vYEAR.MONTH.COUNT`; the
@@ -4929,9 +4929,248 @@ here say the rest.
   environment `release`: "Allow administrators to bypass" unticked;
   `deploy/release.pub` = the
   public half. A run waiting for Approve fails after 30 days (GitHub); the
-  built file is kept 30 days to match. Planned (part 2): signed
-  "latest" information with an expiry for the Update button (TUF's freeze
-  attack); build provenance (artifact attestations) later.
+  built file is kept 30 days to match. Not yet: signed "latest"
+  information with an expiry (TUF's freeze attack — someone between the
+  server and GitHub's HTTPS, or GitHub itself, hiding a newer release; an
+  OLDER one is already refused); build provenance (artifact attestations).
+- **Updates from the panel** (wizard part 2, owner 2026-12-25): Admins →
+  Updates (HoodrideWeb.AdminUpdateController, Hoodride.Updates) — Check
+  for updates asks GitHub's REST API for the newest release (no key;
+  GitHub sees the server's address; its redirects followed, as GitHub
+  says for a renamed project); Update installs the newest release AT THE
+  TIME IT RUNS (asked again then — the Activity note names it; an older
+  one: the terminal), with a recent Google confirmation (sudo mode) and
+  the Activity entry written FIRST (the attempt logged — OWASP). Never on
+  a version built on the server. The app never runs anything as root
+  (hoodride.service: NoNewPrivileges — no sudo, no polkit): it only makes
+  the empty file `/var/lib/hoodride/update-request`; systemd's
+  `hoodride-update.path` (PathExists) starts `hoodride-update.service`,
+  root's oneshot — one unit, so never two at once; `sudo hoodride-update`
+  starts the same unit and prints its steps (one already running this
+  boot: followed). The updater
+  (deploy/update.sh → /usr/local/sbin/hoodride-update) removes the request
+  first (systemd checks the path again when it ends; a folder planted
+  there removed whole; deploy.sh refuses while the unit's ActiveState is
+  anything but inactive/failed — a oneshot is "activating" while it runs,
+  never "active") and READS nothing in it; refuses a link in place of
+  /opt/hoodride or its releases (round P1 — CERT POS01-C: root would act
+  where it points; setup.sh refuses them too, and makes releases AS the
+  admin, never chown'ing inside the admin's folder — CVE-2017-16933's
+  class); reads the running version AS THE ADMIN (runuser), a few bytes,
+  given up after 5 s (a FIFO), a version only; updates only a version
+  installed from a release (its
+  RELEASE file, fetch_release.sh — one built on the server is the
+  admin's own code); asks GitHub for the newest (newer by numbers, never
+  text); downloads and checks it as root into its own folder
+  (/usr/local/sbin/hoodride-fetch = fetch_release.sh, `signed`: the commit
+  the signature names); runs the NEW version's own setup.sh as root from
+  that copy (a Debian package's own install scripts — its release_key.sh
+  stops on a key nobody announced) — but first checks the deploy lock as
+  the admin (`flock -n`: a deploy by hand running, nothing put in place;
+  deploy.sh in turn refuses while the updater runs); then switches AS THE
+  ADMIN (runuser —
+  CERT POS01-C: root never writes by name into the admin's /opt/hoodride):
+  the copy's own deploy.sh `--from VERSION FOLDER`, the same few sudo rules
+  as a deploy by hand. Steps come back as `::step NAME` / `::result WORD`
+  lines (switch.sh and fetch_release.sh print them only under
+  HOODRIDE_STEPS); only those words are taken. Each step goes to
+  `/var/lib/hoodride-update/status` (root's, 0755; KEY=VALUE lines, renamed
+  into place whole, with the boot it ran in) — the app reads only its
+  known words, never a link, never over 1 KB; a "running" from an earlier
+  boot (a reboot, a power cut) shows as `interrupted`. The new version not
+  answering: switch.sh switches back ONCE and stops (AWS: no rollback
+  loops) — `switched_back`, or `down` if neither answers. Stopped part way
+  (a shutdown, the 10:00 UTC restart, `systemctl stop`): KillMode=mixed —
+  the stop signal to the updater only, which ignores it and runs to its
+  end, the rollback included; up to 30 minutes (TimeoutStopSec=1800, as
+  Ubuntu 24.04's unattended-upgrades.service), then killed — ExecStopPost
+  (`--stopped`) marks a status still "running" `interrupted`. (Round P16 —
+  the standard: the tool says where it got to, the runbook only reads it —
+  AWS OPS07-BP03, Lightdash's upgrade status.) The status also keeps the
+  run's database copy (`copy=`, taken from db_copy.sh's "database copied"
+  line, a YYYYMMDD-HHMMSS name only), and the next run says first where a
+  run that never ended got to: "update: the update before this one was
+  stopped at: STEP (from X to Y); its database copy: NAME". (Round P17 —
+  GitLab/MongoDB restore only while nothing serves, Cloudera: a rollback
+  loses what was written since; dpkg: the tool keeps an unfinished job's
+  facts.) The recovery goes FORWARD: update again until live; a copy is
+  put back only when nothing answers. What to put back is kept as `orig=`
+  ("COPY FROM": the copy from before the database was first changed and
+  not put back) and carried from run to run — a later run's copy is of the
+  changed database, never taken in its place — until a run goes live, the
+  run that made it puts it back itself, or (round P18 — the A/B update
+  standard: Android's update_verifier, systemd's boot assessment: the way
+  back kept only until the running system checks good) a run finds the app
+  answering its health check, however it got there (round P19: asked only
+  once the run's status is written — `sudo hoodride-update` waits 30 s for
+  it; while hoodride is active, activating or reloading, up to 30 times a
+  second apart — systemd.service: Type=simple is "active" once forked,
+  before the app answers), or (round P19 — the copy's own mark, as dpkg
+  keeps each package's state with it) its copy is no longer `unsettled`:
+  put back by `restore`, settled, or gone; or (round P20 — the same
+  standard where it puts the check: as the system comes up, Android's
+  update_verifier, systemd's boot assessment; Octopus Deploy: a backup from
+  before is no way back once the app takes writes) after EACH start of the
+  app, however it was started: hoodride-verify.service (root oneshot,
+  pulled in by hoodride.service with Wants=, ordered After= it — measured:
+  `systemctl start hoodride` doesn't wait for it) runs `hoodride-update
+  --started`, which waits for a running update's lock, then, the app
+  answering (round P23 — as a Kubernetes readiness probe, asked for as long
+  as it runs: every second for 5 minutes, then every 10 s, the probe's
+  default period — never given up on a timer: a start with long database
+  changes answers late; round P25 — systemd's own PartOf=: the app stopped
+  or restarted, the check stopped or restarted with it (stopped while
+  asking, it says the copy kept), its own start limit off; rounds P23–P25
+  read the app's state instead and each found a moment mid-restart where it
+  misled — measured with PartOf=, systemd 255: a check running whenever the
+  app is up, through restarts, stop then start, crashes and the start limit),
+  settles the carried copy and empties `orig=` (round P21 — CWE-367: the
+  lock held only to read — a status still "running" then marked
+  `interrupted`, as `--stopped` does — and again to check the run id and
+  the copy unchanged and write; never while the app is asked, so an update
+  asked meanwhile never waits out the asking, and `--stopped` waits 5 s for
+  the lock; changed meanwhile (an update ran, or a copy put back or settled
+  by hand — it logs which: another run's status, or the copy put back or settled — a start of the app while the check
+  runs starts no second one: systemd folds it in, measured), it retries
+  from the top, as Kubernetes' RetryOnConflict and a level-triggered
+  controller: judged from the newest state, never the event — round P22:
+  judged until nothing is left, so a run cut off after its own copy,
+  carrying an earlier one, has both settled; a start of the app while the
+  check asks (systemd folds that start's check into the one running —
+  measured) is asked along with it; a 200 from the app is what settles a copy (round P26 — and
+  `db_copy.sh restore` refuses a settled one unless `restore --settled`,
+  as `zfs rollback` won't go past newer snapshots without -r: the runbook's
+  step 4 can't wipe what was written after the app answered — round P27:
+  every place that finds the app answered after a copy settles it: the
+  check after a start, and a run that finds the app answering at its start
+  or goes live; a restore of a copy already put back, the live database
+  exactly the copy, is done, nothing put back — idempotent; round P29: the
+  copy flushed to disk (`sync -f`, syncfs) before its `complete` list is
+  written and again after, and a restore's staged files flushed before
+  their renames and the put-back database before the mark goes — data
+  first, then the record that says it's done: reproduced, a power cut
+  within the ~30 s the kernel holds writes left the copy as empty files and
+  restore then deleted the live database), as the A/B standard
+  has it — the app can already change the live database itself); every run
+  that ends with one kept says it last ("update: if the app doesn't answer, the database from
+  before: copy …"), on `sudo hoodride-update`'s screen too. A shutdown
+  stops the app alongside (no ordering — an After= would deadlock: the
+  app's stop waiting on the updater's): a switch then switches back, the
+  database put back, but the app's start is refused until the reboot —
+  `down`, said in the past tense — after the reboot the version before
+  runs. setup.sh (run by every update) waits up to 10
+  minutes for apt's lock when installing, tries the package lists 3 times
+  30 s apart, and gives its own download a time limit. An update that fails
+  AFTER its settings step (round P5: before it — check, download,
+  signature, the deploy lock — nothing was put in place) leaves the old
+  version under the NEW version's system settings, as a deploy by hand
+  that failed after setup.sh did. The panel asks /admin/update/status and
+  draws its card again from /admin/update/card (both in :admin_watch —
+  never the admin's idle time: OWASP) from every second, less often while
+  nothing changes (×1.5, at most 5 s), a 429 or 503 waited out as its
+  Retry-After says; the Update button carries the run before
+  (`?started=ID`, read before asking — the updater begins within
+  milliseconds; the page waits only while that run is still the last),
+  and the status is read again right before the request (CWE-367: another
+  admin's update begun during the GitHub check — none asked on top). The
+  Activity entry first ("Update asked for" — a fact when written), and
+  "Update couldn't be started" after it if the
+  request failed. The run moved on: the card fetched and put in place only
+  if the answer is the Updates page; an answer that isn't (an error page
+  while the app restarts) is never the result: "No answer from the server — still asking" (round
+  P9 — a fact, never a guessed reason: a dropped network looks the same),
+  asked on.
+  Sent to sign in instead — the update's restart ends every admin session
+  (they live in memory): "Signed out…", and the page stops asking; the
+  Updates page asked for by its address when signed out is remembered
+  (phx.gen.auth's maybe_store_return_to — GETs that touch only, never the
+  page's own background asks — and a page of the menu only, never the
+  error log's download: round P4) and gone back to after signing in. Each
+  way a rollback ends has its own word (round P4 — AWS ECS's
+  ROLLBACK_SUCCESSFUL / ROLLBACK_FAILED, each with its reason): `down`
+  (switched back, the version before didn't answer either), `not_stopped`
+  (the app couldn't be stopped — the database not put back; round P6),
+  `left_stopped` (the
+  database not put back, or nothing to switch back to — the app stopped);
+  each said (round P5) as two whole sentences — what became of the new
+  version, by the step it ended at (its database changes failed / it
+  didn't start / it didn't answer), then what was done — in the panel and
+  in the terminal alike; the past tense, true whatever came after. While
+  the newest isn't known yet (asking GitHub, or it ended there), the
+  steps list only its first: no step named without its version. A first
+  deploy (no "current" yet) whose release fails leaves the app stopped,
+  never "current" pointing at itself (round P5 — readlink -e, not -f). The
+  path unit has its own brake — 10 runs in 60 s (round P5; round P12:
+  systemd's count of 200 never tripped for a real run of about half a
+  second, each asking GitHub — 60 an hour without a key, and asking on
+  while limited may ban the integration): a request that can't be removed
+  stops within seconds; no one using the panel comes near it.
+  Started again by setup.sh's enable --now once that minute is over
+  (round P7, measured on systemd 255: an ENABLED path unit keeps the
+  limit's count through start and reset-failed — within the minute the
+  next click is refused again; the docs say wait a minute rather than
+  more moving parts); deploy.sh refuses while it isn't active (round P6:
+  enabled alone isn't watching). Round P6 — the Update
+  button lets the APP start a rollback, so the database copy
+  (deploy/db_copy.sh) never acts as root in the app's folder: every file
+  there is read and written as the app's user (CERT POS01-C, least
+  privilege — a link it planted reaches nothing it couldn't already),
+  anything not a plain file refused, read without waiting (a pipe), written
+  only as a new file (O_EXCL), permission bits alone carried. Round P7 —
+  switch.sh first stops database changes left running by an update killed
+  part way (their own systemd-run unit outlives it), and does nothing at
+  all if they can't be stopped; the two-admins claim (Updates.claim) is
+  let go on every way out but a request made (CWE-772).
+  Round P8 — a pre-upgrade copy is rotated out (prune N) only once its
+  deploy went live or the copy was put back ("unsettled" marker — round
+  P9: written first, so a copy killed part way never takes a settled
+  one's place — cleared
+  by db_copy settle/restore — FirekeepHQ's PRE_UPDATE marker, instrukt's
+  "nothing deleted after a failed upgrade"); age (prune-old, the privacy
+  page's 14 days) removes every copy all the same. A copy reads at most
+  the size checked before it (dd count_bytes). The request file is
+  removed by root (round P9 — the standard spool layout: the app's own
+  folder under root's /var/lib, so the folder can't be swapped; rm -rf
+  never follows a link; removed as the app's user in round P8, a folder
+  tree the app locked could never go — test/deploy/request_cases.sh runs
+  every removal line as root against one). Known, not changed (round
+  P10): an app already taken over that keeps re-creating the request
+  while root removes it can make a removal fail now and then — the path
+  unit's limit then stops the button until setup.sh; it could do worse.
+  Round P11 — the request's removal is not essential (the updater reads
+  nothing in it): the unit's ExecStartPre carries systemd's "-" (its
+  failure ignored), update.sh and setup.sh go on and say so — a request
+  left only starts the updater again, until the path unit's limit stops it, and
+  sudo hoodride-update always runs. An unreadable status is reported as
+  such (Updates.unreadable?): the card watches it, offers no Update, says
+  the fact; Update is refused; the script asks on (an unknown status is
+  never an ending — Azure's asynchronous request-reply).
+  Database changes left running that can't be stopped end with switch.sh's
+  own word (changes_running — the app may be stopped: never "still
+  runs"). A new run asked clears the panel's last result (MAAS, Oozie:
+  a new operation clears the last one's status); each claim carries its
+  own reference, so letting it go never ends another admin's. Known, not
+  changed: a compromised app can keep asking for updates — its own
+  updates denied (GitHub's 60 an hour, the path unit's 10 a minute); it can do
+  worse already.
+  `--run` holds a lock in root's folder (flock, opened to read — Lennart
+  Poettering: flock in the service; round P4: 0600, root's alone —
+  flock(2) locks a file opened only to read, so anyone who could open it
+  could hold it — and closed for the commands run as the admin, which
+  could release it): a second run is refused before it touches anything,
+  and `--stopped` leaves the status alone while a run holds it. The
+  trigger is CONSUMED FIRST, by systemd (round P4): ExecStartPre removes
+  the request before the updater runs, so systemd's re-check of the path
+  when the run ends never finds it, whatever the run did (unless it
+  couldn't be removed — round P11: the path unit's limit stops that; one
+  left then is removed at the next boot — round P13: a tmpfiles.d rule,
+  run before path units start); with nothing
+  left to loop, StartLimitIntervalSec=0 in [Unit] (systemd.path: a service
+  that trips its start limit fails the path unit too — the button dead
+  until a reboot). deploy.sh refuses too when systemctl doesn't answer.
+  The release carries `deploy/` (build_release.sh) — signed with it.
+  Run on Linux: test/deploy/update_cases.sh (every way an update goes);
+  AdminUpdateTest; journeys `adminupdate` and `adminupdatewait`.
 
 ### The app
 - The map is made BEFORE the connection (it was blank for as long as the

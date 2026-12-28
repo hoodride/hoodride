@@ -20,6 +20,12 @@ mix deps.get --only prod
 mix release --overwrite --path "$OUT"
 # the cookie is RELEASE_COOKIE in /etc/hoodride/env; this copy anyone could read
 rm -f "$OUT/releases/COOKIE"
+# (wizard part 2) the server scripts IN the release, signed with it: the
+# updater (update.sh) installs a release with that release's own scripts,
+# never with ones on the server that anyone there could have changed (as a
+# Debian package carries its own install scripts)
+rm -rf "$OUT/deploy"
+cp -R deploy "$OUT/deploy"
 # our own JS minified in the RELEASE only (the source stays readable):
 # esbuild, settings in config :esbuild — Mix.Tasks.Hoodride.Minify. The
 # esbuild program is kept in CACHE between builds: no download unless the

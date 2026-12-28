@@ -455,9 +455,21 @@ msgstr "Chat ({name}) je završen – druga strana već neko vrijeme nije tu"
 msgid "Chats"
 msgstr "Chatovi"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Check for updates"
+msgstr "Provjeri ažuriranja"
+
 #: priv/static/app.js
 msgid "Check the {fields} (up to {max} letters each)."
 msgstr "Provjeri: {fields} (najviše {max} slova u svakom)."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Checking it answers"
+msgstr "Provjera odgovara li"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Checking its signature"
+msgstr "Provjera potpisa"
 
 #: priv/static/app.js
 msgid "Checking…"
@@ -495,9 +507,17 @@ msgstr "Potvrdi putem Googlea da si to ti kako bi otvorio administratorsku ploč
 msgid "Confirm it's you with Google, then tap Remove again."
 msgstr "Potvrdi putem Googlea da si to ti, zatim još jednom dodirni Ukloni."
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Confirm it's you with Google, then tap Update again."
+msgstr "Potvrdi putem Googlea da si to ti, zatim još jednom dodirni Ažuriraj."
+
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Confirmed — tap Remove again."
 msgstr "Potvrđeno — dodirni Ukloni još jednom."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Confirmed — tap Update again."
+msgstr "Potvrđeno — dodirni Ažuriraj još jednom."
 
 #: priv/static/index.html
 msgid "Connecting…"
@@ -515,7 +535,7 @@ msgstr "E-pošta za kontakt"
 msgid "Continue with Facebook"
 msgstr "Nastavi putem Facebooka"
 
-#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex, priv/static/index.html
 msgid "Continue with Google"
 msgstr "Nastavi putem Googlea"
 
@@ -530,6 +550,10 @@ msgstr "Kopiraj"
 #: priv/static/app.js
 msgid "Copy message"
 msgstr "Kopiraj poruku"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Copying the database"
+msgstr "Kopiranje baze podataka"
 
 #: priv/static/app.js
 msgid "Couldn't accept"
@@ -566,6 +590,10 @@ msgstr "Brisanje računa nije uspjelo. Odjavljen(a) si – ponovno se prijavi da
 #: priv/static/app.js
 msgid "Couldn't end the chat — try again"
 msgstr "Chat nije moguće završiti – pokušaj ponovno"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Couldn't get the newest version from GitHub — try again later."
+msgstr "Najnovija verzija nije dohvaćena s GitHuba — pokušaj kasnije."
 
 #: priv/static/app.js
 msgid "Couldn't load messages — try again"
@@ -635,6 +663,10 @@ msgstr "Prijava nije uspjela – pokušaj ponovno"
 msgid "Couldn't sign out — try again"
 msgstr "Odjava nije uspjela – pokušaj ponovno"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Couldn't start the update — try again."
+msgstr "Ažuriranje se nije moglo pokrenuti — pokušaj ponovno."
+
 #: priv/static/app.js
 msgid "Couldn't unblock — try again"
 msgstr "Deblokiranje nije uspjelo – pokušaj ponovno"
@@ -659,6 +691,10 @@ msgstr "Valuta"
 msgctxt "the word typed to delete the account"
 msgid "DELETE"
 msgstr "IZBRIŠI"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Database changes"
+msgstr "Promjene baze podataka"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Decided"
@@ -727,6 +763,10 @@ msgstr "Ne navodi tko je to prijavio."
 msgid "Download"
 msgstr "Preuzmi"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Downloading {version}"
+msgstr "Preuzimanje {version}"
+
 #: priv/static/app.js
 msgid "Draft"
 msgstr "Skica"
@@ -786,6 +826,10 @@ msgstr "Svi"
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Fake profile"
 msgstr "Lažni profil"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Finding the newest version"
+msgstr "Traženje najnovije verzije"
 
 #: priv/static/app.js
 msgid "Finish your current ride first"
@@ -884,6 +928,10 @@ msgstr "Upravo u vožnji — suspenzija će završiti vožnju."
 #: priv/static/app.js
 msgid "In the demo: on this page only"
 msgstr "U demu: samo na ovoj stranici"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Installing {version}"
+msgstr "Instaliranje {version}"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Joined {date}"
@@ -1057,9 +1105,17 @@ msgstr "Nikad se ne prikazuje na tvojoj kartici. Čuva se na ovom telefonu dok s
 msgid "New messages"
 msgstr "Nove poruke"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Newest release: {version}"
+msgstr "Najnovija verzija: {version}"
+
 #: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No account"
 msgstr "Nema računa"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "No answer from the server — still asking."
+msgstr "Nema odgovora s poslužitelja — i dalje pitamo."
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No appeals waiting."
@@ -1105,6 +1161,10 @@ msgstr "Nema zahtjeva za vožnju na čekanju"
 msgid "No trips yet"
 msgstr "Još nema vožnji"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "No update: {version} was the newest version."
+msgstr "Nema ažuriranja: {version} bila je najnovija verzija."
+
 #: priv/static/app.js
 msgid "None yet"
 msgstr "Još nijedna"
@@ -1145,6 +1205,14 @@ msgstr "Nije odobreno — u međuvremenu je odbijeno."
 msgid "Not available"
 msgstr "Nije dostupno"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Not updated — stopped at: {step}. On the server: journalctl -u hoodride-update"
+msgstr "Nije ažurirano — zaustavljeno kod: {step}. Na poslužitelju: journalctl -u hoodride-update"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Not updated: this version wasn't installed by an update — update it once with deploy/deploy.sh on the server."
+msgstr "Nije ažurirano: ova verzija nije instalirana ažuriranjem — ažuriraj je jednom pomoću deploy/deploy.sh na poslužitelju."
+
 #: priv/static/index.html
 msgid "Note (optional)"
 msgstr "Napomena (neobavezno)"
@@ -1168,6 +1236,10 @@ msgstr "Isključeno — odobrenje nije potrebno"
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Offensive name or photo"
 msgstr "Uvredljivo ime ili fotografija"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "On the server: journalctl -u hoodride-update"
+msgstr "Na poslužitelju: journalctl -u hoodride-update"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "One of these isn't right — check it and save again."
@@ -1520,6 +1592,10 @@ msgstr "Otprilike ovako izgleda podijeljena poveznica"
 msgid "Run by: {operator} ({country})."
 msgstr "Vodi: {operator} ({country})."
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Running: {version}"
+msgstr "Radi: {version}"
+
 #: priv/static/sendfilter.js
 msgid "Safari Websites (or your browser's name, if you don't use Safari)"
 msgstr "Safari web-stranice (ili naziv tvog preglednika ako ne koristiš Safari)"
@@ -1632,7 +1708,7 @@ msgstr "Prikaži ili sakrij izvore karte"
 msgid "Shown wherever the app shows its car or raised hand — on buttons and the map."
 msgstr "Prikazuje se svugdje gdje aplikacija prikazuje auto ili podignutu ruku — na gumbima i na karti."
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Sign in with Google"
 msgstr "Prijavi se putem Googlea"
 
@@ -1660,6 +1736,10 @@ msgstr "Prijava nije uspjela — pokušaj ponovno."
 msgid "Sign-in is busy right now — try again in a moment."
 msgstr "Prijava je trenutno preopterećena – pokušaj ponovno za trenutak."
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Signed out of the admin panel — sign in again to see the update."
+msgstr "Odjavljen si s administratorske ploče — prijavi se ponovno da vidiš ažuriranje."
+
 #: priv/static/app.js
 msgid "Signing in…"
 msgstr "Prijava…"
@@ -1686,6 +1766,14 @@ msgstr "Nešto drugo"
 msgid "Source code on GitHub"
 msgstr "Izvorni kod na GitHubu"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Starting the update…"
+msgstr "Pokretanje ažuriranja…"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Starting {version}"
+msgstr "Pokretanje {version}"
+
 #: priv/static/app.js
 msgid "Still finding where you are — try again in a moment, or tap 📍 and pick it on the map"
 msgstr "Još tražimo gdje si — pokušaj ponovno za trenutak ili dodirni 📍 i odaberi na karti"
@@ -1693,6 +1781,18 @@ msgstr "Još tražimo gdje si — pokušaj ponovno za trenutak ili dodirni 📍 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Stop their reports"
 msgstr "Zaustavi njegove prijave"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Switched back to {old}, which didn't answer."
+msgstr "Vraćeno na {old}, koja nije odgovorila."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Switched back to {old}."
+msgstr "Vraćeno na {old}."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "System settings"
+msgstr "Postavke sustava"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Take back approval"
@@ -1754,6 +1854,18 @@ msgstr "Taj putnik više ne traži prijevoz"
 msgid "That's a different Google account — sign out first to use it"
 msgstr "To je drugi Google račun – odjavi se prvo ako ga želiš koristiti"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The app couldn't be stopped, so nothing was switched back."
+msgstr "Aplikacija se nije mogla zaustaviti, pa ništa nije vraćeno."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The app restarts during the update; people are reconnected by themselves."
+msgstr "Aplikacija se tijekom ažuriranja ponovno pokreće; svi se sami ponovno povezuju."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The app was left stopped."
+msgstr "Aplikacija je ostala zaustavljena."
+
 #: priv/static/index.html
 msgid "The driver sees the addresses before accepting."
 msgstr "Vozač vidi adrese prije prihvaćanja."
@@ -1773,6 +1885,18 @@ msgstr "Posljednjeg administratora nije moguće ukloniti."
 #: lib/hoodride/legal.ex
 msgid "The servers are in: {country}."
 msgstr "Poslužitelji se nalaze: {country}."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The update didn't start. On the server: systemctl status hoodride-update"
+msgstr "Ažuriranje nije počelo. Na poslužitelju: systemctl status hoodride-update"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The update was stopped part way. On the server: journalctl -u hoodride-update"
+msgstr "Ažuriranje je zaustavljeno napola. Na poslužitelju: journalctl -u hoodride-update"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The update's progress can't be read right now — still asking."
+msgstr "Napredak ažuriranja trenutačno se ne može pročitati — i dalje pitamo."
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Their appeal"
@@ -1802,6 +1926,10 @@ msgstr "Ovaj preglednik ne može prikazati kartu – uključi hardversko ubrzanj
 msgid "This can't be undone. Your account is removed, you're taken off the map, your conversations are closed, and you're signed out on every device. Signing in again later starts a new account."
 msgstr "Ovo se ne može poništiti. Račun ti se briše, nestaješ s karte, razgovori se zatvaraju i odjavljuješ se na svim uređajima. Ako se kasnije ponovno prijaviš, otvara se novi račun."
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "This is the newest version."
+msgstr "Ovo je najnovija verzija."
+
 #: lib/hoodride_web/admin_lists.ex
 msgid "This list has changed."
 msgstr "Ovaj se popis promijenio."
@@ -1809,6 +1937,10 @@ msgstr "Ovaj se popis promijenio."
 #: priv/static/notfound.html
 msgid "This page doesn't exist."
 msgstr "Ova stranica ne postoji."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "This version wasn't installed by an update: it was built on the server, or installed before updates existed. Update it once with deploy/deploy.sh on the server."
+msgstr "Ova verzija nije instalirana ažuriranjem: izgrađena je na poslužitelju ili instalirana prije nego što su ažuriranja postojala. Ažuriraj je jednom pomoću deploy/deploy.sh na poslužitelju."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Time zone for counts"
@@ -1890,13 +2022,37 @@ msgstr "Opasna vožnja"
 msgid "Up to 10 places — remove one to add another"
 msgstr "Najviše 10 mjesta — ukloni jedno da dodaš drugo"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Update asked for"
+msgstr "Ažuriranje zatraženo"
+
 #: priv/static/app.js
 msgid "Update available — tap to reload"
 msgstr "Dostupno je ažuriranje – dodirni za ponovno učitavanje"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Update couldn't be started"
+msgstr "Ažuriranje se nije moglo pokrenuti"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Update to {version}"
+msgstr "Ažuriraj na {version}"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Updated to {version}."
+msgstr "Ažurirano na {version}."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Updated {time}"
 msgstr "Ažurirano {time}"
+
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Updates"
+msgstr "Ažuriranja"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Updates aren't set up on this server — run sudo bash deploy/setup.sh there once."
+msgstr "Ažuriranja nisu postavljena na ovom poslužitelju — ondje jednom pokreni sudo bash deploy/setup.sh."
 
 #: priv/static/app.js
 msgid "Use here"
@@ -2429,6 +2585,18 @@ msgstr "{name} više nije na mreži – pokušaj s drugim vozačem"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "{network}: not a link to that site (https only)."
 msgstr "{network}: to nije poveznica na tu stranicu (samo https)."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "{new} didn't answer."
+msgstr "{new} nije odgovorila."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "{new} didn't start."
+msgstr "{new} se nije pokrenula."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "{new}'s database changes failed."
+msgstr "Promjene baze podataka verzije {new} nisu uspjele."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "{n} KB"

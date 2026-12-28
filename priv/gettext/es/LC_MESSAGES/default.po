@@ -455,9 +455,21 @@ msgstr "Terminó el chat con {name}: lleva un rato sin conectarse"
 msgid "Chats"
 msgstr "Chats"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Check for updates"
+msgstr "Buscar actualizaciones"
+
 #: priv/static/app.js
 msgid "Check the {fields} (up to {max} letters each)."
 msgstr "Revisa: {fields} (hasta {max} letras cada uno)."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Checking it answers"
+msgstr "Comprobando que responde"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Checking its signature"
+msgstr "Comprobando su firma"
 
 #: priv/static/app.js
 msgid "Checking…"
@@ -495,9 +507,17 @@ msgstr "Confirma con Google que eres tú para abrir el panel de administración.
 msgid "Confirm it's you with Google, then tap Remove again."
 msgstr "Confirma con Google que eres tú y luego toca Quitar otra vez."
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Confirm it's you with Google, then tap Update again."
+msgstr "Confirma con Google que eres tú y luego toca Actualizar otra vez."
+
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Confirmed — tap Remove again."
 msgstr "Confirmado: toca Quitar otra vez."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Confirmed — tap Update again."
+msgstr "Confirmado: toca Actualizar otra vez."
 
 #: priv/static/index.html
 msgid "Connecting…"
@@ -515,7 +535,7 @@ msgstr "Correo de contacto"
 msgid "Continue with Facebook"
 msgstr "Continuar con Facebook"
 
-#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex, priv/static/index.html
 msgid "Continue with Google"
 msgstr "Continuar con Google"
 
@@ -530,6 +550,10 @@ msgstr "Copiar"
 #: priv/static/app.js
 msgid "Copy message"
 msgstr "Copiar mensaje"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Copying the database"
+msgstr "Copiando la base de datos"
 
 #: priv/static/app.js
 msgid "Couldn't accept"
@@ -566,6 +590,10 @@ msgstr "No se pudo eliminar tu cuenta. Se cerró tu sesión: vuelve a iniciar se
 #: priv/static/app.js
 msgid "Couldn't end the chat — try again"
 msgstr "No se pudo terminar el chat. Inténtalo de nuevo"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Couldn't get the newest version from GitHub — try again later."
+msgstr "No se pudo obtener la versión más reciente de GitHub: inténtalo más tarde."
 
 #: priv/static/app.js
 msgid "Couldn't load messages — try again"
@@ -635,6 +663,10 @@ msgstr "No se pudo iniciar sesión. Inténtalo de nuevo"
 msgid "Couldn't sign out — try again"
 msgstr "No se pudo cerrar sesión. Inténtalo de nuevo"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Couldn't start the update — try again."
+msgstr "No se pudo iniciar la actualización: inténtalo otra vez."
+
 #: priv/static/app.js
 msgid "Couldn't unblock — try again"
 msgstr "No se pudo desbloquear. Inténtalo de nuevo"
@@ -659,6 +691,10 @@ msgstr "Moneda"
 msgctxt "the word typed to delete the account"
 msgid "DELETE"
 msgstr "ELIMINAR"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Database changes"
+msgstr "Cambios en la base de datos"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Decided"
@@ -727,6 +763,10 @@ msgstr "No digas quién lo denunció."
 msgid "Download"
 msgstr "Descargar"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Downloading {version}"
+msgstr "Descargando {version}"
+
 #: priv/static/app.js
 msgid "Draft"
 msgstr "Borrador"
@@ -786,6 +826,10 @@ msgstr "Todos"
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Fake profile"
 msgstr "Perfil falso"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Finding the newest version"
+msgstr "Buscando la versión más reciente"
 
 #: priv/static/app.js
 msgid "Finish your current ride first"
@@ -884,6 +928,10 @@ msgstr "En un viaje ahora: suspenderlo termina el viaje."
 #: priv/static/app.js
 msgid "In the demo: on this page only"
 msgstr "En la demo: solo en esta página"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Installing {version}"
+msgstr "Instalando {version}"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Joined {date}"
@@ -1057,9 +1105,17 @@ msgstr "Nunca se muestra en tu tarjeta. Se guarda en este teléfono hasta que ci
 msgid "New messages"
 msgstr "Mensajes nuevos"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Newest release: {version}"
+msgstr "Versión más reciente: {version}"
+
 #: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No account"
 msgstr "Sin cuenta"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "No answer from the server — still asking."
+msgstr "Sin respuesta del servidor — seguimos preguntando."
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No appeals waiting."
@@ -1105,6 +1161,10 @@ msgstr "No hay solicitudes de viaje esperando"
 msgid "No trips yet"
 msgstr "Aún no hay viajes"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "No update: {version} was the newest version."
+msgstr "Sin actualización: {version} era la versión más reciente."
+
 #: priv/static/app.js
 msgid "None yet"
 msgstr "Ninguno aún"
@@ -1145,6 +1205,14 @@ msgstr "No aprobado — mientras tanto lo rechazaron."
 msgid "Not available"
 msgstr "No disponible"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Not updated — stopped at: {step}. On the server: journalctl -u hoodride-update"
+msgstr "Sin actualizar: se detuvo en: {step}. En el servidor: journalctl -u hoodride-update"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Not updated: this version wasn't installed by an update — update it once with deploy/deploy.sh on the server."
+msgstr "Sin actualizar: esta versión no se instaló con una actualización; actualízala una vez con deploy/deploy.sh en el servidor."
+
 #: priv/static/index.html
 msgid "Note (optional)"
 msgstr "Nota (opcional)"
@@ -1168,6 +1236,10 @@ msgstr "Desactivado: no hace falta aprobación"
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Offensive name or photo"
 msgstr "Nombre o foto ofensivos"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "On the server: journalctl -u hoodride-update"
+msgstr "En el servidor: journalctl -u hoodride-update"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "One of these isn't right — check it and save again."
@@ -1520,6 +1592,10 @@ msgstr "Más o menos así se ve un enlace compartido"
 msgid "Run by: {operator} ({country})."
 msgstr "Gestionado por: {operator} ({country})."
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Running: {version}"
+msgstr "En uso: {version}"
+
 #: priv/static/sendfilter.js
 msgid "Safari Websites (or your browser's name, if you don't use Safari)"
 msgstr "Sitios web de Safari (o el nombre de tu navegador, si no usas Safari)"
@@ -1632,7 +1708,7 @@ msgstr "Mostrar u ocultar los créditos del mapa"
 msgid "Shown wherever the app shows its car or raised hand — on buttons and the map."
 msgstr "Se muestra dondequiera que la app muestre su auto o su mano levantada: en los botones y en el mapa."
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Sign in with Google"
 msgstr "Iniciar sesión con Google"
 
@@ -1660,6 +1736,10 @@ msgstr "No se pudo iniciar sesión — inténtalo de nuevo."
 msgid "Sign-in is busy right now — try again in a moment."
 msgstr "El inicio de sesión está saturado ahora mismo. Inténtalo de nuevo en un momento."
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Signed out of the admin panel — sign in again to see the update."
+msgstr "Se cerró tu sesión del panel de administración: vuelve a iniciar sesión para ver la actualización."
+
 #: priv/static/app.js
 msgid "Signing in…"
 msgstr "Iniciando sesión…"
@@ -1686,6 +1766,14 @@ msgstr "Otra cosa"
 msgid "Source code on GitHub"
 msgstr "Código fuente en GitHub"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Starting the update…"
+msgstr "Iniciando la actualización…"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Starting {version}"
+msgstr "Iniciando {version}"
+
 #: priv/static/app.js
 msgid "Still finding where you are — try again in a moment, or tap 📍 and pick it on the map"
 msgstr "Aún buscando dónde estás — inténtalo de nuevo en un momento, o toca 📍 y elígelo en el mapa"
@@ -1693,6 +1781,18 @@ msgstr "Aún buscando dónde estás — inténtalo de nuevo en un momento, o toc
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Stop their reports"
 msgstr "Detener sus denuncias"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Switched back to {old}, which didn't answer."
+msgstr "Se volvió a {old}, que no respondió."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Switched back to {old}."
+msgstr "Se volvió a {old}."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "System settings"
+msgstr "Ajustes del sistema"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Take back approval"
@@ -1754,6 +1854,18 @@ msgstr "Ese pasajero ya no está buscando viaje"
 msgid "That's a different Google account — sign out first to use it"
 msgstr "Esa es otra cuenta de Google. Cierra sesión primero para usarla"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The app couldn't be stopped, so nothing was switched back."
+msgstr "No se pudo detener la app, así que no se volvió atrás."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The app restarts during the update; people are reconnected by themselves."
+msgstr "La app se reinicia durante la actualización; todos se vuelven a conectar solos."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The app was left stopped."
+msgstr "La app quedó detenida."
+
 #: priv/static/index.html
 msgid "The driver sees the addresses before accepting."
 msgstr "El conductor ve las direcciones antes de aceptar."
@@ -1773,6 +1885,18 @@ msgstr "No se puede quitar al último administrador."
 #: lib/hoodride/legal.ex
 msgid "The servers are in: {country}."
 msgstr "Los servidores están en: {country}."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The update didn't start. On the server: systemctl status hoodride-update"
+msgstr "La actualización no empezó. En el servidor: systemctl status hoodride-update"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The update was stopped part way. On the server: journalctl -u hoodride-update"
+msgstr "La actualización se detuvo a medias. En el servidor: journalctl -u hoodride-update"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The update's progress can't be read right now — still asking."
+msgstr "No se puede leer el progreso de la actualización ahora — seguimos preguntando."
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Their appeal"
@@ -1802,6 +1926,10 @@ msgstr "Este navegador no puede mostrar el mapa. Activa la aceleración por hard
 msgid "This can't be undone. Your account is removed, you're taken off the map, your conversations are closed, and you're signed out on every device. Signing in again later starts a new account."
 msgstr "Esto no se puede deshacer. Se elimina tu cuenta, desapareces del mapa, se cierran tus conversaciones y se cierra tu sesión en todos los dispositivos. Si vuelves a iniciar sesión más adelante, empezarás con una cuenta nueva."
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "This is the newest version."
+msgstr "Esta es la versión más reciente."
+
 #: lib/hoodride_web/admin_lists.ex
 msgid "This list has changed."
 msgstr "Esta lista ha cambiado."
@@ -1809,6 +1937,10 @@ msgstr "Esta lista ha cambiado."
 #: priv/static/notfound.html
 msgid "This page doesn't exist."
 msgstr "Esta página no existe."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "This version wasn't installed by an update: it was built on the server, or installed before updates existed. Update it once with deploy/deploy.sh on the server."
+msgstr "Esta versión no se instaló con una actualización: se compiló en el servidor o se instaló antes de que existieran las actualizaciones. Actualízala una vez con deploy/deploy.sh en el servidor."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Time zone for counts"
@@ -1890,13 +2022,37 @@ msgstr "Conducción peligrosa"
 msgid "Up to 10 places — remove one to add another"
 msgstr "Hasta 10 lugares — quita uno para añadir otro"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Update asked for"
+msgstr "Actualización pedida"
+
 #: priv/static/app.js
 msgid "Update available — tap to reload"
 msgstr "Hay una actualización. Toca para recargar"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Update couldn't be started"
+msgstr "No se pudo iniciar la actualización"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Update to {version}"
+msgstr "Actualizar a {version}"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Updated to {version}."
+msgstr "Actualizado a {version}."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Updated {time}"
 msgstr "Actualizado a las {time}"
+
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Updates"
+msgstr "Actualizaciones"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Updates aren't set up on this server — run sudo bash deploy/setup.sh there once."
+msgstr "Las actualizaciones no están configuradas en este servidor: ejecuta allí una vez sudo bash deploy/setup.sh."
 
 #: priv/static/app.js
 msgid "Use here"
@@ -2429,6 +2585,18 @@ msgstr "{name} se desconectó. Prueba con otro conductor"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "{network}: not a link to that site (https only)."
 msgstr "{network}: no es un enlace a ese sitio (solo https)."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "{new} didn't answer."
+msgstr "{new} no respondió."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "{new} didn't start."
+msgstr "{new} no se inició."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "{new}'s database changes failed."
+msgstr "Los cambios en la base de datos de {new} fallaron."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "{n} KB"

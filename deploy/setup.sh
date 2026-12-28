@@ -41,7 +41,19 @@ id cloudflared >/dev/null 2>&1 || useradd --system --no-create-home --shell /usr
 usermod -aG hoodride cloudflared
 
 echo "== /opt/hoodride: releases, built by $ADMIN"
-install -d -o "$ADMIN" -g "$ADMIN" -m 0755 /opt/hoodride /opt/hoodride/releases
+# (round P1 — CVE-2017-16933, CERT POS01-C: root changing an owner through
+# a link the user planted hands them any folder) never a link; /opt is
+# root's, so /opt/hoodride itself can't be swapped under this — made
+# $ADMIN's; what's INSIDE it is theirs to change, so its releases folder
+# is made AS $ADMIN (privileges dropped), never chown'd by root. The
+# updater runs this file as root, unattended: it must be safe then too
+for d in /opt/hoodride /opt/hoodride/releases; do
+  [ ! -L "$d" ] || { echo "$d is a link — refused (it must be a folder of its own)"; exit 1; }
+done
+[ -d /opt/hoodride ] || install -d -m 0755 /opt/hoodride
+chown -h "$ADMIN:$ADMIN" /opt/hoodride
+chmod 0755 /opt/hoodride
+runuser -u "$ADMIN" -- mkdir -p /opt/hoodride/releases
 
 # root's alone (review 2026-11-14): the tunnel's user is in group hoodride
 # for the socket, and the group could read every secret — the session key,
@@ -64,11 +76,20 @@ echo "== cloudflared (Cloudflare's signed apt repo, to /usr/bin; patched by unat
 # a one-off .deb never updated itself (2 versions behind by 2026-10-29);
 # the repo, as pkg.cloudflare.com documents it (stable, not next.)
 install -d -m 0755 /usr/share/keyrings
-curl -fsSL https://pkg.cloudflare.com/cloudflare-main.gpg -o /usr/share/keyrings/cloudflare-main.gpg
+# (round P1 — curl has no time limit by default: the updater runs this
+# unattended) given up after 5 minutes
+curl -fsSL --connect-timeout 30 --max-time 300 https://pkg.cloudflare.com/cloudflare-main.gpg -o /usr/share/keyrings/cloudflare-main.gpg
 echo "deb [signed-by=/usr/share/keyrings/cloudflare-main.gpg] https://pkg.cloudflare.com/cloudflared any main" \
   > /etc/apt/sources.list.d/cloudflared.list
-apt-get update -qq
-DEBIAN_FRONTEND=noninteractive apt-get install -y -qq cloudflared >/dev/null
+# (round P1) Ubuntu's own daily updates may hold apt's lock (they can take
+# about 10 minutes): waited for, up to 10 — apt-get's DPkg::Lock::Timeout;
+# the package lists' own lock has no wait: tried 3 times
+for try in 1 2 3; do
+  apt-get -o DPkg::Lock::Timeout=600 update -qq && break
+  [ "$try" = 3 ] && { echo "couldn't update apt's package lists (apt's message above)"; exit 1; }
+  sleep 30
+done
+DEBIAN_FRONTEND=noninteractive apt-get -o DPkg::Lock::Timeout=600 install -y -qq cloudflared >/dev/null
 cat > /etc/apt/apt.conf.d/51hoodride-cloudflared <<'APT'
 // Hood Ride: keep the Cloudflare tunnel (cloudflared) patched with the system
 Unattended-Upgrade::Origins-Pattern:: "origin=cloudflared,codename=any";
@@ -82,7 +103,7 @@ echo "== released versions: minisign (Ubuntu's own), and the project's key it ch
 # (round E9) minisign is in Ubuntu's "universe" section: a trimmed image
 # without it is told how to turn it on (round E10: apt's own message, above
 # it, says why — it may be something else)
-DEBIAN_FRONTEND=noninteractive apt-get install -y -qq minisign >/dev/null ||
+DEBIAN_FRONTEND=noninteractive apt-get -o DPkg::Lock::Timeout=600 install -y -qq minisign >/dev/null ||
   { echo "couldn't install minisign (apt's message above). If apt couldn't find it: it's in Ubuntu's \"universe\" section — sudo add-apt-repository universe && sudo apt update, then run setup.sh again"; exit 1; }
 bash "$HERE/release_key.sh" ${NEW_KEY:+"$NEW_KEY"}
 
@@ -126,6 +147,25 @@ install -d -o root -g cloudflared -m 0750 /etc/cloudflared
 # past the privacy page's 14 (db_copy.sh prune-old)
 install -m 0644 "$HERE/hoodride-copies-prune.service" /etc/systemd/system/hoodride-copies-prune.service
 install -m 0644 "$HERE/hoodride-copies-prune.timer" /etc/systemd/system/hoodride-copies-prune.timer
+# the updater (wizard part 2): the panel's Update button, and sudo
+# hoodride-update (update.sh)
+install -m 0644 "$HERE/hoodride-update.service" /etc/systemd/system/hoodride-update.service
+install -m 0644 "$HERE/hoodride-update.path" /etc/systemd/system/hoodride-update.path
+# (round P20) after each start of the app (hoodride.service Wants= it)
+install -m 0644 "$HERE/hoodride-verify.service" /etc/systemd/system/hoodride-verify.service
+# (round P13 — tmpfiles.d, as DNF does its lock files: removed at boot by
+# systemd-tmpfiles-setup, before sysinit.target — path units start after it,
+# measured on systemd 255) a request left from before (the path unit's limit
+# hit) never starts an update by itself at the next boot. R: a folder tree
+# too, never following a link (proven)
+printf 'R /var/lib/hoodride/update-request\n' > /etc/tmpfiles.d/hoodride-update.conf
+chmod 0644 /etc/tmpfiles.d/hoodride-update.conf
+# its status folder, root's, read by the app (its panel shows the steps —
+# and, the folder there, that updates are set up)
+install -d -o root -g root -m 0755 /var/lib/hoodride-update
+# (round P5) its run lock root's alone (update.sh makes it so too) — set
+# here, before the update's own restart of the app, on a server that has one
+[ ! -e /var/lib/hoodride-update/.run.lock ] || chmod 0600 /var/lib/hoodride-update/.run.lock
 systemctl daemon-reload
 # (rounds B9–B13) a running tunnel takes its unit's new settings only when
 # restarted: restarted when its running copy is older than its settings —
@@ -150,6 +190,28 @@ bash "$HERE/sudo_rules.sh"
 systemctl enable --now hoodride-copies-prune.timer >/dev/null 2>&1 ||
   { echo "couldn't switch on hoodride-copies-prune.timer (systemctl status hoodride-copies-prune.timer)"; exit 1; }
 echo "   old database copies removed daily (hoodride-copies-prune.timer)"
+# the panel's Update button heard AFTER the updater it starts is installed
+# (round P6 — systemd.path: started, it acts at once on a request already
+# there; one that hit its trigger limit is started again here) a request
+# left from before never starts an update by itself: asked again. (Round
+# P7, measured on systemd 255: an enabled path unit keeps its trigger
+# limit's count for that limit's minute — started again within it, the
+# next click is refused once more; SELF_HOSTING says wait a minute first)
+# (round P9 — the standard spool layout: root removes entries in a folder
+# the user owns whose parent is root's, so the folder itself can't be
+# swapped — /var/lib/hoodride under /var/lib; GNU rm -rf never follows a
+# link — gnulib fts O_NOFOLLOW. Removed as the app's user instead (round P8),
+# a folder tree the app locked could never go: the button, sudo
+# hoodride-update and setup.sh all stuck)
+# (Round P11 — systemd.service: a step that isn't essential gets the "-"
+# prefix, its failure never blocking the run. The updater reads nothing in
+# the request, so one it can't remove — an app taken over keeping it alive —
+# never stops an update: a request left only starts the updater again,
+# until the path unit's limit (10 a minute) stops it, and sudo hoodride-update always runs.)
+rm -rf -- /var/lib/hoodride/update-request || echo "updates: the request couldn't be removed — going on"
+systemctl enable --now hoodride-update.path >/dev/null 2>&1 ||
+  { echo "couldn't switch on hoodride-update.path (systemctl status hoodride-update.path)"; exit 1; }
+echo "   updates: the admin panel's Update button, or sudo hoodride-update"
 
 if [ -n "$HARDEN" ]; then
   echo "== firewall: SSH in, nothing else (the tunnel needs no open port)"

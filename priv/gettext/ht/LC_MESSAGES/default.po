@@ -455,9 +455,21 @@ msgstr "Chat ak {name} fini — li pa la depi kèk tan"
 msgid "Chats"
 msgstr "Chat yo"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Check for updates"
+msgstr "Chèche mizajou"
+
 #: priv/static/app.js
 msgid "Check the {fields} (up to {max} letters each)."
 msgstr "Verifye {fields} (pa plis pase {max} lèt chak)."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Checking it answers"
+msgstr "N ap verifye li reponn"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Checking its signature"
+msgstr "N ap verifye siyati li"
 
 #: priv/static/app.js
 msgid "Checking…"
@@ -495,9 +507,17 @@ msgstr "Konfime ak Google se ou menm pou w ouvri panèl administratè a."
 msgid "Confirm it's you with Google, then tap Remove again."
 msgstr "Konfime ak Google se ou menm, epi tape Retire ankò."
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Confirm it's you with Google, then tap Update again."
+msgstr "Konfime ak Google se ou menm, epi tape Mete ajou ankò."
+
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Confirmed — tap Remove again."
 msgstr "Konfime — tape Retire ankò."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Confirmed — tap Update again."
+msgstr "Konfime — tape Mete ajou ankò."
 
 #: priv/static/index.html
 msgid "Connecting…"
@@ -515,7 +535,7 @@ msgstr "Imèl pou kontak"
 msgid "Continue with Facebook"
 msgstr "Kontinye ak Facebook"
 
-#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex, priv/static/index.html
 msgid "Continue with Google"
 msgstr "Kontinye ak Google"
 
@@ -530,6 +550,10 @@ msgstr "Kopye"
 #: priv/static/app.js
 msgid "Copy message"
 msgstr "Kopye mesaj la"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Copying the database"
+msgstr "N ap kopye baz done a"
 
 #: priv/static/app.js
 msgid "Couldn't accept"
@@ -566,6 +590,10 @@ msgstr "Pa t ka efase kont ou. Ou dekonekte — konekte ankò pou eseye ankò."
 #: priv/static/app.js
 msgid "Couldn't end the chat — try again"
 msgstr "Pa ka fini chat la — eseye ankò"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Couldn't get the newest version from GitHub — try again later."
+msgstr "Pa t kapab jwenn dènye vèsyon an nan GitHub — eseye ankò pita."
 
 #: priv/static/app.js
 msgid "Couldn't load messages — try again"
@@ -635,6 +663,10 @@ msgstr "Pa t ka konekte — eseye ankò"
 msgid "Couldn't sign out — try again"
 msgstr "Pa t ka dekonekte — eseye ankò"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Couldn't start the update — try again."
+msgstr "Mizajou a pa t kapab kòmanse — eseye ankò."
+
 #: priv/static/app.js
 msgid "Couldn't unblock — try again"
 msgstr "Pa t ka debloke — eseye ankò"
@@ -659,6 +691,10 @@ msgstr "Deviz"
 msgctxt "the word typed to delete the account"
 msgid "DELETE"
 msgstr "EFASE"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Database changes"
+msgstr "Chanjman nan baz done a"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Decided"
@@ -725,6 +761,10 @@ msgstr "Pa di kiyès ki siyale."
 msgid "Download"
 msgstr "Telechaje"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Downloading {version}"
+msgstr "N ap telechaje {version}"
+
 #: priv/static/app.js
 msgid "Draft"
 msgstr "Bouyon"
@@ -784,6 +824,10 @@ msgstr "Tout moun"
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Fake profile"
 msgstr "Fo pwofil"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Finding the newest version"
+msgstr "N ap chèche vèsyon ki pi nouvo a"
 
 #: priv/static/app.js
 msgid "Finish your current ride first"
@@ -882,6 +926,10 @@ msgstr "Nan yon woulib kounye a — entèdi l ap fini woulib la."
 #: priv/static/app.js
 msgid "In the demo: on this page only"
 msgstr "Nan demo a: sou paj sa a sèlman"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Installing {version}"
+msgstr "N ap enstale {version}"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Joined {date}"
@@ -1055,9 +1103,17 @@ msgstr "Li pa janm parèt sou kat ou. Li rete sou telefòn sa a jiskaske ou deko
 msgid "New messages"
 msgstr "Nouvo mesaj"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Newest release: {version}"
+msgstr "Vèsyon ki pi nouvo: {version}"
+
 #: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No account"
 msgstr "Pa gen kont"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "No answer from the server — still asking."
+msgstr "Pa gen repons nan sèvè a — n ap toujou mande."
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No appeals waiting."
@@ -1103,6 +1159,10 @@ msgstr "Pa gen demann woulib k ap tann"
 msgid "No trips yet"
 msgstr "Poko gen vwayaj"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "No update: {version} was the newest version."
+msgstr "Pa gen mizajou: {version} te vèsyon ki pi nouvo a."
+
 #: priv/static/app.js
 msgid "None yet"
 msgstr "Poko genyen"
@@ -1143,6 +1203,14 @@ msgstr "Pa apwouve — yo te refize l pandan tan sa a."
 msgid "Not available"
 msgstr "Pa disponib"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Not updated — stopped at: {step}. On the server: journalctl -u hoodride-update"
+msgstr "Pa mete ajou — li kanpe nan: {step}. Sou sèvè a: journalctl -u hoodride-update"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Not updated: this version wasn't installed by an update — update it once with deploy/deploy.sh on the server."
+msgstr "Pa mete ajou: vèsyon sa a pa t enstale pa yon mizajou — mete l ajou yon fwa ak deploy/deploy.sh sou sèvè a."
+
 #: priv/static/index.html
 msgid "Note (optional)"
 msgstr "Nòt (opsyonèl)"
@@ -1166,6 +1234,10 @@ msgstr "Etenn — pa bezwen apwobasyon"
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Offensive name or photo"
 msgstr "Non oswa foto ki ofansan"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "On the server: journalctl -u hoodride-update"
+msgstr "Sou sèvè a: journalctl -u hoodride-update"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "One of these isn't right — check it and save again."
@@ -1516,6 +1588,10 @@ msgstr "Konsa yon lyen pataje parèt apeprè"
 msgid "Run by: {operator} ({country})."
 msgstr "Jere pa: {operator} ({country})."
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Running: {version}"
+msgstr "K ap mache: {version}"
+
 #: priv/static/sendfilter.js
 msgid "Safari Websites (or your browser's name, if you don't use Safari)"
 msgstr "Safari Websites (oswa non navigatè ou, si ou pa sèvi ak Safari)"
@@ -1628,7 +1704,7 @@ msgstr "Montre oswa kache kredi kat la"
 msgid "Shown wherever the app shows its car or raised hand — on buttons and the map."
 msgstr "Li parèt tout kote aplikasyon an montre machin li oswa men leve li — sou bouton yo ak sou kat la."
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Sign in with Google"
 msgstr "Konekte ak Google"
 
@@ -1656,6 +1732,10 @@ msgstr "Koneksyon an pa mache — eseye ankò."
 msgid "Sign-in is busy right now — try again in a moment."
 msgstr "Koneksyon an chaje kounye a — eseye ankò nan yon ti moman."
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Signed out of the admin panel — sign in again to see the update."
+msgstr "Ou dekonekte nan panèl administratè a — konekte ankò pou w wè mizajou a."
+
 #: priv/static/app.js
 msgid "Signing in…"
 msgstr "N ap konekte…"
@@ -1682,6 +1762,14 @@ msgstr "Yon lòt bagay"
 msgid "Source code on GitHub"
 msgstr "Kòd sous la sou GitHub"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Starting the update…"
+msgstr "N ap kòmanse mizajou a…"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Starting {version}"
+msgstr "N ap kòmanse {version}"
+
 #: priv/static/app.js
 msgid "Still finding where you are — try again in a moment, or tap 📍 and pick it on the map"
 msgstr "N ap chèche kote w ye toujou — eseye ankò nan yon ti moman, oswa peze 📍 epi chwazi l sou kat la"
@@ -1689,6 +1777,18 @@ msgstr "N ap chèche kote w ye toujou — eseye ankò nan yon ti moman, oswa pez
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Stop their reports"
 msgstr "Kanpe siyalman l yo"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Switched back to {old}, which didn't answer."
+msgstr "Tounen sou {old}, ki pa t reponn."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Switched back to {old}."
+msgstr "Tounen sou {old}."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "System settings"
+msgstr "Paramèt sistèm"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Take back approval"
@@ -1750,6 +1850,18 @@ msgstr "Pasaje sa a pa chèche ankò"
 msgid "That's a different Google account — sign out first to use it"
 msgstr "Sa a se yon lòt kont Google — dekonekte anvan pou w ka itilize l"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The app couldn't be stopped, so nothing was switched back."
+msgstr "Yo pa t kapab rete aplikasyon an, kidonk anyen pa t retounen."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The app restarts during the update; people are reconnected by themselves."
+msgstr "Aplikasyon an rekòmanse pandan mizajou a; tout moun rekonekte poukont yo."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The app was left stopped."
+msgstr "Aplikasyon an rete kanpe."
+
 #: priv/static/index.html
 msgid "The driver sees the addresses before accepting."
 msgstr "Chofè a wè adrès yo anvan li aksepte."
@@ -1769,6 +1881,18 @@ msgstr "Ou pa ka retire dènye administratè a."
 #: lib/hoodride/legal.ex
 msgid "The servers are in: {country}."
 msgstr "Sèvè yo nan: {country}."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The update didn't start. On the server: systemctl status hoodride-update"
+msgstr "Mizajou a pa t kòmanse. Sou sèvè a: systemctl status hoodride-update"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The update was stopped part way. On the server: journalctl -u hoodride-update"
+msgstr "Mizajou a kanpe nan mitan. Sou sèvè a: journalctl -u hoodride-update"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The update's progress can't be read right now — still asking."
+msgstr "Nou pa ka li pwogrè mizajou a kounye a — n ap toujou mande."
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Their appeal"
@@ -1798,6 +1922,10 @@ msgstr "Navigatè sa a pa ka montre kat la — limen akselerasyon materyèl nan 
 msgid "This can't be undone. Your account is removed, you're taken off the map, your conversations are closed, and you're signed out on every device. Signing in again later starts a new account."
 msgstr "Ou p ap ka defèt sa. Kont ou ap efase, ou ap soti sou kat la, konvèsasyon ou yo ap fèmen, epi ou ap dekonekte sou tout aparèy ou. Si ou konekte ankò pita, se yon kont tou nèf."
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "This is the newest version."
+msgstr "Sa a se vèsyon ki pi nouvo a."
+
 #: lib/hoodride_web/admin_lists.ex
 msgid "This list has changed."
 msgstr "Lis sa a chanje."
@@ -1805,6 +1933,10 @@ msgstr "Lis sa a chanje."
 #: priv/static/notfound.html
 msgid "This page doesn't exist."
 msgstr "Paj sa a pa egziste."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "This version wasn't installed by an update: it was built on the server, or installed before updates existed. Update it once with deploy/deploy.sh on the server."
+msgstr "Vèsyon sa a pa t enstale pa yon mizajou: yo te bati l sou sèvè a, oswa yo te enstale l anvan te gen mizajou. Mete l ajou yon fwa ak deploy/deploy.sh sou sèvè a."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Time zone for counts"
@@ -1886,13 +2018,37 @@ msgstr "Kondui danjere"
 msgid "Up to 10 places — remove one to add another"
 msgstr "Jiska 10 kote — retire youn pou ajoute yon lòt"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Update asked for"
+msgstr "Yo mande mizajou"
+
 #: priv/static/app.js
 msgid "Update available — tap to reload"
 msgstr "Gen yon mizajou — peze pou rechaje"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Update couldn't be started"
+msgstr "Mizajou a pa t kapab kòmanse"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Update to {version}"
+msgstr "Mete ajou pou {version}"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Updated to {version}."
+msgstr "Mete ajou pou {version}."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Updated {time}"
 msgstr "Mete ajou {time}"
+
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Updates"
+msgstr "Mizajou"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Updates aren't set up on this server — run sudo bash deploy/setup.sh there once."
+msgstr "Mizajou pa konfigire sou sèvè sa a — kouri sudo bash deploy/setup.sh la yon fwa."
 
 #: priv/static/app.js
 msgid "Use here"
@@ -2411,6 +2567,18 @@ msgstr "{name} soti an liy — eseye yon lòt chofè"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "{network}: not a link to that site (https only)."
 msgstr "{network}: sa a se pa yon lyen pou sit sa a (https sèlman)."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "{new} didn't answer."
+msgstr "{new} pa t reponn."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "{new} didn't start."
+msgstr "{new} pa t kòmanse."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "{new}'s database changes failed."
+msgstr "Chanjman baz done {new} yo echwe."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "{n} KB"

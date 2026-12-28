@@ -17,6 +17,9 @@
 #                            /opt/hoodride/releases only)
 #       hoodride-host        the site's name, nothing else of its settings
 #       hoodride-socket-get  ask the app on its socket, as cloudflared
+#     and two run only by root (no rule here: sudo asks as for anything):
+#       hoodride-update      the updater (update.sh — wizard part 2)
+#       hoodride-fetch       its download and signature check (fetch_release.sh)
 #   * reading the app's log: as a member of systemd-journal (no sudo).
 # Everything else as root asks for the account's password — including
 # two helpers installed here the same way, root-owned:
@@ -43,6 +46,8 @@ install -o root -g root -m 0755 "$HERE/socket_get.sh" /usr/local/sbin/hoodride-s
 install -o root -g root -m 0755 "$HERE/admin_link.sh" /usr/local/sbin/hoodride-admin-link
 install -o root -g root -m 0755 "$HERE/admin_remove.sh" /usr/local/sbin/hoodride-admin-remove
 install -o root -g root -m 0755 "$HERE/migrate.sh" /usr/local/sbin/hoodride-migrate
+install -o root -g root -m 0755 "$HERE/update.sh" /usr/local/sbin/hoodride-update
+install -o root -g root -m 0755 "$HERE/fetch_release.sh" /usr/local/sbin/hoodride-fetch
 
 echo "== the log: $ADMIN reads it as a member of systemd-journal (from the next login)"
 usermod -aG systemd-journal "$ADMIN"

@@ -724,6 +724,11 @@ defmodule HoodrideWeb.AdminController do
   defp action_label(lang, "reports_off"), do: I18n.t(lang, "Reporting turned off")
   defp action_label(lang, "reports_on"), do: I18n.t(lang, "Reporting turned back on")
   defp action_label(lang, "setting"), do: I18n.t(lang, "Setting changed")
+  # (wizard part 2: the Update button — its note, the newest version then)
+  # (round P3 — facts: recorded when asked, before the server is asked)
+  defp action_label(lang, "update"), do: I18n.t(lang, "Update asked for")
+  # (round P2: the request couldn't be made — the attempt's outcome)
+  defp action_label(lang, "update_not_started"), do: I18n.t(lang, "Update couldn't be started")
   defp action_label(_lang, other), do: other
 
   # Approvals (Hoodride.Approvals): Off / Drivers only / Everyone, the one

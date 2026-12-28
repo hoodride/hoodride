@@ -455,9 +455,21 @@ msgstr "El xat amb {name} s'ha acabat: fa estona que no es connecta"
 msgid "Chats"
 msgstr "Xats"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Check for updates"
+msgstr "Cerca actualitzacions"
+
 #: priv/static/app.js
 msgid "Check the {fields} (up to {max} letters each)."
 msgstr "Revisa: {fields} (fins a {max} lletres cadascun)."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Checking it answers"
+msgstr "Comprovant que respon"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Checking its signature"
+msgstr "Comprovant la signatura"
 
 #: priv/static/app.js
 msgid "Checking…"
@@ -495,9 +507,17 @@ msgstr "Confirma que ets tu amb Google per obrir el tauler d'administració."
 msgid "Confirm it's you with Google, then tap Remove again."
 msgstr "Confirma que ets tu amb Google i després toca Treure una altra vegada."
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Confirm it's you with Google, then tap Update again."
+msgstr "Confirma amb Google que ets tu i després toca Actualitza una altra vegada."
+
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Confirmed — tap Remove again."
 msgstr "Confirmat: toca Treure una altra vegada."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Confirmed — tap Update again."
+msgstr "Confirmat: toca Actualitza una altra vegada."
 
 #: priv/static/index.html
 msgid "Connecting…"
@@ -515,7 +535,7 @@ msgstr "Correu de contacte"
 msgid "Continue with Facebook"
 msgstr "Continua amb Facebook"
 
-#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex, priv/static/index.html
 msgid "Continue with Google"
 msgstr "Continua amb Google"
 
@@ -530,6 +550,10 @@ msgstr "Copia"
 #: priv/static/app.js
 msgid "Copy message"
 msgstr "Copia el missatge"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Copying the database"
+msgstr "Copiant la base de dades"
 
 #: priv/static/app.js
 msgid "Couldn't accept"
@@ -566,6 +590,10 @@ msgstr "No s'ha pogut suprimir el teu compte. Se t'ha tancat la sessió: torna a
 #: priv/static/app.js
 msgid "Couldn't end the chat — try again"
 msgstr "No s'ha pogut acabar el xat. Torna-ho a provar"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Couldn't get the newest version from GitHub — try again later."
+msgstr "No s'ha pogut obtenir la versió més nova de GitHub: torna-ho a provar més tard."
 
 #: priv/static/app.js
 msgid "Couldn't load messages — try again"
@@ -635,6 +663,10 @@ msgstr "No s'ha pogut iniciar la sessió. Torna-ho a provar"
 msgid "Couldn't sign out — try again"
 msgstr "No s'ha pogut tancar la sessió. Torna-ho a provar"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Couldn't start the update — try again."
+msgstr "No s'ha pogut iniciar l'actualització: torna-ho a provar."
+
 #: priv/static/app.js
 msgid "Couldn't unblock — try again"
 msgstr "No s'ha pogut desbloquejar. Torna-ho a provar"
@@ -659,6 +691,10 @@ msgstr "Moneda"
 msgctxt "the word typed to delete the account"
 msgid "DELETE"
 msgstr "SUPRIMEIX"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Database changes"
+msgstr "Canvis a la base de dades"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Decided"
@@ -727,6 +763,10 @@ msgstr "No diguis qui ho ha denunciat."
 msgid "Download"
 msgstr "Baixa"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Downloading {version}"
+msgstr "Baixant {version}"
+
 #: priv/static/app.js
 msgid "Draft"
 msgstr "Esborrany"
@@ -786,6 +826,10 @@ msgstr "Tothom"
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Fake profile"
 msgstr "Perfil fals"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Finding the newest version"
+msgstr "Cercant la versió més recent"
 
 #: priv/static/app.js
 msgid "Finish your current ride first"
@@ -884,6 +928,10 @@ msgstr "En un viatge ara: suspendre'l acaba el viatge."
 #: priv/static/app.js
 msgid "In the demo: on this page only"
 msgstr "A la demo: només en aquesta pàgina"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Installing {version}"
+msgstr "Instal·lant {version}"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Joined {date}"
@@ -1057,9 +1105,17 @@ msgstr "Mai no es mostra a la teva targeta. Es guarda en aquest telèfon fins qu
 msgid "New messages"
 msgstr "Missatges nous"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Newest release: {version}"
+msgstr "Versió més recent: {version}"
+
 #: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No account"
 msgstr "Sense compte"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "No answer from the server — still asking."
+msgstr "El servidor no respon — encara s'està preguntant."
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No appeals waiting."
@@ -1105,6 +1161,10 @@ msgstr "Cap sol·licitud de viatge en espera"
 msgid "No trips yet"
 msgstr "Encara no hi ha viatges"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "No update: {version} was the newest version."
+msgstr "Cap actualització: {version} era la versió més recent."
+
 #: priv/static/app.js
 msgid "None yet"
 msgstr "Encara cap"
@@ -1145,6 +1205,14 @@ msgstr "No aprovat — mentrestant l'han rebutjat."
 msgid "Not available"
 msgstr "No disponible"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Not updated — stopped at: {step}. On the server: journalctl -u hoodride-update"
+msgstr "No s'ha actualitzat: s'ha aturat a: {step}. Al servidor: journalctl -u hoodride-update"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Not updated: this version wasn't installed by an update — update it once with deploy/deploy.sh on the server."
+msgstr "No s'ha actualitzat: aquesta versió no es va instal·lar amb una actualització — actualitza-la una vegada amb deploy/deploy.sh al servidor."
+
 #: priv/static/index.html
 msgid "Note (optional)"
 msgstr "Nota (opcional)"
@@ -1168,6 +1236,10 @@ msgstr "Desactivat: no cal aprovació"
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Offensive name or photo"
 msgstr "Nom o foto ofensius"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "On the server: journalctl -u hoodride-update"
+msgstr "Al servidor: journalctl -u hoodride-update"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "One of these isn't right — check it and save again."
@@ -1520,6 +1592,10 @@ msgstr "Més o menys així es veu un enllaç compartit"
 msgid "Run by: {operator} ({country})."
 msgstr "Gestionat per: {operator} ({country})."
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Running: {version}"
+msgstr "En ús: {version}"
+
 #: priv/static/sendfilter.js
 msgid "Safari Websites (or your browser's name, if you don't use Safari)"
 msgstr "Llocs web del Safari (o el nom del teu navegador, si no fas servir el Safari)"
@@ -1632,7 +1708,7 @@ msgstr "Mostra o amaga els crèdits del mapa"
 msgid "Shown wherever the app shows its car or raised hand — on buttons and the map."
 msgstr "Es mostra allà on l'app mostra el cotxe o la mà alçada: als botons i al mapa."
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Sign in with Google"
 msgstr "Inicia la sessió amb Google"
 
@@ -1660,6 +1736,10 @@ msgstr "No s'ha pogut iniciar la sessió — torna-ho a provar."
 msgid "Sign-in is busy right now — try again in a moment."
 msgstr "L'inici de sessió està saturat ara mateix. Torna-ho a provar d'aquí a un moment."
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Signed out of the admin panel — sign in again to see the update."
+msgstr "Has sortit del tauler d'administració — torna a iniciar la sessió per veure l'actualització."
+
 #: priv/static/app.js
 msgid "Signing in…"
 msgstr "S'està iniciant la sessió…"
@@ -1686,6 +1766,14 @@ msgstr "Una altra cosa"
 msgid "Source code on GitHub"
 msgstr "Codi font a GitHub"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Starting the update…"
+msgstr "Iniciant l'actualització…"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Starting {version}"
+msgstr "Iniciant {version}"
+
 #: priv/static/app.js
 msgid "Still finding where you are — try again in a moment, or tap 📍 and pick it on the map"
 msgstr "Encara busquem on ets — torna-ho a provar d'aquí a un moment, o toca 📍 i tria-ho al mapa"
@@ -1693,6 +1781,18 @@ msgstr "Encara busquem on ets — torna-ho a provar d'aquí a un moment, o toca 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Stop their reports"
 msgstr "Atura les seves denúncies"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Switched back to {old}, which didn't answer."
+msgstr "S'ha tornat a {old}, que no ha respost."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Switched back to {old}."
+msgstr "S'ha tornat a {old}."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "System settings"
+msgstr "Configuració del sistema"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Take back approval"
@@ -1754,6 +1854,18 @@ msgstr "Aquest passatger ja no busca viatge"
 msgid "That's a different Google account — sign out first to use it"
 msgstr "Aquest és un altre compte de Google. Tanca la sessió primer per fer-lo servir"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The app couldn't be stopped, so nothing was switched back."
+msgstr "No s'ha pogut aturar l'app, així que no s'ha tornat enrere."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The app restarts during the update; people are reconnected by themselves."
+msgstr "L'app es reinicia durant l'actualització; tothom es torna a connectar sol."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The app was left stopped."
+msgstr "L'app s'ha quedat aturada."
+
 #: priv/static/index.html
 msgid "The driver sees the addresses before accepting."
 msgstr "El conductor veu les adreces abans d'acceptar."
@@ -1773,6 +1885,18 @@ msgstr "No es pot treure l'últim administrador."
 #: lib/hoodride/legal.ex
 msgid "The servers are in: {country}."
 msgstr "Els servidors són a: {country}."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The update didn't start. On the server: systemctl status hoodride-update"
+msgstr "L'actualització no ha començat. Al servidor: systemctl status hoodride-update"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The update was stopped part way. On the server: journalctl -u hoodride-update"
+msgstr "L'actualització s'ha aturat a mitges. Al servidor: journalctl -u hoodride-update"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The update's progress can't be read right now — still asking."
+msgstr "Ara no es pot llegir el progrés de l'actualització — encara s'està preguntant."
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Their appeal"
@@ -1802,6 +1926,10 @@ msgstr "Aquest navegador no pot mostrar el mapa. Activa l'acceleració per maqui
 msgid "This can't be undone. Your account is removed, you're taken off the map, your conversations are closed, and you're signed out on every device. Signing in again later starts a new account."
 msgstr "Aquesta acció no es pot desfer. Se suprimeix el teu compte, desapareixes del mapa, es tanquen les teves converses i es tanca la sessió a tots els dispositius. Si tornes a iniciar la sessió més endavant, començaràs amb un compte nou."
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "This is the newest version."
+msgstr "Aquesta és la versió més recent."
+
 #: lib/hoodride_web/admin_lists.ex
 msgid "This list has changed."
 msgstr "Aquesta llista ha canviat."
@@ -1809,6 +1937,10 @@ msgstr "Aquesta llista ha canviat."
 #: priv/static/notfound.html
 msgid "This page doesn't exist."
 msgstr "Aquesta pàgina no existeix."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "This version wasn't installed by an update: it was built on the server, or installed before updates existed. Update it once with deploy/deploy.sh on the server."
+msgstr "Aquesta versió no es va instal·lar amb una actualització: es va compilar al servidor o es va instal·lar abans que existissin les actualitzacions. Actualitza-la una vegada amb deploy/deploy.sh al servidor."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Time zone for counts"
@@ -1890,13 +2022,37 @@ msgstr "Conducció perillosa"
 msgid "Up to 10 places — remove one to add another"
 msgstr "Fins a 10 llocs — elimina'n un per afegir-ne un altre"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Update asked for"
+msgstr "Actualització demanada"
+
 #: priv/static/app.js
 msgid "Update available — tap to reload"
 msgstr "Hi ha una actualització. Toca per tornar a carregar"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Update couldn't be started"
+msgstr "No s'ha pogut iniciar l'actualització"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Update to {version}"
+msgstr "Actualitza a {version}"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Updated to {version}."
+msgstr "Actualitzat a {version}."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Updated {time}"
 msgstr "Actualitzat a les {time}"
+
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Updates"
+msgstr "Actualitzacions"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Updates aren't set up on this server — run sudo bash deploy/setup.sh there once."
+msgstr "Les actualitzacions no estan configurades en aquest servidor: executa-hi una vegada sudo bash deploy/setup.sh."
 
 #: priv/static/app.js
 msgid "Use here"
@@ -2429,6 +2585,18 @@ msgstr "{name} s'ha desconnectat. Prova amb un altre conductor"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "{network}: not a link to that site (https only)."
 msgstr "{network}: no és un enllaç a aquest lloc (només https)."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "{new} didn't answer."
+msgstr "{new} no ha respost."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "{new} didn't start."
+msgstr "{new} no s'ha iniciat."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "{new}'s database changes failed."
+msgstr "Els canvis a la base de dades de {new} han fallat."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "{n} KB"

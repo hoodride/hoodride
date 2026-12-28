@@ -455,9 +455,21 @@ msgstr "Chat ({name}) skončil – druhá strana je už nějakou dobu pryč"
 msgid "Chats"
 msgstr "Chaty"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Check for updates"
+msgstr "Zkontrolovat aktualizace"
+
 #: priv/static/app.js
 msgid "Check the {fields} (up to {max} letters each)."
 msgstr "Zkontroluj: {fields} (u každého max. {max} písmen)."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Checking it answers"
+msgstr "Kontrola, že odpovídá"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Checking its signature"
+msgstr "Kontrola podpisu"
 
 #: priv/static/app.js
 msgid "Checking…"
@@ -495,9 +507,17 @@ msgstr "Potvrď přes Google, že jsi to ty, a otevři panel správce."
 msgid "Confirm it's you with Google, then tap Remove again."
 msgstr "Potvrďte přes Google, že jste to vy, a pak znovu klepněte na Odebrat."
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Confirm it's you with Google, then tap Update again."
+msgstr "Potvrďte přes Google, že jste to vy, a pak znovu klepněte na Aktualizovat."
+
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Confirmed — tap Remove again."
 msgstr "Potvrzeno — klepněte znovu na Odebrat."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Confirmed — tap Update again."
+msgstr "Potvrzeno — klepněte znovu na Aktualizovat."
 
 #: priv/static/index.html
 msgid "Connecting…"
@@ -515,7 +535,7 @@ msgstr "Kontaktní e-mail"
 msgid "Continue with Facebook"
 msgstr "Pokračovat přes Facebook"
 
-#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex, priv/static/index.html
 msgid "Continue with Google"
 msgstr "Pokračovat přes Google"
 
@@ -530,6 +550,10 @@ msgstr "Kopírovat"
 #: priv/static/app.js
 msgid "Copy message"
 msgstr "Kopírovat zprávu"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Copying the database"
+msgstr "Kopírování databáze"
 
 #: priv/static/app.js
 msgid "Couldn't accept"
@@ -566,6 +590,10 @@ msgstr "Účet se nepodařilo smazat. Byl(a) jsi odhlášen(a) – přihlas se z
 #: priv/static/app.js
 msgid "Couldn't end the chat — try again"
 msgstr "Chat se nepodařilo ukončit – zkus to znovu"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Couldn't get the newest version from GitHub — try again later."
+msgstr "Nejnovější verzi se z GitHubu nepodařilo získat — zkuste to později."
 
 #: priv/static/app.js
 msgid "Couldn't load messages — try again"
@@ -635,6 +663,10 @@ msgstr "Přihlášení se nezdařilo – zkus to znovu"
 msgid "Couldn't sign out — try again"
 msgstr "Odhlášení se nezdařilo – zkus to znovu"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Couldn't start the update — try again."
+msgstr "Aktualizaci se nepodařilo spustit — zkuste to znovu."
+
 #: priv/static/app.js
 msgid "Couldn't unblock — try again"
 msgstr "Odblokování se nezdařilo – zkus to znovu"
@@ -659,6 +691,10 @@ msgstr "Měna"
 msgctxt "the word typed to delete the account"
 msgid "DELETE"
 msgstr "SMAZAT"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Database changes"
+msgstr "Změny databáze"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Decided"
@@ -727,6 +763,10 @@ msgstr "Neuvádějte, kdo to nahlásil."
 msgid "Download"
 msgstr "Stáhnout"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Downloading {version}"
+msgstr "Stahování {version}"
+
 #: priv/static/app.js
 msgid "Draft"
 msgstr "Koncept"
@@ -786,6 +826,10 @@ msgstr "Všichni"
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Fake profile"
 msgstr "Falešný profil"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Finding the newest version"
+msgstr "Hledání nejnovější verze"
 
 #: priv/static/app.js
 msgid "Finish your current ride first"
@@ -884,6 +928,10 @@ msgstr "Právě v jízdě — pozastavení jízdu ukončí."
 #: priv/static/app.js
 msgid "In the demo: on this page only"
 msgstr "V ukázce: jen na této stránce"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Installing {version}"
+msgstr "Instalace {version}"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Joined {date}"
@@ -1057,9 +1105,17 @@ msgstr "Nikdy se neukazuje na tvé kartě. Uložené v tomto telefonu, dokud se 
 msgid "New messages"
 msgstr "Nové zprávy"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Newest release: {version}"
+msgstr "Nejnovější verze: {version}"
+
 #: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No account"
 msgstr "Bez účtu"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "No answer from the server — still asking."
+msgstr "Server neodpovídá — stále se ptáme."
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No appeals waiting."
@@ -1105,6 +1161,10 @@ msgstr "Žádné čekající žádosti o jízdu"
 msgid "No trips yet"
 msgstr "Zatím žádné jízdy"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "No update: {version} was the newest version."
+msgstr "Žádná aktualizace: {version} byla nejnovější verze."
+
 #: priv/static/app.js
 msgid "None yet"
 msgstr "Zatím žádné"
@@ -1145,6 +1205,14 @@ msgstr "Neschváleno — mezitím byl zamítnut."
 msgid "Not available"
 msgstr "Nedostupné"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Not updated — stopped at: {step}. On the server: journalctl -u hoodride-update"
+msgstr "Neaktualizováno — zastaveno u: {step}. Na serveru: journalctl -u hoodride-update"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Not updated: this version wasn't installed by an update — update it once with deploy/deploy.sh on the server."
+msgstr "Neaktualizováno: tato verze nebyla nainstalována aktualizací — aktualizujte ji jednou pomocí deploy/deploy.sh na serveru."
+
 #: priv/static/index.html
 msgid "Note (optional)"
 msgstr "Poznámka (nepovinné)"
@@ -1168,6 +1236,10 @@ msgstr "Vypnuto — schválení není potřeba"
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Offensive name or photo"
 msgstr "Urážlivé jméno nebo fotka"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "On the server: journalctl -u hoodride-update"
+msgstr "Na serveru: journalctl -u hoodride-update"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "One of these isn't right — check it and save again."
@@ -1520,6 +1592,10 @@ msgstr "Zhruba takto vypadá sdílený odkaz"
 msgid "Run by: {operator} ({country})."
 msgstr "Provozuje: {operator} ({country})."
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Running: {version}"
+msgstr "Běží: {version}"
+
 #: priv/static/sendfilter.js
 msgid "Safari Websites (or your browser's name, if you don't use Safari)"
 msgstr "Stránky v Safari (nebo název tvého prohlížeče, pokud nepoužíváš Safari)"
@@ -1632,7 +1708,7 @@ msgstr "Zobrazit nebo skrýt zdroje mapy"
 msgid "Shown wherever the app shows its car or raised hand — on buttons and the map."
 msgstr "Zobrazí se všude, kde aplikace ukazuje auto nebo zvednutou ruku — na tlačítkách i na mapě."
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Sign in with Google"
 msgstr "Přihlásit se přes Google"
 
@@ -1660,6 +1736,10 @@ msgstr "Přihlášení se nepovedlo — zkus to znovu."
 msgid "Sign-in is busy right now — try again in a moment."
 msgstr "Přihlašování je teď přetížené – zkus to za chvíli znovu."
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Signed out of the admin panel — sign in again to see the update."
+msgstr "Byli jste odhlášeni z panelu správce — přihlaste se znovu, abyste viděli aktualizaci."
+
 #: priv/static/app.js
 msgid "Signing in…"
 msgstr "Přihlašování…"
@@ -1686,6 +1766,14 @@ msgstr "Něco jiného"
 msgid "Source code on GitHub"
 msgstr "Zdrojový kód na GitHubu"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Starting the update…"
+msgstr "Spouštění aktualizace…"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Starting {version}"
+msgstr "Spouštění {version}"
+
 #: priv/static/app.js
 msgid "Still finding where you are — try again in a moment, or tap 📍 and pick it on the map"
 msgstr "Pořád hledáme, kde jsi — zkus to za chvíli znovu, nebo klepni na 📍 a vyber místo na mapě"
@@ -1693,6 +1781,18 @@ msgstr "Pořád hledáme, kde jsi — zkus to za chvíli znovu, nebo klepni na �
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Stop their reports"
 msgstr "Zastavit jeho nahlášení"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Switched back to {old}, which didn't answer."
+msgstr "Přepnuto zpět na {old}, která neodpověděla."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Switched back to {old}."
+msgstr "Přepnuto zpět na {old}."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "System settings"
+msgstr "Nastavení systému"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Take back approval"
@@ -1754,6 +1854,18 @@ msgstr "Tento spolujezdec už jízdu nehledá"
 msgid "That's a different Google account — sign out first to use it"
 msgstr "Tohle je jiný účet Google – pokud ho chceš použít, nejdřív se odhlas"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The app couldn't be stopped, so nothing was switched back."
+msgstr "Aplikaci se nepodařilo zastavit, takže se nic nepřepnulo zpět."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The app restarts during the update; people are reconnected by themselves."
+msgstr "Aplikace se během aktualizace restartuje; všichni se znovu připojí sami."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The app was left stopped."
+msgstr "Aplikace zůstala zastavená."
+
 #: priv/static/index.html
 msgid "The driver sees the addresses before accepting."
 msgstr "Řidič vidí adresy před přijetím."
@@ -1773,6 +1885,18 @@ msgstr "Posledního správce nelze odebrat."
 #: lib/hoodride/legal.ex
 msgid "The servers are in: {country}."
 msgstr "Servery jsou v: {country}."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The update didn't start. On the server: systemctl status hoodride-update"
+msgstr "Aktualizace se nespustila. Na serveru: systemctl status hoodride-update"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The update was stopped part way. On the server: journalctl -u hoodride-update"
+msgstr "Aktualizace se zastavila v půlce. Na serveru: journalctl -u hoodride-update"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The update's progress can't be read right now — still asking."
+msgstr "Průběh aktualizace teď nelze přečíst — stále se ptáme."
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Their appeal"
@@ -1802,6 +1926,10 @@ msgstr "Tento prohlížeč neumí zobrazit mapu – zapni v jeho nastavení hard
 msgid "This can't be undone. Your account is removed, you're taken off the map, your conversations are closed, and you're signed out on every device. Signing in again later starts a new account."
 msgstr "Tuto akci nelze vrátit zpět. Tvůj účet se odstraní, zmizíš z mapy, tvoje konverzace se uzavřou a na všech zařízeních proběhne odhlášení. Pokud se později znovu přihlásíš, vznikne nový účet."
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "This is the newest version."
+msgstr "Toto je nejnovější verze."
+
 #: lib/hoodride_web/admin_lists.ex
 msgid "This list has changed."
 msgstr "Tento seznam se změnil."
@@ -1809,6 +1937,10 @@ msgstr "Tento seznam se změnil."
 #: priv/static/notfound.html
 msgid "This page doesn't exist."
 msgstr "Tato stránka neexistuje."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "This version wasn't installed by an update: it was built on the server, or installed before updates existed. Update it once with deploy/deploy.sh on the server."
+msgstr "Tato verze nebyla nainstalována aktualizací: byla sestavena na serveru, nebo nainstalována dřív, než aktualizace existovaly. Aktualizujte ji jednou pomocí deploy/deploy.sh na serveru."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Time zone for counts"
@@ -1890,13 +2022,37 @@ msgstr "Nebezpečná jízda"
 msgid "Up to 10 places — remove one to add another"
 msgstr "Nejvýš 10 míst — pro přidání dalšího jedno odeber"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Update asked for"
+msgstr "Aktualizace vyžádána"
+
 #: priv/static/app.js
 msgid "Update available — tap to reload"
 msgstr "K dispozici je aktualizace – klepnutím načteš znovu"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Update couldn't be started"
+msgstr "Aktualizaci se nepodařilo spustit"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Update to {version}"
+msgstr "Aktualizovat na {version}"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Updated to {version}."
+msgstr "Aktualizováno na {version}."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Updated {time}"
 msgstr "Aktualizováno {time}"
+
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Updates"
+msgstr "Aktualizace"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Updates aren't set up on this server — run sudo bash deploy/setup.sh there once."
+msgstr "Aktualizace nejsou na tomto serveru nastavené — spusťte tam jednou sudo bash deploy/setup.sh."
 
 #: priv/static/app.js
 msgid "Use here"
@@ -2429,6 +2585,18 @@ msgstr "{name} je offline – zkus jiného řidiče"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "{network}: not a link to that site (https only)."
 msgstr "{network}: to není odkaz na tento web (jen https)."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "{new} didn't answer."
+msgstr "{new} neodpověděla."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "{new} didn't start."
+msgstr "{new} se nespustila."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "{new}'s database changes failed."
+msgstr "Změny databáze verze {new} selhaly."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "{n} KB"

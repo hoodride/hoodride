@@ -1,0 +1,59 @@
+# /etc/systemd/system/hoodride-update.service (setup.sh installs it).
+#
+# The updater (deploy/update.sh — wizard part 2): installs the newest
+# released version. Started by hoodride-update.path when the admin panel's
+# Update button makes /var/lib/hoodride/update-request, or by
+# `sudo hoodride-update` — one unit, so never two updates at once (systemd
+# starts a running unit no second time).
+#
+# As root: it checks the download's signature with root's key and puts the
+# new version's system settings in place; the switch itself it runs as the
+# admin account (update.sh). No time limit: a release's database changes
+# have none (switch.sh's release phase); each download has its own.
+[Unit]
+Description=Hood Ride: update to the newest released version
+After=network-online.target
+Wants=network-online.target
+# (round P4 — systemd.path/systemd.unit: a service started too often trips
+# its start limit, and that failure passes to the path unit, which stops
+# watching — the Update button dead until a reboot) no start limit: the
+# request is consumed before anything else (ExecStartPre, below), so there
+# is no loop for one to stop — unless it can't be removed (round P11: then
+# the path unit's limit stops it). [Unit], where systemd reads it
+StartLimitIntervalSec=0
+
+[Service]
+Type=oneshot
+# (round P4) the panel's request consumed FIRST, by systemd — whatever the
+# run then does (refused, failed, killed), it's gone: systemd checks the
+# path again when the run ends, and never finds it there (unless it couldn't
+# be removed — round P11: the path unit's limit then). rm never follows
+# a link; a folder there removed whole, by root.
+# (Round P9 — the standard spool layout: root removes entries in a folder
+# the user owns whose parent is root's, so the folder itself can't be
+# swapped — /var/lib/hoodride under /var/lib; GNU rm -rf never follows a
+# link — gnulib fts O_NOFOLLOW. Removed as the app's user instead (round
+# P8), a folder tree the app locked could never go: the button, sudo
+# hoodride-update and setup.sh all stuck.)
+# (Round P11 — systemd.service: a step that isn't essential gets the "-"
+# prefix, its failure never blocking the run. The updater reads nothing in
+# the request, so one it can't remove — an app taken over keeping it alive —
+# never stops an update: a request left only starts the updater again,
+# until the path unit's limit (10 a minute) stops it, and sudo hoodride-update always runs.)
+ExecStartPre=-/bin/rm -rf -- /var/lib/hoodride/update-request
+ExecStart=/usr/local/sbin/hoodride-update --run
+TimeoutStartSec=infinity
+# (round P1) stopped part way — a shutdown, the 10:00 UTC restart, systemctl
+# stop: the stop signal to the updater ONLY (systemd.kill: KillMode=mixed),
+# which ignores it and runs to its end — never the switch's rollback killed
+# half way, the database half put back. Up to 30 minutes, as Ubuntu 24.04's
+# own unattended-upgrades.service (TimeoutStopSec=1800); then everything is
+# killed, and
+# --stopped marks a status still "running" as "interrupted"
+KillMode=mixed
+TimeoutStopSec=1800
+ExecStopPost=/usr/local/sbin/hoodride-update --stopped
+# its status file's folder, root's, readable by the app (the panel shows
+# the steps from it)
+StateDirectory=hoodride-update
+StateDirectoryMode=0755

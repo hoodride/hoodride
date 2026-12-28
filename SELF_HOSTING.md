@@ -125,10 +125,65 @@ in `deploy/`, tested under systemd on Ubuntu 24.04.
 
 | | |
 |---|---|
-| Update | `cd ~/hoodride && git fetch --tags && git checkout vVERSION && deploy/deploy.sh VERSION`, VERSION the newest on the [releases page](https://github.com/hoodride/hoodride/releases), like `2026.12.1`. It keeps the newest 3 deploys' folders in `/opt/hoodride/releases` (a redeploy or a deploy that switched back counts as one); a folder you put there yourself under another name than a deploy's (YYYYMMDD-HHMMSS) is left alone, and a leftover `….part` from a stopped download or build is only reported, with the command to remove it. Changed files of your own: see "Changing the code itself" under Make it yours. **An install from before releases:** see "Updating an install from before releases" below the table. It stops, saying how, when the project here isn't exactly that version. It stops when VERSION is older than the running one, or the running one was built from code this version doesn't contain (built here from newer code, say): to go back anyway, `deploy/deploy.sh VERSION --downgrade`. And it stops when `setup.sh` or `sudo_rules.sh` must run first: run that, then the same command again. If a version is signed with another key than the one installed, it stops and says so: that happens only when the project announces a new key on the [releases page](https://github.com/hoodride/hoodride/releases) — then `sudo bash deploy/setup.sh --new-release-key`; with no such announcement, don't install it: report it (SECURITY.md). Database changes run as their own step of the update — after the database copy, before the new version starts, with no time limit — so a large database only makes the update take longer. If one fails (short of space, say), the copy is put back and the running version starts again: free some space and run the update again. An update that changes the database needs free disk of about 3× its size on the disk of `/var/lib/hoodride` (most change nothing, and need none) |
+| Update | In the admin panel: **Admins → Updates → Check for updates**, then **Update to VERSION** (a recent "Continue with Google" is asked first) — or on the server, `sudo hoodride-update`. Either installs the newest release, step by step: downloaded, its signature checked, the system settings put in place, the database copied, its changes, the start, the check that it answers — each step shown live to every admin who opens Updates (the page carries on by itself while the app restarts). The new version not answering: switched back to the one before, once, and said — or, when that can't be done, what was left (the app that couldn't be stopped, or the app stopped). It updates only a version installed from a release: one built on the server (code of your own) is updated as you installed it — the row below. GitHub (api.github.com) is asked for the newest release when an admin taps Check for updates or Update, and when an update runs — never otherwise: GitHub sees the server's address, nothing about the people using it. A shutdown during an update (the 10:00 UTC restart, when a security fix needs one) — unless it had already gone live — leaves the version before to run after the restart — the database put back first if its changes had begun; the panel says how far the update got. One update runs at a time (`sudo hoodride-update` while one runs follows that one). A settings step that fails says how to finish it by hand from your git copy. While an update runs, `deploy/deploy.sh` refuses to start (it says so): run it again once the update is done. A deploy by hand that says the Update button "isn't heard": run the `setup.sh` it names, then the same deploy again. If **Update** says it didn't start: wait a minute, then run the running version's own `setup.sh` — `cd ~/hoodride && git fetch --tags && git checkout vVERSION && sudo bash deploy/setup.sh`, VERSION the one the Updates page shows running (the panel's updates never move `~/hoodride`: its `setup.sh` may be an older version's) — which starts it listening again; then press **Update** again (never while an update runs: `setup.sh` puts its own version's helpers in place). **If an update was stopped part way:** see "If an update was stopped part way" below the table. An update that stops before its system settings are put in place changes nothing (one refused because a deploy by hand is running stops at that step, nothing changed); one that fails during or after them leaves the version before under the new version's system settings — all of them, or as far as `setup.sh` got (as a deploy by hand that failed after `setup.sh`). The update restarts the app, which signs every admin out of the panel: open Updates and sign in again: you're back on Updates, with how it ended. **The first update on a server installed before updates existed** is done once by hand (the Update by hand row below): from then on, the panel's Update works. What happened: `journalctl -u hoodride-update` |
+| Update by hand | `cd ~/hoodride && git fetch --tags && git checkout vVERSION && deploy/deploy.sh VERSION`, VERSION the newest on the [releases page](https://github.com/hoodride/hoodride/releases), like `2026.12.1`. It keeps the newest 3 deploys' folders in `/opt/hoodride/releases` (a redeploy or a deploy that switched back counts as one); a folder you put there yourself under another name than a deploy's (YYYYMMDD-HHMMSS) is left alone, and a leftover `….part` from a stopped download or build is only reported, with the command to remove it. Changed files of your own: see "Changing the code itself" under Make it yours. **An install from before releases:** see "Updating an install from before releases" below the table. It stops, saying how, when the project here isn't exactly that version. It stops when VERSION is older than the running one, or the running one was built from code this version doesn't contain (built here from newer code, say): to go back anyway, `deploy/deploy.sh VERSION --downgrade`. And it stops when `setup.sh` or `sudo_rules.sh` must run first: run that, then the same command again. If a version is signed with another key than the one installed, it stops and says so: that happens only when the project announces a new key on the [releases page](https://github.com/hoodride/hoodride/releases) — then `sudo bash deploy/setup.sh --new-release-key`; with no such announcement, don't install it: report it (SECURITY.md). Database changes run as their own step of the update — after the database copy, before the new version starts, with no time limit — so a large database only makes the update take longer. If one fails (short of space, say), the copy is put back and the running version starts again: free some space and run the update again. An update that changes the database needs free disk of about 3× its size on the disk of `/var/lib/hoodride` (most change nothing, and need none) |
 | Logs | `journalctl -u hoodride` (`-f` to follow, `-p warning` for warnings and errors) |
 | Status / restart | `systemctl status hoodride`, `sudo systemctl restart hoodride` |
 | Tunnel | `journalctl -u cloudflared`, `systemctl status cloudflared` |
+
+**If an update was stopped part way** (the run cut off — killed, a power
+cut, a reset; the panel says "The update was stopped part way"): the app
+may be left stopped, its database partly changed. Go forward, not back:
+update again until it goes live. A database copy is put back only when
+nothing else brings the app back — anything written after it would be lost.
+
+1. Run the update again: `sudo hoodride-update`, and let it end. It says
+   first where the stopped update got to; and, while a copy from before is
+   still to be put back if nothing answers, it says so last: "update: if
+   the app doesn't answer, the database from before: copy COPY, of version
+   FROM". (Cut off again: run it again.)
+2. Check it answers:
+   `sudo -u cloudflared /usr/local/sbin/hoodride-socket-get --status /api/health`
+   prints `200` when the app answers (the update's own check; just started,
+   it may take up to a minute: run it again until then). `200`: done —
+   never put a copy back now (each time the app starts and answers, every
+   copy the update status still names is settled — `journalctl -u
+   hoodride-verify` says which; an update that finds the app answering, or
+   goes live, settles the one it carried). If step 1
+   ended "not updated" or with what was switched back, fix what it named,
+   then update again.
+3. Anything else: `sudo hoodride-migrate --stop` (database changes still
+   running stopped; it prints nothing then — anything it prints: stop
+   here, `journalctl -u hoodride-migrate`), `sudo systemctl start hoodride`, and
+   check again. `200`: done, as in step 2.
+4. Still not answering, and step 1's last line named a copy: put it back
+   — the database as it was at COPY's time (YYYYMMDD-HHMMSS, UTC); what was
+   written after it is lost:
+   1. `sudo systemctl stop hoodride`
+   2. `sudo hoodride-db-copy restore COPY` — already put back (step 4
+      begun again), it says so and goes on; it refuses a settled copy the
+      database has changed since (the app answered after it): then stop
+      here, start the app again (`sudo systemctl start hoodride`) and see
+      why it doesn't answer in `journalctl -u hoodride -n 50`
+   3. `cat /opt/hoodride/current/RELEASE` — not FROM: find a folder of
+      version FROM (PREVIOUS) with `grep . /opt/hoodride/releases/*/RELEASE`,
+      then `ln -sfn /opt/hoodride/releases/PREVIOUS /opt/hoodride/current`
+   4. `sudo systemctl start hoodride`, then check it answers (step 2).
+
+   It named none: there's nothing to put back — why the app doesn't
+   answer is in `journalctl -u hoodride -n 50`.
+
+**Afterwards:** a copy you didn't put back stays in
+`/var/lib/hoodride-copies/` (named YYYYMMDD-HHMMSS, in UTC, for when its
+update began installing). While unsettled, it's never rotated out by later
+updates — only by age, within 14 days. Once settled — by the app answering
+after a start, while the update status still names it (`journalctl -u
+hoodride-verify` says which it settled), by an update that finds the app
+answering or goes live, or by `sudo hoodride-db-copy settle COPY` — later
+updates rotate it out like any other copy. Each kept copy takes the database's size on disk. A copy
+put back (step 4) or settled is never named again as the copy to put back. (An update
+stops at the database copy — after its system-settings step — when the disk
+can't hold another copy.)
 
 **Updating an install from before releases** (once; after that, the
 Update row above). Files you changed yourself: first commit them on a
@@ -151,9 +206,12 @@ the owner — the repository's only admin — can create version tags and
 approve a signing; a change pushed to the project is in the owner's next
 release, so only the owner pushes). It can't protect against someone who takes over the
 owner's GitHub account — that account's two-factor login is what guards
-it. The scripts doing these checks come from your git copy, as GitHub
-serves it: a later updater, installed once by root, will check each
-version before running any of it. The first install trusts the key it
+it. With the updater (the panel's Update, or `sudo hoodride-update`) the
+checks are root's own — its copy of the download and signature check,
+installed by `setup.sh` — and each version is installed by its own
+scripts, inside the signed download, never by files on the server that
+your account could have changed. With `deploy/deploy.sh` by hand they come
+from your git copy, as GitHub serves it. The first install trusts the key it
 gets from GitHub, as SSH does, and as apt does for a third-party source.
 `minisign` comes from Ubuntu's "universe" section: its security fixes come
 with Ubuntu Pro (free for personal use).

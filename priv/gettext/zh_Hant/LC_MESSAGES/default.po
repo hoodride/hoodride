@@ -455,9 +455,21 @@ msgstr "與{name}的聊天已結束：對方已離開一段時間"
 msgid "Chats"
 msgstr "聊天"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Check for updates"
+msgstr "檢查更新"
+
 #: priv/static/app.js
 msgid "Check the {fields} (up to {max} letters each)."
 msgstr "請檢查{fields}（每項最多 {max} 個字）。"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Checking it answers"
+msgstr "正在檢查是否回應"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Checking its signature"
+msgstr "正在檢查簽章"
 
 #: priv/static/app.js
 msgid "Checking…"
@@ -495,9 +507,17 @@ msgstr "用 Google 確認是你本人，以開啟管理員面板。"
 msgid "Confirm it's you with Google, then tap Remove again."
 msgstr "用 Google 確認是你本人，然後再點一次「移除」。"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Confirm it's you with Google, then tap Update again."
+msgstr "用 Google 確認是你本人，然後再點一次「更新」。"
+
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Confirmed — tap Remove again."
 msgstr "已確認——請再點一次「移除」。"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Confirmed — tap Update again."
+msgstr "已確認——請再點一次「更新」。"
 
 #: priv/static/index.html
 msgid "Connecting…"
@@ -515,7 +535,7 @@ msgstr "聯絡電子郵件"
 msgid "Continue with Facebook"
 msgstr "使用 Facebook 繼續"
 
-#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex, priv/static/index.html
 msgid "Continue with Google"
 msgstr "使用 Google 繼續"
 
@@ -530,6 +550,10 @@ msgstr "複製"
 #: priv/static/app.js
 msgid "Copy message"
 msgstr "複製訊息"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Copying the database"
+msgstr "正在複製資料庫"
 
 #: priv/static/app.js
 msgid "Couldn't accept"
@@ -566,6 +590,10 @@ msgstr "無法刪除你的帳號。你已登出——請重新登入後再試一
 #: priv/static/app.js
 msgid "Couldn't end the chat — try again"
 msgstr "無法結束聊天，請再試一次"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Couldn't get the newest version from GitHub — try again later."
+msgstr "無法從 GitHub 取得最新版本——請稍後再試。"
 
 #: priv/static/app.js
 msgid "Couldn't load messages — try again"
@@ -635,6 +663,10 @@ msgstr "無法登入，請再試一次"
 msgid "Couldn't sign out — try again"
 msgstr "無法登出，請再試一次"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Couldn't start the update — try again."
+msgstr "無法開始更新——請再試一次。"
+
 #: priv/static/app.js
 msgid "Couldn't unblock — try again"
 msgstr "無法解除封鎖，請再試一次"
@@ -659,6 +691,10 @@ msgstr "貨幣"
 msgctxt "the word typed to delete the account"
 msgid "DELETE"
 msgstr "刪除"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Database changes"
+msgstr "資料庫變更"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Decided"
@@ -725,6 +761,10 @@ msgstr "不要說出是誰檢舉的。"
 msgid "Download"
 msgstr "下載"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Downloading {version}"
+msgstr "正在下載 {version}"
+
 #: priv/static/app.js
 msgid "Draft"
 msgstr "草稿"
@@ -784,6 +824,10 @@ msgstr "所有人"
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Fake profile"
 msgstr "假帳號資料"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Finding the newest version"
+msgstr "正在尋找最新版本"
 
 #: priv/static/app.js
 msgid "Finish your current ride first"
@@ -882,6 +926,10 @@ msgstr "正在行程中——停權會結束行程。"
 #: priv/static/app.js
 msgid "In the demo: on this page only"
 msgstr "示範中：僅在此頁面"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Installing {version}"
+msgstr "正在安裝 {version}"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Joined {date}"
@@ -1055,9 +1103,17 @@ msgstr "絕不會顯示在你的名片上。保存在這支手機上，直到你
 msgid "New messages"
 msgstr "新訊息"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Newest release: {version}"
+msgstr "最新版本：{version}"
+
 #: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No account"
 msgstr "無帳號"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "No answer from the server — still asking."
+msgstr "伺服器沒有回應 — 仍在詢問。"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No appeals waiting."
@@ -1103,6 +1159,10 @@ msgstr "沒有等待中的搭車請求"
 msgid "No trips yet"
 msgstr "還沒有行程"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "No update: {version} was the newest version."
+msgstr "無需更新：{version} 當時是最新版本。"
+
 #: priv/static/app.js
 msgid "None yet"
 msgstr "尚無"
@@ -1143,6 +1203,14 @@ msgstr "未核准——在此期間已被拒絕。"
 msgid "Not available"
 msgstr "無法使用"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Not updated — stopped at: {step}. On the server: journalctl -u hoodride-update"
+msgstr "未更新——停在：{step}。在伺服器上：journalctl -u hoodride-update"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Not updated: this version wasn't installed by an update — update it once with deploy/deploy.sh on the server."
+msgstr "未更新：此版本不是透過更新安裝的——請在伺服器上用 deploy/deploy.sh 更新一次。"
+
 #: priv/static/index.html
 msgid "Note (optional)"
 msgstr "備註（選填）"
@@ -1166,6 +1234,10 @@ msgstr "關閉——不需核准"
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Offensive name or photo"
 msgstr "冒犯性的名稱或大頭貼"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "On the server: journalctl -u hoodride-update"
+msgstr "在伺服器上：journalctl -u hoodride-update"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "One of these isn't right — check it and save again."
@@ -1516,6 +1588,10 @@ msgstr "分享的連結大致是這樣"
 msgid "Run by: {operator} ({country})."
 msgstr "營運者：{operator}（{country}）。"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Running: {version}"
+msgstr "執行中：{version}"
+
 #: priv/static/sendfilter.js
 msgid "Safari Websites (or your browser's name, if you don't use Safari)"
 msgstr "Safari網站（如果你不是使用 Safari，則為你使用的瀏覽器名稱）"
@@ -1628,7 +1704,7 @@ msgstr "顯示或隱藏地圖版權資訊"
 msgid "Shown wherever the app shows its car or raised hand — on buttons and the map."
 msgstr "顯示在應用程式顯示車或舉手的所有地方——按鈕上和地圖上。"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Sign in with Google"
 msgstr "使用 Google 登入"
 
@@ -1656,6 +1732,10 @@ msgstr "登入失敗——請再試一次。"
 msgid "Sign-in is busy right now — try again in a moment."
 msgstr "登入目前忙碌中，請稍後再試一次。"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Signed out of the admin panel — sign in again to see the update."
+msgstr "已登出管理員面板——請重新登入以查看更新。"
+
 #: priv/static/app.js
 msgid "Signing in…"
 msgstr "登入中…"
@@ -1682,6 +1762,14 @@ msgstr "其他"
 msgid "Source code on GitHub"
 msgstr "GitHub 上的原始碼"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Starting the update…"
+msgstr "正在開始更新…"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Starting {version}"
+msgstr "正在啟動 {version}"
+
 #: priv/static/app.js
 msgid "Still finding where you are — try again in a moment, or tap 📍 and pick it on the map"
 msgstr "仍在確定你的位置 — 請稍後再試，或點 📍 在地圖上選"
@@ -1689,6 +1777,18 @@ msgstr "仍在確定你的位置 — 請稍後再試，或點 📍 在地圖上�
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Stop their reports"
 msgstr "停止此人的檢舉"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Switched back to {old}, which didn't answer."
+msgstr "已切換回 {old}，但它沒有回應。"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Switched back to {old}."
+msgstr "已切換回 {old}。"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "System settings"
+msgstr "系統設定"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Take back approval"
@@ -1750,6 +1850,18 @@ msgstr "那位乘客已經不再找車了"
 msgid "That's a different Google account — sign out first to use it"
 msgstr "這是另一個 Google 帳戶，請先登出再使用"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The app couldn't be stopped, so nothing was switched back."
+msgstr "無法停止應用程式，因此沒有切換回去。"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The app restarts during the update; people are reconnected by themselves."
+msgstr "更新期間應用程式會重新啟動；所有人都會自動重新連線。"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The app was left stopped."
+msgstr "應用程式被留在停止狀態。"
+
 #: priv/static/index.html
 msgid "The driver sees the addresses before accepting."
 msgstr "司機接單前能看到地址。"
@@ -1769,6 +1881,18 @@ msgstr "不能移除最後一位管理員。"
 #: lib/hoodride/legal.ex
 msgid "The servers are in: {country}."
 msgstr "伺服器所在地：{country}。"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The update didn't start. On the server: systemctl status hoodride-update"
+msgstr "更新沒有開始。在伺服器上：systemctl status hoodride-update"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The update was stopped part way. On the server: journalctl -u hoodride-update"
+msgstr "更新中途停止了。在伺服器上：journalctl -u hoodride-update"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The update's progress can't be read right now — still asking."
+msgstr "暫時無法讀取更新的進度——仍在詢問。"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Their appeal"
@@ -1798,6 +1922,10 @@ msgstr "此瀏覽器無法顯示地圖，請在其設定中開啟硬體加速，
 msgid "This can't be undone. Your account is removed, you're taken off the map, your conversations are closed, and you're signed out on every device. Signing in again later starts a new account."
 msgstr "這項操作無法復原。你的帳號將被刪除，你會從地圖上消失，你的對話將被關閉，而且你會在所有裝置上登出。日後再次登入將會建立新帳號。"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "This is the newest version."
+msgstr "這是最新版本。"
+
 #: lib/hoodride_web/admin_lists.ex
 msgid "This list has changed."
 msgstr "此清單已變更。"
@@ -1805,6 +1933,10 @@ msgstr "此清單已變更。"
 #: priv/static/notfound.html
 msgid "This page doesn't exist."
 msgstr "這個網頁不存在。"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "This version wasn't installed by an update: it was built on the server, or installed before updates existed. Update it once with deploy/deploy.sh on the server."
+msgstr "此版本不是透過更新安裝的：它是在伺服器上建置的，或在有更新功能之前安裝的。請在伺服器上用 deploy/deploy.sh 更新一次。"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Time zone for counts"
@@ -1886,13 +2018,37 @@ msgstr "危險駕駛"
 msgid "Up to 10 places — remove one to add another"
 msgstr "最多 10 個地點 — 移除一個才能新增其他"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Update asked for"
+msgstr "已要求更新"
+
 #: priv/static/app.js
 msgid "Update available — tap to reload"
 msgstr "有可用的更新，輕觸即可重新載入"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Update couldn't be started"
+msgstr "無法開始更新"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Update to {version}"
+msgstr "更新到 {version}"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Updated to {version}."
+msgstr "已更新到 {version}。"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Updated {time}"
 msgstr "{time} 更新"
+
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Updates"
+msgstr "更新"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Updates aren't set up on this server — run sudo bash deploy/setup.sh there once."
+msgstr "此伺服器尚未設定更新——請在那裡執行一次 sudo bash deploy/setup.sh。"
 
 #: priv/static/app.js
 msgid "Use here"
@@ -2411,6 +2567,18 @@ msgstr "{name}已下線，請換一位司機"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "{network}: not a link to that site (https only)."
 msgstr "{network}：不是指向該網站的連結（僅限 https）。"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "{new} didn't answer."
+msgstr "{new} 沒有回應。"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "{new} didn't start."
+msgstr "{new} 沒有啟動。"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "{new}'s database changes failed."
+msgstr "{new} 的資料庫變更失敗。"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "{n} KB"

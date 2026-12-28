@@ -127,6 +127,23 @@ defmodule Hoodride.TranslationsTest do
     end
   end
 
+  # (wizard part 2) a command the admin types on the server is the same in
+  # every language — a translated one runs nothing
+  @commands [
+    "journalctl -u hoodride-update",
+    "systemctl status hoodride-update",
+    "sudo bash deploy/setup.sh",
+    "deploy/deploy.sh"
+  ]
+  test "server commands stay as they are" do
+    for lang <- languages(),
+        {en, tr} <- pairs(lang),
+        cmd <- @commands,
+        String.contains?(en, cmd) do
+      assert String.contains?(tr, cmd), "#{lang}: #{inspect(cmd)} lost in #{inspect(tr)}"
+    end
+  end
+
   test "the glossary's never-words" do
     for lang <- languages(), {_en, tr} <- pairs(lang), re <- Map.get(@never, lang, []) do
       refute tr =~ re, "#{lang}: #{inspect(tr)}"

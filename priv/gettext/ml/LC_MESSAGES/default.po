@@ -455,9 +455,21 @@ msgstr "{name}-മായുള്ള ചാറ്റ് അവസാനിച്
 msgid "Chats"
 msgstr "ചാറ്റുകൾ"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Check for updates"
+msgstr "അപ്‌ഡേറ്റുകൾ പരിശോധിക്കുക"
+
 #: priv/static/app.js
 msgid "Check the {fields} (up to {max} letters each)."
 msgstr "പരിശോധിക്കുക: {fields} (ഓരോന്നിലും പരമാവധി {max} അക്ഷരങ്ങൾ)."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Checking it answers"
+msgstr "ഇത് പ്രതികരിക്കുന്നുണ്ടോ എന്ന് പരിശോധിക്കുന്നു"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Checking its signature"
+msgstr "ഒപ്പ് പരിശോധിക്കുന്നു"
 
 #: priv/static/app.js
 msgid "Checking…"
@@ -495,9 +507,17 @@ msgstr "അഡ്മിൻ പാനൽ തുറക്കാൻ ഇത് ന�
 msgid "Confirm it's you with Google, then tap Remove again."
 msgstr "ഇത് നിങ്ങളാണെന്ന് Google ഉപയോഗിച്ച് സ്ഥിരീകരിക്കുക, തുടർന്ന് നീക്കം ചെയ്യുക വീണ്ടും ടാപ്പ് ചെയ്യുക."
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Confirm it's you with Google, then tap Update again."
+msgstr "ഇത് നിങ്ങളാണെന്ന് Google ഉപയോഗിച്ച് സ്ഥിരീകരിക്കുക, തുടർന്ന് അപ്‌ഡേറ്റ് ചെയ്യുക വീണ്ടും ടാപ്പ് ചെയ്യുക."
+
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Confirmed — tap Remove again."
 msgstr "സ്ഥിരീകരിച്ചു — നീക്കം ചെയ്യുക വീണ്ടും ടാപ്പ് ചെയ്യുക."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Confirmed — tap Update again."
+msgstr "സ്ഥിരീകരിച്ചു — അപ്‌ഡേറ്റ് ചെയ്യുക വീണ്ടും ടാപ്പ് ചെയ്യുക."
 
 #: priv/static/index.html
 msgid "Connecting…"
@@ -515,7 +535,7 @@ msgstr "ബന്ധപ്പെടാനുള്ള ഇമെയിൽ"
 msgid "Continue with Facebook"
 msgstr "Facebook ഉപയോഗിച്ച് തുടരുക"
 
-#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex, priv/static/index.html
 msgid "Continue with Google"
 msgstr "Google ഉപയോഗിച്ച് തുടരുക"
 
@@ -530,6 +550,10 @@ msgstr "പകർത്തുക"
 #: priv/static/app.js
 msgid "Copy message"
 msgstr "സന്ദേശം പകർത്തുക"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Copying the database"
+msgstr "ഡാറ്റാബേസ് പകർത്തുന്നു"
 
 #: priv/static/app.js
 msgid "Couldn't accept"
@@ -566,6 +590,10 @@ msgstr "നിങ്ങളുടെ അക്കൗണ്ട് ഇല്ലാ�
 #: priv/static/app.js
 msgid "Couldn't end the chat — try again"
 msgstr "ചാറ്റ് അവസാനിപ്പിക്കാനായില്ല — വീണ്ടും ശ്രമിക്കുക"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Couldn't get the newest version from GitHub — try again later."
+msgstr "GitHub-ൽ നിന്ന് ഏറ്റവും പുതിയ പതിപ്പ് ലഭ്യമാക്കാനായില്ല — പിന്നീട് വീണ്ടും ശ്രമിക്കുക."
 
 #: priv/static/app.js
 msgid "Couldn't load messages — try again"
@@ -635,6 +663,10 @@ msgstr "സൈൻ ഇൻ ചെയ്യാനായില്ല — വീണ�
 msgid "Couldn't sign out — try again"
 msgstr "സൈൻ ഔട്ട് ചെയ്യാനായില്ല — വീണ്ടും ശ്രമിക്കുക"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Couldn't start the update — try again."
+msgstr "അപ്‌ഡേറ്റ് ആരംഭിക്കാനായില്ല — വീണ്ടും ശ്രമിക്കുക."
+
 #: priv/static/app.js
 msgid "Couldn't unblock — try again"
 msgstr "അൺബ്ലോക്ക് ചെയ്യാനായില്ല — വീണ്ടും ശ്രമിക്കുക"
@@ -659,6 +691,10 @@ msgstr "കറൻസി"
 msgctxt "the word typed to delete the account"
 msgid "DELETE"
 msgstr "ഇല്ലാതാക്കുക"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Database changes"
+msgstr "ഡാറ്റാബേസ് മാറ്റങ്ങൾ"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Decided"
@@ -726,6 +762,10 @@ msgstr "ആരാണ് റിപ്പോർട്ട് ചെയ്തതെ�
 msgid "Download"
 msgstr "ഡൗൺലോഡ് ചെയ്യുക"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Downloading {version}"
+msgstr "{version} ഡൗൺലോഡ് ചെയ്യുന്നു"
+
 #: priv/static/app.js
 msgid "Draft"
 msgstr "ഡ്രാഫ്റ്റ്"
@@ -785,6 +825,10 @@ msgstr "എല്ലാവരും"
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Fake profile"
 msgstr "വ്യാജ പ്രൊഫൈൽ"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Finding the newest version"
+msgstr "ഏറ്റവും പുതിയ പതിപ്പ് തിരയുന്നു"
 
 #: priv/static/app.js
 msgid "Finish your current ride first"
@@ -883,6 +927,10 @@ msgstr "ഇപ്പോൾ റൈഡിലാണ് — വിലക്കിയ
 #: priv/static/app.js
 msgid "In the demo: on this page only"
 msgstr "ഡെമോയിൽ: ഈ പേജിൽ മാത്രം"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Installing {version}"
+msgstr "{version} ഇൻസ്റ്റാൾ ചെയ്യുന്നു"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Joined {date}"
@@ -1056,9 +1104,17 @@ msgstr "നിങ്ങളുടെ കാർഡിൽ ഒരിക്കലു�
 msgid "New messages"
 msgstr "പുതിയ സന്ദേശങ്ങൾ"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Newest release: {version}"
+msgstr "ഏറ്റവും പുതിയ പതിപ്പ്: {version}"
+
 #: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No account"
 msgstr "അക്കൗണ്ട് ഇല്ല"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "No answer from the server — still asking."
+msgstr "സെർവറിൽ നിന്ന് മറുപടിയില്ല — ഇപ്പോഴും ചോദിക്കുന്നു."
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No appeals waiting."
@@ -1104,6 +1160,10 @@ msgstr "കാത്തിരിക്കുന്ന റൈഡ് അഭ്യ�
 msgid "No trips yet"
 msgstr "ഇതുവരെ യാത്രകളില്ല"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "No update: {version} was the newest version."
+msgstr "അപ്‌ഡേറ്റില്ല: {version} ആയിരുന്നു ഏറ്റവും പുതിയ പതിപ്പ്."
+
 #: priv/static/app.js
 msgid "None yet"
 msgstr "ഇതുവരെ ഇല്ല"
@@ -1144,6 +1204,14 @@ msgstr "അംഗീകരിച്ചിട്ടില്ല — അതിന�
 msgid "Not available"
 msgstr "ലഭ്യമല്ല"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Not updated — stopped at: {step}. On the server: journalctl -u hoodride-update"
+msgstr "അപ്‌ഡേറ്റ് ചെയ്തില്ല — ഇവിടെ നിന്നു: {step}. സെർവറിൽ: journalctl -u hoodride-update"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Not updated: this version wasn't installed by an update — update it once with deploy/deploy.sh on the server."
+msgstr "അപ്‌ഡേറ്റ് ചെയ്തില്ല: ഈ പതിപ്പ് ഒരു അപ്‌ഡേറ്റ് വഴി ഇൻസ്റ്റാൾ ചെയ്തതല്ല — സെർവറിൽ ഒരിക്കൽ deploy/deploy.sh ഉപയോഗിച്ച് അപ്‌ഡേറ്റ് ചെയ്യുക."
+
 #: priv/static/index.html
 msgid "Note (optional)"
 msgstr "കുറിപ്പ് (നിർബന്ധമില്ല)"
@@ -1167,6 +1235,10 @@ msgstr "ഓഫ് — അംഗീകാരം വേണ്ട"
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Offensive name or photo"
 msgstr "അധിക്ഷേപകരമായ പേര് അല്ലെങ്കിൽ ഫോട്ടോ"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "On the server: journalctl -u hoodride-update"
+msgstr "സെർവറിൽ: journalctl -u hoodride-update"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "One of these isn't right — check it and save again."
@@ -1518,6 +1590,10 @@ msgstr "പങ്കിട്ട ലിങ്ക് ഏകദേശം ഇങ്
 msgid "Run by: {operator} ({country})."
 msgstr "നടത്തുന്നത്: {operator} ({country})."
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Running: {version}"
+msgstr "പ്രവർത്തിക്കുന്നത്: {version}"
+
 #: priv/static/sendfilter.js
 msgid "Safari Websites (or your browser's name, if you don't use Safari)"
 msgstr "Safari വെബ്സൈറ്റുകൾ (Safari ഉപയോഗിക്കുന്നില്ലെങ്കിൽ നിങ്ങളുടെ ബ്രൗസറിന്റെ പേര്)"
@@ -1630,7 +1706,7 @@ msgstr "മാപ്പിന്റെ ക്രെഡിറ്റുകൾ ക�
 msgid "Shown wherever the app shows its car or raised hand — on buttons and the map."
 msgstr "ആപ്പ് കാറോ ഉയർത്തിയ കൈയോ കാണിക്കുന്ന എല്ലായിടത്തും കാണിക്കും — ബട്ടണുകളിലും മാപ്പിലും."
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Sign in with Google"
 msgstr "Google ഉപയോഗിച്ച് സൈൻ ഇൻ ചെയ്യുക"
 
@@ -1658,6 +1734,10 @@ msgstr "സൈൻ ഇൻ ആയില്ല — വീണ്ടും ശ്ര�
 msgid "Sign-in is busy right now — try again in a moment."
 msgstr "സൈൻ ഇൻ ഇപ്പോൾ തിരക്കിലാണ് — അൽപ്പം കഴിഞ്ഞ് വീണ്ടും ശ്രമിക്കുക."
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Signed out of the admin panel — sign in again to see the update."
+msgstr "അഡ്മിൻ പാനലിൽ നിന്ന് സൈൻ ഔട്ട് ആയി — അപ്‌ഡേറ്റ് കാണാൻ വീണ്ടും സൈൻ ഇൻ ചെയ്യുക."
+
 #: priv/static/app.js
 msgid "Signing in…"
 msgstr "സൈൻ ഇൻ ചെയ്യുന്നു…"
@@ -1684,6 +1764,14 @@ msgstr "മറ്റെന്തെങ്കിലും"
 msgid "Source code on GitHub"
 msgstr "GitHub-ലെ സോഴ്സ് കോഡ്"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Starting the update…"
+msgstr "അപ്‌ഡേറ്റ് ആരംഭിക്കുന്നു…"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Starting {version}"
+msgstr "{version} ആരംഭിക്കുന്നു"
+
 #: priv/static/app.js
 msgid "Still finding where you are — try again in a moment, or tap 📍 and pick it on the map"
 msgstr "നിങ്ങൾ എവിടെയാണെന്ന് ഇപ്പോഴും കണ്ടെത്തുകയാണ് — അൽപ്പം കഴിഞ്ഞ് വീണ്ടും ശ്രമിക്കുക, അല്ലെങ്കിൽ 📍 തൊട്ട് മാപ്പിൽ തിരഞ്ഞെടുക്കുക"
@@ -1691,6 +1779,18 @@ msgstr "നിങ്ങൾ എവിടെയാണെന്ന് ഇപ്പ�
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Stop their reports"
 msgstr "അവരുടെ റിപ്പോർട്ടുകൾ നിർത്തുക"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Switched back to {old}, which didn't answer."
+msgstr "{old}-ലേക്ക് തിരികെ മാറ്റി, അത് പ്രതികരിച്ചില്ല."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Switched back to {old}."
+msgstr "{old}-ലേക്ക് തിരികെ മാറ്റി."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "System settings"
+msgstr "സിസ്റ്റം ക്രമീകരണങ്ങൾ"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Take back approval"
@@ -1752,6 +1852,18 @@ msgstr "ആ റൈഡർ ഇപ്പോൾ റൈഡ് തിരയുന്�
 msgid "That's a different Google account — sign out first to use it"
 msgstr "ഇത് മറ്റൊരു Google അക്കൗണ്ടാണ് — അത് ഉപയോഗിക്കാൻ ആദ്യം സൈൻ ഔട്ട് ചെയ്യുക"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The app couldn't be stopped, so nothing was switched back."
+msgstr "ആപ്പ് നിർത്താനായില്ല, അതിനാൽ ഒന്നും തിരികെ മാറ്റിയില്ല."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The app restarts during the update; people are reconnected by themselves."
+msgstr "അപ്‌ഡേറ്റിനിടെ ആപ്പ് പുനരാരംഭിക്കും; എല്ലാവരും തനിയെ വീണ്ടും കണക്റ്റ് ആകും."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The app was left stopped."
+msgstr "ആപ്പ് നിർത്തിയ നിലയിൽ തുടർന്നു."
+
 #: priv/static/index.html
 msgid "The driver sees the addresses before accepting."
 msgstr "സ്വീകരിക്കുന്നതിന് മുമ്പ് ഡ്രൈവർ വിലാസങ്ങൾ കാണും."
@@ -1771,6 +1883,18 @@ msgstr "അവസാനത്തെ അഡ്മിനെ മാറ്റാന�
 #: lib/hoodride/legal.ex
 msgid "The servers are in: {country}."
 msgstr "സെർവറുകൾ ഉള്ളത്: {country}."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The update didn't start. On the server: systemctl status hoodride-update"
+msgstr "അപ്‌ഡേറ്റ് ആരംഭിച്ചില്ല. സെർവറിൽ: systemctl status hoodride-update"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The update was stopped part way. On the server: journalctl -u hoodride-update"
+msgstr "അപ്‌ഡേറ്റ് പാതിവഴിയിൽ നിന്നു. സെർവറിൽ: journalctl -u hoodride-update"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The update's progress can't be read right now — still asking."
+msgstr "അപ്‌ഡേറ്റിന്റെ പുരോഗതി ഇപ്പോൾ വായിക്കാനാകുന്നില്ല — ഇപ്പോഴും ചോദിക്കുന്നു."
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Their appeal"
@@ -1800,6 +1924,10 @@ msgstr "ഈ ബ്രൗസറിന് മാപ്പ് കാണിക്ക
 msgid "This can't be undone. Your account is removed, you're taken off the map, your conversations are closed, and you're signed out on every device. Signing in again later starts a new account."
 msgstr "ഇത് പഴയപടിയാക്കാനാകില്ല. നിങ്ങളുടെ അക്കൗണ്ട് നീക്കം ചെയ്യും, മാപ്പിൽ നിന്ന് നിങ്ങളെ ഒഴിവാക്കും, നിങ്ങളുടെ സംഭാഷണങ്ങൾ അടയ്ക്കും, എല്ലാ ഉപകരണങ്ങളിൽ നിന്നും നിങ്ങളെ സൈൻ ഔട്ട് ചെയ്യും. പിന്നീട് വീണ്ടും സൈൻ ഇൻ ചെയ്താൽ പുതിയ അക്കൗണ്ട് തുടങ്ങും."
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "This is the newest version."
+msgstr "ഇതാണ് ഏറ്റവും പുതിയ പതിപ്പ്."
+
 #: lib/hoodride_web/admin_lists.ex
 msgid "This list has changed."
 msgstr "ഈ ലിസ്റ്റ് മാറിയിട്ടുണ്ട്."
@@ -1807,6 +1935,10 @@ msgstr "ഈ ലിസ്റ്റ് മാറിയിട്ടുണ്ട്.
 #: priv/static/notfound.html
 msgid "This page doesn't exist."
 msgstr "ഈ പേജ് നിലവിലില്ല."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "This version wasn't installed by an update: it was built on the server, or installed before updates existed. Update it once with deploy/deploy.sh on the server."
+msgstr "ഈ പതിപ്പ് ഒരു അപ്‌ഡേറ്റ് വഴി ഇൻസ്റ്റാൾ ചെയ്തതല്ല: ഇത് സെർവറിൽ നിർമ്മിച്ചതാണ്, അല്ലെങ്കിൽ അപ്‌ഡേറ്റുകൾ വരുന്നതിന് മുമ്പ് ഇൻസ്റ്റാൾ ചെയ്തതാണ്. സെർവറിൽ ഒരിക്കൽ deploy/deploy.sh ഉപയോഗിച്ച് അപ്‌ഡേറ്റ് ചെയ്യുക."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Time zone for counts"
@@ -1888,13 +2020,37 @@ msgstr "അപകടകരമായ ഡ്രൈവിങ്"
 msgid "Up to 10 places — remove one to add another"
 msgstr "പരമാവധി 10 സ്ഥലങ്ങൾ — മറ്റൊന്ന് ചേർക്കാൻ ഒന്ന് നീക്കം ചെയ്യുക"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Update asked for"
+msgstr "അപ്‌ഡേറ്റ് ആവശ്യപ്പെട്ടു"
+
 #: priv/static/app.js
 msgid "Update available — tap to reload"
 msgstr "അപ്ഡേറ്റ് ലഭ്യമാണ് — റീലോഡ് ചെയ്യാൻ ടാപ്പ് ചെയ്യുക"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Update couldn't be started"
+msgstr "അപ്‌ഡേറ്റ് ആരംഭിക്കാനായില്ല"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Update to {version}"
+msgstr "{version}-ലേക്ക് അപ്‌ഡേറ്റ് ചെയ്യുക"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Updated to {version}."
+msgstr "{version}-ലേക്ക് അപ്‌ഡേറ്റ് ചെയ്തു."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Updated {time}"
 msgstr "അപ്‌ഡേറ്റ് ചെയ്തത് {time}"
+
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Updates"
+msgstr "അപ്‌ഡേറ്റുകൾ"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Updates aren't set up on this server — run sudo bash deploy/setup.sh there once."
+msgstr "ഈ സെർവറിൽ അപ്‌ഡേറ്റുകൾ സജ്ജീകരിച്ചിട്ടില്ല — അവിടെ ഒരിക്കൽ sudo bash deploy/setup.sh പ്രവർത്തിപ്പിക്കുക."
 
 #: priv/static/app.js
 msgid "Use here"
@@ -2420,6 +2576,18 @@ msgstr "{name} ഓഫ്‌ലൈനായി — മറ്റൊരു ഡ്�
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "{network}: not a link to that site (https only)."
 msgstr "{network}: ഇത് ആ സൈറ്റിലേക്കുള്ള ലിങ്ക് അല്ല (https മാത്രം)."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "{new} didn't answer."
+msgstr "{new} പ്രതികരിച്ചില്ല."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "{new} didn't start."
+msgstr "{new} ആരംഭിച്ചില്ല."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "{new}'s database changes failed."
+msgstr "{new}-ന്റെ ഡാറ്റാബേസ് മാറ്റങ്ങൾ പരാജയപ്പെട്ടു."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "{n} KB"

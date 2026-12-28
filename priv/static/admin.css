@@ -53,6 +53,20 @@ a { color: var(--link); }
 .admin-ok { color: #2e7d32; font-weight: 600; }
 @media (prefers-color-scheme: dark) { .admin-ok { color: #81c784; } }
 [hidden] { display: none !important; }
+/* An update's steps (the Updates tab — wizard part 2): done ✓, running …,
+   where it stopped ✕, still to come greyed */
+.admin-steps { list-style: none; padding: 0; margin: 12px 0; display: flex; flex-direction: column; gap: 6px; }
+.admin-steps li::before { display: inline-block; width: 1.5em; }
+.admin-steps .update-done::before { content: "\2713"; color: #2e7d32; }
+.admin-steps .update-now { font-weight: 700; }
+.admin-steps .update-now::before { content: "\2026"; }
+.admin-steps .update-stopped::before { content: "\2715"; color: #b3261e; }
+.admin-steps .update-todo { color: var(--muted); }
+.admin-steps .update-todo::before { content: "\00b7"; }
+/* (an update's result stays in the page: not .admin-ok, which admin.js
+   shows as a passing toast and removes) */
+.update-ok { color: #2e7d32; font-weight: 600; }
+@media (prefers-color-scheme: dark) { .update-ok { color: #81c784; } .admin-steps .update-done::before { color: #81c784; } .admin-steps .update-stopped::before { color: #f2b8b5; } }
 /* Cloudflare's check on the admin's sign-in (admin.js): room only while it
    needs a click — as the app's own .turnstile-box */
 /* (in the page, not display:none — the check runs in it from the start;

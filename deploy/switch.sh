@@ -62,6 +62,12 @@ say() {
   echo "$*" >> "$LOG" 2>/dev/null || true
   echo "$*" 2>/dev/null || true
 }
+# (wizard part 2) the updater's steps and result, as "::step NAME" and
+# "::result WORD" lines (update.sh reads only those words) — only when it
+# asks (HOODRIDE_STEPS): a deploy by hand says what it always said
+mark() {
+  [ -z "${HOODRIDE_STEPS:-}" ] || echo "::$*" 2>/dev/null || true
+}
 
 # "current": the symlink to the live release. (Tests on a machine without
 # symlinks set HOODRIDE_CURRENT_FILE=1: a plain file holding the path.)
@@ -69,15 +75,20 @@ point_at() {
   if [ -n "${HOODRIDE_CURRENT_FILE:-}" ]; then printf '%s' "$1" > "$APP/current"; else ln -sfn "$1" "$APP/current"; fi
 }
 current() {
-  if [ -n "${HOODRIDE_CURRENT_FILE:-}" ]; then cat "$APP/current" 2>/dev/null || true; else readlink -f "$APP/current" 2>/dev/null || true; fi
+  # (round P5 — GNU readlink: -f names a path even when nothing is there;
+  # -e only one that exists) a first deploy has no "current": none, never
+  # "current" itself — the rollback once pointed current at itself
+  if [ -n "${HOODRIDE_CURRENT_FILE:-}" ]; then cat "$APP/current" 2>/dev/null || true; else readlink -e "$APP/current" 2>/dev/null || true; fi
 }
 PREV="$(current)"
 
 # as cloudflared: the same user, group and socket the tunnel uses
 healthy() {
   if [ -n "${HOODRIDE_HEALTHY:-}" ]; then
+    # (round P1 — bug-bash: a bare return inside a trap's handler returns the
+    # status from BEFORE the trap: the rollback's check read a pass as a fail)
     bash -c "$HOODRIDE_HEALTHY"
-    return
+    return $?
   fi
   for _ in $(seq 1 30); do
     # /api/health: the database can be WRITTEN (HoodrideWeb.Health) — /api/me
@@ -108,7 +119,20 @@ rollback() {
   # not stopped: nothing put back — renaming files under a running app's
   # open database would corrupt it. Left as it is (the new release)
   if ! "${SYSTEMCTL[@]}" stop hoodride; then
-    say "couldn't stop the app — the database NOT put back (the new release is still running). The copy: /var/lib/hoodride-copies/$TAG"
+    # (round P5 — facts: which release is in place; round P6: "in place",
+    # never "running" — a start that failed never ran; round P7: read from
+    # "current" itself — a flag set a command later missed an interrupt
+    # between the two)
+    now="$(current)"
+    if [ -n "$now" ] && { [ "$now" = "$NEW" ] || [ "$now" = "$(readlink -e "$NEW" 2>/dev/null || true)" ]; }; then
+      in_place="the new release is in place"
+    else
+      in_place="the release before is still in place"
+    fi
+    say "couldn't stop the app — the database NOT put back ($in_place). The copy: /var/lib/hoodride-copies/$TAG"
+    # (round P4 — AWS ECS: each way a rollback ends, its own state) never
+    # switched back: the new release still runs
+    mark result not_stopped
     exit 1
   fi
   # (round B8) the release phase's database changes stopped too, waited
@@ -116,33 +140,61 @@ rollback() {
   # connection: the copy is never put back under changes still being written
   if ! "${MIGRATE[@]}" --stop >> "$LOG" 2>&1; then
     say "couldn't stop the database changes — the database NOT put back; the app is left STOPPED. The copy: /var/lib/hoodride-copies/$TAG"
+    mark result left_stopped
     exit 1
   fi
   if ! "${DBCOPY[@]}" restore "$TAG" >> "$LOG" 2>&1; then
     say "couldn't put the database back — the app is left STOPPED. The copy: /var/lib/hoodride-copies/$TAG"
+    mark result left_stopped
     exit 1
   fi
   if [ -n "$PREV" ] && [ -d "$PREV" ]; then
     point_at "$PREV"
     "${SYSTEMCTL[@]}" start hoodride
-    if healthy previous; then say "switched back: $PREV"; else say "the previous release doesn't answer either"; fi
+    if healthy previous; then
+      say "switched back: $PREV"
+      mark result switched_back
+      exit 1
+    fi
+    say "the previous release doesn't answer either"
+    mark result down
+    exit 1
   fi
+  # (no release before to switch back to: the database put back, the app
+  # left stopped)
+  say "no release before to switch back to — the app is left STOPPED"
+  mark result left_stopped
   exit 1
 }
+
+# (round P7) database changes left running by an update killed part way —
+# a unit of their own (systemd-run), never ended with it — stopped and
+# waited for FIRST: the copy is never taken under changes being written.
+# Not stopped: nothing touched, the app as it was
+if ! "${MIGRATE[@]}" --stop >> "$LOG" 2>&1; then
+  say "couldn't stop database changes left running from before — nothing switched (journalctl -u hoodride-migrate)"
+  # (round P8: its own word — the app may already be stopped, left so by
+  # the run that was cut off: never "the version before still runs")
+  mark result changes_running
+  exit 1
+fi
 
 # cut off before the switch: the running version (still "current") starts
 # again. Set before the stop: no moment stopped without it (starting a
 # running app does nothing)
 trap '"${SYSTEMCTL[@]}" start hoodride' EXIT
+mark step copy
 "${SYSTEMCTL[@]}" stop hoodride
 if ! "${DBCOPY[@]}" snapshot "$TAG"; then
   say "couldn't copy the database — nothing switched; the running version starts again"
+  mark result unchanged
   exit 1
 fi
 
 # from here, anything but "healthy" rolls back
 trap rollback EXIT
 # the release phase: its database changes, no time limit, the app stopped
+mark step changes
 say "database changes: $NEW"
 # (round B9 — Heroku's release-phase output: what it said kept in the
 # deploy's log too, read after a dropped connection; on screen as it goes.
@@ -155,12 +207,21 @@ if [ "$migrated" != 0 ]; then
   say "the new release's database changes failed — never started (what they said: above, and in $LOG)"
   rollback
 fi
+# (round P6) the switch itself counted as the start: a link that can't be
+# changed (a disk gone read-only) is "didn't start" — never blamed on the
+# database changes, which passed
+mark step start
 point_at "$NEW"
 # (its start failing: out at once — the rollback above runs)
 "${SYSTEMCTL[@]}" start hoodride
+mark step health
 if healthy; then
   trap - EXIT
+  # (round P8) its copy may now be rotated out like any other (a failed
+  # settle only keeps it until age removes it)
+  "${DBCOPY[@]}" settle "$TAG" >> "$LOG" 2>&1 || true
   say "live: $NEW"
+  mark result live
   exit 0
 fi
 rollback

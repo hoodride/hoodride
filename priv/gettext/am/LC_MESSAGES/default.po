@@ -455,9 +455,21 @@ msgstr "ከ{name} ጋር የነበረው ውይይት አብቅቷል — ለተ
 msgid "Chats"
 msgstr "ውይይቶች"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Check for updates"
+msgstr "ዝማኔዎችን ይፈልጉ"
+
 #: priv/static/app.js
 msgid "Check the {fields} (up to {max} letters each)."
 msgstr "እባክዎ {fields} ያረጋግጡ (እያንዳንዱ እስከ {max} ፊደል)።"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Checking it answers"
+msgstr "መመለሱን በማረጋገጥ ላይ"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Checking its signature"
+msgstr "ፊርማውን በማረጋገጥ ላይ"
 
 #: priv/static/app.js
 msgid "Checking…"
@@ -495,9 +507,17 @@ msgstr "የአስተዳዳሪ ገጹን ለመክፈት እርስዎ መሆን�
 msgid "Confirm it's you with Google, then tap Remove again."
 msgstr "እርስዎ መሆንዎን በGoogle ያረጋግጡ፣ ከዚያ አስወግድን እንደገና ይንኩ።"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Confirm it's you with Google, then tap Update again."
+msgstr "እርስዎ መሆንዎን በGoogle ያረጋግጡ፣ ከዚያ አዘምንን እንደገና ይንኩ።"
+
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Confirmed — tap Remove again."
 msgstr "ተረጋግጧል — አስወግድን እንደገና ይንኩ።"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Confirmed — tap Update again."
+msgstr "ተረጋግጧል — አዘምንን እንደገና ይንኩ።"
 
 #: priv/static/index.html
 msgid "Connecting…"
@@ -515,7 +535,7 @@ msgstr "የመገናኛ ኢሜይል"
 msgid "Continue with Facebook"
 msgstr "በFacebook ይቀጥሉ"
 
-#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex, priv/static/index.html
 msgid "Continue with Google"
 msgstr "በGoogle ይቀጥሉ"
 
@@ -530,6 +550,10 @@ msgstr "ይቅዱ"
 #: priv/static/app.js
 msgid "Copy message"
 msgstr "መልእክቱን ይቅዱ"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Copying the database"
+msgstr "የውሂብ ጎታውን በመቅዳት ላይ"
 
 #: priv/static/app.js
 msgid "Couldn't accept"
@@ -567,6 +591,10 @@ msgstr "አካውንትዎን መሰረዝ አልተቻለም። ዘግተው �
 msgid "Couldn't end the chat — try again"
 msgstr "ውይይቱን መጨረስ አልተቻለም — እንደገና ይሞክሩ"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Couldn't get the newest version from GitHub — try again later."
+msgstr "አዲሱን ስሪት ከGitHub ማግኘት አልተቻለም — በኋላ እንደገና ይሞክሩ።"
+
 #: priv/static/app.js
 msgid "Couldn't load messages — try again"
 msgstr "መልዕክቶችን መጫን አልተቻለም። እንደገና ይሞክሩ።"
@@ -589,7 +617,7 @@ msgstr "መጫን አልተቻለም — እንደገና ለመሞከር ይን�
 
 #: priv/static/app.js
 msgid "Couldn't reach the server — try again"
-msgstr "ከሰርቨሩ ጋር መገናኘት አልተቻለም — እንደገና ይሞክሩ"
+msgstr "ከአገልጋዩ ጋር መገናኘት አልተቻለም — እንደገና ይሞክሩ"
 
 #: priv/static/app.js
 msgid "Couldn't reach {brand} — check your connection and try again."
@@ -635,6 +663,10 @@ msgstr "መግባት አልተቻለም — እንደገና ይሞክሩ"
 msgid "Couldn't sign out — try again"
 msgstr "መውጣት አልተቻለም — እንደገና ይሞክሩ"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Couldn't start the update — try again."
+msgstr "ዝማኔውን መጀመር አልተቻለም — እንደገና ይሞክሩ።"
+
 #: priv/static/app.js
 msgid "Couldn't unblock — try again"
 msgstr "እገዳውን ማንሳት አልተቻለም — እንደገና ይሞክሩ"
@@ -659,6 +691,10 @@ msgstr "ምንዛሬ"
 msgctxt "the word typed to delete the account"
 msgid "DELETE"
 msgstr "ሰርዝ"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Database changes"
+msgstr "የውሂብ ጎታ ለውጦች"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Decided"
@@ -726,6 +762,10 @@ msgstr "ማን ሪፖርት እንዳደረገ አይናገሩ።"
 msgid "Download"
 msgstr "አውርድ"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Downloading {version}"
+msgstr "{version} በማውረድ ላይ"
+
 #: priv/static/app.js
 msgid "Draft"
 msgstr "ረቂቅ"
@@ -785,6 +825,10 @@ msgstr "ሁሉም"
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Fake profile"
 msgstr "የውሸት መገለጫ"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Finding the newest version"
+msgstr "አዲሱን ስሪት በመፈለግ ላይ"
 
 #: priv/static/app.js
 msgid "Finish your current ride first"
@@ -883,6 +927,10 @@ msgstr "አሁን በጉዞ ላይ ነው — መከልከል ጉዞውን ያ�
 #: priv/static/app.js
 msgid "In the demo: on this page only"
 msgstr "በማሳያው፦ በዚህ ገጽ ላይ ብቻ"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Installing {version}"
+msgstr "{version} በመጫን ላይ"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Joined {date}"
@@ -1056,9 +1104,17 @@ msgstr "በካርድዎ ላይ በጭራሽ አይታይም። እስኪወጡ �
 msgid "New messages"
 msgstr "አዲስ መልእክቶች"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Newest release: {version}"
+msgstr "አዲሱ ስሪት፦ {version}"
+
 #: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No account"
 msgstr "መለያ የለም"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "No answer from the server — still asking."
+msgstr "ከአገልጋዩ ምንም መልስ የለም — አሁንም እየጠየቀ ነው።"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No appeals waiting."
@@ -1104,6 +1160,10 @@ msgstr "የሚጠብቅ የጉዞ ጥያቄ የለም"
 msgid "No trips yet"
 msgstr "እስካሁን ጉዞ የለም"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "No update: {version} was the newest version."
+msgstr "ዝማኔ የለም፦ {version} አዲሱ ስሪት ነበር።"
+
 #: priv/static/app.js
 msgid "None yet"
 msgstr "እስካሁን የለም"
@@ -1144,6 +1204,14 @@ msgstr "አልጸደቀም — እስከዚያው ውድቅ ተደርጓል።"
 msgid "Not available"
 msgstr "አይገኝም"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Not updated — stopped at: {step}. On the server: journalctl -u hoodride-update"
+msgstr "አልተዘመነም — እዚህ ቆሟል፦ {step}። በአገልጋዩ ላይ፦ journalctl -u hoodride-update"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Not updated: this version wasn't installed by an update — update it once with deploy/deploy.sh on the server."
+msgstr "አልተዘመነም፦ ይህ ስሪት በዝማኔ አልተጫነም — በአገልጋዩ ላይ አንድ ጊዜ በ deploy/deploy.sh ያዘምኑት።"
+
 #: priv/static/index.html
 msgid "Note (optional)"
 msgstr "ማስታወሻ (አማራጭ)"
@@ -1167,6 +1235,10 @@ msgstr "ጠፍቷል — ማጽደቅ አያስፈልግም"
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Offensive name or photo"
 msgstr "አጸያፊ ስም ወይም ፎቶ"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "On the server: journalctl -u hoodride-update"
+msgstr "በአገልጋዩ ላይ፦ journalctl -u hoodride-update"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "One of these isn't right — check it and save again."
@@ -1518,6 +1590,10 @@ msgstr "የተጋራ ሊንክ በግምት እንዲህ ይታያል"
 msgid "Run by: {operator} ({country})."
 msgstr "የሚያስተዳድረው፦ {operator} ({country})።"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Running: {version}"
+msgstr "በመሥራት ላይ፦ {version}"
+
 #: priv/static/sendfilter.js
 msgid "Safari Websites (or your browser's name, if you don't use Safari)"
 msgstr "Safari Websites (ወይም Safari የማይጠቀሙ ከሆነ የአሳሽዎ ስም)"
@@ -1630,7 +1706,7 @@ msgstr "የካርታውን ምንጮች ያሳዩ ወይም ይደብቁ"
 msgid "Shown wherever the app shows its car or raised hand — on buttons and the map."
 msgstr "መተግበሪያው መኪናውን ወይም የተነሳ እጁን በሚያሳይበት ሁሉ ይታያል — በአዝራሮች እና በካርታው ላይ።"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Sign in with Google"
 msgstr "በGoogle ይግቡ"
 
@@ -1658,6 +1734,10 @@ msgstr "መግባት አልሰራም — እንደገና ይሞክሩ።"
 msgid "Sign-in is busy right now — try again in a moment."
 msgstr "መግባት አሁን ተጨናንቋል — ትንሽ ቆይተው እንደገና ይሞክሩ።"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Signed out of the admin panel — sign in again to see the update."
+msgstr "ከአስተዳዳሪ ፓነሉ ወጥተዋል — ዝማኔውን ለማየት እንደገና ይግቡ።"
+
 #: priv/static/app.js
 msgid "Signing in…"
 msgstr "በመግባት ላይ…"
@@ -1684,6 +1764,14 @@ msgstr "ሌላ ነገር"
 msgid "Source code on GitHub"
 msgstr "የምንጭ ኮድ በGitHub ላይ"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Starting the update…"
+msgstr "ዝማኔውን በመጀመር ላይ…"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Starting {version}"
+msgstr "{version} በመጀመር ላይ"
+
 #: priv/static/app.js
 msgid "Still finding where you are — try again in a moment, or tap 📍 and pick it on the map"
 msgstr "አሁንም ያሉበትን እየፈለግን ነው — ትንሽ ቆይተው እንደገና ይሞክሩ፣ ወይም 📍 ን ነክተው በካርታው ላይ ይምረጡ"
@@ -1691,6 +1779,18 @@ msgstr "አሁንም ያሉበትን እየፈለግን ነው — ትንሽ ቆ
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Stop their reports"
 msgstr "ሪፖርቶቻቸውን አቁም"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Switched back to {old}, which didn't answer."
+msgstr "ወደ {old} ተመልሷል፣ እሱም አልመለሰም።"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Switched back to {old}."
+msgstr "ወደ {old} ተመልሷል።"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "System settings"
+msgstr "የሥርዓት ቅንብሮች"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Take back approval"
@@ -1752,6 +1852,18 @@ msgstr "ያ ተሳፋሪ ከአሁን በኋላ ጉዞ እየፈለጉ አይደ
 msgid "That's a different Google account — sign out first to use it"
 msgstr "ይህ ሌላ የGoogle መለያ ነው — ለመጠቀም መጀመሪያ ይውጡ"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The app couldn't be stopped, so nothing was switched back."
+msgstr "መተግበሪያውን ማቆም አልተቻለም፣ ስለዚህ ምንም ወደ ኋላ አልተመለሰም።"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The app restarts during the update; people are reconnected by themselves."
+msgstr "በዝማኔው ጊዜ መተግበሪያው እንደገና ይጀምራል፤ ሁሉም በራሳቸው እንደገና ይገናኛሉ።"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The app was left stopped."
+msgstr "መተግበሪያው ቆሞ ቀርቷል።"
+
 #: priv/static/index.html
 msgid "The driver sees the addresses before accepting."
 msgstr "ሹፌሩ ከመቀበሉ በፊት አድራሻዎቹን ያያል።"
@@ -1771,6 +1883,18 @@ msgstr "የመጨረሻውን አስተዳዳሪ ማስወገድ አይቻልም
 #: lib/hoodride/legal.ex
 msgid "The servers are in: {country}."
 msgstr "አገልጋዮቹ የሚገኙት፦ {country}።"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The update didn't start. On the server: systemctl status hoodride-update"
+msgstr "ዝማኔው አልጀመረም። በአገልጋዩ ላይ፦ systemctl status hoodride-update"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The update was stopped part way. On the server: journalctl -u hoodride-update"
+msgstr "ዝማኔው በግማሽ ቆሟል። በአገልጋዩ ላይ፦ journalctl -u hoodride-update"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The update's progress can't be read right now — still asking."
+msgstr "የዝማኔው ሂደት አሁን ሊነበብ አይችልም — አሁንም እየጠየቀ ነው።"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Their appeal"
@@ -1800,6 +1924,10 @@ msgstr "ይህ አሳሽ ካርታውን ማሳየት አይችልም — በቅ
 msgid "This can't be undone. Your account is removed, you're taken off the map, your conversations are closed, and you're signed out on every device. Signing in again later starts a new account."
 msgstr "ይህ ሊቀለበስ አይችልም። አካውንትዎ ይሰረዛል፣ ከካርታው ይወገዳሉ፣ ውይይቶችዎ ይዘጋሉ፣ እና ከሁሉም መሣሪያዎች ይወጣሉ። በኋላ እንደገና ሲገቡ አዲስ አካውንት ይጀምራል።"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "This is the newest version."
+msgstr "ይህ አዲሱ ስሪት ነው።"
+
 #: lib/hoodride_web/admin_lists.ex
 msgid "This list has changed."
 msgstr "ይህ ዝርዝር ተቀይሯል።"
@@ -1807,6 +1935,10 @@ msgstr "ይህ ዝርዝር ተቀይሯል።"
 #: priv/static/notfound.html
 msgid "This page doesn't exist."
 msgstr "ይህ ገጽ የለም።"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "This version wasn't installed by an update: it was built on the server, or installed before updates existed. Update it once with deploy/deploy.sh on the server."
+msgstr "ይህ ስሪት በዝማኔ አልተጫነም፦ በአገልጋዩ ላይ ተገንብቷል፣ ወይም ዝማኔዎች ከመኖራቸው በፊት ተጭኗል። በአገልጋዩ ላይ አንድ ጊዜ በ deploy/deploy.sh ያዘምኑት።"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Time zone for counts"
@@ -1888,13 +2020,37 @@ msgstr "አደገኛ አነዳድ"
 msgid "Up to 10 places — remove one to add another"
 msgstr "እስከ 10 ቦታዎች — ሌላ ለማከል አንዱን ያስወግዱ"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Update asked for"
+msgstr "ዝማኔ ተጠይቋል"
+
 #: priv/static/app.js
 msgid "Update available — tap to reload"
 msgstr "አዲስ ዝማኔ አለ — ዳግም ለመጫን ይንኩ"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Update couldn't be started"
+msgstr "ዝማኔውን መጀመር አልተቻለም"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Update to {version}"
+msgstr "ወደ {version} አዘምን"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Updated to {version}."
+msgstr "ወደ {version} ተዘምኗል።"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Updated {time}"
 msgstr "የዘመነው {time}"
+
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Updates"
+msgstr "ዝማኔዎች"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Updates aren't set up on this server — run sudo bash deploy/setup.sh there once."
+msgstr "በዚህ አገልጋይ ላይ ዝማኔዎች አልተዋቀሩም — እዚያ አንድ ጊዜ sudo bash deploy/setup.sh ያሂዱ።"
 
 #: priv/static/app.js
 msgid "Use here"
@@ -2420,6 +2576,18 @@ msgstr "{name} ከመስመር ወጥተዋል — ሌላ ሹፌር ይሞክሩ
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "{network}: not a link to that site (https only)."
 msgstr "{network}፦ ይህ የዚያ ጣቢያ ሊንክ አይደለም (https ብቻ)።"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "{new} didn't answer."
+msgstr "{new} አልመለሰም።"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "{new} didn't start."
+msgstr "{new} አልጀመረም።"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "{new}'s database changes failed."
+msgstr "የ{new} የውሂብ ጎታ ለውጦች አልተሳኩም።"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "{n} KB"

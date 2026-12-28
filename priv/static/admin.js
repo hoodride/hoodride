@@ -11,7 +11,7 @@ var hoodAdmin = (function () {
   return {
     // the address's one-time words: what came of the last action, said once
     // (the server's redirects: done, error, saved, removed, which, confirm…)
-    once: ["done", "error", "saved", "removed", "which", "confirmed", "confirm", "who"],
+    once: ["done", "error", "saved", "removed", "which", "confirmed", "confirm", "who", "checked", "started"],
     part: function (f) {
       parts.push(f);
     },
@@ -637,6 +637,161 @@ function hoodAdminIconSize(iw, ih, px) {
   if (iw >= ih) return { w: px, h: Math.min(px, Math.max(half, Math.round((ih * px) / iw))) };
   return { w: Math.min(px, Math.max(half, Math.round((iw * px) / ih))), h: px };
 }
+
+// An update running (the Updates tab — wizard part 2, owner 2026-12-25):
+// the updater's steps asked for (GET /admin/update/status) — every
+// data-every-ms at first, then less often while nothing changes (×1.5, at
+// most data-max-ms: Google's polling guidance — back off), a "busy" answer
+// (429) waited out as its Retry-After says. The run moved on — a new step,
+// its end — this card drawn again as the server has it (every step marked
+// there): fetched here, and put in place ONLY if it is this page (an OK
+// HTML answer holding #update — web.dev: check the answer before using
+// it); anything else — an error page while the app restarts, no answer —
+// never taken for the result: "No answer — still asking" said, and it asks on. Just
+// asked for: a NEW run waited for (data-before: the one before); none
+// within data-start-ms, said. (Round P2) Sent to sign in instead (a
+// redirect — the update restarts the app, which ends every admin session):
+// said, and it stops asking — a login answer during polling is "signed
+// out", never "restarting". A 503 "busy" waited out as a 429 (RFC 9110:
+// Retry-After goes with both).
+hoodAdmin.part(function () {
+  "use strict";
+  var box = document.getElementById("update");
+  if (!box || !box.hasAttribute("data-watch")) return;
+  var first = Number(box.getAttribute("data-every-ms")) || 1000;
+  var most = Number(box.getAttribute("data-max-ms")) || 5000;
+  var startMs = Number(box.getAttribute("data-start-ms")) || 60000;
+  var before = box.getAttribute("data-before") || "";
+  var shown = box.getAttribute("data-shown") || "";
+  var restarting = document.getElementById("update-restarting");
+  var nostart = document.getElementById("update-nostart");
+  var unreadable = document.getElementById("update-unreadable");
+  var waiting = document.getElementById("update-waiting");
+  var signedOut = document.getElementById("update-signedout");
+  var asked = Date.now();
+  var every = first;
+  var timer = null;
+  var live = hoodAdmin.signal();
+  live.addEventListener("abort", function () {
+    clearTimeout(timer);
+  });
+
+  function next(ms) {
+    if (live.aborted) return;
+    timer = setTimeout(ask, ms || every);
+    every = Math.min(Math.round(every * 1.5), most);
+  }
+  // an ask given up after a few rounds' time: a stalled connection never
+  // answered, and it was asking for good
+  function get(url, accept) {
+    var stop = new AbortController();
+    var giveUp = setTimeout(function () {
+      stop.abort();
+    }, most * 2);
+    return fetch(url, { credentials: "same-origin", headers: { accept: accept }, signal: stop.signal }).finally(function () {
+      clearTimeout(giveUp);
+    });
+  }
+  function restart(on) {
+    if (restarting) restarting.hidden = !on;
+  }
+  // signed out: said, nothing more asked
+  function out() {
+    restart(false);
+    if (waiting) waiting.hidden = true;
+    // (round P13 — nothing more asked: "still asking" no longer true)
+    if (unreadable) unreadable.hidden = true;
+    if (signedOut) signedOut.hidden = false;
+  }
+  // a "busy" answer: its wait in seconds (Retry-After), else nothing
+  function busyFor(r) {
+    return r.status === 429 || r.status === 503 ? Number(r.headers.get("retry-after")) || 2 : 0;
+  }
+  // this card again, as the server has it — only a real Updates page
+  function redraw() {
+    return get("/admin/update/card", "text/html")
+      .then(function (r) {
+        if (r.redirected) return { out: true };
+        var busy = busyFor(r);
+        if (busy) return { busy: busy };
+        var type = r.headers.get("content-type") || "";
+        if (!r.ok || type.indexOf("text/html") !== 0) return null;
+        return r.text();
+      })
+      .then(function (html) {
+        if (live.aborted) return;
+        if (html && html.out) return out();
+        if (html && html.busy) return next(Math.max(html.busy * 1000, every));
+        var fresh = typeof html === "string" && new DOMParser().parseFromString(html, "text/html").getElementById("update");
+        if (!fresh) {
+          restart(true);
+          return next();
+        }
+        box.replaceWith(document.importNode(fresh, true));
+        // (the card's own parts — this one among them — begun again on it)
+        hoodAdmin.start();
+      })
+      .catch(function () {
+        if (live.aborted) return;
+        restart(true);
+        next();
+      });
+  }
+  function ask() {
+    get("/admin/update/status", "application/json")
+      .then(function (r) {
+        // (sent to sign in: signed out — round P2)
+        if (r.redirected) return { out: true };
+        // (a "busy": waited out as told — never "No answer — still asking")
+        var busy = busyFor(r);
+        if (busy) return { busy: busy };
+        var type = r.headers.get("content-type") || "";
+        return r.ok && type.indexOf("application/json") === 0 ? r.json() : null;
+      })
+      .catch(function () {
+        return null;
+      })
+      .then(function (answer) {
+        if (live.aborted) return;
+        if (answer && answer.out) return out();
+        // (round P11 — RFC 9110: a Retry-After is the server answering:
+        // "no answer" taken down)
+        if (answer && answer.busy) {
+          restart(false);
+          return next(Math.max(answer.busy * 1000, every));
+        }
+        if (!answer || typeof answer !== "object" || !("status" in answer)) {
+          restart(true);
+          return next();
+        }
+        restart(false);
+        // (round P11) its status there but unreadable: asked on, whatever
+        // the page — never "didn't start", never redrawn to "no run"
+        // (round P12: said as it happens, taken down once readable again)
+        if (unreadable) unreadable.hidden = !answer.unreadable;
+        if (answer.unreadable) return next();
+        var s = answer.status;
+        // (round P10 — an unknown or unreadable status is not an ending:
+        // asked on, nothing guessed, nothing redrawn — only a known state
+        // moves the page (Azure's asynchronous request-reply: a client
+        // treats an unknown status as still going). A run watched or asked
+        // for: its status unreadable now — the page stays as it is)
+        if (!s && (shown || before)) return next();
+        // (asked for, not begun: no run ever, or the run before still the last)
+        if (!s || (before && s.id === before)) {
+          if (Date.now() - asked > startMs) {
+            if (waiting) waiting.hidden = true;
+            if (nostart) nostart.hidden = false;
+            return;
+          }
+          return next();
+        }
+        if ([s.id, s.step, s.state].join(" ") !== shown) return redraw();
+        next();
+      });
+  }
+  next(first);
+});
 
 // The Today card refreshes itself (owner, 2026-12-12; Shopify's reports: every
 // 60 s): its numbers from GET /admin/stats every Limits.admin_stats_refresh_ms

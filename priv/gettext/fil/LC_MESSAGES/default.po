@@ -455,9 +455,21 @@ msgstr "Natapos ang chat kay {name} — matagal na siyang wala"
 msgid "Chats"
 msgstr "Mga Chat"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Check for updates"
+msgstr "Tingnan kung may update"
+
 #: priv/static/app.js
 msgid "Check the {fields} (up to {max} letters each)."
 msgstr "Tingnan ang {fields} (hanggang {max} titik bawat isa)."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Checking it answers"
+msgstr "Tinitingnan kung sumasagot ito"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Checking its signature"
+msgstr "Sinusuri ang lagda nito"
 
 #: priv/static/app.js
 msgid "Checking…"
@@ -495,9 +507,17 @@ msgstr "Kumpirmahin gamit ang Google na ikaw ito para buksan ang admin panel."
 msgid "Confirm it's you with Google, then tap Remove again."
 msgstr "Kumpirmahin gamit ang Google na ikaw ito, pagkatapos ay i-tap ulit ang Alisin."
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Confirm it's you with Google, then tap Update again."
+msgstr "Kumpirmahin gamit ang Google na ikaw ito, pagkatapos ay i-tap ulit ang I-update."
+
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Confirmed — tap Remove again."
 msgstr "Nakumpirma — i-tap ulit ang Alisin."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Confirmed — tap Update again."
+msgstr "Nakumpirma — i-tap ulit ang I-update."
 
 #: priv/static/index.html
 msgid "Connecting…"
@@ -515,7 +535,7 @@ msgstr "Email para sa contact"
 msgid "Continue with Facebook"
 msgstr "Magpatuloy gamit ang Facebook"
 
-#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex, priv/static/index.html
 msgid "Continue with Google"
 msgstr "Magpatuloy gamit ang Google"
 
@@ -530,6 +550,10 @@ msgstr "Kopyahin"
 #: priv/static/app.js
 msgid "Copy message"
 msgstr "Kopyahin ang mensahe"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Copying the database"
+msgstr "Kinokopya ang database"
 
 #: priv/static/app.js
 msgid "Couldn't accept"
@@ -566,6 +590,10 @@ msgstr "Hindi ma-delete ang account mo. Na-sign out ka na — mag-sign in ulit p
 #: priv/static/app.js
 msgid "Couldn't end the chat — try again"
 msgstr "Hindi matapos ang chat — subukan ulit"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Couldn't get the newest version from GitHub — try again later."
+msgstr "Hindi makuha ang pinakabagong bersyon mula sa GitHub — subukan ulit mamaya."
 
 #: priv/static/app.js
 msgid "Couldn't load messages — try again"
@@ -635,6 +663,10 @@ msgstr "Hindi maka-sign in — subukan ulit"
 msgid "Couldn't sign out — try again"
 msgstr "Hindi maka-sign out — subukan ulit"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Couldn't start the update — try again."
+msgstr "Hindi masimulan ang update — subukan ulit."
+
 #: priv/static/app.js
 msgid "Couldn't unblock — try again"
 msgstr "Hindi ma-unblock — subukan ulit"
@@ -659,6 +691,10 @@ msgstr "Salapi"
 msgctxt "the word typed to delete the account"
 msgid "DELETE"
 msgstr "BURAHIN"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Database changes"
+msgstr "Mga pagbabago sa database"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Decided"
@@ -726,6 +762,10 @@ msgstr "Huwag sabihin kung sino ang nag-report."
 msgid "Download"
 msgstr "I-download"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Downloading {version}"
+msgstr "Dina-download ang {version}"
+
 #: priv/static/app.js
 msgid "Draft"
 msgstr "Draft"
@@ -785,6 +825,10 @@ msgstr "Lahat"
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Fake profile"
 msgstr "Pekeng profile"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Finding the newest version"
+msgstr "Hinahanap ang pinakabagong bersyon"
 
 #: priv/static/app.js
 msgid "Finish your current ride first"
@@ -883,6 +927,10 @@ msgstr "Nasa sakay ngayon — tatapusin ng ban ang sakay."
 #: priv/static/app.js
 msgid "In the demo: on this page only"
 msgstr "Sa demo: sa page na ito lang"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Installing {version}"
+msgstr "Ini-install ang {version}"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Joined {date}"
@@ -1056,9 +1104,17 @@ msgstr "Hindi kailanman ipinapakita sa card mo. Itinatago sa phone na ito hangga
 msgid "New messages"
 msgstr "Mga bagong mensahe"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Newest release: {version}"
+msgstr "Pinakabagong bersyon: {version}"
+
 #: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No account"
 msgstr "Walang account"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "No answer from the server — still asking."
+msgstr "Walang sagot mula sa server — patuloy na nagtatanong."
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No appeals waiting."
@@ -1104,6 +1160,10 @@ msgstr "Walang naghihintay na hiling na sakay"
 msgid "No trips yet"
 msgstr "Wala pang biyahe"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "No update: {version} was the newest version."
+msgstr "Walang update: ang {version} ang pinakabagong bersyon noon."
+
 #: priv/static/app.js
 msgid "None yet"
 msgstr "Wala pa"
@@ -1144,6 +1204,14 @@ msgstr "Hindi naaprubahan — tinanggihan na sila sa pagitan nito."
 msgid "Not available"
 msgstr "Hindi available"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Not updated — stopped at: {step}. On the server: journalctl -u hoodride-update"
+msgstr "Hindi na-update — huminto sa: {step}. Sa server: journalctl -u hoodride-update"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Not updated: this version wasn't installed by an update — update it once with deploy/deploy.sh on the server."
+msgstr "Hindi na-update: hindi na-install ng isang update ang bersyong ito — i-update ito nang isang beses gamit ang deploy/deploy.sh sa server."
+
 #: priv/static/index.html
 msgid "Note (optional)"
 msgstr "Note (opsyonal)"
@@ -1167,6 +1235,10 @@ msgstr "Naka-off — walang kailangang pag-apruba"
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Offensive name or photo"
 msgstr "Nakakasakit na pangalan o larawan"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "On the server: journalctl -u hoodride-update"
+msgstr "Sa server: journalctl -u hoodride-update"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "One of these isn't right — check it and save again."
@@ -1518,6 +1590,10 @@ msgstr "Ganito halos ang hitsura ng naibahaging link"
 msgid "Run by: {operator} ({country})."
 msgstr "Pinapatakbo ng: {operator} ({country})."
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Running: {version}"
+msgstr "Tumatakbo: {version}"
+
 #: priv/static/sendfilter.js
 msgid "Safari Websites (or your browser's name, if you don't use Safari)"
 msgstr "Safari Websites (o ang pangalan ng browser mo, kung hindi ka gumagamit ng Safari)"
@@ -1630,7 +1706,7 @@ msgstr "Ipakita o itago ang mga credit ng mapa"
 msgid "Shown wherever the app shows its car or raised hand — on buttons and the map."
 msgstr "Ipinapakita saanman ipinapakita ng app ang kotse o nakataas na kamay nito — sa mga button at sa mapa."
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Sign in with Google"
 msgstr "Mag-sign in gamit ang Google"
 
@@ -1658,6 +1734,10 @@ msgstr "Hindi gumana ang pag-sign in — subukan ulit."
 msgid "Sign-in is busy right now — try again in a moment."
 msgstr "Abala ang pag-sign in ngayon — subukan ulit maya-maya."
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Signed out of the admin panel — sign in again to see the update."
+msgstr "Na-sign out ka sa admin panel — mag-sign in ulit para makita ang update."
+
 #: priv/static/app.js
 msgid "Signing in…"
 msgstr "Nagsa-sign in…"
@@ -1684,6 +1764,14 @@ msgstr "Iba pa"
 msgid "Source code on GitHub"
 msgstr "Source code sa GitHub"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Starting the update…"
+msgstr "Sinisimulan ang update…"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Starting {version}"
+msgstr "Sinisimulan ang {version}"
+
 #: priv/static/app.js
 msgid "Still finding where you are — try again in a moment, or tap 📍 and pick it on the map"
 msgstr "Hinahanap pa kung nasaan ka — subukang muli mamaya, o i-tap ang 📍 at piliin ito sa mapa"
@@ -1691,6 +1779,18 @@ msgstr "Hinahanap pa kung nasaan ka — subukang muli mamaya, o i-tap ang 📍 a
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Stop their reports"
 msgstr "Ihinto ang mga report niya"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Switched back to {old}, which didn't answer."
+msgstr "Ibinalik sa {old}, na hindi sumagot."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Switched back to {old}."
+msgstr "Ibinalik sa {old}."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "System settings"
+msgstr "Mga setting ng system"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Take back approval"
@@ -1752,6 +1852,18 @@ msgstr "Hindi na naghahanap ng sakay ang pasaherong iyon"
 msgid "That's a different Google account — sign out first to use it"
 msgstr "Ibang Google account iyan — mag-sign out muna para magamit ito"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The app couldn't be stopped, so nothing was switched back."
+msgstr "Hindi mapahinto ang app, kaya walang ibinalik."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The app restarts during the update; people are reconnected by themselves."
+msgstr "Nagre-restart ang app habang nag-a-update; kusang makakakonekta ulit ang lahat."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The app was left stopped."
+msgstr "Naiwang nakahinto ang app."
+
 #: priv/static/index.html
 msgid "The driver sees the addresses before accepting."
 msgstr "Nakikita ng driver ang mga address bago tumanggap."
@@ -1771,6 +1883,18 @@ msgstr "Hindi pwedeng alisin ang huling admin."
 #: lib/hoodride/legal.ex
 msgid "The servers are in: {country}."
 msgstr "Ang mga server ay nasa: {country}."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The update didn't start. On the server: systemctl status hoodride-update"
+msgstr "Hindi nagsimula ang update. Sa server: systemctl status hoodride-update"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The update was stopped part way. On the server: journalctl -u hoodride-update"
+msgstr "Huminto sa kalagitnaan ang update. Sa server: journalctl -u hoodride-update"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The update's progress can't be read right now — still asking."
+msgstr "Hindi mabasa ngayon ang progreso ng update — patuloy na nagtatanong."
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Their appeal"
@@ -1800,6 +1924,10 @@ msgstr "Hindi maipakita ng browser na ito ang mapa — i-on ang hardware acceler
 msgid "This can't be undone. Your account is removed, you're taken off the map, your conversations are closed, and you're signed out on every device. Signing in again later starts a new account."
 msgstr "Hindi na ito maa-undo. Buburahin ang account mo, aalisin ka sa mapa, isasara ang mga usapan mo, at masa-sign out ka sa bawat device. Kapag nag-sign in ka ulit sa ibang pagkakataon, bagong account ang sisimulan."
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "This is the newest version."
+msgstr "Ito ang pinakabagong bersyon."
+
 #: lib/hoodride_web/admin_lists.ex
 msgid "This list has changed."
 msgstr "Nagbago ang listahang ito."
@@ -1807,6 +1935,10 @@ msgstr "Nagbago ang listahang ito."
 #: priv/static/notfound.html
 msgid "This page doesn't exist."
 msgstr "Walang ganitong page."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "This version wasn't installed by an update: it was built on the server, or installed before updates existed. Update it once with deploy/deploy.sh on the server."
+msgstr "Hindi na-install ng isang update ang bersyong ito: binuo ito sa server, o na-install bago pa nagkaroon ng mga update. I-update ito nang isang beses gamit ang deploy/deploy.sh sa server."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Time zone for counts"
@@ -1888,13 +2020,37 @@ msgstr "Mapanganib na pagmamaneho"
 msgid "Up to 10 places — remove one to add another"
 msgstr "Hanggang 10 lugar — mag-alis ng isa para magdagdag ng iba"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Update asked for"
+msgstr "Hiniling ang update"
+
 #: priv/static/app.js
 msgid "Update available — tap to reload"
 msgstr "May update — i-tap para i-reload"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Update couldn't be started"
+msgstr "Hindi masimulan ang update"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Update to {version}"
+msgstr "I-update sa {version}"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Updated to {version}."
+msgstr "Na-update sa {version}."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Updated {time}"
 msgstr "Na-update {time}"
+
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Updates"
+msgstr "Mga update"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Updates aren't set up on this server — run sudo bash deploy/setup.sh there once."
+msgstr "Hindi naka-set up ang mga update sa server na ito — patakbuhin doon nang isang beses ang sudo bash deploy/setup.sh."
 
 #: priv/static/app.js
 msgid "Use here"
@@ -2420,6 +2576,18 @@ msgstr "Nag-offline na si {name} — sumubok ng ibang driver"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "{network}: not a link to that site (https only)."
 msgstr "{network}: hindi link papunta sa site na iyon (https lang)."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "{new} didn't answer."
+msgstr "Hindi sumagot ang {new}."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "{new} didn't start."
+msgstr "Hindi nagsimula ang {new}."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "{new}'s database changes failed."
+msgstr "Pumalya ang mga pagbabago sa database ng {new}."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "{n} KB"

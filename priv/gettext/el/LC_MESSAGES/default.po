@@ -455,9 +455,21 @@ msgstr "Η συνομιλία με {name} έληξε — λείπει εδώ κ�
 msgid "Chats"
 msgstr "Συνομιλίες"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Check for updates"
+msgstr "Έλεγχος για ενημερώσεις"
+
 #: priv/static/app.js
 msgid "Check the {fields} (up to {max} letters each)."
 msgstr "Έλεγξε: {fields} (έως {max} γράμματα το καθένα)."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Checking it answers"
+msgstr "Έλεγχος ότι απαντά"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Checking its signature"
+msgstr "Έλεγχος της υπογραφής"
 
 #: priv/static/app.js
 msgid "Checking…"
@@ -495,9 +507,17 @@ msgstr "Επιβεβαίωσε με το Google ότι είσαι εσύ για 
 msgid "Confirm it's you with Google, then tap Remove again."
 msgstr "Επιβεβαίωσε με το Google ότι είσαι εσύ και μετά πάτησε ξανά Αφαίρεση."
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Confirm it's you with Google, then tap Update again."
+msgstr "Επιβεβαίωσε με το Google ότι είσαι εσύ και μετά πάτησε ξανά Ενημέρωση."
+
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Confirmed — tap Remove again."
 msgstr "Επιβεβαιώθηκε — πατήστε ξανά Αφαίρεση."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Confirmed — tap Update again."
+msgstr "Επιβεβαιώθηκε — πατήστε ξανά Ενημέρωση."
 
 #: priv/static/index.html
 msgid "Connecting…"
@@ -515,7 +535,7 @@ msgstr "Email επικοινωνίας"
 msgid "Continue with Facebook"
 msgstr "Συνέχεια με Facebook"
 
-#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex, priv/static/index.html
 msgid "Continue with Google"
 msgstr "Συνέχεια με Google"
 
@@ -530,6 +550,10 @@ msgstr "Αντιγραφή"
 #: priv/static/app.js
 msgid "Copy message"
 msgstr "Αντιγραφή μηνύματος"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Copying the database"
+msgstr "Αντιγραφή της βάσης δεδομένων"
 
 #: priv/static/app.js
 msgid "Couldn't accept"
@@ -566,6 +590,10 @@ msgstr "Δεν ήταν δυνατή η διαγραφή του λογαριασ
 #: priv/static/app.js
 msgid "Couldn't end the chat — try again"
 msgstr "Δεν ήταν δυνατός ο τερματισμός της συνομιλίας — δοκίμασε ξανά"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Couldn't get the newest version from GitHub — try again later."
+msgstr "Δεν ήταν δυνατή η λήψη της νεότερης έκδοσης από το GitHub — δοκιμάστε αργότερα."
 
 #: priv/static/app.js
 msgid "Couldn't load messages — try again"
@@ -635,6 +663,10 @@ msgstr "Δεν ήταν δυνατή η σύνδεση — δοκίμασε ξα
 msgid "Couldn't sign out — try again"
 msgstr "Δεν ήταν δυνατή η αποσύνδεση — δοκίμασε ξανά"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Couldn't start the update — try again."
+msgstr "Δεν ήταν δυνατή η έναρξη της ενημέρωσης — δοκιμάστε ξανά."
+
 #: priv/static/app.js
 msgid "Couldn't unblock — try again"
 msgstr "Δεν ήταν δυνατή η άρση αποκλεισμού — δοκίμασε ξανά"
@@ -659,6 +691,10 @@ msgstr "Νόμισμα"
 msgctxt "the word typed to delete the account"
 msgid "DELETE"
 msgstr "ΔΙΑΓΡΑΦΗ"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Database changes"
+msgstr "Αλλαγές στη βάση δεδομένων"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Decided"
@@ -726,6 +762,10 @@ msgstr "Μην αναφέρετε ποιος το ανέφερε."
 msgid "Download"
 msgstr "Λήψη"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Downloading {version}"
+msgstr "Λήψη {version}"
+
 #: priv/static/app.js
 msgid "Draft"
 msgstr "Πρόχειρο"
@@ -785,6 +825,10 @@ msgstr "Όλοι"
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Fake profile"
 msgstr "Ψεύτικο προφίλ"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Finding the newest version"
+msgstr "Αναζήτηση της νεότερης έκδοσης"
 
 #: priv/static/app.js
 msgid "Finish your current ride first"
@@ -883,6 +927,10 @@ msgstr "Σε διαδρομή τώρα — η αναστολή τερματίζ�
 #: priv/static/app.js
 msgid "In the demo: on this page only"
 msgstr "Στην επίδειξη: μόνο σε αυτή τη σελίδα"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Installing {version}"
+msgstr "Εγκατάσταση {version}"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Joined {date}"
@@ -1056,9 +1104,17 @@ msgstr "Δεν εμφανίζεται ποτέ στην κάρτα σου. Απ�
 msgid "New messages"
 msgstr "Νέα μηνύματα"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Newest release: {version}"
+msgstr "Νεότερη έκδοση: {version}"
+
 #: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No account"
 msgstr "Χωρίς λογαριασμό"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "No answer from the server — still asking."
+msgstr "Καμία απάντηση από τον διακομιστή — ρωτάμε ακόμα."
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No appeals waiting."
@@ -1104,6 +1160,10 @@ msgstr "Δεν υπάρχουν αιτήματα διαδρομής σε ανα�
 msgid "No trips yet"
 msgstr "Καμία διαδρομή ακόμα"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "No update: {version} was the newest version."
+msgstr "Καμία ενημέρωση: η {version} ήταν η νεότερη έκδοση."
+
 #: priv/static/app.js
 msgid "None yet"
 msgstr "Καμία ακόμα"
@@ -1144,6 +1204,14 @@ msgstr "Δεν εγκρίθηκε — στο μεταξύ απορρίφθηκε
 msgid "Not available"
 msgstr "Μη διαθέσιμο"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Not updated — stopped at: {step}. On the server: journalctl -u hoodride-update"
+msgstr "Δεν ενημερώθηκε — σταμάτησε στο: {step}. Στον διακομιστή: journalctl -u hoodride-update"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Not updated: this version wasn't installed by an update — update it once with deploy/deploy.sh on the server."
+msgstr "Δεν ενημερώθηκε: αυτή η έκδοση δεν εγκαταστάθηκε από ενημέρωση — ενημερώστε την μία φορά με deploy/deploy.sh στον διακομιστή."
+
 #: priv/static/index.html
 msgid "Note (optional)"
 msgstr "Σημείωση (προαιρετικό)"
@@ -1167,6 +1235,10 @@ msgstr "Απενεργοποιημένο — δεν χρειάζεται έγκ�
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Offensive name or photo"
 msgstr "Προσβλητικό όνομα ή φωτογραφία"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "On the server: journalctl -u hoodride-update"
+msgstr "Στον διακομιστή: journalctl -u hoodride-update"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "One of these isn't right — check it and save again."
@@ -1518,6 +1590,10 @@ msgstr "Περίπου έτσι φαίνεται ένας κοινοποιημέ
 msgid "Run by: {operator} ({country})."
 msgstr "Διαχείριση: {operator} ({country})."
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Running: {version}"
+msgstr "Σε λειτουργία: {version}"
+
 #: priv/static/sendfilter.js
 msgid "Safari Websites (or your browser's name, if you don't use Safari)"
 msgstr "Ιστότοποι Safari (ή το όνομα του προγράμματος περιήγησής σου, αν δεν χρησιμοποιείς Safari)"
@@ -1630,7 +1706,7 @@ msgstr "Εμφάνιση ή απόκρυψη των αναφορών του χά
 msgid "Shown wherever the app shows its car or raised hand — on buttons and the map."
 msgstr "Εμφανίζεται όπου η εφαρμογή δείχνει το αυτοκίνητο ή το σηκωμένο χέρι — σε κουμπιά και στον χάρτη."
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Sign in with Google"
 msgstr "Σύνδεση με Google"
 
@@ -1658,6 +1734,10 @@ msgstr "Η σύνδεση δεν πέτυχε — δοκίμασε ξανά."
 msgid "Sign-in is busy right now — try again in a moment."
 msgstr "Η σύνδεση έχει πολύ κίνηση αυτή τη στιγμή — δοκίμασε ξανά σε λίγο."
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Signed out of the admin panel — sign in again to see the update."
+msgstr "Αποσυνδεθήκατε από τον πίνακα του διαχειριστή — συνδεθείτε ξανά για να δείτε την ενημέρωση."
+
 #: priv/static/app.js
 msgid "Signing in…"
 msgstr "Σύνδεση…"
@@ -1684,6 +1764,14 @@ msgstr "Κάτι άλλο"
 msgid "Source code on GitHub"
 msgstr "Πηγαίος κώδικας στο GitHub"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Starting the update…"
+msgstr "Έναρξη της ενημέρωσης…"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Starting {version}"
+msgstr "Εκκίνηση {version}"
+
 #: priv/static/app.js
 msgid "Still finding where you are — try again in a moment, or tap 📍 and pick it on the map"
 msgstr "Ακόμα εντοπίζουμε πού είσαι — δοκίμασε ξανά σε λίγο ή πάτησε 📍 και διάλεξέ το στον χάρτη"
@@ -1691,6 +1779,18 @@ msgstr "Ακόμα εντοπίζουμε πού είσαι — δοκίμασε
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Stop their reports"
 msgstr "Διακοπή των αναφορών του"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Switched back to {old}, which didn't answer."
+msgstr "Έγινε επιστροφή στην {old}, η οποία δεν απάντησε."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Switched back to {old}."
+msgstr "Έγινε επιστροφή στην {old}."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "System settings"
+msgstr "Ρυθμίσεις συστήματος"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Take back approval"
@@ -1752,6 +1852,18 @@ msgstr "Αυτός ο επιβάτης δεν ψάχνει πια διαδρομ
 msgid "That's a different Google account — sign out first to use it"
 msgstr "Αυτός είναι διαφορετικός λογαριασμός Google — αποσυνδέσου πρώτα για να τον χρησιμοποιήσεις"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The app couldn't be stopped, so nothing was switched back."
+msgstr "Η εφαρμογή δεν ήταν δυνατό να σταματήσει, οπότε δεν έγινε επιστροφή."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The app restarts during the update; people are reconnected by themselves."
+msgstr "Η εφαρμογή επανεκκινείται κατά την ενημέρωση· όλοι επανασυνδέονται μόνοι τους."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The app was left stopped."
+msgstr "Η εφαρμογή έμεινε σταματημένη."
+
 #: priv/static/index.html
 msgid "The driver sees the addresses before accepting."
 msgstr "Ο οδηγός βλέπει τις διευθύνσεις πριν αποδεχτεί."
@@ -1771,6 +1883,18 @@ msgstr "Ο τελευταίος διαχειριστής δεν μπορεί ν�
 #: lib/hoodride/legal.ex
 msgid "The servers are in: {country}."
 msgstr "Οι διακομιστές βρίσκονται: {country}."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The update didn't start. On the server: systemctl status hoodride-update"
+msgstr "Η ενημέρωση δεν ξεκίνησε. Στον διακομιστή: systemctl status hoodride-update"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The update was stopped part way. On the server: journalctl -u hoodride-update"
+msgstr "Η ενημέρωση σταμάτησε στη μέση. Στον διακομιστή: journalctl -u hoodride-update"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The update's progress can't be read right now — still asking."
+msgstr "Η πρόοδος της ενημέρωσης δεν μπορεί να διαβαστεί τώρα — ρωτάμε ακόμα."
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Their appeal"
@@ -1800,6 +1924,10 @@ msgstr "Αυτό το πρόγραμμα περιήγησης δεν μπορε�
 msgid "This can't be undone. Your account is removed, you're taken off the map, your conversations are closed, and you're signed out on every device. Signing in again later starts a new account."
 msgstr "Αυτό δεν αναιρείται. Ο λογαριασμός σου διαγράφεται, αφαιρείσαι από τον χάρτη, οι συνομιλίες σου κλείνουν και αποσυνδέεσαι από όλες τις συσκευές. Αν συνδεθείς ξανά αργότερα, θα ξεκινήσεις νέο λογαριασμό."
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "This is the newest version."
+msgstr "Αυτή είναι η νεότερη έκδοση."
+
 #: lib/hoodride_web/admin_lists.ex
 msgid "This list has changed."
 msgstr "Αυτή η λίστα άλλαξε."
@@ -1807,6 +1935,10 @@ msgstr "Αυτή η λίστα άλλαξε."
 #: priv/static/notfound.html
 msgid "This page doesn't exist."
 msgstr "Αυτή η σελίδα δεν υπάρχει."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "This version wasn't installed by an update: it was built on the server, or installed before updates existed. Update it once with deploy/deploy.sh on the server."
+msgstr "Αυτή η έκδοση δεν εγκαταστάθηκε από ενημέρωση: δημιουργήθηκε στον διακομιστή ή εγκαταστάθηκε πριν υπάρξουν ενημερώσεις. Ενημερώστε την μία φορά με deploy/deploy.sh στον διακομιστή."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Time zone for counts"
@@ -1888,13 +2020,37 @@ msgstr "Επικίνδυνη οδήγηση"
 msgid "Up to 10 places — remove one to add another"
 msgstr "Έως 10 μέρη — αφαίρεσε ένα για να προσθέσεις άλλο"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Update asked for"
+msgstr "Ζητήθηκε ενημέρωση"
+
 #: priv/static/app.js
 msgid "Update available — tap to reload"
 msgstr "Υπάρχει ενημέρωση — πάτησε για επαναφόρτωση"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Update couldn't be started"
+msgstr "Δεν ήταν δυνατή η έναρξη της ενημέρωσης"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Update to {version}"
+msgstr "Ενημέρωση σε {version}"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Updated to {version}."
+msgstr "Ενημερώθηκε σε {version}."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Updated {time}"
 msgstr "Ενημερώθηκε {time}"
+
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Updates"
+msgstr "Ενημερώσεις"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Updates aren't set up on this server — run sudo bash deploy/setup.sh there once."
+msgstr "Οι ενημερώσεις δεν έχουν ρυθμιστεί σε αυτόν τον διακομιστή — εκτελέστε εκεί μία φορά sudo bash deploy/setup.sh."
 
 #: priv/static/app.js
 msgid "Use here"
@@ -2420,6 +2576,18 @@ msgstr "{name} βγήκε εκτός υπηρεσίας — δοκίμασε ά�
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "{network}: not a link to that site (https only)."
 msgstr "{network}: δεν είναι σύνδεσμος προς αυτόν τον ιστότοπο (μόνο https)."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "{new} didn't answer."
+msgstr "Η {new} δεν απάντησε."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "{new} didn't start."
+msgstr "Η {new} δεν ξεκίνησε."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "{new}'s database changes failed."
+msgstr "Οι αλλαγές βάσης δεδομένων της {new} απέτυχαν."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "{n} KB"

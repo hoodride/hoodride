@@ -88,7 +88,14 @@ defmodule HoodrideWeb.AdminMessagesTest do
     # Admins
     {"/admin/admins", "removed=1", :ok, "Removed."},
     {"/admin/admins", "confirmed=1", :ok, "Confirmed — tap Remove again."},
-    {"/admin/admins", "error=last", :warn, "The last admin can&#39;t be removed."}
+    {"/admin/admins", "error=last", :warn, "The last admin can&#39;t be removed."},
+    # Updates (wizard part 2 — round P3)
+    {"/admin/update", "confirmed=1", :ok, "Confirmed — tap Update again."},
+    {"/admin/update", "confirm=1", :warn,
+     "Confirm it&#39;s you with Google, then tap Update again."},
+    {"/admin/update", "error=check", :warn,
+     "Couldn&#39;t get the newest version from GitHub — try again later."},
+    {"/admin/update", "error=request", :warn, "Couldn&#39;t start the update — try again."}
   ]
 
   test "after each action: its message, in its note — never without it", %{ann: ann} do

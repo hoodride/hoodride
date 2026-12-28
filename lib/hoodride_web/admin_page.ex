@@ -32,7 +32,8 @@ defmodule HoodrideWeb.AdminPage do
     {"/admin", "Home", []},
     {"/admin/people", "People", [{"/admin/people", "People"}, {"/admin/approvals", "Approvals"}]},
     {"/admin/reports", "Reports", [{"/admin/reports", "Reports"}, {"/admin/appeals", "Appeals"}]},
-    {"/admin/admins", "Admins", [{"/admin/admins", "Admins"}, {"/admin/activity", "Activity"}]}
+    {"/admin/admins", "Admins",
+     [{"/admin/admins", "Admins"}, {"/admin/activity", "Activity"}, {"/admin/update", "Updates"}]}
   ]
 
   @doc """
@@ -179,11 +180,22 @@ defmodule HoodrideWeb.AdminPage do
   defp word(lang, "Appeals"), do: I18n.t(lang, "Appeals")
   defp word(lang, "Admins"), do: I18n.t(lang, "Admins")
   defp word(lang, "Activity"), do: I18n.t(lang, "Activity")
+  defp word(lang, "Updates"), do: I18n.t(lang, "Updates")
 
   # what waits for an admin, by menu place (the badges): appeals and reports
   # under Reports; approvals under People. Counted for each page — the
   # database refusing: no badges this once; any other error is a bug and
   # still raises (as Accounts.profile — round 41)
+  @doc """
+  The panel's own pages — every place and tab of the menu (round P4: the
+  only pages remembered for after signing in, HoodrideWeb.AdminAuth — never
+  a download such as the error log, which leaves the browser where it was).
+  """
+  def menu_pages do
+    Enum.flat_map(@places, fn {place, _label, tabs} -> [place | Enum.map(tabs, &elem(&1, 0))] end)
+    |> Enum.uniq()
+  end
+
   @doc "What waits for an admin, by menu place — the badges (HoodrideWeb.AdminLists)."
   def badges, do: waiting()
 

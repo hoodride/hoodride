@@ -455,9 +455,21 @@ msgstr "Kev sib tham nrog {name} xaus lawm — nws ncua mus ntev lawm"
 msgid "Chats"
 msgstr "Kev sib tham"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Check for updates"
+msgstr "Saib seb muaj hloov tshiab"
+
 #: priv/static/app.js
 msgid "Check the {fields} (up to {max} letters each)."
 msgstr "Kuaj {fields} (txhua yam tsis pub tshaj {max} tus ntawv)."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Checking it answers"
+msgstr "Kuaj saib nws puas teb"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Checking its signature"
+msgstr "Kuaj nws tus kos npe"
 
 #: priv/static/app.js
 msgid "Checking…"
@@ -495,9 +507,17 @@ msgstr "Siv Google lees paub tias yog koj thiaj qhib tau lub vaj huam sib luag n
 msgid "Confirm it's you with Google, then tap Remove again."
 msgstr "Siv Google lees paub tias yog koj, ces nias Tshem dua ib zaug."
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Confirm it's you with Google, then tap Update again."
+msgstr "Siv Google lees paub tias yog koj, ces nias Hloov tshiab dua ib zaug."
+
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Confirmed — tap Remove again."
 msgstr "Paub tseeb lawm — nias Tshem dua ib zaug."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Confirmed — tap Update again."
+msgstr "Paub tseeb lawm — nias Hloov tshiab dua ib zaug."
 
 #: priv/static/index.html
 msgid "Connecting…"
@@ -515,7 +535,7 @@ msgstr "Email rau tiv tauj"
 msgid "Continue with Facebook"
 msgstr "Siv Facebook mus ntxiv"
 
-#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex, priv/static/index.html
 msgid "Continue with Google"
 msgstr "Siv Google mus ntxiv"
 
@@ -530,6 +550,10 @@ msgstr "Theej"
 #: priv/static/app.js
 msgid "Copy message"
 msgstr "Theej cov lus"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Copying the database"
+msgstr "Theej lub chaw khaws ntaub ntawv"
 
 #: priv/static/app.js
 msgid "Couldn't accept"
@@ -566,6 +590,10 @@ msgstr "Rho koj tus account tsis tau. Koj twb tawm lawm — nkag dua thiaj sim d
 #: priv/static/app.js
 msgid "Couldn't end the chat — try again"
 msgstr "Xaus kev sib tham tsis tau — sim dua"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Couldn't get the newest version from GitHub — try again later."
+msgstr "Muab tsis tau qhov version tshiab tshaj plaws ntawm GitHub — sim dua tom qab."
 
 #: priv/static/app.js
 msgid "Couldn't load messages — try again"
@@ -635,6 +663,10 @@ msgstr "Nkag tsis tau — sim dua"
 msgid "Couldn't sign out — try again"
 msgstr "Tawm tsis tau — sim dua"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Couldn't start the update — try again."
+msgstr "Pib hloov tshiab tsis tau — sim dua."
+
 #: priv/static/app.js
 msgid "Couldn't unblock — try again"
 msgstr "Tshem kev thaiv tsis tau — sim dua"
@@ -659,6 +691,10 @@ msgstr "Hom nyiaj"
 msgctxt "the word typed to delete the account"
 msgid "DELETE"
 msgstr "RHO TAWM"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Database changes"
+msgstr "Kev hloov hauv lub chaw khaws ntaub ntawv"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Decided"
@@ -725,6 +761,10 @@ msgstr "Tsis txhob qhia leej twg ceeb toom."
 msgid "Download"
 msgstr "Rub los"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Downloading {version}"
+msgstr "Rub {version} los"
+
 #: priv/static/app.js
 msgid "Draft"
 msgstr "Tsab ntawv sau tseg"
@@ -784,6 +824,10 @@ msgstr "Txhua tus"
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Fake profile"
 msgstr "Profile cuav"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Finding the newest version"
+msgstr "Nrhiav tus version tshiab tshaj"
 
 #: priv/static/app.js
 msgid "Finish your current ride first"
@@ -882,6 +926,10 @@ msgstr "Tab tom caij tsheb — txwv yuav xaus qhov caij tsheb."
 #: priv/static/app.js
 msgid "In the demo: on this page only"
 msgstr "Hauv qhov sim: tsuas yog nyob rau nplooj no xwb"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Installing {version}"
+msgstr "Nruab {version}"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Joined {date}"
@@ -1055,9 +1103,17 @@ msgstr "Yeej tsis pom rau ntawm koj daim npav. Khaws rau hauv lub xov tooj no mu
 msgid "New messages"
 msgstr "Cov lus tshiab"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Newest release: {version}"
+msgstr "Version tshiab tshaj: {version}"
+
 #: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No account"
 msgstr "Tsis muaj account"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "No answer from the server — still asking."
+msgstr "Tsis muaj lus teb los ntawm server — tseem nug tas li."
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No appeals waiting."
@@ -1103,6 +1159,10 @@ msgstr "Tsis muaj kev thov caij tsheb tos"
 msgid "No trips yet"
 msgstr "Tseem tsis tau muaj kev caij tsheb"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "No update: {version} was the newest version."
+msgstr "Tsis muaj kev hloov tshiab: {version} yog version tshiab tshaj thaum ntawd."
+
 #: priv/static/app.js
 msgid "None yet"
 msgstr "Tseem tsis tau muaj"
@@ -1143,6 +1203,14 @@ msgstr "Tsis tau pom zoo — lub sijhawm ntawd lawv twb raug tsis pom zoo lawm."
 msgid "Not available"
 msgstr "Tsis muaj"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Not updated — stopped at: {step}. On the server: journalctl -u hoodride-update"
+msgstr "Tsis tau hloov tshiab — nres ntawm: {step}. Ntawm server: journalctl -u hoodride-update"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Not updated: this version wasn't installed by an update — update it once with deploy/deploy.sh on the server."
+msgstr "Tsis tau hloov tshiab: tus version no tsis tau nruab los ntawm ib qho kev hloov tshiab — hloov tshiab nws ib zaug nrog deploy/deploy.sh ntawm server."
+
 #: priv/static/index.html
 msgid "Note (optional)"
 msgstr "Lus ceeb toom (tsis yuam)"
@@ -1166,6 +1234,10 @@ msgstr "Kaw — tsis tas yuav pom zoo"
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Offensive name or photo"
 msgstr "Npe los sis duab tsis haum"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "On the server: journalctl -u hoodride-update"
+msgstr "Ntawm server: journalctl -u hoodride-update"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "One of these isn't right — check it and save again."
@@ -1516,6 +1588,10 @@ msgstr "Qhov link uas qhia yuav zoo li no"
 msgid "Run by: {operator} ({country})."
 msgstr "Khiav los ntawm: {operator} ({country})."
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Running: {version}"
+msgstr "Tab tom khiav: {version}"
+
 #: priv/static/sendfilter.js
 msgid "Safari Websites (or your browser's name, if you don't use Safari)"
 msgstr "Safari Websites (lossis koj lub browser lub npe, yog koj tsis siv Safari)"
@@ -1628,7 +1704,7 @@ msgstr "Qhia lossis zais daim ntawv qhia chaw cov npe tshaj tawm"
 msgid "Shown wherever the app shows its car or raised hand — on buttons and the map."
 msgstr "Pom txhua qhov chaw uas app qhia nws lub tsheb lossis tes tsa — ntawm cov nyees khawm thiab ntawm daim ntawv qhia chaw."
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Sign in with Google"
 msgstr "Nkag nrog Google"
 
@@ -1656,6 +1732,10 @@ msgstr "Nkag tsis tau — sim dua."
 msgid "Sign-in is busy right now — try again in a moment."
 msgstr "Kev nkag tseem tibneeg coob — tos ib pliag thiaj sim dua."
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Signed out of the admin panel — sign in again to see the update."
+msgstr "Koj tau tawm ntawm tus tswj lub panel lawm — nkag dua kom pom kev hloov tshiab."
+
 #: priv/static/app.js
 msgid "Signing in…"
 msgstr "Tab tom nkag…"
@@ -1682,6 +1762,14 @@ msgstr "Lwm yam"
 msgid "Source code on GitHub"
 msgstr "Source code ntawm GitHub"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Starting the update…"
+msgstr "Pib hloov tshiab…"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Starting {version}"
+msgstr "Pib {version}"
+
 #: priv/static/app.js
 msgid "Still finding where you are — try again in a moment, or tap 📍 and pick it on the map"
 msgstr "Tseem tab tom nrhiav koj nyob qhov twg — sim dua ib pliag, los yog nias 📍 thiab xaiv ntawm daim ntawv qhia"
@@ -1689,6 +1777,18 @@ msgstr "Tseem tab tom nrhiav koj nyob qhov twg — sim dua ib pliag, los yog nia
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Stop their reports"
 msgstr "Txwv tsis pub nws ceeb toom"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Switched back to {old}, which didn't answer."
+msgstr "Rov mus rau {old}, uas tsis teb."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Switched back to {old}."
+msgstr "Rov mus rau {old}."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "System settings"
+msgstr "Kev teeb tsa system"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Take back approval"
@@ -1750,6 +1850,18 @@ msgstr "Tus caij tsheb ntawd tsis nrhiav lawm"
 msgid "That's a different Google account — sign out first to use it"
 msgstr "Qhov no yog lwm tus account Google — tawm ua ntej mam li siv tau"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The app couldn't be stopped, so nothing was switched back."
+msgstr "Nres tsis tau lub app, yog li tsis tau rov qab dab tsi."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The app restarts during the update; people are reconnected by themselves."
+msgstr "App rov pib dua thaum hloov tshiab; txhua tus yuav rov txuas nws tus kheej."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The app was left stopped."
+msgstr "Lub app raug tso tseg nres lawm."
+
 #: priv/static/index.html
 msgid "The driver sees the addresses before accepting."
 msgstr "Tus tsav tsheb pom cov chaw nyob ua ntej txais."
@@ -1769,6 +1881,18 @@ msgstr "Tshem tsis tau tus tswj kawg."
 #: lib/hoodride/legal.ex
 msgid "The servers are in: {country}."
 msgstr "Cov server nyob hauv: {country}."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The update didn't start. On the server: systemctl status hoodride-update"
+msgstr "Kev hloov tshiab tsis tau pib. Ntawm server: systemctl status hoodride-update"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The update was stopped part way. On the server: journalctl -u hoodride-update"
+msgstr "Kev hloov tshiab nres ib nrab kev. Ntawm server: journalctl -u hoodride-update"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The update's progress can't be read right now — still asking."
+msgstr "Tam sim no nyeem tsis tau kev hloov tshiab txoj kev nce qib — tseem nug tas li."
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Their appeal"
@@ -1798,6 +1922,10 @@ msgstr "Lub browser no qhia tsis tau daim ntawv qhia chaw — qhib hardware acce
 msgid "This can't be undone. Your account is removed, you're taken off the map, your conversations are closed, and you're signed out on every device. Signing in again later starts a new account."
 msgstr "Qhov no thim tsis tau. Koj tus account yuav raug rho tawm, koj yuav raug tshem tawm ntawm daim ntawv qhia chaw, koj cov kev sib tham yuav raug kaw, thiab koj yuav raug tawm ntawm txhua lub cuab yeej. Yog koj rov nkag dua tom qab, yuav pib ib tus account tshiab."
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "This is the newest version."
+msgstr "Qhov no yog version tshiab tshaj."
+
 #: lib/hoodride_web/admin_lists.ex
 msgid "This list has changed."
 msgstr "Daim ntawv no tau hloov lawm."
@@ -1805,6 +1933,10 @@ msgstr "Daim ntawv no tau hloov lawm."
 #: priv/static/notfound.html
 msgid "This page doesn't exist."
 msgstr "Tsis muaj nplooj no."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "This version wasn't installed by an update: it was built on the server, or installed before updates existed. Update it once with deploy/deploy.sh on the server."
+msgstr "Tus version no tsis tau nruab los ntawm ib qho kev hloov tshiab: nws raug tsim ntawm server, lossis tau nruab ua ntej muaj kev hloov tshiab. Hloov tshiab nws ib zaug nrog deploy/deploy.sh ntawm server."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Time zone for counts"
@@ -1886,13 +2018,37 @@ msgstr "Tsav tsheb txaus ntshai"
 msgid "Up to 10 places — remove one to add another"
 msgstr "Txog li 10 qhov chaw — tshem ib qho kom ntxiv tau lwm qhov"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Update asked for"
+msgstr "Tau thov kev hloov tshiab"
+
 #: priv/static/app.js
 msgid "Update available — tap to reload"
 msgstr "Muaj qhov tshiab — nias kom rov thauj"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Update couldn't be started"
+msgstr "Pib hloov tshiab tsis tau"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Update to {version}"
+msgstr "Hloov tshiab mus rau {version}"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Updated to {version}."
+msgstr "Hloov tshiab mus rau {version} lawm."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Updated {time}"
 msgstr "Hloov tshiab {time}"
+
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Updates"
+msgstr "Kev hloov tshiab"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Updates aren't set up on this server — run sudo bash deploy/setup.sh there once."
+msgstr "Kev hloov tshiab tsis tau teeb tsa ntawm server no — khiav sudo bash deploy/setup.sh nyob ntawd ib zaug."
 
 #: priv/static/app.js
 msgid "Use here"
@@ -2411,6 +2567,18 @@ msgstr "{name} mus offline lawm — sim lwm tus tsav tsheb"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "{network}: not a link to that site (https only)."
 msgstr "{network}: qhov no tsis yog link mus rau lub site ntawd (https xwb)."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "{new} didn't answer."
+msgstr "{new} tsis teb."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "{new} didn't start."
+msgstr "{new} tsis pib."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "{new}'s database changes failed."
+msgstr "{new} cov kev hloov hauv lub chaw khaws ntaub ntawv ua tsis tiav."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "{n} KB"

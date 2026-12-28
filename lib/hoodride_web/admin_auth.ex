@@ -276,8 +276,27 @@ defmodule HoodrideWeb.AdminAuth do
         busy(conn)
 
       :closed ->
-        conn |> sign_out() |> redirect(to: "/admin") |> halt()
+        conn
+        |> sign_out()
+        |> remember_page(opts, now)
+        |> redirect(to: "/admin")
+        |> halt()
     end
+  end
+
+  # (round P3 — phx.gen.auth's maybe_store_return_to) a panel page asked
+  # for by its address (a GET — never a page's own background asks, which
+  # don't touch: :admin_watch) gone back to after signing in again — the
+  # Updates page, signed out by the update's own restart
+  defp remember_page(conn, opts, now) do
+    path = conn.request_path
+
+    # (round P4) a page of the menu only — never the error log's download
+    # (a file, not a page: the browser stays where it was) or another GET
+    if conn.method == "GET" and Keyword.get(opts, :touch, true) and
+         path in HoodrideWeb.AdminPage.menu_pages(),
+       do: conn |> put_session(:admin_return, path) |> put_session(:admin_return_at, now),
+       else: conn
   end
 
   @doc "The busy answer (503, try again) for an admin page (`status/3` `:busy`)."

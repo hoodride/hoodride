@@ -110,6 +110,18 @@ release 2026.12.7
 rm "$R/served/v2026.12.7/hoodride-2026.12.7.tar.gz.minisig"
 run no_signature 2026.12.7
 
+# (round P13) a legacy (not prehashed) signature, even by the project's key:
+# refused — minisign -H (ours are prehashed: minisign 0.11's default)
+release 2026.12.11
+minisign -S -l -s "$R/key.key" -m "$R/served/v2026.12.11/hoodride-2026.12.11.tar.gz" -x "$R/served/v2026.12.11/hoodride-2026.12.11.tar.gz.minisig" -t "hoodride 2026.12.11 hoodride-2026.12.11.tar.gz $C" >/dev/null
+run legacy 2026.12.11
+
+# (round P12) a signature file far bigger than one ever is: never downloaded
+# past the limit (the release's own limit, 512 MB, works the same)
+release 2026.12.6
+head -c 70000 /dev/zero >> "$R/served/v2026.12.6/hoodride-2026.12.6.tar.gz.minisig"
+run too_big 2026.12.6
+
 # not versions
 run not_a_version latest
 run month_13 2026.13.0
@@ -251,6 +263,36 @@ chmod +x "$R/mvafter/mv"
 release 2026.12.19
 RUNPATH="$R/mvafter:$PATH" run after_rename 2026.12.19
 echo "case after_rename_part: $(cat "$R/dest-after_rename.part/marker" 2>/dev/null || echo GONE)"
+
+# (wizard part 2) "signed" (the updater: its scripts come IN the release):
+# the commit the signature names is taken — kept with it, as the RELEASE
+# file names the version; and the step it's at said when asked
+release 2026.12.20
+COMMIT=signed HOODRIDE_STEPS=1 run signed_good 2026.12.20
+echo "case signed_files: $(cat "$R/dest-signed_good/COMMIT" 2>/dev/null) $(cat "$R/dest-signed_good/RELEASE" 2>/dev/null) $(stat -c %a "$R/dest-signed_good/RELEASE" 2>/dev/null)"
+# a release installed by deploy.sh VERSION is marked too
+echo "case release_file: $(cat "$R/dest-good/RELEASE" 2>/dev/null)"
+# "signed" still holds it to this version and this file, and a whole commit
+release 2026.12.21 "$R/key.key" 2026.12.21 "hoodride 2026.12.22 hoodride-2026.12.21.tar.gz $C"
+COMMIT=signed run signed_other_version 2026.12.21
+release 2026.12.23 "$R/key.key" 2026.12.23 "hoodride 2026.12.23 hoodride-2026.12.2.tar.gz $C"
+COMMIT=signed run signed_other_file 2026.12.23
+release 2026.12.24 "$R/key.key" 2026.12.24 "hoodride 2026.12.24 hoodride-2026.12.24.tar.gz abc123"
+COMMIT=signed run signed_short_commit 2026.12.24
+release 2026.12.25 "$R/key.key" 2026.12.25 "hoodride 2026x12x25 hoodride-2026x12x25xtarxgz $C"
+COMMIT=signed run signed_pattern 2026.12.25
+release 2026.12.26 "$R/key.key" 2026.12.26 "hoodride 2026.12.26 hoodride-2026.12.26.tar.gz $C extra"
+COMMIT=signed run signed_extra 2026.12.26
+# signed with another key: refused as ever
+release 2026.12.27 "$R/other.key"
+COMMIT=signed run signed_other_key 2026.12.27
+# a RELEASE file that came in the download is replaced, never written through
+release 2026.12.28
+mkdir -p "$R/app-2026.12.28"; ln -sf /etc/passwd "$R/app-2026.12.28/RELEASE"
+f="$R/served/v2026.12.28/hoodride-2026.12.28.tar.gz"
+tar czf "$f" -C "$R/app-2026.12.28" . && minisign -S -s "$R/key.key" -m "$f" -x "$f.minisig" -t "hoodride 2026.12.28 hoodride-2026.12.28.tar.gz $C" >/dev/null
+run release_link 2026.12.28
+echo "case release_link_file: $([ -L "$R/dest-release_link/RELEASE" ] && echo LINK || cat "$R/dest-release_link/RELEASE")"
 
 # every run's temporary folder removed, whatever happened
 echo "case temp_left: $(find "$R/tmp" -mindepth 1 | wc -l)"

@@ -56,7 +56,7 @@ defmodule HoodrideWeb.HealthTest do
     assert File.read!("deploy/check.sh") =~ "/api/health"
     # (a rollback to a release from before /api/health: its 404 isn't a
     # failure — checked the old way; the new release never is)
-    assert switch =~ ~s(if healthy previous; then say "switched back)
+    assert switch =~ ~r/if healthy previous; then\s+say "switched back/
     assert switch =~ ~s([ "${1:-}" = previous ] && [ "$code" = 404 ])
   end
 end

@@ -1,0 +1,29 @@
+# /etc/systemd/system/hoodride-update.path (setup.sh installs and enables
+# it): starts hoodride-update.service when the file below is there — the
+# admin panel's Update button makes it (the app may write only its own
+# folder, and never runs anything as root: this is how it ASKS). The
+# updater removes the file first thing, and reads nothing in it (systemd
+# checks again when the service ends: a file left would start it again).
+[Unit]
+Description=Hood Ride: an update asked for in the admin panel
+
+[Path]
+PathExists=/var/lib/hoodride/update-request
+Unit=hoodride-update.service
+# (round P5) a request that can't be removed (a disk gone read-only, or an
+# app taken over keeping it alive) would start the updater over and over —
+# the service has no start limit (it consumes the request first:
+# hoodride-update.service). (Round P12 — measured on systemd 255: a real
+# run takes about half a second, so 200 a minute never tripped, and each
+# run asks GitHub, whose unauthenticated limit is 60 an hour — "continuing
+# to make requests while you are rate limited may result in the banning
+# of your integration". At most 10 runs a minute: no one using the panel
+# comes near it — each Update is a page sent and a run that ends first
+# (none is asked while one runs); systemd.path: the path unit then stops watching
+# until restarted — SELF_HOSTING: wait a minute, then setup.sh — and sudo
+# hoodride-update still runs)
+TriggerLimitIntervalSec=60s
+TriggerLimitBurst=10
+
+[Install]
+WantedBy=multi-user.target

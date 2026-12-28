@@ -14,6 +14,10 @@
 #                                said, before anything is built, if missing)
 #   deploy/deploy.sh --downgrade built here, from older code than the running
 #                                one
+#   deploy/deploy.sh --from VERSION FOLDER
+#                                the updater's (update.sh, wizard part 2):
+#                                a release it downloaded and checked, run
+#                                from that release's own copy of this file
 #
 # Puts it next to the running one, switches /opt/hoodride/current, restarts,
 # and checks the app answers on its socket the way cloudflared reaches it —
@@ -33,9 +37,14 @@ cd "$HERE/.."
 # (round E3) the folder as a command can take it (a space in it: quoted),
 # for the commands said below
 HERE_Q="$(printf '%q' "$HERE")"
-VERSION="${1:-}"; DOWNGRADE="${2:-}"
+VERSION="${1:-}"; DOWNGRADE="${2:-}"; FROM=""
 # (round E5) built here from older code than the running release: asked for
 if [ "$#" = 1 ] && [ "$VERSION" = --downgrade ]; then VERSION=""; DOWNGRADE=--downgrade; fi
+# (wizard part 2) the updater's: a version and the folder it checked
+if [ "$#" = 3 ] && [ "$1" = --from ] && [ -n "$2" ] && [ -d "$3" ]; then
+  VERSION="$2"; DOWNGRADE=""; FROM="$3"
+  set -- "$VERSION"
+fi
 # (round E3) an empty version ("$V" unset) is a mistake, never "build here"
 case "$#:${1:+x}:${2:-}" in
   0:: | 1:x: | 2:x:--downgrade) ;;
@@ -47,7 +56,41 @@ esac
 # instead of building and switching under the first). Let go when this
 # script ends, however it ends — the lock is the open file, not the file
 exec 9>"$APP/.deploy.lock"
-flock -n 9 || { echo "deploy: another deploy is running — wait for it to finish"; exit 1; }
+# (round P5) the lock held by the updater's own switch: said as the update
+# it is (its unit not inactive/failed), with where to watch it
+if ! flock -n 9; then
+  # (round P6) the updater's own switch (--from) finding a deploy by hand
+  # there: that one named — never "an update", itself
+  if [ -n "$FROM" ]; then echo "deploy: a deploy by hand is running — nothing switched; update again once it's done"; exit 1; fi
+  case "$(systemctl show -p ActiveState --value hoodride-update.service 2>/dev/null || true)" in
+    inactive | failed | "") echo "deploy: another deploy is running — wait for it to finish" ;;
+    *) echo "deploy: an update is running (the admin panel's Update, or sudo hoodride-update) — run this again once it's done: journalctl -fu hoodride-update" ;;
+  esac
+  exit 1
+fi
+# (round P1) …nor while an update runs (the admin panel's, or sudo
+# hoodride-update): it puts its own version's system settings in place
+# first — never this deploy's checks passed under them. The updater's own
+# deploy (--from) is that update
+# (round P2 — systemd.service: a oneshot unit is "activating" while it runs,
+# never "active" — is-active said no all along) its ActiveState read, the
+# form for scripts; fail-safe, as migrate.sh: only "inactive" or "failed"
+# counts as not running (a server without the unit: "inactive" — systemd
+# answers so for any unit). (Round P3) No answer at all — systemctl itself
+# failed: not known, so not now
+if [ -z "$FROM" ]; then
+  case "$(systemctl show -p ActiveState --value hoodride-update.service 2>/dev/null || true)" in
+    inactive | failed) ;;
+    "")
+      echo "deploy: couldn't tell whether an update is running (systemctl didn't answer) — try again in a moment"
+      exit 1
+      ;;
+    *)
+      echo "deploy: an update is running (the admin panel's Update, or sudo hoodride-update) — run this again once it's done: journalctl -fu hoodride-update"
+      exit 1
+      ;;
+  esac
+fi
 
 # (round E1) a released version is installed by its own scripts — the
 # project here at exactly its tag, unchanged — and is never older than the
@@ -55,7 +98,11 @@ flock -n 9 || { echo "deploy: another deploy is running — wait for it to finis
 # after this one is this version's
 running_commit="$(cat "$APP/current/COMMIT" 2>/dev/null || true)"
 running="$(cut -d' ' -f2 "$APP/current/releases/start_erl.data" 2>/dev/null || true)"
-if [ -n "$VERSION" ]; then
+if [ -n "$FROM" ]; then
+  # (the updater checked it's newer, and installs it from the release
+  # itself: no git copy here to check against)
+  :
+elif [ -n "$VERSION" ]; then
   "$HERE/version_check.sh" "$VERSION" "$running" "$running_commit" "$DOWNGRADE"
 else
   # (round E5) built here: never from older code than the running release
@@ -79,6 +126,24 @@ fi
 # days: a daily file's oldest line is then 14 at most)
 if ! cmp -s deploy/journald-hoodride.conf /etc/systemd/journald.conf.d/hoodride.conf; then
   echo "deploy: the journal's settings aren't this version's — run first:"
+  echo "  sudo bash $HERE_Q/setup.sh"
+  exit 1
+fi
+
+# the updater's units must be THIS version's, the panel's button heard
+# (wizard part 2 — only setup.sh installs them)
+for u in hoodride-update.service hoodride-update.path hoodride-verify.service; do
+  if ! cmp -s "deploy/$u" "/etc/systemd/system/$u"; then
+    echo "deploy: the updater's settings ($u) aren't this version's — run first:"
+    echo "  sudo bash $HERE_Q/setup.sh"
+    exit 1
+  fi
+done
+# (round P6 — systemd.path: a path unit that hit its trigger limit stops
+# watching until started again, still "enabled") enabled AND watching
+if ! systemctl is-enabled --quiet hoodride-update.path 2>/dev/null ||
+  [ "$(systemctl show -p ActiveState --value hoodride-update.path 2>/dev/null || true)" != active ]; then
+  echo "deploy: the admin panel's Update button isn't heard (hoodride-update.path) — run first:"
   echo "  sudo bash $HERE_Q/setup.sh"
   exit 1
 fi
@@ -122,7 +187,7 @@ fi
 # the root-owned helpers (sudo_rules.sh) must be THIS version's — an old
 # database copy step with a new deploy could copy the wrong files. Stopped
 # before anything is built: reinstalling them asks for your password.
-for pair in db_copy.sh:hoodride-db-copy host.sh:hoodride-host socket_get.sh:hoodride-socket-get admin_link.sh:hoodride-admin-link admin_remove.sh:hoodride-admin-remove migrate.sh:hoodride-migrate; do
+for pair in db_copy.sh:hoodride-db-copy host.sh:hoodride-host socket_get.sh:hoodride-socket-get admin_link.sh:hoodride-admin-link admin_remove.sh:hoodride-admin-remove migrate.sh:hoodride-migrate update.sh:hoodride-update fetch_release.sh:hoodride-fetch; do
   if ! cmp -s "deploy/${pair%%:*}" "/usr/local/sbin/${pair#*:}"; then
     echo "deploy: /usr/local/sbin/${pair#*:} isn't this version's deploy/${pair%%:*} — run first:"
     echo "  sudo bash $HERE_Q/sudo_rules.sh"
@@ -132,7 +197,13 @@ done
 
 NEW="$APP/releases/$(date -u +%Y%m%d-%H%M%S)"
 # before the switch: a failure stops here, the running release untouched
-if [ -n "$VERSION" ]; then
+if [ -n "$FROM" ]; then
+  # (the updater's) copied from root's checked copy — readable to this
+  # account, never writable by it — beside the folder, renamed once whole
+  cp -R -- "$FROM" "$NEW.part"
+  chmod -R u+rwX,go+rX,go-w "$NEW.part"
+  mv -T "$NEW.part" "$NEW"
+elif [ -n "$VERSION" ]; then
   "$HERE/fetch_release.sh" "$VERSION" "$NEW" "$(git rev-parse HEAD)"
 else
   # (round E12) built here: Erlang + Elixir needed (SELF_HOSTING.md step 3)

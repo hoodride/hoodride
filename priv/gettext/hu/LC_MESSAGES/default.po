@@ -455,9 +455,21 @@ msgstr "Véget ért a csevegés vele: {name} – egy ideje nincs itt"
 msgid "Chats"
 msgstr "Csevegések"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Check for updates"
+msgstr "Frissítések keresése"
+
 #: priv/static/app.js
 msgid "Check the {fields} (up to {max} letters each)."
 msgstr "Ellenőrizd: {fields} (mezőnként legfeljebb {max} betű)."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Checking it answers"
+msgstr "Ellenőrzés, hogy válaszol-e"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Checking its signature"
+msgstr "Aláírás ellenőrzése"
 
 #: priv/static/app.js
 msgid "Checking…"
@@ -495,9 +507,17 @@ msgstr "Erősítsd meg a Google-lal, hogy te vagy az, és nyisd meg az adminiszt
 msgid "Confirm it's you with Google, then tap Remove again."
 msgstr "Erősítsd meg a Google-lal, hogy te vagy az, majd koppints újra az Eltávolításra."
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Confirm it's you with Google, then tap Update again."
+msgstr "Erősítsd meg a Google-lal, hogy te vagy az, majd koppints újra a Frissítésre."
+
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Confirmed — tap Remove again."
 msgstr "Megerősítve — koppints újra az Eltávolításra."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Confirmed — tap Update again."
+msgstr "Megerősítve — koppints újra a Frissítésre."
 
 #: priv/static/index.html
 msgid "Connecting…"
@@ -515,7 +535,7 @@ msgstr "Kapcsolattartó e-mail"
 msgid "Continue with Facebook"
 msgstr "Folytatás a Facebookkal"
 
-#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex, priv/static/index.html
 msgid "Continue with Google"
 msgstr "Folytatás a Google-lal"
 
@@ -530,6 +550,10 @@ msgstr "Másolás"
 #: priv/static/app.js
 msgid "Copy message"
 msgstr "Üzenet másolása"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Copying the database"
+msgstr "Az adatbázis másolása"
 
 #: priv/static/app.js
 msgid "Couldn't accept"
@@ -566,6 +590,10 @@ msgstr "Nem sikerült törölni a fiókodat. Kijelentkeztettünk – jelentkezz 
 #: priv/static/app.js
 msgid "Couldn't end the chat — try again"
 msgstr "Nem sikerült befejezni a csevegést – próbáld újra"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Couldn't get the newest version from GitHub — try again later."
+msgstr "Nem sikerült lekérni a legújabb verziót a GitHubról — próbáld újra később."
 
 #: priv/static/app.js
 msgid "Couldn't load messages — try again"
@@ -635,6 +663,10 @@ msgstr "Nem sikerült bejelentkezni – próbáld újra"
 msgid "Couldn't sign out — try again"
 msgstr "Nem sikerült kijelentkezni – próbáld újra"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Couldn't start the update — try again."
+msgstr "A frissítés nem tudott elindulni — próbáld újra."
+
 #: priv/static/app.js
 msgid "Couldn't unblock — try again"
 msgstr "Nem sikerült feloldani a letiltást – próbáld újra"
@@ -659,6 +691,10 @@ msgstr "Pénznem"
 msgctxt "the word typed to delete the account"
 msgid "DELETE"
 msgstr "TÖRLÉS"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Database changes"
+msgstr "Adatbázis-módosítások"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Decided"
@@ -726,6 +762,10 @@ msgstr "Ne írd le, ki jelentette."
 msgid "Download"
 msgstr "Letöltés"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Downloading {version}"
+msgstr "{version} letöltése"
+
 #: priv/static/app.js
 msgid "Draft"
 msgstr "Piszkozat"
@@ -785,6 +825,10 @@ msgstr "Mindenki"
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Fake profile"
 msgstr "Hamis profil"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Finding the newest version"
+msgstr "A legújabb verzió keresése"
 
 #: priv/static/app.js
 msgid "Finish your current ride first"
@@ -883,6 +927,10 @@ msgstr "Épp fuvaron van — a felfüggesztés véget vet a fuvarnak."
 #: priv/static/app.js
 msgid "In the demo: on this page only"
 msgstr "A bemutatóban: csak ezen az oldalon"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Installing {version}"
+msgstr "{version} telepítése"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Joined {date}"
@@ -1056,9 +1104,17 @@ msgstr "Soha nem jelenik meg a kártyádon. Ezen a telefonon marad, amíg ki nem
 msgid "New messages"
 msgstr "Új üzenetek"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Newest release: {version}"
+msgstr "Legújabb verzió: {version}"
+
 #: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No account"
 msgstr "Nincs fiók"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "No answer from the server — still asking."
+msgstr "Nincs válasz a szervertől — továbbra is kérdezzük."
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No appeals waiting."
@@ -1104,6 +1160,10 @@ msgstr "Nincs várakozó fuvarkérés"
 msgid "No trips yet"
 msgstr "Még nincs út"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "No update: {version} was the newest version."
+msgstr "Nincs frissítés: {version} volt a legújabb verzió."
+
 #: priv/static/app.js
 msgid "None yet"
 msgstr "Még nincs"
@@ -1144,6 +1204,14 @@ msgstr "Nincs jóváhagyva — közben elutasították."
 msgid "Not available"
 msgstr "Nem elérhető"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Not updated — stopped at: {step}. On the server: journalctl -u hoodride-update"
+msgstr "Nincs frissítve — itt állt meg: {step}. A szerveren: journalctl -u hoodride-update"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Not updated: this version wasn't installed by an update — update it once with deploy/deploy.sh on the server."
+msgstr "Nincs frissítve: ez a verzió nem frissítéssel lett telepítve — frissítsd egyszer a szerveren a deploy/deploy.sh paranccsal."
+
 #: priv/static/index.html
 msgid "Note (optional)"
 msgstr "Megjegyzés (nem kötelező)"
@@ -1167,6 +1235,10 @@ msgstr "Ki — nem kell jóváhagyás"
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Offensive name or photo"
 msgstr "Sértő név vagy fotó"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "On the server: journalctl -u hoodride-update"
+msgstr "A szerveren: journalctl -u hoodride-update"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "One of these isn't right — check it and save again."
@@ -1518,6 +1590,10 @@ msgstr "Nagyjából így néz ki egy megosztott link"
 msgid "Run by: {operator} ({country})."
 msgstr "Üzemelteti: {operator} ({country})."
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Running: {version}"
+msgstr "Fut: {version}"
+
 #: priv/static/sendfilter.js
 msgid "Safari Websites (or your browser's name, if you don't use Safari)"
 msgstr "Safari-webhelyek (vagy a böngésződ neve, ha nem a Safarit használod)"
@@ -1630,7 +1706,7 @@ msgstr "Térképforrások megjelenítése vagy elrejtése"
 msgid "Shown wherever the app shows its car or raised hand — on buttons and the map."
 msgstr "Mindenhol megjelenik, ahol az app az autóját vagy a felemelt kezet mutatja — a gombokon és a térképen."
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Sign in with Google"
 msgstr "Bejelentkezés a Google-lal"
 
@@ -1658,6 +1734,10 @@ msgstr "A bejelentkezés nem sikerült — próbáld újra."
 msgid "Sign-in is busy right now — try again in a moment."
 msgstr "A bejelentkezés most túlterhelt – próbáld újra egy kicsit később."
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Signed out of the admin panel — sign in again to see the update."
+msgstr "Kijelentkeztél az adminisztrátori felületről — jelentkezz be újra, hogy lásd a frissítést."
+
 #: priv/static/app.js
 msgid "Signing in…"
 msgstr "Bejelentkezés…"
@@ -1684,6 +1764,14 @@ msgstr "Valami más"
 msgid "Source code on GitHub"
 msgstr "Forráskód a GitHubon"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Starting the update…"
+msgstr "A frissítés indul…"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Starting {version}"
+msgstr "{version} indítása"
+
 #: priv/static/app.js
 msgid "Still finding where you are — try again in a moment, or tap 📍 and pick it on the map"
 msgstr "Még keressük, hol vagy — próbáld újra egy pillanat múlva, vagy koppints a 📍-re, és válaszd ki a térképen"
@@ -1691,6 +1779,18 @@ msgstr "Még keressük, hol vagy — próbáld újra egy pillanat múlva, vagy k
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Stop their reports"
 msgstr "Jelentéseinek leállítása"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Switched back to {old}, which didn't answer."
+msgstr "Visszaváltva erre: {old}, amely nem válaszolt."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Switched back to {old}."
+msgstr "Visszaváltva erre: {old}."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "System settings"
+msgstr "Rendszerbeállítások"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Take back approval"
@@ -1752,6 +1852,18 @@ msgstr "Ez az utas már nem keres fuvart"
 msgid "That's a different Google account — sign out first to use it"
 msgstr "Ez egy másik Google-fiók – a használatához előbb jelentkezz ki"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The app couldn't be stopped, so nothing was switched back."
+msgstr "Az appot nem lehetett leállítani, ezért semmi sem lett visszaváltva."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The app restarts during the update; people are reconnected by themselves."
+msgstr "Az app a frissítés közben újraindul; mindenki magától újracsatlakozik."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The app was left stopped."
+msgstr "Az app leállítva maradt."
+
 #: priv/static/index.html
 msgid "The driver sees the addresses before accepting."
 msgstr "A sofőr elfogadás előtt látja a címeket."
@@ -1771,6 +1883,18 @@ msgstr "Az utolsó adminisztrátort nem lehet eltávolítani."
 #: lib/hoodride/legal.ex
 msgid "The servers are in: {country}."
 msgstr "A szerverek helye: {country}."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The update didn't start. On the server: systemctl status hoodride-update"
+msgstr "A frissítés nem indult el. A szerveren: systemctl status hoodride-update"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The update was stopped part way. On the server: journalctl -u hoodride-update"
+msgstr "A frissítés félúton leállt. A szerveren: journalctl -u hoodride-update"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The update's progress can't be read right now — still asking."
+msgstr "A frissítés állapota most nem olvasható — továbbra is kérdezzük."
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Their appeal"
@@ -1800,6 +1924,10 @@ msgstr "Ez a böngésző nem tudja megjeleníteni a térképet – kapcsold be a
 msgid "This can't be undone. Your account is removed, you're taken off the map, your conversations are closed, and you're signed out on every device. Signing in again later starts a new account."
 msgstr "Ez nem vonható vissza. A fiókod törlődik, lekerülsz a térképről, a beszélgetéseid lezárulnak, és minden eszközön kijelentkeztetünk. Ha később újra bejelentkezel, új fiókot kezdesz."
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "This is the newest version."
+msgstr "Ez a legújabb verzió."
+
 #: lib/hoodride_web/admin_lists.ex
 msgid "This list has changed."
 msgstr "Ez a lista megváltozott."
@@ -1807,6 +1935,10 @@ msgstr "Ez a lista megváltozott."
 #: priv/static/notfound.html
 msgid "This page doesn't exist."
 msgstr "Ez az oldal nem létezik."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "This version wasn't installed by an update: it was built on the server, or installed before updates existed. Update it once with deploy/deploy.sh on the server."
+msgstr "Ez a verzió nem frissítéssel lett telepítve: a szerveren készült, vagy még a frissítések előtt telepítették. Frissítsd egyszer a szerveren a deploy/deploy.sh paranccsal."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Time zone for counts"
@@ -1888,13 +2020,37 @@ msgstr "Veszélyes vezetés"
 msgid "Up to 10 places — remove one to add another"
 msgstr "Legfeljebb 10 hely — távolíts el egyet, hogy újat adj hozzá"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Update asked for"
+msgstr "Frissítés kérve"
+
 #: priv/static/app.js
 msgid "Update available — tap to reload"
 msgstr "Frissítés érhető el – koppints az újratöltéshez"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Update couldn't be started"
+msgstr "A frissítést nem sikerült elindítani"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Update to {version}"
+msgstr "Frissítés erre: {version}"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Updated to {version}."
+msgstr "Frissítve erre: {version}."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Updated {time}"
 msgstr "Frissítve: {time}"
+
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Updates"
+msgstr "Frissítések"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Updates aren't set up on this server — run sudo bash deploy/setup.sh there once."
+msgstr "A frissítések nincsenek beállítva ezen a szerveren — futtasd ott egyszer: sudo bash deploy/setup.sh."
 
 #: priv/static/app.js
 msgid "Use here"
@@ -2420,6 +2576,18 @@ msgstr "{name} offline lett – próbálj másik sofőrt"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "{network}: not a link to that site (https only)."
 msgstr "{network}: nem link arra az oldalra (csak https)."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "{new} didn't answer."
+msgstr "{new} nem válaszolt."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "{new} didn't start."
+msgstr "{new} nem indult el."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "{new}'s database changes failed."
+msgstr "A(z) {new} adatbázis-módosításai nem sikerültek."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "{n} KB"

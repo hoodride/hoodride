@@ -17,7 +17,8 @@
     "ban": "\\bban(s|ned|ning)?\\b",
     "appeal": "\\bappeal(s|ed)?\\b",
     "approval": "\\bapprov(e|ed|es|al|als)\\b",
-    "report": "\\breport(s|ed)?\\b"
+    "report": "\\breport(s|ed)?\\b",
+    "server": "\\bservers?\\b"
   },
   "exact": {
     "place": [
@@ -116,6 +117,10 @@
         "report": {
           "stem": "ሪፖር",
           "word": "ሪፖርት"
+        },
+        "server": {
+          "stem": "አገልጋ",
+          "word": "አገልጋይ"
         }
       },
       "exempt": [
@@ -266,6 +271,10 @@
         "report": {
           "stem": "بلاغ|أبلغ",
           "word": "بلاغ"
+        },
+        "server": {
+          "stem": "خادم|خوادم",
+          "word": "الخادم"
         }
       },
       "exempt": [
@@ -364,6 +373,10 @@
         "report": {
           "stem": "রিপোর্ট",
           "word": "রিপোর্ট"
+        },
+        "server": {
+          "stem": "সার্ভার",
+          "word": "সার্ভার"
         }
       },
       "exempt": [
@@ -462,6 +475,10 @@
         "report": {
           "stem": "denunci|denúnci",
           "word": "denunciar"
+        },
+        "server": {
+          "stem": "servidor",
+          "word": "servidor"
         }
       },
       "exempt": [
@@ -556,6 +573,10 @@
         "report": {
           "stem": "nahl",
           "word": "nahlásit"
+        },
+        "server": {
+          "stem": "server",
+          "word": "server"
         }
       },
       "exempt": [
@@ -658,6 +679,10 @@
         "report": {
           "stem": "anmeld",
           "word": "anmelde"
+        },
+        "server": {
+          "stem": "server",
+          "word": "server"
         }
       },
       "exempt": [
@@ -812,6 +837,10 @@
         "report": {
           "stem": "meld",
           "word": "melden"
+        },
+        "server": {
+          "stem": "server",
+          "word": "Server"
         }
       },
       "exempt": [
@@ -910,6 +939,10 @@
         "report": {
           "stem": "αναφ",
           "word": "αναφορά"
+        },
+        "server": {
+          "stem": "διακομιστ",
+          "word": "διακομιστής"
         }
       },
       "exempt": [
@@ -1016,6 +1049,10 @@
         "report": {
           "stem": "denunci",
           "word": "denunciar"
+        },
+        "server": {
+          "stem": "servidor",
+          "word": "servidor"
         }
       },
       "exempt": [
@@ -1118,6 +1155,10 @@
         "report": {
           "stem": "گزارش",
           "word": "گزارش"
+        },
+        "server": {
+          "stem": "سرور",
+          "word": "سرور"
         }
       },
       "exempt": [
@@ -1264,6 +1305,10 @@
         "report": {
           "stem": "ilmoit",
           "word": "ilmoittaa"
+        },
+        "server": {
+          "stem": "palvel",
+          "word": "palvelin"
         }
       },
       "exempt": [
@@ -1362,6 +1407,10 @@
         "report": {
           "stem": "report",
           "word": "i-report"
+        },
+        "server": {
+          "stem": "server",
+          "word": "server"
         }
       },
       "exempt": [
@@ -1472,6 +1521,10 @@
         "report": {
           "stem": "signal",
           "word": "signaler"
+        },
+        "server": {
+          "stem": "serveur",
+          "word": "serveur"
         }
       },
       "exempt": [
@@ -1586,6 +1639,10 @@
         "report": {
           "stem": "રિપોર્ટ",
           "word": "રિપોર્ટ"
+        },
+        "server": {
+          "stem": "સર્વર",
+          "word": "સર્વર"
         }
       },
       "exempt": [
@@ -1716,6 +1773,10 @@
         "report": {
           "stem": "דיווח|דווח",
           "word": "דיווח"
+        },
+        "server": {
+          "stem": "שרת",
+          "word": "שרת"
         }
       },
       "exempt": [
@@ -1822,6 +1883,10 @@
         "report": {
           "stem": "रिपोर्ट",
           "word": "रिपोर्ट"
+        },
+        "server": {
+          "stem": "सर्वर",
+          "word": "सर्वर"
         }
       },
       "exempt": [
@@ -1972,6 +2037,10 @@
         "report": {
           "stem": "ceeb toom",
           "word": "ceeb toom"
+        },
+        "server": {
+          "stem": "server",
+          "word": "server"
         }
       },
       "exempt": [
@@ -2122,6 +2191,10 @@
         "report": {
           "stem": "prijav",
           "word": "prijaviti"
+        },
+        "server": {
+          "stem": "poslužitelj",
+          "word": "poslužitelj"
         }
       },
       "exempt": [
@@ -2256,6 +2329,10 @@
         "report": {
           "stem": "siyal",
           "word": "siyale"
+        },
+        "server": {
+          "stem": "sèvè",
+          "word": "sèvè"
         }
       },
       "exempt": [
@@ -2434,6 +2511,10 @@
         "report": {
           "stem": "jelent",
           "word": "jelent"
+        },
+        "server": {
+          "stem": "szerver",
+          "word": "szerver"
         }
       },
       "exempt": [
@@ -2564,6 +2645,10 @@
         "report": {
           "stem": "lapor",
           "word": "melaporkan"
+        },
+        "server": {
+          "stem": "server",
+          "word": "server"
         }
       },
       "exempt": [
@@ -2694,6 +2779,10 @@
         "report": {
           "stem": "segnal",
           "word": "segnalare"
+        },
+        "server": {
+          "stem": "server",
+          "word": "server"
         }
       },
       "exempt": [
@@ -2836,6 +2925,10 @@
         "report": {
           "stem": "通報",
           "word": "通報"
+        },
+        "server": {
+          "stem": "サーバー",
+          "word": "サーバー"
         }
       },
       "exempt": [
@@ -2957,6 +3050,10 @@
         "report": {
           "stem": "ವರದಿ",
           "word": "ವರದಿ"
+        },
+        "server": {
+          "stem": "ಸರ್ವರ್",
+          "word": "ಸರ್ವರ್"
         }
       },
       "exempt": [
@@ -3067,6 +3164,10 @@
         "report": {
           "stem": "신고",
           "word": "신고"
+        },
+        "server": {
+          "stem": "서버",
+          "word": "서버"
         }
       },
       "exempt": [
@@ -3188,6 +3289,10 @@
         "report": {
           "stem": "റിപ്പോർട്ട",
           "word": "റിപ്പോർട്ട്"
+        },
+        "server": {
+          "stem": "സെർവ",
+          "word": "സെർവർ"
         }
       },
       "exempt": [
@@ -3306,6 +3411,10 @@
         "report": {
           "stem": "तक्रार",
           "word": "तक्रार"
+        },
+        "server": {
+          "stem": "सर्व्हर",
+          "word": "सर्व्हर"
         }
       },
       "exempt": [
@@ -3396,6 +3505,10 @@
         "report": {
           "stem": "lapor",
           "word": "laporkan"
+        },
+        "server": {
+          "stem": "pelayan",
+          "word": "pelayan"
         }
       },
       "exempt": [
@@ -3498,6 +3611,10 @@
         "report": {
           "stem": "rapport",
           "word": "rapportere"
+        },
+        "server": {
+          "stem": "server",
+          "word": "server"
         }
       },
       "exempt": [
@@ -3616,6 +3733,10 @@
         "report": {
           "stem": "meld|gemeld",
           "word": "melden"
+        },
+        "server": {
+          "stem": "server",
+          "word": "server"
         }
       },
       "exempt": [
@@ -3734,6 +3855,10 @@
         "report": {
           "stem": "ରିପୋର୍ଟ",
           "word": "ରିପୋର୍ଟ"
+        },
+        "server": {
+          "stem": "ସର୍ଭର",
+          "word": "ସର୍ଭର"
         }
       },
       "exempt": [
@@ -3844,6 +3969,10 @@
         "report": {
           "stem": "ਰਿਪੋਰਟ",
           "word": "ਰਿਪੋਰਟ"
+        },
+        "server": {
+          "stem": "ਸਰਵਰ",
+          "word": "ਸਰਵਰ"
         }
       },
       "exempt": [
@@ -3950,6 +4079,10 @@
         "report": {
           "stem": "zgł",
           "word": "zgłosić"
+        },
+        "server": {
+          "stem": "serw",
+          "word": "serwer"
         }
       },
       "exempt": [
@@ -4060,6 +4193,10 @@
         "report": {
           "stem": "denunc|denúnc",
           "word": "denunciar"
+        },
+        "server": {
+          "stem": "servidor",
+          "word": "servidor"
         }
       },
       "exempt": [
@@ -4166,6 +4303,10 @@
         "report": {
           "stem": "raport",
           "word": "raporta"
+        },
+        "server": {
+          "stem": "server",
+          "word": "server"
         }
       },
       "exempt": [
@@ -4284,6 +4425,10 @@
         "report": {
           "stem": "жалоб|пожалов",
           "word": "пожаловаться"
+        },
+        "server": {
+          "stem": "сервер",
+          "word": "сервер"
         }
       },
       "exempt": [
@@ -4450,6 +4595,10 @@
         "report": {
           "stem": "nahl",
           "word": "nahlásiť"
+        },
+        "server": {
+          "stem": "server",
+          "word": "server"
         }
       },
       "exempt": [
@@ -4560,6 +4709,10 @@
         "report": {
           "stem": "prijav",
           "word": "prijaviti"
+        },
+        "server": {
+          "stem": "strežni",
+          "word": "strežnik"
         }
       },
       "exempt": [
@@ -4666,6 +4819,10 @@
         "report": {
           "stem": "warbix",
           "word": "warbixin"
+        },
+        "server": {
+          "stem": "server",
+          "word": "server"
         }
       },
       "exempt": [
@@ -4816,6 +4973,10 @@
         "report": {
           "stem": "anmäl",
           "word": "anmäla"
+        },
+        "server": {
+          "stem": "server|servrar",
+          "word": "server"
         }
       },
       "exempt": [
@@ -4934,6 +5095,10 @@
         "report": {
           "stem": "ripoti",
           "word": "ripoti"
+        },
+        "server": {
+          "stem": "seva",
+          "word": "seva"
         }
       },
       "exempt": [
@@ -5044,6 +5209,10 @@
         "report": {
           "stem": "புகார",
           "word": "புகார்"
+        },
+        "server": {
+          "stem": "சேவையக",
+          "word": "சேவையகம்"
         }
       },
       "exempt": [
@@ -5134,6 +5303,10 @@
         "report": {
           "stem": "రిపోర్ట్",
           "word": "రిపోర్ట్"
+        },
+        "server": {
+          "stem": "సర్వర్",
+          "word": "సర్వర్"
         }
       },
       "exempt": [
@@ -5228,6 +5401,10 @@
         "report": {
           "stem": "รายงาน",
           "word": "รายงาน"
+        },
+        "server": {
+          "stem": "เซิร์ฟเวอร์",
+          "word": "เซิร์ฟเวอร์"
         }
       },
       "exempt": [
@@ -5350,6 +5527,10 @@
         "report": {
           "stem": "şikayet",
           "word": "şikayet etmek"
+        },
+        "server": {
+          "stem": "sunucu",
+          "word": "sunucu"
         }
       },
       "exempt": [
@@ -5452,6 +5633,10 @@
         "report": {
           "stem": "скарг|поскарж",
           "word": "поскаржитися"
+        },
+        "server": {
+          "stem": "сервер",
+          "word": "сервер"
         }
       },
       "exempt": [
@@ -5586,6 +5771,10 @@
         "report": {
           "stem": "رپورٹ",
           "word": "رپورٹ"
+        },
+        "server": {
+          "stem": "سرور",
+          "word": "سرور"
         }
       },
       "exempt": [
@@ -5700,6 +5889,10 @@
         "report": {
           "stem": "báo cáo",
           "word": "báo cáo"
+        },
+        "server": {
+          "stem": "máy chủ",
+          "word": "máy chủ"
         }
       },
       "exempt": [
@@ -5806,6 +5999,10 @@
         "report": {
           "stem": "举报",
           "word": "举报"
+        },
+        "server": {
+          "stem": "服务器",
+          "word": "服务器"
         }
       },
       "exempt": [
@@ -5920,6 +6117,10 @@
         "report": {
           "stem": "檢舉",
           "word": "檢舉"
+        },
+        "server": {
+          "stem": "伺服器",
+          "word": "伺服器"
         }
       },
       "exempt": [

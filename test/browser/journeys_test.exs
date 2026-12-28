@@ -1114,8 +1114,73 @@ defmodule HoodrideWeb.BrowserJourneysTest do
     "ok"
   end
 
+  # (wizard part 2 — adminupdate) updates set up in a folder of its own:
+  # this version installed from a release, GitHub's newest a newer one, no
+  # run yet. The updater itself never runs here (test/deploy/update_cases.sh
+  # runs it): the journey writes its status file as it would
+  defp server("update_setup") do
+    dir = Path.join(System.tmp_dir!(), "hoodride_journey_update")
+    File.rm_rf!(dir)
+    File.mkdir_p!(Path.join(dir, "state"))
+    File.mkdir_p!(Path.join(dir, "app"))
+    File.write!(Path.join(dir, "RELEASE"), Hoodride.Updates.running() <> "\n")
+
+    Application.put_env(:hoodride, :updates,
+      request: Path.join(dir, "app/update-request"),
+      status: Path.join(dir, "state/status"),
+      release: Path.join(dir, "RELEASE")
+    )
+
+    Application.put_env(:hoodride, :update_req,
+      plug: fn conn -> Req.Test.json(conn, %{"tag_name" => "v2099.1.0"}) end
+    )
+
+    Hoodride.Updates.forget_check()
+    "ok"
+  end
+
+  # (round P2) every admin session ended — as an update's restart of the app does
+  defp server("admin_signout_all") do
+    :ets.delete_all_objects(:admin_sessions)
+    "ok"
+  end
+
+  # the Update button's request there? (taken away, as the updater does)
+  defp server("update_requested") do
+    path = Keyword.fetch!(Application.fetch_env!(:hoodride, :updates), :request)
+    if File.exists?(path), do: File.rm!(path) && "yes", else: "no"
+  end
+
+  # (round P11) no update has ever run here: no status file at all
+  defp server("update_status_none") do
+    path = Keyword.fetch!(Application.fetch_env!(:hoodride, :updates), :status)
+    File.rm(path)
+    "ok"
+  end
+
+  # the updater's status file, as it writes it: "update_status ID STATE STEP"
+  defp server("update_status " <> args) do
+    [id, state, step] = String.split(args, " ")
+    path = Keyword.fetch!(Application.fetch_env!(:hoodride, :updates), :status)
+
+    File.write!(
+      path,
+      "id=#{id}\nstate=#{state}\nstep=#{step}\nfrom=#{Hoodride.Updates.running()}\nto=2099.1.0\nat=1\n"
+    )
+
+    "ok"
+  end
+
+  defp update_teardown do
+    Application.delete_env(:hoodride, :updates)
+    Application.delete_env(:hoodride, :update_req)
+    Hoodride.Updates.forget_check()
+    File.rm_rf!(Path.join(System.tmp_dir!(), "hoodride_journey_update"))
+  end
+
   # …and a clean start: no admins, no links, the settings as installed
   defp server("admin_reset") do
+    update_teardown()
     Hoodride.Repo.query!("DELETE FROM admins")
     Hoodride.Repo.query!("DELETE FROM admin_claims")
     Hoodride.Repo.query!("DELETE FROM admin_actions")

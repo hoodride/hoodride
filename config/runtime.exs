@@ -69,6 +69,17 @@ if config_env() in [:prod, :loadtest] do
   # the admin's logo and link-preview picture (Hoodride.BrandFiles), beside them
   config :hoodride, :brand_dir, Path.join(Path.dirname(database_path), "brand")
 
+  # updates from the admin panel (Hoodride.Updates — wizard part 2): fixed
+  # places, as deploy/hoodride-update.path and deploy/update.sh have them —
+  # the request in the app's own folder, the updater's status in its own,
+  # the running release's RELEASE file (fetch_release.sh). Loadtest too,
+  # like every other setting here (it's the prod build; a test box without
+  # the updater's folder: not set up, nothing asked)
+  config :hoodride, :updates,
+    request: "/var/lib/hoodride/update-request",
+    status: "/var/lib/hoodride-update/status",
+    release: "/opt/hoodride/current/RELEASE"
+
   # The secret key base is used to sign/encrypt cookies and other secrets.
   # A default value is used in config/dev.exs and config/test.exs but you
   # want to use a different value for prod and you most likely don't want

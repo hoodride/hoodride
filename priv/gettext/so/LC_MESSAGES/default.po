@@ -455,9 +455,21 @@ msgstr "Sheekeysiga {name} wuu dhammaaday — muddo ayuu maqnaa"
 msgid "Chats"
 msgstr "Sheekeysiyo"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Check for updates"
+msgstr "Hubi cusboonaysiinta"
+
 #: priv/static/app.js
 msgid "Check the {fields} (up to {max} letters each)."
 msgstr "Hubi: {fields} (ugu badnaan {max} xaraf midkiiba)."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Checking it answers"
+msgstr "Waxaa la hubinayaa inuu jawaabayo"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Checking its signature"
+msgstr "Waxaa la hubinayaa saxiixa"
 
 #: priv/static/app.js
 msgid "Checking…"
@@ -495,9 +507,17 @@ msgstr "Ku xaqiiji Google inay adiga tahay si aad u furto guddiga maamulaha."
 msgid "Confirm it's you with Google, then tap Remove again."
 msgstr "Ku xaqiiji Google inay adiga tahay, kadibna mar kale taabo Ka saar."
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Confirm it's you with Google, then tap Update again."
+msgstr "Ku xaqiiji Google inay adiga tahay, kadibna mar kale taabo Cusboonaysii."
+
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Confirmed — tap Remove again."
 msgstr "Waa la xaqiijiyay — mar kale taabo Ka saar."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Confirmed — tap Update again."
+msgstr "Waa la xaqiijiyay — mar kale taabo Cusboonaysii."
 
 #: priv/static/index.html
 msgid "Connecting…"
@@ -515,7 +535,7 @@ msgstr "Iimaylka xiriirka"
 msgid "Continue with Facebook"
 msgstr "Ku sii wad Facebook"
 
-#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex, priv/static/index.html
 msgid "Continue with Google"
 msgstr "Ku sii wad Google"
 
@@ -530,6 +550,10 @@ msgstr "Koobiyee"
 #: priv/static/app.js
 msgid "Copy message"
 msgstr "Koobiyee fariinta"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Copying the database"
+msgstr "Waxaa la koobiyeynayaa xogta"
 
 #: priv/static/app.js
 msgid "Couldn't accept"
@@ -566,6 +590,10 @@ msgstr "Akoonkaaga lama tirtiri karin. Waa lagaa saaray — mar kale gal si aad 
 #: priv/static/app.js
 msgid "Couldn't end the chat — try again"
 msgstr "Lama dhammayn karin sheekeysiga — isku day mar kale"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Couldn't get the newest version from GitHub — try again later."
+msgstr "Lama heli karo nooca ugu cusub ee GitHub — mar dambe isku day."
 
 #: priv/static/app.js
 msgid "Couldn't load messages — try again"
@@ -635,6 +663,10 @@ msgstr "Lama geli karin — isku day mar kale"
 msgid "Couldn't sign out — try again"
 msgstr "Lagama bixi karin — isku day mar kale"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Couldn't start the update — try again."
+msgstr "Cusboonaysiinta lama bilaabi karo — mar kale isku day."
+
 #: priv/static/app.js
 msgid "Couldn't unblock — try again"
 msgstr "Xannibaadda lama qaadi karin — isku day mar kale"
@@ -659,6 +691,10 @@ msgstr "Nooca lacagta"
 msgctxt "the word typed to delete the account"
 msgid "DELETE"
 msgstr "TIRTIR"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Database changes"
+msgstr "Isbeddellada xogta"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Decided"
@@ -726,6 +762,10 @@ msgstr "Ha sheegin cidda warbixinta soo gudbisay."
 msgid "Download"
 msgstr "Soo deji"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Downloading {version}"
+msgstr "Waxaa la soo dejinayaa {version}"
+
 #: priv/static/app.js
 msgid "Draft"
 msgstr "Qabyo"
@@ -785,6 +825,10 @@ msgstr "Qof walba"
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Fake profile"
 msgstr "Profayl been ah"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Finding the newest version"
+msgstr "Waxaa la raadinayaa nooca ugu cusub"
 
 #: priv/static/app.js
 msgid "Finish your current ride first"
@@ -883,6 +927,10 @@ msgstr "Hadda safar ayuu ku jiraa — mamnuucu wuxuu dhammaynayaa safarka."
 #: priv/static/app.js
 msgid "In the demo: on this page only"
 msgstr "Bandhigga: boggan oo keliya"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Installing {version}"
+msgstr "Waxaa la rakibayaa {version}"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Joined {date}"
@@ -1056,9 +1104,17 @@ msgstr "Weligeed kaarkaaga kuma muuqato. Taleefankan ayaa lagu hayaa ilaa aad ka
 msgid "New messages"
 msgstr "Fariimo cusub"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Newest release: {version}"
+msgstr "Nooca ugu cusub: {version}"
+
 #: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No account"
 msgstr "Akoon ma jiro"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "No answer from the server — still asking."
+msgstr "Jawaab kama imaan server-ka — weli waa la weydiinayaa."
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No appeals waiting."
@@ -1104,6 +1160,10 @@ msgstr "Ma jiraan codsiyo safar oo sugaya"
 msgid "No trips yet"
 msgstr "Weli safar ma jiro"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "No update: {version} was the newest version."
+msgstr "Cusboonaysiin ma jirin: {version} ayaa ahaa nooca ugu cusub."
+
 #: priv/static/app.js
 msgid "None yet"
 msgstr "Weli ma jiro"
@@ -1144,6 +1204,14 @@ msgstr "Lama ansixin — inta u dhexeysa waa la diiday."
 msgid "Not available"
 msgstr "Lama heli karo"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Not updated — stopped at: {step}. On the server: journalctl -u hoodride-update"
+msgstr "Lama cusboonaysiin — wuxuu ku istaagay: {step}. Server-ka: journalctl -u hoodride-update"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Not updated: this version wasn't installed by an update — update it once with deploy/deploy.sh on the server."
+msgstr "Lama cusboonaysiin: noocan laguma rakibin cusboonaysiin — hal mar ku cusboonaysii deploy/deploy.sh server-ka."
+
 #: priv/static/index.html
 msgid "Note (optional)"
 msgstr "Qoraal (ikhtiyaari)"
@@ -1167,6 +1235,10 @@ msgstr "Dansan — ansixin looma baahna"
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Offensive name or photo"
 msgstr "Magac ama sawir aflagaado ah"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "On the server: journalctl -u hoodride-update"
+msgstr "Server-ka: journalctl -u hoodride-update"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "One of these isn't right — check it and save again."
@@ -1518,6 +1590,10 @@ msgstr "Qiyaas ahaan sidan ayuu u muuqdaa xiriir la wadaagay"
 msgid "Run by: {operator} ({country})."
 msgstr "Waxaa maamula: {operator} ({country})."
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Running: {version}"
+msgstr "Wuu shaqaynayaa: {version}"
+
 #: priv/static/sendfilter.js
 msgid "Safari Websites (or your browser's name, if you don't use Safari)"
 msgstr "Safari Websites (ama magaca browser-kaaga, haddii aadan isticmaalin Safari)"
@@ -1630,7 +1706,7 @@ msgstr "Muuji ama qari tixraacyada khariidadda"
 msgid "Shown wherever the app shows its car or raised hand — on buttons and the map."
 msgstr "Waxaa lagu muujiyaa meel kasta oo appku ku muujiyo baabuurkiisa ama gacanta kor loo qaaday — badhamada iyo khariidadda."
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Sign in with Google"
 msgstr "Ku gal Google"
 
@@ -1658,6 +1734,10 @@ msgstr "Galitaanku ma shaqayn — isku day mar kale."
 msgid "Sign-in is busy right now — try again in a moment."
 msgstr "Gelitaanku hadda waa mashquul — isku day mar kale wax yar kadib."
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Signed out of the admin panel — sign in again to see the update."
+msgstr "Waa lagaa saaray guddiga maamulka — mar kale gal si aad u aragto cusboonaysiinta."
+
 #: priv/static/app.js
 msgid "Signing in…"
 msgstr "Galaya…"
@@ -1684,6 +1764,14 @@ msgstr "Wax kale"
 msgid "Source code on GitHub"
 msgstr "Koodhka asalka ah ee GitHub"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Starting the update…"
+msgstr "Cusboonaysiinta ayaa bilaabanaysa…"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Starting {version}"
+msgstr "Waxaa la bilaabayaa {version}"
+
 #: priv/static/app.js
 msgid "Still finding where you are — try again in a moment, or tap 📍 and pick it on the map"
 msgstr "Weli waxaan raadinaynaa meesha aad joogto — mar kale isku day wax yar kadib, ama taabo 📍 oo ka dooro khariidadda"
@@ -1691,6 +1779,18 @@ msgstr "Weli waxaan raadinaynaa meesha aad joogto — mar kale isku day wax yar 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Stop their reports"
 msgstr "Jooji warbixinnadiisa"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Switched back to {old}, which didn't answer."
+msgstr "Dib loogu celiyay {old}, oo aan jawaabin."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Switched back to {old}."
+msgstr "Dib loogu celiyay {old}."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "System settings"
+msgstr "Dejinta nidaamka"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Take back approval"
@@ -1752,6 +1852,18 @@ msgstr "Rakaabkaas hadda safar ma raadinayo"
 msgid "That's a different Google account — sign out first to use it"
 msgstr "Kani waa akoon Google oo kale — marka hore ka bax si aad u isticmaasho"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The app couldn't be stopped, so nothing was switched back."
+msgstr "App-ka lama joojin karin, sidaas darteed waxba dib looma celin."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The app restarts during the update; people are reconnected by themselves."
+msgstr "App-ku dib ayuu u bilaabmaa inta cusboonaysiintu socoto; qof walba keligiis ayuu dib ugu xirmaa."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The app was left stopped."
+msgstr "App-ku wuu istaagnaaday."
+
 #: priv/static/index.html
 msgid "The driver sees the addresses before accepting."
 msgstr "Darawalku wuxuu arkaa cinwaannada ka hor inta uusan aqbalin."
@@ -1771,6 +1883,18 @@ msgstr "Maamulaha ugu dambeeya lama saari karo."
 #: lib/hoodride/legal.ex
 msgid "The servers are in: {country}."
 msgstr "Serverradu waxay ku yaallaan: {country}."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The update didn't start. On the server: systemctl status hoodride-update"
+msgstr "Cusboonaysiintu ma bilaabmin. Server-ka: systemctl status hoodride-update"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The update was stopped part way. On the server: journalctl -u hoodride-update"
+msgstr "Cusboonaysiintu waxay istaagtay bartamaha. Server-ka: journalctl -u hoodride-update"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The update's progress can't be read right now — still asking."
+msgstr "Horumarka cusboonaysiinta hadda lama akhrin karo — weli waa la weydiinayaa."
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Their appeal"
@@ -1800,6 +1924,10 @@ msgstr "Browser-kan ma muujin karo khariidadda — dejimihiisa ka shid hardware 
 msgid "This can't be undone. Your account is removed, you're taken off the map, your conversations are closed, and you're signed out on every device. Signing in again later starts a new account."
 msgstr "Tan dib looma celin karo. Akoonkaaga waa la tirtirayaa, khariidadda waa lagaa saarayaa, sheekeysiyadaada waa la xirayaa, qalab kastana waa lagaa saarayaa. Haddii aad mar dambe gasho, akoon cusub ayaa bilaabmaya."
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "This is the newest version."
+msgstr "Kani waa nooca ugu cusub."
+
 #: lib/hoodride_web/admin_lists.ex
 msgid "This list has changed."
 msgstr "Liiskan wuu isbeddelay."
@@ -1807,6 +1935,10 @@ msgstr "Liiskan wuu isbeddelay."
 #: priv/static/notfound.html
 msgid "This page doesn't exist."
 msgstr "Boggan ma jiro."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "This version wasn't installed by an update: it was built on the server, or installed before updates existed. Update it once with deploy/deploy.sh on the server."
+msgstr "Noocan laguma rakibin cusboonaysiin: waxaa lagu dhisay server-ka, ama waxaa la rakibay ka hor intaan cusboonaysiinnadu jirin. Hal mar ku cusboonaysii deploy/deploy.sh server-ka."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Time zone for counts"
@@ -1888,13 +2020,37 @@ msgstr "Wadis khatar ah"
 msgid "Up to 10 places — remove one to add another"
 msgstr "Ilaa 10 meelood — mid ka saar si aad mid kale ugu darto"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Update asked for"
+msgstr "Cusboonaysiin ayaa la codsaday"
+
 #: priv/static/app.js
 msgid "Update available — tap to reload"
 msgstr "Cusboonaysiin ayaa diyaar ah — taabo si dib loogu furo"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Update couldn't be started"
+msgstr "Cusboonaysiinta lama bilaabi karin"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Update to {version}"
+msgstr "U cusboonaysii {version}"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Updated to {version}."
+msgstr "Loo cusboonaysiiyay {version}."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Updated {time}"
 msgstr "La cusboonaysiiyay {time}"
+
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Updates"
+msgstr "Cusboonaysiinno"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Updates aren't set up on this server — run sudo bash deploy/setup.sh there once."
+msgstr "Cusboonaysiinta laguma dejin server-kan — halkaas mar keliya ka socodsii sudo bash deploy/setup.sh."
 
 #: priv/static/app.js
 msgid "Use here"
@@ -2420,6 +2576,18 @@ msgstr "{name} khadka wuu ka baxay — isku day darawal kale"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "{network}: not a link to that site (https only)."
 msgstr "{network}: kani ma aha xiriir boggaas (https oo keliya)."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "{new} didn't answer."
+msgstr "{new} ma jawaabin."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "{new} didn't start."
+msgstr "{new} ma bilaabmin."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "{new}'s database changes failed."
+msgstr "Isbeddellada xogta ee {new} way fashilmeen."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "{n} KB"

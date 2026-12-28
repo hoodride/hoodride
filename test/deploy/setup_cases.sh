@@ -54,6 +54,62 @@ flags both --harden --new-release-key
 flags key_only --new-release-key
 flags typo --hardn
 
+# (round P1 — CERT POS01-C, CVE-2017-16933) setup.sh's own /opt/hoodride
+# lines RUN (the updater runs them as root, unattended): made when missing;
+# a LINK in place of either folder refused — the folder it points to left
+# as it was (never handed to the admin); releases made AS the admin. Paths
+# moved under this test's folder; runuser a stand-in that runs the command
+optsec="$(sed -n '/^echo "== \/opt\/hoodride: releases/,/^runuser -u "\$ADMIN" -- mkdir -p \/opt\/hoodride\/releases$/p' "$D/setup.sh" | sed "s|/opt/hoodride|$R/opt/hoodride|g")"
+[ -n "$optsec" ] || echo "case opt_section: missing"
+mkdir -p "$R/ru"
+printf '#!/bin/sh\necho "runuser $*" >> "%s/runuser.log"\nwhile [ "$1" != "--" ]; do shift; done; shift\nexec "$@"\n' "$R" > "$R/ru/runuser"
+chmod +x "$R/ru/runuser"
+optrun() {
+  local name="$1" out code
+  out="$(PATH="$R/ru:$PATH" ADMIN="$(id -un)" bash -c "set -euo pipefail; $optsec" 2>&1)"; code=$?
+  echo "case opt_$name: exit $code | $(printf '%s' "$out" | sed "s|$R|R|g; s|by $(id -un)$|by ADMIN|" | tr '\n' '|')"
+}
+rm -rf "$R/opt"; mkdir -p "$R/opt"
+optrun fresh
+echo "case opt_fresh_made: $([ -d "$R/opt/hoodride/releases" ] && [ ! -L "$R/opt/hoodride/releases" ] && echo yes || echo no) $(sed "s|$R|R|g; s|-u $(id -un) |-u ADMIN |" "$R/runuser.log" | tr '\n' '|')"
+optrun again
+# a link in place of releases — to a folder only its owner may enter
+rm -rf "$R/opt"; mkdir -p "$R/opt/hoodride" "$R/victim"; chmod 0700 "$R/victim"
+ln -s "$R/victim" "$R/opt/hoodride/releases"
+optrun releases_link
+echo "case opt_releases_link_victim: $(stat -c %a "$R/victim")"
+# a link in place of /opt/hoodride itself
+rm -rf "$R/opt"; mkdir -p "$R/opt"; ln -s "$R/victim" "$R/opt/hoodride"
+optrun app_link
+echo "case opt_app_link_victim: $(stat -c %a "$R/victim") $(ls -A "$R/victim" | wc -l)"
+rm -rf "$R/opt" "$R/victim"
+
+# (round P2) setup.sh's apt lines RUN (the updater runs them unattended):
+# the package lists tried 3 times, 30 s apart (a stand-in sleep), then
+# said; apt-get always told to wait for the lock (DPkg::Lock::Timeout)
+aptsec="$(sed -n '/^for try in 1 2 3; do$/,/^DEBIAN_FRONTEND=noninteractive apt-get -o DPkg::Lock::Timeout=600 install -y -qq cloudflared/p' "$D/setup.sh")"
+[ -n "$aptsec" ] || echo "case apt_section: missing"
+mkdir -p "$R/aptx"
+printf '#!/bin/sh\necho "sleep $*" >> "%s/aptx/log"\n' "$R" > "$R/aptx/sleep"
+cat > "$R/aptx/apt-get" <<SH
+#!/bin/sh
+echo "apt-get \$*" >> "$R/aptx/log"
+case "\$*" in *" update "*)
+  n=\$(cat "$R/aptx/n" 2>/dev/null || echo 0); n=\$((n + 1)); echo \$n > "$R/aptx/n"
+  [ "\$n" -ge "\${APT_OK_AT:-99}" ] || exit 100 ;;
+esac
+exit 0
+SH
+chmod +x "$R/aptx/sleep" "$R/aptx/apt-get"
+aptrun() {
+  local name="$1" out code; rm -f "$R/aptx/log" "$R/aptx/n"
+  out="$(PATH="$R/aptx:$PATH" APT_OK_AT="$2" bash -c "set -euo pipefail; $aptsec" 2>&1)"; code=$?
+  echo "case apt_$name: exit $code | $(printf '%s' "$out" | tr '\n' '|') | $(tr '\n' '|' < "$R/aptx/log")"
+}
+aptrun first 1
+aptrun third 3
+aptrun never 99
+
 # (round E10) setup.sh's own "released versions" lines RUN, with each set of
 # flags and a stand-in apt-get: root's key is installed with no flag too
 # (a test read only their text before — a condition around them went unseen)
@@ -152,10 +208,24 @@ printf '#!/bin/sh\nmkdir -p "$1"; echo "built $*"\n[ -z "${BUILD_FAILS:-}" ] || 
 echo 'echo "env loaded"' > "$R/home-beam/beam/env.sh"
 for h in nobeam beam fails; do
   rm -rf "$R/N" "$R/N.part"
-  out="$(set -euo pipefail; VERSION=""; NEW="$R/N"; HERE="$R/stub"; HERE_Q=D; HOME="$R/home-${h/fails/beam}"; [ "$h" != fails ] || export BUILD_FAILS=1; eval "$build" 2>&1)"; code=$?
+  out="$(set -euo pipefail; VERSION=""; FROM=""; NEW="$R/N"; HERE="$R/stub"; HERE_Q=D; HOME="$R/home-${h/fails/beam}"; [ "$h" != fails ] || export BUILD_FAILS=1; eval "$build" 2>&1)"; code=$?
   # (round E13) a build that stopped half way leaves FOLDER.part, never a FOLDER counted as a release
   echo "case build_$h: exit $code | $(printf '%s' "$out" | sed "s|$R|R|g" | tr '\n' '|') | N=$([ -d "$R/N" ] && echo yes || echo no) part=$([ -d "$R/N.part" ] && echo yes || echo no)"
 done
+
+# (wizard part 2) the updater's form RUN: root's checked folder copied whole
+# beside the new name, renamed once whole; anyone may read it, only this
+# account write it — whatever the modes in root's copy (one owner-only, one
+# anyone-may-write); root's copy left as it was
+rm -rf "$R/N" "$R/N.part" "$R/checked"; mkdir -p "$R/checked/bin" "$R/checked/lib/x"
+echo app > "$R/checked/bin/hoodride"; chmod 0700 "$R/checked/bin/hoodride"
+echo open > "$R/checked/lib/x/f"; chmod 0666 "$R/checked/lib/x/f"; chmod 0777 "$R/checked/lib/x"
+out="$(set -euo pipefail; VERSION=2026.12.1; FROM="$R/checked"; NEW="$R/N"; HERE="$R/stub"; HERE_Q=D; eval "$build" 2>&1)"; code=$?
+echo "case build_from: exit $code | $(printf '%s' "$out" | tr '\n' '|') | N=$([ -d "$R/N" ] && echo yes || echo no) part=$([ -d "$R/N.part" ] && echo yes || echo no) | $(stat -c %a "$R/N/bin/hoodride" "$R/N/lib/x/f" "$R/N/lib/x" 2>&1 | tr '\n' ' ')| root's: $(stat -c %a "$R/checked/bin/hoodride" "$R/checked/lib/x/f" | tr '\n' ' ')"
+# a copy that can't be made (no such folder): stops, nothing named a release
+rm -rf "$R/N" "$R/N.part"
+out="$(set -euo pipefail; VERSION=2026.12.1; FROM="$R/gone"; NEW="$R/N"; HERE="$R/stub"; HERE_Q=D; eval "$build" 2>&1)"; code=$?
+echo "case build_from_gone: exit $code | N=$([ -d "$R/N" ] && echo yes || echo no)"
 
 # (round E13) the app folder reached through a link (/opt moved to another
 # disk, say), the live release the oldest after a rollback: still kept

@@ -162,7 +162,7 @@ defmodule Hoodride.ReleasePipelineTest do
     {check, _} =
       :binary.match(
         p,
-        ~s{verified="$(minisign -V -p "$pub" -m "dist/$f")"\n          grep -qxF "Trusted comment: hoodride $v $f $BUILT_COMMIT" <<<"$verified"}
+        ~s{verified="$(minisign -V -H -p "$pub" -m "dist/$f")"\n          grep -qxF "Trusted comment: hoodride $v $f $BUILT_COMMIT" <<<"$verified"}
       )
 
     {publish, _} = :binary.match(p, "gh release create")
@@ -329,7 +329,12 @@ defmodule Hoodride.ReleasePipelineTest do
     assert deploy =~ ~S"""
            running_commit="$(cat "$APP/current/COMMIT" 2>/dev/null || true)"
            running="$(cut -d' ' -f2 "$APP/current/releases/start_erl.data" 2>/dev/null || true)"
-           if [ -n "$VERSION" ]; then
+           if [ -n "$FROM" ]; then
+           """
+
+    # (wizard part 2) only the updater's form skips it
+    assert deploy =~ ~S"""
+           elif [ -n "$VERSION" ]; then
              "$HERE/version_check.sh" "$VERSION" "$running" "$running_commit" "$DOWNGRADE"
            else
            """
@@ -348,11 +353,16 @@ defmodule Hoodride.ReleasePipelineTest do
     assert deploy =~ ~s("$HERE/fetch_release.sh" "$VERSION" "$NEW" "$\(git rev-parse HEAD\)"\n)
     switch = at.(~s("$HERE/switch.sh" "$NEW"))
     assert lock < version and version < units and units < key and key < fetch and fetch < switch
+    # (round P5) the deploy lock taken BEFORE asking whether an update runs —
+    # the updater checks that lock before its settings: in this order no
+    # deploy slips between the two
+    update_check = at.(~s(if [ -z "$FROM" ]; then\n  case "$(systemctl show -p ActiveState))
+    assert lock < update_check
   end
 
   test "setup.sh installs minisign and root's copy of the key through release_key.sh" do
     setup = File.read!("deploy/setup.sh")
-    assert setup =~ "apt-get install -y -qq minisign"
+    assert setup =~ "apt-get -o DPkg::Lock::Timeout=600 install -y -qq minisign"
     assert setup =~ ~s(bash "$HERE/release_key.sh" ${NEW_KEY:+"$NEW_KEY"}\n)
     assert setup =~ "    --new-release-key) NEW_KEY=--new-release-key ;;\n"
 
@@ -571,6 +581,163 @@ defmodule Hoodride.ReleasePipelineTest do
     end
   end
 
+  # (wizard part 2 — round P1) the places the app, systemd and the updater
+  # must agree on: one drifting, the Update button only ever says "didn't
+  # start" — every one read from its own file
+  test "the updater's places: the app's config, the units, update.sh, setup.sh and sudo_rules.sh agree" do
+    runtime = File.read!("config/runtime.exs")
+    path_unit = File.read!("deploy/hoodride-update.path")
+    service = File.read!("deploy/hoodride-update.service")
+    update = File.read!("deploy/update.sh")
+    setup = File.read!("deploy/setup.sh")
+    rules = File.read!("deploy/sudo_rules.sh")
+
+    # the request: the app writes it, the path unit watches it, the updater removes it
+    assert runtime =~ ~s(request: "/var/lib/hoodride/update-request")
+    assert path_unit =~ "\nPathExists=/var/lib/hoodride/update-request\n"
+    assert path_unit =~ "\nUnit=hoodride-update.service\n"
+    assert update =~ "\n  REQUEST=/var/lib/hoodride/update-request\n"
+    # the status: the updater's folder (systemd's StateDirectory, and setup.sh
+    # makes it — the app's "set up?" is that folder), read by the app
+    assert runtime =~ ~s(status: "/var/lib/hoodride-update/status")
+    assert update =~ "\n  STATE=/var/lib/hoodride-update\n"
+    assert service =~ "\nStateDirectory=hoodride-update\n"
+    assert setup =~ "install -d -o root -g root -m 0755 /var/lib/hoodride-update\n"
+    # the running release's RELEASE file: where the app and the updater look
+    assert runtime =~ ~s(release: "/opt/hoodride/current/RELEASE")
+    assert update =~ "\n  APP=/opt/hoodride\n"
+    assert update =~ ~s("$APP/current/RELEASE")
+    # the program the service runs, and after it, is the one sudo_rules.sh installs
+    assert service =~ "\nExecStart=/usr/local/sbin/hoodride-update --run\n"
+    assert service =~ "\nExecStopPost=/usr/local/sbin/hoodride-update --stopped\n"
+
+    assert rules =~
+             ~s(install -o root -g root -m 0755 "$HERE/update.sh" /usr/local/sbin/hoodride-update\n)
+
+    assert rules =~
+             ~s(install -o root -g root -m 0755 "$HERE/fetch_release.sh" /usr/local/sbin/hoodride-fetch\n)
+
+    assert update =~ "\n  FETCH=/usr/local/sbin/hoodride-fetch\n"
+    # stopped part way: the stop signal to the updater only, time to finish
+    assert service =~ "\nKillMode=mixed\n"
+    # (round P4) the request consumed first, by systemd; no start limit —
+    # in [Unit], where systemd reads it (in [Service] it's ignored)
+    # (round P9: by root — the standard spool layout; RUN as root in
+    # test/deploy/request_cases.sh)
+    # (round P11: "-" — its failure never blocks the run)
+    assert service =~
+             "\nExecStartPre=-/bin/rm -rf -- /var/lib/hoodride/update-request\nExecStart="
+
+    [unit_section, _] = String.split(service, "\n[Service]\n", parts: 2)
+    assert unit_section =~ "\nStartLimitIntervalSec=0\n"
+    # (round P6) switch.sh: the switch itself counted as the start — a link
+    # that can't be changed reads "didn't start", never blamed on the
+    # database changes (which passed)
+    switch = File.read!("deploy/switch.sh")
+    assert switch =~ ~s(mark step start\npoint_at "$NEW"\n)
+    # (round P7) changes left running from a killed update stopped before
+    # anything — the copy never taken under them
+    {stop_at, _} =
+      :binary.match(
+        switch,
+        ~s(if ! "${MIGRATE[@]}" --stop >> "$LOG" 2>&1; then\n  say "couldn't stop database changes left running)
+      )
+
+    {copy_at, _} = :binary.match(switch, "mark step copy")
+    assert stop_at < copy_at
+
+    # (round P6) setup.sh starts the path unit again (one that hit its
+    # trigger limit) — a request left from before removed first, never an
+    # update started by itself
+    setup = File.read!("deploy/setup.sh")
+
+    {rm_at, _} =
+      :binary.match(
+        setup,
+        "\nrm -rf -- /var/lib/hoodride/update-request || echo \"updates: the request couldn't be removed — going on\"\n"
+      )
+
+    {on_at, _} = :binary.match(setup, "systemctl enable --now hoodride-update.path")
+    assert rm_at < on_at
+    # (round P7 — measured: reset-failed never cleared an enabled unit's
+    # trigger count; fewer moving parts: none — SELF_HOSTING says wait)
+    refute setup =~ "reset-failed hoodride-update.path"
+
+    # (round P5) the path unit's own brake: a request that can't be removed
+    # (a disk gone read-only) stops within seconds, never a click
+    # (round P13) the download caps — the release's (512M) too, never only the
+    # signature's (release_cases.sh too_big)
+    fetch = File.read!("deploy/fetch_release.sh")
+    assert fetch =~ ~s(case "$file" in *.minisig\) most=64K ;; *\) most=512M ;; esac)
+    assert fetch =~ ~s(--max-filesize "$most" -o "$WORK/$file")
+    # (round P13) a request left from before removed at boot, before the path
+    # unit starts (tmpfiles.d)
+    assert setup =~
+             ~s(printf 'R /var/lib/hoodride/update-request\\n' > /etc/tmpfiles.d/hoodride-update.conf)
+
+    # (round P12 — 10 a minute: a real run takes ~0.5 s, so 200 never
+    # tripped, each run asking GitHub — 60 an hour without a key)
+    assert path_unit =~ "\nTriggerLimitIntervalSec=60s\nTriggerLimitBurst=10\n"
+    # (round P4) GitHub asked over HTTPS only, redirects too, with limits
+    assert update =~
+             ~s(curl -fsSL --proto "$PROTO" --proto-redir "$PROTO" --max-redirs 5 --connect-timeout 30 --max-time 60 --max-filesize 1M)
+
+    assert service =~ "\nTimeoutStopSec=1800\n"
+    # setup.sh installs both units, and the path unit heard
+    assert setup =~
+             ~s(install -m 0644 "$HERE/hoodride-update.service" /etc/systemd/system/hoodride-update.service\n)
+
+    assert setup =~
+             ~s(install -m 0644 "$HERE/hoodride-update.path" /etc/systemd/system/hoodride-update.path\n)
+
+    assert setup =~ "systemctl enable --now hoodride-update.path"
+
+    # (round P20) after each start of the app, its check: pulled in by the
+    # app's unit, run after it, as root, the updater's --started — installed
+    # by setup.sh, and a deploy refused while it isn't this version's
+    verify = File.read!("deploy/hoodride-verify.service")
+    app_unit = File.read!("deploy/hoodride.service")
+    assert app_unit =~ "\nWants=hoodride-verify.service\n"
+    # (round P25) stopped and restarted with the app; its own start limit
+    # off — all three in [Unit] (round P26: in [Service] systemd ignores
+    # them, measured with systemd-analyze verify)
+    [verify_unit, _] = String.split(verify, "\n[Service]\n", parts: 2)
+    assert verify_unit =~ "\nAfter=hoodride.service\n"
+    assert verify_unit =~ "\nPartOf=hoodride.service\n"
+    assert verify_unit =~ "\nStartLimitIntervalSec=0\n"
+    assert verify =~ "\nType=oneshot\n"
+    assert verify =~ "\nExecStart=/usr/local/sbin/hoodride-update --started\n"
+    assert verify =~ "\nTimeoutStartSec=infinity\n"
+    refute verify =~ ~r/^User=/m
+    refute verify =~ ~r/^\[Install\]/m
+
+    assert setup =~
+             ~s(install -m 0644 "$HERE/hoodride-verify.service" /etc/systemd/system/hoodride-verify.service\n)
+
+    assert File.read!("deploy/deploy.sh") =~
+             "for u in hoodride-update.service hoodride-update.path hoodride-verify.service; do"
+
+    assert update =~ "\n    1:--started) started ;;\n"
+    # outside the tests, only HTTPS — and the stand-ins only under HOODRIDE_TEST
+    assert update =~ ~s(\n  PROTO="=https"\n)
+
+    [_, test_only] = String.split(update, ~s(\n  TEST="${HOODRIDE_TEST:-}"\n), parts: 2)
+    [overrides, _] = String.split(test_only, "\n  fi\n", parts: 2)
+    assert overrides =~ ~r/\A  if \[ -n "\$TEST" \]; then\n/
+
+    for name <- ~w(HOODRIDE_APP HOODRIDE_STATE HOODRIDE_REQUEST HOODRIDE_LATEST HOODRIDE_FETCH
+                   HOODRIDE_SYSTEMCTL HOODRIDE_WAIT HOODRIDE_BOOT_ID) do
+      assert overrides =~ name, name
+      # (named in the header's comment too — never READ anywhere else)
+      code =
+        update
+        |> String.split("\n")
+        |> Enum.reject(&(&1 |> String.trim_leading() |> String.starts_with?("#")))
+
+      assert Enum.count(code, &String.contains?(&1, name)) == 1, "#{name} read elsewhere"
+    end
+  end
+
   test "the project's key is a minisign public key" do
     assert [comment, key] = String.split(File.read!("deploy/release.pub"), "\n", trim: true)
     # (minisign prints the id without leading zeros)
@@ -602,8 +769,14 @@ defmodule Hoodride.ReleasePipelineTest do
       end
     end
 
+    # (round P15 — the standard test watchdog: coreutils' timeout signals the
+    # whole process group, KILL 10 s later; under ExUnit's 480 s) a script
+    # that hangs anywhere FAILS here. Each case runs in a process group of
+    # its own (setsid): the script's exit KILLs the one still running
+    # (update_cases.sh, round P16)
     defp linux(args) do
-      {cmd, args} = if @linux == :wsl, do: {"wsl.exe", ["bash" | args]}, else: {"bash", args}
+      watch = ["timeout", "-k", "10", "420", "bash" | args]
+      {cmd, args} = if @linux == :wsl, do: {"wsl.exe", watch}, else: {"timeout", tl(watch)}
       {out, code} = System.cmd(cmd, args, stderr_to_stdout: true)
       {String.replace(out, "\r", ""), code}
     end
@@ -620,6 +793,41 @@ defmodule Hoodride.ReleasePipelineTest do
             do: {name, rest}
 
       {cases, out}
+    end
+
+    # (round P13) unpacking AS ROOT — the updater's download: GNU tar keeps an
+    # archive's modes for root, setuid and setgid included; never left on
+    # anything. Root only (WSL's root; sudo -n): skipped, and said, elsewhere
+    test "fetch_release.sh as root: no setuid or setgid left from the archive" do
+      proj = linux_path(File.cwd!())
+      {m, 0} = linux(["-c", "command -v minisign || echo $HOME/.local/minisign/usr/bin/minisign"])
+      m = String.trim(m)
+      script = proj <> "/test/deploy/unpack_cases.sh"
+
+      {out, _} =
+        case :os.type() do
+          {:unix, _} ->
+            case System.cmd("sudo", ["-n", "true"], stderr_to_stdout: true) do
+              {_, 0} ->
+                System.cmd("sudo", ["-n", "bash", script, proj, m], stderr_to_stdout: true)
+
+              _ ->
+                {"case unpack: not root — not run", 0}
+            end
+
+          _ ->
+            System.cmd("wsl.exe", ["-u", "root", "bash", script, proj, m], stderr_to_stdout: true)
+        end
+
+      out = String.replace(out, "\r", "")
+
+      if out =~ "not root — not run" or out =~ "no minisign — not run" do
+        IO.puts("unpack_cases: " <> out)
+      else
+        assert out =~
+                 "case root_unpack: exit 0 | helper=755 shared=755 | fetch: Hood Ride 2026.12.0, signed with the project's key",
+               out
+      end
     end
 
     test "fetch_release.sh unpacks only a release signed with the project's key, for its version" do
@@ -648,6 +856,10 @@ defmodule Hoodride.ReleasePipelineTest do
             {"not_gzip", "hoodride-2026.12.8.tar.gz didn't unpack — not installed"},
             {"missing", "couldn't download hoodride-2026.12.9.tar.gz of version 2026.12.9"},
             {"no_signature", "couldn't download hoodride-2026.12.7.tar.gz.minisig"},
+            # (round P12) past its size limit: stopped there, nothing unpacked
+            {"too_big", "is larger than the 64K limit — not installed: report it (SECURITY.md)."},
+            # (round P13) a legacy signature: refused (minisign -H)
+            {"legacy", "isn't signed with the project's key — not installed"},
             {"no_key", "isn't installed — run first: sudo bash deploy/setup.sh"},
             {"no_minisign",
              "fetch: minisign isn't installed — run first: sudo bash deploy/setup.sh"},
@@ -743,7 +955,485 @@ defmodule Hoodride.ReleasePipelineTest do
       # run's made then is left alone
       assert cases["after_rename"] =~ "exit 0 | unpacked=yes folder=yes"
       assert cases["after_rename_part"] == "theirs"
-      assert map_size(cases) == 52, out
+
+      # (wizard part 2) "signed" — the updater's: the commit the signature
+      # names, kept; the version in RELEASE (deploy.sh VERSION's too); the
+      # step said when asked (HOODRIDE_STEPS)
+      assert cases["signed_good"] ==
+               "exit 0 | unpacked=yes folder=yes | ::step verify|fetch: Hood Ride 2026.12.20, signed with the project's key"
+
+      assert cases["signed_files"] ==
+               "1111111111111111111111111111111111111111 2026.12.20 644"
+
+      assert cases["release_file"] == "2026.12.0"
+      # …still this version, this file, a whole commit — and the whole line
+      for name <- ~w(signed_other_version signed_other_file signed_short_commit signed_pattern
+                     signed_extra) do
+        assert cases[name] =~ "exit 1 | unpacked=no folder=no | fetch: ",
+               "#{name}: #{cases[name]}"
+
+        assert cases[name] =~ "was signed for something else", "#{name}: #{cases[name]}"
+      end
+
+      assert cases["signed_other_key"] =~
+               "exit 1 | unpacked=no folder=no | fetch: hoodride-2026.12.27.tar.gz isn't signed with the project's key"
+
+      # a RELEASE that came in the download: replaced, never written through
+      assert cases["release_link"] =~ "exit 0 | unpacked=yes"
+      assert cases["release_link_file"] == "2026.12.28"
+      assert map_size(cases) == 65, out
+    end
+
+    # (wizard part 2) the updater RUN, every way an update can go — each
+    # case's whole answer: the status it leaves (state, step, versions), the
+    # request file used up, and what it said (test/deploy/update_cases.sh)
+    test "update.sh: the newest release, step by step — switched back once, else said" do
+      {cases, out} = linux_cases("update_cases.sh")
+
+      expected = %{
+        {"newest",
+         "exit 0 | state=newest step=check from=2026.12.0 to=2026.12.0 | request=gone | update: finding the newest version|update: running 2026.12.0|update: 2026.12.0 is the newest version"},
+        {"newest_fetched", "0"},
+        {"older_on_github",
+         "exit 0 | state=newest step=check from=2026.12.5 to=2026.12.1 | request=gone | update: finding the newest version|update: running 2026.12.5|update: 2026.12.5 is the newest version"},
+        {"ten_after_nine",
+         "exit 0 | state=done step=health from=2026.12.9 to=2026.12.10 | request=gone | update: finding the newest version|update: running 2026.12.9|update: downloading 2026.12.10|update: checking its signature|fetch: Hood Ride 2026.12.10, signed with the project's key|update: system settings|setup: done|update: installing 2026.12.10|update: copying the database|copying...|update: database changes|update: starting 2026.12.10|update: checking it answers|live: X|update: 2026.12.10 is live"},
+        {"good",
+         "exit 0 | state=done step=health from=2026.12.0 to=2026.12.1 | request=gone | update: finding the newest version|update: running 2026.12.0|update: downloading 2026.12.1|update: checking its signature|fetch: Hood Ride 2026.12.1, signed with the project's key|update: system settings|setup: done|update: installing 2026.12.1|update: copying the database|copying...|update: database changes|update: starting 2026.12.1|update: checking it answers|live: X|update: 2026.12.1 is live"},
+        {"good_fetch", "2026.12.1 R/state/work/release signed"},
+        {"good_root_modes", "755 755 "},
+        {"good_setup", "setup ran as root for ADMIN fd8=closed"},
+        {"good_deploy", "--from 2026.12.1 W/release steps=1 "},
+        {"good_as",
+         "as admin: timeout 5|as admin: timeout 5|as admin: timeout 5|as admin: env HOODRIDE_STEPS=1|"},
+        {"good_work_left", "no"},
+        {"good_status_mode", "644 0"},
+        {"switched_back",
+         "exit 1 | state=switched_back step=health from=2026.12.0 to=2026.12.1 | request=gone | update: finding the newest version|update: running 2026.12.0|update: downloading 2026.12.1|update: checking its signature|fetch: Hood Ride 2026.12.1, signed with the project's key|update: system settings|setup: done|update: installing 2026.12.1|update: copying the database|update: database changes|update: starting 2026.12.1|update: checking it answers|switched back: X|update: 2026.12.1 didn't answer. Switched back to 2026.12.0."},
+        {"down",
+         "exit 1 | state=down step=health from=2026.12.0 to=2026.12.1 | request=gone | update: finding the newest version|update: running 2026.12.0|update: downloading 2026.12.1|update: checking its signature|fetch: Hood Ride 2026.12.1, signed with the project's key|update: system settings|setup: done|update: installing 2026.12.1|update: copying the database|update: database changes|update: starting 2026.12.1|update: checking it answers|update: 2026.12.1 didn't answer. Switched back to 2026.12.0, which didn't answer."},
+        {"changes_failed",
+         "exit 1 | state=switched_back step=changes from=2026.12.0 to=2026.12.1 | request=gone | update: finding the newest version|update: running 2026.12.0|update: downloading 2026.12.1|update: checking its signature|fetch: Hood Ride 2026.12.1, signed with the project's key|update: system settings|setup: done|update: installing 2026.12.1|update: copying the database|update: database changes|the new release's database changes failed|update: 2026.12.1's database changes failed. Switched back to 2026.12.0."},
+        {"unchanged",
+         "exit 1 | state=failed step=copy from=2026.12.0 to=2026.12.1 | request=gone | update: finding the newest version|update: running 2026.12.0|update: downloading 2026.12.1|update: checking its signature|fetch: Hood Ride 2026.12.1, signed with the project's key|update: system settings|setup: done|update: installing 2026.12.1|update: copying the database|couldn't copy the database|update: nothing switched — 2026.12.0 still runs"},
+        {"deploy_stopped",
+         "exit 1 | state=failed step=install from=2026.12.0 to=2026.12.1 | request=gone | update: finding the newest version|update: running 2026.12.0|update: downloading 2026.12.1|update: checking its signature|fetch: Hood Ride 2026.12.1, signed with the project's key|update: system settings|setup: done|update: installing 2026.12.1|deploy: the tunnel's settings aren't this version's|update: nothing switched — 2026.12.0 still runs|update: to finish by hand: cd ~/hoodride && git fetch --tags && git checkout v2026.12.1 && sudo bash deploy/setup.sh, then sudo hoodride-update (a command named above is in the update's own copy, removed when it ends: run it from ~/hoodride)"},
+        {"spoofed",
+         "exit 0 | state=done step=health from=2026.12.0 to=2026.12.1 | request=gone | update: finding the newest version|update: running 2026.12.0|update: downloading 2026.12.1|update: checking its signature|fetch: Hood Ride 2026.12.1, signed with the project's key|update: system settings|setup: done|update: installing 2026.12.1|update: copying the database|update: checking it answers|update: 2026.12.1 is live"},
+        {"fetch_download",
+         "exit 1 | state=failed step=download from=2026.12.0 to=2026.12.1 | request=gone | update: finding the newest version|update: running 2026.12.0|update: downloading 2026.12.1|fetch: couldn't download"},
+        {"fetch_verify",
+         "exit 1 | state=failed step=verify from=2026.12.0 to=2026.12.1 | request=gone | update: finding the newest version|update: running 2026.12.0|update: downloading 2026.12.1|update: checking its signature|fetch: isn't signed with the project's key"},
+        {"fetch_verify_setup", "no"},
+        {"setup_failed",
+         "exit 1 | state=failed step=settings from=2026.12.0 to=2026.12.1 | request=gone | update: finding the newest version|update: running 2026.12.0|update: downloading 2026.12.1|update: checking its signature|fetch: Hood Ride 2026.12.1, signed with the project's key|update: system settings|setup: failed|update: the system settings step failed (above) — to finish by hand: cd ~/hoodride && git fetch --tags && git checkout v2026.12.1 && sudo bash deploy/setup.sh, then sudo hoodride-update (a command named above is in the update's own copy, removed when it ends: run it from ~/hoodride)"},
+        {"setup_failed_deploy", "no"},
+        {"github_unreachable",
+         "exit 1 | state=failed step=check from=2026.12.0 to= | request=gone | update: finding the newest version|update: running 2026.12.0|update: couldn't ask GitHub for the newest version: curl: (37) Couldn't open file R/nothing-there.json"},
+        {"github_junk",
+         "exit 1 | state=failed step=check from=2026.12.0 to= | request=gone | update: finding the newest version|update: running 2026.12.0|update: GitHub's answer named no version"},
+        {"github_odd_version",
+         "exit 1 | state=failed step=check from=2026.12.0 to= | request=gone | update: finding the newest version|update: running 2026.12.0|update: GitHub's answer named no version"},
+        {"github_no_v",
+         "exit 1 | state=failed step=check from=2026.12.0 to= | request=gone | update: finding the newest version|update: running 2026.12.0|update: GitHub's answer named no version"},
+        {"github_long_version",
+         "exit 1 | state=failed step=check from=2026.12.0 to= | request=gone | update: finding the newest version|update: running 2026.12.0|update: GitHub's answer named no version"},
+        {"github_too_big",
+         "exit 1 | state=failed step=check from=2026.12.0 to= | request=gone | update: finding the newest version|update: running 2026.12.0|update: couldn't ask GitHub for the newest version: curl: (63) Exceeded the maximum allowed file size (1048576) with 1048576 bytes"},
+        {"github_http",
+         "exit 1 | state=failed step=check from=2026.12.0 to= | request=gone | update: finding the newest version|update: running 2026.12.0|update: couldn't ask GitHub for the newest version: curl: (1) Protocol \"http\" not supported or disabled in libcurl"},
+        {"built_here",
+         "exit 1 | state=built_here step=check from=2026.12.0 to= | request=gone | update: finding the newest version|update: the running version wasn't installed from a release (built on this server, or installed before updates) — update it as you installed it: deploy/deploy.sh (SELF_HOSTING.md)"},
+        {"release_mismatch",
+         "exit 1 | state=built_here step=check from=2026.12.0 to= | request=gone | update: finding the newest version|update: the running version wasn't installed from a release (built on this server, or installed before updates) — update it as you installed it: deploy/deploy.sh (SELF_HOSTING.md)"},
+        {"no_release_file",
+         "exit 1 | state=built_here step=check from=2026.12.0 to= | request=gone | update: finding the newest version|update: the running version wasn't installed from a release (built on this server, or installed before updates) — update it as you installed it: deploy/deploy.sh (SELF_HOSTING.md)"},
+        {"start_data_link",
+         "exit 0 | state=newest step=check from=2026.12.0 to=2026.12.0 | request=gone | update: finding the newest version|update: running 2026.12.0|update: 2026.12.0 is the newest version"},
+        {"start_data_link_as", "2"},
+        {"release_link",
+         "exit 0 | state=newest step=check from=2026.12.0 to=2026.12.0 | request=gone | update: finding the newest version|update: running 2026.12.0|update: 2026.12.0 is the newest version"},
+        {"request_link",
+         "exit 0 | state=newest step=check from=2026.12.0 to=2026.12.0 | request=gone | update: finding the newest version|update: running 2026.12.0|update: 2026.12.0 is the newest version"},
+        {"request_link_target", "keep"},
+        {"no_admin",
+         "exit 1 | state=failed step=check from= to= | request=gone | update: finding the newest version|update: R/app/releases isn't a folder of the admin's (setup.sh makes it theirs; never a link)"},
+        {"no_admin_unknown",
+         "exit 1 | state=failed step=check from= to= | request=gone | update: finding the newest version|update: R/app/releases isn't a folder of the admin's (setup.sh makes it theirs; never a link)"},
+        {"unexpected",
+         "exit 1 | state=failed step=check from= to= | request=gone | update: finding the newest version|rm: cannot remove 'R/state/work/stuck/inner': Permission denied"},
+        {"follow_good",
+         "exit 0 | state=done step=health from=2026.12.0 to=2026.12.1 | request=gone |   finding the newest version|  downloading 2026.12.1|  checking its signature|  system settings|  installing 2026.12.1|  copying the database|  database changes|  starting 2026.12.1|  checking it answers|updated: 2026.12.1 is live"},
+        {"follow_systemctl", "start --no-block hoodride-update.service"},
+        {"follow_newest",
+         "exit 0 | state=newest step=check from=2026.12.0 to=2026.12.0 | request=gone |   finding the newest version|2026.12.0 is the newest version"},
+        {"follow_switched_back",
+         "exit 1 | state=switched_back step=health from=2026.12.0 to=2026.12.1 | request=gone |   finding the newest version|  downloading 2026.12.1|  checking its signature|  system settings|  installing 2026.12.1|  copying the database|  database changes|  starting 2026.12.1|  checking it answers|2026.12.1 didn't answer. Switched back to 2026.12.0. (journalctl -u hoodride-update)"},
+        {"follow_never_started",
+         "exit 1 | | request=left | update: it didn't start — see: systemctl status hoodride-update"},
+        {"follow_never_started_orig",
+         "exit 1 | state=failed step=download from=2026.12.0 to=2026.12.1 orig=20261225-000001 2026.12.0 | request=left | update: it didn't start — see: systemctl status hoodride-update|update: if the app doesn't answer, the database from before: copy 20261225-000001, of version 2026.12.0 (SELF_HOSTING.md: If an update was stopped part way)"},
+        {"usage", "exit 2 | | request=left | usage: sudo hoodride-update"},
+        {"releases_link",
+         "exit 1 | state=failed step=check from= to= | request=gone | update: finding the newest version|update: R/app/releases isn't a folder of the admin's (setup.sh makes it theirs; never a link)"},
+        {"app_link",
+         "exit 1 | state=failed step=check from= to= | request=gone | update: finding the newest version|update: R/app/releases isn't a folder of the admin's (setup.sh makes it theirs; never a link)"},
+        {"start_data_fifo",
+         "exit 1 | state=built_here step=check from= to= | request=gone | update: finding the newest version|update: the running version wasn't installed from a release (built on this server, or installed before updates) — update it as you installed it: deploy/deploy.sh (SELF_HOSTING.md)"},
+        {"start_data_fifo_secs", "1"},
+        {"start_data_junk",
+         "exit 1 | state=built_here step=check from= to= | request=gone | update: finding the newest version|update: the running version wasn't installed from a release (built on this server, or installed before updates) — update it as you installed it: deploy/deploy.sh (SELF_HOSTING.md)"},
+        {"request_dir",
+         "exit 0 | state=newest step=check from=2026.12.0 to=2026.12.0 | request=gone | update: finding the newest version|update: running 2026.12.0|update: 2026.12.0 is the newest version"},
+        {"request_stuck",
+         "exit 0 | state=newest step=check from=2026.12.0 to=2026.12.0 | request=left | update: finding the newest version|rm: cannot remove 'R/req/locked/x': Permission denied|update: the request couldn't be removed — going on|update: running 2026.12.0|update: 2026.12.0 is the newest version"},
+        {"deploy_locked",
+         "exit 1 | state=failed step=settings from=2026.12.0 to=2026.12.1 | request=gone | update: finding the newest version|update: running 2026.12.0|update: downloading 2026.12.1|update: checking its signature|fetch: Hood Ride 2026.12.1, signed with the project's key|update: system settings|update: a deploy is running (deploy/deploy.sh) — nothing changed; update again once it's done"},
+        {"deploy_locked_setup", "no"},
+        {"term_ignored",
+         "exit 0 | state=done step=health from=2026.12.0 to=2026.12.1 | update: 2026.12.1 is live"},
+        {"hup_ignored",
+         "exit 0 | state=done step=health from=2026.12.0 to=2026.12.1 | update: 2026.12.1 is live"},
+        {"int_ignored",
+         "exit 0 | state=done step=health from=2026.12.0 to=2026.12.1 | update: 2026.12.1 is live"},
+        {"stopped_running",
+         "exit 0 | state=interrupted step=copy from=2026.12.0 to=2026.12.1 | request=left | "},
+        {"stopped_running_mode", "644 0"},
+        {"stopped_done",
+         "exit 0 | state=done step=health from=2026.12.0 to=2026.12.1 | request=left | "},
+        {"boot_named",
+         "exit 0 | state=newest step=check from=2026.12.0 to=2026.12.0 | request=gone | update: finding the newest version|update: running 2026.12.0|update: 2026.12.0 is the newest version"},
+        {"boot_line", "boot=aaaa-1111"},
+        {"said_stopped_interrupted_changes_20261225120000",
+         "exit 0 | state=newest step=check from=2026.12.0 to=2026.12.0 orig=20261225-120000 2026.12.0 | request=gone | update: the update before this one was stopped at: database changes (from 2026.12.0 to 2026.12.1); its database copy: 20261225-120000|update: finding the newest version|update: running 2026.12.0|update: 2026.12.0 is the newest version|update: if the app doesn't answer, the database from before: copy 20261225-120000, of version 2026.12.0 (SELF_HOSTING.md: If an update was stopped part way)"},
+        {"said_stopped_interrupted_health_20261225120000",
+         "exit 0 | state=newest step=check from=2026.12.0 to=2026.12.0 orig=20261225-120000 2026.12.0 | request=gone | update: the update before this one was stopped at: checking it answers (from 2026.12.0 to 2026.12.1); its database copy: 20261225-120000|update: finding the newest version|update: running 2026.12.0|update: 2026.12.0 is the newest version|update: if the app doesn't answer, the database from before: copy 20261225-120000, of version 2026.12.0 (SELF_HOSTING.md: If an update was stopped part way)"},
+        {"said_stopped_running_download_",
+         "exit 0 | state=newest step=check from=2026.12.0 to=2026.12.0 | request=gone | update: the update before this one was stopped at: downloading 2026.12.1 (from 2026.12.0 to 2026.12.1)|update: finding the newest version|update: running 2026.12.0|update: 2026.12.0 is the newest version"},
+        {"said_stopped_interrupted_copy_",
+         "exit 0 | state=newest step=check from=2026.12.0 to=2026.12.0 | request=gone | update: the update before this one was stopped at: copying the database (from 2026.12.0 to 2026.12.1)|update: finding the newest version|update: running 2026.12.0|update: 2026.12.0 is the newest version"},
+        {"said_stopped_done_health_20261225120000",
+         "exit 0 | state=newest step=check from=2026.12.0 to=2026.12.0 | request=gone | update: finding the newest version|update: running 2026.12.0|update: 2026.12.0 is the newest version"},
+        {"said_stopped_failed_changes_20261225120000",
+         "exit 0 | state=newest step=check from=2026.12.0 to=2026.12.0 | request=gone | update: finding the newest version|update: running 2026.12.0|update: 2026.12.0 is the newest version"},
+        {"said_stopped_interrupted_bogus_20261225120000",
+         "exit 0 | state=newest step=check from=2026.12.0 to=2026.12.0 | request=gone | update: finding the newest version|update: running 2026.12.0|update: 2026.12.0 is the newest version"},
+        {"said_stopped_interrupted_changes_x",
+         "exit 0 | state=newest step=check from=2026.12.0 to=2026.12.0 | request=gone | update: the update before this one was stopped at: database changes (from 2026.12.0 to 2026.12.1)|update: finding the newest version|update: running 2026.12.0|update: 2026.12.0 is the newest version"},
+        {"said_stopped_interrupted_changes_20261225120000x",
+         "exit 0 | state=newest step=check from=2026.12.0 to=2026.12.0 | request=gone | update: the update before this one was stopped at: database changes (from 2026.12.0 to 2026.12.1)|update: finding the newest version|update: running 2026.12.0|update: 2026.12.0 is the newest version"},
+        {"said_stopped_junk_versions",
+         "exit 0 | state=newest step=check from=2026.12.0 to=2026.12.0 | request=gone | update: the update before this one was stopped at: starting ? (from ? to ?); its database copy: 20261225-120000|update: finding the newest version|update: running 2026.12.0|update: 2026.12.0 is the newest version"},
+        {"copy_kept",
+         "exit 0 | state=done step=health from=2026.12.0 to=2026.12.1 copy=20261225-000001 | request=gone | update: finding the newest version|update: running 2026.12.0|update: downloading 2026.12.1|update: checking its signature|fetch: Hood Ride 2026.12.1, signed with the project's key|update: system settings|setup: done|update: installing 2026.12.1|update: copying the database|database copied: /var/lib/hoodride-copies/20261225-000001 (2 file(s))|update: database changes|update: starting 2026.12.1|update: checking it answers|update: 2026.12.1 is live"},
+        {"copy_kept_line", "copy=20261225-000001"},
+        {"copy_junk",
+         "exit 0 | state=done step=health from=2026.12.0 to=2026.12.1 | request=gone | update: finding the newest version|update: running 2026.12.0|update: downloading 2026.12.1|update: checking its signature|fetch: Hood Ride 2026.12.1, signed with the project's key|update: system settings|setup: done|update: installing 2026.12.1|update: copying the database|database copied: /x/../../etc (2 file(s))|update: database changes|update: starting 2026.12.1|update: checking it answers|update: 2026.12.1 is live"},
+        {"copy_junk_line", "0"},
+        {"copy_more",
+         "exit 0 | state=done step=health from=2026.12.0 to=2026.12.1 | request=gone | update: finding the newest version|update: running 2026.12.0|update: downloading 2026.12.1|update: checking its signature|fetch: Hood Ride 2026.12.1, signed with the project's key|update: system settings|setup: done|update: installing 2026.12.1|update: copying the database|database copied: /var/lib/hoodride-copies/20261225-000001x (2 file(s))|update: database changes|update: starting 2026.12.1|update: checking it answers|update: 2026.12.1 is live"},
+        {"copy_more_line", "0"},
+        {"copy_then_cut",
+         "exit 1 | state=failed step=changes from=2026.12.0 to=2026.12.1 copy=20261225-000002 orig=20261225-000002 2026.12.0 | request=gone | update: finding the newest version|update: running 2026.12.0|update: downloading 2026.12.1|update: checking its signature|fetch: Hood Ride 2026.12.1, signed with the project's key|update: system settings|setup: done|update: installing 2026.12.1|update: copying the database|database copied: /var/lib/hoodride-copies/20261225-000002 (2 file(s))|update: database changes|update: nothing switched — 2026.12.0 still runs|update: if the app doesn't answer, the database from before: copy 20261225-000002, of version 2026.12.0 (SELF_HOSTING.md: If an update was stopped part way)"},
+        {"copy_then_cut_next",
+         "exit 0 | state=newest step=check from=2026.12.0 to=2026.12.0 orig=20261225-000002 2026.12.0 | request=gone | update: the update before this one was stopped at: database changes (from 2026.12.0 to 2026.12.1); its database copy: 20261225-000002|update: finding the newest version|update: running 2026.12.0|update: 2026.12.0 is the newest version|update: if the app doesn't answer, the database from before: copy 20261225-000002, of version 2026.12.0 (SELF_HOSTING.md: If an update was stopped part way)"},
+        {"copy_then_kill_stopped",
+         "exit 0 | state=interrupted step=copy from=2026.12.0 to=2026.12.1 copy=20261225-000003 | request=gone | "},
+        {"copy_then_kill_next",
+         "exit 0 | state=newest step=check from=2026.12.0 to=2026.12.0 orig=20261225-000003 2026.12.0 | request=gone | update: the update before this one was stopped at: copying the database (from 2026.12.0 to 2026.12.1); its database copy: 20261225-000003|update: finding the newest version|update: running 2026.12.0|update: 2026.12.0 is the newest version|update: if the app doesn't answer, the database from before: copy 20261225-000003, of version 2026.12.0 (SELF_HOSTING.md: If an update was stopped part way)"},
+        {"copy_then_power_cut",
+         "exit 0 | state=newest step=check from=2026.12.0 to=2026.12.0 orig=20261225-000004 2026.12.0 | request=gone | update: the update before this one was stopped at: copying the database (from 2026.12.0 to 2026.12.1); its database copy: 20261225-000004|update: finding the newest version|update: running 2026.12.0|update: 2026.12.0 is the newest version|update: if the app doesn't answer, the database from before: copy 20261225-000004, of version 2026.12.0 (SELF_HOSTING.md: If an update was stopped part way)"},
+        {"orig_two_stops",
+         "exit 0 | state=newest step=check from=2026.12.0 to=2026.12.0 orig=20261225-000001 2026.12.0 | request=gone | update: the update before this one was stopped at: downloading 2026.12.1 (from 2026.12.0 to 2026.12.1)|update: finding the newest version|update: running 2026.12.0|update: 2026.12.0 is the newest version|update: if the app doesn't answer, the database from before: copy 20261225-000001, of version 2026.12.0 (SELF_HOSTING.md: If an update was stopped part way)"},
+        {"orig_carried_failed",
+         "exit 1 | state=failed step=download from=2026.12.0 to=2026.12.1 orig=20261225-000001 2026.12.0 | request=gone | update: finding the newest version|update: running 2026.12.0|update: downloading 2026.12.1|fetch: couldn't download|update: if the app doesn't answer, the database from before: copy 20261225-000001, of version 2026.12.0 (SELF_HOSTING.md: If an update was stopped part way)"},
+        {"orig_first_kept",
+         "exit 1 | state=switched_back step=health from=2026.12.0 to=2026.12.1 copy=20261225-000005 orig=20261225-000001 2026.12.0 | request=gone | update: the update before this one was stopped at: database changes (from 2026.12.0 to 2026.12.1); its database copy: 20261225-000001|update: finding the newest version|update: running 2026.12.0|update: downloading 2026.12.1|update: checking its signature|fetch: Hood Ride 2026.12.1, signed with the project's key|update: system settings|setup: done|update: installing 2026.12.1|update: copying the database|database copied: /c/20261225-000005 (2 file(s))|update: database changes|update: starting 2026.12.1|update: checking it answers|update: 2026.12.1 didn't answer. Switched back to 2026.12.0.|update: if the app doesn't answer, the database from before: copy 20261225-000001, of version 2026.12.0 (SELF_HOSTING.md: If an update was stopped part way)"},
+        {"orig_own_put_back",
+         "exit 1 | state=switched_back step=health from=2026.12.0 to=2026.12.1 copy=20261225-000006 | request=gone | update: finding the newest version|update: running 2026.12.0|update: downloading 2026.12.1|update: checking its signature|fetch: Hood Ride 2026.12.1, signed with the project's key|update: system settings|setup: done|update: installing 2026.12.1|update: copying the database|database copied: /c/20261225-000006 (2 file(s))|update: database changes|update: starting 2026.12.1|update: checking it answers|update: 2026.12.1 didn't answer. Switched back to 2026.12.0."},
+        {"orig_own_left",
+         "exit 1 | state=left_stopped step=health from=2026.12.0 to=2026.12.1 copy=20261225-000007 orig=20261225-000007 2026.12.0 | request=gone | update: finding the newest version|update: running 2026.12.0|update: downloading 2026.12.1|update: checking its signature|fetch: Hood Ride 2026.12.1, signed with the project's key|update: system settings|setup: done|update: installing 2026.12.1|update: copying the database|database copied: /c/20261225-000007 (2 file(s))|update: database changes|update: starting 2026.12.1|update: checking it answers|update: 2026.12.1 didn't answer. The app was left stopped.|update: if the app doesn't answer, the database from before: copy 20261225-000007, of version 2026.12.0 (SELF_HOSTING.md: If an update was stopped part way)"},
+        {"orig_live_gone",
+         "exit 0 | state=done step=health from=2026.12.0 to=2026.12.1 copy=20261225-000008 | request=gone | update: the update before this one was stopped at: database changes (from 2026.12.0 to 2026.12.1); its database copy: 20261225-000001|update: finding the newest version|update: running 2026.12.0|update: downloading 2026.12.1|update: checking its signature|fetch: Hood Ride 2026.12.1, signed with the project's key|update: system settings|setup: done|update: installing 2026.12.1|update: copying the database|database copied: /c/20261225-000008 (2 file(s))|update: database changes|update: starting 2026.12.1|update: checking it answers|update: 2026.12.1 is live"},
+        {"orig_live_gone_mark", "gone"},
+        {"orig_junk_2026122500000199",
+         "exit 0 | state=newest step=check from=2026.12.0 to=2026.12.0 | request=gone | update: finding the newest version|update: running 2026.12.0|update: 2026.12.0 is the newest version"},
+        {"orig_junk_x2026120",
+         "exit 0 | state=newest step=check from=2026.12.0 to=2026.12.0 | request=gone | update: finding the newest version|update: running 2026.12.0|update: 2026.12.0 is the newest version"},
+        {"orig_junk_20261225000001x2026120",
+         "exit 0 | state=newest step=check from=2026.12.0 to=2026.12.0 | request=gone | update: finding the newest version|update: running 2026.12.0|update: 2026.12.0 is the newest version"},
+        {"orig_junk_202612250000012026120x",
+         "exit 0 | state=newest step=check from=2026.12.0 to=2026.12.0 | request=gone | update: finding the newest version|update: running 2026.12.0|update: 2026.12.0 is the newest version"},
+        {"orig_blessed",
+         "exit 0 | state=newest step=check from=2026.12.0 to=2026.12.0 | request=gone | update: the update before this one was stopped at: checking it answers (from 2026.12.0 to 2026.12.1); its database copy: 20261225-000001|update: finding the newest version|update: the app answers — nothing from an earlier update to put back|update: running 2026.12.0|update: 2026.12.0 is the newest version"},
+        {"orig_blessed_mark", "gone"},
+        {"orig_blessed_lock", "0"},
+        {"orig_not_answering",
+         "exit 0 | state=newest step=check from=2026.12.0 to=2026.12.0 orig=20261225-000001 2026.12.0 | request=gone | update: finding the newest version|update: running 2026.12.0|update: 2026.12.0 is the newest version|update: if the app doesn't answer, the database from before: copy 20261225-000001, of version 2026.12.0 (SELF_HOSTING.md: If an update was stopped part way)"},
+        {"orig_starting_answers",
+         "exit 0 | state=newest step=check from=2026.12.0 to=2026.12.0 | request=gone | update: finding the newest version|update: the app answers — nothing from an earlier update to put back|update: running 2026.12.0|update: 2026.12.0 is the newest version"},
+        {"orig_starting_answers_tries", "3"},
+        {"orig_starting_never",
+         "exit 0 | state=newest step=check from=2026.12.0 to=2026.12.0 orig=20261225-000001 2026.12.0 | request=gone | update: finding the newest version|update: running 2026.12.0|update: 2026.12.0 is the newest version|update: if the app doesn't answer, the database from before: copy 20261225-000001, of version 2026.12.0 (SELF_HOSTING.md: If an update was stopped part way)"},
+        {"orig_starting_never_tries", "30"},
+        {"orig_stopped_once",
+         "exit 0 | state=newest step=check from=2026.12.0 to=2026.12.0 orig=20261225-000001 2026.12.0 | request=gone | update: finding the newest version|update: running 2026.12.0|update: 2026.12.0 is the newest version|update: if the app doesn't answer, the database from before: copy 20261225-000001, of version 2026.12.0 (SELF_HOSTING.md: If an update was stopped part way)"},
+        {"orig_stopped_once_tries", "1"},
+        {"orig_booting_answers",
+         "exit 0 | state=newest step=check from=2026.12.0 to=2026.12.0 | request=gone | update: finding the newest version|update: the app answers — nothing from an earlier update to put back|update: running 2026.12.0|update: 2026.12.0 is the newest version"},
+        {"orig_booting_answers_tries", "3"},
+        {"orig_booting_answers_spaced", "yes"},
+        {"orig_asked_after_status",
+         "exit 0 | state=newest step=check from=2026.12.0 to=2026.12.0 | request=gone | update: finding the newest version|update: the app answers — nothing from an earlier update to put back|update: running 2026.12.0|update: 2026.12.0 is the newest version"},
+        {"orig_asked_after_status_saw", "running "},
+        {"orig_asked_after_status_written", "(none)"},
+        {"orig_settled_dropped",
+         "exit 0 | state=newest step=check from=2026.12.0 to=2026.12.0 | request=gone | update: finding the newest version|update: running 2026.12.0|update: 2026.12.0 is the newest version"},
+        {"orig_gone_dropped",
+         "exit 0 | state=newest step=check from=2026.12.0 to=2026.12.0 | request=gone | update: finding the newest version|update: running 2026.12.0|update: 2026.12.0 is the newest version"},
+        {"orig_cut_settled",
+         "exit 0 | state=newest step=check from=2026.12.0 to=2026.12.0 | request=gone | update: the update before this one was stopped at: database changes (from 2026.12.0 to 2026.12.1); its database copy: 20261225-000002|update: finding the newest version|update: running 2026.12.0|update: 2026.12.0 is the newest version"},
+        {"follow_never_started_settled",
+         "exit 1 | state=failed step=download from=2026.12.0 to=2026.12.1 orig=20261225-000001 2026.12.0 | request=left | update: it didn't start — see: systemctl status hoodride-update"},
+        {"started_settles",
+         "exit 0 | state=interrupted step=changes from=2026.12.0 to=2026.12.1 copy=20261225-000001 | request=left | update: the app answers — copy 20261225-000001 settled"},
+        {"started_settles_mark", "gone"},
+        {"started_settles_mode", "644 0"},
+        {"started_settles_lock", "0"},
+        {"started_then_down",
+         "exit 0 | state=newest step=check from=2026.12.0 to=2026.12.0 | request=gone | update: the update before this one was stopped at: database changes (from 2026.12.0 to 2026.12.1); its database copy: 20261225-000001|update: finding the newest version|update: running 2026.12.0|update: 2026.12.0 is the newest version"},
+        {"started_cut_copy",
+         "exit 0 | state=interrupted step=changes from=2026.12.0 to=2026.12.1 copy=20261225-000002 | request=left | update: the app answers — copy 20261225-000002 settled"},
+        {"started_cut_copy_mark", "gone"},
+        {"started_not_answering",
+         "exit 0 | state=interrupted step=changes from=2026.12.0 to=2026.12.1 copy=20261225-000001 orig=20261225-000001 2026.12.0 | request=left | update: stopped before the app answered — copy 20261225-000001 kept (SELF_HOSTING.md: If an update was stopped part way)"},
+        {"started_not_answering_mark", "kept"},
+        {"started_nothing",
+         "exit 0 | state=done step=health from=2026.12.0 to=2026.12.1 copy=20261225-000003 | request=left | "},
+        {"started_nothing_asked", "0"},
+        {"started_no_status", "exit 0 | | request=left | "},
+        {"started_waits",
+         "exit 0 | state=interrupted step=changes from=2026.12.0 to=2026.12.1 copy=20261225-000001 | request=left | update: the app answers — copy 20261225-000001 settled"},
+        {"started_waits_waited", "1"},
+        {"started_waits_newer",
+         "exit 0 | state=interrupted step=changes from=2026.12.0 to=2026.12.1 copy=20261225-000002 | request=left | update: the app answers — copy 20261225-000002 settled"},
+        {"started_waits_newer_marks", "000001=kept 000002=gone"},
+        {"started_slow",
+         "exit 0 | state=interrupted step=changes from=2026.12.0 to=2026.12.1 copy=20261225-000001 | request=left | update: the app answers — copy 20261225-000001 settled"},
+        {"started_slow_tries", "32"},
+        {"started_then_stopped",
+         "exit 0 | state=interrupted step=health from=2026.12.0 to=2026.12.1 copy=20261225-000002 | request=left | "},
+        {"started_then_stopped_verify",
+         "update: the app answers — copy 20261225-000002 settled|"},
+        {"started_then_run",
+         "exit 0 | state=newest step=check from=2026.12.0 to=2026.12.0 | request=gone | update: the update before this one was stopped at: database changes (from 2026.12.0 to 2026.12.1); its database copy: 20261225-000001|update: finding the newest version|update: the app answers — nothing from an earlier update to put back|update: running 2026.12.0|update: 2026.12.0 is the newest version"},
+        {"started_then_run_verify", "update: the status changed meanwhile — judged again|"},
+        {"started_during_switched_back",
+         "exit 1 | state=switched_back step=health from=2026.12.0 to=2026.12.1 copy=20261225-000005 orig=20261225-000001 2026.12.0 | request=gone | update: the update before this one was stopped at: database changes (from 2026.12.0 to 2026.12.1); its database copy: 20261225-000001|update: finding the newest version|update: running 2026.12.0|update: downloading 2026.12.1|update: checking its signature|fetch: Hood Ride 2026.12.1, signed with the project's key|update: system settings|setup: done|update: installing 2026.12.1|update: copying the database|database copied: /c/20261225-000005 (2 file(s))|update: database changes|update: starting 2026.12.1|update: checking it answers|update: 2026.12.1 didn't answer. Switched back to 2026.12.0.|update: if the app doesn't answer, the database from before: copy 20261225-000001, of version 2026.12.0 (SELF_HOSTING.md: If an update was stopped part way)"},
+        {"started_during_switched_back_verify",
+         "update: the status changed meanwhile — judged again|update: the app answers — copy 20261225-000001 settled|"},
+        {"started_during_switched_back_after", "orig= mark=gone"},
+        {"started_run_while_asked",
+         "exit 0 | state=interrupted step=changes from=2026.12.0 to=2026.12.1 copy=20261225-000002 | request=left | update: the status changed meanwhile — judged again|update: the app answers — copy 20261225-000002 settled"},
+        {"started_run_while_asked_marks", "000001=kept 000002=gone"},
+        {"started_settled_by_hand",
+         "exit 0 | state=interrupted step=changes from=2026.12.0 to=2026.12.1 copy=20261225-000001 orig=20261225-000001 2026.12.0 | request=left | update: copy 20261225-000001 was put back or settled meanwhile — judged again"},
+        {"started_settled_by_hand_own",
+         "exit 0 | state=interrupted step=health from=2026.12.0 to=2026.12.1 copy=20261225-000002 | request=left | update: copy 20261225-000001 was put back or settled meanwhile — judged again|update: the app answers — copy 20261225-000002 settled"},
+        {"started_settled_by_hand_own_marks", "000001=gone 000002=gone"},
+        {"started_orig_and_own",
+         "exit 0 | state=interrupted step=health from=2026.12.0 to=2026.12.1 copy=20261225-000002 | request=left | update: the app answers — copy 20261225-000001 settled|update: the app answers — copy 20261225-000002 settled"},
+        {"started_orig_and_own_marks", "000001=gone 000002=gone"},
+        {"started_slow_past_300",
+         "exit 0 | state=interrupted step=changes from=2026.12.0 to=2026.12.1 copy=20261225-000001 | request=left | update: the app answers — copy 20261225-000001 settled"},
+        {"started_slow_past_300_mark", "gone asks=302 every1s=299 every10s=2"},
+        {"started_stopped_while_asked",
+         "exit 0 | state=interrupted step=changes from=2026.12.0 to=2026.12.1 copy=20261225-000001 orig=20261225-000001 2026.12.0 | request=left | update: stopped before the app answered — copy 20261225-000001 kept (SELF_HOSTING.md: If an update was stopped part way)"},
+        {"started_stopped_while_asked_mark", "kept asks=3"},
+        {"started_stopped_after_settle",
+         "exit 0 | state=interrupted step=changes from=2026.12.0 to=2026.12.1 copy=20261225-000001 | request=left | update: the app answers — copy 20261225-000001 settled"},
+        {"started_stopped_after_settle_mark", "gone flocks=5"},
+        {"started_stopped_after_one",
+         "exit 0 | state=interrupted step=health from=2026.12.0 to=2026.12.1 copy=20261225-000002 | request=left | update: the app answers — copy 20261225-000001 settled|update: stopped before the app answered — copy 20261225-000002 kept (SELF_HOSTING.md: If an update was stopped part way)"},
+        {"started_stopped_after_one_marks", "000001=gone 000002=kept"},
+        {"started_marks_interrupted",
+         "exit 0 | state=interrupted step=download from=2026.12.0 to=2026.12.1 | request=left | "},
+        {"started_marks_interrupted_work", "gone"},
+        {"orig_stale_dropped",
+         "exit 1 | state=down step=health from=2026.12.0 to=2026.12.1 copy=20261225-000009 | request=gone | update: finding the newest version|update: the app answers — nothing from an earlier update to put back|update: running 2026.12.0|update: downloading 2026.12.1|update: checking its signature|fetch: Hood Ride 2026.12.1, signed with the project's key|update: system settings|setup: done|update: installing 2026.12.1|update: copying the database|database copied: /c/20261225-000009 (2 file(s))|update: database changes|update: starting 2026.12.1|update: checking it answers|update: 2026.12.1 didn't answer. Switched back to 2026.12.0, which didn't answer."},
+        {"orig_stale_own",
+         "exit 1 | state=left_stopped step=health from=2026.12.0 to=2026.12.1 copy=20261225-000010 orig=20261225-000010 2026.12.0 | request=gone | update: finding the newest version|update: the app answers — nothing from an earlier update to put back|update: running 2026.12.0|update: downloading 2026.12.1|update: checking its signature|fetch: Hood Ride 2026.12.1, signed with the project's key|update: system settings|setup: done|update: installing 2026.12.1|update: copying the database|database copied: /c/20261225-000010 (2 file(s))|update: database changes|update: starting 2026.12.1|update: checking it answers|update: 2026.12.1 didn't answer. The app was left stopped.|update: if the app doesn't answer, the database from before: copy 20261225-000010, of version 2026.12.0 (SELF_HOSTING.md: If an update was stopped part way)"},
+        {"orig_cut_interrupted_copy",
+         "exit 0 | state=newest step=check from=2026.12.0 to=2026.12.0 orig=20261225-000002 2026.12.0 | request=gone | update: the update before this one was stopped at: copying the database (from 2026.12.0 to 2026.12.1); its database copy: 20261225-000002|update: finding the newest version|update: running 2026.12.0|update: 2026.12.0 is the newest version|update: if the app doesn't answer, the database from before: copy 20261225-000002, of version 2026.12.0 (SELF_HOSTING.md: If an update was stopped part way)"},
+        {"orig_cut_interrupted_changes",
+         "exit 0 | state=newest step=check from=2026.12.0 to=2026.12.0 orig=20261225-000002 2026.12.0 | request=gone | update: the update before this one was stopped at: database changes (from 2026.12.0 to 2026.12.1); its database copy: 20261225-000002|update: finding the newest version|update: running 2026.12.0|update: 2026.12.0 is the newest version|update: if the app doesn't answer, the database from before: copy 20261225-000002, of version 2026.12.0 (SELF_HOSTING.md: If an update was stopped part way)"},
+        {"orig_cut_interrupted_start",
+         "exit 0 | state=newest step=check from=2026.12.0 to=2026.12.0 orig=20261225-000002 2026.12.0 | request=gone | update: the update before this one was stopped at: starting 2026.12.1 (from 2026.12.0 to 2026.12.1); its database copy: 20261225-000002|update: finding the newest version|update: running 2026.12.0|update: 2026.12.0 is the newest version|update: if the app doesn't answer, the database from before: copy 20261225-000002, of version 2026.12.0 (SELF_HOSTING.md: If an update was stopped part way)"},
+        {"orig_cut_interrupted_health",
+         "exit 0 | state=newest step=check from=2026.12.0 to=2026.12.0 orig=20261225-000002 2026.12.0 | request=gone | update: the update before this one was stopped at: checking it answers (from 2026.12.0 to 2026.12.1); its database copy: 20261225-000002|update: finding the newest version|update: running 2026.12.0|update: 2026.12.0 is the newest version|update: if the app doesn't answer, the database from before: copy 20261225-000002, of version 2026.12.0 (SELF_HOSTING.md: If an update was stopped part way)"},
+        {"orig_cut_running_copy",
+         "exit 0 | state=newest step=check from=2026.12.0 to=2026.12.0 orig=20261225-000002 2026.12.0 | request=gone | update: the update before this one was stopped at: copying the database (from 2026.12.0 to 2026.12.1); its database copy: 20261225-000002|update: finding the newest version|update: running 2026.12.0|update: 2026.12.0 is the newest version|update: if the app doesn't answer, the database from before: copy 20261225-000002, of version 2026.12.0 (SELF_HOSTING.md: If an update was stopped part way)"},
+        {"orig_cut_running_changes",
+         "exit 0 | state=newest step=check from=2026.12.0 to=2026.12.0 orig=20261225-000002 2026.12.0 | request=gone | update: the update before this one was stopped at: database changes (from 2026.12.0 to 2026.12.1); its database copy: 20261225-000002|update: finding the newest version|update: running 2026.12.0|update: 2026.12.0 is the newest version|update: if the app doesn't answer, the database from before: copy 20261225-000002, of version 2026.12.0 (SELF_HOSTING.md: If an update was stopped part way)"},
+        {"orig_cut_running_start",
+         "exit 0 | state=newest step=check from=2026.12.0 to=2026.12.0 orig=20261225-000002 2026.12.0 | request=gone | update: the update before this one was stopped at: starting 2026.12.1 (from 2026.12.0 to 2026.12.1); its database copy: 20261225-000002|update: finding the newest version|update: running 2026.12.0|update: 2026.12.0 is the newest version|update: if the app doesn't answer, the database from before: copy 20261225-000002, of version 2026.12.0 (SELF_HOSTING.md: If an update was stopped part way)"},
+        {"orig_cut_running_health",
+         "exit 0 | state=newest step=check from=2026.12.0 to=2026.12.0 orig=20261225-000002 2026.12.0 | request=gone | update: the update before this one was stopped at: checking it answers (from 2026.12.0 to 2026.12.1); its database copy: 20261225-000002|update: finding the newest version|update: running 2026.12.0|update: 2026.12.0 is the newest version|update: if the app doesn't answer, the database from before: copy 20261225-000002, of version 2026.12.0 (SELF_HOSTING.md: If an update was stopped part way)"},
+        {"orig_cut_earlier_kept",
+         "exit 0 | state=newest step=check from=2026.12.0 to=2026.12.0 orig=20261225-000001 2026.12.0 | request=gone | update: the update before this one was stopped at: database changes (from 2026.12.0 to 2026.12.1); its database copy: 20261225-000002|update: finding the newest version|update: running 2026.12.0|update: 2026.12.0 is the newest version|update: if the app doesn't answer, the database from before: copy 20261225-000001, of version 2026.12.0 (SELF_HOSTING.md: If an update was stopped part way)"},
+        {"orig_own_not_stopped",
+         "exit 1 | state=not_stopped step=health from=2026.12.0 to=2026.12.1 copy=20261225-000011 orig=20261225-000011 2026.12.0 | request=gone | update: finding the newest version|update: running 2026.12.0|update: downloading 2026.12.1|update: checking its signature|fetch: Hood Ride 2026.12.1, signed with the project's key|update: system settings|setup: done|update: installing 2026.12.1|update: copying the database|database copied: /c/20261225-000011 (2 file(s))|update: database changes|update: starting 2026.12.1|update: checking it answers|update: 2026.12.1 didn't answer. The app couldn't be stopped, so nothing was switched back.|update: if the app doesn't answer, the database from before: copy 20261225-000011, of version 2026.12.0 (SELF_HOSTING.md: If an update was stopped part way)"},
+        {"orig_changes_running",
+         "exit 1 | state=failed step=install from=2026.12.0 to=2026.12.1 orig=20261225-000001 2026.12.0 | request=gone | update: the update before this one was stopped at: database changes (from 2026.12.0 to 2026.12.1); its database copy: 20261225-000001|update: finding the newest version|update: running 2026.12.0|update: downloading 2026.12.1|update: checking its signature|fetch: Hood Ride 2026.12.1, signed with the project's key|update: system settings|setup: done|update: installing 2026.12.1|update: nothing switched — database changes left running from an earlier update couldn't be stopped: journalctl -u hoodride-migrate|update: if the app doesn't answer, the database from before: copy 20261225-000001, of version 2026.12.0 (SELF_HOSTING.md: If an update was stopped part way)"},
+        {"orig_junk_lead_x202612250000012026120",
+         "exit 0 | state=newest step=check from=2026.12.0 to=2026.12.0 | request=gone | update: finding the newest version|update: running 2026.12.0|update: 2026.12.0 is the newest version"},
+        {"orig_junk_lead_202612250000012026120",
+         "exit 0 | state=newest step=check from=2026.12.0 to=2026.12.0 | request=gone | update: finding the newest version|update: running 2026.12.0|update: 2026.12.0 is the newest version"},
+        {"follow_orig_junk",
+         "exit 0 | state=newest step=check from=2026.12.0 to=2026.12.0 | request=gone |   finding the newest version|2026.12.0 is the newest version"},
+        {"follow_orig",
+         "exit 0 | state=newest step=check from=2026.12.0 to=2026.12.0 orig=20261225-000001 2026.12.0 | request=gone | update: the update before this one was stopped at: database changes (from 2026.12.0 to 2026.12.1); its database copy: 20261225-000001|  finding the newest version|2026.12.0 is the newest version|update: if the app doesn't answer, the database from before: copy 20261225-000001, of version 2026.12.0 (SELF_HOSTING.md: If an update was stopped part way)"},
+        {"follow_already_running",
+         "exit 0 | state=done step=health from=2026.12.0 to=2026.12.1 | request=left | update: one is already running — following it|  finding the newest version|  downloading 2026.12.1|  checking its signature|  system settings|  installing 2026.12.1|  copying the database|  database changes|  starting 2026.12.1|  checking it answers|updated: 2026.12.1 is live"},
+        {"follow_already_running_started", "0"},
+        {"follow_earlier_boot",
+         "exit 0 | state=newest step=check from=2026.12.0 to=2026.12.0 | request=gone | update: the update before this one was stopped at: copying the database (from 2026.12.0 to 2026.12.1)|  finding the newest version|2026.12.0 is the newest version"},
+        {"follow_other_run",
+         "exit 1 | state=newest step=check from=2026.12.1 to=2026.12.1 orig=20261225-000001 2026.12.0 | request=left | update: one is already running — following it|  finding the newest version|  downloading 2026.12.1|  checking its signature|  system settings|  installing 2026.12.1|  copying the database|update: the update followed ended and another began — see: journalctl -u hoodride-update|update: if the app doesn't answer, the database from before: copy 20261225-000001, of version 2026.12.0 (SELF_HOSTING.md: If an update was stopped part way)"},
+        {"follow_other_settled",
+         "exit 1 | state=newest step=check from=2026.12.1 to=2026.12.1 orig=20261225-000001 2026.12.0 | request=left | update: one is already running — following it|  finding the newest version|  downloading 2026.12.1|  checking its signature|  system settings|  installing 2026.12.1|  copying the database|update: the update followed ended and another began — see: journalctl -u hoodride-update"},
+        {"follow_end_kept",
+         "exit 1 | state=failed step=download from=2026.12.0 to=2026.12.1 orig=20261225-000001 2026.12.0 | request=left | update: one is already running — following it|  finding the newest version|  downloading 2026.12.1|  checking its signature|  system settings|  installing 2026.12.1|  copying the database|not updated (journalctl -u hoodride-update)|update: if the app doesn't answer, the database from before: copy 20261225-000001, of version 2026.12.0 (SELF_HOSTING.md: If an update was stopped part way)"},
+        {"follow_end_settled",
+         "exit 1 | state=failed step=download from=2026.12.0 to=2026.12.1 orig=20261225-000001 2026.12.0 | request=left | update: one is already running — following it|  finding the newest version|  downloading 2026.12.1|  checking its signature|  system settings|  installing 2026.12.1|  copying the database|not updated (journalctl -u hoodride-update)"},
+        {"follow_read_race",
+         "exit 1 | state=newest step=check from=2026.12.7 to=2026.12.7 | request=left | update: one is already running — following it|  finding the newest version|  downloading 2026.12.1|  checking its signature|  system settings|  installing 2026.12.1|  copying the database|update: the update followed ended and another began — see: journalctl -u hoodride-update"},
+        {"follow_start_race",
+         "exit 0 | state=done step=health from=2026.12.0 to=2026.12.1 | request=left |   finding the newest version|  downloading 2026.12.1|  checking its signature|  system settings|  installing 2026.12.1|  copying the database|  database changes|  starting 2026.12.1|  checking it answers|updated: 2026.12.1 is live"},
+        {"follow_end_race",
+         "exit 1 | state=switched_back step=health from=2026.12.7 to=2026.12.8 | request=left | update: one is already running — following it|  finding the newest version|  downloading 2026.12.1|  checking its signature|  system settings|  installing 2026.12.1|  copying the database|  database changes|  starting 2026.12.1|  checking it answers|2026.12.1 didn't answer. Switched back to 2026.12.0. (journalctl -u hoodride-update)"},
+        {"follow_end_down",
+         "exit 1 | state=down step=health from=2026.12.0 to=2026.12.1 | request=left | update: one is already running — following it|  finding the newest version|  downloading 2026.12.1|  checking its signature|  system settings|  installing 2026.12.1|  copying the database|  database changes|  starting 2026.12.1|  checking it answers|2026.12.1 didn't answer. Switched back to 2026.12.0, which didn't answer. (journalctl -u hoodride-update)"},
+        {"follow_end_built_here",
+         "exit 1 | state=built_here step=health from=2026.12.0 to=2026.12.1 | request=left | update: one is already running — following it|  finding the newest version|  downloading 2026.12.1|  checking its signature|  system settings|  installing 2026.12.1|  copying the database|  database changes|  starting 2026.12.1|  checking it answers|not updated: the running version wasn't installed from a release — use deploy/deploy.sh"},
+        {"follow_end_interrupted",
+         "exit 1 | state=interrupted step=health from=2026.12.0 to=2026.12.1 | request=left | update: one is already running — following it|  finding the newest version|  downloading 2026.12.1|  checking its signature|  system settings|  installing 2026.12.1|  copying the database|  database changes|  starting 2026.12.1|  checking it answers|the update was stopped part way — see: journalctl -u hoodride-update and journalctl -u hoodride"},
+        {"follow_end_failed",
+         "exit 1 | state=failed step=health from=2026.12.0 to=2026.12.1 | request=left | update: one is already running — following it|  finding the newest version|  downloading 2026.12.1|  checking its signature|  system settings|  installing 2026.12.1|  copying the database|  database changes|  starting 2026.12.1|  checking it answers|not updated (journalctl -u hoodride-update)"},
+        {"deploy_from_missing", "exit 2 | usage: deploy/deploy.sh [VERSION] [--downgrade]"},
+        {"deploy_from_two", "exit 2 | usage: deploy/deploy.sh [VERSION] [--downgrade]"},
+        {"deploy_refuses_activating",
+         "exit 1 | deploy: an update is running (the admin panel's Update, or sudo hoodride-update) — run this again once it's done: journalctl -fu hoodride-update"},
+        {"deploy_refuses_deactivating",
+         "exit 1 | deploy: an update is running (the admin panel's Update, or sudo hoodride-update) — run this again once it's done: journalctl -fu hoodride-update"},
+        {"deploy_refuses_active",
+         "exit 1 | deploy: an update is running (the admin panel's Update, or sudo hoodride-update) — run this again once it's done: journalctl -fu hoodride-update"},
+        {"deploy_refuses_reloading",
+         "exit 1 | deploy: an update is running (the admin panel's Update, or sudo hoodride-update) — run this again once it's done: journalctl -fu hoodride-update"},
+        {"deploy_refuses_inactive", "exit 0 | went on"},
+        {"deploy_refuses_failed", "exit 0 | went on"},
+        {"deploy_refuses_none",
+         "exit 1 | deploy: couldn't tell whether an update is running (systemctl didn't answer) — try again in a moment"},
+        {"deploy_refuses_own", "exit 0 | went on"},
+        {"deploy_units_current", "exit 0 | went on"},
+        {"deploy_units_verify_missing",
+         "exit 1 | deploy: the updater's settings (hoodride-verify.service) aren't this version's — run first:|  sudo bash D/setup.sh"},
+        {"deploy_units_service_old",
+         "exit 1 | deploy: the updater's settings (hoodride-update.service) aren't this version's — run first:|  sudo bash D/setup.sh"},
+        {"deploy_units_path_missing",
+         "exit 1 | deploy: the updater's settings (hoodride-update.path) aren't this version's — run first:|  sudo bash D/setup.sh"},
+        {"deploy_units_path_not_enabled",
+         "exit 1 | deploy: the admin panel's Update button isn't heard (hoodride-update.path) — run first:|  sudo bash D/setup.sh"},
+        {"deploy_units_path_not_watching",
+         "exit 1 | deploy: the admin panel's Update button isn't heard (hoodride-update.path) — run first:|  sudo bash D/setup.sh"},
+        {"deploy_units_first", "yes"},
+        {"deploy_lock_fifo",
+         "exit 1 | state=failed step=settings from=2026.12.0 to=2026.12.1 | request=gone | update: finding the newest version|update: running 2026.12.0|update: downloading 2026.12.1|update: checking its signature|fetch: Hood Ride 2026.12.1, signed with the project's key|update: system settings|update: a deploy is running (deploy/deploy.sh) — nothing changed; update again once it's done"},
+        {"deploy_lock_fifo_secs", "1"},
+        {"self_replaced",
+         "exit 0 | state=done step=health from=2026.12.0 to=2026.12.1 | 0 | echo REPLACED-AND-RUN"},
+        {"second_run",
+         "exit 1 | state=running step=settings from=2026.12.0 to=2026.12.1 | request=left | update: an update is already running"},
+        {"second_run_work", "theirs"},
+        {"stopped_while_held",
+         "exit 0 | state=running step=settings from=2026.12.0 to=2026.12.1 | request=left | "},
+        {"stopped_while_held_work", "theirs"},
+        {"stopped_lock_free",
+         "exit 0 | state=interrupted step=settings from=2026.12.0 to=2026.12.1 | request=left | "},
+        {"stopped_lock_free_work", "gone"},
+        {"stopped_lock_free_mode", "644 0"},
+        {"stopped_held_moment",
+         "exit 0 | state=interrupted step=settings from=2026.12.0 to=2026.12.1 | request=left | "},
+        {"lock_mode",
+         "exit 0 | state=newest step=check from=2026.12.0 to=2026.12.0 | request=gone | update: finding the newest version|update: running 2026.12.0|update: 2026.12.0 is the newest version"},
+        {"lock_mode_after", "600"},
+        {"state_loose",
+         "exit 0 | state=newest step=check from=2026.12.0 to=2026.12.0 | request=gone | update: finding the newest version|update: running 2026.12.0|update: 2026.12.0 is the newest version"},
+        {"state_loose_after", "755"},
+        {"no_current",
+         "exit 1 | state=built_here step=check from= to= | request=gone | update: finding the newest version|update: the running version wasn't installed from a release (built on this server, or installed before updates) — update it as you installed it: deploy/deploy.sh (SELF_HOSTING.md)"},
+        {"stopped_no_status", "exit 0 | | request=left | "},
+        {"stopped_no_status_file", "none"},
+        {"work_after_verify",
+         "exit 1 | state=failed step=verify from=2026.12.0 to=2026.12.1 | request=gone | update: finding the newest version|update: running 2026.12.0|update: downloading 2026.12.1|update: checking its signature|fetch: isn't signed with the project's key"},
+        {"work_after_verify_left", "no"},
+        {"work_after_settings",
+         "exit 1 | state=failed step=settings from=2026.12.0 to=2026.12.1 | request=gone | update: finding the newest version|update: running 2026.12.0|update: downloading 2026.12.1|update: checking its signature|fetch: Hood Ride 2026.12.1, signed with the project's key|update: system settings|setup: failed|update: the system settings step failed (above) — to finish by hand: cd ~/hoodride && git fetch --tags && git checkout v2026.12.1 && sudo bash deploy/setup.sh, then sudo hoodride-update (a command named above is in the update's own copy, removed when it ends: run it from ~/hoodride)"},
+        {"work_after_settings_left", "no"},
+        {"work_after_switch",
+         "exit 1 | state=switched_back step=health from=2026.12.0 to=2026.12.1 | request=gone | update: finding the newest version|update: running 2026.12.0|update: downloading 2026.12.1|update: checking its signature|fetch: Hood Ride 2026.12.1, signed with the project's key|update: system settings|setup: done|update: installing 2026.12.1|update: copying the database|update: checking it answers|update: 2026.12.1 didn't answer. Switched back to 2026.12.0."},
+        {"work_after_switch_left", "no"},
+        {"not_stopped",
+         "exit 1 | state=not_stopped step=health from=2026.12.0 to=2026.12.1 | request=gone | update: finding the newest version|update: running 2026.12.0|update: downloading 2026.12.1|update: checking its signature|fetch: Hood Ride 2026.12.1, signed with the project's key|update: system settings|setup: done|update: installing 2026.12.1|update: copying the database|update: database changes|update: starting 2026.12.1|update: checking it answers|update: 2026.12.1 didn't answer. The app couldn't be stopped, so nothing was switched back."},
+        {"left_stopped",
+         "exit 1 | state=left_stopped step=health from=2026.12.0 to=2026.12.1 | request=gone | update: finding the newest version|update: running 2026.12.0|update: downloading 2026.12.1|update: checking its signature|fetch: Hood Ride 2026.12.1, signed with the project's key|update: system settings|setup: done|update: installing 2026.12.1|update: copying the database|update: database changes|update: starting 2026.12.1|update: checking it answers|update: 2026.12.1 didn't answer. The app was left stopped."},
+        {"changes_running",
+         "exit 1 | state=failed step=install from=2026.12.0 to=2026.12.1 | request=gone | update: finding the newest version|update: running 2026.12.0|update: downloading 2026.12.1|update: checking its signature|fetch: Hood Ride 2026.12.1, signed with the project's key|update: system settings|setup: done|update: installing 2026.12.1|update: nothing switched — database changes left running from an earlier update couldn't be stopped: journalctl -u hoodride-migrate"},
+        {"changes_switched_back",
+         "exit 1 | state=switched_back step=changes from=2026.12.0 to=2026.12.1 | request=gone | update: finding the newest version|update: running 2026.12.0|update: downloading 2026.12.1|update: checking its signature|fetch: Hood Ride 2026.12.1, signed with the project's key|update: system settings|setup: done|update: installing 2026.12.1|update: copying the database|update: database changes|update: 2026.12.1's database changes failed. Switched back to 2026.12.0."},
+        {"follow_end_not_stopped",
+         "exit 1 | state=not_stopped step=health from=2026.12.0 to=2026.12.1 | request=left | update: one is already running — following it|  finding the newest version|  downloading 2026.12.1|  checking its signature|  system settings|  installing 2026.12.1|  copying the database|  database changes|  starting 2026.12.1|  checking it answers|2026.12.1 didn't answer. The app couldn't be stopped, so nothing was switched back. (journalctl -u hoodride-update)"},
+        {"follow_end_left_stopped",
+         "exit 1 | state=left_stopped step=health from=2026.12.0 to=2026.12.1 | request=left | update: one is already running — following it|  finding the newest version|  downloading 2026.12.1|  checking its signature|  system settings|  installing 2026.12.1|  copying the database|  database changes|  starting 2026.12.1|  checking it answers|2026.12.1 didn't answer. The app was left stopped. (journalctl -u hoodride-update)"},
+        {"ending_changes_switched_back",
+         "exit 1 | state=switched_back step=changes from=2026.12.0 to=2026.12.1 | request=gone | update: finding the newest version|update: running 2026.12.0|update: downloading 2026.12.1|update: checking its signature|fetch: Hood Ride 2026.12.1, signed with the project's key|update: system settings|setup: done|update: installing 2026.12.1|update: copying the database|update: database changes|update: 2026.12.1's database changes failed. Switched back to 2026.12.0."},
+        {"ending_changes_down",
+         "exit 1 | state=down step=changes from=2026.12.0 to=2026.12.1 | request=gone | update: finding the newest version|update: running 2026.12.0|update: downloading 2026.12.1|update: checking its signature|fetch: Hood Ride 2026.12.1, signed with the project's key|update: system settings|setup: done|update: installing 2026.12.1|update: copying the database|update: database changes|update: 2026.12.1's database changes failed. Switched back to 2026.12.0, which didn't answer."},
+        {"ending_changes_not_stopped",
+         "exit 1 | state=not_stopped step=changes from=2026.12.0 to=2026.12.1 | request=gone | update: finding the newest version|update: running 2026.12.0|update: downloading 2026.12.1|update: checking its signature|fetch: Hood Ride 2026.12.1, signed with the project's key|update: system settings|setup: done|update: installing 2026.12.1|update: copying the database|update: database changes|update: 2026.12.1's database changes failed. The app couldn't be stopped, so nothing was switched back."},
+        {"ending_changes_left_stopped",
+         "exit 1 | state=left_stopped step=changes from=2026.12.0 to=2026.12.1 | request=gone | update: finding the newest version|update: running 2026.12.0|update: downloading 2026.12.1|update: checking its signature|fetch: Hood Ride 2026.12.1, signed with the project's key|update: system settings|setup: done|update: installing 2026.12.1|update: copying the database|update: database changes|update: 2026.12.1's database changes failed. The app was left stopped."},
+        {"ending_start_switched_back",
+         "exit 1 | state=switched_back step=start from=2026.12.0 to=2026.12.1 | request=gone | update: finding the newest version|update: running 2026.12.0|update: downloading 2026.12.1|update: checking its signature|fetch: Hood Ride 2026.12.1, signed with the project's key|update: system settings|setup: done|update: installing 2026.12.1|update: copying the database|update: database changes|update: starting 2026.12.1|update: 2026.12.1 didn't start. Switched back to 2026.12.0."},
+        {"ending_start_down",
+         "exit 1 | state=down step=start from=2026.12.0 to=2026.12.1 | request=gone | update: finding the newest version|update: running 2026.12.0|update: downloading 2026.12.1|update: checking its signature|fetch: Hood Ride 2026.12.1, signed with the project's key|update: system settings|setup: done|update: installing 2026.12.1|update: copying the database|update: database changes|update: starting 2026.12.1|update: 2026.12.1 didn't start. Switched back to 2026.12.0, which didn't answer."},
+        {"ending_start_not_stopped",
+         "exit 1 | state=not_stopped step=start from=2026.12.0 to=2026.12.1 | request=gone | update: finding the newest version|update: running 2026.12.0|update: downloading 2026.12.1|update: checking its signature|fetch: Hood Ride 2026.12.1, signed with the project's key|update: system settings|setup: done|update: installing 2026.12.1|update: copying the database|update: database changes|update: starting 2026.12.1|update: 2026.12.1 didn't start. The app couldn't be stopped, so nothing was switched back."},
+        {"ending_start_left_stopped",
+         "exit 1 | state=left_stopped step=start from=2026.12.0 to=2026.12.1 | request=gone | update: finding the newest version|update: running 2026.12.0|update: downloading 2026.12.1|update: checking its signature|fetch: Hood Ride 2026.12.1, signed with the project's key|update: system settings|setup: done|update: installing 2026.12.1|update: copying the database|update: database changes|update: starting 2026.12.1|update: 2026.12.1 didn't start. The app was left stopped."},
+        {"first_deploy",
+         "exit 1 | no release before to switch back to — the app is left STOPPED|::result left_stopped| | current=R/fd/app/releases/20261225-000001"},
+        {"in_place_linked",
+         "exit 1 | couldn't stop the app — the database NOT put back (the new release is in place)"},
+        {"deploy_lock_busy_activating",
+         "exit 1 | deploy: an update is running (the admin panel's Update, or sudo hoodride-update) — run this again once it's done: journalctl -fu hoodride-update"},
+        {"deploy_lock_busy_inactive",
+         "exit 1 | deploy: another deploy is running — wait for it to finish"},
+        {"deploy_lock_busy_none",
+         "exit 1 | deploy: another deploy is running — wait for it to finish"},
+        {"deploy_lock_busy_from",
+         "exit 1 | deploy: a deploy by hand is running — nothing switched; update again once it's done"},
+        {"runuser_real",
+         "exit 0 | state=done step=health from=2026.12.0 to=2026.12.1 | request=gone | update: finding the newest version|update: running 2026.12.0|update: downloading 2026.12.1|update: checking its signature|fetch: Hood Ride 2026.12.1, signed with the project's key|update: system settings|setup: done|update: installing 2026.12.1|update: copying the database|copying...|update: database changes|update: starting 2026.12.1|update: checking it answers|live: X|update: 2026.12.1 is live"},
+        {"runuser_lines",
+         "runuser -u ADMIN -- timeout 5 head -c 64 -- R/app/current/releases/start_erl.data|runuser -u ADMIN -- timeout 5 head -c 32 -- R/app/current/RELEASE|runuser -u ADMIN -- timeout 5 flock -n R/app/.deploy.lock true|runuser -u ADMIN -- env HOODRIDE_STEPS=1 bash R/state/work/release/deploy/deploy.sh --from 2026.12.1 R/state/work/release|"}
+      }
+
+      for {name, want} <- expected do
+        assert cases[name] == want, "#{name}:\n got: #{cases[name]}\nwant: #{want}"
+      end
+
+      assert map_size(cases) == map_size(expected), out
     end
 
     test "version_check.sh: only that version's scripts, and never older unless asked" do
@@ -1224,6 +1914,46 @@ defmodule Hoodride.ReleasePipelineTest do
       # stopped half way leaves only FOLDER.part (told about, never counted)
       assert cases["build_beam"] == "exit 0 | env loaded|built R/N.part | N=yes part=no"
       assert cases["build_fails"] == "exit 1 | env loaded|built R/N.part | N=no part=yes"
+      # (wizard part 2) the updater's form: root's checked folder copied,
+      # renamed whole, readable by all and written only by this account;
+      # root's own copy unchanged
+      assert cases["build_from"] ==
+               "exit 0 |  | N=yes part=no | 755 644 755 | root's: 700 666 "
+
+      assert cases["build_from_gone"] == "exit 1 | N=no"
+
+      # (round P1 — CERT POS01-C, CVE-2017-16933) /opt/hoodride's lines, run:
+      # made when missing (releases AS the admin), again harmless; a link in
+      # place of either folder refused — the folder it points to untouched
+      assert cases["opt_fresh"] == "exit 0 | == R/opt/hoodride: releases, built by ADMIN"
+
+      assert cases["opt_fresh_made"] ==
+               "yes runuser -u ADMIN -- mkdir -p R/opt/hoodride/releases|"
+
+      assert cases["opt_again"] == "exit 0 | == R/opt/hoodride: releases, built by ADMIN"
+
+      assert cases["opt_releases_link"] ==
+               "exit 1 | == R/opt/hoodride: releases, built by ADMIN|R/opt/hoodride/releases is a link — refused (it must be a folder of its own)"
+
+      assert cases["opt_releases_link_victim"] == "700"
+
+      assert cases["opt_app_link"] ==
+               "exit 1 | == R/opt/hoodride: releases, built by ADMIN|R/opt/hoodride is a link — refused (it must be a folder of its own)"
+
+      assert cases["opt_app_link_victim"] == "700 0"
+
+      # (round P2) the apt lines run: always waiting for apt's lock; the
+      # package lists tried 3 times, 30 s apart, then said — stopped there
+      lock = "apt-get -o DPkg::Lock::Timeout=600"
+
+      assert cases["apt_first"] ==
+               "exit 0 |  | #{lock} update -qq|#{lock} install -y -qq cloudflared|"
+
+      assert cases["apt_third"] ==
+               "exit 0 |  | #{lock} update -qq|sleep 30|#{lock} update -qq|sleep 30|#{lock} update -qq|#{lock} install -y -qq cloudflared|"
+
+      assert cases["apt_never"] ==
+               "exit 1 | couldn't update apt's package lists (apt's message above) | #{lock} update -qq|sleep 30|#{lock} update -qq|sleep 30|#{lock} update -qq|"
 
       # (round E13) the app folder reached through a link: the live release kept
       assert cases["prune_linked_app"] ==
@@ -1247,7 +1977,7 @@ defmodule Hoodride.ReleasePipelineTest do
                "20261201-000001 20261203-000001 20261204-000001 20261205-000001"
 
       assert cases["keymsg_same"] == "exit 0 | passed"
-      assert map_size(cases) == 37, out
+      assert map_size(cases) == 49, out
     end
 
     # the Publish step RUN with a stand-in `gh` that keeps GitHub's state and
@@ -1369,6 +2099,8 @@ defmodule Hoodride.ReleasePipelineTest do
       if [ "$1" = release ]; then
         [ -n "${FAIL_RELEASE:-}" ] && exit 1
         out="${@: -1}"; mkdir -p "$out/lib/hoodride-0/priv/static" "$out/releases"; echo c > "$out/releases/COOKIE"
+        # (a stale deploy/ in the folder, as a re-used one may have)
+        mkdir -p "$out/deploy"; echo old > "$out/deploy/stale.sh"
       fi
       MIX
       chmod +x "$W/bin/mix"
@@ -1378,6 +2110,7 @@ defmodule Hoodride.ReleasePipelineTest do
       export MIXLOG="$W/mixlog"
       for kind in git plain outer/nested; do
         mkdir -p "$W/$kind/deploy"; cp "#{proj}/deploy/build_release.sh" "$W/$kind/deploy/"
+        echo "set -e" > "$W/$kind/deploy/update.sh"
         if [ "$kind" = git ]; then
           git -C "$W/$kind" init -q && git -C "$W/$kind" -c user.name=t -c user.email=t@t add -A && git -C "$W/$kind" -c user.name=t -c user.email=t@t commit -qm one
         fi
@@ -1386,6 +2119,10 @@ defmodule Hoodride.ReleasePipelineTest do
         commit="$(cat "$W/out-$kind/COMMIT" 2>/dev/null || echo none)"
         echo "case ${kind#outer/}: exit $code | commit=$commit head=$head | cookie=$([ -e "$W/out-$kind/releases/COOKIE" ] && echo yes || echo no)"
       done
+      # (wizard part 2 — round P1) the server scripts IN the release (the
+      # updater installs a release with its own): the project's deploy/
+      # copied whole, a stale one's leftovers gone
+      echo "case deploy_in_release: $(ls "$W/out-git/deploy" | tr '\n' ' ')"
       # (round E8) what it asked mix to do, for the git copy's build
       echo "case calls: $(sed -n 1,3p "$MIXLOG" | sed "s|$W|W|g" | tr '\n' ';')"
       # (round E9) no cache given (deploy.sh gives none): ~/.cache/hoodride
@@ -1419,6 +2156,7 @@ defmodule Hoodride.ReleasePipelineTest do
              out
 
       assert cases["default_cache"] == "--keep W/home/.cache/hoodride", out
+      assert cases["deploy_in_release"] == "build_release.sh update.sh ", out
 
       # a failed build stops there: nothing after it, no COMMIT, not success
       assert cases["failed_release"] =~

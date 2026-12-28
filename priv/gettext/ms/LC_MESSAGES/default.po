@@ -455,9 +455,21 @@ msgstr "Sembang dengan {name} tamat — dia sudah lama tidak aktif"
 msgid "Chats"
 msgstr "Sembang"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Check for updates"
+msgstr "Semak kemas kini"
+
 #: priv/static/app.js
 msgid "Check the {fields} (up to {max} letters each)."
 msgstr "Semak {fields} (maksimum {max} huruf setiap satu)."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Checking it answers"
+msgstr "Menyemak bahawa ia menjawab"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Checking its signature"
+msgstr "Menyemak tandatangannya"
 
 #: priv/static/app.js
 msgid "Checking…"
@@ -495,9 +507,17 @@ msgstr "Sahkan dengan Google bahawa ini anda untuk membuka panel pentadbir."
 msgid "Confirm it's you with Google, then tap Remove again."
 msgstr "Sahkan dengan Google bahawa ini anda, kemudian ketik Buang sekali lagi."
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Confirm it's you with Google, then tap Update again."
+msgstr "Sahkan dengan Google bahawa ini anda, kemudian ketik Kemas kini sekali lagi."
+
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Confirmed — tap Remove again."
 msgstr "Disahkan — ketik Buang sekali lagi."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Confirmed — tap Update again."
+msgstr "Disahkan — ketik Kemas kini sekali lagi."
 
 #: priv/static/index.html
 msgid "Connecting…"
@@ -515,7 +535,7 @@ msgstr "E-mel hubungan"
 msgid "Continue with Facebook"
 msgstr "Teruskan dengan Facebook"
 
-#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex, priv/static/index.html
 msgid "Continue with Google"
 msgstr "Teruskan dengan Google"
 
@@ -530,6 +550,10 @@ msgstr "Salin"
 #: priv/static/app.js
 msgid "Copy message"
 msgstr "Salin mesej"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Copying the database"
+msgstr "Menyalin pangkalan data"
 
 #: priv/static/app.js
 msgid "Couldn't accept"
@@ -566,6 +590,10 @@ msgstr "Tidak dapat memadamkan akaun anda. Anda telah dilog keluar — log masuk
 #: priv/static/app.js
 msgid "Couldn't end the chat — try again"
 msgstr "Tidak dapat menamatkan sembang — cuba lagi"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Couldn't get the newest version from GitHub — try again later."
+msgstr "Tidak dapat mendapatkan versi terbaharu daripada GitHub — cuba lagi nanti."
 
 #: priv/static/app.js
 msgid "Couldn't load messages — try again"
@@ -635,6 +663,10 @@ msgstr "Tidak dapat log masuk — cuba lagi"
 msgid "Couldn't sign out — try again"
 msgstr "Tidak dapat log keluar — cuba lagi"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Couldn't start the update — try again."
+msgstr "Kemas kini tidak dapat dimulakan — cuba lagi."
+
 #: priv/static/app.js
 msgid "Couldn't unblock — try again"
 msgstr "Tidak dapat menyahsekat — cuba lagi"
@@ -659,6 +691,10 @@ msgstr "Mata wang"
 msgctxt "the word typed to delete the account"
 msgid "DELETE"
 msgstr "PADAM"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Database changes"
+msgstr "Perubahan pangkalan data"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Decided"
@@ -725,6 +761,10 @@ msgstr "Jangan sebut siapa yang melaporkannya."
 msgid "Download"
 msgstr "Muat turun"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Downloading {version}"
+msgstr "Memuat turun {version}"
+
 #: priv/static/app.js
 msgid "Draft"
 msgstr "Draf"
@@ -784,6 +824,10 @@ msgstr "Semua orang"
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Fake profile"
 msgstr "Profil palsu"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Finding the newest version"
+msgstr "Mencari versi terbaharu"
 
 #: priv/static/app.js
 msgid "Finish your current ride first"
@@ -882,6 +926,10 @@ msgstr "Sedang dalam tumpangan — penggantungan menamatkannya."
 #: priv/static/app.js
 msgid "In the demo: on this page only"
 msgstr "Dalam demo: di halaman ini sahaja"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Installing {version}"
+msgstr "Memasang {version}"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Joined {date}"
@@ -1055,9 +1103,17 @@ msgstr "Tidak pernah ditunjukkan pada kad anda. Disimpan pada telefon ini sehing
 msgid "New messages"
 msgstr "Mesej baharu"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Newest release: {version}"
+msgstr "Versi terbaharu: {version}"
+
 #: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No account"
 msgstr "Tiada akaun"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "No answer from the server — still asking."
+msgstr "Tiada jawapan daripada pelayan — masih bertanya."
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No appeals waiting."
@@ -1103,6 +1159,10 @@ msgstr "Tiada permintaan tumpangan menunggu"
 msgid "No trips yet"
 msgstr "Belum ada perjalanan"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "No update: {version} was the newest version."
+msgstr "Tiada kemas kini: {version} ialah versi terbaharu ketika itu."
+
 #: priv/static/app.js
 msgid "None yet"
 msgstr "Belum ada"
@@ -1143,6 +1203,14 @@ msgstr "Tidak diluluskan — sementara itu telah ditolak."
 msgid "Not available"
 msgstr "Tidak tersedia"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Not updated — stopped at: {step}. On the server: journalctl -u hoodride-update"
+msgstr "Tidak dikemas kini — berhenti di: {step}. Di pelayan: journalctl -u hoodride-update"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Not updated: this version wasn't installed by an update — update it once with deploy/deploy.sh on the server."
+msgstr "Tidak dikemas kini: versi ini tidak dipasang melalui kemas kini — kemas kininya sekali dengan deploy/deploy.sh di pelayan."
+
 #: priv/static/index.html
 msgid "Note (optional)"
 msgstr "Nota (pilihan)"
@@ -1166,6 +1234,10 @@ msgstr "Mati — tiada kelulusan diperlukan"
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Offensive name or photo"
 msgstr "Nama atau foto yang menyinggung"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "On the server: journalctl -u hoodride-update"
+msgstr "Di pelayan: journalctl -u hoodride-update"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "One of these isn't right — check it and save again."
@@ -1516,6 +1588,10 @@ msgstr "Lebih kurang begini rupa pautan yang dikongsi"
 msgid "Run by: {operator} ({country})."
 msgstr "Dikendalikan oleh: {operator} ({country})."
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Running: {version}"
+msgstr "Berjalan: {version}"
+
 #: priv/static/sendfilter.js
 msgid "Safari Websites (or your browser's name, if you don't use Safari)"
 msgstr "Laman Web Safari (atau nama pelayar anda, jika anda tidak menggunakan Safari)"
@@ -1628,7 +1704,7 @@ msgstr "Tunjukkan atau sembunyikan kredit peta"
 msgid "Shown wherever the app shows its car or raised hand — on buttons and the map."
 msgstr "Dipaparkan di mana-mana sahaja aplikasi menunjukkan kereta atau tangan diangkatnya — pada butang dan pada peta."
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Sign in with Google"
 msgstr "Log masuk dengan Google"
 
@@ -1656,6 +1732,10 @@ msgstr "Log masuk tidak berjaya — cuba lagi."
 msgid "Sign-in is busy right now — try again in a moment."
 msgstr "Log masuk sedang sibuk sekarang — cuba lagi sebentar lagi."
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Signed out of the admin panel — sign in again to see the update."
+msgstr "Anda telah dilog keluar daripada panel pentadbir — log masuk semula untuk melihat kemas kini."
+
 #: priv/static/app.js
 msgid "Signing in…"
 msgstr "Log masuk…"
@@ -1682,6 +1762,14 @@ msgstr "Lain-lain"
 msgid "Source code on GitHub"
 msgstr "Kod sumber di GitHub"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Starting the update…"
+msgstr "Memulakan kemas kini…"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Starting {version}"
+msgstr "Memulakan {version}"
+
 #: priv/static/app.js
 msgid "Still finding where you are — try again in a moment, or tap 📍 and pick it on the map"
 msgstr "Masih mencari lokasi anda — cuba lagi sebentar nanti, atau ketik 📍 dan pilih pada peta"
@@ -1689,6 +1777,18 @@ msgstr "Masih mencari lokasi anda — cuba lagi sebentar nanti, atau ketik 📍 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Stop their reports"
 msgstr "Hentikan laporannya"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Switched back to {old}, which didn't answer."
+msgstr "Ditukar kembali ke {old}, yang tidak menjawab."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Switched back to {old}."
+msgstr "Ditukar kembali ke {old}."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "System settings"
+msgstr "Tetapan sistem"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Take back approval"
@@ -1750,6 +1850,18 @@ msgstr "Penumpang itu tidak lagi mencari tumpangan"
 msgid "That's a different Google account — sign out first to use it"
 msgstr "Itu akaun Google yang lain — log keluar dahulu untuk menggunakannya"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The app couldn't be stopped, so nothing was switched back."
+msgstr "Aplikasi tidak dapat dihentikan, jadi tiada apa-apa ditukar kembali."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The app restarts during the update; people are reconnected by themselves."
+msgstr "Aplikasi dimulakan semula semasa kemas kini; semua orang disambungkan semula dengan sendiri."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The app was left stopped."
+msgstr "Aplikasi dibiarkan berhenti."
+
 #: priv/static/index.html
 msgid "The driver sees the addresses before accepting."
 msgstr "Pemandu melihat alamat sebelum menerima."
@@ -1769,6 +1881,18 @@ msgstr "Pentadbir terakhir tidak boleh dibuang."
 #: lib/hoodride/legal.ex
 msgid "The servers are in: {country}."
 msgstr "Pelayan terletak di: {country}."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The update didn't start. On the server: systemctl status hoodride-update"
+msgstr "Kemas kini tidak bermula. Di pelayan: systemctl status hoodride-update"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The update was stopped part way. On the server: journalctl -u hoodride-update"
+msgstr "Kemas kini terhenti separuh jalan. Di pelayan: journalctl -u hoodride-update"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The update's progress can't be read right now — still asking."
+msgstr "Kemajuan kemas kini tidak dapat dibaca sekarang — masih bertanya."
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Their appeal"
@@ -1798,6 +1922,10 @@ msgstr "Pelayar ini tidak dapat memaparkan peta — hidupkan pecutan perkakasan 
 msgid "This can't be undone. Your account is removed, you're taken off the map, your conversations are closed, and you're signed out on every device. Signing in again later starts a new account."
 msgstr "Tindakan ini tidak boleh dibuat asal. Akaun anda dialih keluar, anda dikeluarkan daripada peta, perbualan anda ditutup dan anda dilog keluar pada setiap peranti. Jika anda log masuk semula kemudian, anda akan bermula dengan akaun baharu."
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "This is the newest version."
+msgstr "Ini versi terbaharu."
+
 #: lib/hoodride_web/admin_lists.ex
 msgid "This list has changed."
 msgstr "Senarai ini telah berubah."
@@ -1805,6 +1933,10 @@ msgstr "Senarai ini telah berubah."
 #: priv/static/notfound.html
 msgid "This page doesn't exist."
 msgstr "Halaman ini tidak wujud."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "This version wasn't installed by an update: it was built on the server, or installed before updates existed. Update it once with deploy/deploy.sh on the server."
+msgstr "Versi ini tidak dipasang melalui kemas kini: ia dibina di pelayan, atau dipasang sebelum kemas kini wujud. Kemas kininya sekali dengan deploy/deploy.sh di pelayan."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Time zone for counts"
@@ -1886,13 +2018,37 @@ msgstr "Pemanduan berbahaya"
 msgid "Up to 10 places — remove one to add another"
 msgstr "Hingga 10 tempat — buang satu untuk menambah yang lain"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Update asked for"
+msgstr "Kemas kini diminta"
+
 #: priv/static/app.js
 msgid "Update available — tap to reload"
 msgstr "Kemas kini tersedia — ketik untuk memuat semula"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Update couldn't be started"
+msgstr "Kemas kini tidak dapat dimulakan"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Update to {version}"
+msgstr "Kemas kini ke {version}"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Updated to {version}."
+msgstr "Dikemas kini ke {version}."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Updated {time}"
 msgstr "Dikemas kini {time}"
+
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Updates"
+msgstr "Kemas kini"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Updates aren't set up on this server — run sudo bash deploy/setup.sh there once."
+msgstr "Kemas kini belum disediakan di pelayan ini — jalankan sudo bash deploy/setup.sh di sana sekali."
 
 #: priv/static/app.js
 msgid "Use here"
@@ -2411,6 +2567,18 @@ msgstr "{name} sudah di luar talian — cuba pemandu lain"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "{network}: not a link to that site (https only)."
 msgstr "{network}: bukan pautan ke laman itu (https sahaja)."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "{new} didn't answer."
+msgstr "{new} tidak menjawab."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "{new} didn't start."
+msgstr "{new} tidak bermula."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "{new}'s database changes failed."
+msgstr "Perubahan pangkalan data {new} gagal."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "{n} KB"

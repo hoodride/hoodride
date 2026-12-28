@@ -455,9 +455,21 @@ msgstr "{name} ile sohbet sona erdi: bir süredir ortalıkta yok"
 msgid "Chats"
 msgstr "Sohbetler"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Check for updates"
+msgstr "Güncellemeleri denetle"
+
 #: priv/static/app.js
 msgid "Check the {fields} (up to {max} letters each)."
 msgstr "Şu alanları kontrol et: {fields} (her biri en fazla {max} harf)."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Checking it answers"
+msgstr "Yanıt verdiği denetleniyor"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Checking its signature"
+msgstr "İmzası denetleniyor"
 
 #: priv/static/app.js
 msgid "Checking…"
@@ -495,9 +507,17 @@ msgstr "Yönetici panelini açmak için Google ile siz olduğunuzu doğrulayın.
 msgid "Confirm it's you with Google, then tap Remove again."
 msgstr "Google ile siz olduğunuzu doğrulayın, ardından Kaldır'a bir kez daha dokunun."
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Confirm it's you with Google, then tap Update again."
+msgstr "Google ile siz olduğunuzu doğrulayın, ardından Güncelle'ye bir kez daha dokunun."
+
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Confirmed — tap Remove again."
 msgstr "Onaylandı — Kaldır'a bir kez daha dokunun."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Confirmed — tap Update again."
+msgstr "Onaylandı — Güncelle'ye bir kez daha dokunun."
 
 #: priv/static/index.html
 msgid "Connecting…"
@@ -515,7 +535,7 @@ msgstr "İletişim e-postası"
 msgid "Continue with Facebook"
 msgstr "Facebook ile devam et"
 
-#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex, priv/static/index.html
 msgid "Continue with Google"
 msgstr "Google ile devam et"
 
@@ -530,6 +550,10 @@ msgstr "Kopyala"
 #: priv/static/app.js
 msgid "Copy message"
 msgstr "Mesajı kopyala"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Copying the database"
+msgstr "Veritabanı kopyalanıyor"
 
 #: priv/static/app.js
 msgid "Couldn't accept"
@@ -566,6 +590,10 @@ msgstr "Hesabın silinemedi. Oturumun kapatıldı — tekrar denemek için yenid
 #: priv/static/app.js
 msgid "Couldn't end the chat — try again"
 msgstr "Sohbet bitirilemedi. Tekrar dene"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Couldn't get the newest version from GitHub — try again later."
+msgstr "En yeni sürüm GitHub'dan alınamadı — daha sonra yeniden deneyin."
 
 #: priv/static/app.js
 msgid "Couldn't load messages — try again"
@@ -635,6 +663,10 @@ msgstr "Giriş yapılamadı. Tekrar dene"
 msgid "Couldn't sign out — try again"
 msgstr "Çıkış yapılamadı. Tekrar dene"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Couldn't start the update — try again."
+msgstr "Güncelleme başlatılamadı — yeniden deneyin."
+
 #: priv/static/app.js
 msgid "Couldn't unblock — try again"
 msgstr "Engel kaldırılamadı. Tekrar dene"
@@ -659,6 +691,10 @@ msgstr "Para birimi"
 msgctxt "the word typed to delete the account"
 msgid "DELETE"
 msgstr "SİL"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Database changes"
+msgstr "Veritabanı değişiklikleri"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Decided"
@@ -726,6 +762,10 @@ msgstr "Kimin şikayet ettiğini yazmayın."
 msgid "Download"
 msgstr "İndir"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Downloading {version}"
+msgstr "{version} indiriliyor"
+
 #: priv/static/app.js
 msgid "Draft"
 msgstr "Taslak"
@@ -785,6 +825,10 @@ msgstr "Herkes"
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Fake profile"
 msgstr "Sahte profil"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Finding the newest version"
+msgstr "En yeni sürüm aranıyor"
 
 #: priv/static/app.js
 msgid "Finish your current ride first"
@@ -883,6 +927,10 @@ msgstr "Şu anda bir yolculukta — yasaklamak yolculuğu bitirir."
 #: priv/static/app.js
 msgid "In the demo: on this page only"
 msgstr "Demoda: yalnızca bu sayfada"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Installing {version}"
+msgstr "{version} kuruluyor"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Joined {date}"
@@ -1056,9 +1104,17 @@ msgstr "Kartında asla görünmez. Çıkış yapana kadar bu telefonda saklanır
 msgid "New messages"
 msgstr "Yeni mesajlar"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Newest release: {version}"
+msgstr "En yeni sürüm: {version}"
+
 #: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No account"
 msgstr "Hesap yok"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "No answer from the server — still asking."
+msgstr "Sunucudan yanıt yok — sormaya devam ediliyor."
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No appeals waiting."
@@ -1104,6 +1160,10 @@ msgstr "Bekleyen yolculuk isteği yok"
 msgid "No trips yet"
 msgstr "Henüz yolculuk yok"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "No update: {version} was the newest version."
+msgstr "Güncelleme yok: {version} en yeni sürümdü."
+
 #: priv/static/app.js
 msgid "None yet"
 msgstr "Henüz yok"
@@ -1144,6 +1204,14 @@ msgstr "Onaylanmadı — bu arada reddedildi."
 msgid "Not available"
 msgstr "Kullanılamıyor"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Not updated — stopped at: {step}. On the server: journalctl -u hoodride-update"
+msgstr "Güncellenmedi — şu adımda durdu: {step}. Sunucuda: journalctl -u hoodride-update"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Not updated: this version wasn't installed by an update — update it once with deploy/deploy.sh on the server."
+msgstr "Güncellenmedi: bu sürüm bir güncellemeyle kurulmadı — sunucuda bir kez deploy/deploy.sh ile güncelleyin."
+
 #: priv/static/index.html
 msgid "Note (optional)"
 msgstr "Not (isteğe bağlı)"
@@ -1167,6 +1235,10 @@ msgstr "Kapalı — onay gerekmez"
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Offensive name or photo"
 msgstr "Rahatsız edici ad veya fotoğraf"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "On the server: journalctl -u hoodride-update"
+msgstr "Sunucuda: journalctl -u hoodride-update"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "One of these isn't right — check it and save again."
@@ -1518,6 +1590,10 @@ msgstr "Paylaşılan bir bağlantı kabaca böyle görünür"
 msgid "Run by: {operator} ({country})."
 msgstr "İşleten: {operator} ({country})."
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Running: {version}"
+msgstr "Çalışan: {version}"
+
 #: priv/static/sendfilter.js
 msgid "Safari Websites (or your browser's name, if you don't use Safari)"
 msgstr "Safari Siteleri (Safari kullanmıyorsan tarayıcının adı)"
@@ -1630,7 +1706,7 @@ msgstr "Harita kaynaklarını göster veya gizle"
 msgid "Shown wherever the app shows its car or raised hand — on buttons and the map."
 msgstr "Uygulamanın aracını veya kaldırılmış elini gösterdiği her yerde görünür — düğmelerde ve haritada."
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Sign in with Google"
 msgstr "Google ile giriş yap"
 
@@ -1658,6 +1734,10 @@ msgstr "Giriş yapılamadı — tekrar deneyin."
 msgid "Sign-in is busy right now — try again in a moment."
 msgstr "Giriş şu anda çok yoğun. Biraz sonra tekrar dene."
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Signed out of the admin panel — sign in again to see the update."
+msgstr "Yönetici panelinden çıkış yapıldı — güncellemeyi görmek için yeniden giriş yapın."
+
 #: priv/static/app.js
 msgid "Signing in…"
 msgstr "Giriş yapılıyor…"
@@ -1684,6 +1764,14 @@ msgstr "Başka bir şey"
 msgid "Source code on GitHub"
 msgstr "GitHub'da kaynak kodu"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Starting the update…"
+msgstr "Güncelleme başlatılıyor…"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Starting {version}"
+msgstr "{version} başlatılıyor"
+
 #: priv/static/app.js
 msgid "Still finding where you are — try again in a moment, or tap 📍 and pick it on the map"
 msgstr "Hâlâ nerede olduğun bulunuyor — biraz sonra tekrar dene ya da 📍'ye dokunup haritada seç"
@@ -1691,6 +1779,18 @@ msgstr "Hâlâ nerede olduğun bulunuyor — biraz sonra tekrar dene ya da 📍'
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Stop their reports"
 msgstr "Şikayetlerini durdur"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Switched back to {old}, which didn't answer."
+msgstr "{old} sürümüne geri dönüldü, o da yanıt vermedi."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Switched back to {old}."
+msgstr "{old} sürümüne geri dönüldü."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "System settings"
+msgstr "Sistem ayarları"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Take back approval"
@@ -1752,6 +1852,18 @@ msgstr "Bu yolcu artık araç aramıyor"
 msgid "That's a different Google account — sign out first to use it"
 msgstr "Bu başka bir Google hesabı. Kullanmak için önce çıkış yap"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The app couldn't be stopped, so nothing was switched back."
+msgstr "Uygulama durdurulamadı, bu yüzden hiçbir şey geri alınmadı."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The app restarts during the update; people are reconnected by themselves."
+msgstr "Uygulama güncelleme sırasında yeniden başlar; herkes kendiliğinden yeniden bağlanır."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The app was left stopped."
+msgstr "Uygulama durmuş olarak kaldı."
+
 #: priv/static/index.html
 msgid "The driver sees the addresses before accepting."
 msgstr "Sürücü adresleri kabul etmeden önce görür."
@@ -1771,6 +1883,18 @@ msgstr "Son yönetici kaldırılamaz."
 #: lib/hoodride/legal.ex
 msgid "The servers are in: {country}."
 msgstr "Sunucuların bulunduğu yer: {country}."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The update didn't start. On the server: systemctl status hoodride-update"
+msgstr "Güncelleme başlamadı. Sunucuda: systemctl status hoodride-update"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The update was stopped part way. On the server: journalctl -u hoodride-update"
+msgstr "Güncelleme yarıda durdu. Sunucuda: journalctl -u hoodride-update"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The update's progress can't be read right now — still asking."
+msgstr "Güncellemenin ilerlemesi şu anda okunamıyor — sormaya devam ediliyor."
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Their appeal"
@@ -1800,6 +1924,10 @@ msgstr "Bu tarayıcı haritayı gösteremiyor. Ayarlarından donanım hızlandı
 msgid "This can't be undone. Your account is removed, you're taken off the map, your conversations are closed, and you're signed out on every device. Signing in again later starts a new account."
 msgstr "Bu işlem geri alınamaz. Hesabın silinir, haritadan kaldırılırsın, sohbetlerin kapatılır ve tüm cihazlarda oturumun kapatılır. Daha sonra tekrar giriş yaparsan yeni bir hesap açılır."
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "This is the newest version."
+msgstr "Bu en yeni sürüm."
+
 #: lib/hoodride_web/admin_lists.ex
 msgid "This list has changed."
 msgstr "Bu liste değişti."
@@ -1807,6 +1935,10 @@ msgstr "Bu liste değişti."
 #: priv/static/notfound.html
 msgid "This page doesn't exist."
 msgstr "Bu sayfa mevcut değil."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "This version wasn't installed by an update: it was built on the server, or installed before updates existed. Update it once with deploy/deploy.sh on the server."
+msgstr "Bu sürüm bir güncellemeyle kurulmadı: sunucuda derlendi ya da güncellemeler var olmadan önce kuruldu. Sunucuda bir kez deploy/deploy.sh ile güncelleyin."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Time zone for counts"
@@ -1888,13 +2020,37 @@ msgstr "Tehlikeli sürüş"
 msgid "Up to 10 places — remove one to add another"
 msgstr "En fazla 10 yer — başka bir yer eklemek için birini kaldır"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Update asked for"
+msgstr "Güncelleme istendi"
+
 #: priv/static/app.js
 msgid "Update available — tap to reload"
 msgstr "Güncelleme var. Yeniden yüklemek için dokun"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Update couldn't be started"
+msgstr "Güncelleme başlatılamadı"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Update to {version}"
+msgstr "{version} sürümüne güncelle"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Updated to {version}."
+msgstr "{version} sürümüne güncellendi."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Updated {time}"
 msgstr "Güncellendi {time}"
+
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Updates"
+msgstr "Güncellemeler"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Updates aren't set up on this server — run sudo bash deploy/setup.sh there once."
+msgstr "Bu sunucuda güncellemeler kurulmamış — orada bir kez sudo bash deploy/setup.sh çalıştırın."
 
 #: priv/static/app.js
 msgid "Use here"
@@ -2420,6 +2576,18 @@ msgstr "{name} çevrimdışı oldu. Başka bir sürücü dene"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "{network}: not a link to that site (https only)."
 msgstr "{network}: o siteye bir bağlantı değil (yalnızca https)."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "{new} didn't answer."
+msgstr "{new} yanıt vermedi."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "{new} didn't start."
+msgstr "{new} başlamadı."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "{new}'s database changes failed."
+msgstr "{new} sürümünün veritabanı değişiklikleri başarısız oldu."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "{n} KB"

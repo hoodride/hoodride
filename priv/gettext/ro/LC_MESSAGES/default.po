@@ -455,9 +455,21 @@ msgstr "Chatul cu {name} s-a încheiat – lipsește de ceva vreme"
 msgid "Chats"
 msgstr "Chaturi"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Check for updates"
+msgstr "Caută actualizări"
+
 #: priv/static/app.js
 msgid "Check the {fields} (up to {max} letters each)."
 msgstr "Verifică: {fields} (maximum {max} litere fiecare)."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Checking it answers"
+msgstr "Se verifică dacă răspunde"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Checking its signature"
+msgstr "Se verifică semnătura"
 
 #: priv/static/app.js
 msgid "Checking…"
@@ -495,9 +507,17 @@ msgstr "Confirmă cu Google că ești tu ca să deschizi panoul de administrator
 msgid "Confirm it's you with Google, then tap Remove again."
 msgstr "Confirmă cu Google că ești tu, apoi atinge din nou Elimină."
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Confirm it's you with Google, then tap Update again."
+msgstr "Confirmă cu Google că ești tu, apoi atinge din nou Actualizează."
+
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Confirmed — tap Remove again."
 msgstr "Confirmat — atinge din nou Elimină."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Confirmed — tap Update again."
+msgstr "Confirmat — atinge din nou Actualizează."
 
 #: priv/static/index.html
 msgid "Connecting…"
@@ -515,7 +535,7 @@ msgstr "E-mail de contact"
 msgid "Continue with Facebook"
 msgstr "Continuă cu Facebook"
 
-#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex, priv/static/index.html
 msgid "Continue with Google"
 msgstr "Continuă cu Google"
 
@@ -530,6 +550,10 @@ msgstr "Copiază"
 #: priv/static/app.js
 msgid "Copy message"
 msgstr "Copiază mesajul"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Copying the database"
+msgstr "Se copiază baza de date"
 
 #: priv/static/app.js
 msgid "Couldn't accept"
@@ -566,6 +590,10 @@ msgstr "Contul nu a putut fi șters. Ai fost deconectat – conectează-te din n
 #: priv/static/app.js
 msgid "Couldn't end the chat — try again"
 msgstr "Nu s-a putut încheia chatul – încearcă din nou"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Couldn't get the newest version from GitHub — try again later."
+msgstr "Cea mai nouă versiune nu a putut fi obținută de pe GitHub — încearcă mai târziu."
 
 #: priv/static/app.js
 msgid "Couldn't load messages — try again"
@@ -635,6 +663,10 @@ msgstr "Nu te-ai putut conecta – încearcă din nou"
 msgid "Couldn't sign out — try again"
 msgstr "Nu te-ai putut deconecta – încearcă din nou"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Couldn't start the update — try again."
+msgstr "Actualizarea nu a putut porni — încearcă din nou."
+
 #: priv/static/app.js
 msgid "Couldn't unblock — try again"
 msgstr "Nu s-a putut debloca – încearcă din nou"
@@ -659,6 +691,10 @@ msgstr "Monedă"
 msgctxt "the word typed to delete the account"
 msgid "DELETE"
 msgstr "ȘTERGE"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Database changes"
+msgstr "Modificări ale bazei de date"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Decided"
@@ -727,6 +763,10 @@ msgstr "Nu spune cine a raportat."
 msgid "Download"
 msgstr "Descarcă"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Downloading {version}"
+msgstr "Se descarcă {version}"
+
 #: priv/static/app.js
 msgid "Draft"
 msgstr "Ciornă"
@@ -786,6 +826,10 @@ msgstr "Toată lumea"
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Fake profile"
 msgstr "Profil fals"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Finding the newest version"
+msgstr "Se caută cea mai nouă versiune"
 
 #: priv/static/app.js
 msgid "Finish your current ride first"
@@ -884,6 +928,10 @@ msgstr "Acum într-o cursă — suspendarea încheie cursa."
 #: priv/static/app.js
 msgid "In the demo: on this page only"
 msgstr "În demo: doar pe această pagină"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Installing {version}"
+msgstr "Se instalează {version}"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Joined {date}"
@@ -1057,9 +1105,17 @@ msgstr "Nu apare niciodată pe cardul tău. Păstrat pe acest telefon până te 
 msgid "New messages"
 msgstr "Mesaje noi"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Newest release: {version}"
+msgstr "Cea mai nouă versiune: {version}"
+
 #: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No account"
 msgstr "Fără cont"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "No answer from the server — still asking."
+msgstr "Niciun răspuns de la server — încă întrebăm."
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No appeals waiting."
@@ -1105,6 +1161,10 @@ msgstr "Nicio cerere de cursă în așteptare"
 msgid "No trips yet"
 msgstr "Nicio cursă încă"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "No update: {version} was the newest version."
+msgstr "Nicio actualizare: {version} era cea mai nouă versiune."
+
 #: priv/static/app.js
 msgid "None yet"
 msgstr "Niciuna încă"
@@ -1145,6 +1205,14 @@ msgstr "Neaprobat — între timp a fost respins."
 msgid "Not available"
 msgstr "Indisponibil"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Not updated — stopped at: {step}. On the server: journalctl -u hoodride-update"
+msgstr "Neactualizat — oprit la: {step}. Pe server: journalctl -u hoodride-update"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Not updated: this version wasn't installed by an update — update it once with deploy/deploy.sh on the server."
+msgstr "Neactualizat: această versiune nu a fost instalată printr-o actualizare — actualizeaz-o o dată cu deploy/deploy.sh pe server."
+
 #: priv/static/index.html
 msgid "Note (optional)"
 msgstr "Notă (opțional)"
@@ -1168,6 +1236,10 @@ msgstr "Oprit — nu e nevoie de aprobare"
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Offensive name or photo"
 msgstr "Nume sau fotografie ofensatoare"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "On the server: journalctl -u hoodride-update"
+msgstr "Pe server: journalctl -u hoodride-update"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "One of these isn't right — check it and save again."
@@ -1520,6 +1592,10 @@ msgstr "Cam așa arată un link distribuit"
 msgid "Run by: {operator} ({country})."
 msgstr "Administrat de: {operator} ({country})."
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Running: {version}"
+msgstr "Rulează: {version}"
+
 #: priv/static/sendfilter.js
 msgid "Safari Websites (or your browser's name, if you don't use Safari)"
 msgstr "Site-uri Safari (sau numele browserului tău, dacă nu folosești Safari)"
@@ -1632,7 +1708,7 @@ msgstr "Afișează sau ascunde sursele hărții"
 msgid "Shown wherever the app shows its car or raised hand — on buttons and the map."
 msgstr "Apare oriunde aplicația își arată mașina sau mâna ridicată — pe butoane și pe hartă."
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Sign in with Google"
 msgstr "Conectează-te cu Google"
 
@@ -1660,6 +1736,10 @@ msgstr "Conectarea nu a reușit — încearcă din nou."
 msgid "Sign-in is busy right now — try again in a moment."
 msgstr "Conectarea e aglomerată acum – încearcă din nou peste câteva clipe."
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Signed out of the admin panel — sign in again to see the update."
+msgstr "Ai fost deconectat din panoul de administrare — conectează-te din nou ca să vezi actualizarea."
+
 #: priv/static/app.js
 msgid "Signing in…"
 msgstr "Te conectăm…"
@@ -1686,6 +1766,14 @@ msgstr "Altceva"
 msgid "Source code on GitHub"
 msgstr "Codul sursă pe GitHub"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Starting the update…"
+msgstr "Se pornește actualizarea…"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Starting {version}"
+msgstr "Se pornește {version}"
+
 #: priv/static/app.js
 msgid "Still finding where you are — try again in a moment, or tap 📍 and pick it on the map"
 msgstr "Încă îți căutăm locul — încearcă din nou peste un moment sau atinge 📍 și alege pe hartă"
@@ -1693,6 +1781,18 @@ msgstr "Încă îți căutăm locul — încearcă din nou peste un moment sau a
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Stop their reports"
 msgstr "Oprește raportările lui"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Switched back to {old}, which didn't answer."
+msgstr "S-a revenit la {old}, care nu a răspuns."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Switched back to {old}."
+msgstr "S-a revenit la {old}."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "System settings"
+msgstr "Setări de sistem"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Take back approval"
@@ -1754,6 +1854,18 @@ msgstr "Pasagerul acela nu mai caută o cursă"
 msgid "That's a different Google account — sign out first to use it"
 msgstr "Acesta e alt cont Google – deconectează-te întâi ca să-l folosești"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The app couldn't be stopped, so nothing was switched back."
+msgstr "Aplicația nu a putut fi oprită, așa că nu s-a revenit la nimic."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The app restarts during the update; people are reconnected by themselves."
+msgstr "Aplicația repornește în timpul actualizării; toată lumea se reconectează singură."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The app was left stopped."
+msgstr "Aplicația a rămas oprită."
+
 #: priv/static/index.html
 msgid "The driver sees the addresses before accepting."
 msgstr "Șoferul vede adresele înainte să accepte."
@@ -1773,6 +1885,18 @@ msgstr "Ultimul administrator nu poate fi eliminat."
 #: lib/hoodride/legal.ex
 msgid "The servers are in: {country}."
 msgstr "Serverele se află: {country}."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The update didn't start. On the server: systemctl status hoodride-update"
+msgstr "Actualizarea nu a pornit. Pe server: systemctl status hoodride-update"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The update was stopped part way. On the server: journalctl -u hoodride-update"
+msgstr "Actualizarea s-a oprit la jumătate. Pe server: journalctl -u hoodride-update"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The update's progress can't be read right now — still asking."
+msgstr "Progresul actualizării nu poate fi citit acum — încă întrebăm."
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Their appeal"
@@ -1802,6 +1926,10 @@ msgstr "Acest browser nu poate afișa harta – activează accelerarea hardware 
 msgid "This can't be undone. Your account is removed, you're taken off the map, your conversations are closed, and you're signed out on every device. Signing in again later starts a new account."
 msgstr "Acțiunea nu poate fi anulată. Contul tău este șters, dispari de pe hartă, conversațiile se închid și sesiunea se încheie pe toate dispozitivele. Dacă te conectezi din nou mai târziu, începi cu un cont nou."
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "This is the newest version."
+msgstr "Aceasta este cea mai nouă versiune."
+
 #: lib/hoodride_web/admin_lists.ex
 msgid "This list has changed."
 msgstr "Această listă s-a schimbat."
@@ -1809,6 +1937,10 @@ msgstr "Această listă s-a schimbat."
 #: priv/static/notfound.html
 msgid "This page doesn't exist."
 msgstr "Pagina aceasta nu există."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "This version wasn't installed by an update: it was built on the server, or installed before updates existed. Update it once with deploy/deploy.sh on the server."
+msgstr "Această versiune nu a fost instalată printr-o actualizare: a fost compilată pe server sau instalată înainte să existe actualizările. Actualizeaz-o o dată cu deploy/deploy.sh pe server."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Time zone for counts"
@@ -1890,13 +2022,37 @@ msgstr "Condus periculos"
 msgid "Up to 10 places — remove one to add another"
 msgstr "Până la 10 locuri — elimină unul ca să adaugi altul"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Update asked for"
+msgstr "Actualizare cerută"
+
 #: priv/static/app.js
 msgid "Update available — tap to reload"
 msgstr "Actualizare disponibilă – atinge pentru reîncărcare"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Update couldn't be started"
+msgstr "Actualizarea nu a putut porni"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Update to {version}"
+msgstr "Actualizează la {version}"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Updated to {version}."
+msgstr "Actualizat la {version}."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Updated {time}"
 msgstr "Actualizat la {time}"
+
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Updates"
+msgstr "Actualizări"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Updates aren't set up on this server — run sudo bash deploy/setup.sh there once."
+msgstr "Actualizările nu sunt configurate pe acest server — rulează acolo o dată sudo bash deploy/setup.sh."
 
 #: priv/static/app.js
 msgid "Use here"
@@ -2429,6 +2585,18 @@ msgstr "{name} a ieșit offline – încearcă alt șofer"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "{network}: not a link to that site (https only)."
 msgstr "{network}: nu e un link către acel site (doar https)."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "{new} didn't answer."
+msgstr "{new} nu a răspuns."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "{new} didn't start."
+msgstr "{new} nu a pornit."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "{new}'s database changes failed."
+msgstr "Modificările bazei de date din {new} au eșuat."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "{n} KB"

@@ -165,6 +165,11 @@ defmodule HoodrideWeb.Router do
     get "/stats", AdminController, :stats
     # (the menu's badges and the lists' markers — HoodrideWeb.AdminLists)
     get "/waiting", AdminController, :waiting
+    # (wizard part 2 — round P1) an update's steps, asked while one runs:
+    # the page asking isn't the admin using it (OWASP: background polling
+    # never extends the idle time)
+    get "/update/status", AdminUpdateController, :status
+    get "/update/card", AdminUpdateController, :card
   end
 
   scope "/admin", HoodrideWeb do
@@ -183,6 +188,11 @@ defmodule HoodrideWeb.Router do
     get "/log", AdminController, :log
     get "/admins", AdminController, :admins
     get "/activity", AdminController, :activity
+    # (wizard part 2) the Updates tab — HoodrideWeb.AdminUpdateController
+    # (its status, asked by the page itself: :admin_watch, above)
+    get "/update", AdminUpdateController, :page
+    post "/update/check", AdminUpdateController, :check
+    post "/update/start", AdminUpdateController, :start
     post "/admins/remove", AdminController, :remove_admin
     get "/people", AdminPeopleController, :people
     post "/people/ban", AdminPeopleController, :ban

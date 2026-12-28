@@ -156,7 +156,7 @@ jobs:
           minisign -S -s "$key" -m "dist/$f" -t "hoodride $v $f $BUILT_COMMIT"
           # (round E10 — grep -q under pipefail can end the pipe early: its
           # output kept first, then checked)
-          verified="$(minisign -V -p "$pub" -m "dist/$f")"
+          verified="$(minisign -V -H -p "$pub" -m "dist/$f")"
           grep -qxF "Trusted comment: hoodride $v $f $BUILT_COMMIT" <<<"$verified"
           (cd dist && sha256sum "$f" > "$f.sha256")
 

@@ -455,9 +455,21 @@ msgstr "Cuộc trò chuyện với {name} đã kết thúc — người này đ�
 msgid "Chats"
 msgstr "Cuộc trò chuyện"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Check for updates"
+msgstr "Kiểm tra bản cập nhật"
+
 #: priv/static/app.js
 msgid "Check the {fields} (up to {max} letters each)."
 msgstr "Hãy kiểm tra {fields} (mỗi mục tối đa {max} ký tự)."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Checking it answers"
+msgstr "Đang kiểm tra xem có phản hồi không"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Checking its signature"
+msgstr "Đang kiểm tra chữ ký"
 
 #: priv/static/app.js
 msgid "Checking…"
@@ -495,9 +507,17 @@ msgstr "Xác nhận với Google rằng đó là bạn để mở bảng quản 
 msgid "Confirm it's you with Google, then tap Remove again."
 msgstr "Xác nhận với Google rằng đó là bạn, rồi chạm Gỡ thêm lần nữa."
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Confirm it's you with Google, then tap Update again."
+msgstr "Xác nhận với Google rằng đó là bạn, rồi chạm Cập nhật thêm lần nữa."
+
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Confirmed — tap Remove again."
 msgstr "Đã xác nhận — chạm Gỡ thêm lần nữa."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Confirmed — tap Update again."
+msgstr "Đã xác nhận — chạm Cập nhật thêm lần nữa."
 
 #: priv/static/index.html
 msgid "Connecting…"
@@ -515,7 +535,7 @@ msgstr "Email liên hệ"
 msgid "Continue with Facebook"
 msgstr "Tiếp tục với Facebook"
 
-#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex, priv/static/index.html
 msgid "Continue with Google"
 msgstr "Tiếp tục với Google"
 
@@ -530,6 +550,10 @@ msgstr "Sao chép"
 #: priv/static/app.js
 msgid "Copy message"
 msgstr "Sao chép tin nhắn"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Copying the database"
+msgstr "Đang sao chép cơ sở dữ liệu"
 
 #: priv/static/app.js
 msgid "Couldn't accept"
@@ -566,6 +590,10 @@ msgstr "Không thể xóa tài khoản của bạn. Bạn đã bị đăng xuấ
 #: priv/static/app.js
 msgid "Couldn't end the chat — try again"
 msgstr "Không thể kết thúc cuộc trò chuyện — hãy thử lại"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Couldn't get the newest version from GitHub — try again later."
+msgstr "Không lấy được phiên bản mới nhất từ GitHub — hãy thử lại sau."
 
 #: priv/static/app.js
 msgid "Couldn't load messages — try again"
@@ -635,6 +663,10 @@ msgstr "Không thể đăng nhập — hãy thử lại"
 msgid "Couldn't sign out — try again"
 msgstr "Không thể đăng xuất — hãy thử lại"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Couldn't start the update — try again."
+msgstr "Không bắt đầu được bản cập nhật — hãy thử lại."
+
 #: priv/static/app.js
 msgid "Couldn't unblock — try again"
 msgstr "Không thể bỏ chặn — hãy thử lại"
@@ -659,6 +691,10 @@ msgstr "Tiền tệ"
 msgctxt "the word typed to delete the account"
 msgid "DELETE"
 msgstr "XÓA"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Database changes"
+msgstr "Thay đổi cơ sở dữ liệu"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Decided"
@@ -725,6 +761,10 @@ msgstr "Đừng nêu tên người đã báo cáo."
 msgid "Download"
 msgstr "Tải xuống"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Downloading {version}"
+msgstr "Đang tải xuống {version}"
+
 #: priv/static/app.js
 msgid "Draft"
 msgstr "Bản nháp"
@@ -784,6 +824,10 @@ msgstr "Mọi người"
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Fake profile"
 msgstr "Hồ sơ giả"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Finding the newest version"
+msgstr "Đang tìm phiên bản mới nhất"
 
 #: priv/static/app.js
 msgid "Finish your current ride first"
@@ -882,6 +926,10 @@ msgstr "Đang trong chuyến đi — cấm sẽ kết thúc chuyến đi."
 #: priv/static/app.js
 msgid "In the demo: on this page only"
 msgstr "Trong bản demo: chỉ trên trang này"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Installing {version}"
+msgstr "Đang cài đặt {version}"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Joined {date}"
@@ -1055,9 +1103,17 @@ msgstr "Không bao giờ hiện trên thẻ của bạn. Lưu trên điện tho�
 msgid "New messages"
 msgstr "Tin nhắn mới"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Newest release: {version}"
+msgstr "Phiên bản mới nhất: {version}"
+
 #: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No account"
 msgstr "Không có tài khoản"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "No answer from the server — still asking."
+msgstr "Không có phản hồi từ máy chủ — vẫn đang hỏi."
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No appeals waiting."
@@ -1103,6 +1159,10 @@ msgstr "Không có yêu cầu chuyến đi nào đang chờ"
 msgid "No trips yet"
 msgstr "Chưa có chuyến đi nào"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "No update: {version} was the newest version."
+msgstr "Không có bản cập nhật: {version} là phiên bản mới nhất lúc đó."
+
 #: priv/static/app.js
 msgid "None yet"
 msgstr "Chưa có"
@@ -1143,6 +1203,14 @@ msgstr "Chưa được phê duyệt — trong lúc đó đã bị từ chối."
 msgid "Not available"
 msgstr "Không khả dụng"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Not updated — stopped at: {step}. On the server: journalctl -u hoodride-update"
+msgstr "Chưa cập nhật — dừng ở: {step}. Trên máy chủ: journalctl -u hoodride-update"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Not updated: this version wasn't installed by an update — update it once with deploy/deploy.sh on the server."
+msgstr "Chưa cập nhật: phiên bản này không được cài bằng một bản cập nhật — hãy cập nhật một lần bằng deploy/deploy.sh trên máy chủ."
+
 #: priv/static/index.html
 msgid "Note (optional)"
 msgstr "Ghi chú (không bắt buộc)"
@@ -1166,6 +1234,10 @@ msgstr "Tắt — không cần phê duyệt"
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Offensive name or photo"
 msgstr "Tên hoặc ảnh phản cảm"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "On the server: journalctl -u hoodride-update"
+msgstr "Trên máy chủ: journalctl -u hoodride-update"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "One of these isn't right — check it and save again."
@@ -1516,6 +1588,10 @@ msgstr "Liên kết được chia sẻ trông đại khái thế này"
 msgid "Run by: {operator} ({country})."
 msgstr "Vận hành bởi: {operator} ({country})."
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Running: {version}"
+msgstr "Đang chạy: {version}"
+
 #: priv/static/sendfilter.js
 msgid "Safari Websites (or your browser's name, if you don't use Safari)"
 msgstr "Trang web Safari (hoặc tên trình duyệt của bạn, nếu bạn không dùng Safari)"
@@ -1628,7 +1704,7 @@ msgstr "Hiện hoặc ẩn thông tin ghi công của bản đồ"
 msgid "Shown wherever the app shows its car or raised hand — on buttons and the map."
 msgstr "Hiện ở mọi nơi ứng dụng hiện xe hoặc bàn tay giơ lên — trên các nút và trên bản đồ."
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Sign in with Google"
 msgstr "Đăng nhập bằng Google"
 
@@ -1656,6 +1732,10 @@ msgstr "Đăng nhập không thành công — hãy thử lại."
 msgid "Sign-in is busy right now — try again in a moment."
 msgstr "Đăng nhập đang quá tải — hãy thử lại sau giây lát."
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Signed out of the admin panel — sign in again to see the update."
+msgstr "Bạn đã bị đăng xuất khỏi bảng quản trị — hãy đăng nhập lại để xem bản cập nhật."
+
 #: priv/static/app.js
 msgid "Signing in…"
 msgstr "Đang đăng nhập…"
@@ -1682,6 +1762,14 @@ msgstr "Lý do khác"
 msgid "Source code on GitHub"
 msgstr "Mã nguồn trên GitHub"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Starting the update…"
+msgstr "Đang bắt đầu cập nhật…"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Starting {version}"
+msgstr "Đang khởi động {version}"
+
 #: priv/static/app.js
 msgid "Still finding where you are — try again in a moment, or tap 📍 and pick it on the map"
 msgstr "Vẫn đang tìm vị trí của bạn — thử lại sau giây lát, hoặc chạm 📍 và chọn trên bản đồ"
@@ -1689,6 +1777,18 @@ msgstr "Vẫn đang tìm vị trí của bạn — thử lại sau giây lát, h
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Stop their reports"
 msgstr "Dừng báo cáo của người này"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Switched back to {old}, which didn't answer."
+msgstr "Đã chuyển về {old}, nhưng nó không phản hồi."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Switched back to {old}."
+msgstr "Đã chuyển về {old}."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "System settings"
+msgstr "Cài đặt hệ thống"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Take back approval"
@@ -1750,6 +1850,18 @@ msgstr "Hành khách đó không còn tìm xe nữa"
 msgid "That's a different Google account — sign out first to use it"
 msgstr "Đó là một tài khoản Google khác — hãy đăng xuất trước để dùng tài khoản đó"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The app couldn't be stopped, so nothing was switched back."
+msgstr "Không dừng được ứng dụng, nên không chuyển về gì cả."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The app restarts during the update; people are reconnected by themselves."
+msgstr "Ứng dụng khởi động lại trong khi cập nhật; mọi người sẽ tự kết nối lại."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The app was left stopped."
+msgstr "Ứng dụng đã bị để ở trạng thái dừng."
+
 #: priv/static/index.html
 msgid "The driver sees the addresses before accepting."
 msgstr "Tài xế thấy các địa chỉ trước khi nhận."
@@ -1769,6 +1881,18 @@ msgstr "Không thể gỡ quản trị viên cuối cùng."
 #: lib/hoodride/legal.ex
 msgid "The servers are in: {country}."
 msgstr "Máy chủ đặt tại: {country}."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The update didn't start. On the server: systemctl status hoodride-update"
+msgstr "Bản cập nhật chưa bắt đầu. Trên máy chủ: systemctl status hoodride-update"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The update was stopped part way. On the server: journalctl -u hoodride-update"
+msgstr "Bản cập nhật đã dừng giữa chừng. Trên máy chủ: journalctl -u hoodride-update"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The update's progress can't be read right now — still asking."
+msgstr "Hiện không đọc được tiến trình của bản cập nhật — vẫn đang hỏi."
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Their appeal"
@@ -1798,6 +1922,10 @@ msgstr "Trình duyệt này không hiển thị được bản đồ — hãy b�
 msgid "This can't be undone. Your account is removed, you're taken off the map, your conversations are closed, and you're signed out on every device. Signing in again later starts a new account."
 msgstr "Thao tác này không thể hoàn tác. Tài khoản của bạn sẽ bị xóa, bạn bị gỡ khỏi bản đồ, các cuộc trò chuyện bị đóng và bạn bị đăng xuất trên mọi thiết bị. Nếu sau này đăng nhập lại, bạn sẽ bắt đầu với một tài khoản mới."
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "This is the newest version."
+msgstr "Đây là phiên bản mới nhất."
+
 #: lib/hoodride_web/admin_lists.ex
 msgid "This list has changed."
 msgstr "Danh sách này đã thay đổi."
@@ -1805,6 +1933,10 @@ msgstr "Danh sách này đã thay đổi."
 #: priv/static/notfound.html
 msgid "This page doesn't exist."
 msgstr "Trang này không tồn tại."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "This version wasn't installed by an update: it was built on the server, or installed before updates existed. Update it once with deploy/deploy.sh on the server."
+msgstr "Phiên bản này không được cài bằng một bản cập nhật: nó được dựng trên máy chủ, hoặc được cài trước khi có tính năng cập nhật. Hãy cập nhật một lần bằng deploy/deploy.sh trên máy chủ."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Time zone for counts"
@@ -1886,13 +2018,37 @@ msgstr "Lái xe nguy hiểm"
 msgid "Up to 10 places — remove one to add another"
 msgstr "Tối đa 10 địa điểm — xóa một để thêm cái khác"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Update asked for"
+msgstr "Đã yêu cầu cập nhật"
+
 #: priv/static/app.js
 msgid "Update available — tap to reload"
 msgstr "Đã có bản cập nhật — nhấn để tải lại"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Update couldn't be started"
+msgstr "Không thể bắt đầu cập nhật"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Update to {version}"
+msgstr "Cập nhật lên {version}"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Updated to {version}."
+msgstr "Đã cập nhật lên {version}."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Updated {time}"
 msgstr "Cập nhật lúc {time}"
+
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Updates"
+msgstr "Cập nhật"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Updates aren't set up on this server — run sudo bash deploy/setup.sh there once."
+msgstr "Máy chủ này chưa thiết lập cập nhật — hãy chạy sudo bash deploy/setup.sh ở đó một lần."
 
 #: priv/static/app.js
 msgid "Use here"
@@ -2411,6 +2567,18 @@ msgstr "{name} đã tắt nhận chuyến — hãy thử tài xế khác"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "{network}: not a link to that site (https only)."
 msgstr "{network}: không phải liên kết đến trang đó (chỉ https)."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "{new} didn't answer."
+msgstr "{new} không phản hồi."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "{new} didn't start."
+msgstr "{new} không khởi động."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "{new}'s database changes failed."
+msgstr "Thay đổi cơ sở dữ liệu của {new} thất bại."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "{n} KB"

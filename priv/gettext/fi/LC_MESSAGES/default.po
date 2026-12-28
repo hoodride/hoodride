@@ -455,9 +455,21 @@ msgstr "Chat käyttäjän {name} kanssa päättyi: hän on ollut poissa jonkin a
 msgid "Chats"
 msgstr "Chatit"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Check for updates"
+msgstr "Tarkista päivitykset"
+
 #: priv/static/app.js
 msgid "Check the {fields} (up to {max} letters each)."
 msgstr "Tarkista: {fields} (enintään {max} kirjainta kussakin)."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Checking it answers"
+msgstr "Tarkistetaan, että se vastaa"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Checking its signature"
+msgstr "Tarkistetaan allekirjoitus"
 
 #: priv/static/app.js
 msgid "Checking…"
@@ -495,9 +507,17 @@ msgstr "Vahvista Googlella, että se olet sinä, avataksesi ylläpitäjän panee
 msgid "Confirm it's you with Google, then tap Remove again."
 msgstr "Vahvista Googlella, että se olet sinä, ja napauta sitten Poista uudelleen."
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Confirm it's you with Google, then tap Update again."
+msgstr "Vahvista Googlella, että se olet sinä, ja napauta sitten Päivitä uudelleen."
+
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Confirmed — tap Remove again."
 msgstr "Vahvistettu – napauta Poista uudelleen."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Confirmed — tap Update again."
+msgstr "Vahvistettu – napauta Päivitä uudelleen."
 
 #: priv/static/index.html
 msgid "Connecting…"
@@ -515,7 +535,7 @@ msgstr "Yhteydenottosähköposti"
 msgid "Continue with Facebook"
 msgstr "Jatka Facebookilla"
 
-#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex, priv/static/index.html
 msgid "Continue with Google"
 msgstr "Jatka Googlella"
 
@@ -530,6 +550,10 @@ msgstr "Kopioi"
 #: priv/static/app.js
 msgid "Copy message"
 msgstr "Kopioi viesti"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Copying the database"
+msgstr "Kopioidaan tietokanta"
 
 #: priv/static/app.js
 msgid "Couldn't accept"
@@ -566,6 +590,10 @@ msgstr "Tilin poistaminen epäonnistui. Sinut on kirjattu ulos – kirjaudu uude
 #: priv/static/app.js
 msgid "Couldn't end the chat — try again"
 msgstr "Chatin lopettaminen ei onnistunut. Yritä uudelleen"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Couldn't get the newest version from GitHub — try again later."
+msgstr "Uusinta versiota ei saatu GitHubista – yritä myöhemmin uudelleen."
 
 #: priv/static/app.js
 msgid "Couldn't load messages — try again"
@@ -635,6 +663,10 @@ msgstr "Kirjautuminen epäonnistui. Yritä uudelleen"
 msgid "Couldn't sign out — try again"
 msgstr "Uloskirjautuminen epäonnistui. Yritä uudelleen"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Couldn't start the update — try again."
+msgstr "Päivitys ei käynnistynyt – yritä uudelleen."
+
 #: priv/static/app.js
 msgid "Couldn't unblock — try again"
 msgstr "Eston poistaminen ei onnistunut. Yritä uudelleen"
@@ -659,6 +691,10 @@ msgstr "Valuutta"
 msgctxt "the word typed to delete the account"
 msgid "DELETE"
 msgstr "POISTA"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Database changes"
+msgstr "Tietokannan muutokset"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Decided"
@@ -726,6 +762,10 @@ msgstr "Älä kerro, kuka ilmoitti."
 msgid "Download"
 msgstr "Lataa"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Downloading {version}"
+msgstr "Ladataan {version}"
+
 #: priv/static/app.js
 msgid "Draft"
 msgstr "Luonnos"
@@ -785,6 +825,10 @@ msgstr "Kaikki"
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Fake profile"
 msgstr "Väärennetty profiili"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Finding the newest version"
+msgstr "Etsitään uusinta versiota"
 
 #: priv/static/app.js
 msgid "Finish your current ride first"
@@ -883,6 +927,10 @@ msgstr "Kyydissä juuri nyt – käyttökielto päättää kyydin."
 #: priv/static/app.js
 msgid "In the demo: on this page only"
 msgstr "Esittelyssä: vain tällä sivulla"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Installing {version}"
+msgstr "Asennetaan {version}"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Joined {date}"
@@ -1056,9 +1104,17 @@ msgstr "Ei koskaan näy kortillasi. Säilytetään tässä puhelimessa, kunnes k
 msgid "New messages"
 msgstr "Uudet viestit"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Newest release: {version}"
+msgstr "Uusin versio: {version}"
+
 #: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No account"
 msgstr "Ei tiliä"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "No answer from the server — still asking."
+msgstr "Ei vastausta palvelimelta — kysytään yhä."
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No appeals waiting."
@@ -1104,6 +1160,10 @@ msgstr "Ei odottavia kyytipyyntöjä"
 msgid "No trips yet"
 msgstr "Ei vielä matkoja"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "No update: {version} was the newest version."
+msgstr "Ei päivitystä: {version} oli uusin versio."
+
 #: priv/static/app.js
 msgid "None yet"
 msgstr "Ei vielä"
@@ -1144,6 +1204,14 @@ msgstr "Ei hyväksytty — hänet hylättiin sillä välin."
 msgid "Not available"
 msgstr "Ei saatavilla"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Not updated — stopped at: {step}. On the server: journalctl -u hoodride-update"
+msgstr "Ei päivitetty – pysähtyi kohtaan: {step}. Palvelimella: journalctl -u hoodride-update"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Not updated: this version wasn't installed by an update — update it once with deploy/deploy.sh on the server."
+msgstr "Ei päivitetty: tätä versiota ei asennettu päivityksellä — päivitä se kerran komennolla deploy/deploy.sh palvelimella."
+
 #: priv/static/index.html
 msgid "Note (optional)"
 msgstr "Huomautus (valinnainen)"
@@ -1167,6 +1235,10 @@ msgstr "Pois – hyväksyntää ei tarvita"
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Offensive name or photo"
 msgstr "Loukkaava nimi tai kuva"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "On the server: journalctl -u hoodride-update"
+msgstr "Palvelimella: journalctl -u hoodride-update"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "One of these isn't right — check it and save again."
@@ -1518,6 +1590,10 @@ msgstr "Suunnilleen tältä jaettu linkki näyttää"
 msgid "Run by: {operator} ({country})."
 msgstr "Ylläpitää: {operator} ({country})."
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Running: {version}"
+msgstr "Käytössä: {version}"
+
 #: priv/static/sendfilter.js
 msgid "Safari Websites (or your browser's name, if you don't use Safari)"
 msgstr "Safari-verkkosivustot (tai selaimesi nimi, jos et käytä Safaria)"
@@ -1630,7 +1706,7 @@ msgstr "Näytä tai piilota kartan tekijätiedot"
 msgid "Shown wherever the app shows its car or raised hand — on buttons and the map."
 msgstr "Näkyy kaikkialla, missä sovellus näyttää autonsa tai nostetun kätensä – painikkeissa ja kartalla."
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Sign in with Google"
 msgstr "Kirjaudu Googlella"
 
@@ -1658,6 +1734,10 @@ msgstr "Kirjautuminen ei onnistunut — yritä uudelleen."
 msgid "Sign-in is busy right now — try again in a moment."
 msgstr "Kirjautuminen on juuri nyt ruuhkautunut. Yritä hetken päästä uudelleen."
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Signed out of the admin panel — sign in again to see the update."
+msgstr "Sinut kirjattiin ulos ylläpitäjän paneelista — kirjaudu uudelleen nähdäksesi päivityksen."
+
 #: priv/static/app.js
 msgid "Signing in…"
 msgstr "Kirjaudutaan sisään…"
@@ -1684,6 +1764,14 @@ msgstr "Jokin muu"
 msgid "Source code on GitHub"
 msgstr "Lähdekoodi GitHubissa"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Starting the update…"
+msgstr "Päivitys käynnistyy…"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Starting {version}"
+msgstr "Käynnistetään {version}"
+
 #: priv/static/app.js
 msgid "Still finding where you are — try again in a moment, or tap 📍 and pick it on the map"
 msgstr "Sijaintiasi etsitään vielä — yritä hetken päästä uudelleen tai napauta 📍 ja valitse paikka kartalta"
@@ -1691,6 +1779,18 @@ msgstr "Sijaintiasi etsitään vielä — yritä hetken päästä uudelleen tai 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Stop their reports"
 msgstr "Pysäytä hänen ilmoituksensa"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Switched back to {old}, which didn't answer."
+msgstr "Palattiin versioon {old}, joka ei vastannut."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Switched back to {old}."
+msgstr "Palattiin versioon {old}."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "System settings"
+msgstr "Järjestelmäasetukset"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Take back approval"
@@ -1752,6 +1852,18 @@ msgstr "Matkustaja ei enää etsi kyytiä"
 msgid "That's a different Google account — sign out first to use it"
 msgstr "Tämä on eri Google-tili. Kirjaudu ensin ulos käyttääksesi sitä"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The app couldn't be stopped, so nothing was switched back."
+msgstr "Sovellusta ei voitu pysäyttää, joten mitään ei palautettu."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The app restarts during the update; people are reconnected by themselves."
+msgstr "Sovellus käynnistyy päivityksen aikana uudelleen; kaikki yhdistetään takaisin itsestään."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The app was left stopped."
+msgstr "Sovellus jäi pysähdyksiin."
+
 #: priv/static/index.html
 msgid "The driver sees the addresses before accepting."
 msgstr "Kuljettaja näkee osoitteet ennen hyväksymistä."
@@ -1771,6 +1883,18 @@ msgstr "Viimeistä ylläpitäjää ei voi poistaa."
 #: lib/hoodride/legal.ex
 msgid "The servers are in: {country}."
 msgstr "Palvelimet sijaitsevat: {country}."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The update didn't start. On the server: systemctl status hoodride-update"
+msgstr "Päivitys ei käynnistynyt. Palvelimella: systemctl status hoodride-update"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The update was stopped part way. On the server: journalctl -u hoodride-update"
+msgstr "Päivitys pysähtyi kesken. Palvelimella: journalctl -u hoodride-update"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The update's progress can't be read right now — still asking."
+msgstr "Päivityksen etenemistä ei voi lukea juuri nyt — kysytään yhä."
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Their appeal"
@@ -1800,6 +1924,10 @@ msgstr "Tämä selain ei pysty näyttämään karttaa. Ota laitteistokiihdytys k
 msgid "This can't be undone. Your account is removed, you're taken off the map, your conversations are closed, and you're signed out on every device. Signing in again later starts a new account."
 msgstr "Tätä ei voi kumota. Tilisi poistetaan, sinut poistetaan kartalta, keskustelusi suljetaan ja sinut kirjataan ulos kaikilla laitteilla. Jos kirjaudut myöhemmin uudelleen, aloitat uudella tilillä."
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "This is the newest version."
+msgstr "Tämä on uusin versio."
+
 #: lib/hoodride_web/admin_lists.ex
 msgid "This list has changed."
 msgstr "Tämä luettelo on muuttunut."
@@ -1807,6 +1935,10 @@ msgstr "Tämä luettelo on muuttunut."
 #: priv/static/notfound.html
 msgid "This page doesn't exist."
 msgstr "Tätä sivua ei ole olemassa."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "This version wasn't installed by an update: it was built on the server, or installed before updates existed. Update it once with deploy/deploy.sh on the server."
+msgstr "Tätä versiota ei asennettu päivityksellä: se koottiin palvelimella tai asennettiin ennen kuin päivityksiä oli. Päivitä se kerran komennolla deploy/deploy.sh palvelimella."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Time zone for counts"
@@ -1888,13 +2020,37 @@ msgstr "Vaarallinen ajotapa"
 msgid "Up to 10 places — remove one to add another"
 msgstr "Enintään 10 paikkaa — poista yksi lisätäksesi toisen"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Update asked for"
+msgstr "Päivitystä pyydetty"
+
 #: priv/static/app.js
 msgid "Update available — tap to reload"
 msgstr "Päivitys saatavilla. Lataa uudelleen napauttamalla"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Update couldn't be started"
+msgstr "Päivitystä ei voitu aloittaa"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Update to {version}"
+msgstr "Päivitä versioon {version}"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Updated to {version}."
+msgstr "Päivitetty versioon {version}."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Updated {time}"
 msgstr "Päivitetty {time}"
+
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Updates"
+msgstr "Päivitykset"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Updates aren't set up on this server — run sudo bash deploy/setup.sh there once."
+msgstr "Päivityksiä ei ole otettu käyttöön tällä palvelimella – suorita siellä kerran sudo bash deploy/setup.sh."
 
 #: priv/static/app.js
 msgid "Use here"
@@ -2420,6 +2576,18 @@ msgstr "{name} poistui linjoilta. Kokeile toista kuljettajaa"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "{network}: not a link to that site (https only)."
 msgstr "{network}: ei linkki kyseiselle sivustolle (vain https)."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "{new} didn't answer."
+msgstr "{new} ei vastannut."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "{new} didn't start."
+msgstr "{new} ei käynnistynyt."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "{new}'s database changes failed."
+msgstr "Version {new} tietokannan muutokset epäonnistuivat."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "{n} KB"

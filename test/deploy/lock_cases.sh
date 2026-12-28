@@ -8,13 +8,19 @@
 set -u
 PROJ="$1"
 R="$(mktemp -d)"
-trap 'rm -rf "$R"' EXIT
-LOCK="$(sed -n '/^# (the deploy lock)/,/^flock -n 9/p' "$PROJ/deploy/deploy.sh")"
+trap 'rm -rf "${R:?}"' EXIT
+# (round P5: the lock is an if-block now — its message says when it's the
+# updater's switch — read up to its own fi)
+LOCK="$(sed -n '/^# (the deploy lock)/,/^fi$/p' "$PROJ/deploy/deploy.sh")"
 [ -n "$LOCK" ] || { echo "no lock lines in deploy.sh"; exit 1; }
 
+# (round P6) as deploy.sh runs them: FROM set (empty — a deploy by hand),
+# and systemctl a stand-in (no updater running — never this machine's)
+mkdir -p "$R/sc"
+printf '#!/bin/sh\necho inactive\n' > "$R/sc/systemctl"; chmod +x "$R/sc/systemctl"
 run() {
   local name="$1" out code
-  out="$(APP="$R" bash -c "set -euo pipefail; $LOCK
+  out="$(APP="$R" PATH="$R/sc:$PATH" bash -c "set -euo pipefail; FROM=''; $LOCK
 echo went-on" 2>&1)"
   code=$?
   echo "case $name: exit $code | $(printf '%s' "$out" | tr '\n' '|')"

@@ -455,9 +455,21 @@ msgstr "Gumzo na {name} limeisha — amekuwa mbali kwa muda"
 msgid "Chats"
 msgstr "Mazungumzo"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Check for updates"
+msgstr "Angalia masasisho"
+
 #: priv/static/app.js
 msgid "Check the {fields} (up to {max} letters each)."
 msgstr "Angalia {fields} (herufi zisizozidi {max} kila moja)."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Checking it answers"
+msgstr "Inakagua kama inajibu"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Checking its signature"
+msgstr "Inakagua sahihi yake"
 
 #: priv/static/app.js
 msgid "Checking…"
@@ -495,9 +507,17 @@ msgstr "Thibitisha kwa Google kuwa ni wewe ili kufungua paneli ya msimamizi."
 msgid "Confirm it's you with Google, then tap Remove again."
 msgstr "Thibitisha kwa Google kuwa ni wewe, kisha gusa Ondoa tena."
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Confirm it's you with Google, then tap Update again."
+msgstr "Thibitisha kwa Google kuwa ni wewe, kisha gusa Sasisha tena."
+
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Confirmed — tap Remove again."
 msgstr "Imethibitishwa — gusa Ondoa tena."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Confirmed — tap Update again."
+msgstr "Imethibitishwa — gusa Sasisha tena."
 
 #: priv/static/index.html
 msgid "Connecting…"
@@ -515,7 +535,7 @@ msgstr "Barua pepe ya mawasiliano"
 msgid "Continue with Facebook"
 msgstr "Endelea na Facebook"
 
-#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex, priv/static/index.html
 msgid "Continue with Google"
 msgstr "Endelea na Google"
 
@@ -530,6 +550,10 @@ msgstr "Nakili"
 #: priv/static/app.js
 msgid "Copy message"
 msgstr "Nakili ujumbe"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Copying the database"
+msgstr "Inanakili hifadhidata"
 
 #: priv/static/app.js
 msgid "Couldn't accept"
@@ -566,6 +590,10 @@ msgstr "Imeshindwa kufuta akaunti yako. Umetolewa kwenye akaunti — ingia tena 
 #: priv/static/app.js
 msgid "Couldn't end the chat — try again"
 msgstr "Imeshindwa kumaliza gumzo — jaribu tena"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Couldn't get the newest version from GitHub — try again later."
+msgstr "Imeshindwa kupata toleo jipya zaidi kutoka GitHub — jaribu tena baadaye."
 
 #: priv/static/app.js
 msgid "Couldn't load messages — try again"
@@ -635,6 +663,10 @@ msgstr "Imeshindwa kuingia — jaribu tena"
 msgid "Couldn't sign out — try again"
 msgstr "Imeshindwa kutoka — jaribu tena"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Couldn't start the update — try again."
+msgstr "Imeshindwa kuanzisha sasisho — jaribu tena."
+
 #: priv/static/app.js
 msgid "Couldn't unblock — try again"
 msgstr "Imeshindwa kuondoa kizuizi — jaribu tena"
@@ -659,6 +691,10 @@ msgstr "Sarafu"
 msgctxt "the word typed to delete the account"
 msgid "DELETE"
 msgstr "FUTA"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Database changes"
+msgstr "Mabadiliko ya hifadhidata"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Decided"
@@ -726,6 +762,10 @@ msgstr "Usitaje nani aliripoti."
 msgid "Download"
 msgstr "Pakua"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Downloading {version}"
+msgstr "Inapakua {version}"
+
 #: priv/static/app.js
 msgid "Draft"
 msgstr "Rasimu"
@@ -785,6 +825,10 @@ msgstr "Kila mtu"
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Fake profile"
 msgstr "Wasifu bandia"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Finding the newest version"
+msgstr "Inatafuta toleo jipya zaidi"
 
 #: priv/static/app.js
 msgid "Finish your current ride first"
@@ -883,6 +927,10 @@ msgstr "Yuko kwenye safari sasa — marufuku itamaliza safari."
 #: priv/static/app.js
 msgid "In the demo: on this page only"
 msgstr "Kwenye onyesho: kwenye ukurasa huu tu"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Installing {version}"
+msgstr "Inasakinisha {version}"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Joined {date}"
@@ -1056,9 +1104,17 @@ msgstr "Haionyeshwi kamwe kwenye kadi yako. Huhifadhiwa kwenye simu hii hadi uta
 msgid "New messages"
 msgstr "Ujumbe mpya"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Newest release: {version}"
+msgstr "Toleo jipya zaidi: {version}"
+
 #: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No account"
 msgstr "Hakuna akaunti"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "No answer from the server — still asking."
+msgstr "Hakuna jibu kutoka kwa seva — bado tunauliza."
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No appeals waiting."
@@ -1104,6 +1160,10 @@ msgstr "Hakuna maombi ya safari yanayosubiri"
 msgid "No trips yet"
 msgstr "Bado hakuna safari"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "No update: {version} was the newest version."
+msgstr "Hakuna sasisho: {version} lilikuwa toleo jipya zaidi."
+
 #: priv/static/app.js
 msgid "None yet"
 msgstr "Bado hakuna"
@@ -1144,6 +1204,14 @@ msgstr "Haijaidhinishwa — wakati huo imekataliwa."
 msgid "Not available"
 msgstr "Haipatikani"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Not updated — stopped at: {step}. On the server: journalctl -u hoodride-update"
+msgstr "Haijasasishwa — imesimama kwenye: {step}. Kwenye seva: journalctl -u hoodride-update"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Not updated: this version wasn't installed by an update — update it once with deploy/deploy.sh on the server."
+msgstr "Haijasasishwa: toleo hili halikusakinishwa na sasisho — lisasishe mara moja kwa deploy/deploy.sh kwenye seva."
+
 #: priv/static/index.html
 msgid "Note (optional)"
 msgstr "Dokezo (si lazima)"
@@ -1167,6 +1235,10 @@ msgstr "Imezimwa — hakuna idhini inayohitajika"
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Offensive name or photo"
 msgstr "Jina au picha ya kuudhi"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "On the server: journalctl -u hoodride-update"
+msgstr "Kwenye seva: journalctl -u hoodride-update"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "One of these isn't right — check it and save again."
@@ -1518,6 +1590,10 @@ msgstr "Takriban hivi ndivyo kiungo kilichoshirikiwa kinavyoonekana"
 msgid "Run by: {operator} ({country})."
 msgstr "Inaendeshwa na: {operator} ({country})."
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Running: {version}"
+msgstr "Inaendesha: {version}"
+
 #: priv/static/sendfilter.js
 msgid "Safari Websites (or your browser's name, if you don't use Safari)"
 msgstr "Safari Websites (au jina la kivinjari chako, kama hutumii Safari)"
@@ -1630,7 +1706,7 @@ msgstr "Onyesha au ficha wachangiaji wa ramani"
 msgid "Shown wherever the app shows its car or raised hand — on buttons and the map."
 msgstr "Huonyeshwa popote programu inapoonyesha gari lake au mkono ulioinuliwa — kwenye vitufe na kwenye ramani."
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Sign in with Google"
 msgstr "Ingia kwa Google"
 
@@ -1658,6 +1734,10 @@ msgstr "Kuingia hakukufanikiwa — jaribu tena."
 msgid "Sign-in is busy right now — try again in a moment."
 msgstr "Kuingia kuna msongamano sasa hivi — jaribu tena baada ya muda mfupi."
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Signed out of the admin panel — sign in again to see the update."
+msgstr "Umetolewa kwenye paneli ya msimamizi — ingia tena ili uone sasisho."
+
 #: priv/static/app.js
 msgid "Signing in…"
 msgstr "Inaingia…"
@@ -1684,6 +1764,14 @@ msgstr "Kitu kingine"
 msgid "Source code on GitHub"
 msgstr "Msimbo chanzo kwenye GitHub"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Starting the update…"
+msgstr "Inaanzisha sasisho…"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Starting {version}"
+msgstr "Inaanzisha {version}"
+
 #: priv/static/app.js
 msgid "Still finding where you are — try again in a moment, or tap 📍 and pick it on the map"
 msgstr "Bado tunatafuta ulipo — jaribu tena baada ya muda mfupi, au gusa 📍 uchague kwenye ramani"
@@ -1691,6 +1779,18 @@ msgstr "Bado tunatafuta ulipo — jaribu tena baada ya muda mfupi, au gusa 📍 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Stop their reports"
 msgstr "Zuia ripoti zake"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Switched back to {old}, which didn't answer."
+msgstr "Imerudishwa kwenye {old}, ambayo haikujibu."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Switched back to {old}."
+msgstr "Imerudishwa kwenye {old}."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "System settings"
+msgstr "Mipangilio ya mfumo"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Take back approval"
@@ -1752,6 +1852,18 @@ msgstr "Abiria huyo hatafuti usafiri tena"
 msgid "That's a different Google account — sign out first to use it"
 msgstr "Hiyo ni akaunti nyingine ya Google — ondoka kwanza ili uitumie"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The app couldn't be stopped, so nothing was switched back."
+msgstr "Programu haikuweza kusimamishwa, kwa hiyo hakuna kilichorudishwa."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The app restarts during the update; people are reconnected by themselves."
+msgstr "Programu huwashwa upya wakati wa sasisho; kila mtu huunganishwa tena wenyewe."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The app was left stopped."
+msgstr "Programu iliachwa imesimama."
+
 #: priv/static/index.html
 msgid "The driver sees the addresses before accepting."
 msgstr "Dereva huona anwani kabla ya kukubali."
@@ -1771,6 +1883,18 @@ msgstr "Msimamizi wa mwisho hawezi kuondolewa."
 #: lib/hoodride/legal.ex
 msgid "The servers are in: {country}."
 msgstr "Seva ziko: {country}."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The update didn't start. On the server: systemctl status hoodride-update"
+msgstr "Sasisho halikuanza. Kwenye seva: systemctl status hoodride-update"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The update was stopped part way. On the server: journalctl -u hoodride-update"
+msgstr "Sasisho lilisimama katikati. Kwenye seva: journalctl -u hoodride-update"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The update's progress can't be read right now — still asking."
+msgstr "Maendeleo ya sasisho hayawezi kusomwa sasa hivi — bado tunauliza."
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Their appeal"
@@ -1800,6 +1924,10 @@ msgstr "Kivinjari hiki hakiwezi kuonyesha ramani — washa uongezaji kasi wa mau
 msgid "This can't be undone. Your account is removed, you're taken off the map, your conversations are closed, and you're signed out on every device. Signing in again later starts a new account."
 msgstr "Hatua hii haiwezi kutenduliwa. Akaunti yako itafutwa, utaondolewa kwenye ramani, mazungumzo yako yatafungwa na utatolewa kwenye vifaa vyote. Ukiingia tena baadaye, utaanza akaunti mpya."
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "This is the newest version."
+msgstr "Hili ndilo toleo jipya zaidi."
+
 #: lib/hoodride_web/admin_lists.ex
 msgid "This list has changed."
 msgstr "Orodha hii imebadilika."
@@ -1807,6 +1935,10 @@ msgstr "Orodha hii imebadilika."
 #: priv/static/notfound.html
 msgid "This page doesn't exist."
 msgstr "Ukurasa huu haupo."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "This version wasn't installed by an update: it was built on the server, or installed before updates existed. Update it once with deploy/deploy.sh on the server."
+msgstr "Toleo hili halikusakinishwa na sasisho: lilijengwa kwenye seva, au lilisakinishwa kabla masasisho hayajakuwepo. Lisasishe mara moja kwa deploy/deploy.sh kwenye seva."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Time zone for counts"
@@ -1888,13 +2020,37 @@ msgstr "Uendeshaji hatari"
 msgid "Up to 10 places — remove one to add another"
 msgstr "Hadi maeneo 10 — ondoa moja ili kuongeza jingine"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Update asked for"
+msgstr "Sasisho limeombwa"
+
 #: priv/static/app.js
 msgid "Update available — tap to reload"
 msgstr "Sasisho linapatikana — gusa ili upakie upya"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Update couldn't be started"
+msgstr "Sasisho halikuweza kuanzishwa"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Update to {version}"
+msgstr "Sasisha hadi {version}"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Updated to {version}."
+msgstr "Imesasishwa hadi {version}."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Updated {time}"
 msgstr "Imesasishwa {time}"
+
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Updates"
+msgstr "Masasisho"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Updates aren't set up on this server — run sudo bash deploy/setup.sh there once."
+msgstr "Masasisho hayajawekwa kwenye seva hii — endesha sudo bash deploy/setup.sh huko mara moja."
 
 #: priv/static/app.js
 msgid "Use here"
@@ -2420,6 +2576,18 @@ msgstr "{name} hayupo mtandaoni tena — jaribu dereva mwingine"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "{network}: not a link to that site (https only)."
 msgstr "{network}: si kiungo cha tovuti hiyo (https pekee)."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "{new} didn't answer."
+msgstr "{new} haikujibu."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "{new} didn't start."
+msgstr "{new} haikuanza."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "{new}'s database changes failed."
+msgstr "Mabadiliko ya hifadhidata ya {new} yameshindwa."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "{n} KB"

@@ -455,9 +455,21 @@ msgstr "แชทกับ {name} สิ้นสุดแล้ว เนื่
 msgid "Chats"
 msgstr "แชท"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Check for updates"
+msgstr "ตรวจหาอัปเดต"
+
 #: priv/static/app.js
 msgid "Check the {fields} (up to {max} letters each)."
 msgstr "ตรวจสอบ{fields} (ไม่เกิน {max} ตัวอักษรต่อช่อง)"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Checking it answers"
+msgstr "กำลังตรวจว่าตอบสนอง"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Checking its signature"
+msgstr "กำลังตรวจลายเซ็น"
 
 #: priv/static/app.js
 msgid "Checking…"
@@ -495,9 +507,17 @@ msgstr "ยืนยันกับ Google ว่าเป็นคุณเพ�
 msgid "Confirm it's you with Google, then tap Remove again."
 msgstr "ยืนยันกับ Google ว่าเป็นคุณ แล้วแตะ “นำออก” อีกครั้ง"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Confirm it's you with Google, then tap Update again."
+msgstr "ยืนยันกับ Google ว่าเป็นคุณ แล้วแตะ “อัปเดต” อีกครั้ง"
+
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Confirmed — tap Remove again."
 msgstr "ยืนยันแล้ว — แตะ “นำออก” อีกครั้ง"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Confirmed — tap Update again."
+msgstr "ยืนยันแล้ว — แตะ “อัปเดต” อีกครั้ง"
 
 #: priv/static/index.html
 msgid "Connecting…"
@@ -515,7 +535,7 @@ msgstr "อีเมลติดต่อ"
 msgid "Continue with Facebook"
 msgstr "ดำเนินการต่อด้วย Facebook"
 
-#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex, priv/static/index.html
 msgid "Continue with Google"
 msgstr "ดำเนินการต่อด้วย Google"
 
@@ -530,6 +550,10 @@ msgstr "คัดลอก"
 #: priv/static/app.js
 msgid "Copy message"
 msgstr "คัดลอกข้อความ"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Copying the database"
+msgstr "กำลังคัดลอกฐานข้อมูล"
 
 #: priv/static/app.js
 msgid "Couldn't accept"
@@ -566,6 +590,10 @@ msgstr "ลบบัญชีของคุณไม่ได้ คุณอ�
 #: priv/static/app.js
 msgid "Couldn't end the chat — try again"
 msgstr "จบแชทไม่ได้ โปรดลองอีกครั้ง"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Couldn't get the newest version from GitHub — try again later."
+msgstr "ดึงเวอร์ชันล่าสุดจาก GitHub ไม่ได้ — ลองอีกครั้งภายหลัง"
 
 #: priv/static/app.js
 msgid "Couldn't load messages — try again"
@@ -635,6 +663,10 @@ msgstr "ลงชื่อเข้าใช้ไม่ได้ โปรด�
 msgid "Couldn't sign out — try again"
 msgstr "ออกจากระบบไม่ได้ โปรดลองอีกครั้ง"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Couldn't start the update — try again."
+msgstr "เริ่มการอัปเดตไม่ได้ — ลองอีกครั้ง"
+
 #: priv/static/app.js
 msgid "Couldn't unblock — try again"
 msgstr "เลิกบล็อกไม่ได้ โปรดลองอีกครั้ง"
@@ -659,6 +691,10 @@ msgstr "สกุลเงิน"
 msgctxt "the word typed to delete the account"
 msgid "DELETE"
 msgstr "ลบ"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Database changes"
+msgstr "การเปลี่ยนแปลงฐานข้อมูล"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Decided"
@@ -725,6 +761,10 @@ msgstr "อย่าบอกว่าใครเป็นคนรายงา
 msgid "Download"
 msgstr "ดาวน์โหลด"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Downloading {version}"
+msgstr "กำลังดาวน์โหลด {version}"
+
 #: priv/static/app.js
 msgid "Draft"
 msgstr "ฉบับร่าง"
@@ -784,6 +824,10 @@ msgstr "ทุกคน"
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Fake profile"
 msgstr "โปรไฟล์ปลอม"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Finding the newest version"
+msgstr "กำลังหาเวอร์ชันล่าสุด"
 
 #: priv/static/app.js
 msgid "Finish your current ride first"
@@ -882,6 +926,10 @@ msgstr "กำลังอยู่ในการเดินทาง — ก�
 #: priv/static/app.js
 msgid "In the demo: on this page only"
 msgstr "ในเดโม: เฉพาะในหน้านี้"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Installing {version}"
+msgstr "กำลังติดตั้ง {version}"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Joined {date}"
@@ -1055,9 +1103,17 @@ msgstr "ไม่แสดงบนการ์ดของคุณเลย �
 msgid "New messages"
 msgstr "ข้อความใหม่"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Newest release: {version}"
+msgstr "เวอร์ชันล่าสุด: {version}"
+
 #: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No account"
 msgstr "ไม่มีบัญชี"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "No answer from the server — still asking."
+msgstr "ไม่มีการตอบกลับจากเซิร์ฟเวอร์ — ยังคงถามอยู่"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No appeals waiting."
@@ -1103,6 +1159,10 @@ msgstr "ไม่มีคำขอเดินทางที่รออยู
 msgid "No trips yet"
 msgstr "ยังไม่มีการเดินทาง"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "No update: {version} was the newest version."
+msgstr "ไม่มีการอัปเดต: {version} เป็นเวอร์ชันล่าสุดในตอนนั้น"
+
 #: priv/static/app.js
 msgid "None yet"
 msgstr "ยังไม่มี"
@@ -1143,6 +1203,14 @@ msgstr "ไม่ได้รับการอนุมัติ — ระห�
 msgid "Not available"
 msgstr "ไม่พร้อมใช้งาน"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Not updated — stopped at: {step}. On the server: journalctl -u hoodride-update"
+msgstr "ไม่ได้อัปเดต — หยุดที่: {step} บนเซิร์ฟเวอร์: journalctl -u hoodride-update"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Not updated: this version wasn't installed by an update — update it once with deploy/deploy.sh on the server."
+msgstr "ไม่ได้อัปเดต: เวอร์ชันนี้ไม่ได้ติดตั้งด้วยการอัปเดต — อัปเดตหนึ่งครั้งด้วย deploy/deploy.sh บนเซิร์ฟเวอร์"
+
 #: priv/static/index.html
 msgid "Note (optional)"
 msgstr "บันทึก (ไม่บังคับ)"
@@ -1166,6 +1234,10 @@ msgstr "ปิด — ไม่ต้องอนุมัติ"
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Offensive name or photo"
 msgstr "ชื่อหรือรูปภาพที่ไม่เหมาะสม"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "On the server: journalctl -u hoodride-update"
+msgstr "บนเซิร์ฟเวอร์: journalctl -u hoodride-update"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "One of these isn't right — check it and save again."
@@ -1516,6 +1588,10 @@ msgstr "ลิงก์ที่แชร์จะดูประมาณนี
 msgid "Run by: {operator} ({country})."
 msgstr "ดำเนินการโดย: {operator} ({country})"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Running: {version}"
+msgstr "กำลังทำงาน: {version}"
+
 #: priv/static/sendfilter.js
 msgid "Safari Websites (or your browser's name, if you don't use Safari)"
 msgstr "เว็บไซต์ Safari (หรือชื่อเบราว์เซอร์ของคุณ หากไม่ได้ใช้ Safari)"
@@ -1628,7 +1704,7 @@ msgstr "แสดงหรือซ่อนเครดิตของแผน
 msgid "Shown wherever the app shows its car or raised hand — on buttons and the map."
 msgstr "แสดงทุกที่ที่แอปแสดงรถหรือมือที่ยกขึ้น — บนปุ่มและบนแผนที่"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Sign in with Google"
 msgstr "เข้าสู่ระบบด้วย Google"
 
@@ -1656,6 +1732,10 @@ msgstr "เข้าสู่ระบบไม่สำเร็จ — ลอ�
 msgid "Sign-in is busy right now — try again in a moment."
 msgstr "ขณะนี้มีผู้ลงชื่อเข้าใช้จำนวนมาก โปรดลองอีกครั้งในอีกสักครู่"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Signed out of the admin panel — sign in again to see the update."
+msgstr "คุณออกจากระบบแผงผู้ดูแลระบบแล้ว — เข้าสู่ระบบอีกครั้งเพื่อดูการอัปเดต"
+
 #: priv/static/app.js
 msgid "Signing in…"
 msgstr "กำลังลงชื่อเข้าใช้…"
@@ -1682,6 +1762,14 @@ msgstr "อื่น ๆ"
 msgid "Source code on GitHub"
 msgstr "ซอร์สโค้ดบน GitHub"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Starting the update…"
+msgstr "กำลังเริ่มการอัปเดต…"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Starting {version}"
+msgstr "กำลังเริ่ม {version}"
+
 #: priv/static/app.js
 msgid "Still finding where you are — try again in a moment, or tap 📍 and pick it on the map"
 msgstr "ยังหาตำแหน่งของคุณอยู่ — ลองอีกครั้งในอีกสักครู่ หรือแตะ 📍 แล้วเลือกบนแผนที่"
@@ -1689,6 +1777,18 @@ msgstr "ยังหาตำแหน่งของคุณอยู่ — �
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Stop their reports"
 msgstr "หยุดการรายงานของคนนี้"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Switched back to {old}, which didn't answer."
+msgstr "สลับกลับไปที่ {old} แล้ว แต่ไม่ตอบสนอง"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Switched back to {old}."
+msgstr "สลับกลับไปที่ {old} แล้ว"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "System settings"
+msgstr "การตั้งค่าระบบ"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Take back approval"
@@ -1750,6 +1850,18 @@ msgstr "ผู้โดยสารคนนั้นไม่ได้หาร
 msgid "That's a different Google account — sign out first to use it"
 msgstr "นี่เป็นบัญชี Google อื่น ออกจากระบบก่อนเพื่อใช้บัญชีนั้น"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The app couldn't be stopped, so nothing was switched back."
+msgstr "หยุดแอปไม่ได้ จึงไม่ได้สลับกลับ"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The app restarts during the update; people are reconnected by themselves."
+msgstr "แอปจะเริ่มใหม่ระหว่างการอัปเดต ทุกคนจะเชื่อมต่อใหม่เอง"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The app was left stopped."
+msgstr "แอปถูกปล่อยให้หยุดไว้"
+
 #: priv/static/index.html
 msgid "The driver sees the addresses before accepting."
 msgstr "คนขับเห็นที่อยู่ก่อนรับงาน"
@@ -1769,6 +1881,18 @@ msgstr "ถอดผู้ดูแลระบบคนสุดท้ายไ
 #: lib/hoodride/legal.ex
 msgid "The servers are in: {country}."
 msgstr "เซิร์ฟเวอร์ตั้งอยู่ที่: {country}"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The update didn't start. On the server: systemctl status hoodride-update"
+msgstr "การอัปเดตไม่ได้เริ่ม บนเซิร์ฟเวอร์: systemctl status hoodride-update"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The update was stopped part way. On the server: journalctl -u hoodride-update"
+msgstr "การอัปเดตหยุดกลางคัน บนเซิร์ฟเวอร์: journalctl -u hoodride-update"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The update's progress can't be read right now — still asking."
+msgstr "ขณะนี้อ่านความคืบหน้าของการอัปเดตไม่ได้ — ยังคงถามอยู่"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Their appeal"
@@ -1798,6 +1922,10 @@ msgstr "เบราว์เซอร์นี้แสดงแผนที่
 msgid "This can't be undone. Your account is removed, you're taken off the map, your conversations are closed, and you're signed out on every device. Signing in again later starts a new account."
 msgstr "การดำเนินการนี้ไม่สามารถยกเลิกได้ ระบบจะลบบัญชีของคุณ นำคุณออกจากแผนที่ ปิดการสนทนาทั้งหมด และออกจากระบบในทุกอุปกรณ์ หากลงชื่อเข้าใช้อีกครั้งในภายหลัง จะเป็นการเริ่มบัญชีใหม่"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "This is the newest version."
+msgstr "นี่คือเวอร์ชันล่าสุด"
+
 #: lib/hoodride_web/admin_lists.ex
 msgid "This list has changed."
 msgstr "รายการนี้มีการเปลี่ยนแปลง"
@@ -1805,6 +1933,10 @@ msgstr "รายการนี้มีการเปลี่ยนแปล
 #: priv/static/notfound.html
 msgid "This page doesn't exist."
 msgstr "ไม่มีหน้านี้"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "This version wasn't installed by an update: it was built on the server, or installed before updates existed. Update it once with deploy/deploy.sh on the server."
+msgstr "เวอร์ชันนี้ไม่ได้ติดตั้งด้วยการอัปเดต: สร้างบนเซิร์ฟเวอร์ หรือติดตั้งก่อนที่จะมีการอัปเดต อัปเดตหนึ่งครั้งด้วย deploy/deploy.sh บนเซิร์ฟเวอร์"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Time zone for counts"
@@ -1886,13 +2018,37 @@ msgstr "ขับขี่อันตราย"
 msgid "Up to 10 places — remove one to add another"
 msgstr "ได้สูงสุด 10 แห่ง — ลบหนึ่งแห่งเพื่อเพิ่มแห่งอื่น"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Update asked for"
+msgstr "ขออัปเดตแล้ว"
+
 #: priv/static/app.js
 msgid "Update available — tap to reload"
 msgstr "มีอัปเดตใหม่ แตะเพื่อโหลดซ้ำ"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Update couldn't be started"
+msgstr "เริ่มการอัปเดตไม่ได้"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Update to {version}"
+msgstr "อัปเดตเป็น {version}"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Updated to {version}."
+msgstr "อัปเดตเป็น {version} แล้ว"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Updated {time}"
 msgstr "อัปเดตเมื่อ {time}"
+
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Updates"
+msgstr "อัปเดต"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Updates aren't set up on this server — run sudo bash deploy/setup.sh there once."
+msgstr "ยังไม่ได้ตั้งค่าการอัปเดตบนเซิร์ฟเวอร์นี้ — รัน sudo bash deploy/setup.sh ที่นั่นหนึ่งครั้ง"
 
 #: priv/static/app.js
 msgid "Use here"
@@ -2411,6 +2567,18 @@ msgstr "{name} ออฟไลน์แล้ว ลองคนขับคน�
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "{network}: not a link to that site (https only)."
 msgstr "{network}: ไม่ใช่ลิงก์ไปยังเว็บไซต์นั้น (https เท่านั้น)"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "{new} didn't answer."
+msgstr "{new} ไม่ตอบสนอง"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "{new} didn't start."
+msgstr "{new} ไม่เริ่มทำงาน"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "{new}'s database changes failed."
+msgstr "การเปลี่ยนแปลงฐานข้อมูลของ {new} ล้มเหลว"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "{n} KB"

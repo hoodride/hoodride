@@ -34,6 +34,8 @@ defmodule Hoodride.Application do
     Hoodride.SessionTokens.init_table()
     Hoodride.Blocks.init_table()
     HoodrideWeb.AdminAuth.init_table()
+    # (the admin's last Check for updates — wizard part 2)
+    Hoodride.Updates.init_table()
     # (the admin's pictures' bytes, read once — HoodrideWeb.BrandController)
     HoodrideWeb.BrandController.init_table()
     Hoodride.Admission.init_table()

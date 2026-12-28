@@ -1,0 +1,27 @@
+# /etc/systemd/system/hoodride-verify.service (setup.sh installs it).
+#
+# (round P20 — the A/B update standard: Android's update_verifier runs as
+# the system comes up and marks it good; systemd's boot assessment checks a
+# boot once it has started, with a check unit of its own) after EACH start of
+# the app — a reboot, a deploy, the admin starting it, an update's switch —
+# pulled in by hoodride.service (Wants=), run once it has started (After=):
+# once the app answers, a database copy kept from a stopped update is
+# settled and never named to put back again (deploy/update.sh --started).
+# `systemctl start hoodride` never waits for it (measured: systemd 255).
+# (round P25 — PartOf=, systemd's own tie of a helper to its service) the
+# app stopped or restarted: this check stopped or restarted with it — it
+# never reads the app's state (read mid-restart, it misled); measured
+# (systemd 255): one check running whenever the app is up — through
+# restarts, stop then start, crashes and the app's start limit. Its own
+# start limit off: every start of the app gets its check.
+[Unit]
+Description=Hood Ride: after a start, a stopped update's database copy settled once the app answers
+After=hoodride.service
+PartOf=hoodride.service
+StartLimitIntervalSec=0
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/hoodride-update --started
+# an update running: waited for (its own time has no limit), then judged
+TimeoutStartSec=infinity

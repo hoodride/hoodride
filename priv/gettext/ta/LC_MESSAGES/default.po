@@ -455,9 +455,21 @@ msgstr "{name} உடனான அரட்டை முடிந்தது: �
 msgid "Chats"
 msgstr "அரட்டைகள்"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Check for updates"
+msgstr "புதுப்பிப்புகளைப் பார்"
+
 #: priv/static/app.js
 msgid "Check the {fields} (up to {max} letters each)."
 msgstr "இவற்றைச் சரிபார்க்கவும்: {fields} (ஒவ்வொன்றும் அதிகபட்சம் {max} எழுத்துகள்)."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Checking it answers"
+msgstr "இது பதில் அளிக்கிறதா என்று சரிபார்க்கிறது"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Checking its signature"
+msgstr "கையொப்பத்தைச் சரிபார்க்கிறது"
 
 #: priv/static/app.js
 msgid "Checking…"
@@ -495,9 +507,17 @@ msgstr "நிர்வாகி பலகையைத் திறக்க, �
 msgid "Confirm it's you with Google, then tap Remove again."
 msgstr "இது நீங்கள்தான் என்று Google மூலம் உறுதிப்படுத்துங்கள், பிறகு மீண்டும் நீக்கு என்பதைத் தட்டுங்கள்."
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Confirm it's you with Google, then tap Update again."
+msgstr "இது நீங்கள்தான் என்று Google மூலம் உறுதிப்படுத்துங்கள், பிறகு மீண்டும் புதுப்பி என்பதைத் தட்டுங்கள்."
+
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Confirmed — tap Remove again."
 msgstr "உறுதிசெய்யப்பட்டது — மீண்டும் நீக்கு என்பதைத் தட்டுங்கள்."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Confirmed — tap Update again."
+msgstr "உறுதிசெய்யப்பட்டது — மீண்டும் புதுப்பி என்பதைத் தட்டுங்கள்."
 
 #: priv/static/index.html
 msgid "Connecting…"
@@ -515,7 +535,7 @@ msgstr "தொடர்பு மின்னஞ்சல்"
 msgid "Continue with Facebook"
 msgstr "Facebook மூலம் தொடர்க"
 
-#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex, priv/static/index.html
 msgid "Continue with Google"
 msgstr "Google மூலம் தொடர்க"
 
@@ -530,6 +550,10 @@ msgstr "நகலெடு"
 #: priv/static/app.js
 msgid "Copy message"
 msgstr "மெசேஜை நகலெடு"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Copying the database"
+msgstr "தரவுத்தளத்தை நகலெடுக்கிறது"
 
 #: priv/static/app.js
 msgid "Couldn't accept"
@@ -566,6 +590,10 @@ msgstr "உங்கள் கணக்கை நீக்க முடியவ
 #: priv/static/app.js
 msgid "Couldn't end the chat — try again"
 msgstr "அரட்டையை முடிக்க முடியவில்லை. மீண்டும் முயலவும்"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Couldn't get the newest version from GitHub — try again later."
+msgstr "GitHub-இலிருந்து சமீபத்திய பதிப்பைப் பெற முடியவில்லை — பிறகு மீண்டும் முயலுங்கள்."
 
 #: priv/static/app.js
 msgid "Couldn't load messages — try again"
@@ -635,6 +663,10 @@ msgstr "உள்நுழைய முடியவில்லை. மீண்
 msgid "Couldn't sign out — try again"
 msgstr "வெளியேற முடியவில்லை. மீண்டும் முயலவும்"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Couldn't start the update — try again."
+msgstr "புதுப்பிப்பைத் தொடங்க முடியவில்லை — மீண்டும் முயலுங்கள்."
+
 #: priv/static/app.js
 msgid "Couldn't unblock — try again"
 msgstr "தடையை நீக்க முடியவில்லை. மீண்டும் முயலவும்"
@@ -659,6 +691,10 @@ msgstr "நாணயம்"
 msgctxt "the word typed to delete the account"
 msgid "DELETE"
 msgstr "நீக்கு"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Database changes"
+msgstr "தரவுத்தள மாற்றங்கள்"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Decided"
@@ -726,6 +762,10 @@ msgstr "யார் புகார் செய்தார் என்று
 msgid "Download"
 msgstr "பதிவிறக்கு"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Downloading {version}"
+msgstr "{version} பதிவிறக்குகிறது"
+
 #: priv/static/app.js
 msgid "Draft"
 msgstr "வரைவு"
@@ -785,6 +825,10 @@ msgstr "அனைவரும்"
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Fake profile"
 msgstr "போலிச் சுயவிவரம்"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Finding the newest version"
+msgstr "சமீபத்திய பதிப்பைத் தேடுகிறது"
 
 #: priv/static/app.js
 msgid "Finish your current ride first"
@@ -883,6 +927,10 @@ msgstr "இப்போது பயணத்தில் உள்ளார் 
 #: priv/static/app.js
 msgid "In the demo: on this page only"
 msgstr "டெமோவில்: இந்தப் பக்கத்தில் மட்டும்"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Installing {version}"
+msgstr "{version} நிறுவுகிறது"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Joined {date}"
@@ -1056,9 +1104,17 @@ msgstr "உங்கள் கார்டில் ஒருபோதும் 
 msgid "New messages"
 msgstr "புதிய மெசேஜ்கள்"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Newest release: {version}"
+msgstr "சமீபத்திய பதிப்பு: {version}"
+
 #: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No account"
 msgstr "கணக்கு இல்லை"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "No answer from the server — still asking."
+msgstr "சேவையகத்திலிருந்து பதில் இல்லை — இன்னும் கேட்கிறது."
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No appeals waiting."
@@ -1104,6 +1160,10 @@ msgstr "காத்திருக்கும் பயணக் கோரி�
 msgid "No trips yet"
 msgstr "இன்னும் பயணங்கள் இல்லை"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "No update: {version} was the newest version."
+msgstr "புதுப்பிப்பு இல்லை: {version} தான் அப்போது சமீபத்திய பதிப்பு."
+
 #: priv/static/app.js
 msgid "None yet"
 msgstr "இன்னும் இல்லை"
@@ -1144,6 +1204,14 @@ msgstr "ஒப்புதல் இல்லை — இதற்கிடைய
 msgid "Not available"
 msgstr "கிடைக்கவில்லை"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Not updated — stopped at: {step}. On the server: journalctl -u hoodride-update"
+msgstr "புதுப்பிக்கப்படவில்லை — இங்கே நின்றது: {step}. சேவையகத்தில்: journalctl -u hoodride-update"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Not updated: this version wasn't installed by an update — update it once with deploy/deploy.sh on the server."
+msgstr "புதுப்பிக்கப்படவில்லை: இந்தப் பதிப்பு ஒரு புதுப்பிப்பால் நிறுவப்படவில்லை — சேவையகத்தில் ஒருமுறை deploy/deploy.sh மூலம் புதுப்பியுங்கள்."
+
 #: priv/static/index.html
 msgid "Note (optional)"
 msgstr "குறிப்பு (விருப்பத்துக்குரியது)"
@@ -1167,6 +1235,10 @@ msgstr "அணை — ஒப்புதல் தேவையில்லை"
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Offensive name or photo"
 msgstr "புண்படுத்தும் பெயர் அல்லது படம்"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "On the server: journalctl -u hoodride-update"
+msgstr "சேவையகத்தில்: journalctl -u hoodride-update"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "One of these isn't right — check it and save again."
@@ -1518,6 +1590,10 @@ msgstr "பகிர்ந்த இணைப்பு ஏறக்குறை�
 msgid "Run by: {operator} ({country})."
 msgstr "நடத்துபவர்: {operator} ({country})."
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Running: {version}"
+msgstr "இயங்குகிறது: {version}"
+
 #: priv/static/sendfilter.js
 msgid "Safari Websites (or your browser's name, if you don't use Safari)"
 msgstr "Safari இணையதளங்கள் (அல்லது Safari ஐப் பயன்படுத்தவில்லை என்றால் உங்கள் உலாவியின் பெயர்)"
@@ -1630,7 +1706,7 @@ msgstr "வரைபடத்தின் கிரெடிட்களைக�
 msgid "Shown wherever the app shows its car or raised hand — on buttons and the map."
 msgstr "ஆப் தன் காரையோ உயர்த்திய கையையோ காட்டும் எல்லா இடங்களிலும் காட்டப்படும் — பொத்தான்களிலும் வரைபடத்திலும்."
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Sign in with Google"
 msgstr "Google மூலம் உள்நுழை"
 
@@ -1658,6 +1734,10 @@ msgstr "உள்நுழைவு நடக்கவில்லை — மீ
 msgid "Sign-in is busy right now — try again in a moment."
 msgstr "உள்நுழைவு இப்போது நெரிசலாக உள்ளது. சிறிது நேரத்தில் மீண்டும் முயலவும்."
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Signed out of the admin panel — sign in again to see the update."
+msgstr "நிர்வாகி பலகத்திலிருந்து வெளியேற்றப்பட்டீர்கள் — புதுப்பிப்பைப் பார்க்க மீண்டும் உள்நுழையுங்கள்."
+
 #: priv/static/app.js
 msgid "Signing in…"
 msgstr "உள்நுழைகிறது…"
@@ -1684,6 +1764,14 @@ msgstr "வேறு ஏதாவது"
 msgid "Source code on GitHub"
 msgstr "GitHub இல் மூலக் குறியீடு"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Starting the update…"
+msgstr "புதுப்பிப்பைத் தொடங்குகிறது…"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Starting {version}"
+msgstr "{version} தொடங்குகிறது"
+
 #: priv/static/app.js
 msgid "Still finding where you are — try again in a moment, or tap 📍 and pick it on the map"
 msgstr "நீங்கள் எங்கே இருக்கிறீர்கள் என்று இன்னும் தேடுகிறோம் — சிறிது நேரத்தில் மீண்டும் முயலவும், அல்லது 📍 தட்டி வரைபடத்தில் தேர்ந்தெடுக்கவும்"
@@ -1691,6 +1779,18 @@ msgstr "நீங்கள் எங்கே இருக்கிறீர்�
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Stop their reports"
 msgstr "அவரின் புகார்களை நிறுத்து"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Switched back to {old}, which didn't answer."
+msgstr "மீண்டும் {old}-க்கு மாற்றப்பட்டது, அது பதில் அளிக்கவில்லை."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Switched back to {old}."
+msgstr "மீண்டும் {old}-க்கு மாற்றப்பட்டது."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "System settings"
+msgstr "கணினி அமைப்புகள்"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Take back approval"
@@ -1752,6 +1852,18 @@ msgstr "அந்தப் பயணி இப்போது பயணம் �
 msgid "That's a different Google account — sign out first to use it"
 msgstr "இது வேறொரு Google கணக்கு. அதைப் பயன்படுத்த முதலில் வெளியேறவும்"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The app couldn't be stopped, so nothing was switched back."
+msgstr "ஆப்பை நிறுத்த முடியவில்லை, எனவே எதுவும் திருப்பப்படவில்லை."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The app restarts during the update; people are reconnected by themselves."
+msgstr "புதுப்பிப்பின் போது ஆப் மறுதொடக்கம் ஆகும்; அனைவரும் தானாக மீண்டும் இணைக்கப்படுவார்கள்."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The app was left stopped."
+msgstr "ஆப் நிறுத்தப்பட்ட நிலையிலேயே விடப்பட்டது."
+
 #: priv/static/index.html
 msgid "The driver sees the addresses before accepting."
 msgstr "ஏற்கும் முன் டிரைவர் முகவரிகளைப் பார்ப்பார்."
@@ -1771,6 +1883,18 @@ msgstr "கடைசி நிர்வாகியை நீக்க முட
 #: lib/hoodride/legal.ex
 msgid "The servers are in: {country}."
 msgstr "சேவையகங்கள் உள்ள இடம்: {country}."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The update didn't start. On the server: systemctl status hoodride-update"
+msgstr "புதுப்பிப்பு தொடங்கவில்லை. சேவையகத்தில்: systemctl status hoodride-update"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The update was stopped part way. On the server: journalctl -u hoodride-update"
+msgstr "புதுப்பிப்பு பாதியில் நின்றது. சேவையகத்தில்: journalctl -u hoodride-update"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The update's progress can't be read right now — still asking."
+msgstr "புதுப்பிப்பின் முன்னேற்றத்தை இப்போது படிக்க முடியவில்லை — இன்னும் கேட்கிறது."
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Their appeal"
@@ -1800,6 +1924,10 @@ msgstr "இந்த உலாவியால் வரைபடத்தைக�
 msgid "This can't be undone. Your account is removed, you're taken off the map, your conversations are closed, and you're signed out on every device. Signing in again later starts a new account."
 msgstr "இதைச் செயல்தவிர்க்க முடியாது. உங்கள் கணக்கு அகற்றப்படும், வரைபடத்திலிருந்து நீங்கள் நீக்கப்படுவீர்கள், உங்கள் உரையாடல்கள் மூடப்படும், எல்லாச் சாதனங்களிலிருந்தும் வெளியேற்றப்படுவீர்கள். பிறகு மீண்டும் உள்நுழைந்தால் புதிய கணக்கு தொடங்கும்."
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "This is the newest version."
+msgstr "இதுவே சமீபத்திய பதிப்பு."
+
 #: lib/hoodride_web/admin_lists.ex
 msgid "This list has changed."
 msgstr "இந்தப் பட்டியல் மாறியுள்ளது."
@@ -1807,6 +1935,10 @@ msgstr "இந்தப் பட்டியல் மாறியுள்ள�
 #: priv/static/notfound.html
 msgid "This page doesn't exist."
 msgstr "இந்தப் பக்கம் இல்லை."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "This version wasn't installed by an update: it was built on the server, or installed before updates existed. Update it once with deploy/deploy.sh on the server."
+msgstr "இந்தப் பதிப்பு ஒரு புதுப்பிப்பால் நிறுவப்படவில்லை: இது சேவையகத்தில் உருவாக்கப்பட்டது, அல்லது புதுப்பிப்புகள் வருவதற்கு முன் நிறுவப்பட்டது. சேவையகத்தில் ஒருமுறை deploy/deploy.sh மூலம் புதுப்பியுங்கள்."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Time zone for counts"
@@ -1888,13 +2020,37 @@ msgstr "ஆபத்தான ஓட்டுதல்"
 msgid "Up to 10 places — remove one to add another"
 msgstr "அதிகபட்சம் 10 இடங்கள் — இன்னொன்றைச் சேர்க்க ஒன்றை அகற்றவும்"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Update asked for"
+msgstr "புதுப்பிப்பு கேட்கப்பட்டது"
+
 #: priv/static/app.js
 msgid "Update available — tap to reload"
 msgstr "புதுப்பிப்பு உள்ளது. மீண்டும் ஏற்ற தட்டவும்"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Update couldn't be started"
+msgstr "புதுப்பிப்பைத் தொடங்க முடியவில்லை"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Update to {version}"
+msgstr "{version}-க்குப் புதுப்பி"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Updated to {version}."
+msgstr "{version}-க்குப் புதுப்பிக்கப்பட்டது."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Updated {time}"
 msgstr "புதுப்பிக்கப்பட்டது {time}"
+
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Updates"
+msgstr "புதுப்பிப்புகள்"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Updates aren't set up on this server — run sudo bash deploy/setup.sh there once."
+msgstr "இந்தச் சேவையகத்தில் புதுப்பிப்புகள் அமைக்கப்படவில்லை — அங்கே ஒருமுறை sudo bash deploy/setup.sh இயக்குங்கள்."
 
 #: priv/static/app.js
 msgid "Use here"
@@ -2420,6 +2576,18 @@ msgstr "{name} ஆஃப்லைனுக்குச் சென்றுவ�
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "{network}: not a link to that site (https only)."
 msgstr "{network}: இது அந்தத் தளத்துக்கான இணைப்பு அல்ல (https மட்டும்)."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "{new} didn't answer."
+msgstr "{new} பதில் அளிக்கவில்லை."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "{new} didn't start."
+msgstr "{new} தொடங்கவில்லை."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "{new}'s database changes failed."
+msgstr "{new}-இன் தரவுத்தள மாற்றங்கள் தோல்வியடைந்தன."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "{n} KB"
