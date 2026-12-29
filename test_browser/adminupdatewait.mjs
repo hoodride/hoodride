@@ -95,7 +95,36 @@ await journey("adminupdatewait: Updates — busy answers waited out, a stalled a
   check(busyAgain.seen() >= 1, "the busy answer seen", busyAgain.seen());
   await busyAgain.stop();
 
-  step("(round P2) signed out mid-run (the update's restart ends every admin session): said, the page stops asking — never 'No answer — still asking' for good");
+  // (the 80-item check, C9 — reproduced: the app's own error, a 500, said as
+  // "No answer from the server" — RFC 9110: a 500 is the server answering,
+  // its own failure; a gateway's 502 relays none) said as an error, still
+  // asked; a normal answer takes it down
+  const failing = await ann.answerRequests([{ urlPattern: "*/admin/update/status", status: 500, headers: { "content-type": "text/html" }, body: "<html>Internal Server Error</html>" }]);
+  await ann.waitFor(`!document.getElementById("update-error").hidden`, "'answered with an error' for a 500", 15000);
+  check(await ann.eval(`document.getElementById("update-restarting").hidden`), "not 'No answer' for the app's own 500");
+  check(await ann.eval(`document.getElementById("update-error").textContent`).then((t) => t.includes("The server answered with an error — still asking.")), "its words");
+  // (asked on at its usual pace — up to the card's data-max-ms apart)
+  const before500 = failing.seen();
+  const t500 = Date.now();
+  while (failing.seen() <= before500 && Date.now() - t500 < 15000) await new Promise((r) => setTimeout(r, 200));
+  check(failing.seen() > before500, "still asked after the 500", { before500, seen: failing.seen() });
+  check(await ann.eval(`!document.getElementById("update-error").hidden`), "still said after the next 500");
+  await failing.stop();
+  await ann.waitFor(`document.getElementById("update-error").hidden`, "a normal answer takes 'an error' down", 15000);
+
+  // (test-gap review, 2026-12-29 — C9's other half) the run over, the card
+  // asked for again and the app answers it with its own error: said as an
+  // error there too — never "No answer" — asked on, then the card as it is
+  step("the run over, the card answered with an error: said as that, asked on, then shown");
+  const badCard = await ann.answerRequests([{ urlPattern: "*/admin/update/card*", status: 500, headers: { "content-type": "text/html" }, body: "<html>Internal Server Error</html>" }]);
+  await server("update_status 1766620002-9 done health");
+  await ann.waitFor(`!document.getElementById("update-error").hidden`, "'answered with an error' for the card's 500", 20000);
+  check(badCard.seen("http") >= 1, "the card's 500 seen", badCard.seen("http"));
+  check(await ann.eval(`document.getElementById("update-restarting").hidden`), "not 'No answer' for the card's 500");
+  await badCard.stop();
+  await ann.waitFor(`!document.getElementById("update").hasAttribute("data-watch")`, "the card as it is: nothing watched any more", 20000);
+
+  step("(round P2) signed out mid-run (idle or over its time, as in a long update): said, the page stops asking — never 'No answer — still asking' for good");
   await ann.goto(`${BASE}/admin/update`);
   await server("update_status 1766620002-9 running copy");
   await ann.goto(`${BASE}/admin/update`);

@@ -387,7 +387,7 @@ msgstr "Tidak dapat menyimpan lagi pada telefon ini"
 msgid "Can't save on this phone"
 msgstr "Tidak dapat menyimpan pada telefon ini"
 
-#: priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, priv/static/index.html
 msgid "Cancel"
 msgstr "Batal"
 
@@ -470,6 +470,10 @@ msgstr "Menyemak bahawa ia menjawab"
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Checking its signature"
 msgstr "Menyemak tandatangannya"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Checking the app answers"
+msgstr "Menyemak bahawa aplikasi menjawab"
 
 #: priv/static/app.js
 msgid "Checking…"
@@ -955,6 +959,10 @@ msgstr "Disimpan pada telefon ini sehingga anda log keluar"
 msgid "Language"
 msgstr "Bahasa"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Last checked {time}"
+msgstr "Kali terakhir disemak {time}"
+
 #: priv/static/app.js
 msgid "Laundromat on 3rd"
 msgstr "Dobi di Jalan 3"
@@ -1404,8 +1412,8 @@ msgid "Remove"
 msgstr "Buang"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Remove as admin"
-msgstr "Buang sebagai pentadbir"
+msgid "Remove as admin: {name}"
+msgstr "Buang sebagai pentadbir: {name}"
 
 #: priv/static/index.html
 msgid "Remove my number"
@@ -1877,6 +1885,10 @@ msgstr "Pemandu melihat ini sebelum menerima. Tulis alamat dalam Tempat ambil da
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "The last admin can't be removed."
 msgstr "Pentadbir terakhir tidak boleh dibuang."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The server answered with an error — still asking."
+msgstr "Pelayan menjawab dengan ralat — masih bertanya."
 
 #: lib/hoodride/legal.ex
 msgid "The servers are in: {country}."
@@ -2635,6 +2647,10 @@ msgstr "{steps} › Gunakan lokasi tepat"
 #: priv/static/sendfilter.js
 msgid "{steps}. {brand} reloads when you come back."
 msgstr "{steps}. {brand} dimuat semula apabila anda kembali."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "{version} is out now — tap Update again."
+msgstr "{version} sudah keluar — ketik Kemas kini sekali lagi."
 
 #: priv/static/app.js
 msgid "⏳ Slow down a sec"

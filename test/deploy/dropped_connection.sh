@@ -12,8 +12,10 @@ cat > "$R/systemctl.sh" <<SC
 #!/bin/bash
 rel="\$(basename "\$(readlink -f "$A/current")")"
 case "\$1" in
-  stop) echo stop >> "$A/log" ;;
-  start) echo "start \$rel" >> "$A/log"; [ "\$rel" = "$NEW" ] && echo "changed" >> "$R/db/hoodride.db"; exit 0 ;;
+  stop) echo stop >> "$A/log"; echo inactive > "$A/state" ;;
+  start) echo "start \$rel" >> "$A/log"; echo active > "$A/state"; [ "\$rel" = "$NEW" ] && echo "changed" >> "$R/db/hoodride.db"; exit 0 ;;
+  # (B5: db_copy.sh's restore asks — running until a stop)
+  show) cat "$A/state" 2>/dev/null || echo active ;;
 esac
 SC
 printf '#!/bin/bash\n[ "$1" = restore ] && echo restore >> "%s/log"\nexec bash "%s/deploy/db_copy.sh" "$@"\n' "$A" "$PROJ" > "$R/dbcopy.sh"

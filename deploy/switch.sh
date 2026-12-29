@@ -53,7 +53,9 @@ TAG="$(basename "$NEW")"
 LOG="${HOODRIDE_DEPLOY_LOG:-/var/tmp/hoodride-deploy.log}"
 # a log it can't write (another user's file, a read-only disk) must never
 # block anything — least of all putting the database back: none then
-: >> "$LOG" 2>/dev/null || LOG=/dev/null
+# (the 80-item check, B9 — bash applies redirections left to right: the
+# failed open's own error came before a 2>/dev/null after it) quiet: braced
+{ : >> "$LOG"; } 2>/dev/null || LOG=/dev/null
 
 # output gone (a dropped ssh connection) must never kill this half-way:
 # writing to it then just fails. Everything said also goes to $LOG
@@ -143,13 +145,26 @@ rollback() {
     mark result left_stopped
     exit 1
   fi
-  if ! "${DBCOPY[@]}" restore "$TAG" >> "$LOG" 2>&1; then
-    say "couldn't put the database back — the app is left STOPPED. The copy: /var/lib/hoodride-copies/$TAG"
-    mark result left_stopped
-    exit 1
-  fi
+  # (the 80-item check, B8) switched back FIRST: the app starts at boot —
+  # a reboot after the copy went back, still pointing at the new version,
+  # started it on the copy (its changes run again). Now any boot from here
+  # starts only the version before
+  if [ -n "$PREV" ] && [ -d "$PREV" ]; then point_at "$PREV"; fi
+  "${DBCOPY[@]}" restore "$TAG" >> "$LOG" 2>&1
+  case $? in
+    0) ;;
+    # (the 80-item check, B2 — reproduced: only the flush after the put-back
+    # failing was said as "couldn't put the database back") db_copy.sh's 3
+    3)
+      say "the database put back, but its last step on disk failed (which one: $LOG) — the app is left STOPPED. The copy: /var/lib/hoodride-copies/$TAG"
+      mark result left_stopped
+      exit 1 ;;
+    *)
+      say "couldn't put the database back — the app is left STOPPED. The copy: /var/lib/hoodride-copies/$TAG"
+      mark result left_stopped
+      exit 1 ;;
+  esac
   if [ -n "$PREV" ] && [ -d "$PREV" ]; then
-    point_at "$PREV"
     "${SYSTEMCTL[@]}" start hoodride
     if healthy previous; then
       say "switched back: $PREV"
@@ -183,6 +198,9 @@ fi
 # again. Set before the stop: no moment stopped without it (starting a
 # running app does nothing)
 trap '"${SYSTEMCTL[@]}" start hoodride' EXIT
+# (its copy's name said BEFORE it's made — written down first, as a
+# write-ahead log's: an updater killed in between still knows which it is)
+mark copying "$TAG"
 mark step copy
 "${SYSTEMCTL[@]}" stop hoodride
 if ! "${DBCOPY[@]}" snapshot "$TAG"; then
@@ -217,6 +235,20 @@ point_at "$NEW"
 mark step health
 if healthy; then
   trap - EXIT
+  # (the 80-item check, A27 — reproduced: "current" pointed elsewhere by
+  # hand while this started — the runbook's step 4 beside an update — and
+  # it said "live" while the other release ran) the release in place
+  # checked: another — said so; nothing undone under the admin's hands,
+  # the copy kept as the way back
+  now="$(current)"
+  if [ "$now" != "$NEW" ] && [ "$now" != "$(readlink -e "$NEW" 2>/dev/null || true)" ]; then
+    say "the release in place was changed meanwhile: ${now:-none} — not $NEW. Nothing switched back; the copy kept: /var/lib/hoodride-copies/$TAG"
+    mark result changed_meanwhile
+    # (its own code — test-gap review, 2026-12-29: the app runs from $NEW,
+    # started and answering; deploy.sh keeps that folder, never removing it
+    # as a release that didn't go live)
+    exit 4
+  fi
   # (round P8) its copy may now be rotated out like any other (a failed
   # settle only keeps it until age removes it)
   "${DBCOPY[@]}" settle "$TAG" >> "$LOG" 2>&1 || true

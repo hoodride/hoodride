@@ -387,7 +387,7 @@ msgstr "ذخیرهٔ بیشتر روی این گوشی ممکن نیست"
 msgid "Can't save on this phone"
 msgstr "ذخیره روی این گوشی ممکن نیست"
 
-#: priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, priv/static/index.html
 msgid "Cancel"
 msgstr "لغو"
 
@@ -470,6 +470,10 @@ msgstr "بررسی اینکه پاسخ می‌دهد"
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Checking its signature"
 msgstr "بررسی امضا"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Checking the app answers"
+msgstr "بررسی اینکه برنامه پاسخ می‌دهد"
 
 #: priv/static/app.js
 msgid "Checking…"
@@ -956,6 +960,10 @@ msgstr "تا وقتی خارج شوید روی این گوشی نگه داشته
 msgid "Language"
 msgstr "زبان"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Last checked {time}"
+msgstr "آخرین بررسی {time}"
+
 #: priv/static/app.js
 msgid "Laundromat on 3rd"
 msgstr "خشکشویی خیابان سوم"
@@ -1405,8 +1413,8 @@ msgid "Remove"
 msgstr "حذف"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Remove as admin"
-msgstr "حذف از مدیران"
+msgid "Remove as admin: {name}"
+msgstr "حذف از مدیران: {name}"
 
 #: priv/static/index.html
 msgid "Remove my number"
@@ -1879,6 +1887,10 @@ msgstr "راننده این را پیش از پذیرفتن می‌بیند. ن�
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "The last admin can't be removed."
 msgstr "نمی‌توان آخرین مدیر را حذف کرد."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The server answered with an error — still asking."
+msgstr "سرور با خطا پاسخ داد — همچنان در حال پرسیدن."
 
 #: lib/hoodride/legal.ex
 msgid "The servers are in: {country}."
@@ -2644,6 +2656,10 @@ msgstr "{steps} › Use precise location"
 #: priv/static/sendfilter.js
 msgid "{steps}. {brand} reloads when you come back."
 msgstr "{steps}. وقتی برگردید، {brand} دوباره بارگذاری می‌شود."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "{version} is out now — tap Update again."
+msgstr "{version} اکنون منتشر شده است — دوباره روی به‌روزرسانی بزنید."
 
 #: priv/static/app.js
 msgid "⏳ Slow down a sec"

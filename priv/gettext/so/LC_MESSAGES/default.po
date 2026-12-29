@@ -387,7 +387,7 @@ msgstr "Wax kale lagama kaydin karo taleefankan"
 msgid "Can't save on this phone"
 msgstr "Lagama kaydin karo taleefankan"
 
-#: priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, priv/static/index.html
 msgid "Cancel"
 msgstr "Jooji"
 
@@ -470,6 +470,10 @@ msgstr "Waxaa la hubinayaa inuu jawaabayo"
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Checking its signature"
 msgstr "Waxaa la hubinayaa saxiixa"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Checking the app answers"
+msgstr "Waxaa la hubinayaa in app-ku jawaabayo"
 
 #: priv/static/app.js
 msgid "Checking…"
@@ -956,6 +960,10 @@ msgstr "Taleefankan ayaa lagu hayaa ilaa aad ka baxdo"
 msgid "Language"
 msgstr "Luuqad"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Last checked {time}"
+msgstr "Markii ugu dambeysay ee la hubiyay {time}"
+
 #: priv/static/app.js
 msgid "Laundromat on 3rd"
 msgstr "Dhar-dhaqa waddada 3aad"
@@ -1405,8 +1413,8 @@ msgid "Remove"
 msgstr "Ka saar"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Remove as admin"
-msgstr "Ka saar maamulka"
+msgid "Remove as admin: {name}"
+msgstr "Ka saar maamulka: {name}"
 
 #: priv/static/index.html
 msgid "Remove my number"
@@ -1879,6 +1887,10 @@ msgstr "Darawalku wuxuu arkaa tan ka hor inta uusan aqbalin. Cinwaannada ku qor 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "The last admin can't be removed."
 msgstr "Maamulaha ugu dambeeya lama saari karo."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The server answered with an error — still asking."
+msgstr "Server-ku wuxuu ku jawaabay qalad — weli waa la weydiinayaa."
 
 #: lib/hoodride/legal.ex
 msgid "The servers are in: {country}."
@@ -2644,6 +2656,10 @@ msgstr "{steps} › Use precise location"
 #: priv/static/sendfilter.js
 msgid "{steps}. {brand} reloads when you come back."
 msgstr "{steps}. {brand} dib ayuu u furmayaa markaad soo noqoto."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "{version} is out now — tap Update again."
+msgstr "{version} hadda way soo baxday — mar kale taabo Cusboonaysii."
 
 #: priv/static/app.js
 msgid "⏳ Slow down a sec"

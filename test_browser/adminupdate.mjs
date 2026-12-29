@@ -165,7 +165,8 @@ await journey("adminupdate: Updates — check, Update (asks only), the steps liv
 
   step("an update asked for, its status unreadable meanwhile: 'Starting…' stays — never the run before's ending, never Update again");
   await server("update_status 1766620006-13 done health");
-  await ann.goto(`${BASE}/admin/update?started=1766620006-13`);
+  // (C3) the tap time with it — the wait counted from the tap
+  await ann.goto(`${BASE}/admin/update?started=1766620006-13&at=${Date.now()}`);
   await ann.waitFor(`!document.getElementById("update-waiting").hidden`, "'Starting…'", 10000);
   await server("update_status 1766620006-13 unknownword health");
   await ann.eval(`document.getElementById("update").setAttribute("data-start-ms", "300"), hoodAdmin.start()`);

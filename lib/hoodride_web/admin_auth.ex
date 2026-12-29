@@ -10,12 +10,17 @@ defmodule HoodrideWeb.AdminAuth do
 
   **Kept on the server** (review round 1, 2026-12-10): the cookie holds
   only a random token; its SHA-256, whose account it is, when it opened
-  and when it was last used live in memory here (`:admin_sessions`) — the
-  pattern of Phoenix's own sign-in tokens (phx.gen.auth). So "Sign out of
-  admin" deletes it, and a copy of the cookie taken before opens nothing
-  after (OWASP: logout must invalidate the session on the server; a cookie
-  session alone can't be). A restart of the app ends every admin session
-  (Google again) — fine for the one or two people it is.
+  and when it was last used are kept in the database (`admin_sessions`,
+  owner 2026-12-29 — the pattern of Phoenix's own sign-in tokens,
+  phx.gen.auth: an update's restart no longer signs the admins out),
+  read there on every request as phx.gen.auth reads its tokens — no copy
+  in memory (test-gap review, 2026-12-29: a cache let a sign-out racing
+  another request put the session back, and judged idle by a stale
+  minute). So "Sign out of admin" deletes it, and a copy of the cookie
+  taken before opens nothing after (OWASP: logout must invalidate the
+  session on the server; a cookie session alone can't be). When it was
+  last used: written at each admin page (never by a page's own background
+  asks).
 
   How long it lasts — OWASP's Session Management Cheat Sheet ("All
   sessions should implement an idle … timeout" and "an absolute timeout";
@@ -36,9 +41,9 @@ defmodule HoodrideWeb.AdminAuth do
   import Plug.Conn
   import Phoenix.Controller, only: [redirect: 2]
 
-  alias Hoodride.{Accounts, Admin}
+  import Ecto.Query, only: [from: 2]
+  alias Hoodride.{Accounts, Admin, Repo}
 
-  @table :admin_sessions
   @doc false
   # (the dashboard's re-check: Limits.admin_check_ms; tests shorten it)
   def check_ms,
@@ -48,12 +53,6 @@ defmodule HoodrideWeb.AdminAuth do
   def idle_s, do: div(Hoodride.Limits.admin_idle_ms(), 1000)
   @doc "Absolute limit, seconds (Hoodride.Limits)."
   def max_s, do: div(Hoodride.Limits.admin_max_ms(), 1000)
-
-  @doc "The admin sessions' table (Application.start)."
-  def init_table do
-    Hoodride.ETS.new(@table, [:named_table, :public, :set, read_concurrency: true])
-    :ok
-  end
 
   @doc """
   After a confirmed sign-in from /admin (AuthController): the admin step
@@ -137,18 +136,22 @@ defmodule HoodrideWeb.AdminAuth do
       if is_binary(code) and identity, do: Admin.claim(code, identity), else: :none
 
     admin? = !!identity and Admin.admin?(identity)
-    conn = conn |> delete_session(:admin_claim) |> sign_out()
+    conn = delete_session(conn, :admin_claim)
 
     cond do
+      # (test-gap review, 2026-12-29 — OWASP: a new session at sign-in, the
+      # old invalidated) the new one written FIRST: refused (busy), the old
+      # one kept; then the old one ended
       admin? ->
         now = System.os_time(:second)
-        {put_session(conn, :admin_token, new_session(identity, now, now)), :ok}
+        token = new_session(identity, now, now)
+        {conn |> sign_out() |> put_session(:admin_token, token), :ok}
 
       claimed == :invalid ->
-        {conn, "link"}
+        {sign_out(conn), "link"}
 
       true ->
-        {conn, "not_admin"}
+        {sign_out(conn), "not_admin"}
     end
   end
 
@@ -160,18 +163,46 @@ defmodule HoodrideWeb.AdminAuth do
   def new_session(identity, at, seen) do
     sweep(System.os_time(:second))
     token = Base.url_encode64(:crypto.strong_rand_bytes(32), padding: false)
-    :ets.insert(@table, {hash(token), identity, at, seen})
+    h = hash(token)
+
+    # (refused: nothing opened — open_or_busy/2 says busy)
+    Repo.insert_all("admin_sessions", [
+      %{token_hash: hex(h), identity: identity, opened_at: at, seen_at: seen}
+    ])
+
     token
   end
 
-  @doc "Ends the admin session (the app sign-in stays)."
+  @doc """
+  Ends the admin session (the app sign-in stays): its row deleted. The
+  database refusing raises (the caller says busy) — never a sign-out said
+  that didn't happen.
+  """
   def sign_out(conn) do
     case get_session(conn, :admin_token) do
-      token when is_binary(token) -> :ets.delete(@table, hash(token))
-      _ -> :ok
+      token when is_binary(token) ->
+        Repo.delete_all(from(s in "admin_sessions", where: s.token_hash == ^hex(hash(token))))
+
+      _ ->
+        :ok
     end
 
     delete_session(conn, :admin_token)
+  end
+
+  @doc """
+  An admin session already closed (idle, over, not this account's, no
+  longer an admin) let go: as `sign_out/1`, the database refusing only
+  logged — its row can't open again (`status/3` checks it all each time)
+  and the sweep takes it.
+  """
+  def let_go(conn) do
+    sign_out(conn)
+  rescue
+    e ->
+      if Hoodride.Repo.down?(e),
+        do: delete_session(conn, :admin_token),
+        else: reraise(e, __STACKTRACE__)
   end
 
   @doc """
@@ -226,28 +257,53 @@ defmodule HoodrideWeb.AdminAuth do
 
   defp user_identity(_), do: nil
 
-  # its row: {hash, identity, at, seen} or nil
+  # its row: {hash, identity, at, seen} or nil — the database's, read on
+  # every request (phx.gen.auth). The database refusing raises (status/3:
+  # busy)
   defp lookup(session) do
-    with token when is_binary(token) <- get(session, "admin_token"),
-         [row] <- :ets.lookup(@table, hash(token)) do
-      row
+    with token when is_binary(token) <- get(session, "admin_token") do
+      h = hash(token)
+
+      case Repo.one(
+             from(s in "admin_sessions",
+               where: s.token_hash == ^hex(h),
+               select: {s.identity, s.opened_at, s.seen_at}
+             )
+           ) do
+        {identity, at, seen} -> {h, identity, at, seen}
+        nil -> nil
+      end
     else
       _ -> nil
     end
   end
 
-  defp touch(session, now) do
+  @doc """
+  The admin session used at `now` (an admin page — never a page's own
+  background asks): written. The database refusing: the page shown all the
+  same, the idle clock as it was.
+  """
+  def touch(session, now) do
     case lookup(session) do
-      {h, _identity, _at, _seen} -> :ets.update_element(@table, h, {4, now})
-      nil -> false
+      {h, _identity, _at, _seen} ->
+        Repo.update_all(from(s in "admin_sessions", where: s.token_hash == ^hex(h)),
+          set: [seen_at: now]
+        )
+
+        true
+
+      nil ->
+        false
     end
+  rescue
+    e -> if Hoodride.Repo.down?(e), do: false, else: reraise(e, __STACKTRACE__)
   end
 
-  defp sweep(now) do
-    :ets.select_delete(@table, [{{:_, :_, :"$1", :_}, [{:<, :"$1", now - max_s()}], [true]}])
-  end
+  # ended ones (past their 8 hours, or idle past their limit) deleted
+  defp sweep(now), do: Admin.prune_sessions(now)
 
   defp hash(token), do: :crypto.hash(:sha256, token)
+  defp hex(h), do: Base.encode16(h, case: :lower)
 
   # ===== The plug (admin pages) =====
 
@@ -277,7 +333,7 @@ defmodule HoodrideWeb.AdminAuth do
 
       :closed ->
         conn
-        |> sign_out()
+        |> let_go()
         |> remember_page(opts, now)
         |> redirect(to: "/admin")
         |> halt()
@@ -287,7 +343,7 @@ defmodule HoodrideWeb.AdminAuth do
   # (round P3 — phx.gen.auth's maybe_store_return_to) a panel page asked
   # for by its address (a GET — never a page's own background asks, which
   # don't touch: :admin_watch) gone back to after signing in again — the
-  # Updates page, signed out by the update's own restart
+  # Updates page, signed out during a long update (idle or over its time)
   defp remember_page(conn, opts, now) do
     path = conn.request_path
 

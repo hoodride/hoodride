@@ -21,7 +21,12 @@ PartOf=hoodride.service
 StartLimitIntervalSec=0
 
 [Service]
-Type=oneshot
+# (the 80-item check, A16 + A22 — both reproduced on systemd 255) not a
+# oneshot: a oneshot's start job lasts until it ends — while it asked at
+# boot, `systemctl is-system-running` stayed "starting" and boot never
+# counted finished; and stopped before its TERM trap was set, it ended
+# "failed" (systemd.service: SIGTERM is a clean exit for every type but
+# oneshot). Started once it runs; it may ask, and wait for an update, as
+# long as it needs
+Type=exec
 ExecStart=/usr/local/sbin/hoodride-update --started
-# an update running: waited for (its own time has no limit), then judged
-TimeoutStartSec=infinity

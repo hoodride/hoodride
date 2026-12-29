@@ -387,7 +387,7 @@ msgstr "אי אפשר לשמור עוד בטלפון הזה"
 msgid "Can't save on this phone"
 msgstr "לא ניתן לשמור בטלפון הזה"
 
-#: priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, priv/static/index.html
 msgid "Cancel"
 msgstr "ביטול"
 
@@ -470,6 +470,10 @@ msgstr "בודק שהיא עונה"
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Checking its signature"
 msgstr "בודק את החתימה"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Checking the app answers"
+msgstr "בודק שהאפליקציה עונה"
 
 #: priv/static/app.js
 msgid "Checking…"
@@ -957,6 +961,10 @@ msgstr "נשמרות בטלפון הזה עד שתצא/י מהחשבון"
 msgid "Language"
 msgstr "שפה"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Last checked {time}"
+msgstr "בדיקה אחרונה {time}"
+
 #: priv/static/app.js
 msgid "Laundromat on 3rd"
 msgstr "המכבסה ברחוב 3"
@@ -1406,8 +1414,8 @@ msgid "Remove"
 msgstr "הסרה"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Remove as admin"
-msgstr "להסיר מהמנהלים"
+msgid "Remove as admin: {name}"
+msgstr "להסיר מהמנהלים: {name}"
 
 #: priv/static/index.html
 msgid "Remove my number"
@@ -1881,6 +1889,10 @@ msgstr "הנהג/ת רואה את זה לפני הקבלה. כתבו כתובו�
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "The last admin can't be removed."
 msgstr "אי אפשר להסיר את המנהל האחרון."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The server answered with an error — still asking."
+msgstr "השרת ענה בשגיאה — עדיין שואלים."
 
 #: lib/hoodride/legal.ex
 msgid "The servers are in: {country}."
@@ -2653,6 +2665,10 @@ msgstr "{steps} › שימוש במיקום מדויק"
 #: priv/static/sendfilter.js
 msgid "{steps}. {brand} reloads when you come back."
 msgstr "{steps}. {brand} ייטען מחדש כשחוזרים."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "{version} is out now — tap Update again."
+msgstr "גרסה {version} יצאה עכשיו — הקש שוב על עדכון."
 
 #: priv/static/app.js
 msgid "⏳ Slow down a sec"

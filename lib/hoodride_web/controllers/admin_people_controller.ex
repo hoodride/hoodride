@@ -29,6 +29,7 @@ defmodule HoodrideWeb.AdminPeopleController do
     only: [
       send_admin: 4,
       warn: 1,
+      fold_cancel: 1,
       failed: 1,
       failed_row: 1,
       ok: 1,
@@ -595,6 +596,7 @@ defmodule HoodrideWeb.AdminPeopleController do
             <input type="hidden" name="ban_at" value="#{p.banned_at}">
             <input type="hidden" name="q" value="#{e(q)}">#{view_field(ctx[:view])}
             <button type="submit" class="admin-button">#{fill(I18n.t(lang, "Lift the ban on {name}"), name: name_html(p.name))}</button>
+            #{fold_cancel(lang)}
           </form>
         </details>
         """
@@ -619,6 +621,7 @@ defmodule HoodrideWeb.AdminPeopleController do
             <p class="admin-muted">#{e(I18n.t(lang, "Don't name who reported them."))}</p>
             #{dismiss_sent_box(lang, sent[p.id], false, "ban-#{p.id}")}
             <button type="submit" class="admin-button admin-danger">#{fill(I18n.t(lang, "Ban {name}"), name: name_html(p.name))}</button>
+            #{fold_cancel(lang)}
           </form>
         </details>
         """
@@ -653,6 +656,7 @@ defmodule HoodrideWeb.AdminPeopleController do
               <input type="hidden" name="from" value="people">
               <input type="hidden" name="q" value="#{e(q)}">#{view_field(ctx[:view])}
               <button type="submit" class="admin-button admin-danger">#{fill(I18n.t(lang, "Take back approval: {name}"), name: name_html(p.name))}</button>
+              #{fold_cancel(lang)}
             </form>
           </details>
           """
@@ -756,6 +760,7 @@ defmodule HoodrideWeb.AdminPeopleController do
                         <textarea name="reason" id="reject-reason-#{p.id}" class="admin-input" rows="2" maxlength="#{Limits.reject_reason_chars()}"></textarea>
                       </label>
                       <button type="submit" class="admin-button admin-danger">#{fill(I18n.t(lang, "Reject {name}"), name: name_html(p.name))}</button>
+                      #{fold_cancel(lang)}
                     </form>
                   </details>
                 </div>
@@ -1015,6 +1020,7 @@ defmodule HoodrideWeb.AdminPeopleController do
                       <p class="admin-muted">#{e(I18n.t(lang, "Don't name who reported them."))}</p>
                       #{if t.deleted, do: "", else: dismiss_sent_box(lang, sent[t.target_id], false, "ban-#{t.target_id}")}
                       <button type="submit" class="admin-button admin-danger">#{fill(I18n.t(lang, "Ban {name}"), name: name_html(t.name))}</button>
+                      #{fold_cancel(lang)}
                     </form>
                   </details>
                   """
@@ -1036,6 +1042,7 @@ defmodule HoodrideWeb.AdminPeopleController do
                       <input type="hidden" name="user_id" value="#{t.target_id}">
                       <input type="hidden" name="upto" value="#{t.upto}">
                       <button type="submit" class="admin-button">#{fill(I18n.t(lang, "Dismiss reports: {name}"), name: name_html(t.name))}</button>
+                      #{fold_cancel(lang)}
                     </form>
                   </details>
                 </div>
@@ -1164,6 +1171,7 @@ defmodule HoodrideWeb.AdminPeopleController do
                       <input type="hidden" name="id" value="#{a.id}">
                       <input type="hidden" name="decision" value="lift">
                       <button type="submit" class="admin-button">#{fill(I18n.t(lang, "Lift the ban on {name}"), name: name_html(a.name))}</button>
+                      #{fold_cancel(lang)}
                     </form>
                   </details>
                   <details class="admin-confirm" id="keep-fold-#{a.id}" name="appeal-#{a.id}">
@@ -1173,6 +1181,7 @@ defmodule HoodrideWeb.AdminPeopleController do
                       <input type="hidden" name="id" value="#{a.id}">
                       <input type="hidden" name="decision" value="keep">
                       <button type="submit" class="admin-button admin-danger">#{fill(I18n.t(lang, "Keep the ban on {name}"), name: name_html(a.name))}</button>
+                      #{fold_cancel(lang)}
                     </form>
                   </details>
                 </div>

@@ -387,7 +387,7 @@ msgstr "Tähän puhelimeen ei voi tallentaa enempää"
 msgid "Can't save on this phone"
 msgstr "Tähän puhelimeen ei voi tallentaa"
 
-#: priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, priv/static/index.html
 msgid "Cancel"
 msgstr "Peruuta"
 
@@ -470,6 +470,10 @@ msgstr "Tarkistetaan, että se vastaa"
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Checking its signature"
 msgstr "Tarkistetaan allekirjoitus"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Checking the app answers"
+msgstr "Tarkistetaan, että sovellus vastaa"
 
 #: priv/static/app.js
 msgid "Checking…"
@@ -956,6 +960,10 @@ msgstr "Säilytetään tässä puhelimessa, kunnes kirjaudut ulos"
 msgid "Language"
 msgstr "Kieli"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Last checked {time}"
+msgstr "Tarkistettu viimeksi {time}"
+
 #: priv/static/app.js
 msgid "Laundromat on 3rd"
 msgstr "Pesula 3. kadulla"
@@ -1405,8 +1413,8 @@ msgid "Remove"
 msgstr "Poista"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Remove as admin"
-msgstr "Poista ylläpitäjistä"
+msgid "Remove as admin: {name}"
+msgstr "Poista ylläpitäjistä: {name}"
 
 #: priv/static/index.html
 msgid "Remove my number"
@@ -1879,6 +1887,10 @@ msgstr "Kuljettaja näkee tämän ennen hyväksymistä. Kirjoita osoitteet Nouto
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "The last admin can't be removed."
 msgstr "Viimeistä ylläpitäjää ei voi poistaa."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The server answered with an error — still asking."
+msgstr "Palvelin vastasi virheellä — kysytään yhä."
 
 #: lib/hoodride/legal.ex
 msgid "The servers are in: {country}."
@@ -2644,6 +2656,10 @@ msgstr "{steps} › Käytä tarkkaa sijaintia"
 #: priv/static/sendfilter.js
 msgid "{steps}. {brand} reloads when you come back."
 msgstr "{steps}. {brand} latautuu uudelleen, kun palaat."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "{version} is out now — tap Update again."
+msgstr "{version} on nyt julkaistu – napauta Päivitä uudelleen."
 
 #: priv/static/app.js
 msgid "⏳ Slow down a sec"

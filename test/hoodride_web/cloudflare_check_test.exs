@@ -8,10 +8,13 @@ defmodule HoodrideWeb.CloudflareCheckTest do
   """
   use ExUnit.Case, async: true
 
-  # (live = switch.sh succeeded: under set -e, deploy.sh stops there if not)
+  # (live = switch.sh succeeded: if not, deploy.sh removes the release that
+  # never went live and stops there — the 80-item check, A1)
   test "deploy.sh runs the check once the new release answers" do
     deploy = File.read!("deploy/deploy.sh")
-    [_, after_live] = String.split(deploy, ~s(/switch.sh" "$NEW"\n), parts: 2)
+    [_, rest] = String.split(deploy, ~s(if [ "$switched" != 0 ]; then\n), parts: 2)
+    [not_live, after_live] = String.split(rest, "\nfi\n", parts: 2)
+    assert not_live =~ ~r/\n\s*exit 1\z/
     assert after_live =~ ~r/\A\s*#.*\n\s*"\$HERE\/cloudflare_check\.sh"/
     assert deploy =~ "set -euo pipefail"
   end

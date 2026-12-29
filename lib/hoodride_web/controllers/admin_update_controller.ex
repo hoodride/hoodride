@@ -49,7 +49,7 @@ defmodule HoodrideWeb.AdminUpdateController do
   # the last 10 minutes, else this page asking for one), never while one
   # runs, never where updates aren't set up or the version is the admin's
   # own build
-  def start(conn, _params) do
+  def start(conn, params) do
     # (round P1) the last run, read BEFORE asking: the updater begins within
     # milliseconds — read after, the page took the new run for the old one
     status = Updates.status()
@@ -83,37 +83,51 @@ defmodule HoodrideWeb.AdminUpdateController do
         # check's; and recorded FIRST (OWASP: the attempt logged — a
         # database refusing stops it here, nothing asked of the server)
         newest =
-          case Updates.check() do
+          case Updates.check_now() do
             {:ok, v} -> v
             :error -> nil
           end
 
-        # (round P2 — CWE-367: the time between check and act kept short)
-        # the GitHub check took a while: another admin's update may have
-        # begun meanwhile — never a second asked on top of it
-        now = Updates.status()
+        # (the 80-item check, C5 — reproduced: "Update to X" from an older
+        # check installed Y, released since: the updater installs the
+        # newest) a newer one than the version tapped: shown, nothing asked
+        tapped = params["version"]
 
-        # (the run before — or none: the page waits for a NEW one)
-        before = if now, do: now.id, else: "none"
+        if is_binary(tapped) and is_binary(newest) and tapped != newest do
+          redirect(conn, to: "/admin/update?newer=1")
+        else
+          asked(conn, newest)
+        end
+    end
+  end
 
-        cond do
-          now && now.state == "running" ->
-            redirect(conn, to: "/admin/update")
+  # the newest known: asked of the server, unless a run began meanwhile
+  defp asked(conn, newest) do
+    # (round P2 — CWE-367: the time between check and act kept short)
+    # the GitHub check took a while: another admin's update may have
+    # begun meanwhile — never a second asked on top of it
+    now = Updates.status()
 
-          # (round P11) its status unreadable meanwhile — never a second asked
-          is_nil(now) and Updates.unreadable?() ->
-            redirect(conn, to: "/admin/update")
+    # (the run before — or none: the page waits for a NEW one)
+    before = if now, do: now.id, else: "none"
 
-          true ->
-            # (round P6) another admin's request for the same next run, its
-            # run not begun yet: nothing more asked — this admin waits on it too
-            case Updates.claim(before) do
-              :already ->
-                redirect(conn, to: "/admin/update?started=" <> before)
+    cond do
+      now && now.state == "running" ->
+        redirect(conn, to: "/admin/update")
 
-              {:ok, claim} ->
-                ask(conn, AdminAuth.admin_identity(conn), newest, before, claim)
-            end
+      # (round P11) its status unreadable meanwhile — never a second asked
+      is_nil(now) and Updates.unreadable?() ->
+        redirect(conn, to: "/admin/update")
+
+      true ->
+        # (round P6) another admin's request for the same next run, its
+        # run not begun yet: nothing more asked — this admin waits on it too
+        case Updates.claim(before) do
+          :already ->
+            redirect(conn, to: waiting_on(before))
+
+          {:ok, claim} ->
+            ask(conn, AdminAuth.admin_identity(conn), newest, before, claim)
         end
     end
   end
@@ -126,7 +140,7 @@ defmodule HoodrideWeb.AdminUpdateController do
 
     case Updates.request() do
       :ok ->
-        redirect(conn, to: "/admin/update?started=" <> before)
+        redirect(conn, to: waiting_on(before))
 
       {:error, _} ->
         Updates.unclaim(claim)
@@ -138,6 +152,31 @@ defmodule HoodrideWeb.AdminUpdateController do
     kind, reason ->
       Updates.unclaim(claim)
       :erlang.raise(kind, reason, __STACKTRACE__)
+  end
+
+  # (the 80-item check, C3 — reproduced: the status deleted by hand, then a
+  # ?started= page reloaded or restored by the browser: "Starting the
+  # update…", then a false "didn't start") the page after Update: the run
+  # before, and when Update was tapped (the server's clock, ms) — the wait
+  # counted from the tap, never from a reload
+  defp waiting_on(before),
+    do:
+      "/admin/update?started=" <>
+        before <> "&at=" <> Integer.to_string(System.os_time(:millisecond))
+
+  # what's left of the time a run has to begin, from the tap — none: no wait
+  # (a link without its time, older, or from ahead of this clock)
+  defp wait_left(params) do
+    with at when is_binary(at) <- params["at"],
+         {at, ""} <- Integer.parse(at),
+         ago = System.os_time(:millisecond) - at,
+         true <- ago >= 0,
+         left = Hoodride.Limits.admin_update_start_ms() - ago,
+         true <- left > 0 do
+      left
+    else
+      _ -> nil
+    end
   end
 
   # GET /admin/update/card — this page again, for its own script (round P2:
@@ -168,7 +207,11 @@ defmodule HoodrideWeb.AdminUpdateController do
     # (round P1) the run before the request, as Update read it — "none", or
     # a run's id; anything else isn't one
     started = params["started"]
-    started = if is_binary(started) and started =~ ~r/\A(none|\d{1,20}-\d{1,10})\z/, do: started
+    left = wait_left(params)
+
+    started =
+      if is_binary(started) and started =~ ~r/\A(none|\d{1,20}-\d{1,10})\z/ and left != nil,
+        do: started
 
     # (round P2) still WAITING for the asked-for run only while the last run
     # is the one before (or none): a newer one there is that run — running
@@ -182,6 +225,10 @@ defmodule HoodrideWeb.AdminUpdateController do
       end
 
     started? = started != nil
+    busy? = running? or started? or unreadable?
+    # (the 80-item check, C4 — reproduced: "tap Update again" said with no
+    # Update to tap) offered: set up, released, nothing going, a newer one
+    offered? = Updates.set_up?() and Updates.released?() and not busy? and newer(running) != nil
 
     note =
       case params do
@@ -204,7 +251,21 @@ defmodule HoodrideWeb.AdminUpdateController do
           failed(I18n.t(lang, "Couldn't start the update — try again."))
 
         %{"confirmed" => "1"} ->
-          ok(I18n.t(lang, "Confirmed — tap Update again."))
+          if offered?, do: ok(I18n.t(lang, "Confirmed — tap Update again.")), else: ""
+
+        # (the 80-item check, C5) a newer one out than the version tapped
+        %{"newer" => "1"} ->
+          case newer(running) do
+            nil ->
+              ""
+
+            v ->
+              # (as ok/1, the version in a <bdi>: fill/2 escapes the words)
+              ~s(<p class="admin-ok" role="status">) <>
+                fill(I18n.t(lang, "{version} is out now — tap Update again."),
+                  version: "<bdi>#{e(v)}</bdi>"
+                ) <> "</p>"
+          end
 
         %{"confirm" => "1"} ->
           confirm_first(lang)
@@ -214,14 +275,14 @@ defmodule HoodrideWeb.AdminUpdateController do
       end
 
     """
-    <section class="admin-card admin-wide" id="update"#{watch(status, running? or unreadable?, started)}>
+    <section class="admin-card admin-wide" id="update"#{watch(status, running? or unreadable?, started, left)}>
       <h2>#{e(I18n.t(lang, "Updates"))}</h2>
       #{note}
       <p>#{fill(I18n.t(lang, "Running: {version}"), version: ~s(<bdi id="update-running">#{e(running)}</bdi>))}</p>
       #{cond do
       not Updates.set_up?() -> if params["error"] == "setup", do: "", else: not_set_up(lang)
       not Updates.released?() -> ~s(<p class="admin-note" id="update-built">#{e(I18n.t(lang, "This version wasn't installed by an update: it was built on the server, or installed before updates existed. Update it once with deploy/deploy.sh on the server."))}</p>)
-      true -> actions(lang, running, running? or started? or unreadable?)
+      true -> actions(lang, running, busy?)
     end}
       #{~s(<p class="admin-note" id="update-unreadable"#{if unreadable?, do: "", else: " hidden"}>#{e(I18n.t(lang, "The update's progress can't be read right now — still asking."))} #{e(I18n.t(lang, "On the server: journalctl -u hoodride-update"))}</p>)}
       #{steps(lang, status, started?)}
@@ -231,7 +292,8 @@ defmodule HoodrideWeb.AdminUpdateController do
 
   # the page's script watches: a run going (or just asked for — the one
   # before named, so a NEW one is waited for), and what to say meanwhile
-  defp watch(status, running?, started) do
+  # (C3: data-start-ms what's left of the start time — counted from the tap)
+  defp watch(status, running?, started, left) do
     if running? or started != nil do
       before = if started not in [nil, "none"], do: started, else: ""
 
@@ -239,17 +301,38 @@ defmodule HoodrideWeb.AdminUpdateController do
       # page again only when the run has moved on)
       shown = if status, do: Enum.join([status.id, status.step, status.state], " "), else: ""
 
-      ~s( data-watch data-before="#{e(before)}" data-shown="#{e(shown)}" data-every-ms="#{Hoodride.Limits.admin_update_poll_ms()}" data-max-ms="#{Hoodride.Limits.admin_update_poll_max_ms()}" data-start-ms="#{Hoodride.Limits.admin_update_start_ms()}")
+      ~s( data-watch data-before="#{e(before)}" data-shown="#{e(shown)}" data-every-ms="#{Hoodride.Limits.admin_update_poll_ms()}" data-max-ms="#{Hoodride.Limits.admin_update_poll_max_ms()}" data-start-ms="#{left || Hoodride.Limits.admin_update_start_ms()}")
     else
       ""
     end
+  end
+
+  # the last check's newest, when newer than the running version — else nil
+  defp newer(running) do
+    case Updates.last_check() do
+      {{:ok, newest}, _at} -> if Updates.newer?(newest, running), do: newest
+      _ -> nil
+    end
+  end
+
+  # (the 80-item check, C15 — reproduced: "This is the newest version."
+  # stood for weeks after one check. Ubuntu's update-manager: "was up to date
+  # when the last check occurred"; Windows Update: "Last checked") when
+  defp checked(lang, at) do
+    t = DateTime.from_unix!(at)
+
+    ~s(<p class="admin-muted" id="update-checked">) <>
+      fill(I18n.t(lang, "Last checked {time}"),
+        time:
+          ~s(<time datetime="#{DateTime.to_iso8601(t)}" data-clock>#{Calendar.strftime(t, "%Y-%m-%d %H:%M")} UTC</time>)
+      ) <> "</p>"
   end
 
   # Check for updates, its answer, and Update (only to a NEWER release)
   defp actions(lang, running, busy?) do
     answer =
       case Updates.last_check() do
-        {{:ok, newest}, _at} ->
+        {{:ok, newest}, at} ->
           if Updates.newer?(newest, running) do
             ~s(<p id="update-newest">#{fill(I18n.t(lang, "Newest release: {version}"), version: "<bdi>#{e(newest)}</bdi>")}</p>) <>
               if busy?,
@@ -257,13 +340,14 @@ defmodule HoodrideWeb.AdminUpdateController do
                 else: """
                 <form method="post" action="/admin/update/start" class="admin-form">
                   #{csrf()}
+                  <input type="hidden" name="version" value="#{e(newest)}">
                   <p class="admin-muted">#{e(I18n.t(lang, "The app restarts during the update; people are reconnected by themselves."))}</p>
                   <button type="submit" class="admin-button" id="update-start">#{fill(I18n.t(lang, "Update to {version}"), version: "<bdi>#{e(newest)}</bdi>")}</button>
                 </form>
                 """
           else
             ~s(<p id="update-newest">#{e(I18n.t(lang, "This is the newest version."))}</p>)
-          end
+          end <> checked(lang, at)
 
         _ ->
           ""
@@ -285,11 +369,15 @@ defmodule HoodrideWeb.AdminUpdateController do
   # the last run's steps, each marked done / now / stopped / to do, and
   # its result; asked for and not begun yet: "Starting…"
   defp steps(lang, status, started?) do
-    # (round P2) signed out meanwhile — an update restarts the app, which
-    # ends every admin session: said, and the page stops asking
+    # (round P2) signed out meanwhile — the admin session idle or over its
+    # time during a long update (a restart alone keeps it: AdminAuth): said,
+    # and the page stops asking
+    # (the 80-item check, C9 — RFC 9110: a 500 is the server answering,
+    # its own failure; the tunnel's 502/530 relays no answer)
     waiting =
       ~s(<p class="admin-muted" id="update-waiting"#{if started?, do: "", else: " hidden"}>#{e(I18n.t(lang, "Starting the update…"))}</p>) <>
         ~s(<p class="admin-note" id="update-restarting" hidden>#{e(I18n.t(lang, "No answer from the server — still asking."))}</p>) <>
+        ~s(<p class="admin-note" id="update-error" hidden>#{e(I18n.t(lang, "The server answered with an error — still asking."))}</p>) <>
         ~s(<p class="admin-note" id="update-nostart" hidden>#{e(I18n.t(lang, "The update didn't start. On the server: systemctl status hoodride-update"))}</p>) <>
         ~s(<p class="admin-note" id="update-signedout" hidden>#{e(I18n.t(lang, "Signed out of the admin panel — sign in again to see the update."))} <a href="/admin/update">#{e(I18n.t(lang, "Sign in with Google"))}</a></p>)
 
@@ -308,8 +396,13 @@ defmodule HoodrideWeb.AdminUpdateController do
 
         # (round P5) the newest not known yet (still asking GitHub, or it
         # ended there): the first step alone — no step named without its
-        # version
-        steps = if s.to == "", do: ["check"], else: Updates.steps()
+        # version; (C11) asking the app first: that step alone
+        steps =
+          cond do
+            s.step == "answers" -> ["answers"]
+            s.to == "" -> ["check"]
+            true -> Updates.steps()
+          end
 
         items =
           steps
@@ -345,6 +438,7 @@ defmodule HoodrideWeb.AdminUpdateController do
     v = s.to
 
     case step do
+      "answers" -> I18n.t(lang, "Checking the app answers")
       "check" -> I18n.t(lang, "Finding the newest version")
       "download" -> sub(I18n.t(lang, "Downloading {version}"), version: v)
       "verify" -> I18n.t(lang, "Checking its signature")

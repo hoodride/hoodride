@@ -37,6 +37,7 @@ defmodule HoodrideWeb.AdminController do
       send_page: 3,
       send_admin: 4,
       warn: 1,
+      fold_cancel: 1,
       failed: 1,
       ok: 1,
       avatar: 2,
@@ -72,7 +73,7 @@ defmodule HoodrideWeb.AdminController do
 
       true ->
         conn
-        |> AdminAuth.sign_out()
+        |> AdminAuth.let_go()
         |> send_page(lang, solo(sign_in(conn, lang, params["signin"], false)))
     end
   end
@@ -95,7 +96,12 @@ defmodule HoodrideWeb.AdminController do
   def admins(conn, params) do
     lang = HoodrideWeb.Lang.pick(conn)
 
-    send_admin(conn, lang, "/admin/admins", admins_page(lang, params))
+    send_admin(
+      conn,
+      lang,
+      "/admin/admins",
+      admins_page(lang, params, AdminAuth.admin_identity(conn))
+    )
   end
 
   # POST /admin/admins/remove (admins only) — Phoenix's "sudo mode": a
@@ -106,6 +112,11 @@ defmodule HoodrideWeb.AdminController do
   # Chrome and Safari refuse the submit (MDN form-action; round 38)
   def remove_admin(conn, %{"identity" => identity}) when is_binary(identity) do
     cond do
+      # (yourself — the page never offers it: refused first, never sent to
+      # confirm with Google for what can only be refused)
+      identity == AdminAuth.admin_identity(conn) ->
+        redirect(conn, to: "/admin/admins")
+
       not AdminAuth.sudo?(conn) ->
         conn
         |> put_session(:admin_return, "/admin/admins?confirmed=1")
@@ -123,7 +134,8 @@ defmodule HoodrideWeb.AdminController do
           :last ->
             redirect(conn, to: "/admin/admins?error=last")
 
-          :none ->
+          # (yourself — the page never offers it: refused, as one gone)
+          why when why in [:none, :self] ->
             redirect(conn, to: "/admin/admins")
         end
     end
@@ -210,9 +222,13 @@ defmodule HoodrideWeb.AdminController do
     |> send_resp(200, Hoodride.ErrorLog.read())
   end
 
-  # POST /admin/sign-out — ends the admin time; the app sign-in stays
+  # POST /admin/sign-out — ends the admin time; the app sign-in stays.
+  # (the database refusing: busy, try again — never a sign-out a restart
+  # would undo: owner, 2026-12-29, admin sessions in the database)
   def sign_out(conn, _params) do
     conn |> AdminAuth.sign_out() |> redirect(to: "/admin")
+  rescue
+    e -> if Hoodride.Repo.down?(e), do: AdminAuth.busy(conn), else: reraise(e, __STACKTRACE__)
   end
 
   # Sign in with Google. Signed out: a whole sign-in from here — with
@@ -772,7 +788,7 @@ defmodule HoodrideWeb.AdminController do
 
   # The Admins page: each admin (photo, name, since when) with Remove — two
   # steps (Remove, then "Remove as admin" — no script needed: <details>)
-  defp admins_page(lang, params) do
+  defp admins_page(lang, params, me) do
     note =
       case params do
         %{"removed" => "1"} -> ok(I18n.t(lang, "Removed."))
@@ -786,18 +802,29 @@ defmodule HoodrideWeb.AdminController do
       for a <- Admin.admins() do
         name = a.name || I18n.t(lang, "No account")
 
+        # (owner, 2026-12-29) never on your own row — another admin removes
+        # you (Admin.remove_admin/2: :self); so never for the only admin.
+        # Its button red, naming whom — as Ban, Reject, Take back approval
+        remove =
+          if a.identity == me,
+            do: "",
+            else: """
+            <details class="admin-confirm">
+              <summary class="admin-link">#{e(I18n.t(lang, "Remove"))}</summary>
+              <form method="post" action="/admin/admins/remove">
+                #{csrf()}
+                <input type="hidden" name="identity" value="#{e(a.identity)}">
+                <button type="submit" class="admin-button admin-danger">#{fill(I18n.t(lang, "Remove as admin: {name}"), name: name_html(name))}</button>
+                #{fold_cancel(lang)}
+              </form>
+            </details>
+            """
+
         """
         <li class="admin-person">
           #{avatar(a.photo, name)}
           <div class="admin-person-text"><strong>#{name_html(name)}</strong><span>#{fill(I18n.t(lang, "Admin since {date}"), date: date(a.since))}</span></div>
-          <details class="admin-confirm">
-            <summary class="admin-link">#{e(I18n.t(lang, "Remove"))}</summary>
-            <form method="post" action="/admin/admins/remove">
-              #{csrf()}
-              <input type="hidden" name="identity" value="#{e(a.identity)}">
-              <button type="submit" class="admin-button">#{e(I18n.t(lang, "Remove as admin"))}</button>
-            </form>
-          </details>
+          #{remove}
         </li>
         """
       end

@@ -97,3 +97,7 @@ config :hoodride, :any_device, true
 
 # the test-only pause points that force a race (Hoodride.RaceHooks)
 config :hoodride, race_hooks: true
+
+# (the 80-item check, C1) every Check for updates asks the stand-in GitHub
+# — the answers differ test to test (one test turns the reuse on)
+config :hoodride, update_check_reuse_s: 0

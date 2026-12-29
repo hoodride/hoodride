@@ -103,7 +103,8 @@ main() {
 #           switch back to); interrupted: cut off — --stopped
 #   step    check | download | verify | settings | install | copy |
 #           changes | start | health — in that order: the step running, or
-#           the one it ended at
+#           the one it ended at; (the 80-item check, C11) answers, before
+#           check, only in a run carrying a copy: the app asked if it answers
 #   from    the version that was running · to: the newest
 #   boot    the boot it ran in (the kernel's boot_id)
 #   copy    (round P16) its database copy, once made (YYYYMMDD-HHMMSS)
@@ -136,6 +137,7 @@ finish() { S_STATE="$1"; put; }
 
 label() {
   case "$1" in
+    answers) echo "checking the app answers" ;;
     check) echo "finding the newest version" ;;
     download) echo "downloading $S_TO" ;;
     verify) echo "checking its signature" ;;
@@ -164,7 +166,7 @@ said_stopped() {
   case " $STEPS " in *" $sp "*) ;; *) return 0 ;; esac
   fr="$(sed -n 's/^from=//p' <<<"$snap")"; version_ok "$fr" || fr="?"
   to="$(sed -n 's/^to=//p' <<<"$snap")"; version_ok "$to" || to="?"
-  cp="$(sed -n 's/^copy=//p' <<<"$snap")"; [[ "$cp" =~ ^[0-9]{8}-[0-9]{6}$ ]] || cp=""
+  cp="$(copy_made "$snap")"
   echo "update: the update before this one was stopped at: $(S_TO="$to" label "$sp") (from $fr to $to)${cp:+; its database copy: $cp}"
 }
 
@@ -203,6 +205,26 @@ orig_of() {
 # db_copy.sh restore would still put it back over what was written since
 settle_orig() {
   [ -z "$S_ORIG" ] || rm -f -- "$COPIES/${S_ORIG%% *}/unsettled"
+  # (the 80-item check, A4/A9 — reproduced: a run cut off after its own
+  # copy, carrying an earlier one, left its own copy marked, named nowhere)
+  # the app answered after it too: settled with it
+  [ -z "$S_CUT" ] || rm -f -- "$COPIES/$S_CUT/unsettled"
+}
+# the copy of a run cut off after it, beside the earlier one it carried —
+# the status's own copy=, checked, when it isn't the carried one
+cut_copy() {
+  local c
+  c="$(copy_made "$1")"
+  [ -n "$c" ] && [ "$c" != "${2%% *}" ] && [ -e "$COPIES/$c/unsettled" ] && echo "$c"
+  return 0
+}
+# a status's own copy=, once it's a finished one (db_copy.sh's "complete":
+# one that can be put back) — its name is written before it's made
+copy_made() {
+  local c
+  c="$(sed -n 's/^copy=//p' <<<"$1" | head -1)"
+  [[ "$c" =~ ^[0-9]{8}-[0-9]{6}$ ]] && [ -e "$COPIES/$c/complete" ] && echo "$c"
+  return 0
 }
 # what a run carries in from the status before it: its "orig" — else (a run
 # cut off in its changes, or after them, has no "orig" of its own yet: its
@@ -212,9 +234,17 @@ carried() {
   local o
   o="$(orig_of "$1")"
   if [ -z "$o" ]; then
+    # (the 80-item check, A6 — reproduced: killed right after the switch
+    # printed its copy, before it was written down — the changes begun, the
+    # copy named nowhere) its name is written BEFORE it's made (switch.sh's
+    # "::copying"; test-gap review, 2026-12-29: guessed from the status
+    # file's time, a later deploy's copy was taken for it): cut off at that
+    # step, it counts only once finished
     case "$(sed -n 's/^state=//p' <<<"$1"):$(sed -n 's/^step=//p' <<<"$1")" in
-      running:copy | running:changes | running:start | running:health | \
-        interrupted:copy | interrupted:changes | interrupted:start | interrupted:health)
+      running:copy | interrupted:copy)
+        o="$(orig_of "orig=$(copy_made "$1") $(sed -n 's/^from=//p' <<<"$1" | head -1)")" ;;
+      running:changes | running:start | running:health | \
+        interrupted:changes | interrupted:start | interrupted:health)
         o="$(orig_of "orig=$(sed -n 's/^copy=//p' <<<"$1" | head -1) $(sed -n 's/^from=//p' <<<"$1" | head -1)")" ;;
     esac
   fi
@@ -305,12 +335,17 @@ run() {
   ( umask 077; : >> "$STATE/.run.lock" )
   chmod 0600 "$STATE/.run.lock"
   exec 8<"$STATE/.run.lock"
-  flock -n 8 || { echo "update: an update is already running"; exit 1; }
+  # (the 80-item check, A3 — reproduced: asked within milliseconds of an
+  # app start, the lock held a moment by --started's read refused the run,
+  # its request used up) a moment's hold waited for — 5 s at most, as
+  # --stopped waits; a run that holds it is still refused
+  flock -w 5 8 || { echo "update: an update is already running"; exit 1; }
   local prev
   prev="$(cat -- "$STATUS" 2>/dev/null || true)"
   said_stopped "$prev"
   ID="$(date +%s)-$$"; S_STATE=running; S_STEP=check; S_FROM=""; S_TO=""; S_COPY=""; S_AT="$(date +%s)"
   S_ORIG="$(carried "$prev")"
+  S_CUT=""; [ -z "$S_ORIG" ] || S_CUT="$(cut_copy "$prev" "$S_ORIG")"
   S_BOOT="$(head -c 64 "$BOOT_ID_FILE" 2>/dev/null | tr -cd '0-9a-f-' || true)"
   WORK="$STATE/work"
   # however it ends: root's copy removed, and never left saying "running"
@@ -325,7 +360,13 @@ run() {
   # request used up — one request, one run (systemd checks the path again
   # when this ends: still there, it starts again at once). Whatever is
   # there — a link removed as a link, a folder whole
-  step check
+  # (the 80-item check, C11 — reproduced: up to 30 s of asking the app said
+  # as "finding the newest version") a run carrying a copy asks the app first:
+  # said as that, its own step (Amex/SAP progress guidance: the current
+  # step's label, true as it changes)
+  local asks=""
+  [ -z "$S_ORIG" ] || asks=1
+  if [ -n "$asks" ]; then step answers; else step check; fi
   # (round P9 — the standard spool layout: root removes entries in a folder
   # the user owns whose parent is root's, so the folder itself can't be
   # swapped — /var/lib/hoodride under /var/lib; GNU rm -rf never follows a
@@ -345,9 +386,12 @@ run() {
   # answering now: what came before is settled — nothing to put back
   # (round P19: asked only once this run's status is written — sudo
   # hoodride-update waits WAIT seconds for it; the drop written at once)
-  if [ -n "$S_ORIG" ] && app_answers; then
-    settle_orig; S_ORIG=""; put
-    echo "update: the app answers — nothing from an earlier update to put back"
+  if [ -n "$asks" ]; then
+    if app_answers; then
+      settle_orig; S_ORIG=""; put
+      echo "update: the app answers — nothing from an earlier update to put back"
+    fi
+    step check
   fi
   rm -rf -- "$WORK"
 
@@ -438,6 +482,14 @@ run() {
     exit 1
   fi
 
+  # (the 80-item check, A28 — reproduced: an app that answered only after
+  # the start's asks gave up kept the earlier copy carried into this switch;
+  # one that then ended "down" named that EARLIER copy to put back, losing
+  # what was written on top of it) asked once more, right before the switch
+  if [ -n "$S_ORIG" ] && app_answers 1; then
+    settle_orig; S_ORIG=""; S_CUT=""; put
+    echo "update: the app answers — nothing from an earlier update to put back"
+  fi
   # the switch, AS THE ADMIN — deploy.sh from the same checked copy (it can
   # read it, not change it): the database copy, its changes, the start, the
   # check; switched back once if it fails. Its steps come back as
@@ -451,10 +503,14 @@ run() {
         [ -n "$S_ORIG" ] || [ -z "$S_COPY" ] || S_ORIG="$S_COPY $S_FROM"
         step changes
         ;;
+      # (its copy's name, before it's made: switch.sh)
+      "::copying "*)
+        if [[ "${line#::copying }" =~ ^[0-9]{8}-[0-9]{6}$ ]]; then S_COPY="${line#::copying }"; put; fi
+        ;;
       "::step copy" | "::step start" | "::step health")
         step "${line#::step }"
         ;;
-      "::result live" | "::result switched_back" | "::result down" | "::result not_stopped" | "::result left_stopped" | "::result unchanged" | "::result changes_running")
+      "::result live" | "::result switched_back" | "::result down" | "::result not_stopped" | "::result left_stopped" | "::result unchanged" | "::result changes_running" | "::result changed_meanwhile")
         result="${line#::result }"
         ;;
       ::*) ;;
@@ -474,16 +530,28 @@ run() {
       # (round P17) put back as before: nothing left to put back — unless
       # what this run put back was itself already changed by an earlier one
       case "$result" in switched_back | down) [ "$S_ORIG" != "$S_COPY $S_FROM" ] || S_ORIG="" ;; esac
+      # (the 80-item check, A14 — reproduced: switched back, the version
+      # before answering, an earlier copy carried in stayed named) the app
+      # answered after it: settled, as at a run's start (round P18)
+      if [ "$result" = switched_back ]; then settle_orig; S_ORIG=""; S_CUT=""; fi
       finish "$result"
       echo "update: $(ending "$result")"
       exit 1 ;;
     # (round P8 — facts: changes left running by a run cut off; the app
     # perhaps stopped by it — what's known, and where to look)
+    # (the 80-item check, A27) "current" pointed elsewhere by hand while
+    # the new version started: not live — said so, its copy kept carried
+    changed_meanwhile)
+      finish failed
+      echo "update: the release in place was changed meanwhile — $S_TO isn't live; the database copy kept"
+      exit 1 ;;
     changes_running)
       finish failed
       echo "update: nothing switched — database changes left running from an earlier update couldn't be stopped: journalctl -u hoodride-migrate"
       exit 1 ;;
     *)
+      # (the copy never made: its name, written before it, taken back)
+      [ -n "$S_COPY" ] && [ -z "$(copy_made "copy=$S_COPY")" ] && S_COPY=""
       finish failed
       echo "update: nothing switched — $S_FROM still runs"
       # (round P4) stopped by one of deploy.sh's own checks (above): the
@@ -544,12 +612,17 @@ follow() {
     # one between two looks is still printed (one we never saw end isn't
     # skipped)
     if [ "$S_STEP" != "$last" ]; then
-      local s seen="" found=""
-      for s in $STEPS; do
-        [ "$s" = "$last" ] && { seen=1; continue; }
-        if [ -z "$last" ] || [ -n "$seen" ]; then echo "  $(label "$s")"; fi
+      local s seen="" found="" from="$last"
+      # (C11) asking the app ("answers") is no step of the list: said alone,
+      # as it is (below); once past it, the list from its start
+      [ "$from" != answers ] || from=""
+      [ "$S_STEP" != answers ] || found=0
+      [ -n "$found" ] || for s in $STEPS; do
+        [ "$s" = "$from" ] && { seen=1; continue; }
+        if [ -z "$from" ] || [ -n "$seen" ]; then echo "  $(label "$s")"; fi
         [ "$s" = "$S_STEP" ] && { found=1; break; }
       done
+      [ "$found" != 0 ] || found=""
       # (a step not in the list: said as it is)
       [ -n "$found" ] || echo "  $(label "$S_STEP")"
       last="$S_STEP"
@@ -600,11 +673,11 @@ started() {
   ( umask 077; : >> "$STATE/.run.lock" )
   chmod 0600 "$STATE/.run.lock"
   exec 8<"$STATE/.run.lock"
-  local snap id o tmp
+  local snap id o tmp cut
   # (round P25 — PartOf=hoodride.service: systemd stops this check with the
   # app, a restart's start a fresh one) stopped while asking: kept, said
   ASKING=""
-  trap 'if [ -n "$ASKING" ]; then echo "update: stopped before the app answered — copy ${ASKING%% *} kept (SELF_HOSTING.md: If an update was stopped part way)"; fi; exit 0' TERM
+  trap 'if [ -n "$ASKING" ]; then echo "update: stopped before copy ${ASKING%% *} was settled — kept (SELF_HOSTING.md: If an update was stopped part way)"; fi; exit 0' TERM
   while :; do
     flock 8
     # (held: no run is going — one still saying "running" was cut off, as
@@ -618,26 +691,50 @@ started() {
     # (round P23 — as a Kubernetes readiness probe: asked for as long as the
     # app runs, never given up on a timer — its start can take any time, its
     # database changes run in it)
+    # (the 80-item check, A12 — reproduced: one 200 settled only the first
+    # of two copies the status carried, the second left to a second ask)
+    # the cut run's own copy too, as the status held it when asked
+    cut="$(cut_copy "$snap" "$o")"
     ASKING="$o"
     asks_until_answers
-    ASKING=""
+    # (the 80-item check, A25 — reproduced: a deploy by hand running, its new
+    # version answered once and the copy was settled before the deploy's own
+    # check — the new version then died, the deploy switched back, the way
+    # back gone) the 200 of a version still being checked is no answer yet: a
+    # deploy running is waited for, then the app asked again
+    if deploy_running; then
+      while deploy_running; do sleep 1; done
+      continue
+    fi
     # (an update running now: waited for)
+    # (the 80-item check, A21 — reproduced: stopped while waiting here, after
+    # the 200, it said nothing and the copy stayed kept) still "kept" until
+    # judged below — cleared only once it is settled, or no longer this one's
     flock 8
     snap="$(cat -- "$STATUS" 2>/dev/null || true)"
-    if [ "$(sed -n 's/^id=//p' <<<"$snap" | head -1)" = "$id" ] && [ "$(carried "$snap")" = "$o" ]; then
+    # (the 80-item check, A5 — reproduced: an update that took the lock
+    # between the 200 and this look, still carrying the copy, left it named
+    # — "judged again" while the app had stopped answering) a 200 that came
+    # after the copy was made settles it, whichever run's status carries it
+    if [ "$(carried "$snap")" = "$o" ]; then
       rm -f -- "$COPIES/${o%% *}/unsettled"
+      [ -z "$cut" ] || rm -f -- "$COPIES/$cut/unsettled"
       tmp="$(mktemp "$STATE/.status.XXXXXX")"
       sed 's/^orig=.*$/orig=/' "$STATUS" > "$tmp"
       chmod 0644 "$tmp"
       mv -f "$tmp" "$STATUS"
+      ASKING=""
       flock -u 8
-      echo "update: the app answers — copy ${o%% *} settled"
+      if [ -n "$cut" ]; then echo "update: the app answers — copies ${o%% *} and $cut settled"
+      else echo "update: the app answers — copy ${o%% *} settled"; fi
     elif [ "$(sed -n 's/^id=//p' <<<"$snap" | head -1)" = "$id" ]; then
       # (the same run's status: only the copy's mark went — put back or
       # settled by hand)
+      ASKING=""
       flock -u 8
       echo "update: copy ${o%% *} was put back or settled meanwhile — judged again"
     else
+      ASKING=""
       flock -u 8
       echo "update: the status changed meanwhile — judged again"
     fi
@@ -657,6 +754,19 @@ asks_until_answers() {
     n=$((n + 1))
     if [ "$n" -lt 300 ]; then sleep 1; else sleep 10; fi
   done
+}
+
+# (A25) a deploy running: its lock held (deploy.sh's flock on
+# /opt/hoodride/.deploy.lock) — tried as the admin, as run() does, given up
+# after 5 s (a FIFO there blocks its open); "held" only flock's own answer —
+# its exit code for a lock held set apart (-E 75: flock(1)'s 1 is also
+# runuser's and the open's failure, read as held it waited for good, tests
+# reproduced) — anything else (no admin, not openable) no deploy known to run
+deploy_running() {
+  ADMIN="$(admin)" || return 1
+  local rc=0
+  as_admin timeout 5 flock -n -E 75 "$APP/.deploy.lock" true 2>/dev/null || rc=$?
+  [ "$rc" = 75 ]
 }
 
 # a status still saying "running" marked "interrupted" (the lock held: no run

@@ -15,6 +15,12 @@ Wants=network-online.target time-sync.target
 # (round P20) after each start: a stopped update's database copy settled once
 # the app answers (hoodride-verify.service — it orders itself after this)
 Wants=hoodride-verify.service
+# (the 80-item check, B1) never started on a database half put back: db_copy.sh
+# restore marks the folder while it renames the files, and removes the mark
+# once whole. Assert, not Condition: the start FAILS, said in its status
+# (systemd.unit: a Condition only skips it quietly) — put the copy back again:
+# sudo hoodride-db-copy restore TAG (SELF_HOSTING.md)
+AssertPathExists=!/var/lib/hoodride/.putting-back
 
 [Service]
 User=hoodride

@@ -98,6 +98,30 @@ defmodule HoodrideWeb.PrivacyTest do
     # signed-in device", "up to 30 days", deleted within a day of expiring).
     # 5 again since 2026-11-12: no sign-out records are kept any more
     # (nothing read them; the delete loop piled them up)
+    # (test-gap review, 2026-12-29) every translation keeps every kept-row —
+    # the same count as English; the admin sign-in row's limits are the
+    # panel's own (Limits): a limit changed, the page fails here
+    test "how long we keep it: every language has every row; the admin row's limits are the real ones" do
+      count = fn path ->
+        html = File.read!(path)
+
+        [body] =
+          Regex.scan(~r/<tbody>(.*?)<\/tbody>/s, html, capture: :all_but_first)
+          |> List.flatten()
+          |> Enum.filter(&(length(Regex.scan(~r/<tr>/, &1)) > 10))
+
+        length(Regex.scan(~r/<tr>/, body))
+      end
+
+      english = count.("priv/static/privacy.html")
+
+      for path <- Path.wildcard("priv/static/privacy.*.html"),
+          do: assert(count.(path) == english, path)
+
+      assert div(Hoodride.Limits.admin_idle_ms(), 60_000) == 15
+      assert div(Hoodride.Limits.admin_max_ms(), 3_600_000) == 8
+    end
+
     test "how long we keep it: plain kinds, each with a limit (owner's pick, 2026-10-28)", %{
       conn: conn
     } do
@@ -117,6 +141,13 @@ defmodule HoodrideWeb.PrivacyTest do
                [
                  "Sign-in records (a few per signed-in device, to keep you signed in)",
                  "Until you sign out, or up to 30 days after you last use the app (at most a year); expired records are deleted within a day"
+               ],
+               # (owner, 2026-12-29: admin sessions kept in the database —
+               # an update keeps the admins signed in; ended ones deleted
+               # daily: Hoodride.Admin.prune_sessions, TokenPrune)
+               [
+                 "Admins only: their sign-in to the admin panel (which account, when it began and was last used)",
+                 "Until they sign out of the panel, 15 minutes after they last use it, or 8 hours at most; ended ones are deleted within a day"
                ],
                # (2026-11-15: blocks — a limit too, never "as long as necessary")
                [
@@ -210,8 +241,9 @@ defmodule HoodrideWeb.PrivacyTest do
       html = conn |> get("/privacy") |> html_response(200)
       # (deploy day of the ride-requests + sign-in release: owner, 2026-12-07;
       # 2026-12-11: reports, bans, appeals, approvals — admin batch 2,
-      # deployed 2026-12-16 UTC, the evening of the 15th in the US)
-      assert html =~ "Effective December 16, 2026"
+      # deployed 2026-12-16 UTC, the evening of the 15th in the US;
+      # 2026-12-29: the admins' panel sign-ins, kept in the database)
+      assert html =~ "Effective December 29, 2026"
     end
 
     # your phone number and Trips (owner, 2026-12-03): optional, on your

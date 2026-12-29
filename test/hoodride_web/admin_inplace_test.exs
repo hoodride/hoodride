@@ -171,7 +171,9 @@ defmodule HoodrideWeb.AdminInplaceTest do
     # (round B6: `at` — the approval an Undo belongs to, Fowler's lock stamp)
     # (cleanup batch: `seen` — the decision count Approve's page saw,
     # decision_version — Fowler's lock stamp, Rails' lock_version)
-    guards = ~w(ride upto dismiss_upto ban_at undo at seen _csrf_token)
+    # (the 80-item check, C5: `version` — the version Update was tapped for;
+    # a newer one out meanwhile is shown, nothing asked)
+    guards = ~w(ride upto dismiss_upto ban_at undo at seen version _csrf_token)
     # (next batch: `view` — the list's view to go back to, People's
     # Approved / Rejected: the same on every form of a page, never which
     # form it is — kept out of admin.js's identity on purpose)

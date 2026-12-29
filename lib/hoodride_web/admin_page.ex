@@ -249,6 +249,17 @@ defmodule HoodrideWeb.AdminPage do
   def failed_row(text),
     do: ~s(<p class="admin-note" role="alert" data-result data-row-said>#{e(text)}</p>)
 
+  @doc """
+  A confirm fold's way out, after its button (owner, 2026-12-29 —
+  Material's confirmation: the action named, Cancel beside it): closes the
+  fold (admin.js), sends nothing — never a submit. Shown only once the
+  script that makes it work has marked the page (`admin-js`, admin.css —
+  GOV.UK: progressive enhancement); without it, the opener shuts the fold.
+  """
+  def fold_cancel(lang),
+    do:
+      ~s(<button type="button" class="admin-link admin-cancel" data-fold-cancel>#{e(I18n.t(lang, "Cancel"))}</button>)
+
   @doc "A done line (\"Saved.\")."
   def ok(text), do: ~s(<p class="admin-ok" role="status">#{e(text)}</p>)
 

@@ -387,7 +387,7 @@ msgstr "Na tym telefonie nie można zapisać więcej"
 msgid "Can't save on this phone"
 msgstr "Nie można zapisywać na tym telefonie"
 
-#: priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, priv/static/index.html
 msgid "Cancel"
 msgstr "Anuluj"
 
@@ -470,6 +470,10 @@ msgstr "Sprawdzanie, czy odpowiada"
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Checking its signature"
 msgstr "Sprawdzanie podpisu"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Checking the app answers"
+msgstr "Sprawdzanie, czy aplikacja odpowiada"
 
 #: priv/static/app.js
 msgid "Checking…"
@@ -957,6 +961,10 @@ msgstr "Zapisane na tym telefonie, dopóki się nie wylogujesz"
 msgid "Language"
 msgstr "Język"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Last checked {time}"
+msgstr "Ostatnio sprawdzono {time}"
+
 #: priv/static/app.js
 msgid "Laundromat on 3rd"
 msgstr "Pralnia na 3. ulicy"
@@ -1406,8 +1414,8 @@ msgid "Remove"
 msgstr "Usuń"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Remove as admin"
-msgstr "Usuń z administratorów"
+msgid "Remove as admin: {name}"
+msgstr "Usuń z administratorów: {name}"
 
 #: priv/static/index.html
 msgid "Remove my number"
@@ -1881,6 +1889,10 @@ msgstr "Kierowca widzi to przed przyjęciem. Adresy wpisz w Odbiór i Cel."
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "The last admin can't be removed."
 msgstr "Ostatniego administratora nie można usunąć."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The server answered with an error — still asking."
+msgstr "Serwer odpowiedział błędem — wciąż pytamy."
 
 #: lib/hoodride/legal.ex
 msgid "The servers are in: {country}."
@@ -2653,6 +2665,10 @@ msgstr "{steps} › Używaj dokładnej lokalizacji"
 #: priv/static/sendfilter.js
 msgid "{steps}. {brand} reloads when you come back."
 msgstr "{steps}. Po powrocie {brand} załaduje się ponownie."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "{version} is out now — tap Update again."
+msgstr "Wyszła właśnie wersja {version} — dotknij Aktualizuj jeszcze raz."
 
 #: priv/static/app.js
 msgid "⏳ Slow down a sec"

@@ -89,8 +89,9 @@ defmodule HoodrideWeb.AdminMessagesTest do
     {"/admin/admins", "removed=1", :ok, "Removed."},
     {"/admin/admins", "confirmed=1", :ok, "Confirmed — tap Remove again."},
     {"/admin/admins", "error=last", :warn, "The last admin can&#39;t be removed."},
-    # Updates (wizard part 2 — round P3)
-    {"/admin/update", "confirmed=1", :ok, "Confirmed — tap Update again."},
+    # Updates (wizard part 2 — round P3). "Confirmed — tap Update again."
+    # is said only beside an Update to tap (the 80-item check, C4): checked
+    # there, with one offered — AdminUpdateTest
     {"/admin/update", "confirm=1", :warn,
      "Confirm it&#39;s you with Google, then tap Update again."},
     {"/admin/update", "error=check", :warn,

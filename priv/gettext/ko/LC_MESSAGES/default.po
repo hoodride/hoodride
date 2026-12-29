@@ -387,7 +387,7 @@ msgstr "이 휴대폰에는 더 저장할 수 없어요"
 msgid "Can't save on this phone"
 msgstr "이 휴대폰에는 저장할 수 없어요"
 
-#: priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, priv/static/index.html
 msgid "Cancel"
 msgstr "취소"
 
@@ -470,6 +470,10 @@ msgstr "응답하는지 확인하는 중"
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Checking its signature"
 msgstr "서명 확인하는 중"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Checking the app answers"
+msgstr "앱이 응답하는지 확인하는 중"
 
 #: priv/static/app.js
 msgid "Checking…"
@@ -955,6 +959,10 @@ msgstr "로그아웃할 때까지 이 휴대폰에 저장됩니다"
 msgid "Language"
 msgstr "언어"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Last checked {time}"
+msgstr "마지막 확인 {time}"
+
 #: priv/static/app.js
 msgid "Laundromat on 3rd"
 msgstr "3번가 빨래방"
@@ -1404,8 +1412,8 @@ msgid "Remove"
 msgstr "삭제"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Remove as admin"
-msgstr "관리자에서 빼기"
+msgid "Remove as admin: {name}"
+msgstr "관리자에서 빼기: {name}"
 
 #: priv/static/index.html
 msgid "Remove my number"
@@ -1877,6 +1885,10 @@ msgstr "운전자는 수락 전에 이것을 봅니다. 주소는 탑승 위치�
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "The last admin can't be removed."
 msgstr "마지막 관리자는 뺄 수 없어요."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The server answered with an error — still asking."
+msgstr "서버가 오류로 응답했어요 — 계속 확인하고 있어요."
 
 #: lib/hoodride/legal.ex
 msgid "The servers are in: {country}."
@@ -2635,6 +2647,10 @@ msgstr "{steps} › 정확한 위치 사용"
 #: priv/static/sendfilter.js
 msgid "{steps}. {brand} reloads when you come back."
 msgstr "{steps}. 돌아오면 {brand}가 새로고침돼요."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "{version} is out now — tap Update again."
+msgstr "{version} 버전이 나왔어요. 업데이트를 한 번 더 눌러 주세요."
 
 #: priv/static/app.js
 msgid "⏳ Slow down a sec"

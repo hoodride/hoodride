@@ -387,7 +387,7 @@ msgstr "Na ovaj telefon nije moguće spremiti više"
 msgid "Can't save on this phone"
 msgstr "Nije moguće spremati na ovaj telefon"
 
-#: priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, priv/static/index.html
 msgid "Cancel"
 msgstr "Odustani"
 
@@ -470,6 +470,10 @@ msgstr "Provjera odgovara li"
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Checking its signature"
 msgstr "Provjera potpisa"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Checking the app answers"
+msgstr "Provjera odgovara li aplikacija"
 
 #: priv/static/app.js
 msgid "Checking…"
@@ -957,6 +961,10 @@ msgstr "Čuvaju se na ovom telefonu dok se ne odjaviš"
 msgid "Language"
 msgstr "Jezik"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Last checked {time}"
+msgstr "Zadnja provjera {time}"
+
 #: priv/static/app.js
 msgid "Laundromat on 3rd"
 msgstr "Praonica u 3. ulici"
@@ -1406,8 +1414,8 @@ msgid "Remove"
 msgstr "Ukloni"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Remove as admin"
-msgstr "Ukloni iz administratora"
+msgid "Remove as admin: {name}"
+msgstr "Ukloni iz administratora: {name}"
 
 #: priv/static/index.html
 msgid "Remove my number"
@@ -1881,6 +1889,10 @@ msgstr "Vozač to vidi prije prihvaćanja. Adrese upiši u Preuzimanje i Odredi�
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "The last admin can't be removed."
 msgstr "Posljednjeg administratora nije moguće ukloniti."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The server answered with an error — still asking."
+msgstr "Poslužitelj je odgovorio pogreškom — i dalje pitamo."
 
 #: lib/hoodride/legal.ex
 msgid "The servers are in: {country}."
@@ -2653,6 +2665,10 @@ msgstr "{steps} › Koristi točnu lokaciju"
 #: priv/static/sendfilter.js
 msgid "{steps}. {brand} reloads when you come back."
 msgstr "{steps}. {brand} će se ponovno učitati kad se vratiš."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "{version} is out now — tap Update again."
+msgstr "Upravo je izašla verzija {version} — dodirni Ažuriraj još jednom."
 
 #: priv/static/app.js
 msgid "⏳ Slow down a sec"

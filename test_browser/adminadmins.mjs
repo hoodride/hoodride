@@ -95,7 +95,7 @@ await journey("adminadmins: the page menu (bar / rail); the Admins page — remo
   await ann.desktop(1280, 800);
   await ann.goto(`${BASE}/admin`);
 
-  step("Admins: both, with names and the date in her language; Remove → 'Remove as admin' → Cleo removed");
+  step("Admins: both, with names and the date in her language; Remove → 'Remove as admin: Cleo' → Cleo removed");
   await submitAndWait(ann, `document.querySelector('nav.admin-nav a[href="/admin/admins"]').click()`, "the Admins page");
   check((await where(ann)) === "/admin/admins", "on the Admins page", await where(ann));
   const list = await ann.eval(`[...document.querySelectorAll(".admin-person")].map((li) => ({ name: li.querySelector("strong").textContent, date: li.querySelector("time").textContent, iso: li.querySelector("time").getAttribute("datetime") }))`);
@@ -105,9 +105,14 @@ await journey("adminadmins: the page menu (bar / rail); the Admins page — remo
   const removeMargin = await ann.eval(`[...document.querySelectorAll(".admin-person .admin-link")].map((b) => getComputedStyle(b).marginTop)`);
   check(removeMargin.length > 0 && removeMargin.every((m) => m === "0px"), "Remove: level in its row", removeMargin);
   check(list.every((x) => x.date !== x.iso && /\d{4}/.test(x.date)), "the date written out by the browser (Intl), not 2026-12-11", list);
+  // (owner, 2026-12-29) never on your own row — another admin removes you
+  check((await ann.eval(`document.querySelectorAll(".admin-person")[0].querySelectorAll("summary, form").length`)) === 0, "Ann's own row: no Remove");
   // two steps: the first only opens the second
   await ann.eval(`(document.querySelectorAll(".admin-person")[1].querySelector("summary").click(), true)`);
   check((await ann.eval(`document.querySelectorAll(".admin-person").length`)) === 2, "the first tap removes nothing");
+  // (owner, 2026-12-29) its button red, naming whom — as Ban, Reject
+  const confirmBtn = await ann.eval(`(() => { const b = document.querySelectorAll(".admin-person")[1].querySelector('form button[type="submit"]'); return { text: b.textContent, bg: getComputedStyle(b).backgroundColor }; })()`);
+  check(confirmBtn.text === "Remove as admin: BT-AdmCleo" && confirmBtn.bg === "rgb(179, 38, 30)", "the confirm: red, naming Cleo", confirmBtn);
   await submitAndWait(ann, `document.querySelectorAll(".admin-person")[1].querySelector("form button").click()`, "removed");
   check((await text(ann)).includes("Removed."), "told: Removed.", await text(ann));
   const names = await ann.eval(`[...document.querySelectorAll(".admin-person:not(.admin-row-done) strong")].map((s) => s.textContent)`);
@@ -128,13 +133,12 @@ await journey("adminadmins: the page menu (bar / rail); the Admins page — remo
   check(!room.menu && room.start === "16px" && room.bottom === "64px", "no menu: no room kept for it", room);
   await cleo.normalView();
 
-  step("Ann removes herself, the last admin: refused, told — still an admin");
-  await ann.eval(`(document.querySelector(".admin-person summary").click(), true)`);
-  await submitAndWait(ann, `document.querySelector(".admin-person form button").click()`, "refused");
-  check((await text(ann)).includes("The last admin can"), "told", await text(ann));
-  // (Cleo's "Removed." row stays in its place until the page is asked
-  // again — owner, 2026-12-16: the live rows counted)
-  check((await ann.eval(`document.querySelectorAll(".admin-person:not(.admin-row-done)").length`)) === 1, "still listed");
+  // (owner, 2026-12-29) the only admin left: nothing to remove — her own
+  // row never offers it (the server refuses it too: AdminAdminsTest)
+  step("Ann, the only admin left: no Remove anywhere — still an admin");
+  await ann.goto(`${BASE}/admin/admins`);
+  check((await ann.eval(`document.querySelectorAll(".admin-person summary, .admin-person form").length`)) === 0, "no Remove on the page");
+  check((await ann.eval(`document.querySelectorAll(".admin-person").length`)) === 1, "still listed");
   // (round 40) a tab's focus ring whole: the tabs' row scrolls sideways
   // (overflow-x: auto clips both ways), and the links sat flush with its
   // edges — tabbing to one showed slivers of its ring

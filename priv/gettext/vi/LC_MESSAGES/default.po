@@ -387,7 +387,7 @@ msgstr "Không thể lưu thêm trên điện thoại này"
 msgid "Can't save on this phone"
 msgstr "Không thể lưu trên điện thoại này"
 
-#: priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, priv/static/index.html
 msgid "Cancel"
 msgstr "Hủy"
 
@@ -470,6 +470,10 @@ msgstr "Đang kiểm tra xem có phản hồi không"
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Checking its signature"
 msgstr "Đang kiểm tra chữ ký"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Checking the app answers"
+msgstr "Đang kiểm tra xem ứng dụng có phản hồi không"
 
 #: priv/static/app.js
 msgid "Checking…"
@@ -955,6 +959,10 @@ msgstr "Lưu trên điện thoại này đến khi bạn đăng xuất"
 msgid "Language"
 msgstr "Ngôn ngữ"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Last checked {time}"
+msgstr "Kiểm tra lần cuối {time}"
+
 #: priv/static/app.js
 msgid "Laundromat on 3rd"
 msgstr "Tiệm giặt trên đường số 3"
@@ -1404,8 +1412,8 @@ msgid "Remove"
 msgstr "Xóa"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Remove as admin"
-msgstr "Gỡ quyền quản trị viên"
+msgid "Remove as admin: {name}"
+msgstr "Gỡ quyền quản trị viên: {name}"
 
 #: priv/static/index.html
 msgid "Remove my number"
@@ -1877,6 +1885,10 @@ msgstr "Tài xế thấy nội dung này trước khi nhận. Ghi địa chỉ v
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "The last admin can't be removed."
 msgstr "Không thể gỡ quản trị viên cuối cùng."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The server answered with an error — still asking."
+msgstr "Máy chủ đã phản hồi bằng một lỗi — vẫn đang hỏi."
 
 #: lib/hoodride/legal.ex
 msgid "The servers are in: {country}."
@@ -2635,6 +2647,10 @@ msgstr "{steps} › Sử dụng vị trí chính xác"
 #: priv/static/sendfilter.js
 msgid "{steps}. {brand} reloads when you come back."
 msgstr "{steps}. {brand} sẽ tải lại khi bạn quay lại."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "{version} is out now — tap Update again."
+msgstr "Đã có {version} — chạm Cập nhật thêm lần nữa."
 
 #: priv/static/app.js
 msgid "⏳ Slow down a sec"

@@ -125,7 +125,7 @@ in `deploy/`, tested under systemd on Ubuntu 24.04.
 
 | | |
 |---|---|
-| Update | In the admin panel: **Admins → Updates → Check for updates**, then **Update to VERSION** (a recent "Continue with Google" is asked first) — or on the server, `sudo hoodride-update`. Either installs the newest release, step by step: downloaded, its signature checked, the system settings put in place, the database copied, its changes, the start, the check that it answers — each step shown live to every admin who opens Updates (the page carries on by itself while the app restarts). The new version not answering: switched back to the one before, once, and said — or, when that can't be done, what was left (the app that couldn't be stopped, or the app stopped). It updates only a version installed from a release: one built on the server (code of your own) is updated as you installed it — the row below. GitHub (api.github.com) is asked for the newest release when an admin taps Check for updates or Update, and when an update runs — never otherwise: GitHub sees the server's address, nothing about the people using it. A shutdown during an update (the 10:00 UTC restart, when a security fix needs one) — unless it had already gone live — leaves the version before to run after the restart — the database put back first if its changes had begun; the panel says how far the update got. One update runs at a time (`sudo hoodride-update` while one runs follows that one). A settings step that fails says how to finish it by hand from your git copy. While an update runs, `deploy/deploy.sh` refuses to start (it says so): run it again once the update is done. A deploy by hand that says the Update button "isn't heard": run the `setup.sh` it names, then the same deploy again. If **Update** says it didn't start: wait a minute, then run the running version's own `setup.sh` — `cd ~/hoodride && git fetch --tags && git checkout vVERSION && sudo bash deploy/setup.sh`, VERSION the one the Updates page shows running (the panel's updates never move `~/hoodride`: its `setup.sh` may be an older version's) — which starts it listening again; then press **Update** again (never while an update runs: `setup.sh` puts its own version's helpers in place). **If an update was stopped part way:** see "If an update was stopped part way" below the table. An update that stops before its system settings are put in place changes nothing (one refused because a deploy by hand is running stops at that step, nothing changed); one that fails during or after them leaves the version before under the new version's system settings — all of them, or as far as `setup.sh` got (as a deploy by hand that failed after `setup.sh`). The update restarts the app, which signs every admin out of the panel: open Updates and sign in again: you're back on Updates, with how it ended. **The first update on a server installed before updates existed** is done once by hand (the Update by hand row below): from then on, the panel's Update works. What happened: `journalctl -u hoodride-update` |
+| Update | In the admin panel: **Admins → Updates → Check for updates**, then **Update to VERSION** (a recent "Continue with Google" is asked first) — or on the server, `sudo hoodride-update`. Either installs the newest release, step by step: downloaded, its signature checked, the system settings put in place, the database copied, its changes, the start, the check that it answers — each step shown live to every admin who opens Updates (the page carries on by itself while the app restarts). The new version not answering: switched back to the one before, once, and said — or, when that can't be done, what was left (the app that couldn't be stopped, or the app stopped). It updates only a version installed from a release: one built on the server (code of your own) is updated as you installed it — the row below. GitHub (api.github.com) is asked for the newest release when an admin taps Check for updates or Update, and when an update runs — never otherwise: GitHub sees the server's address, nothing about the people using it. A shutdown during an update (the 10:00 UTC restart, when a security fix needs one) — unless it had already gone live — leaves the version before to run after the restart — the database put back first if its changes had begun; the panel says how far the update got. One update runs at a time (`sudo hoodride-update` while one runs follows that one). A settings step that fails says how to finish it by hand from your git copy. While an update runs, `deploy/deploy.sh` refuses to start (it says so): run it again once the update is done. A deploy by hand that says the Update button "isn't heard": run the `setup.sh` it names, then the same deploy again. If **Update** says it didn't start: wait a minute, then run the running version's own `setup.sh` — `cd ~/hoodride && git fetch --tags && git checkout vVERSION && sudo bash deploy/setup.sh`, VERSION the one the Updates page shows running (the panel's updates never move `~/hoodride`: its `setup.sh` may be an older version's) — which starts it listening again; then press **Update** again (never while an update runs: `setup.sh` puts its own version's helpers in place). **If an update was stopped part way:** see "If an update was stopped part way" below the table. An update that stops before its system settings are put in place changes nothing (one refused because a deploy by hand is running stops at that step, nothing changed); one that fails during or after them leaves the version before under the new version's system settings — all of them, or as far as `setup.sh` got (as a deploy by hand that failed after `setup.sh`). The update restarts the app; admins stay signed in to the panel through it (admin sessions are kept in the database), and Updates carries on by itself. Signed out meanwhile (15 minutes without using the panel, 8 hours at most): open Updates and sign in again: you're back on Updates, with how it ended. **The first update on a server installed before updates existed** is done once by hand (the Update by hand row below): from then on, the panel's Update works. What happened: `journalctl -u hoodride-update` |
 | Update by hand | `cd ~/hoodride && git fetch --tags && git checkout vVERSION && deploy/deploy.sh VERSION`, VERSION the newest on the [releases page](https://github.com/hoodride/hoodride/releases), like `2026.12.1`. It keeps the newest 3 deploys' folders in `/opt/hoodride/releases` (a redeploy or a deploy that switched back counts as one); a folder you put there yourself under another name than a deploy's (YYYYMMDD-HHMMSS) is left alone, and a leftover `….part` from a stopped download or build is only reported, with the command to remove it. Changed files of your own: see "Changing the code itself" under Make it yours. **An install from before releases:** see "Updating an install from before releases" below the table. It stops, saying how, when the project here isn't exactly that version. It stops when VERSION is older than the running one, or the running one was built from code this version doesn't contain (built here from newer code, say): to go back anyway, `deploy/deploy.sh VERSION --downgrade`. And it stops when `setup.sh` or `sudo_rules.sh` must run first: run that, then the same command again. If a version is signed with another key than the one installed, it stops and says so: that happens only when the project announces a new key on the [releases page](https://github.com/hoodride/hoodride/releases) — then `sudo bash deploy/setup.sh --new-release-key`; with no such announcement, don't install it: report it (SECURITY.md). Database changes run as their own step of the update — after the database copy, before the new version starts, with no time limit — so a large database only makes the update take longer. If one fails (short of space, say), the copy is put back and the running version starts again: free some space and run the update again. An update that changes the database needs free disk of about 3× its size on the disk of `/var/lib/hoodride` (most change nothing, and need none) |
 | Logs | `journalctl -u hoodride` (`-f` to follow, `-p warning` for warnings and errors) |
 | Status / restart | `systemctl status hoodride`, `sudo systemctl restart hoodride` |
@@ -141,7 +141,9 @@ nothing else brings the app back — anything written after it would be lost.
    first where the stopped update got to; and, while a copy from before is
    still to be put back if nothing answers, it says so last: "update: if
    the app doesn't answer, the database from before: copy COPY, of version
-   FROM". (Cut off again: run it again.)
+   FROM". (Cut off again: run it again. It says "another began": run it
+   again — it follows that one — and never do steps 3–4 while an update
+   runs.)
 2. Check it answers:
    `sudo -u cloudflared /usr/local/sbin/hoodride-socket-get --status /api/health`
    prints `200` when the app answers (the update's own check; just started,
@@ -159,19 +161,34 @@ nothing else brings the app back — anything written after it would be lost.
 4. Still not answering, and step 1's last line named a copy: put it back
    — the database as it was at COPY's time (YYYYMMDD-HHMMSS, UTC); what was
    written after it is lost:
-   1. `sudo systemctl stop hoodride`
-   2. `sudo hoodride-db-copy restore COPY` — already put back (step 4
-      begun again), it says so and goes on; it refuses a settled copy the
-      database has changed since (the app answered after it): then stop
-      here, start the app again (`sudo systemctl start hoodride`) and see
-      why it doesn't answer in `journalctl -u hoodride -n 50`
-   3. `cat /opt/hoodride/current/RELEASE` — not FROM: find a folder of
+   1. `sudo systemctl stop hoodride` — it prints nothing. Anything it
+      prints: stop here (restore refuses while the app runs).
+   2. `cat /opt/hoodride/current/RELEASE` — not FROM: find a folder of
       version FROM (PREVIOUS) with `grep . /opt/hoodride/releases/*/RELEASE`,
       then `ln -sfn /opt/hoodride/releases/PREVIOUS /opt/hoodride/current`
+      (first, before the copy goes back: the app starts at boot — a
+      reboot from here starts only version FROM)
+   3. `sudo hoodride-db-copy restore COPY` — it prints "database put back
+      as it was before COPY", or, already put back (step 4 begun again),
+      "database already as it was before COPY": go on to 4. Anything else:
+      stop here (it says what it did). It says "No space left on device":
+      free space on the disk of `/var/lib/hoodride` (`df -h
+      /var/lib/hoodride`), then this step again. It says the copy is
+      settled (the database changed since — the app answered, or started,
+      after it), or there's no finished copy: start the app again (`sudo
+      systemctl start hoodride`) and see why it doesn't answer in
+      `journalctl -u hoodride -n 50`
    4. `sudo systemctl start hoodride`, then check it answers (step 2).
 
    It named none: there's nothing to put back — why the app doesn't
    answer is in `journalctl -u hoodride -n 50`.
+
+   `sudo systemctl start hoodride` says "Assertion failed on job for
+   hoodride.service" (its unit's `AssertPathExists=!/var/lib/hoodride/.putting-back`),
+   or an update says "putting back copy COPY was cut off": a put-back was
+   cut off half way — the app never starts on a database half put back.
+   `sudo cat /var/lib/hoodride/.putting-back` names COPY: do step 4 from
+   4.2 with it (restore finishes the job and removes the mark).
 
 **Afterwards:** a copy you didn't put back stays in
 `/var/lib/hoodride-copies/` (named YYYYMMDD-HHMMSS, in UTC, for when its
@@ -339,8 +356,9 @@ admin without a link from the server.
 
 **Afterwards:** open `/admin` and confirm with Google. You stay signed in
 to the admin panel for 15 minutes without using it, 8 hours at most;
-"Sign out of admin" ends it at once. A restart of the app signs the admin
-out too.
+"Sign out of admin" ends it at once. A restart of the app (an update) keeps
+you signed in: admin sessions are kept in the database — only a hash of
+each, never the cookie's token itself.
 
 **Removing an admin:** on the Admins page (if you last signed in with
 Google more than 10 minutes ago, it asks you to confirm with Google first;

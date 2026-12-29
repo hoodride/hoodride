@@ -387,7 +387,7 @@ msgstr "இந்த ஃபோனில் மேலும் சேமிக்
 msgid "Can't save on this phone"
 msgstr "இந்த ஃபோனில் சேமிக்க முடியாது"
 
-#: priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, priv/static/index.html
 msgid "Cancel"
 msgstr "ரத்துசெய்"
 
@@ -470,6 +470,10 @@ msgstr "இது பதில் அளிக்கிறதா என்று
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Checking its signature"
 msgstr "கையொப்பத்தைச் சரிபார்க்கிறது"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Checking the app answers"
+msgstr "ஆப் பதில் அளிக்கிறதா என்று சரிபார்க்கிறது"
 
 #: priv/static/app.js
 msgid "Checking…"
@@ -956,6 +960,10 @@ msgstr "நீங்கள் வெளியேறும் வரை இந்
 msgid "Language"
 msgstr "மொழி"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Last checked {time}"
+msgstr "கடைசியாகப் பார்த்தது {time}"
+
 #: priv/static/app.js
 msgid "Laundromat on 3rd"
 msgstr "3வது தெரு சலவையகம்"
@@ -1405,8 +1413,8 @@ msgid "Remove"
 msgstr "அகற்று"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Remove as admin"
-msgstr "நிர்வாகியிலிருந்து நீக்கு"
+msgid "Remove as admin: {name}"
+msgstr "நிர்வாகியிலிருந்து நீக்கு: {name}"
 
 #: priv/static/index.html
 msgid "Remove my number"
@@ -1879,6 +1887,10 @@ msgstr "ஏற்கும் முன் டிரைவர் இதைப்
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "The last admin can't be removed."
 msgstr "கடைசி நிர்வாகியை நீக்க முடியாது."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The server answered with an error — still asking."
+msgstr "சேவையகம் ஒரு பிழையுடன் பதில் அளித்தது — இன்னும் கேட்கிறது."
 
 #: lib/hoodride/legal.ex
 msgid "The servers are in: {country}."
@@ -2644,6 +2656,10 @@ msgstr "{steps} › துல்லியமான இருப்பிடத�
 #: priv/static/sendfilter.js
 msgid "{steps}. {brand} reloads when you come back."
 msgstr "{steps}. நீங்கள் திரும்பி வரும்போது {brand} மீண்டும் ஏற்றப்படும்."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "{version} is out now — tap Update again."
+msgstr "{version} இப்போது வெளிவந்துள்ளது — மீண்டும் புதுப்பி என்பதைத் தட்டுங்கள்."
 
 #: priv/static/app.js
 msgid "⏳ Slow down a sec"

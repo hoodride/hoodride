@@ -387,7 +387,7 @@ msgstr "このスマホにはこれ以上保存できません"
 msgid "Can't save on this phone"
 msgstr "このスマホには保存できません"
 
-#: priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, priv/static/index.html
 msgid "Cancel"
 msgstr "キャンセル"
 
@@ -470,6 +470,10 @@ msgstr "応答するか確認中"
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Checking its signature"
 msgstr "署名を確認中"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Checking the app answers"
+msgstr "アプリが応答するか確認中"
 
 #: priv/static/app.js
 msgid "Checking…"
@@ -955,6 +959,10 @@ msgstr "ログアウトするまでこのスマホに保存されます"
 msgid "Language"
 msgstr "言語"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Last checked {time}"
+msgstr "最終確認：{time}"
+
 #: priv/static/app.js
 msgid "Laundromat on 3rd"
 msgstr "3丁目のコインランドリー"
@@ -1404,8 +1412,8 @@ msgid "Remove"
 msgstr "削除"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Remove as admin"
-msgstr "管理者から外す"
+msgid "Remove as admin: {name}"
+msgstr "管理者から外す：{name}"
 
 #: priv/static/index.html
 msgid "Remove my number"
@@ -1877,6 +1885,10 @@ msgstr "ドライバーは承諾前にこれを見ます。住所は乗車場所
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "The last admin can't be removed."
 msgstr "最後の管理者は外せません。"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The server answered with an error — still asking."
+msgstr "サーバーがエラーを返しました — 引き続き確認しています。"
 
 #: lib/hoodride/legal.ex
 msgid "The servers are in: {country}."
@@ -2635,6 +2647,10 @@ msgstr "{steps} › 正確な現在地情報を使用"
 #: priv/static/sendfilter.js
 msgid "{steps}. {brand} reloads when you come back."
 msgstr "{steps}。戻ってくると {brand} が再読み込みされます。"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "{version} is out now — tap Update again."
+msgstr "{version} が公開されました。もう一度「アップデート」をタップしてください。"
 
 #: priv/static/app.js
 msgid "⏳ Slow down a sec"

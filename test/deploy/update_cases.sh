@@ -69,11 +69,11 @@ fresh() {
   echo "15.0 ${1:-2026.12.0}" > "$R/app/current/releases/start_erl.data"
   echo "${2-${1:-2026.12.0}}" > "$R/app/current/RELEASE"
   : > "$R/req"
-  # (round P19) the database copies the cases name — each unsettled, as
+  # (round P19) the database copies the cases name — each finished and unsettled, as
   # db_copy.sh snapshot leaves one (restore and settle remove the mark)
   rm -rf "${R:?}/copies"
   for n in 000001 000002 000003 000004 000005 000006 000007 000008 000009 000010 000011 120000; do
-    mkdir -p "$R/copies/20261225-$n"; : > "$R/copies/20261225-$n/unsettled"
+    mkdir -p "$R/copies/20261225-$n"; : > "$R/copies/20261225-$n/unsettled"; : > "$R/copies/20261225-$n/complete"
   done
 }
 
@@ -124,7 +124,11 @@ run() {
     LOGS="$R/logs" WORKROOT="$R/state/work" bash "$U" "$@" > "$R/run.out" 2>&1
   code=$?
   out="$(cat "$R/run.out" 2>/dev/null)"
-  echo "case $name: exit $code | $(status)| request=$([ -e "$R/req" ] || [ -L "$R/req" ] && echo left || echo gone) | $(printf '%s' "$out" | sed "s|$R|R|g" | tr '\n' '|')"
+  local line
+  line="case $name: exit $code | $(status)| request=$([ -e "$R/req" ] || [ -L "$R/req" ] && echo left || echo gone) | $(printf '%s' "$out" | sed "s|$R|R|g" | tr '\n' '|')"
+  # (a name made from the clock, as said: MASK — written TAG)
+  [ -z "${MASK:-}" ] || line="${line//"$MASK"/TAG}"
+  echo "$line"
 }
 
 ALL_OK='::step copy|copying...|::step changes|::step start|::step health|live: X|::result live'
@@ -157,6 +161,10 @@ fresh 2026.12.0; latest v2026.12.1
 DEPLOY_SAYS='::step copy|::step changes|::step start|::step health|switched back: X|::result switched_back' run switched_back --run
 fresh 2026.12.0; latest v2026.12.1
 DEPLOY_SAYS='::step copy|::step changes|::step start|::step health|::result down' run down --run
+# (the 80-item check, A27) "current" pointed elsewhere while the new version
+# started: not live, said so — its copy kept carried, named to put back
+fresh 2026.12.0; latest v2026.12.1
+DEPLOY_SAYS='::step copy|database copied: /c/20261225-000005 (2 file(s))|::step changes|::step start|::step health|::result changed_meanwhile' run changed_meanwhile --run
 # its database changes failed: switched back from the changes step
 fresh 2026.12.0; latest v2026.12.1
 DEPLOY_SAYS='::step copy|::step changes|the new release'"'"'s database changes failed|::result switched_back' run changes_failed --run
@@ -433,10 +441,13 @@ run orig_two_stops --run
 fresh 2026.12.0; latest v2026.12.1
 o failed download "" "20261225-000001 2026.12.0"
 FETCH_FAILS=download run orig_carried_failed --run
-# a later run's changes switched back: still the first copy
+# a later run's changes switched back, the version before not answering
+# either ("down"): still the first copy (switched back and answering: the
+# 80-item check's switched_back_settles, below)
 fresh 2026.12.0; latest v2026.12.1
 o interrupted changes 20261225-000001 ""
-DEPLOY_SAYS='::step copy|database copied: /c/20261225-000005 (2 file(s))|::step changes|::step start|::step health|::result switched_back' run orig_first_kept --run
+DEPLOY_SAYS='::step copy|database copied: /c/20261225-000005 (2 file(s))|::step changes|::step start|::step health|::result down' run orig_first_kept --run
+echo "case orig_first_kept_mark: $([ -e "$R/copies/20261225-000001/unsettled" ] && echo kept || echo gone)"
 # this run's own changes put back: nothing to put back
 fresh 2026.12.0; latest v2026.12.1
 DEPLOY_SAYS='::step copy|database copied: /c/20261225-000006 (2 file(s))|::step changes|::step start|::step health|::result switched_back' run orig_own_put_back --run
@@ -467,6 +478,16 @@ HOODRIDE_HEALTH="$R/bin/health200" run orig_blessed --run
 # (round P27) the copy dropped is settled too — the app answered after it
 echo "case orig_blessed_mark: $([ -e "$R/copies/20261225-000001/unsettled" ] && echo kept || echo gone)"
 echo "case orig_blessed_lock: $(grep -c 'HAS THE RUN LOCK' "$R/logs/as.log" 2>/dev/null)"
+# (the 80-item check, C11 — reproduced: the app up but not answering, a run
+# carrying a copy asked it 30 times while its status — and the panel — said
+# "finding the newest version") the step said while it asks: its own
+printf '#!/bin/sh\nsed -n "s/^step=//p" "%s/state/status" >> "$LOGS/asked_at"\nprintf 000\n' "$R" > "$R/bin/healthstep"; chmod +x "$R/bin/healthstep"
+printf '#!/bin/sh\necho active\n' > "$R/bin/sc_up"; chmod +x "$R/bin/sc_up"
+mkdir -p "$R/nosleep"; printf '#!/bin/sh\necho "$1" >> "$LOGS/sleeps"\n' > "$R/nosleep/sleep"; chmod +x "$R/nosleep/sleep"
+fresh 2026.12.0; latest v2026.12.0
+o interrupted health 20261225-000001 ""
+RUNPATH="$R/nosleep:$PATH" SYSTEMCTL_="$R/bin/sc_up" HOODRIDE_HEALTH="$R/bin/healthstep" run orig_asked_step --run
+echo "case orig_asked_step_at: $(sort -u "$R/logs/asked_at" | tr '\n' ' ')asks=$(wc -l < "$R/logs/asked_at")"
 fresh 2026.12.0; latest v2026.12.0
 o newest check "" "20261225-000001 2026.12.0"
 HOODRIDE_HEALTH="$R/bin/health000" run orig_not_answering --run
@@ -631,12 +652,13 @@ bg_started
 HOODRIDE_HEALTH="$R/bin/health200" run started_then_run --run
 wait_runner started_then_run
 echo "case started_then_run_verify: $(sed "s|$R|R|g" "$R/started.out" | tr '\n' '|')"
-# (round P21 — retry on conflict) …an update that ran meanwhile and switched
-# back, keeping the earlier copy: judged again — the app answering, settled
+# (round P21 — retry on conflict) …an update that ran meanwhile and ended
+# keeping the earlier copy ("down": the version before didn't answer it):
+# judged again — the app answering, settled
 fresh 2026.12.0; latest v2026.12.1
 o interrupted changes 20261225-000001 "20261225-000001 2026.12.0"
 bg_started
-HOODRIDE_HEALTH="$R/bin/health000" DEPLOY_SAYS='::step copy|database copied: /c/20261225-000005 (2 file(s))|::step changes|::step start|::step health|::result switched_back' run started_during_switched_back --run
+HOODRIDE_HEALTH="$R/bin/health000" DEPLOY_SAYS='::step copy|database copied: /c/20261225-000005 (2 file(s))|::step changes|::step start|::step health|::result down' run started_during_switched_back --run
 wait_runner started_during_switched_back
 echo "case started_during_switched_back_verify: $(sed "s|$R|R|g" "$R/started.out" | tr '\n' '|')"
 echo "case started_during_switched_back_after: $(grep '^orig=' "$R/state/status") mark=$([ -e "$R/copies/20261225-000001/unsettled" ] && echo kept || echo gone)"
@@ -690,17 +712,108 @@ o interrupted changes 20261225-000001 "20261225-000001 2026.12.0"
 RUNPATH="$R/nosleep:$PATH" HOODRIDE_HEALTH="$R/bin/healthstop3rd" run started_stopped_while_asked --started
 echo "case started_stopped_while_asked_mark: $([ -e "$R/copies/20261225-000001/unsettled" ] && echo kept || echo gone) asks=$(cat "$R/logs/health.n")"
 # …stopped after settling the only copy, while waiting at the top for an
-# update's lock (here: TERM on the 5th flock — top, unlock, settle, unlock,
-# top): nothing said kept — the copy was settled
+# update's lock (here: TERM on the 5th flock of the run lock — top, unlock,
+# settle, unlock, top; the deploy lock's own look not counted): nothing said
+# kept — the copy was settled
 mkdir -p "$R/flock5"
-printf '#!/bin/sh\nn=$(cat "$LOGS/flock.n" 2>/dev/null || echo 0); n=$((n+1)); echo "$n" > "$LOGS/flock.n"\n[ "$n" = 5 ] && kill -TERM "$PPID"\nexec %s "$@"\n' "$(command -v flock)" > "$R/flock5/flock"
+printf '#!/bin/sh\ncase "$*" in 8|"-u 8") ;; *) exec %s "$@" ;; esac\nn=$(cat "$LOGS/flock.n" 2>/dev/null || echo 0); n=$((n+1)); echo "$n" > "$LOGS/flock.n"\n[ "$n" = 5 ] && kill -TERM "$PPID"\nexec %s "$@"\n' "$(command -v flock)" "$(command -v flock)" > "$R/flock5/flock"
 chmod +x "$R/flock5/flock"
 fresh 2026.12.0
 o interrupted changes 20261225-000001 "20261225-000001 2026.12.0"
 RUNPATH="$R/flock5:$R/nosleep:$PATH" HOODRIDE_HEALTH="$R/bin/health200" run started_stopped_after_settle --started
 echo "case started_stopped_after_settle_mark: $([ -e "$R/copies/20261225-000001/unsettled" ] && echo kept || echo gone) flocks=$(cat "$R/logs/flock.n" 2>/dev/null || echo 0)"
-# …stopped after settling one copy, while asking about the next: only that
-# one said kept
+# (the 80-item check, A21 — reproduced: stopped after the 200, while waiting
+# for the lock to settle — TERM on the 3rd flock: top, unlock, settle — the
+# copy stayed marked and nothing said it was kept) kept, and said
+mkdir -p "$R/flock3"
+printf '#!/bin/sh\ncase "$*" in 8|"-u 8") ;; *) exec %s "$@" ;; esac\nn=$(cat "$LOGS/flock.n" 2>/dev/null || echo 0); n=$((n+1)); echo "$n" > "$LOGS/flock.n"\n[ "$n" = 3 ] && kill -TERM "$PPID"\nexec %s "$@"\n' "$(command -v flock)" "$(command -v flock)" > "$R/flock3/flock"
+chmod +x "$R/flock3/flock"
+fresh 2026.12.0
+o interrupted changes 20261225-000001 "20261225-000001 2026.12.0"
+RUNPATH="$R/flock3:$R/nosleep:$PATH" HOODRIDE_HEALTH="$R/bin/health200" run started_stopped_before_settle --started
+echo "case started_stopped_before_settle_mark: $([ -e "$R/copies/20261225-000001/unsettled" ] && echo kept || echo gone) flocks=$(cat "$R/logs/flock.n" 2>/dev/null || echo 0)"
+# (the 80-item check, A25 — reproduced: a deploy by hand running, its new
+# version answered once, and the check settled the copy before the deploy's
+# own check — the new version then died, the deploy switched back, and the
+# way back was gone) a deploy running: waited for, then asked again — here
+# it ends (the 2nd sleep releases its lock), the next ask finds the app
+# stopped (TERM, as systemd's stop of the check with the app): kept
+mkdir -p "$R/deploysleep"
+printf '#!/bin/sh\nn=$(cat "$LOGS/ds.n" 2>/dev/null || echo 0); n=$((n+1)); echo "$n" > "$LOGS/ds.n"\n[ "$n" = 2 ] && : > "%s/unlock"\n/bin/sleep 0.1\n' "$R" > "$R/deploysleep/sleep"; chmod +x "$R/deploysleep/sleep"
+printf '#!/bin/sh\nn=$(cat "$LOGS/hd.n" 2>/dev/null || echo 0); n=$((n+1)); echo "$n" > "$LOGS/hd.n"\nif [ "$n" = 1 ]; then printf 200; else kill -TERM "$(ps -o ppid= -p "$PPID" | tr -d " ")"; printf 000; fi\n' > "$R/bin/healthdeploy"; chmod +x "$R/bin/healthdeploy"
+fresh 2026.12.0
+o interrupted changes 20261225-000001 "20261225-000001 2026.12.0"
+rm -f "${R:?}/locked" "${R:?}/unlock"
+( exec 9>"$R/app/.deploy.lock"; flock 9; : > "$R/locked"; while [ ! -e "$R/unlock" ]; do sleep 0.1; done ) & holder=$!
+until [ -e "$R/locked" ]; do sleep 0.1; done
+RUNPATH="$R/deploysleep:$PATH" HOODRIDE_HEALTH="$R/bin/healthdeploy" run started_deploy_running --started
+: > "${R:?}/unlock"; wait "$holder" 2>/dev/null; rm -f "${R:?}/unlock" "${R:?}/locked"
+echo "case started_deploy_running_mark: $([ -e "$R/copies/20261225-000001/unsettled" ] && echo kept || echo gone) asks=$(cat "$R/logs/hd.n")"
+# …no deploy running (its lock free): settled on the first 200, as before
+fresh 2026.12.0
+o interrupted changes 20261225-000001 "20261225-000001 2026.12.0"
+: > "$R/app/.deploy.lock"
+RUNPATH="$R/deploysleep:$PATH" HOODRIDE_HEALTH="$R/bin/health200" run started_deploy_free --started
+echo "case started_deploy_free_mark: $([ -e "$R/copies/20261225-000001/unsettled" ] && echo kept || echo gone)"
+# (test-gap review, 2026-12-29 — reproduced: a run KILLED at its copy, then
+# a deploy by hand making a later copy: the next run judged "made during
+# that run" by the status file's time, moved since by the check marking it
+# cut off — and named the LATER copy, losing what came before it) the
+# copy's name written down before it's made (switch.sh's "::copying"): that
+# one named, whatever was made after
+fresh 2026.12.0; latest v2026.12.1
+now="$(date +%s)"; mine="$(date -u -d "@$((now + 1))" +%Y%m%d-%H%M%S)"; later="$(date -u -d "@$((now + 2))" +%Y%m%d-%H%M%S)"
+setsid env HOODRIDE_TEST=1 HOODRIDE_APP="$R/app" HOODRIDE_STATE="$R/state" HOODRIDE_REQUEST="$R/req" \
+  HOODRIDE_LATEST="file://$R/latest.json" HOODRIDE_FETCH="$R/bin/fetch" HOODRIDE_AS="$R/bin/as" \
+  HOODRIDE_SYSTEMCTL=false HOODRIDE_WAIT=15 HOODRIDE_COPIES="$R/copies" LOGS="$R/logs" WORKROOT="$R/state/work" \
+  DEPLOY_SAYS="::copying $mine|::step copy|::wait" bash "$U" --run > /dev/null 2>&1 & runner=$!; CUR=$runner
+for _ in $(seq 300); do grep -qx step=copy "$R/state/status" 2>/dev/null && break; sleep 0.1; done
+kill -KILL -- "-$runner" 2>/dev/null; wait "$runner" 2>/dev/null; CUR=
+for t in "$mine" "$later"; do mkdir -p "$R/copies/$t"; : > "$R/copies/$t/unsettled"; : > "$R/copies/$t/complete"; done
+until [ "$(date +%s)" -gt $((now + 3)) ]; do sleep 0.2; done
+# (the check marks it cut off: the status written again, now)
+sed -i 's/^state=running$/state=interrupted/' "$R/state/status"
+latest v2026.12.0
+MASK="$mine" HOODRIDE_HEALTH="$R/bin/health000" run killed_at_copy --run
+echo "case killed_at_copy_named: mine=$(grep -c "the database from before: copy $mine, of version 2026.12.0" "$R/run.out") later=$(grep -c "$later" "$R/run.out") carried=$(grep -c "^orig=$mine 2026.12.0$" "$R/state/status")"
+# …killed before that copy was finished (no "complete"): named nowhere
+fresh 2026.12.0; latest v2026.12.0
+mkdir -p "$R/copies/$mine"; : > "$R/copies/$mine/unsettled"
+printf 'id=1-2\nstate=interrupted\nstep=copy\nfrom=2026.12.0\nto=2026.12.1\nat=%s\nboot=aaaa-1111\ncopy=%s\norig=\n' "$now" "$mine" > "$R/state/status"
+HOODRIDE_HEALTH="$R/bin/health000" run cut_mid_copy --run
+echo "case cut_mid_copy_named: $(grep -c "$mine" "$R/run.out")"
+# …the copy itself refused (nothing made): its name taken back
+fresh 2026.12.0; latest v2026.12.1
+DEPLOY_SAYS="::copying 20261224-000001|::step copy|couldn't copy the database|::result unchanged" run copy_refused_unnamed --run
+# (test-gap review, 2026-12-29 — A25's other answers) the deploy lock not
+# readable as one: a FIFO there (its open given up after 5 s), or no admin
+# to try it as — no deploy known to run: settled on the first 200, never
+# waited on for good (each run's own time limit fails it)
+fresh 2026.12.0
+o interrupted changes 20261225-000001 "20261225-000001 2026.12.0"
+mkfifo "$R/app/.deploy.lock"
+CASE_SECS=30 HOODRIDE_HEALTH="$R/bin/health200" run started_deploy_fifo --started
+echo "case started_deploy_fifo_mark: $([ -e "$R/copies/20261225-000001/unsettled" ] && echo kept || echo gone)"
+fresh 2026.12.0
+o interrupted changes 20261225-000001 "20261225-000001 2026.12.0"
+mv "$R/app/releases" "$R/app/releases.real"; ln -s "$R/app/releases.real" "$R/app/releases"
+CASE_SECS=30 HOODRIDE_HEALTH="$R/bin/health200" run started_no_admin --started
+echo "case started_no_admin_mark: $([ -e "$R/copies/20261225-000001/unsettled" ] && echo kept || echo gone)"
+# (test-gap review, 2026-12-29 — A21 beside A25) stopped while waiting for a
+# deploy by hand to end (TERM at its 2nd wait, the lock still held): the
+# copy kept, said so
+printf '#!/bin/sh\nn=$(cat "$LOGS/dt.n" 2>/dev/null || echo 0); n=$((n+1)); echo "$n" > "$LOGS/dt.n"\n[ "$n" != 2 ] || kill -TERM "$PPID"\n/bin/sleep 0.1\n' > "$R/deploysleep/sleep"
+fresh 2026.12.0
+o interrupted changes 20261225-000001 "20261225-000001 2026.12.0"
+rm -f "${R:?}/locked" "${R:?}/unlock"
+( exec 9>"$R/app/.deploy.lock"; flock 9; : > "$R/locked"; while [ ! -e "$R/unlock" ]; do sleep 0.1; done ) & holder=$!
+until [ -e "$R/locked" ]; do sleep 0.1; done
+CASE_SECS=30 RUNPATH="$R/deploysleep:$PATH" HOODRIDE_HEALTH="$R/bin/health200" run started_stopped_in_deploy --started
+: > "${R:?}/unlock"; wait "$holder" 2>/dev/null; rm -f "${R:?}/unlock" "${R:?}/locked"
+echo "case started_stopped_in_deploy_mark: $([ -e "$R/copies/20261225-000001/unsettled" ] && echo kept || echo gone)"
+# (the 80-item check, A12) …a stop on the second ask never comes: the one
+# 200, after both copies were made, settled both at once (before: the first
+# settled, the second asked about again and said kept when stopped)
 printf '#!/bin/sh\nn=$(cat "$LOGS/health.n" 2>/dev/null || echo 0); n=$((n+1)); echo "$n" > "$LOGS/health.n"\nif [ "$n" = 1 ]; then printf 200; else kill -TERM "$(ps -o ppid= -p "$PPID" | tr -d " ")"; printf 000; fi\n' > "$R/bin/healthstop2nd"
 chmod +x "$R/bin/healthstop2nd"
 fresh 2026.12.0
@@ -756,6 +869,20 @@ SYSTEMCTL_="$R/bin/systemctl" run follow_orig_junk
 fresh 2026.12.0; latest v2026.12.0
 printf 'id=1-2\nstate=interrupted\nstep=changes\nfrom=2026.12.0\nto=2026.12.1\nat=1\nboot=aaaa-1111\ncopy=20261225-000001\norig=20261225-000001 2026.12.0\n' > "$R/state/status"
 SYSTEMCTL_="$R/bin/systemctl" run follow_orig
+# (the 80-item check, C11) …the run asking the app first (up, answering on
+# the 3rd ask, 1.5 s each): that step said alone, then the list from its
+# start — never every step at once
+fresh 2026.12.0; latest v2026.12.0
+printf 'id=1-2\nstate=interrupted\nstep=changes\nfrom=2026.12.0\nto=2026.12.1\nat=1\nboot=aaaa-1111\ncopy=20261225-000001\norig=20261225-000001 2026.12.0\n' > "$R/state/status"
+cat > "$R/bin/systemctl_up" <<SH
+#!/bin/bash
+[ "\$1" = show ] && { echo active; exit 0; }
+[ "\$*" = "start --no-block hoodride-update.service" ] || exit 1
+bash "$U" --run > /dev/null 2>&1 &
+SH
+chmod +x "$R/bin/systemctl_up"
+printf '#!/bin/sh\nn=$(cat "$LOGS/hf.n" 2>/dev/null || echo 0); n=$((n+1)); echo "$n" > "$LOGS/hf.n"\n/bin/sleep 1.5\n[ "$n" -ge 3 ] && printf 200 || printf 000\n' > "$R/bin/health3rdslow"; chmod +x "$R/bin/health3rdslow"
+SYSTEMCTL_="$R/bin/systemctl_up" HOODRIDE_HEALTH="$R/bin/health3rdslow" run follow_orig_asks
 
 # ---- (round P1) sudo hoodride-update while one runs (this boot): that one
 # followed — never "it didn't start"; one "running" from an earlier boot
@@ -1136,3 +1263,71 @@ exec "$@"
 chmod +x "$R/ru/runuser"
 PATH="$R/ru:$PATH" AS="" DEPLOY_SAYS="$ALL_OK" run runuser_real --run
 echo "case runuser_lines: $(sed "s|$R|R|g; s|-u $(id -un) |-u ADMIN |" "$R/logs/runuser.log" | tr '\n' '|')"
+
+# ---- (the 80-item check, A3 — reproduced: an update asked within
+# milliseconds of an app start found the run lock held a moment by
+# --started's read, and was refused "already running" — the panel's request
+# used up, nothing run) held a moment: waited for, then the run goes on
+fresh 2026.12.0; latest v2026.12.0
+: > "${R:?}/state/.run.lock"; rm -f "${R:?}/locked"
+( exec 8<"$R/state/.run.lock"; flock 8; : > "$R/locked"; sleep 1 ) & holder=$!
+until [ -e "$R/locked" ]; do sleep 0.1; done
+run run_held_moment --run
+wait "$holder" 2>/dev/null; rm -f "${R:?}/locked"
+
+# ---- (the 80-item check, A4/A9 — reproduced: a run cut off after its own
+# copy (Y) while carrying an earlier one (X) — the next run, finding the app
+# answering, or going live, settled only X: Y kept its mark, named nowhere,
+# until age removed it) the app answered after both: both settled
+fresh 2026.12.0; latest v2026.12.0
+o interrupted health 20261225-000002 "20261225-000001 2026.12.0"
+HOODRIDE_HEALTH="$R/bin/health200" run cut_own_blessed --run
+echo "case cut_own_blessed_marks: 000001=$([ -e "$R/copies/20261225-000001/unsettled" ] && echo kept || echo gone) 000002=$([ -e "$R/copies/20261225-000002/unsettled" ] && echo kept || echo gone)"
+fresh 2026.12.0; latest v2026.12.1
+o interrupted health 20261225-000002 "20261225-000001 2026.12.0"
+HOODRIDE_HEALTH="$R/bin/health000" DEPLOY_SAYS='::step copy|database copied: /c/20261225-000003 (2 file(s))|::step changes|::step start|::step health|::result live' run cut_own_live --run
+echo "case cut_own_live_marks: 000001=$([ -e "$R/copies/20261225-000001/unsettled" ] && echo kept || echo gone) 000002=$([ -e "$R/copies/20261225-000002/unsettled" ] && echo kept || echo gone)"
+
+# ---- (the 80-item check, A14 — reproduced: switched back, the version
+# before answering — the earlier copy it carried still named, unsettled)
+# the app answered after it: settled, named no more
+fresh 2026.12.0; latest v2026.12.1
+o interrupted changes 20261225-000001 ""
+DEPLOY_SAYS='::step copy|database copied: /c/20261225-000005 (2 file(s))|::step changes|::step start|::step health|::result switched_back' run switched_back_settles --run
+echo "case switched_back_settles_mark: $([ -e "$R/copies/20261225-000001/unsettled" ] && echo kept || echo gone)"
+# (…"down", the version before not answering either: still named, kept —
+# orig_first_kept, above)
+
+# ---- (the 80-item check, A28 — reproduced: the app answering only after
+# the start's asks gave up — the earlier copy still carried into the next
+# copy and switch: a switch that then ended "down" named the EARLIER copy to
+# put back, losing what was written on top of it) asked once more before
+# the switch: answering, settled — the switch put back its own copy, and
+# nothing older is named
+printf '#!/bin/sh\nn=$(cat "$LOGS/h.n" 2>/dev/null || echo 0); n=$((n+1)); echo $n > "$LOGS/h.n"\n[ "$n" -ge 2 ] && printf 200 || printf 000\n' > "$R/bin/health2nd"; chmod +x "$R/bin/health2nd"
+fresh 2026.12.0; latest v2026.12.1
+o interrupted health 20261225-000001 ""
+HOODRIDE_HEALTH="$R/bin/health2nd" DEPLOY_SAYS='::step copy|database copied: /c/20261225-000005 (2 file(s))|::step changes|::step start|::step health|::result down' run answers_before_switch --run
+echo "case answers_before_switch_mark: $([ -e "$R/copies/20261225-000001/unsettled" ] && echo kept || echo gone)"
+
+# ---- (the 80-item check, A12 — reproduced: one 200 settled only the first
+# of the two copies a status carried; the second waited for a second ask
+# that never came) one 200 after both were made: both settled at once
+# (a sleep stand-in stops the check — as systemd's TERM — if it asks again)
+mkdir -p "$R/stopper"
+printf '#!/bin/sh\nn=$(cat "$LOGS/sl.n" 2>/dev/null || echo 0); n=$((n+1)); echo "$n" > "$LOGS/sl.n"\n[ "$n" -ge 3 ] && kill -TERM "$PPID"\nexit 0\n' > "$R/stopper/sleep"; chmod +x "$R/stopper/sleep"
+printf '#!/bin/sh\nn=$(cat "$LOGS/h1.n" 2>/dev/null || echo 0); n=$((n+1)); echo "$n" > "$LOGS/h1.n"\n[ "$n" = 1 ] && printf 200 || printf 000\n' > "$R/bin/healthonce"; chmod +x "$R/bin/healthonce"
+fresh 2026.12.0
+o interrupted health 20261225-000002 "20261225-000001 2026.12.0"
+RUNPATH="$R/stopper:$PATH" HOODRIDE_HEALTH="$R/bin/healthonce" run started_one_answer_both --started
+echo "case started_one_answer_both_marks: 000001=$([ -e "$R/copies/20261225-000001/unsettled" ] && echo kept || echo gone) 000002=$([ -e "$R/copies/20261225-000002/unsettled" ] && echo kept || echo gone)"
+
+# ---- (the 80-item check, A5 — reproduced: an update that took the lock
+# between the check's 200 and its last look, still carrying the copy, left
+# it named: "judged again", and the app had stopped answering) a 200 after
+# the copy was made settles it, whichever run's status carries it
+printf '#!/bin/sh\nn=$(cat "$LOGS/h5.n" 2>/dev/null || echo 0); n=$((n+1)); echo "$n" > "$LOGS/h5.n"\nif [ "$n" = 1 ]; then\n  printf "id=9-9\\nstate=down\\nstep=health\\nfrom=2026.12.0\\nto=2026.12.1\\nat=2\\nboot=aaaa-1111\\ncopy=20261225-000005\\norig=20261225-000001 2026.12.0\\n" > "%s/state/.status.other"\n  mv -f "%s/state/.status.other" "%s/state/status"; printf 200\nelse printf 000; fi\n' "$R" "$R" "$R" > "$R/bin/healthother"; chmod +x "$R/bin/healthother"
+fresh 2026.12.0
+o interrupted changes 20261225-000001 "20261225-000001 2026.12.0"
+RUNPATH="$R/stopper:$PATH" HOODRIDE_HEALTH="$R/bin/healthother" run started_other_run_carries --started
+echo "case started_other_run_carries_after: $(grep '^orig=' "$R/state/status") mark=$([ -e "$R/copies/20261225-000001/unsettled" ] && echo kept || echo gone)"

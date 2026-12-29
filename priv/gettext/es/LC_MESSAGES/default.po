@@ -387,7 +387,7 @@ msgstr "No se puede guardar nada más en este teléfono"
 msgid "Can't save on this phone"
 msgstr "No se puede guardar en este teléfono"
 
-#: priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, priv/static/index.html
 msgid "Cancel"
 msgstr "Cancelar"
 
@@ -470,6 +470,10 @@ msgstr "Comprobando que responde"
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Checking its signature"
 msgstr "Comprobando su firma"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Checking the app answers"
+msgstr "Comprobando que la app responde"
 
 #: priv/static/app.js
 msgid "Checking…"
@@ -957,6 +961,10 @@ msgstr "Se guardan en este teléfono hasta que cierres sesión"
 msgid "Language"
 msgstr "Idioma"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Last checked {time}"
+msgstr "Última búsqueda: {time}"
+
 #: priv/static/app.js
 msgid "Laundromat on 3rd"
 msgstr "La lavandería de la calle 3"
@@ -1406,8 +1414,8 @@ msgid "Remove"
 msgstr "Quitar"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Remove as admin"
-msgstr "Quitar como administrador"
+msgid "Remove as admin: {name}"
+msgstr "Quitar como administrador: {name}"
 
 #: priv/static/index.html
 msgid "Remove my number"
@@ -1881,6 +1889,10 @@ msgstr "El conductor ve esto antes de aceptar. Pon las direcciones en Recogida y
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "The last admin can't be removed."
 msgstr "No se puede quitar al último administrador."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The server answered with an error — still asking."
+msgstr "El servidor respondió con un error — seguimos preguntando."
 
 #: lib/hoodride/legal.ex
 msgid "The servers are in: {country}."
@@ -2653,6 +2665,10 @@ msgstr "{steps} › Usar la ubicación precisa"
 #: priv/static/sendfilter.js
 msgid "{steps}. {brand} reloads when you come back."
 msgstr "{steps}. {brand} se recarga cuando vuelvas."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "{version} is out now — tap Update again."
+msgstr "Ya salió la {version}: toca Actualizar otra vez."
 
 #: priv/static/app.js
 msgid "⏳ Slow down a sec"

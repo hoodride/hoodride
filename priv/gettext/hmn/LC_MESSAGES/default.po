@@ -387,7 +387,7 @@ msgstr "Khaws tsis tau ntxiv rau hauv lub xov tooj no"
 msgid "Can't save on this phone"
 msgstr "Khaws tsis tau rau hauv lub xov tooj no"
 
-#: priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, priv/static/index.html
 msgid "Cancel"
 msgstr "Tso tseg"
 
@@ -470,6 +470,10 @@ msgstr "Kuaj saib nws puas teb"
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Checking its signature"
 msgstr "Kuaj nws tus kos npe"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Checking the app answers"
+msgstr "Kuaj saib app puas teb"
 
 #: priv/static/app.js
 msgid "Checking…"
@@ -955,6 +959,10 @@ msgstr "Khaws rau hauv lub xov tooj no mus txog thaum koj tawm"
 msgid "Language"
 msgstr "Hom lus"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Last checked {time}"
+msgstr "Saib zaum kawg {time}"
+
 #: priv/static/app.js
 msgid "Laundromat on 3rd"
 msgstr "Chaw ntxhua khaub ncaws ntawm txoj kev 3"
@@ -1404,8 +1412,8 @@ msgid "Remove"
 msgstr "Tshem"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Remove as admin"
-msgstr "Tshem tawm ntawm cov tswj"
+msgid "Remove as admin: {name}"
+msgstr "Tshem tawm ntawm cov tswj: {name}"
 
 #: priv/static/index.html
 msgid "Remove my number"
@@ -1877,6 +1885,10 @@ msgstr "Tus tsav tsheb pom qhov no ua ntej txais. Muab chaw nyob tso rau hauv Qh
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "The last admin can't be removed."
 msgstr "Tshem tsis tau tus tswj kawg."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The server answered with an error — still asking."
+msgstr "Server teb nrog ib qho yuam kev — tseem nug tas li."
 
 #: lib/hoodride/legal.ex
 msgid "The servers are in: {country}."
@@ -2635,6 +2647,10 @@ msgstr "{steps} › Use precise location"
 #: priv/static/sendfilter.js
 msgid "{steps}. {brand} reloads when you come back."
 msgstr "{steps}. {brand} yuav rov thauj thaum koj rov los."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "{version} is out now — tap Update again."
+msgstr "{version} tawm tam sim no lawm — nias Hloov tshiab dua ib zaug."
 
 #: priv/static/app.js
 msgid "⏳ Slow down a sec"

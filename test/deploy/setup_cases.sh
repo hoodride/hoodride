@@ -188,6 +188,52 @@ ln -s "$A/releases/20261201-000001" "$A/current"
 (APP="$A"; eval "$prune")
 echo "case prune_rolled_back: $(ls "$A/releases" | tr '\n' ' ')"
 
+# (the 80-item check, A1 — reproduced: each failed update left its release
+# folder, and the next one that went live kept the newest 3 by name — the
+# failed ones — removing the last good release) deploy.sh's own switch
+# lines RUN: a release that never went live is removed (Capistrano's
+# rollback deletes the failed release); one switch.sh left in place (the
+# app couldn't be stopped) is the live one: kept
+switch_block="$(sed -n '/^switched=0$/,/^fi$/p' "$R/deploy.sh.copy")"
+rm -rf "$A"; mkdir -p "$A/releases/20261201-000001" "$A/releases/20261202-000001" "$R/sw"
+ln -s "$A/releases/20261201-000001" "$A/current"
+printf '#!/bin/bash\necho "switched back"; exit 1\n' > "$R/sw/switch.sh"; chmod +x "$R/sw/switch.sh"
+said="$(set -euo pipefail; APP="$A"; HERE="$R/sw"; NEW="$A/releases/20261202-000001"; eval "$switch_block"; echo "went on" 2>&1)"; code=$?
+echo "case switch_failed: exit $code | $(ls "$A/releases" | tr '\n' ' ')| $(printf '%s' "$said" | tr '\n' '|')"
+printf '#!/bin/bash\nln -sfn "$1" "%s/current"; echo "couldn'"'"'t stop the app"; exit 1\n' "$A" > "$R/sw/switch.sh"
+said="$(set -euo pipefail; APP="$A"; HERE="$R/sw"; NEW="$A/releases/20261202-000002"; mkdir -p "$NEW"; eval "$switch_block"; echo "went on" 2>&1)"; code=$?
+echo "case switch_failed_in_place: exit $code | $(ls "$A/releases" | tr '\n' ' ')| $(printf '%s' "$said" | tr '\n' '|')"
+# (test-gap review, 2026-12-29 — reproduced: switch.sh's "changed
+# meanwhile" — NEW started and answers, "current" relinked elsewhere by
+# hand — removed NEW, the folder the app runs from) exit 4: kept
+rm -rf "$A"; mkdir -p "$A/releases/20261201-000001" "$A/releases/20261202-000003"
+ln -s "$A/releases/20261202-000003" "$A/current"
+printf '#!/bin/bash\nln -sfn "%s/releases/20261201-000001" "%s/current"; echo "changed meanwhile"; exit 4\n' "$A" "$A" > "$R/sw/switch.sh"
+said="$(set -euo pipefail; APP="$A"; HERE="$R/sw"; NEW="$A/releases/20261202-000003"; eval "$switch_block"; echo "went on" 2>&1)"; code=$?
+echo "case switch_changed_meanwhile: exit $code | $(ls "$A/releases" | tr '\n' ' ')| $(printf '%s' "$said" | tr '\n' '|')"
+# (the same review) a release that never went live and can't be removed:
+# said, with how — the deploy still stopped
+rm -rf "$A"; mkdir -p "$A/releases/20261201-000001" "$A/releases/20261202-000004"
+ln -s "$A/releases/20261201-000001" "$A/current"
+printf '#!/bin/bash\necho "switched back"; exit 1\n' > "$R/sw/switch.sh"
+said="$(set -euo pipefail; rm() { return 1; }; APP="$A"; HERE="$R/sw"; NEW="$A/releases/20261202-000004"; eval "$switch_block"; echo "went on" 2>&1)"; code=$?
+echo "case switch_failed_unremovable: exit $code | $(ls "$A/releases" | tr '\n' ' ')| $(printf '%s' "$said" | sed "s|$A|A|g" | tr '\n' '|')"
+# (test-gap review, 2026-12-29 — Capistrano #1922: never the release in
+# use) a plain failure, but the app runs from NEW — as its command line
+# says (-root FOLDER): kept
+rm -rf "$A"; mkdir -p "$A/releases/20261201-000001" "$A/releases/20261202-000005"
+ln -s "$A/releases/20261201-000001" "$A/current"
+printf '#!/bin/bash\necho "switched back"; exit 1\n' > "$R/sw/switch.sh"
+bash -c 'sleep 60; :' fakebeam -root "$A/releases/20261202-000005" & fake=$!
+said="$(set -euo pipefail; systemctl() { echo "$fake"; }; APP="$A"; HERE="$R/sw"; NEW="$A/releases/20261202-000005"; eval "$switch_block"; echo "went on" 2>&1)"; code=$?
+kill "$fake" 2>/dev/null; wait "$fake" 2>/dev/null
+echo "case switch_failed_in_use: exit $code | $(ls "$A/releases" | tr '\n' ' ')| $(printf '%s' "$said" | tr '\n' '|')"
+# (the same) no app running: removed, as before
+rm -rf "$A"; mkdir -p "$A/releases/20261201-000001" "$A/releases/20261202-000006"
+ln -s "$A/releases/20261201-000001" "$A/current"
+said="$(set -euo pipefail; systemctl() { echo 0; }; APP="$A"; HERE="$R/sw"; NEW="$A/releases/20261202-000006"; eval "$switch_block"; echo "went on" 2>&1)"; code=$?
+echo "case switch_failed_none_running: exit $code | $(ls "$A/releases" | tr '\n' ' ')| $(printf '%s' "$said" | tr '\n' '|')"
+
 # (round E12) no release folder at all: pruning does nothing, and fails nothing
 rm -rf "$A"; mkdir -p "$A/releases"
 said="$(set -euo pipefail; APP="$A"; eval "$prune" 2>&1)"; echo "case prune_none: exit $? | $said"

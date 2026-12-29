@@ -113,10 +113,17 @@ a { color: var(--link); }
 /* Remove, then "Remove as admin": two steps without a script */
 /* (round B3) the opener: a finger's size (Apple's 44 pt) — and kept when
    the fold is open, a tap on it closing it again: a way back out of a
-   confirm (NN/g); an appeal's Lift and Keep one at a time (<details name>) */
+   confirm (NN/g) — and a Cancel after its button (owner, 2026-12-29);
+   an appeal's Lift and Keep one at a time (<details name>) */
 .admin-confirm summary { list-style: none; padding: 12px 0; min-height: 44px; box-sizing: border-box; }
 .admin-confirm summary::-webkit-details-marker { display: none; }
 .admin-confirm form { margin: 0; }
+/* (owner, 2026-12-29 — Material's confirmation) its Cancel, after the named
+   action: a finger's size, its own width in a column form */
+.admin-cancel { display: none; }
+.admin-js .admin-cancel { display: inline-block; }
+.admin-confirm .admin-cancel { align-self: flex-start; min-width: 44px; min-height: 44px; margin: 0; padding: 12px 0; }
+.admin-confirm form:not(.admin-form) .admin-cancel { margin-inline-start: 16px; }
 /* a place's tabs (People · Approvals, Reports · Appeals, Admins · Activity) */
 .admin-tabs { display: flex; gap: 8px; margin: 0 0 16px; border-bottom: 1px solid var(--line); overflow-x: auto; }
 .admin-tabs a { padding: 10px 14px; color: var(--muted); text-decoration: none; font-weight: 600; border-bottom: 3px solid transparent; white-space: nowrap; }

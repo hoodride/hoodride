@@ -387,7 +387,7 @@ msgstr "Більше зберегти на цьому телефоні не мо
 msgid "Can't save on this phone"
 msgstr "Зберегти на цьому телефоні не можна"
 
-#: priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, priv/static/index.html
 msgid "Cancel"
 msgstr "Скасувати"
 
@@ -470,6 +470,10 @@ msgstr "Перевірка, що вона відповідає"
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Checking its signature"
 msgstr "Перевірка підпису"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Checking the app answers"
+msgstr "Перевірка, що застосунок відповідає"
 
 #: priv/static/app.js
 msgid "Checking…"
@@ -957,6 +961,10 @@ msgstr "Зберігаються на цьому телефоні, доки ви
 msgid "Language"
 msgstr "Мова"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Last checked {time}"
+msgstr "Остання перевірка: {time}"
+
 #: priv/static/app.js
 msgid "Laundromat on 3rd"
 msgstr "Пральня на 3-й вулиці"
@@ -1406,8 +1414,8 @@ msgid "Remove"
 msgstr "Видалити"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Remove as admin"
-msgstr "Прибрати з адміністраторів"
+msgid "Remove as admin: {name}"
+msgstr "Прибрати з адміністраторів: {name}"
 
 #: priv/static/index.html
 msgid "Remove my number"
@@ -1881,6 +1889,10 @@ msgstr "Водій бачить це до прийняття. Адреси пи�
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "The last admin can't be removed."
 msgstr "Останнього адміністратора прибрати не можна."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The server answered with an error — still asking."
+msgstr "Сервер відповів помилкою — продовжуємо питати."
 
 #: lib/hoodride/legal.ex
 msgid "The servers are in: {country}."
@@ -2653,6 +2665,10 @@ msgstr "{steps} › Використовувати точне місцезнах
 #: priv/static/sendfilter.js
 msgid "{steps}. {brand} reloads when you come back."
 msgstr "{steps}. Коли ви повернетеся, {brand} перезавантажиться."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "{version} is out now — tap Update again."
+msgstr "Вийшла версія {version} — натисніть «Оновити» ще раз."
 
 #: priv/static/app.js
 msgid "⏳ Slow down a sec"

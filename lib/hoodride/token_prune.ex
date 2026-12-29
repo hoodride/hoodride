@@ -122,7 +122,7 @@ defmodule Hoodride.TokenPrune do
         tokens + Hoodride.Moderation.prune_appeals() + Hoodride.Reports.prune() +
           Hoodride.Reports.prune_deleted() + Hoodride.Accounts.fill_sign_in_codes() +
           Hoodride.Blocks.prune_kept() +
-          Hoodride.Admin.prune_actions()
+          Hoodride.Admin.prune_actions() + Hoodride.Admin.prune_sessions()
 
       fold_log()
       {:ok, n}

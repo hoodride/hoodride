@@ -18,6 +18,9 @@ trap 'rm -rf "${R:?}"' EXIT
 chmod 755 "$R"
 DB="$PROJ/deploy/db_copy.sh"
 TAG=20261111-090000
+# (B5: restore asks systemctl whether the app is stopped — it is, here)
+printf '#!/bin/bash\necho inactive\n' > "$R/sc"; chmod 755 "$R/sc"
+export HOODRIDE_SYSTEMCTL="$R/sc"
 
 fresh() {
   rm -rf "${R:?}/db" "${R:?}/copies" "${R:?}/secret" "${R:?}/target"

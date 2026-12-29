@@ -387,7 +387,7 @@ msgstr "በዚህ ስልክ ላይ ተጨማሪ ማስቀመጥ አይቻልም"
 msgid "Can't save on this phone"
 msgstr "በዚህ ስልክ ላይ ማስቀመጥ አይቻልም"
 
-#: priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, priv/static/index.html
 msgid "Cancel"
 msgstr "ይቅር"
 
@@ -470,6 +470,10 @@ msgstr "መመለሱን በማረጋገጥ ላይ"
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Checking its signature"
 msgstr "ፊርማውን በማረጋገጥ ላይ"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Checking the app answers"
+msgstr "መተግበሪያው መመለሱን በማረጋገጥ ላይ"
 
 #: priv/static/app.js
 msgid "Checking…"
@@ -956,6 +960,10 @@ msgstr "እስኪወጡ ድረስ በዚህ ስልክ ላይ ይቀመጣል"
 msgid "Language"
 msgstr "ቋንቋ"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Last checked {time}"
+msgstr "ለመጨረሻ ጊዜ የተፈተሸው {time}"
+
 #: priv/static/app.js
 msgid "Laundromat on 3rd"
 msgstr "በ3ኛ መንገድ ያለው የልብስ ማጠቢያ"
@@ -1405,8 +1413,8 @@ msgid "Remove"
 msgstr "አስወግድ"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Remove as admin"
-msgstr "ከአስተዳዳሪነት አስወግድ"
+msgid "Remove as admin: {name}"
+msgstr "ከአስተዳዳሪነት አስወግድ: {name}"
 
 #: priv/static/index.html
 msgid "Remove my number"
@@ -1879,6 +1887,10 @@ msgstr "ሹፌሩ ይህን ከመቀበሉ በፊት ያየዋል። አድራ�
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "The last admin can't be removed."
 msgstr "የመጨረሻውን አስተዳዳሪ ማስወገድ አይቻልም።"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The server answered with an error — still asking."
+msgstr "አገልጋዩ በስህተት መለሰ — አሁንም እየጠየቀ ነው።"
 
 #: lib/hoodride/legal.ex
 msgid "The servers are in: {country}."
@@ -2644,6 +2656,10 @@ msgstr "{steps} › Use precise location"
 #: priv/static/sendfilter.js
 msgid "{steps}. {brand} reloads when you come back."
 msgstr "{steps}። ሲመለሱ {brand} እንደገና ይጫናል።"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "{version} is out now — tap Update again."
+msgstr "{version} አሁን ወጥቷል — አዘምንን እንደገና ይንኩ።"
 
 #: priv/static/app.js
 msgid "⏳ Slow down a sec"

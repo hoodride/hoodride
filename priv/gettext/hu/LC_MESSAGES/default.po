@@ -387,7 +387,7 @@ msgstr "Ezen a telefonon nem lehet többet menteni"
 msgid "Can't save on this phone"
 msgstr "Ezen a telefonon nem lehet menteni"
 
-#: priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, priv/static/index.html
 msgid "Cancel"
 msgstr "Mégse"
 
@@ -470,6 +470,10 @@ msgstr "Ellenőrzés, hogy válaszol-e"
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Checking its signature"
 msgstr "Aláírás ellenőrzése"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Checking the app answers"
+msgstr "Ellenőrzés, hogy az app válaszol-e"
 
 #: priv/static/app.js
 msgid "Checking…"
@@ -956,6 +960,10 @@ msgstr "Ezen a telefonon maradnak, amíg ki nem jelentkezel"
 msgid "Language"
 msgstr "Nyelv"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Last checked {time}"
+msgstr "Utoljára keresve: {time}"
+
 #: priv/static/app.js
 msgid "Laundromat on 3rd"
 msgstr "Mosoda a 3. utcában"
@@ -1405,8 +1413,8 @@ msgid "Remove"
 msgstr "Eltávolítás"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Remove as admin"
-msgstr "Adminisztrátori jog elvétele"
+msgid "Remove as admin: {name}"
+msgstr "Adminisztrátori jog elvétele: {name}"
 
 #: priv/static/index.html
 msgid "Remove my number"
@@ -1879,6 +1887,10 @@ msgstr "A sofőr ezt elfogadás előtt látja. A címeket a Felvétel és az Út
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "The last admin can't be removed."
 msgstr "Az utolsó adminisztrátort nem lehet eltávolítani."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The server answered with an error — still asking."
+msgstr "A szerver hibával válaszolt — továbbra is kérdezzük."
 
 #: lib/hoodride/legal.ex
 msgid "The servers are in: {country}."
@@ -2644,6 +2656,10 @@ msgstr "{steps} › Pontos helyadatok használata"
 #: priv/static/sendfilter.js
 msgid "{steps}. {brand} reloads when you come back."
 msgstr "{steps}. A {brand} újratöltődik, amikor visszajössz."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "{version} is out now — tap Update again."
+msgstr "Megjelent a(z) {version} — koppints újra a Frissítésre."
 
 #: priv/static/app.js
 msgid "⏳ Slow down a sec"

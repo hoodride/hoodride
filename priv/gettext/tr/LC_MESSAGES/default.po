@@ -387,7 +387,7 @@ msgstr "Bu telefona daha fazla kaydedilemiyor"
 msgid "Can't save on this phone"
 msgstr "Bu telefona kaydedilemiyor"
 
-#: priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, priv/static/index.html
 msgid "Cancel"
 msgstr "İptal"
 
@@ -470,6 +470,10 @@ msgstr "Yanıt verdiği denetleniyor"
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Checking its signature"
 msgstr "İmzası denetleniyor"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Checking the app answers"
+msgstr "Uygulamanın yanıt verdiği denetleniyor"
 
 #: priv/static/app.js
 msgid "Checking…"
@@ -956,6 +960,10 @@ msgstr "Çıkış yapana kadar bu telefonda saklanır"
 msgid "Language"
 msgstr "Dil"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Last checked {time}"
+msgstr "Son denetim: {time}"
+
 #: priv/static/app.js
 msgid "Laundromat on 3rd"
 msgstr "3. sokaktaki çamaşırhane"
@@ -1405,8 +1413,8 @@ msgid "Remove"
 msgstr "Kaldır"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Remove as admin"
-msgstr "Yöneticilikten çıkar"
+msgid "Remove as admin: {name}"
+msgstr "Yöneticilikten çıkar: {name}"
 
 #: priv/static/index.html
 msgid "Remove my number"
@@ -1879,6 +1887,10 @@ msgstr "Sürücü bunu kabul etmeden önce görür. Adresleri Alınma yeri ve Va
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "The last admin can't be removed."
 msgstr "Son yönetici kaldırılamaz."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The server answered with an error — still asking."
+msgstr "Sunucu bir hatayla yanıt verdi — sormaya devam ediliyor."
 
 #: lib/hoodride/legal.ex
 msgid "The servers are in: {country}."
@@ -2644,6 +2656,10 @@ msgstr "{steps} › Tam konumu kullan"
 #: priv/static/sendfilter.js
 msgid "{steps}. {brand} reloads when you come back."
 msgstr "{steps}. Geri döndüğünde {brand} yeniden yüklenir."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "{version} is out now — tap Update again."
+msgstr "{version} şimdi çıktı — Güncelle'ye bir kez daha dokunun."
 
 #: priv/static/app.js
 msgid "⏳ Slow down a sec"

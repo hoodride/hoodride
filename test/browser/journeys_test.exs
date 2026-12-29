@@ -1108,8 +1108,7 @@ defmodule HoodrideWeb.BrowserJourneysTest do
   defp server("admin_stale") do
     old = System.os_time(:second) - div(Hoodride.Limits.admin_sudo_ms(), 1000) - 60
 
-    for {h, identity, _at, seen} <- :ets.tab2list(:admin_sessions),
-        do: :ets.insert(:admin_sessions, {h, identity, old, seen})
+    Hoodride.Repo.query!("UPDATE admin_sessions SET opened_at = ?1", [old])
 
     "ok"
   end
@@ -1139,9 +1138,10 @@ defmodule HoodrideWeb.BrowserJourneysTest do
     "ok"
   end
 
-  # (round P2) every admin session ended — as an update's restart of the app does
+  # (round P2) every admin session ended — idle or over its time, as during
+  # a long update (a restart alone no longer does: owner, 2026-12-29)
   defp server("admin_signout_all") do
-    :ets.delete_all_objects(:admin_sessions)
+    Hoodride.Repo.query!("DELETE FROM admin_sessions")
     "ok"
   end
 
@@ -1184,6 +1184,7 @@ defmodule HoodrideWeb.BrowserJourneysTest do
     Hoodride.Repo.query!("DELETE FROM admins")
     Hoodride.Repo.query!("DELETE FROM admin_claims")
     Hoodride.Repo.query!("DELETE FROM admin_actions")
+    Hoodride.Repo.query!("DELETE FROM admin_sessions")
     Hoodride.Repo.query!("DELETE FROM bans")
     Hoodride.Repo.query!("DELETE FROM reports")
     Hoodride.Repo.query!("DELETE FROM appeals")

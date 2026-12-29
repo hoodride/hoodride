@@ -387,7 +387,7 @@ msgstr "ಈ ಫೋನ್‌ನಲ್ಲಿ ಇನ್ನಷ್ಟು ಉಳಿಸ
 msgid "Can't save on this phone"
 msgstr "ಈ ಫೋನ್‌ನಲ್ಲಿ ಉಳಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ"
 
-#: priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, priv/static/index.html
 msgid "Cancel"
 msgstr "ರದ್ದುಮಾಡಿ"
 
@@ -470,6 +470,10 @@ msgstr "ಇದು ಉತ್ತರಿಸುತ್ತಿದೆಯೇ ಎಂದು 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Checking its signature"
 msgstr "ಸಹಿಯನ್ನು ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Checking the app answers"
+msgstr "ಆ್ಯಪ್ ಉತ್ತರಿಸುತ್ತಿದೆಯೇ ಎಂದು ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ"
 
 #: priv/static/app.js
 msgid "Checking…"
@@ -956,6 +960,10 @@ msgstr "ನೀವು ಸೈನ್ ಔಟ್ ಮಾಡುವವರೆಗೆ ಈ �
 msgid "Language"
 msgstr "ಭಾಷೆ"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Last checked {time}"
+msgstr "ಕೊನೆಯದಾಗಿ ನೋಡಿದ್ದು {time}"
+
 #: priv/static/app.js
 msgid "Laundromat on 3rd"
 msgstr "3ನೇ ರಸ್ತೆಯ ಲಾಂಡ್ರಿ"
@@ -1405,8 +1413,8 @@ msgid "Remove"
 msgstr "ತೆಗೆದುಹಾಕಿ"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Remove as admin"
-msgstr "ನಿರ್ವಾಹಕ ಸ್ಥಾನದಿಂದ ತೆಗೆಯಿರಿ"
+msgid "Remove as admin: {name}"
+msgstr "ನಿರ್ವಾಹಕ ಸ್ಥಾನದಿಂದ ತೆಗೆಯಿರಿ: {name}"
 
 #: priv/static/index.html
 msgid "Remove my number"
@@ -1879,6 +1887,10 @@ msgstr "ಒಪ್ಪುವ ಮೊದಲು ಡ್ರೈವರ್ ಇದನ್ನ
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "The last admin can't be removed."
 msgstr "ಕೊನೆಯ ನಿರ್ವಾಹಕರನ್ನು ತೆಗೆಯಲು ಆಗುವುದಿಲ್ಲ."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The server answered with an error — still asking."
+msgstr "ಸರ್ವರ್ ದೋಷದೊಂದಿಗೆ ಉತ್ತರಿಸಿದೆ — ಇನ್ನೂ ಕೇಳುತ್ತಿದೆ."
 
 #: lib/hoodride/legal.ex
 msgid "The servers are in: {country}."
@@ -2644,6 +2656,10 @@ msgstr "{steps} › ನಿಖರವಾದ ಸ್ಥಳವನ್ನು ಬಳಸ�
 #: priv/static/sendfilter.js
 msgid "{steps}. {brand} reloads when you come back."
 msgstr "{steps}. ನೀವು ಹಿಂತಿರುಗಿದಾಗ {brand} ರೀಲೋಡ್ ಆಗುತ್ತದೆ."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "{version} is out now — tap Update again."
+msgstr "{version} ಈಗ ಬಂದಿದೆ — ಮತ್ತೊಮ್ಮೆ ಅಪ್‌ಡೇಟ್ ಮಾಡಿ ಟ್ಯಾಪ್ ಮಾಡಿ."
 
 #: priv/static/app.js
 msgid "⏳ Slow down a sec"

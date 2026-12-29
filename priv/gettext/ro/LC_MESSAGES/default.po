@@ -387,7 +387,7 @@ msgstr "Nu se mai poate salva nimic pe acest telefon"
 msgid "Can't save on this phone"
 msgstr "Nu se poate salva pe acest telefon"
 
-#: priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, priv/static/index.html
 msgid "Cancel"
 msgstr "Anulează"
 
@@ -470,6 +470,10 @@ msgstr "Se verifică dacă răspunde"
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Checking its signature"
 msgstr "Se verifică semnătura"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Checking the app answers"
+msgstr "Se verifică dacă aplicația răspunde"
 
 #: priv/static/app.js
 msgid "Checking…"
@@ -957,6 +961,10 @@ msgstr "Păstrate pe acest telefon până te deconectezi"
 msgid "Language"
 msgstr "Limbă"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Last checked {time}"
+msgstr "Ultima căutare: {time}"
+
 #: priv/static/app.js
 msgid "Laundromat on 3rd"
 msgstr "Spălătoria de pe strada 3"
@@ -1406,8 +1414,8 @@ msgid "Remove"
 msgstr "Elimină"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Remove as admin"
-msgstr "Scoate din administratori"
+msgid "Remove as admin: {name}"
+msgstr "Scoate din administratori: {name}"
 
 #: priv/static/index.html
 msgid "Remove my number"
@@ -1881,6 +1889,10 @@ msgstr "Șoferul vede asta înainte să accepte. Pune adresele la Preluare și D
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "The last admin can't be removed."
 msgstr "Ultimul administrator nu poate fi eliminat."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The server answered with an error — still asking."
+msgstr "Serverul a răspuns cu o eroare — încă întrebăm."
 
 #: lib/hoodride/legal.ex
 msgid "The servers are in: {country}."
@@ -2653,6 +2665,10 @@ msgstr "{steps} › Folosește locația exactă"
 #: priv/static/sendfilter.js
 msgid "{steps}. {brand} reloads when you come back."
 msgstr "{steps}. {brand} se reîncarcă atunci când revii."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "{version} is out now — tap Update again."
+msgstr "A apărut {version} — atinge din nou Actualizează."
 
 #: priv/static/app.js
 msgid "⏳ Slow down a sec"

@@ -387,7 +387,7 @@ msgstr "Δεν είναι δυνατή η αποθήκευση άλλων σε �
 msgid "Can't save on this phone"
 msgstr "Δεν είναι δυνατή η αποθήκευση σε αυτό το τηλέφωνο"
 
-#: priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, priv/static/index.html
 msgid "Cancel"
 msgstr "Ακύρωση"
 
@@ -470,6 +470,10 @@ msgstr "Έλεγχος ότι απαντά"
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Checking its signature"
 msgstr "Έλεγχος της υπογραφής"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Checking the app answers"
+msgstr "Έλεγχος ότι η εφαρμογή απαντά"
 
 #: priv/static/app.js
 msgid "Checking…"
@@ -956,6 +960,10 @@ msgstr "Αποθηκεύονται σε αυτό το τηλέφωνο μέχρ�
 msgid "Language"
 msgstr "Γλώσσα"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Last checked {time}"
+msgstr "Τελευταίος έλεγχος {time}"
+
 #: priv/static/app.js
 msgid "Laundromat on 3rd"
 msgstr "Το πλυντήριο στην 3η οδό"
@@ -1405,8 +1413,8 @@ msgid "Remove"
 msgstr "Αφαίρεση"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Remove as admin"
-msgstr "Αφαίρεση από διαχειριστές"
+msgid "Remove as admin: {name}"
+msgstr "Αφαίρεση από διαχειριστές: {name}"
 
 #: priv/static/index.html
 msgid "Remove my number"
@@ -1879,6 +1887,10 @@ msgstr "Ο οδηγός το βλέπει πριν αποδεχτεί. Βάλε 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "The last admin can't be removed."
 msgstr "Ο τελευταίος διαχειριστής δεν μπορεί να αφαιρεθεί."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The server answered with an error — still asking."
+msgstr "Ο διακομιστής απάντησε με σφάλμα — ρωτάμε ακόμα."
 
 #: lib/hoodride/legal.ex
 msgid "The servers are in: {country}."
@@ -2644,6 +2656,10 @@ msgstr "{steps} › Χρήση ακριβούς τοποθεσίας"
 #: priv/static/sendfilter.js
 msgid "{steps}. {brand} reloads when you come back."
 msgstr "{steps}. Το {brand} θα φορτώσει ξανά όταν επιστρέψεις."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "{version} is out now — tap Update again."
+msgstr "Κυκλοφόρησε τώρα η {version} — πατήστε ξανά Ενημέρωση."
 
 #: priv/static/app.js
 msgid "⏳ Slow down a sec"

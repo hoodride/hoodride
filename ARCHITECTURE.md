@@ -2986,10 +2986,17 @@ standard (the owner's rule: no wheels reinvented):
   Google may answer at once, without asking for a password) — `/auth/google?admin=1`, the "refresh" path: Google must come
   back as the SAME account (login_hint = its sub). Then an ADMIN SESSION
   opens ON THE SERVER (review round 1): the cookie holds a random token,
-  its SHA-256 and times live in ETS (`:admin_sessions`) — Phoenix's own
-  sign-in token pattern — so "Sign out of admin" ends it and a copy of the
-  cookie opens nothing after (OWASP: logout invalidates server-side); a
-  restart ends every admin session. 15 minutes without an admin page, 8
+  its SHA-256 (hex) and times kept in the database (`admin_sessions`,
+  owner 2026-12-29 — phx.gen.auth's tokens table: an update's restart keeps
+  the admins signed in), read there on every request as phx.gen.auth
+  reads its tokens — no copy in memory (test-gap review: a cache let a
+  sign-out racing another request come undone); when last used written at
+  each admin page (never a page's own background asks); a new one written
+  BEFORE the old is ended (busy: the old kept); ended ones deleted at
+  sign-in and daily (TokenPrune) — so "Sign out of admin"
+  ends it (the database refusing: busy, try again) and a copy of the
+  cookie opens nothing after (OWASP: logout invalidates server-side).
+  15 minutes without an admin page, 8
   hours at most (OWASP's
   Session Management Cheat Sheet: idle 15–30 min for low-risk apps,
   absolute 4–8 h; the admin touches no money and no one's details). Every
@@ -3076,7 +3083,13 @@ standard (the owner's rule: no wheels reinvented):
   "Lift the ban on {name}", "Keep the ban on {name}" — in the other 50
   languages the action, a colon, the name: never a name declined into a
   sentence); Ban and Reject were folds already, their buttons now name the
-  person. The opener stays, a tap closing the fold again (a way back out);
+  person. The opener stays, a tap closing the fold again; and a Cancel
+  after the button (owner, 2026-12-29 — Material's confirmation: the action
+  named, Cancel beside it; AdminPage.fold_cancel/1, a type=button that
+  admin.js shuts the fold with, under the opener's guard, focus back on
+  the opener; shown only once the script that makes it work has marked the
+  page — `admin-js` on <html>, admin.css: GOV.UK's progressive
+  enhancement — so on rows loaded later too, never a dead button);
   a click within the settle time after a fold opens is ignored (a
   double-click's second click lands on its button — Chromium's
   InputEventActivationProtector). Stop / Allow reports stay one tap (undone
@@ -3286,7 +3299,10 @@ adminlook (Today and Activity: page tests).
 - **Admins** (Hoodride.Admin): the list; Remove needs "sudo mode"
   (Phoenix's pattern: signed in with Google within `admin_sudo_ms`,
   else confirm again — `:admin_return` brings you back, restricted by
-  `AdminAuth.return_to/1`); never the last admin from the panel. The
+  `AdminAuth.return_to/1`); never the last admin from the panel, and never
+  yourself (owner, 2026-12-29 — no Remove on your own row, the server's
+  `:self`; another admin removes you), its confirm red and naming whom
+  ("Remove as admin: {name}", as Ban and Reject). The
   emergency way: `hoodride-admin-remove` on the server (same eval-VM
   recipe as `hoodride-admin-link`), which may remove the last. It names
   each admin by a code made from their sign-in identity
@@ -4844,8 +4860,9 @@ here say the rest.
   announces it). Then `deploy/fetch_release.sh` downloads the file and its
   signature (HTTPS only, redirects included; 30 s to connect, a download
   under 1 KB/s for a minute given up — curl's own advice; never a deploy
-  hanging while it holds the lock), unpacks only if minisign verifies it
-  with root's key (/usr/local/share/hoodride/release.pub — never one from
+  hanging while it holds the lock; each file capped at its size limit,
+  curl --max-filesize — round P12), unpacks only if minisign verifies it
+  (`minisign -V -H`: a prehashed signature only, round P13) with root's key (/usr/local/share/hoodride/release.pub — never one from
   the download, and in production nothing set in the environment changes
   that: overrides work only with HOODRIDE_TEST), the signed comment is
   exactly this version, file and the commit the project here is at — kept
@@ -4863,7 +4880,8 @@ here say the rest.
   scripts — TUF's mix-and-match, closed by the commit, not only the tag's
   name.) And it is Hood Ride of that version —
   into FOLDER.part, made readable by all and written only by its owner
-  (`chmod -R u+rwX,go+rX,go-w`: GNU tar keeps the file's modes), renamed
+  (`chmod -R u+rwX,go+rX,go-w,ug-s`: GNU tar keeps the file's modes —
+  setuid and setgid never kept, round P13), renamed
   into place last: an interrupted run leaves no half release. Next batch: a
   build here from uncommitted changes records only its base commit (round
   E5). Changed code of a self-hoster's own: a branch of theirs, built here
@@ -5011,8 +5029,9 @@ here say the rest.
   standard where it puts the check: as the system comes up, Android's
   update_verifier, systemd's boot assessment; Octopus Deploy: a backup from
   before is no way back once the app takes writes) after EACH start of the
-  app, however it was started: hoodride-verify.service (root oneshot,
-  pulled in by hoodride.service with Wants=, ordered After= it — measured:
+  app, however it was started: hoodride-verify.service (root, Type=exec
+  — the 80-item check, A16/A22: a oneshot kept boot "starting" while it
+  asked, and a stop before its trap left it failed —, pulled in by hoodride.service with Wants=, ordered After= it — measured:
   `systemctl start hoodride` doesn't wait for it) runs `hoodride-update
   --started`, which waits for a running update's lock, then, the app
   answering (round P23 — as a Kubernetes readiness probe, asked for as long
@@ -5037,7 +5056,10 @@ here say the rest.
   judged until nothing is left, so a run cut off after its own copy,
   carrying an earlier one, has both settled; a start of the app while the
   check asks (systemd folds that start's check into the one running —
-  measured) is asked along with it; a 200 from the app is what settles a copy (round P26 — and
+  measured) is asked along with it; the check settles a copy only on a 200 from the app
+  (a copy is also settled by putting it back, by a deploy that went live,
+  and by hand — `hoodride-db-copy settle`; the 80-item check, A12: one
+  200 settles every copy the status carried when asked) (round P26 — and
   `db_copy.sh restore` refuses a settled one unless `restore --settled`,
   as `zfs rollback` won't go past newer snapshots without -r: the runbook's
   step 4 can't wipe what was written after the app answered — round P27:
@@ -5050,7 +5072,29 @@ here say the rest.
   their renames and the put-back database before the mark goes — data
   first, then the record that says it's done: reproduced, a power cut
   within the ~30 s the kernel holds writes left the copy as empty files and
-  restore then deleted the live database), as the A/B standard
+  restore then deleted the live database; the 80-item check, B1: while a
+  restore renames the files, the mark `/var/lib/hoodride/.putting-back`
+  (naming the copy, flushed first, removed once the put-back is flushed) —
+  dpkg's way, an operation's state written before it acts: killed between
+  the renames left the copy's database beside the live -wal, a mix SQLite
+  may read as malformed or worse; `hoodride.service` has
+  `AssertPathExists=!` on the mark, so the app's start FAILS on it, a
+  snapshot refuses it, and restoring again finishes the job — a settled
+  copy's too, and the copy the mark names is pruned by nothing until then
+  (as `zfs hold`; a mark naming none: nothing pruned — a deploy prunes
+  before its own copy, and once took the one still needed); the 80-item
+  check A25: the check waits out a deploy by hand — its lock held — before
+  settling, the new version's 200 not yet its deploy's check; A6: the copy's
+  name is written down BEFORE it's made (switch.sh's `::copying TAG`, a
+  write-ahead record), so a run killed at that step still knows its own —
+  carried only once finished (`complete`), never guessed from file times
+  (a later deploy's copy was once taken for it); A27:
+  switch.sh checks `current` still names the new release once it answers —
+  pointed elsewhere meanwhile, `::result changed_meanwhile`, nothing undone,
+  its copy kept — its own exit code, 4: deploy.sh removes a release that
+  never went live, but never one in use (Capistrano #1922): not
+  `current`'s, not after a 4, nor the one the running app was started from,
+  as its command line says), as the A/B standard
   has it — the app can already change the live database itself); every run
   that ends with one kept says it last ("update: if the app doesn't answer, the database from
   before: copy …"), on `sudo hoodride-update`'s screen too. A shutdown
@@ -5073,6 +5117,9 @@ here say the rest.
   milliseconds; the page waits only while that run is still the last),
   and the status is read again right before the request (CWE-367: another
   admin's update begun during the GitHub check — none asked on top). The
+  tap itself asks GitHub anew, never a check's reused answer
+  (`Updates.check_now/0`): a newer version just out is shown, not
+  installed unsaid. The
   Activity entry first ("Update asked for" — a fact when written), and
   "Update couldn't be started" after it if the
   request failed. The run moved on: the card fetched and put in place only
@@ -5080,8 +5127,10 @@ here say the rest.
   while the app restarts) is never the result: "No answer from the server — still asking" (round
   P9 — a fact, never a guessed reason: a dropped network looks the same),
   asked on.
-  Sent to sign in instead — the update's restart ends every admin session
-  (they live in memory): "Signed out…", and the page stops asking; the
+  Sent to sign in instead — the admin session ran out meanwhile (idle,
+  over 8 hours; an update's restart alone no longer ends it: admin
+  sessions kept in the database, owner 2026-12-29): "Signed out…", and
+  the page stops asking; the
   Updates page asked for by its address when signed out is remembered
   (phx.gen.auth's maybe_store_return_to — GETs that touch only, never the
   page's own background asks — and a page of the menu only, never the

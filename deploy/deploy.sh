@@ -225,7 +225,34 @@ sudo /usr/local/sbin/hoodride-db-copy prune 2
 # stop, copy the database, its database changes (the release phase), switch,
 # start, check — or put the database AND
 # the code back as they were (switch.sh). Not live: stop here.
-"$HERE/switch.sh" "$NEW"
+switched=0
+# (Capistrano #1922 — never the release in use: test-gap review,
+# 2026-12-29) does the running app come from FOLDER? Its command line says
+# (Elixir's release scripts start the VM with -root FOLDER, resolved — any
+# account may read it in /proc). None running: no. Unreadable: yes — a
+# folder kept costs space, one removed under the app breaks it
+in_use() {
+  local pid args
+  pid="$(systemctl show -p MainPID --value hoodride 2>/dev/null || true)"
+  [ -n "$pid" ] && [ "$pid" != 0 ] || return 1
+  args="$(tr '\0' '\n' < "/proc/$pid/cmdline" 2>/dev/null)" || return 0
+  # (a here-string, no pipe: under pipefail, grep -q leaving early fails
+  # the writer — "not in use" on a match)
+  grep -qxF -- "$(readlink -f -- "$1")" <<< "$args"
+}
+"$HERE/switch.sh" "$NEW" || switched=$?
+if [ "$switched" != 0 ]; then
+  # (the 80-item check, A1 — reproduced: each failed update left its
+  # folder, and the next one that went live kept the newest 3 by name — the
+  # failed ones — removing the last good release) never live: removed, as
+  # Capistrano's rollback deletes the failed release. Never the one in
+  # place (switch.sh couldn't stop the app: the new release still runs),
+  # nor one the app runs from (exit 4 — "changed meanwhile": started and
+  # answering, another release linked by hand — or any way: in_use)
+  [ "$switched" = 4 ] || [ "$(readlink -f -- "$NEW")" = "$(readlink -f "$APP/current")" ] || in_use "$NEW" || rm -rf -- "$NEW" ||
+    echo "deploy: couldn't remove the release that didn't go live, $NEW. To remove it: chmod -R u+rwX $(printf '%q' "$NEW") && rm -rf $(printf '%q' "$NEW")"
+  exit 1
+fi
 # anything Cloudflare adds to the pages that the CSP doesn't know (warns only)
 "$HERE/cloudflare_check.sh"
 # the automatic 10:00 UTC restart (apt-auto-reboot.conf), visible here

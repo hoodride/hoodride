@@ -387,7 +387,7 @@ msgstr "ഈ ഫോണിൽ ഇനി കൂടുതൽ സേവ് ചെയ�
 msgid "Can't save on this phone"
 msgstr "ഈ ഫോണിൽ സേവ് ചെയ്യാനാകില്ല"
 
-#: priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, priv/static/index.html
 msgid "Cancel"
 msgstr "റദ്ദാക്കുക"
 
@@ -470,6 +470,10 @@ msgstr "ഇത് പ്രതികരിക്കുന്നുണ്ടോ �
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Checking its signature"
 msgstr "ഒപ്പ് പരിശോധിക്കുന്നു"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Checking the app answers"
+msgstr "ആപ്പ് പ്രതികരിക്കുന്നുണ്ടോ എന്ന് പരിശോധിക്കുന്നു"
 
 #: priv/static/app.js
 msgid "Checking…"
@@ -956,6 +960,10 @@ msgstr "സൈൻ ഔട്ട് ചെയ്യുന്നതുവരെ ഈ
 msgid "Language"
 msgstr "ഭാഷ"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Last checked {time}"
+msgstr "അവസാനം പരിശോധിച്ചത് {time}"
+
 #: priv/static/app.js
 msgid "Laundromat on 3rd"
 msgstr "3-ാം തെരുവിലെ ലോൺഡ്രി"
@@ -1405,8 +1413,8 @@ msgid "Remove"
 msgstr "നീക്കം ചെയ്യുക"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Remove as admin"
-msgstr "അഡ്മിൻ സ്ഥാനത്തുനിന്ന് മാറ്റുക"
+msgid "Remove as admin: {name}"
+msgstr "അഡ്മിൻ സ്ഥാനത്തുനിന്ന് മാറ്റുക: {name}"
 
 #: priv/static/index.html
 msgid "Remove my number"
@@ -1879,6 +1887,10 @@ msgstr "സ്വീകരിക്കുന്നതിന് മുമ്പ�
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "The last admin can't be removed."
 msgstr "അവസാനത്തെ അഡ്മിനെ മാറ്റാനാവില്ല."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The server answered with an error — still asking."
+msgstr "സെർവർ ഒരു പിശകോടെ മറുപടി നൽകി — ഇപ്പോഴും ചോദിക്കുന്നു."
 
 #: lib/hoodride/legal.ex
 msgid "The servers are in: {country}."
@@ -2644,6 +2656,10 @@ msgstr "{steps} › കൃത്യമായ ലൊക്കേഷൻ ഉപയ�
 #: priv/static/sendfilter.js
 msgid "{steps}. {brand} reloads when you come back."
 msgstr "{steps}. നിങ്ങൾ തിരിച്ചുവരുമ്പോൾ {brand} റീലോഡ് ആകും."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "{version} is out now — tap Update again."
+msgstr "{version} ഇപ്പോൾ പുറത്തിറങ്ങി — അപ്‌ഡേറ്റ് ചെയ്യുക വീണ്ടും ടാപ്പ് ചെയ്യുക."
 
 #: priv/static/app.js
 msgid "⏳ Slow down a sec"

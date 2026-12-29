@@ -109,7 +109,7 @@ defmodule HoodrideWeb.AdminWebTest do
 
       # (round 42) and its idle clock not restarted by those busy answers
       token = conn.private.plug_session["admin_token"]
-      [{_, _, _, seen}] = :ets.lookup(:admin_sessions, :crypto.hash(:sha256, token))
+      {_, _, seen} = Hoodride.TestHelpers.admin_session(token)
       assert (System.os_time(:second) - seen) in 60..62
 
       Application.delete_env(:hoodride, :user_lookup)
@@ -274,8 +274,7 @@ defmodule HoodrideWeb.AdminWebTest do
       conn = u |> conn_for(600, 14 * 60) |> get("/admin/log")
       assert response(conn, 200)
 
-      [{_, _, _, seen}] =
-        :ets.lookup(:admin_sessions, :crypto.hash(:sha256, get_session(conn, :admin_token)))
+      {_, _, seen} = Hoodride.TestHelpers.admin_session(get_session(conn, :admin_token))
 
       assert System.os_time(:second) - seen < 5
     end
@@ -623,6 +622,28 @@ defmodule HoodrideWeb.AdminWebTest do
       conn = get(recycle(conn), "/auth/google/callback", %{"code" => "c", "state" => q["state"]})
       assert redirected_to(conn, 302) == "/admin?signin=busy"
       Hoodride.Repo.query!("ALTER TABLE admins_away RENAME TO admins")
+
+      assert conn |> recycle() |> get("/admin/people") |> html_response(200) =~ "People"
+    end
+
+    # (test-gap review, 2026-12-29 — admin sessions in the database) the
+    # same, the database refusing the NEW admin session's write: the old one
+    # kept — written first, the old removed only after (OWASP: a new session
+    # at sign-in, the old invalidated)
+    test "the panel open, the new admin session's write refused: the old one still open after" do
+      u = google_user("g-ann")
+      make_admin("google:g-ann")
+      conn = u |> conn_for(60) |> get("/auth/google?admin=1")
+      q = URI.decode_query(URI.parse(redirected_to(conn, 302)).query)
+      google_says("g-ann")
+
+      Repo.query!(
+        "CREATE TRIGGER no_new_admin_session BEFORE INSERT ON admin_sessions BEGIN SELECT RAISE(ABORT, 'database is locked'); END"
+      )
+
+      conn = get(recycle(conn), "/auth/google/callback", %{"code" => "c", "state" => q["state"]})
+      assert redirected_to(conn, 302) == "/admin?signin=busy"
+      Repo.query!("DROP TRIGGER no_new_admin_session")
 
       assert conn |> recycle() |> get("/admin/people") |> html_response(200) =~ "People"
     end

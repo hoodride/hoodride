@@ -387,7 +387,7 @@ msgstr "Auf diesem Handy kann nichts mehr gespeichert werden"
 msgid "Can't save on this phone"
 msgstr "Speichern auf diesem Handy nicht möglich"
 
-#: priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, priv/static/index.html
 msgid "Cancel"
 msgstr "Abbrechen"
 
@@ -470,6 +470,10 @@ msgstr "Prüfen, ob sie antwortet"
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Checking its signature"
 msgstr "Signatur wird geprüft"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Checking the app answers"
+msgstr "Prüfen, ob die App antwortet"
 
 #: priv/static/app.js
 msgid "Checking…"
@@ -956,6 +960,10 @@ msgstr "Auf diesem Handy gespeichert, bis du dich abmeldest"
 msgid "Language"
 msgstr "Sprache"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Last checked {time}"
+msgstr "Zuletzt gesucht: {time}"
+
 #: priv/static/app.js
 msgid "Laundromat on 3rd"
 msgstr "Waschsalon in der 3. Straße"
@@ -1405,8 +1413,8 @@ msgid "Remove"
 msgstr "Entfernen"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Remove as admin"
-msgstr "Admin-Rechte entziehen"
+msgid "Remove as admin: {name}"
+msgstr "Admin-Rechte entziehen: {name}"
 
 #: priv/static/index.html
 msgid "Remove my number"
@@ -1879,6 +1887,10 @@ msgstr "Der Fahrer sieht das vor dem Annehmen. Adressen gehören in Abholung und
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "The last admin can't be removed."
 msgstr "Der letzte Admin kann nicht entfernt werden."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The server answered with an error — still asking."
+msgstr "Der Server hat mit einem Fehler geantwortet — es wird weiter gefragt."
 
 #: lib/hoodride/legal.ex
 msgid "The servers are in: {country}."
@@ -2644,6 +2656,10 @@ msgstr "{steps} › Genauen Standort verwenden"
 #: priv/static/sendfilter.js
 msgid "{steps}. {brand} reloads when you come back."
 msgstr "{steps}. {brand} lädt neu, wenn du zurückkommst."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "{version} is out now — tap Update again."
+msgstr "{version} ist jetzt da – tippe noch einmal auf Aktualisieren."
 
 #: priv/static/app.js
 msgid "⏳ Slow down a sec"

@@ -14,6 +14,9 @@ defmodule Hoodride.Updates do
   """
 
   @steps ~w(check download verify settings install copy changes start health)
+  # (the 80-item check, C11) a run carrying a copy first asks the app if it
+  # answers — its own step, before the list (update.sh's "answers")
+  @all_steps ["answers" | @steps]
   @states ~w(running done newest switched_back down not_stopped left_stopped failed built_here
               interrupted)
   # the last Check for updates' answer (round P1 — ETS, not persistent_term:
@@ -111,7 +114,7 @@ defmodule Hoodride.Updates do
     with id when is_binary(id) <- fields["id"],
          true <- id =~ ~r/\A\d+-\d+\z/,
          state when state in @states <- fields["state"],
-         step when step in @steps <- fields["step"],
+         step when step in @all_steps <- fields["step"],
          from <- fields["from"] || "",
          to <- fields["to"] || "",
          boot <- fields["boot"] || "",
@@ -145,6 +148,36 @@ defmodule Hoodride.Updates do
   an admin asks (Check for updates); the answer kept for the page.
   """
   def check do
+    # (the 80-item check, C1 — GitHub: 60 unauthenticated asks an hour per
+    # address, shared with the updater's own; its REST best practices: poll
+    # as efficiently as possible) a recent answer is the answer — asked
+    # again only once it's older than the reuse time (a clock set back:
+    # asked). (Tests run with it 0: config/test.exs)
+    reuse =
+      Application.get_env(
+        :hoodride,
+        :update_check_reuse_s,
+        Hoodride.Limits.admin_update_check_reuse_s()
+      )
+
+    now = System.os_time(:second)
+
+    case last_check() do
+      {result, at} when at <= now and now - at < reuse -> result
+      _ -> ask_github()
+    end
+  end
+
+  @doc """
+  As `check/0`, GitHub asked now whatever the last answer's age: for the
+  Update tap itself — the version tapped judged against the newest at that
+  moment (CWE-367: checked at the use; test-gap review, 2026-12-29: a
+  reused answer let a newer one, just out, be installed unsaid). One ask a
+  tap, behind a recent Google confirmation.
+  """
+  def check_now, do: ask_github()
+
+  defp ask_github do
     url = Application.get_env(:hoodride, :update_latest_url, @latest)
 
     opts =

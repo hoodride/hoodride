@@ -387,7 +387,7 @@ msgstr "無法在這支手機上儲存更多內容"
 msgid "Can't save on this phone"
 msgstr "無法儲存在這支手機上"
 
-#: priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, priv/static/index.html
 msgid "Cancel"
 msgstr "取消"
 
@@ -470,6 +470,10 @@ msgstr "正在檢查是否回應"
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Checking its signature"
 msgstr "正在檢查簽章"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Checking the app answers"
+msgstr "正在檢查應用程式是否回應"
 
 #: priv/static/app.js
 msgid "Checking…"
@@ -955,6 +959,10 @@ msgstr "保存在這支手機上，直到你登出"
 msgid "Language"
 msgstr "語言"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Last checked {time}"
+msgstr "上次檢查：{time}"
+
 #: priv/static/app.js
 msgid "Laundromat on 3rd"
 msgstr "三街的洗衣店"
@@ -1404,8 +1412,8 @@ msgid "Remove"
 msgstr "移除"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Remove as admin"
-msgstr "撤銷管理員身分"
+msgid "Remove as admin: {name}"
+msgstr "撤銷管理員身分：{name}"
 
 #: priv/static/index.html
 msgid "Remove my number"
@@ -1877,6 +1885,10 @@ msgstr "司機在接單前會看到這些。地址請寫在上車點和目的地
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "The last admin can't be removed."
 msgstr "不能移除最後一位管理員。"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The server answered with an error — still asking."
+msgstr "伺服器傳回了錯誤 — 仍在詢問。"
 
 #: lib/hoodride/legal.ex
 msgid "The servers are in: {country}."
@@ -2635,6 +2647,10 @@ msgstr "{steps} › 使用精確位置"
 #: priv/static/sendfilter.js
 msgid "{steps}. {brand} reloads when you come back."
 msgstr "{steps}。返回後 {brand} 會重新載入。"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "{version} is out now — tap Update again."
+msgstr "{version} 剛剛發布——請再點一次「更新」。"
 
 #: priv/static/app.js
 msgid "⏳ Slow down a sec"

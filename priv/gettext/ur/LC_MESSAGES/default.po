@@ -387,7 +387,7 @@ msgstr "اس فون پر مزید محفوظ نہیں کیا جا سکتا"
 msgid "Can't save on this phone"
 msgstr "اس فون پر محفوظ نہیں کیا جا سکتا"
 
-#: priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, priv/static/index.html
 msgid "Cancel"
 msgstr "منسوخ کریں"
 
@@ -470,6 +470,10 @@ msgstr "جانچ رہے ہیں کہ یہ جواب دیتی ہے"
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Checking its signature"
 msgstr "دستخط جانچ رہے ہیں"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Checking the app answers"
+msgstr "جانچ رہے ہیں کہ ایپ جواب دیتی ہے"
 
 #: priv/static/app.js
 msgid "Checking…"
@@ -956,6 +960,10 @@ msgstr "سائن آؤٹ کرنے تک اس فون پر رکھے جاتے ہیں"
 msgid "Language"
 msgstr "زبان"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Last checked {time}"
+msgstr "آخری بار دیکھا گیا {time}"
+
 #: priv/static/app.js
 msgid "Laundromat on 3rd"
 msgstr "تیسری گلی کی لانڈری"
@@ -1405,8 +1413,8 @@ msgid "Remove"
 msgstr "ہٹائیں"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Remove as admin"
-msgstr "ایڈمن سے ہٹائیں"
+msgid "Remove as admin: {name}"
+msgstr "ایڈمن سے ہٹائیں: {name}"
 
 #: priv/static/index.html
 msgid "Remove my number"
@@ -1879,6 +1887,10 @@ msgstr "ڈرائیور قبول کرنے سے پہلے یہ دیکھتا ہے۔ 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "The last admin can't be removed."
 msgstr "آخری ایڈمن کو ہٹایا نہیں جا سکتا۔"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The server answered with an error — still asking."
+msgstr "سرور نے ایک خرابی کے ساتھ جواب دیا — ابھی بھی پوچھ رہے ہیں۔"
 
 #: lib/hoodride/legal.ex
 msgid "The servers are in: {country}."
@@ -2644,6 +2656,10 @@ msgstr "{steps} › درست مقام استعمال کریں"
 #: priv/static/sendfilter.js
 msgid "{steps}. {brand} reloads when you come back."
 msgstr "{steps}۔ واپس آنے پر {brand} دوبارہ لوڈ ہو جائے گا۔"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "{version} is out now — tap Update again."
+msgstr "{version} اب آ گیا ہے — دوبارہ اپ ڈیٹ کریں پر ٹیپ کریں۔"
 
 #: priv/static/app.js
 msgid "⏳ Slow down a sec"

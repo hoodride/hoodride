@@ -181,11 +181,17 @@ defmodule Hoodride.Admin do
   @doc """
   Removes the admin `identity`, `by` an admin (or "server") → :ok, :last
   (never the last admin from the panel — nobody locks the site out by
-  accident) or :none (not an admin). One statement checks and deletes: two
+  accident), :self (never yourself — another admin removes you: owner,
+  2026-12-29) or :none (not an admin). One statement checks and deletes: two
   admins removing each other at once leave one (SQLite runs one write at a
   time). Recorded (`actions/0`).
   """
+  def remove_admin(identity, identity) when is_binary(identity), do: :self
+
   def remove_admin(identity, by) when is_binary(identity) and is_binary(by) do
+    # (past the panel's own check that `by` is an admin: tests)
+    Hoodride.RaceHooks.run(:removing_admin)
+
     {:ok, result} =
       Repo.transaction(fn ->
         %{num_rows: n} =
@@ -270,6 +276,26 @@ defmodule Hoodride.Admin do
   def prune_actions(now \\ System.os_time(:second)) do
     before = now - div(Hoodride.Limits.admin_log_keep_ms(), 1000)
     {n, _} = Repo.delete_all(from(a in "admin_actions", where: a.at < ^before))
+    n
+  end
+
+  @doc """
+  Deletes the admin sessions that can't open again (HoodrideWeb.AdminAuth —
+  owner, 2026-12-29: kept in the database): past their 8 hours, or idle
+  past their limit → how many. As a session opens, and daily (the privacy
+  page: ended ones deleted within a day — Hoodride.TokenPrune).
+  """
+  def prune_sessions(now \\ System.os_time(:second)) do
+    max = div(Hoodride.Limits.admin_max_ms(), 1000)
+    idle = div(Hoodride.Limits.admin_idle_ms(), 1000)
+
+    {n, _} =
+      Repo.delete_all(
+        from(s in "admin_sessions",
+          where: s.opened_at < ^(now - max) or s.seen_at < ^(now - idle)
+        )
+      )
+
     n
   end
 

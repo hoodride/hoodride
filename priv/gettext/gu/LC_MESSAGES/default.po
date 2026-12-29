@@ -387,7 +387,7 @@ msgstr "આ ફોન પર વધુ સાચવી શકાતું નથ
 msgid "Can't save on this phone"
 msgstr "આ ફોન પર સાચવી શકાતું નથી"
 
-#: priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, priv/static/index.html
 msgid "Cancel"
 msgstr "રદ કરો"
 
@@ -470,6 +470,10 @@ msgstr "તે જવાબ આપે છે કે નહીં તે તપ�
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Checking its signature"
 msgstr "સહી તપાસી રહ્યાં છીએ"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Checking the app answers"
+msgstr "ઍપ જવાબ આપે છે કે નહીં તે તપાસી રહ્યાં છીએ"
 
 #: priv/static/app.js
 msgid "Checking…"
@@ -956,6 +960,10 @@ msgstr "તમે સાઇન આઉટ કરો ત્યાં સુધી 
 msgid "Language"
 msgstr "ભાષા"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Last checked {time}"
+msgstr "છેલ્લે તપાસ્યું {time}"
+
 #: priv/static/app.js
 msgid "Laundromat on 3rd"
 msgstr "3જી ગલીની લૉન્ડ્રી"
@@ -1405,8 +1413,8 @@ msgid "Remove"
 msgstr "કાઢો"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Remove as admin"
-msgstr "એડમિનમાંથી દૂર કરો"
+msgid "Remove as admin: {name}"
+msgstr "એડમિનમાંથી દૂર કરો: {name}"
 
 #: priv/static/index.html
 msgid "Remove my number"
@@ -1879,6 +1887,10 @@ msgstr "સ્વીકારતાં પહેલાં ડ્રાઇવર 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "The last admin can't be removed."
 msgstr "છેલ્લા એડમિનને દૂર કરી શકાતા નથી."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The server answered with an error — still asking."
+msgstr "સર્વરે ભૂલ સાથે જવાબ આપ્યો — હજુ પૂછી રહ્યા છીએ."
 
 #: lib/hoodride/legal.ex
 msgid "The servers are in: {country}."
@@ -2644,6 +2656,10 @@ msgstr "{steps} › ચોક્કસ લોકેશનનો ઉપયોગ 
 #: priv/static/sendfilter.js
 msgid "{steps}. {brand} reloads when you come back."
 msgstr "{steps}. તમે પાછા આવશો ત્યારે {brand} ફરી લોડ થશે."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "{version} is out now — tap Update again."
+msgstr "{version} હવે આવી ગયું છે — ફરીથી અપડેટ કરો પર ટૅપ કરો."
 
 #: priv/static/app.js
 msgid "⏳ Slow down a sec"

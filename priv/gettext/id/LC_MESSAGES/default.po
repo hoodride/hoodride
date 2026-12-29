@@ -387,7 +387,7 @@ msgstr "Tidak bisa menyimpan lagi di ponsel ini"
 msgid "Can't save on this phone"
 msgstr "Tidak bisa menyimpan di ponsel ini"
 
-#: priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, priv/static/index.html
 msgid "Cancel"
 msgstr "Batal"
 
@@ -470,6 +470,10 @@ msgstr "Memeriksa bahwa ia menjawab"
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Checking its signature"
 msgstr "Memeriksa tanda tangannya"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Checking the app answers"
+msgstr "Memeriksa bahwa aplikasi menjawab"
 
 #: priv/static/app.js
 msgid "Checking…"
@@ -955,6 +959,10 @@ msgstr "Disimpan di ponsel ini sampai Anda keluar"
 msgid "Language"
 msgstr "Bahasa"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Last checked {time}"
+msgstr "Terakhir diperiksa {time}"
+
 #: priv/static/app.js
 msgid "Laundromat on 3rd"
 msgstr "Laundry di Jalan 3"
@@ -1404,8 +1412,8 @@ msgid "Remove"
 msgstr "Hapus"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Remove as admin"
-msgstr "Hapus dari admin"
+msgid "Remove as admin: {name}"
+msgstr "Hapus dari admin: {name}"
 
 #: priv/static/index.html
 msgid "Remove my number"
@@ -1877,6 +1885,10 @@ msgstr "Pengemudi melihat ini sebelum menerima. Tulis alamat di Penjemputan dan 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "The last admin can't be removed."
 msgstr "Admin terakhir tidak bisa dihapus."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The server answered with an error — still asking."
+msgstr "Server menjawab dengan galat — masih menanyakan."
 
 #: lib/hoodride/legal.ex
 msgid "The servers are in: {country}."
@@ -2635,6 +2647,10 @@ msgstr "{steps} › Gunakan lokasi presisi"
 #: priv/static/sendfilter.js
 msgid "{steps}. {brand} reloads when you come back."
 msgstr "{steps}. {brand} akan dimuat ulang saat Anda kembali."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "{version} is out now — tap Update again."
+msgstr "{version} sudah keluar — ketuk Perbarui sekali lagi."
 
 #: priv/static/app.js
 msgid "⏳ Slow down a sec"

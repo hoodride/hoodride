@@ -387,7 +387,7 @@ msgstr "Pa ka anrejistre plis sou telefòn sa a"
 msgid "Can't save on this phone"
 msgstr "Pa ka anrejistre sou telefòn sa a"
 
-#: priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, priv/static/index.html
 msgid "Cancel"
 msgstr "Anile"
 
@@ -470,6 +470,10 @@ msgstr "N ap verifye li reponn"
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Checking its signature"
 msgstr "N ap verifye siyati li"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Checking the app answers"
+msgstr "N ap verifye si aplikasyon an reponn"
 
 #: priv/static/app.js
 msgid "Checking…"
@@ -955,6 +959,10 @@ msgstr "Yo rete sou telefòn sa a jiskaske ou dekonekte"
 msgid "Language"
 msgstr "Lang"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Last checked {time}"
+msgstr "Dènye chèche {time}"
+
 #: priv/static/app.js
 msgid "Laundromat on 3rd"
 msgstr "Lavomatik sou 3yèm ri"
@@ -1404,8 +1412,8 @@ msgid "Remove"
 msgstr "Retire"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Remove as admin"
-msgstr "Retire nan administratè"
+msgid "Remove as admin: {name}"
+msgstr "Retire nan administratè: {name}"
 
 #: priv/static/index.html
 msgid "Remove my number"
@@ -1877,6 +1885,10 @@ msgstr "Chofè a wè sa anvan li aksepte. Mete adrès yo nan Kote pou vin pran w
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "The last admin can't be removed."
 msgstr "Ou pa ka retire dènye administratè a."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The server answered with an error — still asking."
+msgstr "Sèvè a reponn ak yon erè — n ap toujou mande."
 
 #: lib/hoodride/legal.ex
 msgid "The servers are in: {country}."
@@ -2635,6 +2647,10 @@ msgstr "{steps} › Use precise location"
 #: priv/static/sendfilter.js
 msgid "{steps}. {brand} reloads when you come back."
 msgstr "{steps}. {brand} ap rechaje lè ou tounen."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "{version} is out now — tap Update again."
+msgstr "{version} soti kounye a — tape Mete ajou ankò."
 
 #: priv/static/app.js
 msgid "⏳ Slow down a sec"

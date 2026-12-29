@@ -38,6 +38,9 @@ DIR="${HOODRIDE_DB_DIR:-/var/lib/hoodride}"
 COPIES="${HOODRIDE_DB_COPIES:-/var/lib/hoodride-copies}"
 DB=hoodride.db
 FILES=("$DB" "$DB-wal")
+# (a test machine's stand-in: HOODRIDE_SYSTEMCTL — sudo's env_reset never
+# lets it through to the root helper)
+SYSTEMCTL="${HOODRIDE_SYSTEMCTL:-systemctl}"
 
 fail() { echo "db_copy: $*" >&2; exit 1; }
 
@@ -77,8 +80,34 @@ write_app() { as_app sh -c 'umask 077; exec dd of="$1" conv=excl bs=1M status=no
 # a file's permission bits alone (never setuid/setgid/sticky onto a copy)
 perms() { printf '%o' $((0$(stat -c %a -- "$1") & 0777)); }
 
+# (the 80-item check, B1 — reproduced: putting back killed between its
+# renames left the copy's database beside the live -wal: "database disk image
+# is malformed" — sqlite.org/wal.html: a database separated from its WAL may
+# be corrupted. dpkg's way: an operation's state written before it acts, and
+# nothing goes on until it's run again) the mark in the database's folder
+# while the files are renamed, naming the copy: hoodride.service won't start
+# on it (AssertPathExists=!), no copy is made from it; putting back again
+# finishes the job and removes it
+MARK="$DIR/.putting-back"
+# the copy the mark names — "" when it names none (junk, unreadable)
+marked() {
+  local t
+  t="$(read_app "$MARK" 64 2>/dev/null | tr -cd '0-9-')" || t=""
+  [[ "$t" =~ ^[0-9]{8}-[0-9]{6}$ ]] && echo "$t"
+  return 0
+}
+cut_off() {
+  local t
+  as_app test -e "$MARK" || return 0
+  t="$(marked)"
+  t="${t:-TAG}"
+  fail "putting back copy $t was cut off — put it back again first: sudo hoodride-db-copy restore $t"
+}
+unmark() { as_app rm -f -- "$MARK" && as_app sync -f -- "$DIR"; }
+
 snapshot() {
   tag_ok "$1"
+  cut_off
   local to="$COPIES/$1"
   # room for it, and as much again to spare — else refused before writing
   # anything (a full disk breaks the running app's every write)
@@ -91,7 +120,13 @@ snapshot() {
       need=$((need + size[$f]))
     fi
   done
-  free="${HOODRIDE_DB_FREE_BYTES:-$(df --output=avail -B1 "$(dirname "$COPIES")" | tail -1 | tr -d ' ')}"
+  # (the 80-item check, A37 — reproduced: measured on the copies folder's
+  # parent, a copies folder on a disk of its own was judged by the wrong
+  # disk) where the copy goes: the copies folder, or — before the first
+  # copy makes it — its parent
+  local on="$COPIES"
+  [ -d "$on" ] || on="$(dirname "$COPIES")"
+  free="${HOODRIDE_DB_FREE_BYTES:-$(df --output=avail -B1 "$on" | tail -1 | tr -d ' ')}"
   [ "$free" -ge $((2 * need)) ] || fail "not enough free disk for the copy: $need bytes, and as much again to spare — $free free"
   rm -rf "$to"
   mkdir -p "$to"
@@ -118,10 +153,15 @@ snapshot() {
       copied+=("$f")
     fi
   done
-  # (round P29) the copy on disk first — only then marked finished
-  sync -f -- "$to" || fail "couldn't flush the copy to disk"
   # (none on the very first deploy: putting it back = no database again)
-  printf '%s\n' "${copied[@]+"${copied[@]}"}" > "$to/complete"
+  # (the 80-item check, B3 — a cut between writing "complete" and its
+  # flush could leave it EMPTY beside the copied files. LWN, the ext4
+  # rename debate: write a temp file, flush, rename, flush again) the copy
+  # and its list on disk first (round P29) — only then the list named
+  # "complete": it exists only whole
+  printf '%s\n' "${copied[@]+"${copied[@]}"}" > "$to/complete.tmp"
+  sync -f -- "$to" || fail "couldn't flush the copy to disk"
+  mv -f -- "$to/complete.tmp" "$to/complete"
   sync -f -- "$to" || fail "couldn't flush the copy to disk"
   trap - EXIT
   echo "database copied: $to (${#copied[@]} file(s))" 2>/dev/null || true
@@ -144,6 +184,28 @@ restore() {
   tag_ok "$1"
   local from="$COPIES/$1"
   [ -f "$from/complete" ] || fail "no finished copy for $1 — nothing put back"
+  # (the 80-item check, B3) a database file in the copy its list doesn't
+  # name — the list cut short (a copy made before the fix above): putting
+  # it back would remove that live file, never bring it back
+  local f
+  for f in "${FILES[@]}"; do
+    if [ -e "$from/$f" ] && ! grep -qxF -- "$f" "$from/complete"; then
+      fail "copy $1 holds database files its finished list doesn't name — nothing put back"
+    fi
+  done
+  # (the 80-item check, B5 — reproduced: a restore while the app still ran
+  # said "put back", and the app's writes after it were lost. GitLab's
+  # restore: stop what uses the database first, and check it's down; SQLite
+  # howtocorrupt §2: never under open connections. As migrate.sh, round B6:
+  # only "inactive" or "failed" is stopped — an app restarting after a crash
+  # says "activating"; no answer at all: not known to be stopped)
+  local state
+  state="$("$SYSTEMCTL" show -p ActiveState --value hoodride 2>/dev/null)" ||
+    fail "couldn't tell whether the app is stopped — nothing put back"
+  case "$state" in
+    inactive|failed) ;;
+    *) fail "the app is ${state:-in an unknown state} — stop it first: sudo systemctl stop hoodride. Nothing put back" ;;
+  esac
   # (round P26 — as `zfs rollback` refuses to go past newer snapshots
   # unless asked with -r) a settled copy — the app answered after it, it was
   # put back already, or settled by hand: no longer the way back — never put
@@ -153,10 +215,14 @@ restore() {
   # the runbook's step 4 begun again): nothing to put back, done
   if [ ! -e "$from/unsettled" ] && [ "${2:-}" != settled ]; then
     if same_as_live "$from"; then
+      unmark || fail "couldn't remove $MARK"
       echo "database already as it was before $1 — nothing put back" 2>/dev/null || true
       return 0
     fi
-    fail "copy $1 is settled — no longer marked as the way back; putting it back loses everything written after it. Nothing put back (on purpose: sudo hoodride-db-copy restore --settled $1)"
+    # (test-gap review, 2026-12-29 — the refusal's own command was refused)
+    # begun already and cut off: finished, whatever its copy's mark
+    [ "$(marked)" = "$1" ] ||
+      fail "copy $1 is settled — no longer marked as the way back; putting it back loses everything written after it. Nothing put back (on purpose: sudo hoodride-db-copy restore --settled $1)"
   fi
   # every file staged next to the live ones and checked FIRST; only then the
   # live ones replaced (renames: instant). Failing before that — a full
@@ -184,6 +250,10 @@ restore() {
   # would make an empty one)
   # (not to be cut off between the renames: a Ctrl-C now waits)
   trap '' INT TERM HUP
+  # (B1) marked first, on disk before any live file is touched
+  as_app rm -rf -- "$MARK"
+  { printf '%s\n' "$1" | write_app "$MARK" && as_app sync -f -- "$DIR"; } ||
+    { as_app rm -f -- "$MARK"; fail "couldn't mark the put-back on disk — the database untouched"; }
   as_app rm -f -- "$DIR/$DB-shm"
   for f in "${FILES[@]}"; do
     [[ " ${STAGED[*]+"${STAGED[*]}"} " == *" $f "* ]] || as_app rm -f -- "$DIR/$f"
@@ -193,7 +263,12 @@ restore() {
   trap - EXIT
   # (round P29) the put-back database on disk before the copy stops being
   # the way back
-  as_app sync -f -- "$DIR" || fail "database put back, but couldn't flush it to disk — copy $1 kept as the way back"
+  # (the 80-item check, B2) its own exit code, 3: put back — switch.sh says
+  # so, never "couldn't put the database back"
+  as_app sync -f -- "$DIR" || { echo "db_copy: database put back, but couldn't flush it to disk — copy $1 kept as the way back" >&2; exit 3; }
+  # (B1) whole on disk: the mark goes — before the copy stops being the way
+  # back (a mark left only asks for the put-back again)
+  unmark || { echo "db_copy: database put back, but couldn't remove $MARK — copy $1 kept as the way back" >&2; exit 3; }
   # (put back: the database is as it was — nothing more to keep it for)
   rm -f -- "$from/unsettled"
   echo "database put back as it was before $1" 2>/dev/null || true
@@ -207,6 +282,20 @@ copies() {
   [ -d "$COPIES" ] || return 0
   ls -1 "$COPIES" | { grep -E '^[0-9]{8}-[0-9]{6}$' || true; } | sort
 }
+# those that may be pruned: never the copy a put-back cut off still needs
+# (its mark names it) — held until it's put back, as zfs holds a snapshot in
+# use (test-gap review, 2026-12-29 — reproduced: a deploy prunes before its
+# own copy, whose refusal then said "put it back again first": it was gone)
+prunable() {
+  local held=""
+  if as_app test -e "$MARK"; then
+    # (which one, unknown: none — a copy kept costs space, that one gone
+    # costs the database)
+    held="$(marked)"
+    [ -n "$held" ] || return 0
+  fi
+  copies | while read -r c; do [ "$c" = "$held" ] || echo "$c"; done
+}
 
 settle() {
   tag_ok "$1"
@@ -218,7 +307,7 @@ settle() {
 prune() {
   local keep="${1:-}"
   [[ "$keep" =~ ^[1-9][0-9]*$ ]] || fail "keep how many? '$keep'"
-  copies | while read -r c; do [ -e "$COPIES/$c/unsettled" ] || echo "$c"; done | head -n -"$keep" | while read -r old; do
+  prunable | while read -r c; do [ -e "$COPIES/$c/unsettled" ] || echo "$c"; done | head -n -"$keep" | while read -r old; do
     rm -rf "${COPIES:?}/$old"
   done
 }
@@ -236,7 +325,7 @@ prune_old() {
   tag_ok "$now"
   local cutoff
   cutoff="$(date -u -d "${now:0:4}-${now:4:2}-${now:6:2} ${now:9:2}:${now:11:2}:${now:13:2} UTC $days days ago" +%Y%m%d-%H%M%S)"
-  copies | while read -r copy; do
+  prunable | while read -r copy; do
     if [[ "$copy" < "$cutoff" ]]; then
       rm -rf "${COPIES:?}/$copy"
       echo "removed database copy $copy (older than $days days)"

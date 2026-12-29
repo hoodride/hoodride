@@ -104,7 +104,18 @@ defmodule HoodrideWeb.AdminAdminsTest do
 
     test "never the last admin — nobody locks the site out by accident" do
       make_admin("google:a")
-      assert Admin.remove_admin("google:a", "google:a") == :last
+      # (an admin removed meanwhile, from a page opened before)
+      assert Admin.remove_admin("google:a", "google:gone") == :last
+      assert Admin.admin?("google:a")
+      assert Admin.actions() == []
+    end
+
+    # (owner, 2026-12-29) never yourself — another admin removes you: a tap
+    # can't lock you out of your own panel
+    test "never yourself: nothing removed, nothing recorded" do
+      make_admin("google:a")
+      make_admin("google:b")
+      assert Admin.remove_admin("google:a", "google:a") == :self
       assert Admin.admin?("google:a")
       assert Admin.actions() == []
     end
@@ -132,7 +143,7 @@ defmodule HoodrideWeb.AdminAdminsTest do
   end
 
   describe "the Admins page" do
-    test "lists the admins — name, since when — each with Remove; the page menu marks Admins" do
+    test "lists the admins — name, since when — each with Remove but your own; the page menu marks Admins" do
       ann = google_user("g-ann", "Ann")
       _ = google_user("g-bo", "Bo")
       make_admin("google:g-ann", 500)
@@ -141,7 +152,20 @@ defmodule HoodrideWeb.AdminAdminsTest do
       body = ann |> conn_for(60) |> get("/admin/admins") |> html_response(200)
       assert body =~ "Ann"
       assert body =~ "Bo"
-      assert length(Regex.scan(~r{action="/admin/admins/remove"}, body)) == 2
+      # (owner, 2026-12-29) Remove on Bo's row only — never your own; its
+      # button red, naming whom (as Ban, Reject, Take back approval)
+      assert [_] = Regex.scan(~r{action="/admin/admins/remove"}, body)
+      assert body =~ ~s(<input type="hidden" name="identity" value="google:g-bo">)
+      refute body =~ ~s(name="identity" value="google:g-ann")
+
+      assert body =~
+               ~s(<button type="submit" class="admin-button admin-danger">Remove as admin: <bdi>Bo</bdi></button>)
+
+      # (the only admin: no Remove at all — it could only be refused)
+      Repo.delete_all("admins")
+      make_admin("google:g-ann", 500)
+      body = ann |> conn_for(60) |> get("/admin/admins") |> html_response(200)
+      refute body =~ ~s(action="/admin/admins/remove")
       # the menu: Home and Admins, this page marked
       [nav] = Regex.run(~r{<nav class="admin-nav".*?</nav>}s, body)
       assert nav =~ ~s(href="/admin")
@@ -166,6 +190,47 @@ defmodule HoodrideWeb.AdminAdminsTest do
         |> get("/admin/admins")
 
       assert redirected_to(conn) == "/admin"
+    end
+
+    test "Remove sent for yourself: refused, nothing removed" do
+      ann = google_user("g-ann", "Ann")
+      _ = google_user("g-bo", "Bo")
+      make_admin("google:g-ann")
+      make_admin("google:g-bo")
+      conn = ann |> conn_for(5 * 60) |> get("/admin/admins")
+      html = html_response(conn, 200)
+
+      conn =
+        post_form(recycle(conn), "/admin/admins/remove", %{
+          "_csrf_token" => token_from(html),
+          "identity" => "google:g-ann"
+        })
+
+      assert redirected_to(conn) == "/admin/admins"
+      assert Admin.admin?("google:g-ann")
+      assert Admin.actions() == []
+    end
+
+    # (test-gap review, 2026-12-29) yourself, the Google confirmation old:
+    # refused at once — never sent to confirm with Google for an action
+    # that can only be refused
+    test "Remove sent for yourself, no recent confirmation: refused — never asked to confirm" do
+      ann = google_user("g-ann", "Ann")
+      _ = google_user("g-bo", "Bo")
+      make_admin("google:g-ann")
+      make_admin("google:g-bo")
+      conn = ann |> conn_for(11 * 60) |> get("/admin/admins")
+      html = html_response(conn, 200)
+
+      conn =
+        post_form(recycle(conn), "/admin/admins/remove", %{
+          "_csrf_token" => token_from(html),
+          "identity" => "google:g-ann"
+        })
+
+      assert redirected_to(conn) == "/admin/admins"
+      refute get_session(conn, :admin_return)
+      assert Admin.admin?("google:g-ann")
     end
 
     test "Remove within 10 minutes of confirming with Google: removed, told" do
@@ -271,14 +336,50 @@ defmodule HoodrideWeb.AdminAdminsTest do
       assert redirected_to(back) == "/admin/admins?confirmed=1"
     end
 
-    test "the last admin: refused, told — still an admin" do
+    # (owner, 2026-12-29: "can this be tested?") two admins removing each
+    # other at the same instant, through the page: Ann past her admin check,
+    # Bo's removal of her lands first — hers refused, Bo stays; she's no
+    # longer an admin, so her next page is /admin's sign-in, no panel
+    test "two admins removing each other at once, on the page: one stays, the other is out" do
+      ann = google_user("g-ann", "Ann")
+      _ = google_user("g-bo", "Bo")
+      make_admin("google:g-ann")
+      make_admin("google:g-bo")
+      on_exit(&Hoodride.RaceHooks.clear/0)
+
+      Hoodride.RaceHooks.set(:removing_admin, fn ->
+        Hoodride.RaceHooks.clear()
+        assert Admin.remove_admin("google:g-ann", "google:g-bo") == :ok
+      end)
+
+      conn = ann |> conn_for(60) |> remove("google:g-bo")
+      assert redirected_to(conn) == "/admin/admins?error=last"
+      assert [%{identity: "google:g-bo"}] = Admin.admins()
+
+      assert [%{action: "remove_admin", by: "google:g-bo", target: "google:g-ann"}] =
+               Admin.actions()
+
+      next = conn |> recycle() |> get("/admin/admins?error=last")
+      assert redirected_to(next) == "/admin"
+      refute get_session(next, :admin_token)
+    end
+
+    test "the only admin, Remove sent for yourself: refused — still an admin" do
       ann = google_user("g-ann", "Ann")
       make_admin("google:g-ann")
       conn = ann |> conn_for(60) |> remove("google:g-ann")
-      assert redirected_to(conn) == "/admin/admins?error=last"
+      assert redirected_to(conn) == "/admin/admins"
       assert Admin.admin?("google:g-ann")
-      body = conn |> recycle() |> get("/admin/admins?error=last") |> html_response(200)
-      assert body =~ "The last admin can"
+    end
+
+    # (test-gap review) an admin whose account is gone: named so on the
+    # confirm button — never an empty one
+    test "an admin with no account: the confirm button says so" do
+      ann = google_user("g-ann", "Ann")
+      make_admin("google:g-ann", 500)
+      make_admin("google:g-gone")
+      body = ann |> conn_for(60) |> get("/admin/admins") |> html_response(200)
+      assert body =~ ">Remove as admin: <bdi>No account</bdi></button>"
     end
 
     test "a removed admin's open admin time ends at their next page" do

@@ -208,13 +208,13 @@ defmodule HoodrideWeb.AdminPolishTest do
 
     stats = conn |> put_req_header("accept", "application/json") |> get("/admin/stats")
     assert json_response(stats, 200)["accounts"] >= 1
-    [{_, _, _, seen}] = :ets.lookup(:admin_sessions, :crypto.hash(:sha256, token))
+    {_, _, seen} = Hoodride.TestHelpers.admin_session(token)
     assert seen == now - (AdminAuth.idle_s() - 5)
     refute AdminAuth.fresh?(%{"admin_token" => token}, ann, now + 10)
 
     # (an admin page is using it: the clock restarts)
     _ = conn |> get("/admin/people")
-    [{_, _, _, seen}] = :ets.lookup(:admin_sessions, :crypto.hash(:sha256, token))
+    {_, _, seen} = Hoodride.TestHelpers.admin_session(token)
     assert seen >= now
   end
 

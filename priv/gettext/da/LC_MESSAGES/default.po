@@ -387,7 +387,7 @@ msgstr "Kan ikke gemme mere på denne telefon"
 msgid "Can't save on this phone"
 msgstr "Kan ikke gemme på denne telefon"
 
-#: priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, priv/static/index.html
 msgid "Cancel"
 msgstr "Annuller"
 
@@ -470,6 +470,10 @@ msgstr "Tjekker, at den svarer"
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Checking its signature"
 msgstr "Tjekker signaturen"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Checking the app answers"
+msgstr "Tjekker, at appen svarer"
 
 #: priv/static/app.js
 msgid "Checking…"
@@ -956,6 +960,10 @@ msgstr "Gemmes på denne telefon, indtil du logger ud"
 msgid "Language"
 msgstr "Sprog"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Last checked {time}"
+msgstr "Sidst søgt {time}"
+
 #: priv/static/app.js
 msgid "Laundromat on 3rd"
 msgstr "Vaskeriet på 3. gade"
@@ -1405,8 +1413,8 @@ msgid "Remove"
 msgstr "Fjern"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Remove as admin"
-msgstr "Fjern som administrator"
+msgid "Remove as admin: {name}"
+msgstr "Fjern som administrator: {name}"
 
 #: priv/static/index.html
 msgid "Remove my number"
@@ -1879,6 +1887,10 @@ msgstr "Chaufføren ser dette, før de accepterer. Skriv adresser under Afhentni
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "The last admin can't be removed."
 msgstr "Den sidste administrator kan ikke fjernes."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The server answered with an error — still asking."
+msgstr "Serveren svarede med en fejl — spørger stadig."
 
 #: lib/hoodride/legal.ex
 msgid "The servers are in: {country}."
@@ -2644,6 +2656,10 @@ msgstr "{steps} › Brug præcis lokation"
 #: priv/static/sendfilter.js
 msgid "{steps}. {brand} reloads when you come back."
 msgstr "{steps}. {brand} genindlæses, når du kommer tilbage."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "{version} is out now — tap Update again."
+msgstr "{version} er ude nu – tryk på Opdater igen."
 
 #: priv/static/app.js
 msgid "⏳ Slow down a sec"

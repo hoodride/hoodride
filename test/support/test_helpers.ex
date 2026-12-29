@@ -92,6 +92,23 @@ defmodule Hoodride.TestHelpers do
   end
 
   @doc """
+  An admin session's row, by the cookie's token: {identity, opened_at,
+  seen_at} or nil (HoodrideWeb.AdminAuth — kept in the database only).
+  """
+  def admin_session(token) do
+    h = Base.encode16(:crypto.hash(:sha256, token), case: :lower)
+
+    Hoodride.Repo.query!(
+      "SELECT identity, opened_at, seen_at FROM admin_sessions WHERE token_hash = ?1",
+      [h]
+    ).rows
+    |> case do
+      [[i, a, s]] -> {i, a, s}
+      [] -> nil
+    end
+  end
+
+  @doc """
   A signed-in session for `user_id`, as signing in makes it: a real sign-in
   token (Hoodride.SessionTokens) and the name, photo, provider and Terms
   version the session carries (HoodrideWeb.Auth reads no database).

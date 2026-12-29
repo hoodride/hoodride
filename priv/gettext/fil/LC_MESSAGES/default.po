@@ -387,7 +387,7 @@ msgstr "Hindi na makapag-save pa sa phone na ito"
 msgid "Can't save on this phone"
 msgstr "Hindi makapag-save sa phone na ito"
 
-#: priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, priv/static/index.html
 msgid "Cancel"
 msgstr "Kanselahin"
 
@@ -470,6 +470,10 @@ msgstr "Tinitingnan kung sumasagot ito"
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Checking its signature"
 msgstr "Sinusuri ang lagda nito"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Checking the app answers"
+msgstr "Tinitingnan kung sumasagot ang app"
 
 #: priv/static/app.js
 msgid "Checking…"
@@ -956,6 +960,10 @@ msgstr "Itinatago sa phone na ito hanggang mag-sign out ka"
 msgid "Language"
 msgstr "Wika"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Last checked {time}"
+msgstr "Huling tiningnan {time}"
+
 #: priv/static/app.js
 msgid "Laundromat on 3rd"
 msgstr "Laundromat sa 3rd"
@@ -1405,8 +1413,8 @@ msgid "Remove"
 msgstr "Alisin"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Remove as admin"
-msgstr "Alisin bilang admin"
+msgid "Remove as admin: {name}"
+msgstr "Alisin bilang admin: {name}"
 
 #: priv/static/index.html
 msgid "Remove my number"
@@ -1879,6 +1887,10 @@ msgstr "Nakikita ito ng driver bago tumanggap. Ilagay ang mga address sa Sunduan
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "The last admin can't be removed."
 msgstr "Hindi pwedeng alisin ang huling admin."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The server answered with an error — still asking."
+msgstr "Sumagot ang server nang may error — patuloy na nagtatanong."
 
 #: lib/hoodride/legal.ex
 msgid "The servers are in: {country}."
@@ -2644,6 +2656,10 @@ msgstr "{steps} › Gamitin ang eksaktong lokasyon"
 #: priv/static/sendfilter.js
 msgid "{steps}. {brand} reloads when you come back."
 msgstr "{steps}. Magre-reload ang {brand} pagbalik mo."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "{version} is out now — tap Update again."
+msgstr "Labas na ang {version} — i-tap ulit ang I-update."
 
 #: priv/static/app.js
 msgid "⏳ Slow down a sec"

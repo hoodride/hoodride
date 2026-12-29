@@ -561,6 +561,70 @@ defmodule HoodrideWeb.AdminPagingQueuesTest do
       assert approvals =~ inside.("Reject", ">Reject <bdi>Q001</bdi></button>")
     end
 
+    # (owner, 2026-12-29 — Material's confirmation: the action named, and a
+    # Cancel beside it — a tap on the opener again closing it was no visible
+    # way out) every confirm fold: Cancel, after its button, never a submit
+    test "every confirm fold: a Cancel beside its button", %{ann: ann} do
+      [w, a] = waiting(2)
+      [p] = appealing(1)
+      r = user("Rita")
+      :ok = Hoodride.Reports.report(r.id, w.id, "other", nil)
+      :ok = Approvals.approve(a.id, "google:g-ann")
+      :ok = Approvals.set_mode("drivers", "google:g-ann")
+      # (a second admin: Remove is never on your own row)
+      Repo.insert_all("admins", [%{identity: "google:g-bo", inserted_at: System.os_time(:second)}])
+
+      folds = fn path ->
+        html = ann |> admin_conn() |> get(path) |> html_response(200)
+
+        Regex.scan(~r{<details class="admin-confirm[^"]*"[^>]*>.*?</details>}s, html)
+        |> List.flatten()
+      end
+
+      cancel =
+        ~s(<button type="button" class="admin-link admin-cancel" data-fold-cancel>Cancel</button>)
+
+      for {path, ids} <- [
+            {"/admin/appeals", ["lift-fold-", "keep-fold-"]},
+            {"/admin/reports", ["ban-fold-r", "dismiss-fold-r"]},
+            {"/admin/people?q=#{p.name}", ["unban-fold-"]},
+            {"/admin/people?q=#{w.name}", ["ban-fold-"]},
+            {"/admin/people?q=#{a.name}", ["takeback-fold-"]},
+            {"/admin/approvals", ["reject-fold-"]},
+            {"/admin/admins", []}
+          ] do
+        found = folds.(path)
+        assert found != [], path
+
+        for id <- ids,
+            do: assert(Enum.any?(found, &(&1 =~ ~s(id="#{id}))), "#{path}: #{id}")
+
+        for f <- found do
+          assert f =~
+                   ~r{<button type="submit"[^>]*>(?:(?!</button>).)*</button>\s*#{Regex.escape(cancel)}}s,
+                 "#{path}: #{f}"
+        end
+      end
+
+      # (test-gap review) every page of the menu, never a list kept by hand:
+      # a confirm fold added anywhere without a Cancel fails here. The time
+      # zone's fold is a setting, not a confirm: its own Save, no Cancel
+      {zone, confirms} =
+        HoodrideWeb.AdminPage.menu_pages()
+        |> Enum.flat_map(folds)
+        |> Enum.split_with(&(&1 =~ ~s(action="/admin/zone")))
+
+      assert [z] = zone
+      refute z =~ "data-fold-cancel"
+      assert length(confirms) >= 6
+      for f <- confirms, do: assert(f =~ cancel, f)
+
+      # (GOV.UK: shown by the script that makes it work — never without it)
+      css = File.read!("priv/static/admin.css")
+      assert css =~ ".admin-cancel { display: none; }"
+      assert css =~ ".admin-js .admin-cancel { display: inline-block; }"
+    end
+
     # (owner, 2026-12-19 — NN/g/Gmail: Approve stays one tap, with an undo)
     test "Approve's undo: the approval taken back — waiting again, recorded; from Approvals or People",
          %{ann: ann} do

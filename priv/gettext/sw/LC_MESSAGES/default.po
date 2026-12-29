@@ -387,7 +387,7 @@ msgstr "Haiwezekani kuhifadhi zaidi kwenye simu hii"
 msgid "Can't save on this phone"
 msgstr "Haiwezekani kuhifadhi kwenye simu hii"
 
-#: priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, priv/static/index.html
 msgid "Cancel"
 msgstr "Ghairi"
 
@@ -470,6 +470,10 @@ msgstr "Inakagua kama inajibu"
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Checking its signature"
 msgstr "Inakagua sahihi yake"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Checking the app answers"
+msgstr "Inakagua kama programu inajibu"
 
 #: priv/static/app.js
 msgid "Checking…"
@@ -956,6 +960,10 @@ msgstr "Huhifadhiwa kwenye simu hii hadi utakapoondoka"
 msgid "Language"
 msgstr "Lugha"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Last checked {time}"
+msgstr "Iliangaliwa mwisho {time}"
+
 #: priv/static/app.js
 msgid "Laundromat on 3rd"
 msgstr "Kufulia nguo mtaa wa 3"
@@ -1405,8 +1413,8 @@ msgid "Remove"
 msgstr "Ondoa"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Remove as admin"
-msgstr "Ondoa kama msimamizi"
+msgid "Remove as admin: {name}"
+msgstr "Ondoa kama msimamizi: {name}"
 
 #: priv/static/index.html
 msgid "Remove my number"
@@ -1879,6 +1887,10 @@ msgstr "Dereva huona hili kabla ya kukubali. Weka anwani kwenye Mahali pa kuchuk
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "The last admin can't be removed."
 msgstr "Msimamizi wa mwisho hawezi kuondolewa."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The server answered with an error — still asking."
+msgstr "Seva imejibu kwa hitilafu — bado tunauliza."
 
 #: lib/hoodride/legal.ex
 msgid "The servers are in: {country}."
@@ -2644,6 +2656,10 @@ msgstr "{steps} › Tumia data sahihi ya mahali"
 #: priv/static/sendfilter.js
 msgid "{steps}. {brand} reloads when you come back."
 msgstr "{steps}. {brand} itapakia upya utakaporudi."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "{version} is out now — tap Update again."
+msgstr "{version} imetoka sasa — gusa Sasisha tena."
 
 #: priv/static/app.js
 msgid "⏳ Slow down a sec"

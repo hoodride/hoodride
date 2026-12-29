@@ -100,6 +100,40 @@ await journey("adminfold: a confirm fold's opener and button — double clicks, 
   check(posts.count() === 1, "the settled press: sent, once", posts.count());
   posts.stop();
 
+  // (owner, 2026-12-29 — Material's confirmation: Cancel beside the named
+  // action) Cancel shuts the fold and sends nothing; under the opener's
+  // guard — tapped within the settle time of opening: dropped
+  step("Cancel: tapped at once after opening — dropped; once settled — the fold shut, nothing sent");
+  await ann.goto(`${BASE}/admin/approvals`);
+  await ann.eval(`(document.querySelector("nav.admin-nav").setAttribute("data-settle-ms", "2000"), true)`);
+  const cancelPosts = await ann.countPosts("/admin/approvals/reject");
+  await ann.eval(PAGEPOSTS("/admin/approvals/reject"));
+  const opener2 = await ann.eval(`(() => { const r = ${FOLD}.querySelector("summary").getBoundingClientRect(); return { x: Math.round(r.left + r.width / 2), y: Math.round(r.top + r.height / 2) }; })()`);
+  await ann.eval(`(window.__cOpen = 0, window.__cPress = 0, addEventListener("pointerdown", () => { if (!window.__cOpen) window.__cOpen = performance.now(); else if (!window.__cPress) window.__cPress = performance.now(); }, { capture: true }), true)`);
+  await tap(opener2);
+  check((await isOpen()) === true, "opened");
+  const cancel = await ann.eval(`(() => { const b = ${FOLD}.querySelector("[data-fold-cancel]"); const r = b.getBoundingClientRect(); return { x: Math.round(r.left + r.width / 2), y: Math.round(r.top + r.height / 2), type: b.type, text: b.textContent }; })()`);
+  check(cancel.type === "button" && cancel.text === "Cancel", "a Cancel in the fold, never a submit", cancel);
+  // (test-gap review — GOV.UK: shown by the script that makes it work;
+  // Apple's 44 pt: a finger's width even for a short word — 取消)
+  const cancelLook = await ann.eval(`(() => { const b = ${FOLD}.querySelector("[data-fold-cancel]"); const t = b.textContent; b.textContent = "取消"; const w = b.getBoundingClientRect().width; b.textContent = t; return { shown: w > 0, w: Math.round(w) }; })()`);
+  check(cancelLook.shown && cancelLook.w >= 44, "Cancel shown by the script; at least 44 px wide, even as 取消", cancelLook);
+  check(await ann.eval(`(() => { const e = document.elementFromPoint(${cancel.x}, ${cancel.y}); return !!(e && e.closest("[data-fold-cancel]")); })()`), "Cancel under the finger");
+  await tap(cancel);
+  await new Promise((r) => setTimeout(r, 300));
+  const cGap = await ann.eval(`Math.round(window.__cPress - window.__cOpen)`);
+  check(cGap > 0 && cGap < 2000, "Cancel pressed within the settle time (else this proves nothing)", cGap);
+  check((await isOpen()) === true, "Cancel at once after opening: dropped — the fold still open");
+  await pause();
+  await tap(cancel);
+  await new Promise((r) => setTimeout(r, 300));
+  check((await isOpen()) === false, "Cancel once settled: the fold shut");
+  check(await ann.eval(`document.activeElement === ${FOLD}.querySelector("summary")`), "focus back on the opener");
+  await new Promise((r) => setTimeout(r, 600));
+  check(cancelPosts.count() === 0 && (await ann.eval(`window.__posted`)) === 0, "Cancel: nothing sent", { net: cancelPosts.count(), page: await ann.eval(`window.__posted`) });
+  cancelPosts.stop();
+  await ann.eval(`(document.querySelector("nav.admin-nav").setAttribute("data-settle-ms", ${JSON.stringify(settle)}), true)`);
+
   // (rounds B8–B12 — web.dev's CLS rule) the "This list has changed." bar
   // shows without moving a single row: its space reserved in the page
   step("the list changed: its bar shows — and no row moves");

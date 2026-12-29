@@ -54,6 +54,13 @@ defmodule HoodrideWeb.AdminUpdateTest do
 
   defp released(paths), do: File.write!(paths.release, running() <> "\n")
 
+  # (the 80-item check, C3) a page asked for right after Update: the run
+  # before, and when it was tapped (the redirect's own form)
+  defp started(before), do: "/admin/update?started=#{before}&at=#{System.os_time(:millisecond)}"
+
+  # the redirect after Update: waiting on the run BEFORE, from now
+  defp waits_on?(to, before), do: to =~ ~r{\A/admin/update\?started=#{before}&at=\d+\z}
+
   defp status(paths, fields) do
     text = Enum.map_join(fields, "", fn {k, v} -> "#{k}=#{v}\n" end)
     File.write!(paths.status, text)
@@ -294,6 +301,65 @@ defmodule HoodrideWeb.AdminUpdateTest do
       assert Updates.check() == :error
     end
 
+    # (the 80-item check, C1 — GitHub allows 60 unauthenticated asks an
+    # hour per address, and the updater's own ask shares them: Check
+    # pressed again and again could lock updates out for up to an hour.
+    # GitHub's REST best practices: poll as efficiently as possible) an
+    # answer under Limits.admin_update_check_reuse_s old is the answer —
+    # GitHub not asked again; older, asked. (Tests run with it off:
+    # config/test.exs; on here)
+    test "a check within the reuse time answers from the last one — GitHub not asked again" do
+      before = Application.fetch_env!(:hoodride, :update_check_reuse_s)
+      on_exit(fn -> Application.put_env(:hoodride, :update_check_reuse_s, before) end)
+
+      Application.put_env(
+        :hoodride,
+        :update_check_reuse_s,
+        Hoodride.Limits.admin_update_check_reuse_s()
+      )
+
+      test_pid = self()
+
+      github(fn conn ->
+        send(test_pid, :asked)
+        Req.Test.json(conn, %{"tag_name" => "v2099.1.0"})
+      end)
+
+      assert Updates.check() == {:ok, "2099.1.0"}
+      assert_received :asked
+      {_, at} = Updates.last_check()
+
+      github(fn conn ->
+        send(test_pid, :asked)
+        Req.Test.json(conn, %{"tag_name" => "v2099.2.0"})
+      end)
+
+      # asked again at once: the last answer, and when it was got, unchanged
+      assert Updates.check() == {:ok, "2099.1.0"}
+      refute_received :asked
+      assert {{:ok, "2099.1.0"}, ^at} = Updates.last_check()
+
+      # a failed answer is reused the same way (GitHub refusing is the case)
+      :ets.insert(:hoodride_update_check, {:last, :error, System.os_time(:second)})
+      assert Updates.check() == :error
+      refute_received :asked
+
+      # older than the reuse time: asked
+      old = System.os_time(:second) - Hoodride.Limits.admin_update_check_reuse_s()
+      :ets.insert(:hoodride_update_check, {:last, {:ok, "2099.1.0"}, old})
+      assert Updates.check() == {:ok, "2099.2.0"}
+      assert_received :asked
+
+      # a clock set back (the last answer "from the future"): asked
+      :ets.insert(
+        :hoodride_update_check,
+        {:last, {:ok, "2099.1.0"}, System.os_time(:second) + 3600}
+      )
+
+      assert Updates.check() == {:ok, "2099.2.0"}
+      assert_received :asked
+    end
+
     test "newer: number by number" do
       assert Updates.newer?("2026.12.10", "2026.12.9")
       assert Updates.newer?("2027.1.0", "2026.12.9")
@@ -383,6 +449,180 @@ defmodule HoodrideWeb.AdminUpdateTest do
       refute html =~ ~s(id="update-start")
     end
 
+    # (the 80-item check, C15 — reproduced: "This is the newest version."
+    # stood, present tense, for as long as the app ran — weeks — after one
+    # check. Ubuntu's update-manager: "was up to date when the last check
+    # occurred"; Windows Update: "Last checked") when it was checked, said
+    test "the answer says when it was checked", %{paths: paths} do
+      released(paths)
+      github("v" <> running())
+      press(admin_conn(), "/admin/update/check")
+      {_, at} = Updates.last_check()
+      iso = at |> DateTime.from_unix!() |> DateTime.to_iso8601()
+      html = admin_conn() |> get("/admin/update") |> html_response(200)
+      assert html =~ ~r/id="update-checked">Last checked <time datetime="#{iso}" data-clock>/
+      github("v2099.1.0")
+      press(admin_conn(), "/admin/update/check")
+      html = admin_conn() |> get("/admin/update") |> html_response(200)
+      assert html =~ ~s(id="update-checked">Last checked <time)
+    end
+
+    # (the 80-item check, C4 — reproduced: back from Google's confirmation,
+    # "tap Update again" said with no Update to tap — the check gone with a
+    # restart, or a run begun) said only beside the Update button
+    test "'Confirmed — tap Update again' only where Update is offered", %{paths: paths} do
+      released(paths)
+      html = admin_conn() |> get("/admin/update?confirmed=1") |> html_response(200)
+      refute html =~ "tap Update again"
+      github("v2099.1.0")
+      Updates.check()
+      html = admin_conn() |> get("/admin/update?confirmed=1") |> html_response(200)
+      assert html =~ "Confirmed — tap Update again."
+      assert html =~ ~s(id="update-start")
+      status(paths, run("running", "download"))
+      html = admin_conn() |> get("/admin/update?confirmed=1") |> html_response(200)
+      refute html =~ "tap Update again"
+    end
+
+    # (the 80-item check, C5 — reproduced: "Update to X" from an older check
+    # installed Y, released since — the updater installs the newest) the
+    # version tapped is the version asked for: a newer one out meanwhile is
+    # shown, and nothing asked until Update is tapped again
+    test "Update to an older check's version: the newer one shown, nothing asked",
+         %{paths: paths} do
+      released(paths)
+      github("v2099.1.0")
+      conn = admin_conn() |> get("/admin/update")
+      Updates.check()
+      html = admin_conn() |> get("/admin/update") |> html_response(200)
+      assert html =~ ~s(name="version" value="2099.1.0")
+      github("v2099.2.0")
+
+      conn =
+        recycle(conn)
+        |> put_req_header("content-type", "application/x-www-form-urlencoded")
+        |> post(
+          "/admin/update/start",
+          URI.encode_query(%{"_csrf_token" => token_from(html), "version" => "2099.1.0"})
+        )
+
+      assert redirected_to(conn) == "/admin/update?newer=1"
+      refute File.exists?(paths.request)
+      assert Admin.actions() == []
+      html = admin_conn() |> get("/admin/update?newer=1") |> html_response(200)
+      assert html =~ "<bdi>2099.2.0</bdi> is out now — tap Update again."
+      assert html =~ "Update to <bdi>2099.2.0</bdi>"
+
+      # the shown version tapped: asked
+      conn = admin_conn() |> get("/admin/update")
+
+      html = html_response(conn, 200)
+
+      conn =
+        recycle(conn)
+        |> put_req_header("content-type", "application/x-www-form-urlencoded")
+        |> post(
+          "/admin/update/start",
+          URI.encode_query(%{"_csrf_token" => token_from(html), "version" => "2099.2.0"})
+        )
+
+      assert redirected_to(conn) =~ "/admin/update?started="
+      assert File.exists?(paths.request)
+    end
+
+    # (test-gap review, 2026-12-29 — C5's own fix, blind for the 2 minutes a
+    # GitHub answer is reused: the tests run with that at 0) Update tapped
+    # right after a check, a newer one released in between: GitHub asked
+    # again for a tap (CWE-367: the check made at the act) — shown, not asked
+    test "a newer one released moments after the check: shown, nothing asked", %{paths: paths} do
+      Application.put_env(:hoodride, :update_check_reuse_s, 120)
+      on_exit(fn -> Application.put_env(:hoodride, :update_check_reuse_s, 0) end)
+      released(paths)
+      github("v2099.1.0")
+      Updates.check()
+      conn = admin_conn() |> get("/admin/update")
+      html = html_response(conn, 200)
+      github("v2099.2.0")
+
+      # (Check for updates: the recent answer still the answer)
+      assert Updates.check() == {:ok, "2099.1.0"}
+
+      conn =
+        recycle(conn)
+        |> put_req_header("content-type", "application/x-www-form-urlencoded")
+        |> post(
+          "/admin/update/start",
+          URI.encode_query(%{"_csrf_token" => token_from(html), "version" => "2099.1.0"})
+        )
+
+      assert redirected_to(conn) == "/admin/update?newer=1"
+      refute File.exists?(paths.request)
+    end
+
+    # (test-gap review) "?newer=1" with none newer known (a restart since):
+    # nothing said that isn't so
+    test "the 'out now' note only with one newer", %{paths: paths} do
+      released(paths)
+      html = admin_conn() |> get("/admin/update?newer=1") |> html_response(200)
+      refute html =~ "is out now"
+      refute html =~ ~s(id="update-start")
+    end
+
+    # (test-gap review — C4) "tap Update again" only beside an Update to
+    # tap: never while one is asked for, unreadable, or not a release
+    test "'Confirmed — tap Update again' never without an Update to tap", %{paths: paths} do
+      says = fn path ->
+        html = admin_conn() |> get(path) |> html_response(200)
+        {html =~ "tap Update again", html =~ ~s(id="update-start")}
+      end
+
+      released(paths)
+      github("v2099.1.0")
+      Updates.check()
+      assert says.("/admin/update?confirmed=1") == {true, true}
+      assert says.(started("none") <> "&confirmed=1") == {false, false}
+      status(paths, run("strangestate", "download"))
+      assert says.("/admin/update?confirmed=1") == {false, false}
+      File.rm!(paths.status)
+      File.rm!(paths.release)
+      assert says.("/admin/update?confirmed=1") == {false, false}
+      released(paths)
+      github("v" <> running())
+      Updates.check()
+      assert says.("/admin/update?confirmed=1") == {false, false}
+    end
+
+    # (test-gap review — C3's edges) when Update was tapped, as the address
+    # says: a whole number, not to come, not over — anything else: no wait
+    test "the wait after Update: only a real moment, not to come, not over", %{paths: paths} do
+      released(paths)
+      now = System.os_time(:millisecond)
+      over = Hoodride.Limits.admin_update_start_ms() + 1000
+
+      waits = fn started, at ->
+        q = URI.encode_query(%{"started" => started, "at" => at})
+        admin_conn() |> get("/admin/update?" <> q) |> html_response(200) =~ "data-start-ms"
+      end
+
+      assert waits.("none", "#{now}")
+      refute waits.("none", "#{now - over}")
+      refute waits.("none", "#{now + 60_000}")
+
+      for junk <- ["", "-5", "+", "1e9", "12abc", String.duplicate("9", 400)],
+          do: refute(waits.("none", junk), inspect(junk))
+
+      refute waits.("<b>", "#{now}")
+    end
+
+    # (test-gap review — C11) cut off while asking the app: that step named
+    test "an update stopped while checking the app answers: said as that", %{paths: paths} do
+      released(paths)
+      status(paths, run("interrupted", "answers", to: ""))
+      html = admin_conn() |> get("/admin/update") |> html_response(200)
+      assert html =~ "Checking the app answers"
+      refute html =~ "Finding the newest version"
+    end
+
     test "GitHub not reached: said", %{paths: paths} do
       released(paths)
       github(fn conn -> Plug.Conn.send_resp(conn, 500, "") end)
@@ -400,7 +640,7 @@ defmodule HoodrideWeb.AdminUpdateTest do
       Updates.check()
       conn = press(admin_conn(), "/admin/update/start")
       # (round P1: the run before, as read BEFORE asking — the page waits for another)
-      assert redirected_to(conn) == "/admin/update?started=1766620000-42"
+      assert waits_on?(redirected_to(conn), "1766620000-42")
       assert File.exists?(paths.request)
       # (the file says nothing: the updater reads nothing in it)
       assert File.read!(paths.request) == ""
@@ -408,7 +648,7 @@ defmodule HoodrideWeb.AdminUpdateTest do
       assert [%{action: "update", by: "google:g-ann", target: nil, note: "2099.1.0"}] =
                Admin.actions()
 
-      html = admin_conn() |> get("/admin/update?started=1766620000-42") |> html_response(200)
+      html = admin_conn() |> get(started("1766620000-42")) |> html_response(200)
       assert html =~ ~s(data-watch data-before="1766620000-42")
       assert html =~ ~s(id="update-waiting">)
       # (round P8) the run before's steps and ending cleared — never beside
@@ -426,7 +666,8 @@ defmodule HoodrideWeb.AdminUpdateTest do
       status(paths, run("done", "health"))
       github("v2099.1.0")
       conn = press(admin_conn(), "/admin/update/start")
-      assert "/admin/update?started=1766620000-42" = to = redirected_to(conn)
+      to = redirected_to(conn)
+      assert waits_on?(to, "1766620000-42")
       # the updater began meanwhile: that run, watched as any running one —
       # (round P2) never "Starting…" beside its steps
       status(paths, run("running", "check", id: "1766620099-43"))
@@ -439,7 +680,7 @@ defmodule HoodrideWeb.AdminUpdateTest do
       html = admin_conn() |> get(to) |> html_response(200)
       refute html =~ "data-watch"
       # …and a crafted link naming a run that isn't the last one: no waiting either
-      html = admin_conn() |> get("/admin/update?started=1-1") |> html_response(200)
+      html = admin_conn() |> get(started("1-1")) |> html_response(200)
       refute html =~ "data-watch"
     end
 
@@ -478,10 +719,51 @@ defmodule HoodrideWeb.AdminUpdateTest do
     end
 
     test "no run before: started=none — any run is new; anything else isn't a run" do
-      html = admin_conn() |> get("/admin/update?started=none") |> html_response(200)
+      html = admin_conn() |> get(started("none")) |> html_response(200)
       assert html =~ ~s(data-watch data-before="")
-      html = admin_conn() |> get("/admin/update?started=%3Cscript%3E") |> html_response(200)
+      html = admin_conn() |> get(started("%3Cscript%3E")) |> html_response(200)
       refute html =~ "data-watch"
+    end
+
+    # (the 80-item check, C3 — reproduced: the status deleted by hand, then
+    # a ?started= page reloaded or restored by the browser — "Starting the
+    # update…", then a false "The update didn't start") the wait counted
+    # from the tap (the redirect's at=, the server's clock): only within the
+    # time a run has to begin, and only what's left of it; a link without
+    # its time, or older, is no wait
+    test "a started= link waits only within the start time from the tap, never from a reload",
+         %{paths: paths} do
+      released(paths)
+      status(paths, run("done", "health"))
+      github("v2099.1.0")
+      conn = press(admin_conn(), "/admin/update/start")
+      to = redirected_to(conn)
+      assert [_, at] = Regex.run(~r{\A/admin/update\?started=1766620000-42&at=(\d+)\z}, to)
+      now = System.os_time(:millisecond)
+      assert String.to_integer(at) in (now - 5_000)..now
+
+      start_ms = Hoodride.Limits.admin_update_start_ms()
+      File.rm!(paths.status)
+
+      for link <- [
+            "/admin/update?started=none",
+            "/admin/update?started=none&at=#{now - start_ms - 1}",
+            "/admin/update?started=none&at=junk",
+            "/admin/update?started=none&at=#{now + 60_000}"
+          ] do
+        html = admin_conn() |> get(link) |> html_response(200)
+        refute html =~ "data-watch", link
+        refute html =~ ~s(id="update-waiting">), link
+      end
+
+      html =
+        admin_conn()
+        |> get("/admin/update?started=none&at=#{now - 10_000}")
+        |> html_response(200)
+
+      assert html =~ ~s(data-watch data-before="")
+      assert [_, left] = Regex.run(~r/data-start-ms="(\d+)"/, html)
+      assert String.to_integer(left) in (start_ms - 15_000)..(start_ms - 10_000)
     end
 
     test "the request can't be made: said — the attempt already recorded", %{
@@ -561,19 +843,19 @@ defmodule HoodrideWeb.AdminUpdateTest do
       status(paths, run("done", "health"))
       github("v2099.1.0")
       conn = press(admin_conn(), "/admin/update/start")
-      assert redirected_to(conn) == "/admin/update?started=1766620000-42"
+      assert waits_on?(redirected_to(conn), "1766620000-42")
       # systemd took the request; the run hasn't written its status yet
       File.rm!(paths.request)
 
       conn = press(admin_conn(), "/admin/update/start")
-      assert redirected_to(conn) == "/admin/update?started=1766620000-42"
+      assert waits_on?(redirected_to(conn), "1766620000-42")
       refute File.exists?(paths.request)
       assert [%{action: "update"}] = Admin.actions()
 
       # that run seen (and over): Update asked for afresh
       status(paths, run("switched_back", "health", id: "1766620100-43"))
       conn = press(admin_conn(), "/admin/update/start")
-      assert redirected_to(conn) == "/admin/update?started=1766620100-43"
+      assert waits_on?(redirected_to(conn), "1766620100-43")
       assert File.exists?(paths.request)
       assert [_, _] = Admin.actions()
     end
@@ -591,7 +873,7 @@ defmodule HoodrideWeb.AdminUpdateTest do
       Repo.query!("ALTER TABLE admin_actions_away RENAME TO admin_actions")
 
       conn = press(admin_conn(), "/admin/update/start")
-      assert redirected_to(conn) == "/admin/update?started=1766620000-42"
+      assert waits_on?(redirected_to(conn), "1766620000-42")
       assert File.exists?(paths.request)
       assert [%{action: "update"}] = Admin.actions()
     end
@@ -769,6 +1051,23 @@ defmodule HoodrideWeb.AdminUpdateTest do
       end
     end
 
+    # (the 80-item check, C11 — reproduced: up to 30 s of asking the app
+    # said as "Finding the newest version") a run asking the app first says
+    # so — its own step, alone (nothing else known yet); stopped there, the
+    # same step named
+    test "a run asking the app if it answers says so", %{paths: paths} do
+      released(paths)
+
+      for state <- ["running", "failed"] do
+        status(paths, run(state, "answers", to: ""))
+        html = admin_conn() |> get("/admin/update") |> html_response(200)
+        assert html =~ ~s(<li data-step="answers"), state
+        assert html =~ "Checking the app answers", state
+        refute html =~ ~s(data-step="check"), state
+        refute html =~ "Finding the newest version", state
+      end
+    end
+
     # (round P15 — "up to date" tied to its check) a run that found nothing
     # newer, then a later check that does: never "is the newest" beside the
     # offer of a newer one — the run's ending said in the past tense
@@ -807,25 +1106,24 @@ defmodule HoodrideWeb.AdminUpdateTest do
       status(paths, run("running", "start"))
       conn = admin_conn()
 
-      for {h, i, a, _} <- :ets.tab2list(:admin_sessions),
-          do: :ets.insert(:admin_sessions, {h, i, a, System.os_time(:second) - 60})
-
-      before = :ets.tab2list(:admin_sessions)
+      Repo.update_all("admin_sessions", set: [seen_at: System.os_time(:second) - 60])
+      rows = fn -> Repo.query!("SELECT token_hash, seen_at FROM admin_sessions").rows end
+      before = rows.()
       assert get(conn, "/admin/update/status") |> json_response(200)
       # (round P2: the card the page draws itself again with)
       assert get(conn, "/admin/update/card") |> html_response(200) =~ ~s(id="update")
-      assert :ets.tab2list(:admin_sessions) == before
+      assert rows.() == before
     end
 
-    # (round P3 — phx.gen.auth's maybe_store_return_to) signed out (the
-    # update's restart ends every admin session): the Updates page asked
+    # (round P3 — phx.gen.auth's maybe_store_return_to) signed out (idle or
+    # over its time during a long update): the Updates page asked
     # for by its address is gone back to after signing in — never a page's
     # own background asks
     test "signed out: the page asked for remembered for after signing in — background asks never",
          %{paths: paths} do
       status(paths, run("running", "start"))
       conn = admin_conn()
-      :ets.delete_all_objects(:admin_sessions)
+      Repo.delete_all("admin_sessions")
       asked = get(conn, "/admin/update")
       assert redirected_to(asked) == "/admin"
       assert get_session(asked, :admin_return) == "/admin/update"
@@ -835,13 +1133,13 @@ defmodule HoodrideWeb.AdminUpdateTest do
       # (round P4) only a page of the menu — never the error log's download
       # (a file: the browser stays where it was)
       conn = admin_conn()
-      :ets.delete_all_objects(:admin_sessions)
+      Repo.delete_all("admin_sessions")
       log = get(conn, "/admin/log")
       assert redirected_to(log) == "/admin"
       assert get_session(log, :admin_return) == nil
 
       conn = admin_conn()
-      :ets.delete_all_objects(:admin_sessions)
+      Repo.delete_all("admin_sessions")
 
       for path <- ["/admin/update/status", "/admin/update/card"] do
         polled = get(conn, path)
@@ -895,6 +1193,10 @@ defmodule HoodrideWeb.AdminUpdateTest do
       # (round P9 — facts: what happened, never a guessed reason)
       assert html =~
                ~s(<p class="admin-note" id="update-restarting" hidden>No answer from the server — still asking.</p>)
+
+      # (the 80-item check, C9 — RFC 9110: a 500 is the server's own answer)
+      assert html =~
+               ~s(<p class="admin-note" id="update-error" hidden>The server answered with an error — still asking.</p>)
     end
 
     # (round P16) the copy's name kept in the status (update.sh) — never the
@@ -938,7 +1240,7 @@ defmodule HoodrideWeb.AdminUpdateTest do
       assert html =~ "The update was stopped part way."
       # (round P4) …and pressed: asked — a stopped run never blocks the next
       conn = press(admin_conn(), "/admin/update/start")
-      assert redirected_to(conn) == "/admin/update?started=1766620000-42"
+      assert waits_on?(redirected_to(conn), "1766620000-42")
       assert File.exists?(paths.request)
     end
 

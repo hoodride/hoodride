@@ -387,7 +387,7 @@ msgstr "या फोनवर आणखी सेव्ह करता ये�
 msgid "Can't save on this phone"
 msgstr "या फोनवर सेव्ह करता येत नाही"
 
-#: priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, priv/static/index.html
 msgid "Cancel"
 msgstr "रद्द करा"
 
@@ -470,6 +470,10 @@ msgstr "ते उत्तर देते का ते तपासत आह
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Checking its signature"
 msgstr "स्वाक्षरी तपासत आहे"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Checking the app answers"
+msgstr "ॲप उत्तर देते का ते तपासत आहे"
 
 #: priv/static/app.js
 msgid "Checking…"
@@ -956,6 +960,10 @@ msgstr "तुम्ही साइन आउट करेपर्यंत �
 msgid "Language"
 msgstr "भाषा"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Last checked {time}"
+msgstr "शेवटची तपासणी {time}"
+
 #: priv/static/app.js
 msgid "Laundromat on 3rd"
 msgstr "3ऱ्या रस्त्यावरची लॉन्ड्री"
@@ -1405,8 +1413,8 @@ msgid "Remove"
 msgstr "काढा"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Remove as admin"
-msgstr "प्रशासकपदावरून काढा"
+msgid "Remove as admin: {name}"
+msgstr "प्रशासकपदावरून काढा: {name}"
 
 #: priv/static/index.html
 msgid "Remove my number"
@@ -1879,6 +1887,10 @@ msgstr "स्वीकारण्यापूर्वी ड्रायव�
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "The last admin can't be removed."
 msgstr "शेवटच्या प्रशासकाला काढता येत नाही."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The server answered with an error — still asking."
+msgstr "सर्व्हरने त्रुटीसह उत्तर दिले — अजूनही विचारत आहे."
 
 #: lib/hoodride/legal.ex
 msgid "The servers are in: {country}."
@@ -2644,6 +2656,10 @@ msgstr "{steps} › अचूक स्थान वापरा"
 #: priv/static/sendfilter.js
 msgid "{steps}. {brand} reloads when you come back."
 msgstr "{steps}. तुम्ही परत आल्यावर {brand} रीलोड होईल."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "{version} is out now — tap Update again."
+msgstr "{version} आता आले आहे — पुन्हा अपडेट करा वर टॅप करा."
 
 #: priv/static/app.js
 msgid "⏳ Slow down a sec"

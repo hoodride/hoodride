@@ -19,13 +19,27 @@ defmodule Hoodride.DeployRollbackTest do
     copies = Path.join(root, "copies")
     File.mkdir_p!(dir)
     on_exit(fn -> File.rm_rf(root) end)
-    %{root: root, dir: dir, copies: copies}
+
+    # (the 80-item check, B5) the app's state as systemctl says it: the
+    # file app_state beside it, else "inactive"; sc_fails: systemctl fails
+    app_sc = Path.join(root, "app_sc.sh")
+
+    File.write!(app_sc, """
+    #!/bin/bash
+    [ "$*" = "show -p ActiveState --value hoodride" ] || exit 9
+    [ -e "#{slash(root)}/sc_fails" ] && exit 1
+    cat "#{slash(root)}/app_state" 2>/dev/null || echo inactive
+    """)
+
+    File.chmod!(app_sc, 0o755)
+    %{root: root, dir: dir, copies: copies, app_sc: app_sc}
   end
 
   defp sh(ctx, args, more_env \\ []) do
     env = [
       {"HOODRIDE_DB_DIR", slash(ctx.dir)},
-      {"HOODRIDE_DB_COPIES", slash(ctx.copies)} | more_env
+      {"HOODRIDE_DB_COPIES", slash(ctx.copies)},
+      {"HOODRIDE_SYSTEMCTL", slash(ctx.app_sc)} | more_env
     ]
 
     Hoodride.TestHelpers.bash_capture([@script | args], env: env)
@@ -88,6 +102,66 @@ defmodule Hoodride.DeployRollbackTest do
       assert File.read!(db(ctx)) == "live"
     end
 
+    # (the 80-item check, A37 — reproduced: the free space measured on the
+    # copies folder's PARENT — copies on a disk of their own were refused
+    # for a full parent, or allowed onto a full copies disk) the copies
+    # folder itself measured once it exists (else the parent, before the
+    # first copy makes it)
+    test "the free space measured where the copy goes", ctx do
+      File.write!(db(ctx), "before")
+      stub = Path.join(ctx.root, "dfstub")
+      File.mkdir_p!(stub)
+      log = Path.join(ctx.root, "df.log")
+
+      File.write!(Path.join(stub, "df"), """
+      #!/bin/bash
+      echo "${@: -1}" >> "#{slash(log)}"
+      printf 'Avail\\n999999999\\n'
+      """)
+
+      File.chmod!(Path.join(stub, "df"), 0o755)
+
+      run = fn tag ->
+        Hoodride.TestHelpers.bash_capture(
+          [
+            "-c",
+            ~s|PATH="$(cd "$0" && pwd):$PATH"; exec bash #{@script} "$@"|,
+            slash(stub),
+            "snapshot",
+            tag
+          ],
+          env: [
+            {"HOODRIDE_DB_DIR", slash(ctx.dir)},
+            {"HOODRIDE_DB_COPIES", slash(ctx.copies)}
+          ]
+        )
+      end
+
+      # no copies folder yet: its parent
+      assert {_, 0} = run.(@tag_a)
+      # there now: the folder itself
+      assert {_, 0} = run.(@tag_b)
+
+      assert File.read!(log) |> String.split("\n", trim: true) ==
+               [slash(ctx.root), slash(ctx.copies)]
+    end
+
+    # (the 80-item check, B3) an EMPTY list beside a copied database — a
+    # cut before the list reached disk (a copy made before the fix): not
+    # "no database at all", refused — never the live database deleted
+    test "an empty finished list beside a copied database: refused, the database untouched",
+         ctx do
+      File.write!(db(ctx), "before")
+      assert {_, 0} = sh(ctx, ["snapshot", @tag_a])
+      File.write!(Path.join([ctx.copies, @tag_a, "complete"]), "")
+      File.write!(db(ctx), "live")
+
+      assert {out, code} = sh(ctx, ["restore", @tag_a])
+      assert code != 0
+      assert out =~ "copy #{@tag_a} holds database files its finished list doesn't name"
+      assert File.read!(db(ctx)) == "live"
+    end
+
     # (round P26 — as `zfs rollback` refuses to go past newer snapshots
     # without -r) a settled copy — the app answered after it, its writes
     # since are in the live database — is never put back unasked: refused,
@@ -108,6 +182,52 @@ defmodule Hoodride.DeployRollbackTest do
       assert {out, 0} = sh(ctx, ["restore", "--settled", @tag_a])
       assert out =~ "put back"
       assert File.read!(db(ctx)) == "before"
+    end
+
+    # (the 80-item check, B5 — reproduced: a restore while the app still ran
+    # said "put back", exit 0, and the app's writes after it were lost.
+    # GitLab's restore: stop the processes that use the database first and
+    # check they're down; SQLite howtocorrupt §2: never replace a database
+    # file under open connections. As migrate.sh (round B6): only an
+    # explicit "inactive" or "failed" counts as stopped; no answer, not)
+    test "never put back while the app runs: refused, the database untouched", ctx do
+      File.write!(db(ctx), "before")
+      assert {_, 0} = sh(ctx, ["snapshot", @tag_a])
+      File.write!(db(ctx), "written by the running app")
+
+      for state <- ["active", "activating", "deactivating", "reloading"] do
+        File.write!(Path.join(ctx.root, "app_state"), state <> "\n")
+        assert {out, code} = sh(ctx, ["restore", @tag_a])
+        assert code != 0, "#{state}: #{out}"
+        assert out =~ "the app is #{state} — stop it first: sudo systemctl stop hoodride"
+        assert out =~ "Nothing put back"
+        assert File.read!(db(ctx)) == "written by the running app"
+        assert File.exists?(Path.join([ctx.copies, @tag_a, "unsettled"]))
+      end
+
+      # systemctl itself failing: not known to be stopped — refused too
+      File.rm!(Path.join(ctx.root, "app_state"))
+      File.write!(Path.join(ctx.root, "sc_fails"), "")
+      assert {out, code} = sh(ctx, ["restore", @tag_a])
+      assert code != 0 and out =~ "couldn't tell whether the app is stopped"
+      assert File.read!(db(ctx)) == "written by the running app"
+
+      # --settled is no way around it
+      File.rm!(Path.join(ctx.root, "sc_fails"))
+      File.write!(Path.join(ctx.root, "app_state"), "active\n")
+      assert {_, code} = sh(ctx, ["restore", "--settled", @tag_a])
+      assert code != 0
+      assert File.read!(db(ctx)) == "written by the running app"
+
+      # stopped ("inactive", or "failed" after a crash): put back
+      for state <- ["failed", "inactive"] do
+        File.write!(db(ctx), "written by the running app")
+        File.touch!(Path.join([ctx.copies, @tag_a, "unsettled"]))
+        File.write!(Path.join(ctx.root, "app_state"), state <> "\n")
+        assert {out, 0} = sh(ctx, ["restore", @tag_a])
+        assert out =~ "put back", "#{state}: #{out}"
+        assert File.read!(db(ctx)) == "before"
+      end
     end
 
     # (round P27 — idempotent: refused only when something would be lost)
@@ -138,6 +258,202 @@ defmodule Hoodride.DeployRollbackTest do
       assert File.read!(db(ctx, "hoodride.db-wal")) == "written since"
     end
 
+    # (the 80-item check, B1 — reproduced: putting back killed between its
+    # renames left the copy's database beside the live -wal — "database disk
+    # image is malformed", or worse, a mix that opens. dpkg's way: the
+    # operation's state written before it acts, and nothing goes on until
+    # it's run again) a mark in the database's folder while the files are
+    # renamed — the app's unit refuses to start on it (AssertPathExists=!),
+    # a copy refuses to be made from it; putting back again finishes the job
+    # and removes it
+    test "putting back cut off between its renames: marked; nothing copied from it; done again: whole",
+         ctx do
+      File.write!(db(ctx), "copy db")
+      File.write!(db(ctx, "hoodride.db-wal"), "copy wal")
+      assert {_, 0} = sh(ctx, ["snapshot", @tag_a])
+      File.write!(db(ctx), "live db")
+      File.write!(db(ctx, "hoodride.db-wal"), "live wal")
+
+      # an `mv` stand-in: the first rename done, then the put-back KILLed
+      stub = Path.join(ctx.root, "killmv")
+      File.mkdir_p!(stub)
+
+      File.write!(Path.join(stub, "mv"), """
+      #!/bin/bash
+      n=$(cat "#{slash(ctx.root)}/mv.n" 2>/dev/null || echo 0); n=$((n+1)); echo "$n" > "#{slash(ctx.root)}/mv.n"
+      case "$*" in *.restoring-hoodride.db-wal*) kill -KILL "$PPID"; exit 1 ;; esac
+      exec /usr/bin/mv "$@"
+      """)
+
+      File.chmod!(Path.join(stub, "mv"), 0o755)
+
+      {_, code} =
+        Hoodride.TestHelpers.bash_capture(
+          ["-c", ~s|PATH="$(cd "$0" && pwd):$PATH"; exec bash #{@script} "$@"|, slash(stub)] ++
+            ["restore", @tag_a],
+          env: [
+            {"HOODRIDE_DB_DIR", slash(ctx.dir)},
+            {"HOODRIDE_DB_COPIES", slash(ctx.copies)},
+            {"HOODRIDE_SYSTEMCTL", slash(ctx.app_sc)}
+          ]
+        )
+
+      assert code != 0
+      # the mix: the copy's database beside the live -wal — and the mark
+      assert File.read!(db(ctx)) == "copy db"
+      assert File.read!(db(ctx, "hoodride.db-wal")) == "live wal"
+      assert File.read!(db(ctx, ".putting-back")) =~ @tag_a
+
+      # no copy is ever made of the mix
+      assert {out, code} = sh(ctx, ["snapshot", @tag_b])
+      assert code != 0
+      assert out =~ "putting back copy #{@tag_a} was cut off — put it back again first"
+      refute File.exists?(Path.join([ctx.copies, @tag_b, "complete"]))
+
+      # put back again: whole, the mark gone
+      assert {out, 0} = sh(ctx, ["restore", @tag_a])
+      assert out =~ "put back"
+      assert File.read!(db(ctx)) == "copy db"
+      assert File.read!(db(ctx, "hoodride.db-wal")) == "copy wal"
+      refute File.exists?(db(ctx, ".putting-back"))
+    end
+
+    test "the app never starts on a put-back that was cut off (its unit's assert)" do
+      unit = File.read!(Path.expand("../../deploy/hoodride.service", __DIR__))
+      [unit_section] = Regex.run(~r/\[Unit\](.*?)\n\[/s, unit, capture: :all_but_first)
+      assert unit_section =~ ~r{^AssertPathExists=!/var/lib/hoodride/\.putting-back$}m
+    end
+
+    # (test-gap review, 2026-12-29) the unit's path is db_copy.sh's own mark:
+    # one renamed without the other, the assert would guard nothing
+    test "the unit's assert names the very file db_copy.sh writes" do
+      script = File.read!(Path.expand("../../deploy/db_copy.sh", __DIR__))
+
+      [dir] =
+        Regex.run(~r/^DIR="\$\{HOODRIDE_DB_DIR:-([^}]+)\}"/m, script, capture: :all_but_first)
+
+      [name] = Regex.run(~r/^MARK="\$DIR\/([^"]+)"/m, script, capture: :all_but_first)
+      unit = File.read!(Path.expand("../../deploy/hoodride.service", __DIR__))
+      assert unit =~ "\nAssertPathExists=!#{dir}/#{name}\n"
+    end
+
+    # (test-gap review — reproduced: a put-back of a settled copy cut off;
+    # the next deploy prunes BEFORE its own copy, whose refusal says "put it
+    # back again first" — the very copy it named was gone) held, as zfs
+    # holds a snapshot in use: neither prune takes it until it's put back
+    test "the copy a cut-off put-back needs is never pruned", ctx do
+      made = fn tag ->
+        dir = Path.join(ctx.copies, tag)
+        File.mkdir_p!(dir)
+        File.write!(Path.join(dir, "complete"), "hoodride.db\n")
+        File.write!(Path.join(dir, "hoodride.db"), "copy " <> tag)
+        dir
+      end
+
+      File.write!(db(ctx), "a mix")
+      [a, b, c] = Enum.map(["20261201-000001", "20261202-000001", "20261203-000001"], made)
+      File.write!(db(ctx, ".putting-back"), "20261201-000001\n")
+
+      assert {_, 0} = sh(ctx, ["prune", "1"])
+      assert {File.exists?(a), File.exists?(b), File.exists?(c)} == {true, false, true}
+      assert {_, 0} = sh(ctx, ["prune-old", "13"], [{"HOODRIDE_NOW", "20261229-000000"}])
+      assert {File.exists?(a), File.exists?(c)} == {true, false}
+
+      # put back again — by the very command the refusal gives, though that
+      # copy is a settled one (begun already: finished, never refused):
+      # whole, the mark gone — and prunable like any other
+      assert {out, _} = sh(ctx, ["snapshot", @tag_b])
+
+      assert [cmd] =
+               Regex.run(~r/sudo hoodride-db-copy (restore .*)$/m, out, capture: :all_but_first)
+
+      assert {_, 0} = sh(ctx, cmd |> String.trim() |> String.split(" "))
+      assert File.read!(db(ctx)) == "copy 20261201-000001"
+      refute File.exists?(db(ctx, ".putting-back"))
+      assert {_, 0} = sh(ctx, ["prune-old", "13"], [{"HOODRIDE_NOW", "20261229-000000"}])
+      refute File.exists?(a)
+    end
+
+    # (test-gap review) a mark whose words are junk: still refused, no
+    # name made up from them
+    test "a put-back's mark holding junk: still refused, naming no copy", ctx do
+      File.write!(db(ctx), "a mix")
+      File.write!(db(ctx, ".putting-back"), "../../etc; rm -rf /\n")
+      assert {out, code} = sh(ctx, ["snapshot", @tag_b])
+      assert code != 0
+
+      assert out =~
+               "putting back copy TAG was cut off — put it back again first: sudo hoodride-db-copy restore TAG"
+
+      refute File.exists?(Path.join(ctx.copies, @tag_b))
+      # (which copy it needs, unknown: none pruned)
+      for t <- ["20261201-000001", "20261202-000001"], do: File.mkdir_p!(Path.join(ctx.copies, t))
+      assert {_, 0} = sh(ctx, ["prune", "1"])
+      assert {_, 0} = sh(ctx, ["prune-old", "13"], [{"HOODRIDE_NOW", "20261229-000000"}])
+
+      for t <- ["20261201-000001", "20261202-000001"],
+          do: assert(File.exists?(Path.join(ctx.copies, t)))
+    end
+
+    # (test-gap review) put back already, its mark left (cut off right
+    # before it went): asked again — done, the mark gone
+    test "already as it was, the mark left behind: the mark removed", ctx do
+      File.write!(db(ctx), "copy db")
+      assert {_, 0} = sh(ctx, ["snapshot", @tag_a])
+      File.rm!(Path.join([ctx.copies, @tag_a, "unsettled"]))
+      File.write!(db(ctx, ".putting-back"), @tag_a <> "\n")
+      assert {out, 0} = sh(ctx, ["restore", @tag_a])
+      assert out =~ "already as it was"
+      refute File.exists?(db(ctx, ".putting-back"))
+      assert {_, 0} = sh(ctx, ["snapshot", @tag_b])
+    end
+
+    # (test-gap review) the disk refusing: a `sync` stand-in failing its
+    # Nth call — the 2nd is the mark's (nothing live touched yet), the 4th
+    # the mark's removal (put back: the copy kept as the way back)
+    test "the mark can't be flushed: the database untouched; its removal can't: put back, the copy kept",
+         ctx do
+      File.write!(db(ctx), "copy db")
+      assert {_, 0} = sh(ctx, ["snapshot", @tag_a])
+      stub = Path.join(ctx.root, "nosync")
+      File.mkdir_p!(stub)
+
+      restore = fn nth ->
+        File.write!(Path.join(stub, "n"), "0")
+
+        File.write!(Path.join(stub, "sync"), """
+        #!/bin/bash
+        n=$(($(cat "#{slash(stub)}/n") + 1)); echo "$n" > "#{slash(stub)}/n"
+        [ "$n" != #{nth} ]
+        """)
+
+        File.chmod!(Path.join(stub, "sync"), 0o755)
+
+        Hoodride.TestHelpers.bash_capture(
+          ["-c", ~s|PATH="$(cd "$0" && pwd):$PATH"; exec bash #{@script} "$@"|, slash(stub)] ++
+            ["restore", @tag_a],
+          env: [
+            {"HOODRIDE_DB_DIR", slash(ctx.dir)},
+            {"HOODRIDE_DB_COPIES", slash(ctx.copies)},
+            {"HOODRIDE_SYSTEMCTL", slash(ctx.app_sc)}
+          ]
+        )
+      end
+
+      File.write!(db(ctx), "live db")
+      assert {out, code} = restore.(2)
+      assert code not in [0, 3]
+      assert out =~ "couldn't mark the put-back on disk — the database untouched"
+      assert File.read!(db(ctx)) == "live db"
+      refute File.exists?(db(ctx, ".putting-back"))
+      assert File.exists?(Path.join([ctx.copies, @tag_a, "unsettled"]))
+
+      assert {out, 3} = restore.(4)
+      assert out =~ "database put back, but couldn't remove"
+      assert File.read!(db(ctx)) == "copy db"
+      assert File.exists?(Path.join([ctx.copies, @tag_a, "unsettled"]))
+    end
+
     # (round P29 — reproduced with a power cut in WSL: the kernel holds
     # writes ~30 s, the copy's files and its "complete" list came back EMPTY,
     # and restore then "put back" no files — the live database deleted.
@@ -152,8 +468,9 @@ defmodule Hoodride.DeployRollbackTest do
       File.write!(Path.join(stub, "sync"), """
       #!/bin/bash
       c="$HR_COPY"
-      printf 'args=%s db=%s complete=%s mark=%s staged=%s live=%s\\n' "$*" \
+      printf 'args=%s db=%s complete=%s tmp=%s mark=%s staged=%s live=%s\\n' "$*" \
         "$(cat "$c/hoodride.db" 2>/dev/null)" "$([ -e "$c/complete" ] && cat "$c/complete" | tr '\\n' , || echo none)" \
+        "$([ -e "$c/complete.tmp" ] && cat "$c/complete.tmp" | tr '\\n' , || echo none)" \
         "$([ -e "$c/unsettled" ] && echo y || echo n)" \
         "$([ -e "$HR_DIR/.restoring-hoodride.db" ] && echo y || echo n)" \
         "$(cat "$HR_DIR/hoodride.db" 2>/dev/null)" >> "$HR_LOG"
@@ -172,6 +489,7 @@ defmodule Hoodride.DeployRollbackTest do
           env: [
             {"HOODRIDE_DB_DIR", slash(ctx.dir)},
             {"HOODRIDE_DB_COPIES", slash(ctx.copies)},
+            {"HOODRIDE_SYSTEMCTL", slash(ctx.app_sc)},
             {"HR_COPY", slash(Path.join(ctx.copies, List.last(args)))},
             {"HR_DIR", slash(ctx.dir)},
             {"HR_LOG", slash(log)}
@@ -191,6 +509,14 @@ defmodule Hoodride.DeployRollbackTest do
       assert out =~ "database copied"
       # the copy's bytes on disk while "complete" isn't written yet
       assert Enum.any?(calls, &(&1 =~ "db=before complete=none")), inspect(calls)
+      # (the 80-item check, B3 — reproduced: a cut between writing
+      # "complete" and its flush can leave it EMPTY, and restore then puts
+      # back no files: the live database deleted. LWN, the ext4 rename
+      # debate: write a temp file, flush it, rename it, flush again) the
+      # list on disk under another name before "complete" exists at all
+      assert Enum.any?(calls, &(&1 =~ "db=before complete=none tmp=hoodride.db,")),
+             inspect(calls)
+
       # and the finished list itself flushed
       assert List.last(calls) =~ "db=before complete=hoodride.db,", inspect(calls)
     end
@@ -535,12 +861,16 @@ defmodule Hoodride.DeployRollbackTest do
         stop) echo "stop" >> "$FAKE_APP/log"; [ -e "$FAKE_APP/stop_fails" ] && exit 1
           # (round P2: the rollback's stop — the second — failing)
           [ -e "$FAKE_APP/second_stop_fails" ] && [ "$(grep -c '^stop$' "$FAKE_APP/log")" -ge 2 ] && exit 1
+          echo inactive > "$FAKE_APP/state"
           exit 0 ;;
         start)
           echo "start $rel" >> "$FAKE_APP/log"
           [ -e "$FAKE_APP/start_fails_$rel" ] && exit 1
+          echo active > "$FAKE_APP/state"
           [ "$rel" = "#{@new}" ] && echo "changed by the new version" >> "$FAKE_DB/hoodride.db"
           exit 0 ;;
+        # (B5: db_copy.sh's restore asks — running until a stop worked)
+        show) cat "$FAKE_APP/state" 2>/dev/null || echo active ;;
       esac
       """)
 
@@ -577,7 +907,7 @@ defmodule Hoodride.DeployRollbackTest do
 
       File.write!(
         dbcopy,
-        ~s(#!/bin/bash\n[ "$1" = restore ] && echo "restore" >> "$FAKE_APP/log"\n[ "$1" = settle ] && echo "settle" >> "$FAKE_APP/log"\nexec bash "#{slash(File.cwd!())}/deploy/db_copy.sh" "$@"\n)
+        ~s|#!/bin/bash\n[ "$1" = restore ] && echo "restore" >> "$FAKE_APP/log" && cat "$FAKE_APP/current" > "$FAKE_APP/current_at_restore"\n[ "$1" = restore ] && [ -d "$FAKE_APP/syncstub" ] && export PATH="$(cd "$FAKE_APP/syncstub" && pwd):$PATH"\n[ "$1" = settle ] && echo "settle" >> "$FAKE_APP/log"\nexec bash "#{slash(File.cwd!())}/deploy/db_copy.sh" "$@"\n|
       )
 
       File.chmod!(dbcopy, 0o755)
@@ -658,6 +988,49 @@ defmodule Hoodride.DeployRollbackTest do
              ]
 
       assert File.read!(db(ctx)) == "accounts v1\n"
+    end
+
+    # (the 80-item check, B8) the app starts at boot: a reboot between
+    # putting the copy back and switching back started the NEW version on
+    # it — its changes run again, the copy already settled. Switched back
+    # FIRST: whenever it boots, only the old version starts (on a database
+    # it can read, or refused by Hoodride.SchemaCheck)
+    # (the 80-item check, B2 — reproduced: only the flush AFTER the put-back
+    # failing, switch.sh said "couldn't put the database back" — it had been
+    # put back) the facts said: put back, not flushed; the app left stopped,
+    # the copy still the way back
+    test "the put-back database not flushed: said as put back, the app left stopped", ctx do
+      stub = Path.join(ctx.app, "syncstub")
+      File.mkdir_p!(stub)
+
+      File.write!(Path.join(stub, "sync"), """
+      #!/bin/bash
+      n=$(cat "$FAKE_APP/sync.n" 2>/dev/null || echo 0); n=$((n + 1)); echo "$n" > "$FAKE_APP/sync.n"
+      # (the 3rd: the staged files, the put-back's mark — B1 — then this one)
+      [ "$n" = 3 ] && exit 1
+      exit 0
+      """)
+
+      File.chmod!(Path.join(stub, "sync"), 0o755)
+      healthy!(ctx, @old)
+      assert {out, 1} = switch(ctx, steps: true)
+
+      assert out =~
+               "the database put back, but its last step on disk failed"
+
+      refute out =~ "couldn't put the database back"
+      assert out =~ "::result left_stopped"
+      assert File.read!(db(ctx)) == "accounts v1\n"
+      assert File.exists?(Path.join([ctx.copies, @new, "unsettled"]))
+      refute "start #{@old}" in log(ctx)
+    end
+
+    test "switched back before the copy goes back: a boot in between never starts the new version",
+         ctx do
+      healthy!(ctx, @old)
+      assert {_, 1} = switch(ctx)
+      at_restore = File.read!(Path.join(ctx.app, "current_at_restore")) |> String.trim()
+      assert Path.basename(at_restore) == @old
     end
 
     # (round B8 — systemd-run: the release phase is a unit of its own, never
@@ -867,6 +1240,15 @@ defmodule Hoodride.DeployRollbackTest do
         reset.()
         arrange.()
         {out, _} = switch(ctx, [steps: true] ++ opts)
+
+        # (test-gap review, 2026-12-29) the copy's name said right before
+        # its step, every time: written down before the copy is made
+        want =
+          Enum.flat_map(want, fn
+            "::step copy" -> ["::copying #{@new}", "::step copy"]
+            w -> [w]
+          end)
+
         got = marks.(out)
 
         case List.last(want) do
@@ -1215,6 +1597,9 @@ defmodule Hoodride.DeployRollbackTest do
       # (round B8 — systemd-run: a unit of its own, run as the app is: every
       # setting of deploy/hoodride.service's but where it starts, restarts,
       # its own folders and the paths a test moves — the two never drift)
+      # (B1: AssertPathExists — the app's start refused on a put-back cut
+      # off; the changes run only in a switch, after its copy, which refuses
+      # the same mark first)
       [_, args] = Regex.run(~r/^args: (.*)$/m, out)
       args = args |> String.split("|", trim: true)
       assert "--unit=hoodride-migrate" in args
@@ -1225,7 +1610,8 @@ defmodule Hoodride.DeployRollbackTest do
             line =~ ~r/^[A-Z][A-Za-z]+=/,
             [k | _] = String.split(line, "=", parts: 2),
             k not in ~w(Description After Wants WantedBy ExecStart TimeoutStopSec Restart RestartSec
-                       RuntimeDirectory RuntimeDirectoryMode Environment EnvironmentFile WorkingDirectory),
+                       RuntimeDirectory RuntimeDirectoryMode Environment EnvironmentFile WorkingDirectory
+                       AssertPathExists),
             do: line
 
       assert length(service) > 25
@@ -1602,6 +1988,10 @@ defmodule Hoodride.DeployRollbackTest do
       assert out =~ "switched back", out
       assert live(ctx) == @old
       assert File.read!(db(ctx)) == "accounts v1\n"
+      # (the 80-item check, B9 — reproduced: the failed open's own error
+      # printed — bash applies redirections left to right, so the
+      # 2>/dev/null came after it) never said
+      refute out =~ "log_is_a_folder", out
     end
 
     # the app couldn't be stopped for the rollback: nothing put back —
@@ -1621,6 +2011,37 @@ defmodule Hoodride.DeployRollbackTest do
       assert {out, 0} = switch(%{ctx | dbcopy: bad}, steps: true)
       assert out =~ "::result live", out
       assert live(ctx) == @new
+      assert File.exists?(Path.join([ctx.copies, @new, "unsettled"]))
+    end
+
+    # (the 80-item check, A27 — reproduced: "current" pointed at the old
+    # release by hand while the new one started — the runbook's step 4 beside
+    # an update — and the switch said "live: NEW" while OLD ran) the release
+    # in place checked once it answers: another, said so — not live, nothing
+    # touched (no rollback under the admin's hands), its copy kept unsettled
+    test "the release in place changed while it started: not live, said so, nothing touched",
+         ctx do
+      old = slash(Path.join([ctx.app, "releases", @old]))
+      relinked = ~s(printf '%s' "#{old}" > "$FAKE_APP/current"; true)
+      # (its own exit code: deploy.sh keeps the folder the app runs from)
+      assert {out, 4} = switch(ctx, healthy: relinked, steps: true)
+      assert out =~ "::result changed_meanwhile", out
+      assert out =~ "the release in place was changed meanwhile: #{old} — not", out
+      refute out =~ "live:", out
+      assert live(ctx) == @old
+      assert log(ctx) == ["migrate stop", "stop", "migrate #{@new}", "start #{@new}"]
+      assert File.exists?(Path.join([ctx.copies, @new, "unsettled"]))
+    end
+
+    # (test-gap review, 2026-12-29) …removed altogether: the same
+    test "the release in place removed while it started: not live, said so, the copy kept", ctx do
+      assert {out, 4} =
+               switch(ctx, healthy: ~s(rm -f "$FAKE_APP/current"; true), steps: true)
+
+      assert out =~ "::result changed_meanwhile", out
+      assert out =~ "the release in place was changed meanwhile: none — not", out
+      refute out =~ "live:", out
+      refute "settle" in log(ctx)
       assert File.exists?(Path.join([ctx.copies, @new, "unsettled"]))
     end
 
@@ -1688,7 +2109,14 @@ defmodule Hoodride.DeployRollbackTest do
       # (round B10: the older copies pruned to 2 FIRST — a retry after a
       # failed deploy on a full disk never piles one more copy on)
       assert after_build =~
-               ~r/\A[^\n]*\n\n(#[^\n]*\n)*sudo \/usr\/local\/sbin\/hoodride-db-copy prune 2\n\n(#[^\n]*\n)*"\$HERE\/switch\.sh" "\$NEW"\n/
+               ~r/\A[^\n]*\n\n(#[^\n]*\n)*sudo \/usr\/local\/sbin\/hoodride-db-copy prune 2\n\n(#[^\n]*\n)*switched=0\n/
+
+      # (its exit kept — 4, "changed meanwhile", is no failed release: the
+      # folder kept — and nothing else between the prune and the switch but
+      # the "is the app running from it" helper; each way run for real:
+      # test/deploy/setup_cases.sh, switch_*)
+      assert after_build =~
+               ~r/\n}\n"\$HERE\/switch\.sh" "\$NEW" \|\| switched=\$\?\nif \[ "\$switched" != 0 \]; then\n/
 
       [_, after_switch] = String.split(after_build, ~s(switch.sh" "$NEW"), parts: 2)
       assert after_switch =~ "cloudflare_check.sh"
@@ -1702,7 +2130,9 @@ defmodule Hoodride.DeployRollbackTest do
       # (round P3: its calls counted — a message may name systemctl too)
       # (round P5: and the deploy lock's message asks too)
       # (round P6: and the path unit's own state — watching)
-      assert [_, _, _, _, _] = Regex.scan(~r/systemctl (show|is-enabled)\b/, d)
+      # (test-gap review: and which process the app is — never to touch it)
+      assert [_, _, _, _, _, _] = Regex.scan(~r/systemctl (show|is-enabled)\b/, d)
+      assert [_] = Regex.scan(~r/systemctl show -p MainPID --value hoodride\b/, d)
       assert [_, _] = Regex.scan(~r/systemctl is-enabled --quiet/, d)
       # (round P2: its state READ — a oneshot is never "active"; run by
       # test/deploy/update_cases.sh, deploy_refuses_*; round P5: and in the

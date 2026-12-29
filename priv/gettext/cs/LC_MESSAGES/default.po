@@ -387,7 +387,7 @@ msgstr "V tomto telefonu už nejde nic dalšího uložit"
 msgid "Can't save on this phone"
 msgstr "V tomto telefonu nejde ukládat"
 
-#: priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, priv/static/index.html
 msgid "Cancel"
 msgstr "Zrušit"
 
@@ -470,6 +470,10 @@ msgstr "Kontrola, že odpovídá"
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Checking its signature"
 msgstr "Kontrola podpisu"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Checking the app answers"
+msgstr "Kontrola, že aplikace odpovídá"
 
 #: priv/static/app.js
 msgid "Checking…"
@@ -957,6 +961,10 @@ msgstr "Uložené v tomto telefonu, dokud se neodhlásíš"
 msgid "Language"
 msgstr "Jazyk"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Last checked {time}"
+msgstr "Naposledy zkontrolováno {time}"
+
 #: priv/static/app.js
 msgid "Laundromat on 3rd"
 msgstr "Prádelna ve 3. ulici"
@@ -1406,8 +1414,8 @@ msgid "Remove"
 msgstr "Odebrat"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Remove as admin"
-msgstr "Odebrat ze správců"
+msgid "Remove as admin: {name}"
+msgstr "Odebrat ze správců: {name}"
 
 #: priv/static/index.html
 msgid "Remove my number"
@@ -1881,6 +1889,10 @@ msgstr "Řidič to uvidí před přijetím. Adresy napiš do Vyzvednutí a Cíle
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "The last admin can't be removed."
 msgstr "Posledního správce nelze odebrat."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The server answered with an error — still asking."
+msgstr "Server odpověděl chybou — stále se ptáme."
 
 #: lib/hoodride/legal.ex
 msgid "The servers are in: {country}."
@@ -2653,6 +2665,10 @@ msgstr "{steps} › Použít přesnou polohu"
 #: priv/static/sendfilter.js
 msgid "{steps}. {brand} reloads when you come back."
 msgstr "{steps}. Po návratu se {brand} znovu načte."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "{version} is out now — tap Update again."
+msgstr "Právě vyšla verze {version} — klepněte znovu na Aktualizovat."
 
 #: priv/static/app.js
 msgid "⏳ Slow down a sec"

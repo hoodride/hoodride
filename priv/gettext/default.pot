@@ -384,7 +384,7 @@ msgstr ""
 msgid "Can't save on this phone"
 msgstr ""
 
-#: priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, priv/static/index.html
 msgid "Cancel"
 msgstr ""
 
@@ -466,6 +466,10 @@ msgstr ""
 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Checking its signature"
+msgstr ""
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Checking the app answers"
 msgstr ""
 
 #: priv/static/app.js
@@ -953,6 +957,10 @@ msgstr ""
 msgid "Language"
 msgstr ""
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Last checked {time}"
+msgstr ""
+
 #: priv/static/app.js
 msgid "Laundromat on 3rd"
 msgstr ""
@@ -1402,7 +1410,7 @@ msgid "Remove"
 msgstr ""
 
 #: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Remove as admin"
+msgid "Remove as admin: {name}"
 msgstr ""
 
 #: priv/static/index.html
@@ -1875,6 +1883,10 @@ msgstr ""
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "The last admin can't be removed."
+msgstr ""
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The server answered with an error — still asking."
 msgstr ""
 
 #: lib/hoodride/legal.ex
@@ -2640,6 +2652,10 @@ msgstr ""
 
 #: priv/static/sendfilter.js
 msgid "{steps}. {brand} reloads when you come back."
+msgstr ""
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "{version} is out now — tap Update again."
 msgstr ""
 
 #: priv/static/app.js

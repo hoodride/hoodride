@@ -11,7 +11,7 @@ var hoodAdmin = (function () {
   return {
     // the address's one-time words: what came of the last action, said once
     // (the server's redirects: done, error, saved, removed, which, confirm…)
-    once: ["done", "error", "saved", "removed", "which", "confirmed", "confirm", "who", "checked", "started"],
+    once: ["done", "error", "saved", "removed", "which", "confirmed", "confirm", "who", "checked", "started", "newer"],
     part: function (f) {
       parts.push(f);
     },
@@ -664,6 +664,7 @@ hoodAdmin.part(function () {
   var before = box.getAttribute("data-before") || "";
   var shown = box.getAttribute("data-shown") || "";
   var restarting = document.getElementById("update-restarting");
+  var erred = document.getElementById("update-error");
   var nostart = document.getElementById("update-nostart");
   var unreadable = document.getElementById("update-unreadable");
   var waiting = document.getElementById("update-waiting");
@@ -692,8 +693,15 @@ hoodAdmin.part(function () {
       clearTimeout(giveUp);
     });
   }
+  // "No answer" or (the 80-item check, C9 — RFC 9110) the server's own
+  // error, a 500 — at most one said; an answer takes both down
   function restart(on) {
     if (restarting) restarting.hidden = !on;
+    if (erred) erred.hidden = true;
+  }
+  function failed() {
+    if (restarting) restarting.hidden = true;
+    if (erred) erred.hidden = false;
   }
   // signed out: said, nothing more asked
   function out() {
@@ -714,6 +722,7 @@ hoodAdmin.part(function () {
         if (r.redirected) return { out: true };
         var busy = busyFor(r);
         if (busy) return { busy: busy };
+        if (r.status === 500) return { error: true };
         var type = r.headers.get("content-type") || "";
         if (!r.ok || type.indexOf("text/html") !== 0) return null;
         return r.text();
@@ -722,6 +731,10 @@ hoodAdmin.part(function () {
         if (live.aborted) return;
         if (html && html.out) return out();
         if (html && html.busy) return next(Math.max(html.busy * 1000, every));
+        if (html && html.error) {
+          failed();
+          return next();
+        }
         var fresh = typeof html === "string" && new DOMParser().parseFromString(html, "text/html").getElementById("update");
         if (!fresh) {
           restart(true);
@@ -745,6 +758,7 @@ hoodAdmin.part(function () {
         // (a "busy": waited out as told — never "No answer — still asking")
         var busy = busyFor(r);
         if (busy) return { busy: busy };
+        if (r.status === 500) return { error: true };
         var type = r.headers.get("content-type") || "";
         return r.ok && type.indexOf("application/json") === 0 ? r.json() : null;
       })
@@ -759,6 +773,10 @@ hoodAdmin.part(function () {
         if (answer && answer.busy) {
           restart(false);
           return next(Math.max(answer.busy * 1000, every));
+        }
+        if (answer && answer.error) {
+          failed();
+          return next();
         }
         if (!answer || typeof answer !== "object" || !("status" in answer)) {
           restart(true);
@@ -2082,6 +2100,26 @@ hoodAdmin.part(function () {
   document.addEventListener(
     "click",
     function (e) {
+      // (owner, 2026-12-29 — Material's confirmation: Cancel beside the
+      // named action) a confirm fold's Cancel shuts it: as its opener does,
+      // under the same guard — a click within the settle time of the fold's
+      // last open or shut dropped; the page moved under the pointer after.
+      // Focus back on the opener (the Cancel hidden with the fold)
+      var no = e.target && e.target.closest ? e.target.closest("[data-fold-cancel]") : null;
+      var shut = no && no.closest("details.admin-confirm");
+      if (shut) {
+        var at = performance.now();
+        if (at - (foldToggledAt.get(shut) || -1e9) < (Number(said("data-settle-ms")) || 500)) {
+          e.preventDefault();
+          return;
+        }
+        foldToggledAt.set(shut, at);
+        landedAt = at;
+        shut.open = false;
+        var opener = shut.querySelector("summary");
+        if (opener) opener.focus({ preventScroll: true });
+        return;
+      }
       var sum = e.target && e.target.closest ? e.target.closest("summary") : null;
       var d = sum && sum.parentNode;
       if (!d || d.tagName !== "DETAILS") return;
@@ -2118,6 +2156,11 @@ hoodAdmin.part(function () {
     },
     true
   );
+  // (GOV.UK's progressive enhancement: the page marked once by the script
+  // that makes them work, the CSS showing the script-only buttons under it)
+  // the folds' Cancel shown from here on — on rows loaded later too; never
+  // a dead button without this handler
+  if (Element.prototype.closest) document.documentElement.classList.add("admin-js");
   // (rounds B8–B12 — the backstop; round B12, owner: Chromium's
   // InputEventActivationProtector and web.dev's IntersectionObserver v2
   // click check judge THE CONTROL — a press counts only on one that has

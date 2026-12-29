@@ -387,7 +387,7 @@ msgstr "บันทึกเพิ่มในโทรศัพท์เคร
 msgid "Can't save on this phone"
 msgstr "บันทึกในโทรศัพท์เครื่องนี้ไม่ได้"
 
-#: priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, priv/static/index.html
 msgid "Cancel"
 msgstr "ยกเลิก"
 
@@ -470,6 +470,10 @@ msgstr "กำลังตรวจว่าตอบสนอง"
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Checking its signature"
 msgstr "กำลังตรวจลายเซ็น"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Checking the app answers"
+msgstr "กำลังตรวจว่าแอปตอบสนอง"
 
 #: priv/static/app.js
 msgid "Checking…"
@@ -955,6 +959,10 @@ msgstr "เก็บไว้ในโทรศัพท์เครื่อง
 msgid "Language"
 msgstr "ภาษา"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Last checked {time}"
+msgstr "ตรวจครั้งล่าสุด {time}"
+
 #: priv/static/app.js
 msgid "Laundromat on 3rd"
 msgstr "ร้านซักผ้าถนนสาม"
@@ -1404,8 +1412,8 @@ msgid "Remove"
 msgstr "ลบ"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Remove as admin"
-msgstr "ถอดออกจากผู้ดูแลระบบ"
+msgid "Remove as admin: {name}"
+msgstr "ถอดออกจากผู้ดูแลระบบ: {name}"
 
 #: priv/static/index.html
 msgid "Remove my number"
@@ -1877,6 +1885,10 @@ msgstr "คนขับเห็นข้อความนี้ก่อนร
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "The last admin can't be removed."
 msgstr "ถอดผู้ดูแลระบบคนสุดท้ายไม่ได้"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The server answered with an error — still asking."
+msgstr "เซิร์ฟเวอร์ตอบกลับพร้อมข้อผิดพลาด — ยังคงถามอยู่"
 
 #: lib/hoodride/legal.ex
 msgid "The servers are in: {country}."
@@ -2635,6 +2647,10 @@ msgstr "{steps} › ใช้ตำแหน่งที่แน่นอน"
 #: priv/static/sendfilter.js
 msgid "{steps}. {brand} reloads when you come back."
 msgstr "{steps} {brand} จะโหลดซ้ำเมื่อคุณกลับมา"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "{version} is out now — tap Update again."
+msgstr "{version} ออกแล้ว — แตะ “อัปเดต” อีกครั้ง"
 
 #: priv/static/app.js
 msgid "⏳ Slow down a sec"

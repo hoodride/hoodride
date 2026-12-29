@@ -387,7 +387,7 @@ msgstr "لا يمكن حفظ المزيد على هذا الهاتف"
 msgid "Can't save on this phone"
 msgstr "لا يمكن الحفظ على هذا الهاتف"
 
-#: priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, priv/static/index.html
 msgid "Cancel"
 msgstr "إلغاء"
 
@@ -470,6 +470,10 @@ msgstr "التحقق من أنه يستجيب"
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Checking its signature"
 msgstr "التحقق من التوقيع"
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Checking the app answers"
+msgstr "التحقق من أن التطبيق يستجيب"
 
 #: priv/static/app.js
 msgid "Checking…"
@@ -960,6 +964,10 @@ msgstr "تُحفظ على هذا الهاتف حتى تسجّل الخروج"
 msgid "Language"
 msgstr "اللغة"
 
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "Last checked {time}"
+msgstr "آخر تحقق {time}"
+
 #: priv/static/app.js
 msgid "Laundromat on 3rd"
 msgstr "المغسلة في الشارع الثالث"
@@ -1409,8 +1417,8 @@ msgid "Remove"
 msgstr "إزالة"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Remove as admin"
-msgstr "أزِل من المشرفين"
+msgid "Remove as admin: {name}"
+msgstr "أزِل من المشرفين: {name}"
 
 #: priv/static/index.html
 msgid "Remove my number"
@@ -1887,6 +1895,10 @@ msgstr "يرى السائق هذا قبل القبول. ضع العناوين ف
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "The last admin can't be removed."
 msgstr "لا يمكن إزالة آخر مشرف."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "The server answered with an error — still asking."
+msgstr "ردّ الخادم بخطأ — ما زال يسأل."
 
 #: lib/hoodride/legal.ex
 msgid "The servers are in: {country}."
@@ -2680,6 +2692,10 @@ msgstr "{steps} › استخدام الموقع الجغرافي الدقيق"
 #: priv/static/sendfilter.js
 msgid "{steps}. {brand} reloads when you come back."
 msgstr "{steps}. ستتم إعادة تحميل {brand} عند عودتك."
+
+#: lib/hoodride_web/controllers/admin_update_controller.ex
+msgid "{version} is out now — tap Update again."
+msgstr "صدر الآن {version} — اضغط «تحديث» مرة أخرى."
 
 #: priv/static/app.js
 msgid "⏳ Slow down a sec"

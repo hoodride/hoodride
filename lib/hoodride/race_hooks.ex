@@ -32,7 +32,8 @@ defmodule Hoodride.RaceHooks do
             :keep_checked,
             :kept_code,
             :unblock_found,
-            :drop_kept_of
+            :drop_kept_of,
+            :removing_admin
           ],
           do: :persistent_term.erase({__MODULE__, name})
 
