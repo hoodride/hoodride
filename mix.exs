@@ -4,7 +4,7 @@ defmodule Hoodride.MixProject do
   def project do
     [
       app: :hoodride,
-      version: "2026.12.6",
+      version: "2026.12.7",
       elixir: "~> 1.17",
       elixirc_paths: elixirc_paths(Mix.env()),
       start_permanent: Mix.env() == :prod,
