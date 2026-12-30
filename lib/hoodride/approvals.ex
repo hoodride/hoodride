@@ -532,7 +532,8 @@ defmodule Hoodride.Approvals do
     q =
       case last do
         {at, id} when is_integer(at) and is_integer(id) ->
-          where(q, [u], u.applied_at > ^at or (u.applied_at == ^at and u.id > ^id))
+          # (as a pair: Moderation.people_page/4)
+          where(q, [u], fragment("(?, ?) > (?, ?)", u.applied_at, u.id, ^at, ^id))
 
         _ ->
           q
@@ -544,15 +545,7 @@ defmodule Hoodride.Approvals do
   end
 
   defp waiting_query do
-    from(u in User,
-      where:
-        not is_nil(u.applied_at) and is_nil(u.approved_at) and is_nil(u.rejected_at) and
-          is_nil(u.banned_at) and
-          fragment(
-            "NOT EXISTS (SELECT 1 FROM admins a WHERE a.identity = ? || ':' || ?)",
-            u.provider,
-            u.provider_id
-          ),
+    from(u in waiting_users(),
       order_by: [asc: u.applied_at, asc: u.id],
       select: %{
         id: u.id,
@@ -566,23 +559,25 @@ defmodule Hoodride.Approvals do
     )
   end
 
+  # who waits: read from the index of only them (users_waiting). SQLite uses
+  # it for "applied_at IS NOT NULL" written so — not for Ecto's own
+  # not is_nil, "NOT (applied_at IS NULL)" (AdminScansTest)
+  defp waiting_users do
+    from(u in User,
+      where:
+        fragment("? IS NOT NULL", u.applied_at) and is_nil(u.approved_at) and
+          is_nil(u.rejected_at) and is_nil(u.banned_at) and
+          fragment(
+            "NOT EXISTS (SELECT 1 FROM admins a WHERE a.identity = ? || ':' || ?)",
+            u.provider,
+            u.provider_id
+          )
+    )
+  end
+
   @doc "The waiting accounts' ids, in order (HoodrideWeb.AdminLists' marker)."
   def waiting_ids, do: Enum.map(waiting(), & &1.id)
 
   @doc "How many wait (the admin menu's badge)."
-  def waiting_count do
-    Repo.one(
-      from(u in User,
-        where:
-          not is_nil(u.applied_at) and is_nil(u.approved_at) and is_nil(u.rejected_at) and
-            is_nil(u.banned_at) and
-            fragment(
-              "NOT EXISTS (SELECT 1 FROM admins a WHERE a.identity = ? || ':' || ?)",
-              u.provider,
-              u.provider_id
-            ),
-        select: count()
-      )
-    )
-  end
+  def waiting_count, do: Repo.one(from(u in waiting_users(), select: count()))
 end

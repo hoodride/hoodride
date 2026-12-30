@@ -185,6 +185,27 @@ defmodule HoodrideWeb.BrowserJourneysTest do
     :ok
   end
 
+  defp setup_dir, do: Path.join(System.tmp_dir!(), "hoodride_journey_setup")
+
+  defp google_keys,
+    do:
+      {Application.get_env(:hoodride, :google_client_id),
+       Application.get_env(:hoodride, :google_client_secret)}
+
+  defp put_google_keys({id, secret}) do
+    Application.put_env(:hoodride, :google_client_id, id)
+    Application.put_env(:hoodride, :google_client_secret, secret)
+  end
+
+  defp setup_teardown do
+    with {_, _} = before <- Application.get_env(:hoodride, :setup_keys_before),
+         do: put_google_keys(before)
+
+    Application.delete_env(:hoodride, :setup_keys_before)
+    Application.delete_env(:hoodride, :setup)
+    File.rm_rf!(setup_dir())
+  end
+
   defp elem_or({result, _}), do: inspect(result)
   defp elem_or(result), do: inspect(result)
 
@@ -804,6 +825,40 @@ defmodule HoodrideWeb.BrowserJourneysTest do
     "ok"
   end
 
+  # a new server being set up (adminsetup): the installer's mark, no Google
+  # keys yet; the root helper's part (deploy/setup_keys.sh) done by hand
+  defp server("setup_open") do
+    dir = setup_dir()
+    File.mkdir_p!(dir)
+    File.write!(dir <> "/open", "")
+
+    Application.put_env(:hoodride, :setup_keys_before, google_keys())
+
+    Application.put_env(:hoodride, :setup,
+      open: dir <> "/open",
+      request: dir <> "/request",
+      answer: dir <> "/keys"
+    )
+
+    put_google_keys({nil, nil})
+    "ok"
+  end
+
+  defp server("setup_request") do
+    case File.read(setup_dir() <> "/request") do
+      {:ok, text} -> text |> String.split("\n") |> hd()
+      _ -> "none"
+    end
+  end
+
+  defp server("setup_saved") do
+    ["keys", id, secret, ""] = String.split(File.read!(setup_dir() <> "/request"), "\n")
+    File.rm!(setup_dir() <> "/request")
+    put_google_keys({id, secret})
+    File.write!(setup_dir() <> "/keys", "saved\n")
+    "ok"
+  end
+
   # the admin panel (test_browser/admin.mjs): a one-time admin link's code,
   # as the server's helper makes it (Hoodride.Release.admin_link/0)…
   defp server("admin_link") do
@@ -1226,16 +1281,10 @@ defmodule HoodrideWeb.BrowserJourneysTest do
     "ok"
   end
 
-  defp update_teardown do
-    Application.delete_env(:hoodride, :updates)
-    Application.delete_env(:hoodride, :update_req)
-    Hoodride.Updates.forget_check()
-    File.rm_rf!(Path.join(System.tmp_dir!(), "hoodride_journey_update"))
-  end
-
   # …and a clean start: no admins, no links, the settings as installed
   defp server("admin_reset") do
     update_teardown()
+    setup_teardown()
     Hoodride.Repo.query!("DELETE FROM admins")
     Hoodride.Repo.query!("DELETE FROM admin_claims")
     Hoodride.Repo.query!("DELETE FROM admin_actions")
@@ -1443,6 +1492,13 @@ defmodule HoodrideWeb.BrowserJourneysTest do
   end
 
   defp server(other), do: "unknown request: #{other}"
+
+  defp update_teardown do
+    Application.delete_env(:hoodride, :updates)
+    Application.delete_env(:hoodride, :update_req)
+    Hoodride.Updates.forget_check()
+    File.rm_rf!(Path.join(System.tmp_dir!(), "hoodride_journey_update"))
+  end
 
   defp memory_fine do
     Hoodride.Admission.reset()

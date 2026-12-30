@@ -22,13 +22,15 @@ defmodule HoodrideWeb.AdminAuth do
   last used: written at each admin page (never by a page's own background
   asks).
 
-  How long it lasts — OWASP's Session Management Cheat Sheet ("All
-  sessions should implement an idle … timeout" and "an absolute timeout";
-  idle 15-30 minutes for low-risk apps, absolute 4-8 hours for a working
-  day): 15 minutes without an admin page, 8 hours at most; then Google
-  again (Hoodride.Limits). The admin changes settings and reads the
-  server's state — no money, no one's account details — so the low-risk
-  range.
+  How long it lasts: an hour without an admin page, 8 hours at most; then
+  Google again (Hoodride.Limits). The hour (owner, 2026-12-30: from 15
+  minutes) is NIST SP 800-63B-4's (AAL2: at most an hour unused) and Google's
+  own Admin console's session; Google signs a browser it knows back in
+  without asking anything, so a shorter time only got in the way — what it
+  bounds is a stolen copy of the cookie. The 8 hours: OWASP's Session
+  Management Cheat Sheet ("All sessions should implement an idle … timeout"
+  and "an absolute timeout", 4-8 hours for a working day; its idle examples
+  for low-risk apps, 15-30 minutes, are "examples, not limits").
 
   Every admin request checks it all again — the account still signed in,
   still the admin, the session still open and fresh — and LiveDashboard's
@@ -136,6 +138,9 @@ defmodule HoodrideWeb.AdminAuth do
       if is_binary(code) and identity, do: Admin.claim(code, identity), else: :none
 
     admin? = !!identity and Admin.admin?(identity)
+    # (a new server's admin is in: its setup is over — Hoodride.Setup; never
+    # for a link that didn't work: that locked the setup page for good)
+    if admin?, do: Hoodride.Setup.finish()
     conn = delete_session(conn, :admin_claim)
 
     cond do

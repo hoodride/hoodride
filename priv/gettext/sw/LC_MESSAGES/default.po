@@ -479,6 +479,10 @@ msgstr "Inakagua kama programu inajibu"
 msgid "Checking…"
 msgstr "Inakagua…"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Choose {external}, then press {next}."
+msgstr "Chagua {external}, kisha gusa {next}."
+
 #: priv/static/index.html
 msgid "Choose…"
 msgstr "Chagua…"
@@ -543,7 +547,7 @@ msgstr "Endelea na Facebook"
 msgid "Continue with Google"
 msgstr "Endelea na Google"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/setup_controller.ex, priv/static/app.js
 msgid "Copied ✓"
 msgstr "Imenakiliwa ✓"
 
@@ -554,6 +558,10 @@ msgstr "Nakili"
 #: priv/static/app.js
 msgid "Copy message"
 msgstr "Nakili ujumbe"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Copy the address"
+msgstr "Nakili anwani"
 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Copying the database"
@@ -643,7 +651,7 @@ msgstr "Imeshindwa kusasisha sasa hivi — jaribu tena baadaye"
 msgid "Couldn't save it on this phone"
 msgstr "Imeshindwa kuihifadhi kwenye simu hii"
 
-#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex, lib/hoodride_web/controllers/setup_controller.ex, priv/static/app.js
 msgid "Couldn't save right now — try again in a moment."
 msgstr "Imeshindwa kuhifadhi sasa hivi — jaribu tena baada ya muda mfupi."
 
@@ -862,6 +870,10 @@ msgstr "Lipe jina"
 msgid "Give this driver a minute before asking again"
 msgstr "Mpe dereva huyu dakika moja kabla ya kuomba tena"
 
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/setup_controller.ex
+msgid "Go back to your terminal and run the install line again."
+msgstr "Rudi kwenye terminal yako na uendeshe tena amri ya usakinishaji."
+
 #: priv/static/notfound.html
 msgid "Go to {brand}"
 msgstr "Nenda kwenye {brand}"
@@ -883,6 +895,18 @@ msgstr "Google imerudi na akaunti tofauti — chagua akaunti uliyoingia nayo."
 #: priv/static/index.html
 msgid "Google can take a little while"
 msgstr "Google inaweza kuchukua muda kidogo"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Google can take from 5 minutes to a few hours to accept new keys. If it shows an error, wait a little and try again."
+msgstr "Google inaweza kuchukua dakika 5 hadi saa chache kukubali funguo mpya. Ikionyesha hitilafu, subiri kidogo kisha ujaribu tena."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Google shows two keys. Copy each one into its box below BEFORE you close Google's window: it never shows the secret again."
+msgstr "Google inaonyesha funguo mbili. Nakili kila mmoja kwenye kisanduku chake hapa chini KABLA ya kufunga dirisha la Google: haitaonyesha tena Client secret."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Google sign-in"
+msgstr "Kuingia kwa Google"
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -936,6 +960,10 @@ msgstr "Kwenye onyesho: kwenye ukurasa huu tu"
 msgid "Installing {version}"
 msgstr "Inasakinisha {version}"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "It's taking longer than it should."
+msgstr "Inachukua muda mrefu kuliko inavyopaswa."
+
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Joined {date}"
 msgstr "Alijiunga {date}"
@@ -952,11 +980,15 @@ msgstr "Acha marufuku ibaki"
 msgid "Keep the ban on {name}"
 msgstr "Acha marufuku ibaki: {name}"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Keep this page open. Google opens in another tab: do a step there, then come back for the next."
+msgstr "Acha ukurasa huu wazi. Google inafunguka kwenye kichupo kingine: fanya hatua moja huko, kisha urudi hapa kwa hatua inayofuata."
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Kept on this phone until you sign out"
 msgstr "Huhifadhiwa kwenye simu hii hadi utakapoondoka"
 
-#: lib/hoodride_web/controllers/page_controller.ex, priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/page_controller.ex, priv/static/index.html
 msgid "Language"
 msgstr "Lugha"
 
@@ -1007,6 +1039,10 @@ msgstr "Nembo (picha ya mraba ni bora)"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Look"
 msgstr "Mwonekano"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Lost the secret? On Google's page, open {clients}, choose yours, and press {add_secret} for a new one."
+msgstr "Umepoteza Client secret? Kwenye ukurasa wa Google, fungua {clients}, chagua yako, kisha gusa {add_secret} ili upate mpya."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Made admin"
@@ -1264,6 +1300,18 @@ msgstr "Fungua maelekezo kwenye"
 msgid "Open the dashboard"
 msgstr "Fungua dashibodi"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Open {link} and press {start}."
+msgstr "Fungua {link} kisha gusa {start}."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Open {link} and turn it on, if it's off. Google asks for it first."
+msgstr "Fungua {link} na uiwashe ikiwa imezimwa. Google inahitaji hili kwanza."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Open {link}. Type any name for the project, then press {create}."
+msgstr "Fungua {link}. Andika jina lolote la mradi, kisha gusa {create}."
+
 #: priv/static/index.html
 msgid "Optional. When a ride starts, it's sent to the person you ride with, so they can call you if something's left behind. They keep it in their trips."
 msgstr "Si lazima. Safari inapoanza, hutumwa kwa mtu unayesafiri naye, ili akupigie simu ikiwa kitu kimesahaulika. Huihifadhi kwenye safari zake."
@@ -1295,6 +1343,10 @@ msgstr "Ukurasa haupatikani"
 msgid "Page not found — {brand}"
 msgstr "Ukurasa haupatikani — {brand}"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Paste this address, then press {create}. Leave the rest as it is."
+msgstr "Bandika anwani hii, kisha gusa {create}. Acha mengine yalivyo."
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Payment I accept"
 msgstr "Malipo ninayokubali"
@@ -1306,6 +1358,10 @@ msgstr "Tatizo la malipo"
 #: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "People"
 msgstr "Watu"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "People sign in with Google. Your site needs its own two keys from Google: free, about 10 minutes, done once."
+msgstr "Watu huingia kwa Google. Tovuti yako inahitaji funguo zake mbili kutoka Google: ni bila malipo, dakika 10 hivi, mara moja tu."
 
 #: priv/static/app.js
 msgid "Pick a reason"
@@ -1330,6 +1386,10 @@ msgstr "Mahali pa kuchukuliwa: parefu mno — si zaidi ya {n}"
 #: priv/static/index.html
 msgid "Please read and agree to our {terms} and {privacy}."
 msgstr "Tafadhali soma na ukubali {terms} na {privacy}."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Press {client}. Can't find it? Open {link}."
+msgstr "Gusa {client}. Huioni? Fungua {link}."
 
 #: priv/static/index.html
 msgid "Privacy Policy"
@@ -1606,7 +1666,7 @@ msgstr "Inaendesha: {version}"
 msgid "Safari Websites (or your browser's name, if you don't use Safari)"
 msgstr "Safari Websites (au jina la kivinjari chako, kama hutumii Safari)"
 
-#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js, priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/setup_controller.ex, priv/static/app.js, priv/static/index.html
 msgid "Save"
 msgstr "Hifadhi"
 
@@ -1626,6 +1686,10 @@ msgstr "Maeneo yaliyohifadhiwa"
 msgid "Saved."
 msgstr "Imehifadhiwa."
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Saving the keys and restarting the app…"
+msgstr "Inahifadhi funguo na kuwasha programu upya…"
+
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Scam or spam"
 msgstr "Utapeli au barua taka"
@@ -1633,6 +1697,10 @@ msgstr "Utapeli au barua taka"
 #: priv/static/index.html
 msgid "Scan this with your phone's camera to open it."
 msgstr "Changanua hii kwa kamera ya simu yako ili uifungue."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Scroll down to {redirect} and press {add} there. There are two of these buttons: not the first one."
+msgstr "Sogeza chini hadi {redirect} na uguse {add} hapo. Kuna vitufe viwili kama hivi: si kile cha kwanza."
 
 #: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Search"
@@ -1645,6 +1713,10 @@ msgstr "Tafuta kwa jina"
 #: priv/static/index.html
 msgid "Search languages"
 msgstr "Tafuta lugha"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "See screenshots of these steps"
+msgstr "Tazama picha za skrini za hatua hizi"
 
 #: priv/static/index.html
 msgid "Send"
@@ -1714,11 +1786,11 @@ msgstr "Onyesha au ficha wachangiaji wa ramani"
 msgid "Shown wherever the app shows its car or raised hand — on buttons and the map."
 msgstr "Huonyeshwa popote programu inapoonyesha gari lake au mkono ulioinuliwa — kwenye vitufe na kwenye ramani."
 
-#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex, lib/hoodride_web/controllers/setup_controller.ex
 msgid "Sign in with Google"
 msgstr "Ingia kwa Google"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/setup_controller.ex
 msgid "Sign in with Google to become this install's admin."
 msgstr "Ingia kwa Google ili uwe msimamizi wa usakinishaji huu."
 
@@ -1779,6 +1851,10 @@ msgstr "Inaanzisha sasisho…"
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Starting {version}"
 msgstr "Inaanzisha {version}"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Still an error? Enter the keys again"
+msgstr "Bado kuna hitilafu? Weka funguo tena"
 
 #: priv/static/app.js
 msgid "Still finding where you are — try again in a moment, or tap 📍 and pick it on the map"
@@ -1844,6 +1920,14 @@ msgstr "Hiyo haionekani kama namba ya simu"
 msgid "That driver isn't around anymore"
 msgstr "Dereva huyo hayupo karibu tena"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "That isn't a Client ID. It ends with .apps.googleusercontent.com."
+msgstr "Hiyo si Client ID. Client ID huishia na .apps.googleusercontent.com."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "That isn't a Client secret. Copy it again."
+msgstr "Hiyo si Client secret. Inakili tena."
+
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "That line is too long."
 msgstr "Maandishi hayo ni marefu mno."
@@ -1883,6 +1967,10 @@ msgstr "Dereva huona kiasi kabla ya kukubali. Acha wazi ili kuomba safari ya bur
 #: priv/static/index.html
 msgid "The driver sees this before accepting. Put addresses in Pickup and Destination."
 msgstr "Dereva huona hili kabla ya kukubali. Weka anwani kwenye Mahali pa kuchukuliwa na Unakoenda."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "The keys are saved."
+msgstr "Funguo zimehifadhiwa."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "The last admin can't be removed."
@@ -1952,6 +2040,14 @@ msgstr "Ukurasa huu haupo."
 msgid "This version wasn't installed by an update: it was built on the server, or installed before updates existed. Update it once with deploy/deploy.sh on the server."
 msgstr "Toleo hili halikusakinishwa na sasisho: lilijengwa kwenye seva, au lilisakinishwa kabla masasisho hayajakuwepo. Lisasishe mara moja kwa deploy/deploy.sh kwenye seva."
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Those keys weren't accepted. Copy them again."
+msgstr "Funguo hizo hazikukubaliwa. Zinakili tena."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Tick the box to agree to Google's policy. Press {continue}, then {create}."
+msgstr "Weka tiki kwenye kisanduku ili kukubali sera ya Google. Gusa {continue}, kisha {create}."
+
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Time zone for counts"
 msgstr "Saa za eneo kwa hesabu"
@@ -2004,6 +2100,14 @@ msgstr "Andika moja, kisha gusa + Ongeza"
 msgid "Type where you're going"
 msgstr "Andika unakoenda"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Type your app's name, choose your email address from the list, then press {next}."
+msgstr "Andika jina la programu yako, chagua anwani yako ya barua pepe kwenye orodha, kisha gusa {next}."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Type your email address and press Enter, then press {next}."
+msgstr "Andika anwani yako ya barua pepe na ubonyeze Enter, kisha gusa {next}."
+
 #: priv/static/index.html
 msgid "Type {word} to confirm"
 msgstr "Andika {word} ili uthibitishe"
@@ -2019,6 +2123,10 @@ msgstr "Ondoa kizuizi"
 #: priv/static/app.js
 msgid "Unblock {name}?"
 msgstr "Ungependa kumwondolea {name} kizuizi?"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Under {type}, choose {web}."
+msgstr "Chini ya {type}, chagua {web}."
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Undo"
@@ -2067,6 +2175,10 @@ msgstr "Masasisho hayajawekwa kwenye seva hii — endesha sudo bash deploy/setup
 #: priv/static/app.js
 msgid "Use here"
 msgstr "Tumia hapa"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Wait for the message that it's made, and press {select}. Your project's name must now be at the top of the page."
+msgstr "Subiri ujumbe kwamba mradi umeundwa, kisha gusa {select}. Jina la mradi wako sasa lazima liwe juu ya ukurasa."
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Waiting"

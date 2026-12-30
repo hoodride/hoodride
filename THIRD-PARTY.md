@@ -46,5 +46,10 @@ The map's tiles and data come live from
 [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, and the
 map shows their credit.
 
+Google and Google Cloud are trademarks of Google LLC. Cloudflare is a
+trademark of Cloudflare, Inc. The setup guides use the names, and the names
+of their buttons, and screenshots of their pages (`docs/images/`), only to
+say what to press. Hood Ride isn't affiliated with or endorsed by either.
+
 "Hood Ride", its name and logo, are not covered by the MIT license: please
 use your own name and logo for your copy.

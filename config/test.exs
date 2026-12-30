@@ -101,3 +101,7 @@ config :hoodride, race_hooks: true
 # (GitHub's refusals not waited out between tests — the ones about the wait
 # turn it on)
 config :hoodride, update_refused_wait_s: 0
+
+# the installer's asks to Cloudflare (Hoodride.Tunnel): a stand-in, never the
+# real one — and a failed ask not tried again
+config :hoodride, :tunnel_req, plug: {Req.Test, Hoodride.Tunnel}, retry: false

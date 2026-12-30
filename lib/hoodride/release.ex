@@ -54,6 +54,42 @@ defmodule Hoodride.Release do
   end
 
   @doc """
+  A new server's address connected through Cloudflare (Hoodride.Tunnel), for
+  the installer (deploy/install.sh): `bin/hoodride eval` in a VM of its own,
+  as the app's user. What it needs comes on its INPUT, a line each — the
+  address, the limited key, the tunnel's name and its secret: never on a
+  command line, which others on the server can read. Its answer, one line:
+  "connected ADDRESS ACCOUNT TUNNEL", or "no WHY".
+  """
+  def connect_tunnel(input \\ :stdio) do
+    {:ok, _} = Application.ensure_all_started(:req)
+
+    [typed, key, name, secret] =
+      for _ <- 1..4 do
+        case IO.read(input, :line) do
+          line when is_binary(line) -> String.trim(line)
+          _ -> ""
+        end
+      end
+
+    with {:ok, address} <- Hoodride.Tunnel.address(typed),
+         true <- key =~ ~r/\A[A-Za-z0-9_-]{20,200}\z/ || :key,
+         {:ok, %{account: account, id: id}} <-
+           Hoodride.Tunnel.connect(address, key, name, secret) do
+      "connected #{address} #{account} #{id}"
+    else
+      :error ->
+        "no That isn't a web address like rides.example.com."
+
+      :key ->
+        "no That doesn't look like a Cloudflare key: it's one long line with no spaces. Copy it again."
+
+      {:error, why} ->
+        "no " <> why
+    end
+  end
+
+  @doc """
   The admins, each with their code, for the server's emergency command
   (deploy/admin_remove.sh with no code): "Ann — admin since … — code 1a2b3c4d".
   """

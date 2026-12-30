@@ -479,6 +479,10 @@ msgstr "正在檢查應用程式是否回應"
 msgid "Checking…"
 msgstr "正在檢查…"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Choose {external}, then press {next}."
+msgstr "選擇 {external}，然後點一下 {next}。"
+
 #: priv/static/index.html
 msgid "Choose…"
 msgstr "請選擇…"
@@ -543,7 +547,7 @@ msgstr "使用 Facebook 繼續"
 msgid "Continue with Google"
 msgstr "使用 Google 繼續"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/setup_controller.ex, priv/static/app.js
 msgid "Copied ✓"
 msgstr "已複製 ✓"
 
@@ -554,6 +558,10 @@ msgstr "複製"
 #: priv/static/app.js
 msgid "Copy message"
 msgstr "複製訊息"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Copy the address"
+msgstr "複製網址"
 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Copying the database"
@@ -643,7 +651,7 @@ msgstr "目前無法更新，請稍後再試"
 msgid "Couldn't save it on this phone"
 msgstr "無法儲存在這支手機上"
 
-#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex, lib/hoodride_web/controllers/setup_controller.ex, priv/static/app.js
 msgid "Couldn't save right now — try again in a moment."
 msgstr "目前無法儲存，請稍後再試。"
 
@@ -861,6 +869,10 @@ msgstr "幫它取個名字"
 msgid "Give this driver a minute before asking again"
 msgstr "請等一分鐘再向這位司機提出請求"
 
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/setup_controller.ex
+msgid "Go back to your terminal and run the install line again."
+msgstr "請回到終端機，再執行一次安裝指令。"
+
 #: priv/static/notfound.html
 msgid "Go to {brand}"
 msgstr "前往 {brand}"
@@ -882,6 +894,18 @@ msgstr "Google 返回了另一個帳號——請選擇你已登入的帳號。"
 #: priv/static/index.html
 msgid "Google can take a little while"
 msgstr "Google 可能需要一點時間"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Google can take from 5 minutes to a few hours to accept new keys. If it shows an error, wait a little and try again."
+msgstr "Google 可能需要 5 分鐘到幾個小時才會接受新的金鑰。如果顯示錯誤，請稍等一下再試一次。"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Google shows two keys. Copy each one into its box below BEFORE you close Google's window: it never shows the secret again."
+msgstr "Google 會顯示兩個金鑰。請務必在關閉 Google 視窗之前，把它們分別複製到下方對應的欄位：Client secret 之後不會再顯示。"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Google sign-in"
+msgstr "Google 登入"
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -935,6 +959,10 @@ msgstr "示範中：僅在此頁面"
 msgid "Installing {version}"
 msgstr "正在安裝 {version}"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "It's taking longer than it should."
+msgstr "花的時間比預期還久。"
+
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Joined {date}"
 msgstr "{date} 加入"
@@ -951,11 +979,15 @@ msgstr "維持停權"
 msgid "Keep the ban on {name}"
 msgstr "維持停權：{name}"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Keep this page open. Google opens in another tab: do a step there, then come back for the next."
+msgstr "請不要關閉這個頁面。Google 會在另一個分頁開啟：在那邊完成一個步驟，再回到這裡看下一步。"
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Kept on this phone until you sign out"
 msgstr "保存在這支手機上，直到你登出"
 
-#: lib/hoodride_web/controllers/page_controller.ex, priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/page_controller.ex, priv/static/index.html
 msgid "Language"
 msgstr "語言"
 
@@ -1006,6 +1038,10 @@ msgstr "標誌（最好用正方形圖片）"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Look"
 msgstr "外觀"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Lost the secret? On Google's page, open {clients}, choose yours, and press {add_secret} for a new one."
+msgstr "Client secret 不見了？在 Google 的頁面上開啟 {clients}，選擇你的用戶端，然後點一下 {add_secret} 取得新的。"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Made admin"
@@ -1263,6 +1299,18 @@ msgstr "在以下應用程式中開啟路線"
 msgid "Open the dashboard"
 msgstr "開啟儀表板"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Open {link} and press {start}."
+msgstr "開啟 {link}，然後點一下 {start}。"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Open {link} and turn it on, if it's off. Google asks for it first."
+msgstr "開啟 {link}，如果是關閉狀態，請將它開啟。Google 要求先完成這一步。"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Open {link}. Type any name for the project, then press {create}."
+msgstr "開啟 {link}。為專案輸入任何名稱，然後點一下 {create}。"
+
 #: priv/static/index.html
 msgid "Optional. When a ride starts, it's sent to the person you ride with, so they can call you if something's left behind. They keep it in their trips."
 msgstr "選填。行程開始時，號碼會傳給和你同行的人，如果有東西遺落，對方可以打給你。對方會把它保存在自己的行程裡。"
@@ -1294,6 +1342,10 @@ msgstr "找不到網頁"
 msgid "Page not found — {brand}"
 msgstr "找不到網頁 — {brand}"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Paste this address, then press {create}. Leave the rest as it is."
+msgstr "貼上這個網址，然後點一下 {create}。其他內容保持不變。"
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Payment I accept"
 msgstr "我接受的付款方式"
@@ -1305,6 +1357,10 @@ msgstr "付款問題"
 #: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "People"
 msgstr "使用者"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "People sign in with Google. Your site needs its own two keys from Google: free, about 10 minutes, done once."
+msgstr "使用者會用 Google 登入。你的網站需要向 Google 取得兩個專屬金鑰：免費，大約 10 分鐘，只需要做一次。"
 
 #: priv/static/app.js
 msgid "Pick a reason"
@@ -1329,6 +1385,10 @@ msgstr "上車點：太長了 — 最多 {n}"
 #: priv/static/index.html
 msgid "Please read and agree to our {terms} and {privacy}."
 msgstr "請閱讀並同意我們的{terms}和{privacy}。"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Press {client}. Can't find it? Open {link}."
+msgstr "點一下 {client}。找不到嗎？請開啟 {link}。"
 
 #: priv/static/index.html
 msgid "Privacy Policy"
@@ -1604,7 +1664,7 @@ msgstr "執行中：{version}"
 msgid "Safari Websites (or your browser's name, if you don't use Safari)"
 msgstr "Safari網站（如果你不是使用 Safari，則為你使用的瀏覽器名稱）"
 
-#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js, priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/setup_controller.ex, priv/static/app.js, priv/static/index.html
 msgid "Save"
 msgstr "儲存"
 
@@ -1624,6 +1684,10 @@ msgstr "儲存的地點"
 msgid "Saved."
 msgstr "已儲存。"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Saving the keys and restarting the app…"
+msgstr "正在儲存金鑰並重新啟動應用程式…"
+
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Scam or spam"
 msgstr "詐騙或垃圾訊息"
@@ -1631,6 +1695,10 @@ msgstr "詐騙或垃圾訊息"
 #: priv/static/index.html
 msgid "Scan this with your phone's camera to open it."
 msgstr "用手機相機掃描此碼即可開啟。"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Scroll down to {redirect} and press {add} there. There are two of these buttons: not the first one."
+msgstr "向下捲動到 {redirect}，點一下那裡的 {add}。這樣的按鈕有兩個：不是第一個。"
 
 #: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Search"
@@ -1643,6 +1711,10 @@ msgstr "依名字搜尋"
 #: priv/static/index.html
 msgid "Search languages"
 msgstr "搜尋語言"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "See screenshots of these steps"
+msgstr "查看這些步驟的螢幕截圖"
 
 #: priv/static/index.html
 msgid "Send"
@@ -1712,11 +1784,11 @@ msgstr "顯示或隱藏地圖版權資訊"
 msgid "Shown wherever the app shows its car or raised hand — on buttons and the map."
 msgstr "顯示在應用程式顯示車或舉手的所有地方——按鈕上和地圖上。"
 
-#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex, lib/hoodride_web/controllers/setup_controller.ex
 msgid "Sign in with Google"
 msgstr "使用 Google 登入"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/setup_controller.ex
 msgid "Sign in with Google to become this install's admin."
 msgstr "使用 Google 登入，成為此安裝的管理員。"
 
@@ -1777,6 +1849,10 @@ msgstr "正在開始更新…"
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Starting {version}"
 msgstr "正在啟動 {version}"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Still an error? Enter the keys again"
+msgstr "還是出現錯誤？重新輸入金鑰"
 
 #: priv/static/app.js
 msgid "Still finding where you are — try again in a moment, or tap 📍 and pick it on the map"
@@ -1842,6 +1918,14 @@ msgstr "這看起來不像電話號碼"
 msgid "That driver isn't around anymore"
 msgstr "那位司機已經不在附近了"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "That isn't a Client ID. It ends with .apps.googleusercontent.com."
+msgstr "這不是 Client ID。Client ID 的結尾是 .apps.googleusercontent.com。"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "That isn't a Client secret. Copy it again."
+msgstr "這不是 Client secret。請重新複製。"
+
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "That line is too long."
 msgstr "這段文字太長了。"
@@ -1881,6 +1965,10 @@ msgstr "司機接單前能看到金額。留空即請求免費搭車。"
 #: priv/static/index.html
 msgid "The driver sees this before accepting. Put addresses in Pickup and Destination."
 msgstr "司機在接單前會看到這些。地址請寫在上車點和目的地裡。"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "The keys are saved."
+msgstr "金鑰已儲存。"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "The last admin can't be removed."
@@ -1950,6 +2038,14 @@ msgstr "這個網頁不存在。"
 msgid "This version wasn't installed by an update: it was built on the server, or installed before updates existed. Update it once with deploy/deploy.sh on the server."
 msgstr "此版本不是透過更新安裝的：它是在伺服器上建置的，或在有更新功能之前安裝的。請在伺服器上用 deploy/deploy.sh 更新一次。"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Those keys weren't accepted. Copy them again."
+msgstr "這些金鑰未被接受。請重新複製。"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Tick the box to agree to Google's policy. Press {continue}, then {create}."
+msgstr "勾選核取方塊，同意 Google 的政策。點一下 {continue}，然後點一下 {create}。"
+
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Time zone for counts"
 msgstr "統計所用時區"
@@ -2002,6 +2098,14 @@ msgstr "輸入一個，然後點一下「+ 新增」"
 msgid "Type where you're going"
 msgstr "輸入你要去的地方"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Type your app's name, choose your email address from the list, then press {next}."
+msgstr "輸入你的應用程式名稱，從清單中選擇你的電子郵件地址，然後點一下 {next}。"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Type your email address and press Enter, then press {next}."
+msgstr "輸入你的電子郵件地址並按 Enter，然後點一下 {next}。"
+
 #: priv/static/index.html
 msgid "Type {word} to confirm"
 msgstr "輸入{word}以確認"
@@ -2017,6 +2121,10 @@ msgstr "解除封鎖"
 #: priv/static/app.js
 msgid "Unblock {name}?"
 msgstr "要解除封鎖 {name} 嗎？"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Under {type}, choose {web}."
+msgstr "在 {type} 底下，選擇 {web}。"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Undo"
@@ -2065,6 +2173,10 @@ msgstr "此伺服器尚未設定更新——請在那裡執行一次 sudo bash d
 #: priv/static/app.js
 msgid "Use here"
 msgstr "在這裡使用"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Wait for the message that it's made, and press {select}. Your project's name must now be at the top of the page."
+msgstr "等到出現專案已建立的訊息，然後點一下 {select}。現在頁面頂端應該會顯示你的專案名稱。"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Waiting"

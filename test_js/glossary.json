@@ -18,7 +18,10 @@
     "appeal": "\\bappeal(s|ed)?\\b",
     "approval": "\\bapprov(e|ed|es|al|als)\\b",
     "report": "\\breport(s|ed)?\\b",
-    "server": "\\bservers?\\b"
+    "server": "\\bservers?\\b",
+    "key": "\\bkeys?\\b",
+    "project": "\\bprojects?\\b",
+    "sign_in": "\\bsign(-| )?in\\b"
   },
   "exact": {
     "place": [
@@ -121,6 +124,18 @@
         "server": {
           "stem": "አገልጋ",
           "word": "አገልጋይ"
+        },
+        "key": {
+          "stem": "ቁልፍ|ቁልፎ",
+          "word": "ቁልፍ"
+        },
+        "project": {
+          "stem": "ፕሮጀክ",
+          "word": "ፕሮጀክ"
+        },
+        "sign_in": {
+          "stem": "መግ|ይግቡ|ይገባ|የገቡ|ሲገቡ",
+          "word": "መግባት"
         }
       },
       "exempt": [
@@ -275,6 +290,18 @@
         "server": {
           "stem": "خادم|خوادم",
           "word": "الخادم"
+        },
+        "key": {
+          "stem": "مفتاح|مفاتيح",
+          "word": "مفتاح"
+        },
+        "project": {
+          "stem": "مشروع",
+          "word": "مشروع"
+        },
+        "sign_in": {
+          "stem": "تسجيل (ال)?دخول|سجّل (فيها )?الدخول|يسجّل",
+          "word": "تسجيل الدخول"
         }
       },
       "exempt": [
@@ -377,6 +404,18 @@
         "server": {
           "stem": "সার্ভার",
           "word": "সার্ভার"
+        },
+        "key": {
+          "stem": "অ্যাক্সেস কী",
+          "word": "অ্যাক্সেস কী"
+        },
+        "project": {
+          "stem": "প্রজেক্ট",
+          "word": "প্রজেক্ট"
+        },
+        "sign_in": {
+          "stem": "সাইন[ -]?ইন",
+          "word": "সাইন ইন"
         }
       },
       "exempt": [
@@ -479,6 +518,18 @@
         "server": {
           "stem": "servidor",
           "word": "servidor"
+        },
+        "key": {
+          "stem": "claus?",
+          "word": "clau"
+        },
+        "project": {
+          "stem": "projecte",
+          "word": "projecte"
+        },
+        "sign_in": {
+          "stem": "inici\\S* (de |la )?sessi",
+          "word": "iniciar la sessió"
         }
       },
       "exempt": [
@@ -577,6 +628,18 @@
         "server": {
           "stem": "server",
           "word": "server"
+        },
+        "key": {
+          "stem": "klíč",
+          "word": "klíč"
+        },
+        "project": {
+          "stem": "projekt",
+          "word": "projekt"
+        },
+        "sign_in": {
+          "stem": "přihl",
+          "word": "přihlášení"
         }
       },
       "exempt": [
@@ -683,6 +746,18 @@
         "server": {
           "stem": "server",
           "word": "server"
+        },
+        "key": {
+          "stem": "nøgle",
+          "word": "nøgle"
+        },
+        "project": {
+          "stem": "projekt",
+          "word": "projekt"
+        },
+        "sign_in": {
+          "stem": "\\blog\\w* ind|login",
+          "word": "logge ind"
         }
       },
       "exempt": [
@@ -841,6 +916,18 @@
         "server": {
           "stem": "server",
           "word": "Server"
+        },
+        "key": {
+          "stem": "schlüssel",
+          "word": "Schlüssel"
+        },
+        "project": {
+          "stem": "projekt",
+          "word": "projekt"
+        },
+        "sign_in": {
+          "stem": "anmeld|meld\\w* (dich|sich)",
+          "word": "anmelden"
         }
       },
       "exempt": [
@@ -943,6 +1030,18 @@
         "server": {
           "stem": "διακομιστ",
           "word": "διακομιστής"
+        },
+        "key": {
+          "stem": "κλειδι",
+          "word": "κλειδί"
+        },
+        "project": {
+          "stem": "έργο",
+          "word": "έργο"
+        },
+        "sign_in": {
+          "stem": "(?<!απο)(σύνδε(?!σμ)|συνδέ(?!σμ)|συνδεθ|συνδεδ)",
+          "word": "σύνδεση"
         }
       },
       "exempt": [
@@ -1053,6 +1152,18 @@
         "server": {
           "stem": "servidor",
           "word": "servidor"
+        },
+        "key": {
+          "stem": "claves?",
+          "word": "clave"
+        },
+        "project": {
+          "stem": "proyecto",
+          "word": "proyecto"
+        },
+        "sign_in": {
+          "stem": "inici\\w* (de )?sesi",
+          "word": "iniciar sesión"
         }
       },
       "exempt": [
@@ -1159,6 +1270,18 @@
         "server": {
           "stem": "سرور",
           "word": "سرور"
+        },
+        "key": {
+          "stem": "کلید",
+          "word": "کلید"
+        },
+        "project": {
+          "stem": "پروژه",
+          "word": "پروژه"
+        },
+        "sign_in": {
+          "stem": "ورود|وارد",
+          "word": "ورود"
         }
       },
       "exempt": [
@@ -1309,6 +1432,18 @@
         "server": {
           "stem": "palvel",
           "word": "palvelin"
+        },
+        "key": {
+          "stem": "avai[mn]",
+          "word": "avain"
+        },
+        "project": {
+          "stem": "projekt",
+          "word": "projekt"
+        },
+        "sign_in": {
+          "stem": "(?<!ulos)kirjau(?!\\p{L}* ulos)",
+          "word": "kirjautua"
         }
       },
       "exempt": [
@@ -1411,6 +1546,18 @@
         "server": {
           "stem": "server",
           "word": "server"
+        },
+        "key": {
+          "stem": "key",
+          "word": "key"
+        },
+        "project": {
+          "stem": "project",
+          "word": "project"
+        },
+        "sign_in": {
+          "stem": "sign[ -]?in",
+          "word": "sign in"
         }
       },
       "exempt": [
@@ -1525,6 +1672,18 @@
         "server": {
           "stem": "serveur",
           "word": "serveur"
+        },
+        "key": {
+          "stem": "clés?",
+          "word": "clé"
+        },
+        "project": {
+          "stem": "projet",
+          "word": "projet"
+        },
+        "sign_in": {
+          "stem": "(?<!dé)conne(xion|ct)",
+          "word": "se connecter"
         }
       },
       "exempt": [
@@ -1643,6 +1802,18 @@
         "server": {
           "stem": "સર્વર",
           "word": "સર્વર"
+        },
+        "key": {
+          "stem": "(?<!\\p{L}|\\p{M})કી(?!\\p{L}|\\p{M})|કીઓ",
+          "word": "કી"
+        },
+        "project": {
+          "stem": "પ્રોજેક્ટ",
+          "word": "પ્રોજેક્ટ"
+        },
+        "sign_in": {
+          "stem": "સાઇન[ -]?ઇન",
+          "word": "સાઇન ઇન"
         }
       },
       "exempt": [
@@ -1777,6 +1948,18 @@
         "server": {
           "stem": "שרת",
           "word": "שרת"
+        },
+        "key": {
+          "stem": "מפתח",
+          "word": "מפתח"
+        },
+        "project": {
+          "stem": "פרויקט",
+          "word": "פרויקט"
+        },
+        "sign_in": {
+          "stem": "התחבר|מתחבר",
+          "word": "התחברות"
         }
       },
       "exempt": [
@@ -1887,6 +2070,18 @@
         "server": {
           "stem": "सर्वर",
           "word": "सर्वर"
+        },
+        "key": {
+          "stem": "कुंजी|कुंजियाँ|कुंजियों",
+          "word": "कुंजी"
+        },
+        "project": {
+          "stem": "प्रोजेक्ट",
+          "word": "प्रोजेक्ट"
+        },
+        "sign_in": {
+          "stem": "साइन[ -]?इन",
+          "word": "साइन इन"
         }
       },
       "exempt": [
@@ -2041,6 +2236,18 @@
         "server": {
           "stem": "server",
           "word": "server"
+        },
+        "key": {
+          "stem": "yuam sij",
+          "word": "yuam sij"
+        },
+        "project": {
+          "stem": "project",
+          "word": "project"
+        },
+        "sign_in": {
+          "stem": "nkag",
+          "word": "nkag"
         }
       },
       "exempt": [
@@ -2195,6 +2402,18 @@
         "server": {
           "stem": "poslužitelj",
           "word": "poslužitelj"
+        },
+        "key": {
+          "stem": "(?<!\\p{L})ključ",
+          "word": "ključ"
+        },
+        "project": {
+          "stem": "projekt",
+          "word": "projekt"
+        },
+        "sign_in": {
+          "stem": "prijav",
+          "word": "prijava"
         }
       },
       "exempt": [
@@ -2333,6 +2552,18 @@
         "server": {
           "stem": "sèvè",
           "word": "sèvè"
+        },
+        "key": {
+          "stem": "kle",
+          "word": "kle"
+        },
+        "project": {
+          "stem": "pwojè",
+          "word": "pwojè"
+        },
+        "sign_in": {
+          "stem": "(?<!de)(koneksyon|konekte)",
+          "word": "konekte"
         }
       },
       "exempt": [
@@ -2515,6 +2746,18 @@
         "server": {
           "stem": "szerver",
           "word": "szerver"
+        },
+        "key": {
+          "stem": "kulcs",
+          "word": "kulcs"
+        },
+        "project": {
+          "stem": "projekt",
+          "word": "projekt"
+        },
+        "sign_in": {
+          "stem": "(?<!ki)jelentkez",
+          "word": "bejelentkezés"
         }
       },
       "exempt": [
@@ -2649,6 +2892,18 @@
         "server": {
           "stem": "server",
           "word": "server"
+        },
+        "key": {
+          "stem": "kunci",
+          "word": "kunci"
+        },
+        "project": {
+          "stem": "proyek",
+          "word": "proyek"
+        },
+        "sign_in": {
+          "stem": "(?<!\\p{L})masuk(?!k?an)",
+          "word": "masuk"
         }
       },
       "exempt": [
@@ -2783,6 +3038,18 @@
         "server": {
           "stem": "server",
           "word": "server"
+        },
+        "key": {
+          "stem": "chiav[ei]",
+          "word": "chiave"
+        },
+        "project": {
+          "stem": "progetto",
+          "word": "progetto"
+        },
+        "sign_in": {
+          "stem": "access|acced",
+          "word": "accedere"
         }
       },
       "exempt": [
@@ -2929,6 +3196,18 @@
         "server": {
           "stem": "サーバー",
           "word": "サーバー"
+        },
+        "key": {
+          "stem": "キー",
+          "word": "キー"
+        },
+        "project": {
+          "stem": "プロジェクト",
+          "word": "プロジェクト"
+        },
+        "sign_in": {
+          "stem": "ログイン",
+          "word": "ログイン"
         }
       },
       "exempt": [
@@ -3054,6 +3333,18 @@
         "server": {
           "stem": "ಸರ್ವರ್",
           "word": "ಸರ್ವರ್"
+        },
+        "key": {
+          "stem": "ಕೀ(?!\\p{L}|\\p{M})|ಕೀಗಳ",
+          "word": "ಕೀ"
+        },
+        "project": {
+          "stem": "ಪ್ರಾಜೆಕ್ಟ್",
+          "word": "ಪ್ರಾಜೆಕ್ಟ್"
+        },
+        "sign_in": {
+          "stem": "ಸೈನ್[ -]?ಇನ್",
+          "word": "ಸೈನ್ ಇನ್"
         }
       },
       "exempt": [
@@ -3168,6 +3459,18 @@
         "server": {
           "stem": "서버",
           "word": "서버"
+        },
+        "key": {
+          "stem": "키",
+          "word": "키"
+        },
+        "project": {
+          "stem": "프로젝트",
+          "word": "프로젝트"
+        },
+        "sign_in": {
+          "stem": "로그인",
+          "word": "로그인"
         }
       },
       "exempt": [
@@ -3293,6 +3596,18 @@
         "server": {
           "stem": "സെർവ",
           "word": "സെർവർ"
+        },
+        "key": {
+          "stem": "കീ(?!\\p{L}|\\p{M})|കീക",
+          "word": "കീ"
+        },
+        "project": {
+          "stem": "പ്രോജക്റ്റ",
+          "word": "പ്രോജക്റ്റ"
+        },
+        "sign_in": {
+          "stem": "സൈൻ[ -]?ഇ(ൻ|ന്ന)",
+          "word": "സൈൻ ഇൻ"
         }
       },
       "exempt": [
@@ -3415,6 +3730,18 @@
         "server": {
           "stem": "सर्व्हर",
           "word": "सर्व्हर"
+        },
+        "key": {
+          "stem": "ॲक्सेस की",
+          "word": "ॲक्सेस की"
+        },
+        "project": {
+          "stem": "प्रोजेक्ट",
+          "word": "प्रोजेक्ट"
+        },
+        "sign_in": {
+          "stem": "साइन[ -]?इन",
+          "word": "साइन इन"
         }
       },
       "exempt": [
@@ -3509,6 +3836,18 @@
         "server": {
           "stem": "pelayan",
           "word": "pelayan"
+        },
+        "key": {
+          "stem": "kunci",
+          "word": "kunci"
+        },
+        "project": {
+          "stem": "projek",
+          "word": "projek"
+        },
+        "sign_in": {
+          "stem": "log masuk",
+          "word": "log masuk"
         }
       },
       "exempt": [
@@ -3615,6 +3954,18 @@
         "server": {
           "stem": "server",
           "word": "server"
+        },
+        "key": {
+          "stem": "nøkkel|nøkle",
+          "word": "nøkkel"
+        },
+        "project": {
+          "stem": "prosjekt",
+          "word": "prosjekt"
+        },
+        "sign_in": {
+          "stem": "\\blog\\w* på|pålogg",
+          "word": "logge på"
         }
       },
       "exempt": [
@@ -3737,6 +4088,18 @@
         "server": {
           "stem": "server",
           "word": "server"
+        },
+        "key": {
+          "stem": "sleutels?",
+          "word": "sleutel"
+        },
+        "project": {
+          "stem": "project",
+          "word": "project"
+        },
+        "sign_in": {
+          "stem": "inlog|(?<!uit)loggen|\\blog .*in\\b",
+          "word": "inloggen"
         }
       },
       "exempt": [
@@ -3859,6 +4222,18 @@
         "server": {
           "stem": "ସର୍ଭର",
           "word": "ସର୍ଭର"
+        },
+        "key": {
+          "stem": "ଚାବି",
+          "word": "ଚାବି"
+        },
+        "project": {
+          "stem": "ପ୍ରୋଜେକ୍ଟ",
+          "word": "ପ୍ରୋଜେକ୍ଟ"
+        },
+        "sign_in": {
+          "stem": "ସାଇନ[ -]?ଇନ",
+          "word": "ସାଇନ ଇନ"
         }
       },
       "exempt": [
@@ -3973,6 +4348,18 @@
         "server": {
           "stem": "ਸਰਵਰ",
           "word": "ਸਰਵਰ"
+        },
+        "key": {
+          "stem": "ਕੁੰਜੀ",
+          "word": "ਕੁੰਜੀ"
+        },
+        "project": {
+          "stem": "ਪ੍ਰੋਜੈਕਟ",
+          "word": "ਪ੍ਰੋਜੈਕਟ"
+        },
+        "sign_in": {
+          "stem": "ਸਾਈਨ[ -]?ਇਨ",
+          "word": "ਸਾਈਨ ਇਨ"
         }
       },
       "exempt": [
@@ -4083,6 +4470,18 @@
         "server": {
           "stem": "serw",
           "word": "serwer"
+        },
+        "key": {
+          "stem": "klucz",
+          "word": "klucz"
+        },
+        "project": {
+          "stem": "projek[tc]",
+          "word": "projekt"
+        },
+        "sign_in": {
+          "stem": "(?<!wy)(logow|loguj)",
+          "word": "logowanie"
         }
       },
       "exempt": [
@@ -4197,6 +4596,18 @@
         "server": {
           "stem": "servidor",
           "word": "servidor"
+        },
+        "key": {
+          "stem": "chaves?",
+          "word": "chave"
+        },
+        "project": {
+          "stem": "projeto",
+          "word": "projeto"
+        },
+        "sign_in": {
+          "stem": "login|\\bentr",
+          "word": "entrar"
         }
       },
       "exempt": [
@@ -4307,6 +4718,18 @@
         "server": {
           "stem": "server",
           "word": "server"
+        },
+        "key": {
+          "stem": "(?<!\\p{L})chei",
+          "word": "cheie"
+        },
+        "project": {
+          "stem": "proiect",
+          "word": "proiect"
+        },
+        "sign_in": {
+          "stem": "(?<!de)conect",
+          "word": "conectare"
         }
       },
       "exempt": [
@@ -4429,6 +4852,18 @@
         "server": {
           "stem": "сервер",
           "word": "сервер"
+        },
+        "key": {
+          "stem": "(?<!\\p{L})ключ",
+          "word": "ключ"
+        },
+        "project": {
+          "stem": "проект",
+          "word": "проект"
+        },
+        "sign_in": {
+          "stem": "вход|войти|войд|вош",
+          "word": "вход"
         }
       },
       "exempt": [
@@ -4599,6 +5034,18 @@
         "server": {
           "stem": "server",
           "word": "server"
+        },
+        "key": {
+          "stem": "kľúč",
+          "word": "kľúč"
+        },
+        "project": {
+          "stem": "projekt",
+          "word": "projekt"
+        },
+        "sign_in": {
+          "stem": "prihl[aá]s",
+          "word": "prihlásenie"
         }
       },
       "exempt": [
@@ -4713,6 +5160,18 @@
         "server": {
           "stem": "strežni",
           "word": "strežnik"
+        },
+        "key": {
+          "stem": "(?<!\\p{L})ključ",
+          "word": "ključ"
+        },
+        "project": {
+          "stem": "projekt",
+          "word": "projekt"
+        },
+        "sign_in": {
+          "stem": "prijav",
+          "word": "prijava"
         }
       },
       "exempt": [
@@ -4823,6 +5282,18 @@
         "server": {
           "stem": "server",
           "word": "server"
+        },
+        "key": {
+          "stem": "fure|furay",
+          "word": "fure"
+        },
+        "project": {
+          "stem": "mashruuc",
+          "word": "mashruuc"
+        },
+        "sign_in": {
+          "stem": "\\bgal|gelitaan|\\bgeli karin|\\bgasho",
+          "word": "gelitaan"
         }
       },
       "exempt": [
@@ -4977,6 +5448,18 @@
         "server": {
           "stem": "server|servrar",
           "word": "server"
+        },
+        "key": {
+          "stem": "nyckel|nycklar",
+          "word": "nyckel"
+        },
+        "project": {
+          "stem": "projekt",
+          "word": "projekt"
+        },
+        "sign_in": {
+          "stem": "logga[rt]? in|inloggning",
+          "word": "logga in"
         }
       },
       "exempt": [
@@ -5099,6 +5582,18 @@
         "server": {
           "stem": "seva",
           "word": "seva"
+        },
+        "key": {
+          "stem": "funguo",
+          "word": "funguo"
+        },
+        "project": {
+          "stem": "mradi",
+          "word": "mradi"
+        },
+        "sign_in": {
+          "stem": "ingia",
+          "word": "kuingia"
         }
       },
       "exempt": [
@@ -5213,6 +5708,18 @@
         "server": {
           "stem": "சேவையக",
           "word": "சேவையகம்"
+        },
+        "key": {
+          "stem": "விசைக",
+          "word": "விசைக"
+        },
+        "project": {
+          "stem": "திட்டப்பணி",
+          "word": "திட்டப்பணி"
+        },
+        "sign_in": {
+          "stem": "உள்நுழை",
+          "word": "உள்நுழை"
         }
       },
       "exempt": [
@@ -5307,6 +5814,18 @@
         "server": {
           "stem": "సర్వర్",
           "word": "సర్వర్"
+        },
+        "key": {
+          "stem": "కీ(?!\\p{L}|\\p{M})|కీల",
+          "word": "కీ"
+        },
+        "project": {
+          "stem": "ప్రాజెక్ట్",
+          "word": "ప్రాజెక్ట్"
+        },
+        "sign_in": {
+          "stem": "సైన్[ -]?ఇన్",
+          "word": "సైన్ ఇన్"
         }
       },
       "exempt": [
@@ -5405,6 +5924,18 @@
         "server": {
           "stem": "เซิร์ฟเวอร์",
           "word": "เซิร์ฟเวอร์"
+        },
+        "key": {
+          "stem": "คีย์",
+          "word": "คีย์"
+        },
+        "project": {
+          "stem": "โปรเจ็กต์",
+          "word": "โปรเจ็กต์"
+        },
+        "sign_in": {
+          "stem": "เข้าสู่ระบบ",
+          "word": "เข้าสู่ระบบ"
         }
       },
       "exempt": [
@@ -5531,6 +6062,18 @@
         "server": {
           "stem": "sunucu",
           "word": "sunucu"
+        },
+        "key": {
+          "stem": "anahtar",
+          "word": "anahtar"
+        },
+        "project": {
+          "stem": "proje",
+          "word": "proje"
+        },
+        "sign_in": {
+          "stem": "giriş",
+          "word": "giriş"
         }
       },
       "exempt": [
@@ -5637,6 +6180,18 @@
         "server": {
           "stem": "сервер",
           "word": "сервер"
+        },
+        "key": {
+          "stem": "(?<!\\p{L})ключ",
+          "word": "ключ"
+        },
+        "project": {
+          "stem": "про[єе]кт",
+          "word": "проєкт"
+        },
+        "sign_in": {
+          "stem": "вхід|вход|увійти|ввійти|увійд|увійш",
+          "word": "вхід"
         }
       },
       "exempt": [
@@ -5775,6 +6330,18 @@
         "server": {
           "stem": "سرور",
           "word": "سرور"
+        },
+        "key": {
+          "stem": "کلید",
+          "word": "کلید"
+        },
+        "project": {
+          "stem": "پروجیکٹ",
+          "word": "پروجیکٹ"
+        },
+        "sign_in": {
+          "stem": "سائن[ -]?ان",
+          "word": "سائن ان"
         }
       },
       "exempt": [
@@ -5893,6 +6460,18 @@
         "server": {
           "stem": "máy chủ",
           "word": "máy chủ"
+        },
+        "key": {
+          "stem": "khóa",
+          "word": "khóa"
+        },
+        "project": {
+          "stem": "dự án",
+          "word": "dự án"
+        },
+        "sign_in": {
+          "stem": "đăng nhập",
+          "word": "đăng nhập"
         }
       },
       "exempt": [
@@ -6003,6 +6582,18 @@
         "server": {
           "stem": "服务器",
           "word": "服务器"
+        },
+        "key": {
+          "stem": "密钥",
+          "word": "密钥"
+        },
+        "project": {
+          "stem": "项目",
+          "word": "项目"
+        },
+        "sign_in": {
+          "stem": "(?<!退出)登录",
+          "word": "登录"
         }
       },
       "exempt": [
@@ -6121,6 +6712,18 @@
         "server": {
           "stem": "伺服器",
           "word": "伺服器"
+        },
+        "key": {
+          "stem": "金鑰",
+          "word": "金鑰"
+        },
+        "project": {
+          "stem": "專案",
+          "word": "專案"
+        },
+        "sign_in": {
+          "stem": "登入",
+          "word": "登入"
         }
       },
       "exempt": [
@@ -6194,6 +6797,8 @@
     }
   },
   "appOnly": {
-    "currency": "the admin panel's word: the privacy page names no currency (2026-12-10)"
+    "currency": "the admin panel's word: the privacy page names no currency (2026-12-10)",
+    "key": "the setup page's word (Google's access keys, a Google Cloud project): the privacy page doesn't use it (2026-12-30)",
+    "project": "the setup page's word (Google's access keys, a Google Cloud project): the privacy page doesn't use it (2026-12-30)"
   }
 }

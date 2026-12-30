@@ -28,11 +28,99 @@ in `deploy/`, tested under systemd on Ubuntu 24.04.
   hoodride.app runs on 2 CPUs and 4 GB of memory; a released version is
   downloaded ready-built (building on the server yourself needs about 2 GB). Pick a provider with basic DDoS
   protection.
-- **A domain on Cloudflare** (the free plan is enough).
+- **An IPv4 address** on that server (most have one): GitHub, where Hood
+  Ride is downloaded from, can't be reached with IPv6 alone.
+- **A domain on Cloudflare** (the free plan is enough):
+  [how to put it there](#your-domain-on-cloudflare).
 - **Google sign-in keys**: [GOOGLE_SETUP.md](GOOGLE_SETUP.md), about 10
   minutes.
 
-## Setting it up
+### Your domain on Cloudflare
+
+Make a free account at [cloudflare.com](https://dash.cloudflare.com/sign-up).
+Then one of these:
+
+- **You don't have a domain yet:** open **Register domains** there, search a
+  name, press **Purchase** and pay for it. It's on Cloudflare already.
+- **You bought one somewhere else:**
+  1. In Cloudflare, open **Domains** and press **Onboard a domain**. Type it
+     (`example.com`), press **Continue**, and choose the free plan.
+  2. Cloudflare lists the records it found. Do you already use the domain for
+     email or a website? Check that nothing is missing. Then **Continue**.
+  3. It shows two **nameservers**. On the site where you bought the domain,
+     turn **DNSSEC** off if it's on, and put these two in place of the
+     nameservers there.
+  4. Wait for Cloudflare's email, up to 24 hours. **Domains** then says
+     **Active**: go on.
+
+## The one-line install
+
+On a new Ubuntu 24.04 server, logged in as a user with `sudo`, with your
+domain already on Cloudflare:
+
+```
+curl -fsSL https://github.com/hoodride/hoodride/releases/latest/download/install.sh | sudo bash
+```
+
+It checks the server, downloads the newest version and checks it's signed
+with the project's key, then asks two things: the web address people will
+open, and a Cloudflare key (below). At the end it prints a link: open it in
+your browser for the rest (Google sign-in, with pictures). If it
+stops part way, run the same line again: it carries on.
+
+### The Cloudflare key
+
+It lets the installer connect your address. Its DNS part works for your
+domain only; its tunnel part covers your whole Cloudflare account. It's used
+once and not kept on the server: delete it afterwards (step 5).
+
+1. Log in to Cloudflare in your browser, then
+   **[open Cloudflare's form, already filled in](https://dash.cloudflare.com/profile/api-tokens?permissionGroupKeys=%5B%7B%22key%22%3A%22argotunnel%22%2C%22type%22%3A%22edit%22%7D%2C%7B%22key%22%3A%22dns%22%2C%22type%22%3A%22edit%22%7D%2C%7B%22key%22%3A%22zone%22%2C%22type%22%3A%22read%22%7D%5D&accountId=%2A&zoneId=all&name=Hood%20Ride%20setup)**.
+   It should list three permissions: **DNS Write**, **Zone Read** and
+   **Cloudflare Tunnel Write**.
+2. Next to **Zone policy**, press the pencil once (a red bin takes its place:
+   don't press that). Change **All zones** to **Specific zone**, and pick your
+   domain in the box beside it.
+
+   ![Zone policy: the pencil on its right](docs/images/cloudflare-key-policy.png)
+
+   ![Specific zone, then your domain](docs/images/cloudflare-key-domain.png)
+3. Further down, at **Token expiration**, press **7 days**. Press
+   **Continue to summary**, then **Create Token**.
+
+   ![7 days, then Continue to summary](docs/images/cloudflare-key-expiry.png)
+
+   ![The summary: your domain, then Create Token](docs/images/cloudflare-key-create.png)
+4. Copy the key with the small button beside it, and paste it in the
+   terminal (it doesn't show as you paste it). Cloudflare shows it only once.
+5. When the installer is done, delete the key:
+   [your API tokens](https://dash.cloudflare.com/profile/api-tokens), the
+   three dots beside it, **Delete**.
+
+**If your address is the domain itself** (`example.com`), also do the three
+`www` steps in [step 6 below](#setting-it-up-by-hand).
+
+**Before you open your site to everyone,**
+[publish the app at Google](GOOGLE_SETUP.md#going-public-publish-the-app):
+two short steps.
+
+### Turning SSH passwords off later
+
+Setup turns password logins off only once you've logged in with an SSH key.
+If it left them on, make a key and log in with it, **keep that window open**,
+and run this there:
+
+```
+printf 'PasswordAuthentication no\nKbdInteractiveAuthentication no\nPermitRootLogin prohibit-password\n' | sudo tee /etc/ssh/sshd_config.d/00-hoodride.conf
+sudo sshd -t && sudo systemctl reload ssh
+```
+
+Now log in from a second window. If that doesn't work, undo it in the first:
+`sudo rm /etc/ssh/sshd_config.d/00-hoodride.conf && sudo systemctl reload ssh`
+
+## Setting it up by hand
+
+The same, one step at a time.
 
 1. **Log in with your SSH key** as a normal user with `sudo` (not root).
 2. **Get the code**, at the newest version on the
@@ -60,9 +148,10 @@ in `deploy/`, tested under systemd on Ubuntu 24.04.
      (step 2), and run `sudo bash deploy/setup.sh --new-release-key`; if it
      prints another again, report it (SECURITY.md);
    - `--harden` also turns on the firewall (SSH only, rate-limited), turns
-     off root and password logins over SSH, installs security fixes
-     automatically (restarting at 10:00 UTC only when one needs it), keeps
-     the clock in sync and adds swap;
+     off root and password logins over SSH (only once you've logged in with
+     your key: until then it says so and leaves passwords on), installs
+     security fixes automatically (restarting at 10:00 UTC only when one
+     needs it), keeps the clock in sync and adds swap;
    - keeps the server's logs for 14 days (Hood Ride's privacy policy
      promises this); the app writes only warnings and errors, never a line
      per visit.
@@ -96,6 +185,23 @@ in `deploy/`, tested under systemd on Ubuntu 24.04.
    need it again. (`tunnel login` also adds a "Cloudflare Tunnel" API token
    to your Cloudflare account; you can delete it there once the tunnel is
    set up.)
+   **If your address is the domain itself** (`example.com`, not
+   `rides.example.com`), also make `www.` lead to it, or people who type it
+   get an error page. Log in to Cloudflare in your browser first; each link
+   opens the right page for your own domain:
+   - [Open your DNS records](https://dash.cloudflare.com/?to=/:account/:zone/dns/records)
+     and press **Add record**: Type **A**, Name `www`, IPv4 address
+     `192.0.2.1` (a stand-in: nothing is there, Cloudflare answers before
+     it), Proxy status **Proxied**, then **Save**;
+
+     ![Add record: A, www, 192.0.2.1, Proxied, Save](docs/images/cloudflare-www-record.png)
+   - [Open the ready-made www rule](https://dash.cloudflare.com/?to=/:account/:zone/rules/redirect-rules/new%3Ftemplate%3Dredirect-www-to-root)
+     (**Redirect from WWW to root**), change nothing, and press **Deploy**
+     at the bottom.
+
+     ![Deploy, at the bottom right](docs/images/cloudflare-www-rule.png)
+   - That rule only sees `https://` addresses. For `http://` ones, open
+     **SSL/TLS → Edge Certificates** and turn on **Always Use HTTPS**.
 7. **Start it:** `deploy/deploy.sh VERSION` — the version you checked out
    in step 2, like `2026.12.0` — then `sudo systemctl enable --now cloudflared`
 
@@ -328,6 +434,15 @@ branch's commit isn't in the release's history.
 Cloudflare **Email Routing** (Email → Email Routing) forwards it to an
 inbox you already have.
 
+**Optional — stop fake emails from your domain:** if you never *send* email
+from an address at your domain (receiving and forwarding is fine), add one
+record in Cloudflare (**DNS → Records → Add record**): type `TXT`, name
+`_dmarc`, content `v=DMARC1; p=reject`. It asks mail services to refuse
+anything pretending to come from you. If you do send from it, don't add that
+one — your own mail could be refused: follow
+[Google's steps](https://knowledge.workspace.google.com/admin/security/recommended-dmarc-rollout)
+instead.
+
 ## The admin panel
 
 `https://YOUR-DOMAIN/admin`. **Home:** today's numbers (rides are
@@ -358,7 +473,9 @@ another admin, or get back in if you lose access). Nobody can become
 admin without a link from the server.
 
 **Afterwards:** open `/admin` and confirm with Google. You stay signed in
-to the admin panel for 15 minutes without using it, 8 hours at most;
+to the admin panel for an hour without using it, 8 hours at most. (While
+your browser is signed in to Google, confirming asks nothing: lock your
+computer when you leave it.)
 "Sign out of admin" ends it at once. A restart of the app (an update) keeps
 you signed in: admin sessions are kept in the database — only a hash of
 each, never the cookie's token itself.

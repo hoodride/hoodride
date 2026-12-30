@@ -479,6 +479,10 @@ msgstr "Kuaj saib app puas teb"
 msgid "Checking…"
 msgstr "Tab tom kuaj…"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Choose {external}, then press {next}."
+msgstr "Xaiv {external}, ces nias {next}."
+
 #: priv/static/index.html
 msgid "Choose…"
 msgstr "Xaiv…"
@@ -543,7 +547,7 @@ msgstr "Siv Facebook mus ntxiv"
 msgid "Continue with Google"
 msgstr "Siv Google mus ntxiv"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/setup_controller.ex, priv/static/app.js
 msgid "Copied ✓"
 msgstr "Theej lawm ✓"
 
@@ -554,6 +558,10 @@ msgstr "Theej"
 #: priv/static/app.js
 msgid "Copy message"
 msgstr "Theej cov lus"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Copy the address"
+msgstr "Theej qhov web address"
 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Copying the database"
@@ -643,7 +651,7 @@ msgstr "Tam sim no hloov kho tsis tau — sim dua tom qab"
 msgid "Couldn't save it on this phone"
 msgstr "Khaws tsis tau rau hauv lub xov tooj no"
 
-#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex, lib/hoodride_web/controllers/setup_controller.ex, priv/static/app.js
 msgid "Couldn't save right now — try again in a moment."
 msgstr "Tam sim no khaws tsis tau — sim dua ib pliag ntxiv."
 
@@ -861,6 +869,10 @@ msgstr "Muab ib lub npe rau nws"
 msgid "Give this driver a minute before asking again"
 msgstr "Tos ib feeb ua ntej rov thov tus tsav tsheb no dua"
 
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/setup_controller.ex
+msgid "Go back to your terminal and run the install line again."
+msgstr "Rov qab mus rau koj lub terminal thiab khiav kab lus txib nruab dua ib zaug."
+
 #: priv/static/notfound.html
 msgid "Go to {brand}"
 msgstr "Mus rau {brand}"
@@ -882,6 +894,18 @@ msgstr "Google rov qab nrog lwm tus account — xaiv tus account uas koj nkag la
 #: priv/static/index.html
 msgid "Google can take a little while"
 msgstr "Google yuav siv sijhawm me ntsis"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Google can take from 5 minutes to a few hours to accept new keys. If it shows an error, wait a little and try again."
+msgstr "Tej zaum Google yuav siv sij hawm 5 feeb mus txog ob peb teev thiaj lees txais cov yuam sij tshiab. Yog pom ib qho yuam kev, tos ib pliag ces sim dua."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Google shows two keys. Copy each one into its box below BEFORE you close Google's window: it never shows the secret again."
+msgstr "Google qhia ob tug yuam sij. Theej ib tug zuj zus rau hauv nws lub npov hauv qab no UA NTEJ koj kaw Google lub qhov rais: nws yuav tsis qhia Client secret dua li lawm."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Google sign-in"
+msgstr "Kev nkag nrog Google"
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -935,6 +959,10 @@ msgstr "Hauv qhov sim: tsuas yog nyob rau nplooj no xwb"
 msgid "Installing {version}"
 msgstr "Nruab {version}"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "It's taking longer than it should."
+msgstr "Qhov no siv sij hawm ntev dua li qhov yuav tsum siv."
+
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Joined {date}"
 msgstr "Koom txij {date}"
@@ -951,11 +979,15 @@ msgstr "Tseem txwv"
 msgid "Keep the ban on {name}"
 msgstr "Tseem txwv: {name}"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Keep this page open. Google opens in another tab: do a step there, then come back for the next."
+msgstr "Cia nplooj ntawv no qhib. Google qhib rau hauv lwm lub tab: ua ib kauj ruam nyob ntawd, ces rov qab los saib kauj ruam tom ntej."
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Kept on this phone until you sign out"
 msgstr "Khaws rau hauv lub xov tooj no mus txog thaum koj tawm"
 
-#: lib/hoodride_web/controllers/page_controller.ex, priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/page_controller.ex, priv/static/index.html
 msgid "Language"
 msgstr "Hom lus"
 
@@ -1006,6 +1038,10 @@ msgstr "Logo (daim duab plaub fab zoo tshaj)"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Look"
 msgstr "Qhov zoo li cas"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Lost the secret? On Google's page, open {clients}, choose yours, and press {add_secret} for a new one."
+msgstr "Client secret ploj lawm? Ntawm Google nplooj ntawv, qhib {clients}, xaiv koj li, thiab nias {add_secret} kom tau ib qho tshiab."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Made admin"
@@ -1263,6 +1299,18 @@ msgstr "Qhib kev qhia hauv"
 msgid "Open the dashboard"
 msgstr "Qhib lub dashboard"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Open {link} and press {start}."
+msgstr "Qhib {link} thiab nias {start}."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Open {link} and turn it on, if it's off. Google asks for it first."
+msgstr "Qhib {link} thiab qhib nws kom ua haujlwm, yog tias nws kaw. Google xav tau qhov no ua ntej."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Open {link}. Type any name for the project, then press {create}."
+msgstr "Qhib {link}. Ntaus ib lub npe twg los tau rau lub project, ces nias {create}."
+
 #: priv/static/index.html
 msgid "Optional. When a ride starts, it's sent to the person you ride with, so they can call you if something's left behind. They keep it in their trips."
 msgstr "Tsis yuam. Thaum kev caij tsheb pib, nws yuav raug xa mus rau tus neeg koj caij nrog, kom lawv hu tau rau koj yog muaj dab tsi tseg. Lawv khaws nws rau hauv lawv cov kev caij tsheb."
@@ -1294,6 +1342,10 @@ msgstr "Nrhiav tsis tau nplooj no"
 msgid "Page not found — {brand}"
 msgstr "Nrhiav tsis tau nplooj no — {brand}"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Paste this address, then press {create}. Leave the rest as it is."
+msgstr "Muab qhov web address no tso rau, ces nias {create}. Lwm yam cia li qub."
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Payment I accept"
 msgstr "Txoj kev them nyiaj kuv txais"
@@ -1305,6 +1357,10 @@ msgstr "Teeb meem txog kev them nyiaj"
 #: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "People"
 msgstr "Neeg"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "People sign in with Google. Your site needs its own two keys from Google: free, about 10 minutes, done once."
+msgstr "Tib neeg nkag nrog Google. Koj lub website yuav tsum muaj nws tus kheej ob tug yuam sij los ntawm Google: pub dawb, li 10 feeb, ua ib zaug xwb."
 
 #: priv/static/app.js
 msgid "Pick a reason"
@@ -1329,6 +1385,10 @@ msgstr "Qhov chaw tos: ntev dhau — tsis pub dhau {n}"
 #: priv/static/index.html
 msgid "Please read and agree to our {terms} and {privacy}."
 msgstr "Thov nyeem thiab pom zoo rau peb {terms} thiab {privacy}."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Press {client}. Can't find it? Open {link}."
+msgstr "Nias {client}. Nrhiav tsis pom? Qhib {link}."
 
 #: priv/static/index.html
 msgid "Privacy Policy"
@@ -1604,7 +1664,7 @@ msgstr "Tab tom khiav: {version}"
 msgid "Safari Websites (or your browser's name, if you don't use Safari)"
 msgstr "Safari Websites (lossis koj lub browser lub npe, yog koj tsis siv Safari)"
 
-#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js, priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/setup_controller.ex, priv/static/app.js, priv/static/index.html
 msgid "Save"
 msgstr "Khaws"
 
@@ -1624,6 +1684,10 @@ msgstr "Qhov chaw khaws cia"
 msgid "Saved."
 msgstr "Khaws lawm."
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Saving the keys and restarting the app…"
+msgstr "Tab tom khaws cov yuam sij thiab pib lub app dua…"
+
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Scam or spam"
 msgstr "Kev dag los sis spam"
@@ -1631,6 +1695,10 @@ msgstr "Kev dag los sis spam"
 #: priv/static/index.html
 msgid "Scan this with your phone's camera to open it."
 msgstr "Siv koj lub xov tooj lub koob yees duab scan qhov no kom qhib tau."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Scroll down to {redirect} and press {add} there. There are two of these buttons: not the first one."
+msgstr "Swb mus rau hauv qab txog {redirect} thiab nias {add} nyob ntawd. Muaj ob lub khawm zoo li no: tsis yog thawj lub."
 
 #: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Search"
@@ -1643,6 +1711,10 @@ msgstr "Nrhiav los ntawm lub npe"
 #: priv/static/index.html
 msgid "Search languages"
 msgstr "Nrhiav hom lus"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "See screenshots of these steps"
+msgstr "Saib cov duab screenshot ntawm cov kauj ruam no"
 
 #: priv/static/index.html
 msgid "Send"
@@ -1712,11 +1784,11 @@ msgstr "Qhia lossis zais daim ntawv qhia chaw cov npe tshaj tawm"
 msgid "Shown wherever the app shows its car or raised hand — on buttons and the map."
 msgstr "Pom txhua qhov chaw uas app qhia nws lub tsheb lossis tes tsa — ntawm cov nyees khawm thiab ntawm daim ntawv qhia chaw."
 
-#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex, lib/hoodride_web/controllers/setup_controller.ex
 msgid "Sign in with Google"
 msgstr "Nkag nrog Google"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/setup_controller.ex
 msgid "Sign in with Google to become this install's admin."
 msgstr "Nkag nrog Google kom ua tus tswj ntawm qhov teeb tsa no."
 
@@ -1777,6 +1849,10 @@ msgstr "Pib hloov tshiab…"
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Starting {version}"
 msgstr "Pib {version}"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Still an error? Enter the keys again"
+msgstr "Tseem muaj yuam kev? Ntaus cov yuam sij dua"
 
 #: priv/static/app.js
 msgid "Still finding where you are — try again in a moment, or tap 📍 and pick it on the map"
@@ -1842,6 +1918,14 @@ msgstr "Qhov no tsis zoo li tus xov tooj"
 msgid "That driver isn't around anymore"
 msgstr "Tus tsav tsheb ntawd tsis nyob ze lawm"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "That isn't a Client ID. It ends with .apps.googleusercontent.com."
+msgstr "Qhov ntawd tsis yog Client ID. Nws xaus nrog .apps.googleusercontent.com."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "That isn't a Client secret. Copy it again."
+msgstr "Qhov ntawd tsis yog Client secret. Theej dua."
+
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "That line is too long."
 msgstr "Cov ntawv ntawd ntev dhau."
@@ -1881,6 +1965,10 @@ msgstr "Tus tsav tsheb pom tus nqi ua ntej txais. Tseg khoob yog koj thov kev ca
 #: priv/static/index.html
 msgid "The driver sees this before accepting. Put addresses in Pickup and Destination."
 msgstr "Tus tsav tsheb pom qhov no ua ntej txais. Muab chaw nyob tso rau hauv Qhov chaw tos thiab Qhov chaw mus."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "The keys are saved."
+msgstr "Khaws cov yuam sij lawm."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "The last admin can't be removed."
@@ -1950,6 +2038,14 @@ msgstr "Tsis muaj nplooj no."
 msgid "This version wasn't installed by an update: it was built on the server, or installed before updates existed. Update it once with deploy/deploy.sh on the server."
 msgstr "Tus version no tsis tau nruab los ntawm ib qho kev hloov tshiab: nws raug tsim ntawm server, lossis tau nruab ua ntej muaj kev hloov tshiab. Hloov tshiab nws ib zaug nrog deploy/deploy.sh ntawm server."
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Those keys weren't accepted. Copy them again."
+msgstr "Cov yuam sij ntawd tsis raug lees txais. Theej dua."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Tick the box to agree to Google's policy. Press {continue}, then {create}."
+msgstr "Khij lub npov kom pom zoo rau Google txoj cai. Nias {continue}, ces nias {create}."
+
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Time zone for counts"
 msgstr "Lub sij hawm cheeb tsam rau kev suav"
@@ -2002,6 +2098,14 @@ msgstr "Ntaus ib qho, ces nias + Ntxiv"
 msgid "Type where you're going"
 msgstr "Sau qhov chaw koj mus"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Type your app's name, choose your email address from the list, then press {next}."
+msgstr "Ntaus koj lub app lub npe, xaiv koj qhov email address hauv daim ntawv teev npe, ces nias {next}."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Type your email address and press Enter, then press {next}."
+msgstr "Ntaus koj qhov email address thiab nias Enter, ces nias {next}."
+
 #: priv/static/index.html
 msgid "Type {word} to confirm"
 msgstr "Ntaus {word} kom paub tseeb"
@@ -2017,6 +2121,10 @@ msgstr "Tshem kev thaiv"
 #: priv/static/app.js
 msgid "Unblock {name}?"
 msgstr "Tshem kev thaiv {name}?"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Under {type}, choose {web}."
+msgstr "Hauv qab {type}, xaiv {web}."
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Undo"
@@ -2065,6 +2173,10 @@ msgstr "Kev hloov tshiab tsis tau teeb tsa ntawm server no — khiav sudo bash d
 #: priv/static/app.js
 msgid "Use here"
 msgstr "Siv ntawm no"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Wait for the message that it's made, and press {select}. Your project's name must now be at the top of the page."
+msgstr "Tos cov lus qhia tias tsim lub project tiav lawm, thiab nias {select}. Tam sim no koj lub project lub npe yuav tsum nyob rau saum toj ntawm nplooj ntawv."
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Waiting"

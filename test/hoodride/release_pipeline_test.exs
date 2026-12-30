@@ -746,6 +746,21 @@ defmodule Hoodride.ReleasePipelineTest do
     assert key =~ ~r/^RW[A-Za-z0-9+\/]{54}$/
   end
 
+  test "install.sh carries the project's key, and everything in main, called on its last line" do
+    install = File.read!("deploy/install.sh")
+    # (wizard part 3) every apt-get in setup.sh waits for apt's lock: a new
+    # server is often busy with Ubuntu's own first updates
+    for line <- String.split(File.read!("deploy/setup.sh"), "\n"),
+        line =~ ~r/^[^#"]*\bapt-get /,
+        do: assert(line =~ "apt-get -o DPkg::Lock::Timeout=600 ", line)
+
+    [_, key] = String.split(File.read!("deploy/release.pub"), "\n", trim: true)
+    assert install =~ ~s(  local KEY="#{key}"\n)
+    # the version stamped by the release build
+    assert install =~ ~s(  local VERSION="@VERSION@"\n)
+    assert String.ends_with?(install, ~s(\n}\n\nmain "$@"\n))
+  end
+
   describe "on Linux" do
     @linux (case :os.type() do
               {:unix, _} -> :native
@@ -855,6 +870,344 @@ defmodule Hoodride.ReleasePipelineTest do
                  "case root_unpack: exit 0 | helper=755 shared=755 | fetch: Hood Ride 2026.12.0, signed with the project's key",
                out
       end
+    end
+
+    # the Google keys typed in the browser while a server is set up
+    # (deploy/setup_keys.sh, run as root): only those two settings ever change
+    @tag timeout: 120_000
+    test "the setup page's keys: checked, saved, nothing else touched; gone when done" do
+      proj = linux_path(File.cwd!())
+      {out, 0} = linux([proj <> "/test/deploy/setup_keys_cases.sh", proj])
+
+      cases =
+        for line <- String.split(out, "\n"),
+            [_, name, said] <- [Regex.run(~r/^case ([a-z_]+): (.*)$/, line)],
+            reduce: %{} do
+          cases -> Map.update(cases, name, [said], &(&1 ++ [said]))
+        end
+
+      id = "123456789-abc123def.apps.googleusercontent.com"
+
+      env = fn id, secret ->
+        "A=1~GOOGLE_CLIENT_ID=#{id}~# x $(id) \\n~GOOGLE_CLIENT_SECRET=#{secret}~B=\"2 3\"~"
+      end
+
+      key = "GOCSPX-abcdef_ghijklmnop"
+      one = fn name -> Enum.uniq(cases[name] || []) end
+
+      assert one.("saved") == [
+               "exit 0 | saved | restart hoodride; | #{env.(id, key)} | request=gone"
+             ]
+
+      assert one.("saved_mode") == ["600 as=-u hoodride told=0"]
+      assert hd(one.("saved_again")) =~ env.(id, key <> "2")
+
+      assert hd(one.("not_there_yet")) =~
+               " A=1~GOOGLE_CLIENT_ID=#{id}~GOOGLE_CLIENT_SECRET=#{key}~ |"
+
+      assert hd(one.("twice")) =~ "| GOOGLE_CLIENT_ID=#{id}~GOOGLE_CLIENT_SECRET=#{key}~ |"
+
+      assert length(cases["bad"]) == 11
+
+      for name <- ~w(bad folder pipe link),
+          do: assert(one.(name) == ["exit 0 | refused |  | #{env.("", "")} | request=gone"], name)
+
+      assert one.("link_target") == ["keep"]
+
+      for name <- ~w(closed closed_link),
+          do: assert(one.(name) == ["exit 0 | none |  | #{env.("", "")} | request=gone"], name)
+
+      assert hd(one.("restart_fails")) =~ "exit 1 | failed | restart hoodride;"
+      assert hd(one.("old_answer")) =~ "exit 0 | saved | no answer yet;"
+
+      assert hd(one.("finished")) =~
+               "exit 0 | none | disable --quiet --now hoodride-setup.path;daemon-reload; | #{env.("", "")}"
+
+      assert one.("finished_left") == ["0 env=kept"]
+    end
+
+    # wizard part 3, piece 1: the one-line installer — its checks of the
+    # server, and its download (install_cases.sh says how each is made)
+    test "install.sh: a server that isn't ready is left alone; only the signed release is unpacked" do
+      {cases, out} = linux_cases("install_cases.sh")
+
+      fine = "== Hood Ride 2026.12.9: checking this server|   this server is fine|"
+      signed = "   Hood Ride 2026.12.9, signed with the project's key"
+
+      # all the way: checked, downloaded, set up, connected, started, answering
+      done? = fn name ->
+        said = cases[name] || ""
+
+        String.starts_with?(
+          said,
+          "exit 0 | begun=yes release=yes | " <>
+            fine <>
+            "== downloading it, and checking its signature|" <>
+            signed <>
+            "|== setting up the server (a few minutes)|== connecting your web address, through Cloudflare|"
+        ) and
+          said =~
+            ~r{\|   it answers: file://\S+/site/rides\.example\.com\|\|Your site is running\. Finish in your browser\..*\|   https://rides\.example\.com/admin/claim\?code=abc-_1\|\|Now delete the Cloudflare key}
+      end
+
+      for name <-
+            ~w(good again carried_on ports_ok os_code conn conn_again conn_asked_again
+                     conn_later app_later setup_page setup_ann setup_root setup_root_sudo setup_carried_on),
+          do: assert(done?.(name), "#{name}: #{cases[name]}")
+
+      # Cloudflare's form, opened already filled in: exactly the permissions
+      # Hoodride.Tunnel uses, no more (a wrong word in it is dropped by
+      # Cloudflare without a word)
+      assert [_, query] =
+               Regex.run(
+                 ~r{https://dash\.cloudflare\.com/profile/api-tokens\?([^|\s]+)\|},
+                 cases["good"]
+               )
+
+      asked = URI.decode_query(query)
+
+      assert Jason.decode!(asked["permissionGroupKeys"]) == [
+               %{"key" => "argotunnel", "type" => "edit"},
+               %{"key" => "dns", "type" => "edit"},
+               %{"key" => "zone", "type" => "read"}
+             ]
+
+      assert {asked["accountId"], asked["zoneId"], asked["name"]} ==
+               {"*", "all", "Hood Ride setup"}
+
+      # …kept to one domain and a week, by the person
+      assert cases["good"] =~ "Specific zone"
+      assert cases["good"] =~ "7 days"
+
+      # the guide it points to: the same link, that heading, its pictures there
+      guide = File.read!("SELF_HOSTING.md")
+      assert cases["good"] =~ "/blob/main/SELF_HOSTING.md#the-cloudflare-key|"
+      assert guide =~ "\n### The Cloudflare key\n"
+      assert guide =~ "](https://dash.cloudflare.com/profile/api-tokens?#{query})"
+
+      pictures = Regex.scan(~r{\]\((docs/images/[^)]+)\)}, guide, capture: :all_but_first)
+      assert length(pictures) == 6
+      for [picture] <- pictures, do: assert(File.exists?(picture), picture)
+
+      # nothing left but its own folder, root's alone
+      assert cases["good_left"] == ".lock begun connected owner release setup-open tunnel 755"
+      # …unpacked exactly as the updater's download would be: files and modes
+      assert cases["same_as_fetch"] == "yes"
+      # /etc/os-release read, never run
+      assert cases["os_code_ran"] == "no"
+
+      # not ready: said, and nothing changed
+      not_ready = "install: this server isn't ready. Nothing was changed.|  - "
+
+      for {name, says} <- [
+            {"debian", "It needs Ubuntu 24.04 — this server has debian 12."},
+            {"newer_ubuntu", "It needs Ubuntu 24.04 — this server has ubuntu 26.04."},
+            {"no_os_release", "It needs Ubuntu 24.04 — this server has an unknown system."},
+            {"arm", "It needs an x86-64 (amd64) processor — this one is aarch64."},
+            {"container", "It needs systemd running — a container usually has none."},
+            {"no_terminal",
+             "There's no terminal to ask you on. Log in to the server and run it there."},
+            {"small_memory", "It needs 1 GB of memory — this server has 468 MB."},
+            {"memory_unread", "Its memory couldn't be read (/proc/meminfo)."},
+            {"little_disk", "It needs 3 GB of free disk — this server has 1953 MB."},
+            {"disk_unread", "Its free disk space couldn't be read (df -Pk /opt)."},
+            {"ports_unread", "The programs answering on the network couldn't be listed (ss)."},
+            {"installed",
+             "Hood Ride is already on this server. To update it: sudo hoodride-update"},
+            {"settings_left",
+             "Hood Ride is already on this server. To update it: sudo hoodride-update"},
+            {"other_tunnel",
+             "This server already runs a Cloudflare Tunnel, and Hood Ride would replace it. Use a server of its own."},
+            {"other_tunnel_folder",
+             "This server already runs a Cloudflare Tunnel, and Hood Ride would replace it. Use a server of its own."},
+            # SSH on another port, rpcbind and loopback never named
+            {"other_programs",
+             "Other programs here answer on the network: nginx (port 80), mysqld (port 3306). Hood Ride's firewall would close them. Use a server of its own — or, if closing them is fine, end the line with: | sudo bash -s -- --close-ports"},
+            # every problem at once
+            {"all_at_once",
+             "It needs Ubuntu 24.04 — this server has debian 12.|  - It needs an x86-64 (amd64) processor — this one is aarch64.|  - It needs 3 GB of free disk — this server has 0 MB."}
+          ] do
+        assert cases[name] ==
+                 "exit 1 | begun=no release=no | == Hood Ride 2026.12.9: checking this server|" <>
+                   not_ready <> says,
+               "#{name}: #{cases[name]}"
+      end
+
+      for {name, says} <- [
+            {"not_root", "install: this needs sudo — end the line with: | sudo bash"},
+            {"unstamped", "install: this copy of the script has no version"},
+            # (not in test mode: a version or a key set changes nothing)
+            {"not_test_mode", "install: this copy of the script has no version"}
+          ] do
+        assert String.starts_with?(cases[name], "exit 1 | begun=no release=no | " <> says),
+               "#{name}: #{cases[name]}"
+      end
+
+      assert cases["wrong_flag"] =~ "exit 2 | begun=no release=no | usage: "
+
+      assert cases["linked_state"] =~
+               ~r/^exit 1 \| begun=no release=no \| .* is a link — refused$/
+
+      assert cases["second_at_once"] =~ "install: another install is running on this server"
+
+      # the download: refused, nothing unpacked
+      for {name, says} <- [
+            {"tampered", "isn't signed with the project's key — not installed"},
+            {"other_key", "isn't signed with the project's key — not installed"},
+            {"renamed",
+             "was signed for something else (Trusted comment: hoodride 2026.12.9 hoodride-2026.12.9.tar.gz"},
+            {"no_commit", "was signed for something else"},
+            {"other_inside", "isn't Hood Ride 2026.12.13 — don't install it"},
+            {"missing", "couldn't download hoodride-2026.12.14.tar.gz."},
+            {"too_big", "is larger than the 64K limit — not installed"},
+            {"plain_http", ~s(Protocol "http" not supported or disabled)}
+          ] do
+        assert cases[name] =~ "exit 1 | begun=no release=no | ", "#{name}: #{cases[name]}"
+        assert cases[name] =~ says, "#{name}: #{cases[name]}"
+      end
+
+      # setting up: the release's own setup.sh, hardened, for the account that
+      # ran sudo; on a server that only has root, for one made here that
+      # nobody can log in with. The installer's lock and input never passed on
+      made =
+        "useradd --system --user-group --no-create-home --home-dir /nonexistent --shell /usr/sbin/nologin hoodride-deploy"
+
+      ran = fn who -> "setup --harden for #{who} lock=free input=0 | " end
+      assert cases["setup_ann_ran"] == ran.("ann") <> "none made | owner=ann"
+
+      for name <- ~w(setup_root_ran setup_root_sudo_ran),
+          do:
+            assert(
+              cases[name] == ran.("hoodride-deploy") <> made <> " | owner=hoodride-deploy",
+              cases[name]
+            )
+
+      # stopped part way: said, and the same line carries on — for the first account
+      assert cases["setup_stops"] =~
+               "|E: apt broke|install: setting up the server stopped (its own words are above). Once that's fixed, run the same line again: it carries on."
+
+      assert cases["setup_stops"] =~ "exit 1 | begun=yes release=yes | "
+
+      assert cases["setup_carried_on_ran"] ==
+               ran.("hoodride-deploy") <> "none made | owner=hoodride-deploy"
+
+      assert cases["no_account"] =~ "exit 1 | begun=no release=yes | "
+
+      assert cases["no_account"] =~
+               "couldn't make the app's account (above). Once that's fixed, run the same line again."
+
+      # never set up without the signed release
+      assert cases["no_account_ran"] == "nothing"
+      assert cases["refused_first_ran"] == "nothing"
+
+      # the address connected: asked by the app's own user, on its input, with
+      # nothing of root's around it; the key on no command line, in no file
+      id = "11111111-2222-3333-4444-555555555555"
+
+      assert cases["conn_app"] ==
+               "app args=[eval IO.puts(Hoodride.Release.connect_tunnel())] host=unused.invalid key=40 name=hoodride-HEX secret=44 fds=closed in=/;"
+
+      assert cases["conn_as"] == "runuser -u hoodride --1 1"
+      assert cases["conn_key_seen"] == "ran=0 files=typed tmp=0"
+
+      # its tunnel's files (root's, the tunnel's user reading them), the app's address
+      assert cases["conn_json"] == "right"
+
+      assert cases["conn_config"] ==
+               "tunnel: #{id}|credentials-file: /etc/cloudflared/#{id}.json|ingress:|  - hostname: rides.example.com|    service: unix:/run/hoodride/app.sock|  - service: http_status:404|"
+
+      assert cases["conn_env"] == "PHX_HOST=rides.example.com|SECRET_KEY_BASE=abc/+=|"
+
+      assert cases["conn_modes"] ==
+               "640 640 600 600 chown root:cloudflared /etc/cloudflared/ID.json.new;chown root:cloudflared /etc/cloudflared/config.yml.new;chown root:root /etc/hoodride/env.new;"
+
+      # started by the release's own deploy.sh, then the tunnel
+      assert cases["conn_deploy"] ==
+               "deploy --from 2026.12.9 release-folder in=/ lock=free;systemctl show -p Listen ssh.socket;systemctl enable --quiet cloudflared;systemctl restart cloudflared;systemctl daemon-reload;systemctl enable --quiet --now hoodride-setup.path;"
+
+      # the browser's half opened: the helper, its two units, the mark
+      assert cases["setup_page_files"] ==
+               "755 usr/local/sbin/hoodride-setup-keys 644 etc/systemd/system/hoodride-setup.path 644 etc/systemd/system/hoodride-setup.service 644 var/lib/hoodride-install/setup-open same systemctl daemon-reload;systemctl enable --quiet --now hoodride-setup.path;"
+
+      # run again: nothing asked, nothing started twice, one tunnel ever
+      assert cases["conn_again"] =~ "|   already running|"
+      assert cases["conn_again_ran"] == "app=0 deploy=0"
+
+      # (review, 2026-12-30) a misspelled address typed again; the app asked once
+      assert cases["conn_slip_ran"] == "1 PHX_HOST=rides.example.com"
+
+      # SSH on another port (sshd's own, or systemd's socket): not a program in the way
+      for name <- ~w(ssh_moved ssh_socket_moved),
+          do: assert(cases[name] =~ "exit 0 | begun=yes release=yes | ", cases[name])
+
+      # carried on although its own swap file and downloads are on the disk now
+      assert cases["fails_part_way"] =~ "exit 1 | begun=yes release=yes | "
+      assert cases["less_disk_later"] =~ "exit 0 | begun=yes release=yes | "
+
+      assert cases["own_tunnel_later"] =~ "exit 0 | begun=yes release=yes | "
+      assert cases["strange_tunnel"] =~ "exit 1 | begun=no release=no | "
+      assert cases["strange_tunnel"] =~ "cloudflared (UDP port 43121)"
+
+      # the firewall would close a VPN too (UDP): said; a server's own DHCP isn't
+      assert cases["vpn"] =~
+               "exit 1 | begun=no release=no | "
+
+      assert cases["vpn"] =~
+               "Other programs here answer on the network: a program (UDP port 51820)."
+
+      assert cases["udp_unread"] =~ "couldn't be listed (ss)."
+
+      # never a person's account for the app, whoever runs it
+      assert cases["name_taken"] =~ "exit 1 | begun=no release=no | "
+
+      assert cases["name_taken"] =~
+               "An account here is called hoodride, a name Hood Ride needs for itself."
+
+      for name <- ~w(hoodride cloudflared) do
+        said = cases["account_" <> name]
+        assert said =~ "exit 1 | begun=no release=no | ", said
+        assert said =~ "Your account here is called #{name}, a name Hood Ride needs for itself."
+      end
+
+      assert cases["conn_same_tunnel"] == "1"
+      assert cases["conn_kept"] == "yes"
+
+      # what went wrong is said, and asked again
+      assert cases["conn_asked_again"] =~
+               "|   taken.example.com is already in use: it points to A 203.0.113.5.|   Nothing is lost: try again"
+
+      assert length(String.split(cases["conn_asked_again"], "stopped without an answer")) == 3
+
+      for {name, says} <- [
+            {"conn_no_answer",
+             "install: there's nobody to ask — run the same line from a terminal: it carries on."},
+            {"app_fails",
+             "|deploy: broke|install: the app didn't start (its own words are above). Once that's fixed, run the same line again: it carries on."},
+            {"tunnel_fails",
+             "install: the tunnel didn't start: journalctl -u cloudflared -n 50. Then run the same line again."},
+            {"link_fails", "install: couldn't make your setup link. Run the same line again."},
+            {"path_fails",
+             "install: the setup page's helper didn't start: systemctl status hoodride-setup.path. Then run the same line again."},
+            {"no_answer_outside",
+             "doesn't answer yet. See: journalctl -u cloudflared -n 50 — then run the same line again: it carries on."}
+          ] do
+        assert cases[name] =~ "exit 1 | begun=yes release=yes | ", "#{name}: #{cases[name]}"
+        assert String.ends_with?(cases[name], says), "#{name}: #{cases[name]}"
+      end
+
+      # minisign from apt (only where this machine has none of its own)
+      if cases["apt_installs"] do
+        assert done?.("apt_installs"), cases["apt_installs"]
+        assert cases["apt_asked"] == "2"
+        assert cases["apt_no_lists"] =~ "couldn't update apt's package lists"
+        assert cases["apt_no_minisign"] =~ "sudo add-apt-repository universe"
+      end
+
+      # cut off after any line: nothing at all ran; run by sh: said
+      assert cases["cut_off"] =~ ~r/^lines=\d{3} ran_something=0 left=0$/, out
+
+      assert cases["by_sh"] ==
+               "exit 1 | install: this needs bash — end the line with: | sudo bash"
     end
 
     test "fetch_release.sh unpacks only a release signed with the project's key, for its version" do
@@ -1965,6 +2318,71 @@ defmodule Hoodride.ReleasePipelineTest do
       assert cases["flags_both"] == "exit 0 | harden=[1] new_key=[--new-release-key]"
       assert cases["flags_key_only"] == "exit 0 | harden=[] new_key=[--new-release-key]"
       assert cases["flags_typo"] =~ "exit 2 | usage: sudo deploy/setup.sh"
+
+      # (review, 2026-12-30) every port SSH answers on let in, before the
+      # firewall is on: moved to another, its owner was locked out
+      for {name, port} <- [plain: "", set_to: "2222", socket: "2223", held: "2224", forward: ""] do
+        more = if port == "", do: "", else: "ufw limit #{port}/tcp|"
+
+        assert cases["firewall_#{name}"] ==
+                 "exit 0 | ufw limit OpenSSH|#{more}ufw --force enable|"
+      end
+
+      # the page its message names is there
+      assert File.read!("SELF_HOSTING.md") =~ "\n### Turning SSH passwords off later\n"
+
+      # both scripts look for those ports the same way
+      [in_install, in_setup] =
+        for file <- ~w(install setup) do
+          [body] =
+            Regex.run(~r/^ *ssh_ports\(\) \{\n.*?^ *\}$/ms, File.read!("deploy/#{file}.sh"))
+
+          String.replace(body, ~r/^ +/m, "")
+        end
+
+      assert in_install == in_setup
+      # (wizard part 3) setup.sh's own SSH lines RUN: passwords off only once a
+      # key was really used to log in; refused settings never left in place
+      off = "PasswordAuthentication no,KbdInteractiveAuthentication no,PermitRootLogin "
+
+      used_never = fn who ->
+        "exit 0 | file= | reloads=0 |    SKIPPED: no key listed for #{who} has been used to log in (as far as ssh's log goes back) — passwords left on.|   Once you have: https://github.com/hoodride/hoodride/blob/main/SELF_HOSTING.md#turning-ssh-passwords-off-later"
+      end
+
+      put_back =
+        "|    sshd didn't take the new settings — put back as they were, passwords left as they were. Check R/ssh/etc/sshd_config.d, then run this again."
+
+      for {name, says} <- [
+            {"user_key_used",
+             "exit 0 | file=#{off}no, | reloads=1 |    passwords off, root login off"},
+            {"user_key_never_used", used_never.("ann")},
+            {"user_only_root_used_one", used_never.("ann")},
+            {"user_used_key_gone", used_never.("ann")},
+            {"root_console_key", used_never.("root")},
+            {"user_certificate", used_never.("ann")},
+            {"user_no_key",
+             "exit 0 | file= | reloads=0 |    SKIPPED: ann has no key in R/ssh/home/.ssh/authorized_keys — passwords left on"},
+            # a server that only has root: root keeps its key login
+            {"root_key_used",
+             "exit 0 | file=#{off}prohibit-password, | reloads=1 |    passwords off: root logs in with a key only"},
+            {"root_key_never_used", used_never.("root")},
+            {"root_no_key",
+             "exit 0 | file= | reloads=0 |    SKIPPED: root has no key in R/ssh/roothome/.ssh/authorized_keys — passwords left on"},
+            {"already_off", "exit 0 | file=#{off}no, | reloads=0 |    passwords already off"},
+            {"not_in_effect", "exit 1 | file= | reloads=0 " <> put_back}
+          ] do
+        assert cases["ssh_" <> name] == says, "ssh_#{name}: #{cases["ssh_" <> name]}"
+      end
+
+      for {name, file} <- [
+            {"refused_settings", ""},
+            {"refused_settings_before", "PermitRootLogin no,"}
+          ] do
+        assert cases["ssh_" <> name] =~
+                 "exit 1 | file=#{file} | reloads=0 | bad configuration option|",
+               cases["ssh_" <> name]
+      end
+
       # (round E10) setup.sh's own "released versions" lines RUN: root's key
       # installed with no flag as with --harden; replaced only when told
       assert cases["released_plain"] =~ ~r/^exit 0 \| installed=a \| apt=1 \| release key: /
@@ -2110,7 +2528,7 @@ defmodule Hoodride.ReleasePipelineTest do
                "20261201-000001 20261203-000001 20261204-000001 20261205-000001"
 
       assert cases["keymsg_same"] == "exit 0 | passed"
-      assert map_size(cases) == 58, out
+      assert map_size(cases) == 77, out
     end
 
     # the Publish step RUN with a stand-in `gh` that keeps GitHub's state and

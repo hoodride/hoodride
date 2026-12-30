@@ -479,6 +479,10 @@ msgstr "Kontrola, že aplikácia odpovedá"
 msgid "Checking…"
 msgstr "Overuje sa…"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Choose {external}, then press {next}."
+msgstr "Vyber {external} a potom ťukni na {next}."
+
 #: priv/static/index.html
 msgid "Choose…"
 msgstr "Vyber…"
@@ -543,7 +547,7 @@ msgstr "Pokračovať cez Facebook"
 msgid "Continue with Google"
 msgstr "Pokračovať cez Google"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/setup_controller.ex, priv/static/app.js
 msgid "Copied ✓"
 msgstr "Skopírované ✓"
 
@@ -554,6 +558,10 @@ msgstr "Kopírovať"
 #: priv/static/app.js
 msgid "Copy message"
 msgstr "Kopírovať správu"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Copy the address"
+msgstr "Kopírovať adresu"
 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Copying the database"
@@ -643,7 +651,7 @@ msgstr "Teraz sa to nepodarilo aktualizovať – skús to neskôr"
 msgid "Couldn't save it on this phone"
 msgstr "V tomto telefóne sa to nepodarilo uložiť"
 
-#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex, lib/hoodride_web/controllers/setup_controller.ex, priv/static/app.js
 msgid "Couldn't save right now — try again in a moment."
 msgstr "Teraz sa to nepodarilo uložiť – skús to o chvíľu."
 
@@ -863,6 +871,10 @@ msgstr "Pomenuj ho"
 msgid "Give this driver a minute before asking again"
 msgstr "Kým znova požiadaš, daj tomuto vodičovi chvíľku"
 
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/setup_controller.ex
+msgid "Go back to your terminal and run the install line again."
+msgstr "Vráť sa do terminálu a spusti inštalačný príkaz znova."
+
 #: priv/static/notfound.html
 msgid "Go to {brand}"
 msgstr "Prejsť na {brand}"
@@ -884,6 +896,18 @@ msgstr "Google sa vrátil s iným účtom — vyber účet, ktorým si prihláse
 #: priv/static/index.html
 msgid "Google can take a little while"
 msgstr "Prihlásenie cez Google môže chvíľu trvať"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Google can take from 5 minutes to a few hours to accept new keys. If it shows an error, wait a little and try again."
+msgstr "Kým Google nové kľúče prijme, môže to trvať 5 minút až niekoľko hodín. Ak sa ukáže chyba, chvíľu počkaj a skús to znova."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Google shows two keys. Copy each one into its box below BEFORE you close Google's window: it never shows the secret again."
+msgstr "Google ukáže dva kľúče. Každý skopíruj do jeho políčka nižšie SKÔR, ako okno Google zavrieš: Client secret už znova neukáže."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Google sign-in"
+msgstr "Prihlásenie cez Google"
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -937,6 +961,10 @@ msgstr "V ukážke: len na tejto stránke"
 msgid "Installing {version}"
 msgstr "Inštalácia {version}"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "It's taking longer than it should."
+msgstr "Trvá to dlhšie, než by malo."
+
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Joined {date}"
 msgstr "Pripojil(a) sa {date}"
@@ -953,11 +981,15 @@ msgstr "Ponechať pozastavenie"
 msgid "Keep the ban on {name}"
 msgstr "Ponechať pozastavenie: {name}"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Keep this page open. Google opens in another tab: do a step there, then come back for the next."
+msgstr "Nechaj túto stránku otvorenú. Google sa otvorí na inej karte: urob tam jeden krok a potom sa vráť po ďalší."
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Kept on this phone until you sign out"
 msgstr "Uložené v tomto telefóne, kým sa neodhlásiš"
 
-#: lib/hoodride_web/controllers/page_controller.ex, priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/page_controller.ex, priv/static/index.html
 msgid "Language"
 msgstr "Jazyk"
 
@@ -1008,6 +1040,10 @@ msgstr "Logo (najlepšie štvorcový obrázok)"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Look"
 msgstr "Vzhľad"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Lost the secret? On Google's page, open {clients}, choose yours, and press {add_secret} for a new one."
+msgstr "Client secret sa stratil? Na stránke Google otvor {clients}, vyber v zozname ten svoj a ťukni na {add_secret}. Tak získaš nový."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Made admin"
@@ -1265,6 +1301,18 @@ msgstr "Otvoriť navigáciu v aplikácii"
 msgid "Open the dashboard"
 msgstr "Otvoriť prehľad"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Open {link} and press {start}."
+msgstr "Otvor {link} a ťukni na {start}."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Open {link} and turn it on, if it's off. Google asks for it first."
+msgstr "Otvor {link} a zapni to, ak je to vypnuté. Google to vyžaduje ako prvé."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Open {link}. Type any name for the project, then press {create}."
+msgstr "Otvor {link}. Napíš ľubovoľný názov projektu a potom ťukni na {create}."
+
 #: priv/static/index.html
 msgid "Optional. When a ride starts, it's sent to the person you ride with, so they can call you if something's left behind. They keep it in their trips."
 msgstr "Nepovinné. Keď sa jazda začne, pošle sa človeku, s ktorým ideš, aby ti mohol zavolať, ak niečo zostane v aute. Uloží si ho k svojim jazdám."
@@ -1296,6 +1344,10 @@ msgstr "Stránka sa nenašla"
 msgid "Page not found — {brand}"
 msgstr "Stránka sa nenašla — {brand}"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Paste this address, then press {create}. Leave the rest as it is."
+msgstr "Vlož túto adresu a potom ťukni na {create}. Ostatné nechaj tak, ako je."
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Payment I accept"
 msgstr "Platby, ktoré prijímam"
@@ -1307,6 +1359,10 @@ msgstr "Problém s platbou"
 #: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "People"
 msgstr "Ľudia"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "People sign in with Google. Your site needs its own two keys from Google: free, about 10 minutes, done once."
+msgstr "Ľudia sa prihlasujú cez Google. Tvoj web na to potrebuje dva vlastné kľúče od Google: je to zadarmo, trvá to asi 10 minút a stačí to urobiť raz."
 
 #: priv/static/app.js
 msgid "Pick a reason"
@@ -1331,6 +1387,10 @@ msgstr "Vyzdvihnutie: príliš dlhé — najviac {n}"
 #: priv/static/index.html
 msgid "Please read and agree to our {terms} and {privacy}."
 msgstr "Prečítaj si dokumenty {terms} a {privacy} a vyjadri s nimi súhlas."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Press {client}. Can't find it? Open {link}."
+msgstr "Ťukni na {client}. Nevieš to nájsť? Otvor {link}."
 
 #: priv/static/index.html
 msgid "Privacy Policy"
@@ -1608,7 +1668,7 @@ msgstr "Beží: {version}"
 msgid "Safari Websites (or your browser's name, if you don't use Safari)"
 msgstr "Webové stránky Safari (alebo názov tvojho prehliadača, ak nepoužívaš Safari)"
 
-#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js, priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/setup_controller.ex, priv/static/app.js, priv/static/index.html
 msgid "Save"
 msgstr "Uložiť"
 
@@ -1628,6 +1688,10 @@ msgstr "Uložené miesta"
 msgid "Saved."
 msgstr "Uložené."
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Saving the keys and restarting the app…"
+msgstr "Ukladanie kľúčov a reštartovanie aplikácie…"
+
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Scam or spam"
 msgstr "Podvod alebo spam"
@@ -1635,6 +1699,10 @@ msgstr "Podvod alebo spam"
 #: priv/static/index.html
 msgid "Scan this with your phone's camera to open it."
 msgstr "Naskenuj tento kód fotoaparátom telefónu a otvor ho."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Scroll down to {redirect} and press {add} there. There are two of these buttons: not the first one."
+msgstr "Prejdi nižšie na {redirect} a tam ťukni na {add}. Tieto tlačidlá sú tam dve: nejde o to prvé."
 
 #: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Search"
@@ -1647,6 +1715,10 @@ msgstr "Hľadať podľa mena"
 #: priv/static/index.html
 msgid "Search languages"
 msgstr "Hľadať jazyk"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "See screenshots of these steps"
+msgstr "Zobraziť snímky obrazovky týchto krokov"
 
 #: priv/static/index.html
 msgid "Send"
@@ -1716,11 +1788,11 @@ msgstr "Zobraziť alebo skryť zdroje mapy"
 msgid "Shown wherever the app shows its car or raised hand — on buttons and the map."
 msgstr "Zobrazí sa všade, kde aplikácia ukazuje auto alebo zdvihnutú ruku — na tlačidlách aj na mape."
 
-#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex, lib/hoodride_web/controllers/setup_controller.ex
 msgid "Sign in with Google"
 msgstr "Prihlásiť sa cez Google"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/setup_controller.ex
 msgid "Sign in with Google to become this install's admin."
 msgstr "Prihlás sa cez Google a staň sa správcom tejto inštalácie."
 
@@ -1781,6 +1853,10 @@ msgstr "Spúšťanie aktualizácie…"
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Starting {version}"
 msgstr "Spúšťanie {version}"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Still an error? Enter the keys again"
+msgstr "Stále chyba? Zadaj kľúče znova"
 
 #: priv/static/app.js
 msgid "Still finding where you are — try again in a moment, or tap 📍 and pick it on the map"
@@ -1846,6 +1922,14 @@ msgstr "Toto nevyzerá ako telefónne číslo"
 msgid "That driver isn't around anymore"
 msgstr "Tento vodič už nie je nablízku"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "That isn't a Client ID. It ends with .apps.googleusercontent.com."
+msgstr "Toto nie je Client ID. Client ID sa končí na .apps.googleusercontent.com."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "That isn't a Client secret. Copy it again."
+msgstr "Toto nie je Client secret. Skopíruj ho znova."
+
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "That line is too long."
 msgstr "Tento text je príliš dlhý."
@@ -1885,6 +1969,10 @@ msgstr "Vodič vidí sumu pred prijatím. Nechaj prázdne, ak žiadaš jazdu zad
 #: priv/static/index.html
 msgid "The driver sees this before accepting. Put addresses in Pickup and Destination."
 msgstr "Vodič to uvidí pred prijatím. Adresy napíš do Vyzdvihnutia a Cieľa."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "The keys are saved."
+msgstr "Kľúče sú uložené."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "The last admin can't be removed."
@@ -1954,6 +2042,14 @@ msgstr "Táto stránka neexistuje."
 msgid "This version wasn't installed by an update: it was built on the server, or installed before updates existed. Update it once with deploy/deploy.sh on the server."
 msgstr "Táto verzia nebola nainštalovaná aktualizáciou: bola zostavená na serveri alebo nainštalovaná skôr, než aktualizácie existovali. Aktualizujte ju raz pomocou deploy/deploy.sh na serveri."
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Those keys weren't accepted. Copy them again."
+msgstr "Tieto kľúče neboli prijaté. Skopíruj ich znova."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Tick the box to agree to Google's policy. Press {continue}, then {create}."
+msgstr "Zaškrtni políčko, že súhlasíš so zásadami Google. Ťukni na {continue} a potom na {create}."
+
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Time zone for counts"
 msgstr "Časové pásmo pre počty"
@@ -2006,6 +2102,14 @@ msgstr "Napíšte jeden a ťuknite na + Pridať"
 msgid "Type where you're going"
 msgstr "Napíš cieľ"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Type your app's name, choose your email address from the list, then press {next}."
+msgstr "Napíš názov svojej aplikácie, vyber zo zoznamu svoju e-mailovú adresu a potom ťukni na {next}."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Type your email address and press Enter, then press {next}."
+msgstr "Napíš svoju e-mailovú adresu a stlač Enter, potom ťukni na {next}."
+
 #: priv/static/index.html
 msgid "Type {word} to confirm"
 msgstr "Na potvrdenie napíš {word}"
@@ -2021,6 +2125,10 @@ msgstr "Odblokovať"
 #: priv/static/app.js
 msgid "Unblock {name}?"
 msgstr "Odblokovať používateľa {name}?"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Under {type}, choose {web}."
+msgstr "V časti {type} vyber {web}."
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Undo"
@@ -2069,6 +2177,10 @@ msgstr "Aktualizácie nie sú na tomto serveri nastavené — spustite tam raz s
 #: priv/static/app.js
 msgid "Use here"
 msgstr "Používať tu"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Wait for the message that it's made, and press {select}. Your project's name must now be at the top of the page."
+msgstr "Počkaj na správu, že je projekt vytvorený, a ťukni na {select}. Hore na stránke teraz musí byť názov tvojho projektu."
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Waiting"

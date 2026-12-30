@@ -7,38 +7,65 @@ address: only their name and photo.)
 
 Below, `YOUR-DOMAIN` is your site's address, like `rides.example.com`.
 
+**Installed with the one-line install?** Your setup page walks you through
+this and saves the keys itself: use that instead of step 8 below (the steps
+before it are the same, here with screenshots). Then come back for
+[Going public](#going-public-publish-the-app).
+
 ## 1. Create the keys
 
-1. Go to **[console.cloud.google.com](https://console.cloud.google.com/)** and
-   sign in with your Google account.
-2. Top bar → the project picker → **New Project** → give it your app's
-   name → **Create**. Make sure the new project is selected.
-3. Left menu → **APIs & Services → OAuth consent screen** (on newer screens:
-   **Google Auth Platform → Branding** and **Audience**):
-   - User type: **External**
-   - App name: your app's name. Support email: an address on your Google
-     account (people see it on Google's sign-in screen).
-   - App home page: `https://YOUR-DOMAIN`
-   - Privacy policy: `https://YOUR-DOMAIN/privacy`. Google wants it on the
-     same domain, linked from your home page (Hood Ride's sign-in screen
-     does) and here, the same address in both.
-   - Terms of service (optional): `https://YOUR-DOMAIN/terms`
-   - Scopes: nothing to add. Hood Ride only uses the basic sign-in scopes
-     (`openid` and `profile`).
-   - Test users: add your own Gmail address (see step 3 below).
-4. Left menu → **APIs & Services → Credentials** → **+ Create credentials**
-   → **OAuth client ID**:
-   - Application type: **Web application**
-   - **Authorized redirect URIs**, add exactly:
-     ```
-     https://YOUR-DOMAIN/auth/google/callback
-     ```
-     (and, to try real Google on your own computer,
-     `http://localhost:4000/auth/google/callback`)
-   - Nothing is needed under "Authorized JavaScript origins": Hood Ride
-     signs in on the server, not in the browser.
-   - **Create**, then copy the **Client ID** and **Client secret**.
-5. Put them in your server's settings, `/etc/hoodride/env`:
+Google's button names are in **bold**, as Google writes them (checked on
+Google's pages 2026-12-30).
+
+1. Open **[2-Step Verification](https://myaccount.google.com/signinoptions/twosv)**
+   and turn it on, if it's off: Google asks for it first.
+2. Open **[New Project](https://console.cloud.google.com/projectcreate)**,
+   type any name, and press **Create**.
+
+   ![Project name, then Create](docs/images/google-project.png)
+3. Wait for the message that it's made (under the bell, top right) and press
+   **Select Project** beside your project. Its name must now be at the top of
+   the page.
+
+   ![Notifications: Create Project, then Select Project](docs/images/google-select-project.png)
+4. Open **[Google Auth Platform](https://console.cloud.google.com/auth/overview)**
+   and press **Get started**:
+   - your app's name, and your email address from the list (people see it on
+     Google's sign-in screen) → **Next**;
+
+     ![App name, User support email, Next](docs/images/google-app-info.png)
+   - **External** → **Next**. (Google talks about "test users" here and in
+     step 7: publishing, below, ends that);
+
+     ![External, then Next](docs/images/google-external.png)
+   - your email address, then Enter → **Next**;
+
+     ![Your email address, then Next](docs/images/google-contact.png)
+   - tick the box to agree → **Continue** → **Create**.
+
+     ![The box ticked, Continue, then Create](docs/images/google-agree.png)
+5. Press **Create OAuth client** (or open
+   **[Create OAuth client ID](https://console.cloud.google.com/auth/clients/create)**).
+   Under **Application type** choose **Web application**.
+
+   ![Application type: Web application](docs/images/google-client-type.png)
+6. Scroll down to **Authorized redirect URIs** (not "Authorized JavaScript
+   origins", which stays empty), press **Add URI** there, and paste exactly:
+   ```
+   https://YOUR-DOMAIN/auth/google/callback
+   ```
+   then press **Create**.
+
+   ![Two Add URI buttons: the lower one, under Authorized redirect URIs](docs/images/google-redirect.png)
+
+   ![The address pasted under URIs 1, then Create](docs/images/google-redirect-address.png)
+7. Copy the **Client ID** and the **Client secret** before you close that
+   window: Google never shows the secret again. (Lost it? Open
+   **[Clients](https://console.cloud.google.com/auth/clients)**, choose
+   yours, and press **Add secret** for a new one.)
+
+   ![The copy buttons beside Client ID and Client secret](docs/images/google-keys.png)
+8. Put them in your server's settings, `/etc/hoodride/env`:
    ```
    GOOGLE_CLIENT_ID=…
    GOOGLE_CLIENT_SECRET=…
@@ -46,11 +73,14 @@ Below, `YOUR-DOMAIN` is your site's address, like `rides.example.com`.
    then `sudo systemctl restart hoodride`. Keep the secret private: never
    put it in the code or in git.
 
+Under **Data Access** there's nothing to add: Hood Ride only uses the basic
+sign-in scopes (`openid` and `profile`).
+
 ## 2. If sign-in fails
 
 **"Error 400: redirect_uri_mismatch"** (or "Invalid redirect_uri") is the
 most common problem. The address Hood Ride sends must match the one in
-step 4 **exactly**:
+step 6 **exactly**:
 
 - `https`, not `http`;
 - the same domain as `PHX_HOST` in `/etc/hoodride/env`, with nothing extra
@@ -59,19 +89,73 @@ step 4 **exactly**:
 
 Changes in Google's console can take a few minutes to apply.
 
-**"Access blocked: this app's request is invalid"**, or only some people
-can sign in: see "Who can sign in" below.
-
 ## 3. Who can sign in
 
-- **Testing (where every new project starts):** only the Google accounts
-  listed under **Test users** can sign in, up to 100. Good for trying it
-  with friends: add their Gmail addresses there.
-- **Anyone:** **Audience → Publish app**. Any Google account can then sign
-  in (Hood Ride has no sign-up limit of its own). To show your app's name
-  and logo on Google's screen, Google's **brand verification** asks for a
-  verified home page domain (Google Search Console) and your privacy policy.
-  After publishing, try signing in with an account that is NOT a test user.
+**Anyone with a Google account, from the start.** Google calls a new project
+"Testing" and keeps a list of test users, but that list doesn't apply here:
+Hood Ride asks only for the basic name and photo, and for those
+[Google lets everyone in](https://support.google.com/cloud/answer/15549945).
+To choose who gets in, turn on approvals in the admin panel.
+
+### Going public: publish the app
+
+Before you open your site to people:
+
+1. Open **[Branding](https://console.cloud.google.com/auth/branding)**. Your
+   project's name must be at the top of the page: if it's another one, press
+   it and choose yours. Then fill in, under **App domain**:
+   - **Application home page**: `https://YOUR-DOMAIN`
+   - **Application privacy policy link**: `https://YOUR-DOMAIN/privacy`
+   - **Application terms of service link**: `https://YOUR-DOMAIN/terms`
+
+   Leave the logo empty for now, and press **Save**.
+
+   ![App domain: home page, privacy policy and terms of service links](docs/images/google-branding.png)
+2. Open **[Audience](https://console.cloud.google.com/auth/audience)**, press
+   **Publish app**, then **Confirm**. (Is the button grey? Step 1 isn't
+   finished.)
+
+   ![Under Publishing status, Publish app](docs/images/google-publish.png)
+
+   ![Push to production? Confirm](docs/images/google-publish-confirm.png)
+
+It now says **In production**: anyone with a Google account can sign in.
+That's all Google needs (done from start to finish on 2026-12-30, with no
+logo and no verification).
+
+### Optional: your name and logo on Google's screen
+
+Without this, sign-in works the same, but Google's screen shows only your web
+address. With it, people see your app's name and logo. Google first checks
+that they're really yours ("brand verification"). Once you add a logo, this
+check is required.
+
+1. **Prove the domain is yours.** Open
+   **[Google Search Console](https://search.google.com/search-console)** with
+   the same Google account and press **Add a website** (or, if you already
+   have one there, the list at the top left, then **Add property**). Under
+   **Domain**, type your main domain only: `example.com`, not
+   `rides.example.com`. Press **Continue**.
+
+   ![On the left, Domain: your domain, then Continue](docs/images/search-console-domain.png)
+2. Google shows a text that starts with `google-site-verification=`. Copy it.
+3. In Cloudflare,
+   **[open your DNS records](https://dash.cloudflare.com/?to=/:account/:zone/dns/records)**
+   and press **Add record**: Type `TXT`, Name `@`, and paste the text as the
+   Content. Press **Save**.
+4. Back in Search Console, press **Verify**. Not found yet? It can take from a
+   few minutes to a few days: try again later. Keep the record in Cloudflare
+   for good, or Google stops counting the domain as yours.
+5. Open **[Branding](https://console.cloud.google.com/auth/branding)** again.
+   Add your logo (square, 120 by 120 pixels, JPG, PNG or BMP, under 1 MB) and
+   press **Save**.
+6. Press **Verify Branding**. It usually takes a few minutes; if a person at
+   Google has to look, it can take days. If it says there are issues, press
+   **View issues** to see what to fix.
+7. When it says **Ready to publish**, press **Publish branding** within 7
+   days, or Google asks you to verify again.
+
+Changing the name, logo or these addresses later may need steps 6 and 7 again.
 
 ## 4. Real Google on your own computer (optional)
 
@@ -80,7 +164,7 @@ user instead, so you don't need keys to try Hood Ride. To try real Google
 there:
 
 1. Add `http://localhost:4000/auth/google/callback` to the redirect URIs
-   (step 4 above).
+   (step 6 above).
 2. Start the app with the keys:
    - PowerShell: `$env:GOOGLE_CLIENT_ID = "…"; $env:GOOGLE_CLIENT_SECRET = "…"; mix phx.server`
    - macOS/Linux: `GOOGLE_CLIENT_ID=… GOOGLE_CLIENT_SECRET=… mix phx.server`

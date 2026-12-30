@@ -177,6 +177,10 @@ defmodule HoodrideWeb.Router do
 
     get "/", AdminController, :index
     get "/claim", AdminController, :claim
+    # (a new server's setup, before anyone can sign in: only with its
+    # one-time link — HoodrideWeb.SetupController)
+    get "/setup", SetupController, :page
+    post "/setup/keys", SetupController, :keys
     post "/sign-out", AdminController, :sign_out
   end
 

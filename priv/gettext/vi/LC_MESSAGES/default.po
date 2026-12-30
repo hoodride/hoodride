@@ -479,6 +479,10 @@ msgstr "Đang kiểm tra xem ứng dụng có phản hồi không"
 msgid "Checking…"
 msgstr "Đang kiểm tra…"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Choose {external}, then press {next}."
+msgstr "Chọn {external}, rồi nhấn {next}."
+
 #: priv/static/index.html
 msgid "Choose…"
 msgstr "Chọn…"
@@ -543,7 +547,7 @@ msgstr "Tiếp tục với Facebook"
 msgid "Continue with Google"
 msgstr "Tiếp tục với Google"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/setup_controller.ex, priv/static/app.js
 msgid "Copied ✓"
 msgstr "Đã sao chép ✓"
 
@@ -554,6 +558,10 @@ msgstr "Sao chép"
 #: priv/static/app.js
 msgid "Copy message"
 msgstr "Sao chép tin nhắn"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Copy the address"
+msgstr "Sao chép địa chỉ"
 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Copying the database"
@@ -643,7 +651,7 @@ msgstr "Hiện không thể làm mới — hãy thử lại sau"
 msgid "Couldn't save it on this phone"
 msgstr "Không lưu được trên điện thoại này"
 
-#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex, lib/hoodride_web/controllers/setup_controller.ex, priv/static/app.js
 msgid "Couldn't save right now — try again in a moment."
 msgstr "Hiện không thể lưu — hãy thử lại sau giây lát."
 
@@ -861,6 +869,10 @@ msgstr "Đặt tên cho nó"
 msgid "Give this driver a minute before asking again"
 msgstr "Hãy đợi tài xế này một phút trước khi yêu cầu lại"
 
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/setup_controller.ex
+msgid "Go back to your terminal and run the install line again."
+msgstr "Hãy quay lại cửa sổ dòng lệnh (terminal) và chạy lại lệnh cài đặt."
+
 #: priv/static/notfound.html
 msgid "Go to {brand}"
 msgstr "Đến {brand}"
@@ -882,6 +894,18 @@ msgstr "Google quay lại với một tài khoản khác — hãy chọn tài kh
 #: priv/static/index.html
 msgid "Google can take a little while"
 msgstr "Google có thể mất một chút thời gian"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Google can take from 5 minutes to a few hours to accept new keys. If it shows an error, wait a little and try again."
+msgstr "Google có thể mất từ 5 phút đến vài giờ để chấp nhận khóa mới. Nếu thấy báo lỗi, hãy chờ một lát rồi thử lại."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Google shows two keys. Copy each one into its box below BEFORE you close Google's window: it never shows the secret again."
+msgstr "Google hiển thị hai khóa. Hãy sao chép từng khóa vào ô tương ứng bên dưới TRƯỚC KHI đóng cửa sổ của Google: Google sẽ không bao giờ hiển thị lại Client secret."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Google sign-in"
+msgstr "Đăng nhập bằng Google"
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -935,6 +959,10 @@ msgstr "Trong bản demo: chỉ trên trang này"
 msgid "Installing {version}"
 msgstr "Đang cài đặt {version}"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "It's taking longer than it should."
+msgstr "Việc này đang lâu hơn bình thường."
+
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Joined {date}"
 msgstr "Tham gia ngày {date}"
@@ -951,11 +979,15 @@ msgstr "Giữ lệnh cấm"
 msgid "Keep the ban on {name}"
 msgstr "Giữ lệnh cấm: {name}"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Keep this page open. Google opens in another tab: do a step there, then come back for the next."
+msgstr "Hãy để trang này mở. Google mở trong một thẻ khác: làm một bước ở đó, rồi quay lại đây để xem bước tiếp theo."
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Kept on this phone until you sign out"
 msgstr "Lưu trên điện thoại này đến khi bạn đăng xuất"
 
-#: lib/hoodride_web/controllers/page_controller.ex, priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/page_controller.ex, priv/static/index.html
 msgid "Language"
 msgstr "Ngôn ngữ"
 
@@ -1006,6 +1038,10 @@ msgstr "Logo (tốt nhất là ảnh vuông)"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Look"
 msgstr "Giao diện"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Lost the secret? On Google's page, open {clients}, choose yours, and press {add_secret} for a new one."
+msgstr "Mất Client secret? Trên trang của Google, mở {clients}, chọn mục của bạn, rồi nhấn {add_secret} để tạo cái mới."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Made admin"
@@ -1263,6 +1299,18 @@ msgstr "Mở chỉ đường bằng"
 msgid "Open the dashboard"
 msgstr "Mở bảng điều khiển"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Open {link} and press {start}."
+msgstr "Mở {link} rồi nhấn {start}."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Open {link} and turn it on, if it's off. Google asks for it first."
+msgstr "Mở {link} và bật lên nếu đang tắt. Google yêu cầu làm việc này trước."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Open {link}. Type any name for the project, then press {create}."
+msgstr "Mở {link}. Nhập tên bất kỳ cho dự án, rồi nhấn {create}."
+
 #: priv/static/index.html
 msgid "Optional. When a ride starts, it's sent to the person you ride with, so they can call you if something's left behind. They keep it in their trips."
 msgstr "Không bắt buộc. Khi chuyến đi bắt đầu, số này được gửi cho người đi cùng bạn, để họ gọi cho bạn nếu có đồ bị bỏ quên. Họ lưu nó trong các chuyến đi của họ."
@@ -1294,6 +1342,10 @@ msgstr "Không tìm thấy trang"
 msgid "Page not found — {brand}"
 msgstr "Không tìm thấy trang — {brand}"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Paste this address, then press {create}. Leave the rest as it is."
+msgstr "Dán địa chỉ này, rồi nhấn {create}. Giữ nguyên các phần còn lại."
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Payment I accept"
 msgstr "Cách thanh toán tôi nhận"
@@ -1305,6 +1357,10 @@ msgstr "Vấn đề thanh toán"
 #: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "People"
 msgstr "Người dùng"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "People sign in with Google. Your site needs its own two keys from Google: free, about 10 minutes, done once."
+msgstr "Mọi người đăng nhập bằng Google. Trang web của bạn cần hai khóa riêng từ Google: miễn phí, khoảng 10 phút, chỉ làm một lần."
 
 #: priv/static/app.js
 msgid "Pick a reason"
@@ -1329,6 +1385,10 @@ msgstr "Điểm đón: quá dài — tối đa {n}"
 #: priv/static/index.html
 msgid "Please read and agree to our {terms} and {privacy}."
 msgstr "Vui lòng đọc và đồng ý với {terms} và {privacy} của chúng tôi."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Press {client}. Can't find it? Open {link}."
+msgstr "Nhấn {client}. Không tìm thấy? Mở {link}."
 
 #: priv/static/index.html
 msgid "Privacy Policy"
@@ -1604,7 +1664,7 @@ msgstr "Đang chạy: {version}"
 msgid "Safari Websites (or your browser's name, if you don't use Safari)"
 msgstr "Trang web Safari (hoặc tên trình duyệt của bạn, nếu bạn không dùng Safari)"
 
-#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js, priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/setup_controller.ex, priv/static/app.js, priv/static/index.html
 msgid "Save"
 msgstr "Lưu"
 
@@ -1624,6 +1684,10 @@ msgstr "Địa điểm đã lưu"
 msgid "Saved."
 msgstr "Đã lưu."
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Saving the keys and restarting the app…"
+msgstr "Đang lưu các khóa và khởi động lại ứng dụng…"
+
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Scam or spam"
 msgstr "Lừa đảo hoặc thư rác"
@@ -1631,6 +1695,10 @@ msgstr "Lừa đảo hoặc thư rác"
 #: priv/static/index.html
 msgid "Scan this with your phone's camera to open it."
 msgstr "Quét mã này bằng camera điện thoại để mở."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Scroll down to {redirect} and press {add} there. There are two of these buttons: not the first one."
+msgstr "Cuộn xuống {redirect} và nhấn {add} ở đó. Có hai nút như vậy: không phải nút đầu tiên."
 
 #: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Search"
@@ -1643,6 +1711,10 @@ msgstr "Tìm theo tên"
 #: priv/static/index.html
 msgid "Search languages"
 msgstr "Tìm ngôn ngữ"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "See screenshots of these steps"
+msgstr "Xem ảnh chụp màn hình các bước này"
 
 #: priv/static/index.html
 msgid "Send"
@@ -1712,11 +1784,11 @@ msgstr "Hiện hoặc ẩn thông tin ghi công của bản đồ"
 msgid "Shown wherever the app shows its car or raised hand — on buttons and the map."
 msgstr "Hiện ở mọi nơi ứng dụng hiện xe hoặc bàn tay giơ lên — trên các nút và trên bản đồ."
 
-#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex, lib/hoodride_web/controllers/setup_controller.ex
 msgid "Sign in with Google"
 msgstr "Đăng nhập bằng Google"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/setup_controller.ex
 msgid "Sign in with Google to become this install's admin."
 msgstr "Đăng nhập bằng Google để trở thành quản trị viên của bản cài đặt này."
 
@@ -1777,6 +1849,10 @@ msgstr "Đang bắt đầu cập nhật…"
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Starting {version}"
 msgstr "Đang khởi động {version}"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Still an error? Enter the keys again"
+msgstr "Vẫn báo lỗi? Nhập lại các khóa"
 
 #: priv/static/app.js
 msgid "Still finding where you are — try again in a moment, or tap 📍 and pick it on the map"
@@ -1842,6 +1918,14 @@ msgstr "Có vẻ đây không phải số điện thoại"
 msgid "That driver isn't around anymore"
 msgstr "Tài xế đó không còn ở gần nữa"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "That isn't a Client ID. It ends with .apps.googleusercontent.com."
+msgstr "Đó không phải là Client ID. Client ID kết thúc bằng .apps.googleusercontent.com."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "That isn't a Client secret. Copy it again."
+msgstr "Đó không phải là Client secret. Hãy sao chép lại."
+
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "That line is too long."
 msgstr "Dòng chữ đó quá dài."
@@ -1881,6 +1965,10 @@ msgstr "Tài xế thấy số tiền trước khi nhận. Để trống nếu mu
 #: priv/static/index.html
 msgid "The driver sees this before accepting. Put addresses in Pickup and Destination."
 msgstr "Tài xế thấy nội dung này trước khi nhận. Ghi địa chỉ vào Điểm đón và Điểm đến."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "The keys are saved."
+msgstr "Đã lưu các khóa."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "The last admin can't be removed."
@@ -1950,6 +2038,14 @@ msgstr "Trang này không tồn tại."
 msgid "This version wasn't installed by an update: it was built on the server, or installed before updates existed. Update it once with deploy/deploy.sh on the server."
 msgstr "Phiên bản này không được cài bằng một bản cập nhật: nó được dựng trên máy chủ, hoặc được cài trước khi có tính năng cập nhật. Hãy cập nhật một lần bằng deploy/deploy.sh trên máy chủ."
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Those keys weren't accepted. Copy them again."
+msgstr "Các khóa đó không được chấp nhận. Hãy sao chép lại."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Tick the box to agree to Google's policy. Press {continue}, then {create}."
+msgstr "Đánh dấu vào ô để đồng ý với chính sách của Google. Nhấn {continue}, rồi nhấn {create}."
+
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Time zone for counts"
 msgstr "Múi giờ để đếm"
@@ -2002,6 +2098,14 @@ msgstr "Nhập một cách, rồi chạm + Thêm"
 msgid "Type where you're going"
 msgstr "Nhập nơi bạn đến"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Type your app's name, choose your email address from the list, then press {next}."
+msgstr "Nhập tên ứng dụng của bạn, chọn địa chỉ email của bạn trong danh sách, rồi nhấn {next}."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Type your email address and press Enter, then press {next}."
+msgstr "Nhập địa chỉ email của bạn và nhấn phím Enter, rồi nhấn {next}."
+
 #: priv/static/index.html
 msgid "Type {word} to confirm"
 msgstr "Nhập {word} để xác nhận"
@@ -2017,6 +2121,10 @@ msgstr "Bỏ chặn"
 #: priv/static/app.js
 msgid "Unblock {name}?"
 msgstr "Bỏ chặn {name}?"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Under {type}, choose {web}."
+msgstr "Trong mục {type}, chọn {web}."
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Undo"
@@ -2065,6 +2173,10 @@ msgstr "Máy chủ này chưa thiết lập cập nhật — hãy chạy sudo ba
 #: priv/static/app.js
 msgid "Use here"
 msgstr "Dùng ở đây"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Wait for the message that it's made, and press {select}. Your project's name must now be at the top of the page."
+msgstr "Chờ thông báo dự án đã được tạo, rồi nhấn {select}. Lúc này tên dự án của bạn phải nằm ở đầu trang."
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Waiting"

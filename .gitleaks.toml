@@ -17,7 +17,10 @@ regex = '''secret_key_base:\s*"([^"\s]{20,})"'''
 secretGroup = 1
 keywords = ["secret_key_base"]
 
+# (2026-12-30) each names its rules: without targetRules gitleaks 8.30.1
+# skips the WHOLE file, whatever the regexes say
 [[allowlists]]
+targetRules = ["phoenix-secret-key-base", "generic-api-key"]
 description = "The keys for running on your own computer and in tests. The server's own key is set only in /etc/hoodride/env (config/runtime.exs) and is never in the code."
 condition = "AND"
 paths = ['''^(\./)?config/(dev|test)\.exs$''']
@@ -25,7 +28,15 @@ regexTarget = "line"
 regexes = ['''^\s*secret_key_base: "''']
 
 [[allowlists]]
+targetRules = ["generic-api-key"]
 description = "The sample WebSocket key from the WebSocket standard itself (RFC 6455: base64 of 'the sample nonce'), used in a test."
 condition = "AND"
 paths = ['''^(\./)?test/hoodride_web/ws_frame_limit_test\.exs$''']
 regexes = ['''^dGhlIHNhbXBsZSBub25jZQ==$''']
+
+[[allowlists]]
+targetRules = ["generic-api-key"]
+description = "The project's PUBLIC release key (minisign), the one in deploy/release.pub: the installer checks what it downloads with it. A test keeps the two the same."
+condition = "AND"
+paths = ['''^(\./)?deploy/install\.sh$''']
+regexes = ['''^RWRvwwEzSE4VxfHkj/ddYnxPq1ljTbCo6JWuAuR22anYwimhAhYq7EdK$''']

@@ -27,9 +27,6 @@ defmodule Hoodride.Admin do
 
   @settings_key {__MODULE__, :settings}
 
-  @doc "How long an admin link works, in minutes (Phoenix's sign-in links)."
-  def claim_minutes, do: div(Hoodride.Limits.admin_link_ms(), 60_000)
-
   @doc """
   The admin identity for a signed-in account: `"google:<sub>"` — or nil
   for a sign-in that can't be an admin (Facebook; this machine's dev login
@@ -81,7 +78,7 @@ defmodule Hoodride.Admin do
     with {:ok, raw} <- Base.url_decode64(code, padding: false),
          true <- byte_size(raw) == Hoodride.Limits.admin_link_bytes() do
       hash = :crypto.hash(:sha256, raw)
-      since = System.os_time(:second) - div(Hoodride.Limits.admin_link_ms(), 1000)
+      since = System.os_time(:second) - div(Hoodride.Setup.link_ms(), 1000)
 
       {:ok, result} =
         Repo.transaction(fn ->
@@ -124,7 +121,7 @@ defmodule Hoodride.Admin do
     with {:ok, raw} <- Base.url_decode64(code, padding: false),
          true <- byte_size(raw) == Hoodride.Limits.admin_link_bytes() do
       hash = :crypto.hash(:sha256, raw)
-      since = System.os_time(:second) - div(Hoodride.Limits.admin_link_ms(), 1000)
+      since = System.os_time(:second) - div(Hoodride.Setup.link_ms(), 1000)
       Repo.exists?(from(c in "admin_claims", where: c.hash == ^hash and c.inserted_at > ^since))
     else
       _ -> false
@@ -326,7 +323,8 @@ defmodule Hoodride.Admin do
     q =
       case last do
         {at, id} when is_integer(at) and is_integer(id) ->
-          where(q, [a], a.at < ^at or (a.at == ^at and a.id < ^id))
+          # (as a pair: Moderation.people_page/4)
+          where(q, [a], fragment("(?, ?) < (?, ?)", a.at, a.id, ^at, ^id))
 
         _ ->
           q

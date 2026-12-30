@@ -479,6 +479,10 @@ msgstr "Provjera odgovara li aplikacija"
 msgid "Checking…"
 msgstr "Provjera…"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Choose {external}, then press {next}."
+msgstr "Odaberi {external}, zatim dodirni {next}."
+
 #: priv/static/index.html
 msgid "Choose…"
 msgstr "Odaberi…"
@@ -543,7 +547,7 @@ msgstr "Nastavi putem Facebooka"
 msgid "Continue with Google"
 msgstr "Nastavi putem Googlea"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/setup_controller.ex, priv/static/app.js
 msgid "Copied ✓"
 msgstr "Kopirano ✓"
 
@@ -554,6 +558,10 @@ msgstr "Kopiraj"
 #: priv/static/app.js
 msgid "Copy message"
 msgstr "Kopiraj poruku"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Copy the address"
+msgstr "Kopiraj adresu"
 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Copying the database"
@@ -643,7 +651,7 @@ msgstr "Osvježavanje trenutačno nije uspjelo – pokušaj kasnije"
 msgid "Couldn't save it on this phone"
 msgstr "Nije moguće spremiti na ovaj telefon"
 
-#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex, lib/hoodride_web/controllers/setup_controller.ex, priv/static/app.js
 msgid "Couldn't save right now — try again in a moment."
 msgstr "Spremanje trenutačno nije uspjelo – pokušaj za koji trenutak."
 
@@ -863,6 +871,10 @@ msgstr "Daj mu naziv"
 msgid "Give this driver a minute before asking again"
 msgstr "Daj ovom vozaču minutu prije nego što ponovno zatražiš"
 
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/setup_controller.ex
+msgid "Go back to your terminal and run the install line again."
+msgstr "Vrati se u terminal i ponovno pokreni naredbu za instalaciju."
+
 #: priv/static/notfound.html
 msgid "Go to {brand}"
 msgstr "Idi na {brand}"
@@ -884,6 +896,18 @@ msgstr "Google se vratio s drugim računom — odaberi račun kojim si prijavlje
 #: priv/static/index.html
 msgid "Google can take a little while"
 msgstr "Prijava putem Googlea može malo potrajati"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Google can take from 5 minutes to a few hours to accept new keys. If it shows an error, wait a little and try again."
+msgstr "Može proći od 5 minuta do nekoliko sati dok Google ne prihvati nove ključeve. Ako se pojavi pogreška, pričekaj malo i pokušaj ponovno."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Google shows two keys. Copy each one into its box below BEFORE you close Google's window: it never shows the secret again."
+msgstr "Google prikazuje dva ključa. Kopiraj svaki u njegovo polje ispod PRIJE nego što zatvoriš Googleov prozor: Client secret više se nikad neće prikazati."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Google sign-in"
+msgstr "Prijava putem Googlea"
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -937,6 +961,10 @@ msgstr "U demu: samo na ovoj stranici"
 msgid "Installing {version}"
 msgstr "Instaliranje {version}"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "It's taking longer than it should."
+msgstr "Ovo traje dulje nego što bi trebalo."
+
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Joined {date}"
 msgstr "Pridružio se {date}"
@@ -953,11 +981,15 @@ msgstr "Zadrži suspenziju"
 msgid "Keep the ban on {name}"
 msgstr "Zadrži suspenziju: {name}"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Keep this page open. Google opens in another tab: do a step there, then come back for the next."
+msgstr "Ostavi ovu stranicu otvorenom. Google se otvara u drugoj kartici: ondje napravi jedan korak, pa se vrati po sljedeći."
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Kept on this phone until you sign out"
 msgstr "Čuvaju se na ovom telefonu dok se ne odjaviš"
 
-#: lib/hoodride_web/controllers/page_controller.ex, priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/page_controller.ex, priv/static/index.html
 msgid "Language"
 msgstr "Jezik"
 
@@ -1008,6 +1040,10 @@ msgstr "Logotip (najbolje kvadratna slika)"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Look"
 msgstr "Izgled"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Lost the secret? On Google's page, open {clients}, choose yours, and press {add_secret} for a new one."
+msgstr "Client secret je izgubljen? Na Googleovoj stranici otvori {clients}, odaberi svoj s popisa i dodirni {add_secret} za novi."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Made admin"
@@ -1265,6 +1301,18 @@ msgstr "Otvori upute u aplikaciji"
 msgid "Open the dashboard"
 msgstr "Otvori nadzornu ploču"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Open {link} and press {start}."
+msgstr "Otvori {link} i dodirni {start}."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Open {link} and turn it on, if it's off. Google asks for it first."
+msgstr "Otvori {link} i uključi to ako je isključeno. Google to traži prije svega ostalog."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Open {link}. Type any name for the project, then press {create}."
+msgstr "Otvori {link}. Upiši bilo koji naziv projekta, zatim dodirni {create}."
+
 #: priv/static/index.html
 msgid "Optional. When a ride starts, it's sent to the person you ride with, so they can call you if something's left behind. They keep it in their trips."
 msgstr "Neobavezno. Kad vožnja počne, šalje se osobi s kojom se voziš, da te može nazvati ako nešto ostane u autu. Ona ga čuva u svojim vožnjama."
@@ -1296,6 +1344,10 @@ msgstr "Stranica nije pronađena"
 msgid "Page not found — {brand}"
 msgstr "Stranica nije pronađena — {brand}"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Paste this address, then press {create}. Leave the rest as it is."
+msgstr "Zalijepi ovu adresu, zatim dodirni {create}. Ostalo ostavi kako jest."
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Payment I accept"
 msgstr "Plaćanja koja primam"
@@ -1307,6 +1359,10 @@ msgstr "Problem s plaćanjem"
 #: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "People"
 msgstr "Ljudi"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "People sign in with Google. Your site needs its own two keys from Google: free, about 10 minutes, done once."
+msgstr "Ljudi se prijavljuju putem Googlea. Tvojoj stranici za to trebaju njezina dva ključa od Googlea: besplatno, oko 10 minuta, samo jednom."
 
 #: priv/static/app.js
 msgid "Pick a reason"
@@ -1331,6 +1387,10 @@ msgstr "Preuzimanje: predugo — najviše {n}"
 #: priv/static/index.html
 msgid "Please read and agree to our {terms} and {privacy}."
 msgstr "Pročitaj i prihvati dokumente {terms} i {privacy}."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Press {client}. Can't find it? Open {link}."
+msgstr "Dodirni {client}. Ne možeš to pronaći? Otvori {link}."
 
 #: priv/static/index.html
 msgid "Privacy Policy"
@@ -1608,7 +1668,7 @@ msgstr "Radi: {version}"
 msgid "Safari Websites (or your browser's name, if you don't use Safari)"
 msgstr "Safari web-stranice (ili naziv tvog preglednika ako ne koristiš Safari)"
 
-#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js, priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/setup_controller.ex, priv/static/app.js, priv/static/index.html
 msgid "Save"
 msgstr "Spremi"
 
@@ -1628,6 +1688,10 @@ msgstr "Spremljena mjesta"
 msgid "Saved."
 msgstr "Spremljeno."
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Saving the keys and restarting the app…"
+msgstr "Spremanje ključeva i ponovno pokretanje aplikacije…"
+
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Scam or spam"
 msgstr "Prevara ili neželjena pošta"
@@ -1635,6 +1699,10 @@ msgstr "Prevara ili neželjena pošta"
 #: priv/static/index.html
 msgid "Scan this with your phone's camera to open it."
 msgstr "Skeniraj ovo kamerom mobitela da ga otvoriš."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Scroll down to {redirect} and press {add} there. There are two of these buttons: not the first one."
+msgstr "Pomakni se dolje do {redirect} i ondje dodirni {add}. Dva su takva gumba: ne onaj prvi."
 
 #: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Search"
@@ -1647,6 +1715,10 @@ msgstr "Traži po imenu"
 #: priv/static/index.html
 msgid "Search languages"
 msgstr "Pretraži jezike"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "See screenshots of these steps"
+msgstr "Pogledajte snimke zaslona ovih koraka"
 
 #: priv/static/index.html
 msgid "Send"
@@ -1716,11 +1788,11 @@ msgstr "Prikaži ili sakrij izvore karte"
 msgid "Shown wherever the app shows its car or raised hand — on buttons and the map."
 msgstr "Prikazuje se svugdje gdje aplikacija prikazuje auto ili podignutu ruku — na gumbima i na karti."
 
-#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex, lib/hoodride_web/controllers/setup_controller.ex
 msgid "Sign in with Google"
 msgstr "Prijavi se putem Googlea"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/setup_controller.ex
 msgid "Sign in with Google to become this install's admin."
 msgstr "Prijavi se putem Googlea da postaneš administrator ove instalacije."
 
@@ -1781,6 +1853,10 @@ msgstr "Pokretanje ažuriranja…"
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Starting {version}"
 msgstr "Pokretanje {version}"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Still an error? Enter the keys again"
+msgstr "I dalje pogreška? Ponovno unesi ključeve"
 
 #: priv/static/app.js
 msgid "Still finding where you are — try again in a moment, or tap 📍 and pick it on the map"
@@ -1846,6 +1922,14 @@ msgstr "To ne izgleda kao broj telefona"
 msgid "That driver isn't around anymore"
 msgstr "Taj vozač više nije u blizini"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "That isn't a Client ID. It ends with .apps.googleusercontent.com."
+msgstr "To nije Client ID. Client ID završava na .apps.googleusercontent.com."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "That isn't a Client secret. Copy it again."
+msgstr "To nije Client secret. Kopiraj ga ponovno."
+
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "That line is too long."
 msgstr "Taj je tekst predug."
@@ -1885,6 +1969,10 @@ msgstr "Vozač vidi iznos prije prihvaćanja. Ostavi prazno ako tražiš besplat
 #: priv/static/index.html
 msgid "The driver sees this before accepting. Put addresses in Pickup and Destination."
 msgstr "Vozač to vidi prije prihvaćanja. Adrese upiši u Preuzimanje i Odredište."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "The keys are saved."
+msgstr "Ključevi su spremljeni."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "The last admin can't be removed."
@@ -1954,6 +2042,14 @@ msgstr "Ova stranica ne postoji."
 msgid "This version wasn't installed by an update: it was built on the server, or installed before updates existed. Update it once with deploy/deploy.sh on the server."
 msgstr "Ova verzija nije instalirana ažuriranjem: izgrađena je na poslužitelju ili instalirana prije nego što su ažuriranja postojala. Ažuriraj je jednom pomoću deploy/deploy.sh na poslužitelju."
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Those keys weren't accepted. Copy them again."
+msgstr "Ti ključevi nisu prihvaćeni. Kopiraj ih ponovno."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Tick the box to agree to Google's policy. Press {continue}, then {create}."
+msgstr "Označi kvačicom da prihvaćaš Googleova pravila. Dodirni {continue}, zatim {create}."
+
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Time zone for counts"
 msgstr "Vremenska zona za brojanje"
@@ -2006,6 +2102,14 @@ msgstr "Upišite jedan pa dodirnite + Dodaj"
 msgid "Type where you're going"
 msgstr "Napiši kamo ideš"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Type your app's name, choose your email address from the list, then press {next}."
+msgstr "Upiši naziv svoje aplikacije, odaberi svoju adresu e-pošte s popisa, zatim dodirni {next}."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Type your email address and press Enter, then press {next}."
+msgstr "Upiši svoju adresu e-pošte i pritisni Enter, zatim dodirni {next}."
+
 #: priv/static/index.html
 msgid "Type {word} to confirm"
 msgstr "Upiši {word} za potvrdu"
@@ -2021,6 +2125,10 @@ msgstr "Deblokiraj"
 #: priv/static/app.js
 msgid "Unblock {name}?"
 msgstr "Deblokirati korisnika {name}?"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Under {type}, choose {web}."
+msgstr "Pod {type} odaberi {web}."
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Undo"
@@ -2069,6 +2177,10 @@ msgstr "Ažuriranja nisu postavljena na ovom poslužitelju — ondje jednom pokr
 #: priv/static/app.js
 msgid "Use here"
 msgstr "Koristi ovdje"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Wait for the message that it's made, and press {select}. Your project's name must now be at the top of the page."
+msgstr "Pričekaj poruku da je projekt izrađen i dodirni {select}. Naziv tvog projekta sada mora biti na vrhu stranice."
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Waiting"

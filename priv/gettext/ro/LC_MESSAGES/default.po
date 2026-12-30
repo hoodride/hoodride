@@ -479,6 +479,10 @@ msgstr "Se verifică dacă aplicația răspunde"
 msgid "Checking…"
 msgstr "Se verifică…"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Choose {external}, then press {next}."
+msgstr "Alege {external}, apoi atinge {next}."
+
 #: priv/static/index.html
 msgid "Choose…"
 msgstr "Alege…"
@@ -543,7 +547,7 @@ msgstr "Continuă cu Facebook"
 msgid "Continue with Google"
 msgstr "Continuă cu Google"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/setup_controller.ex, priv/static/app.js
 msgid "Copied ✓"
 msgstr "Copiat ✓"
 
@@ -554,6 +558,10 @@ msgstr "Copiază"
 #: priv/static/app.js
 msgid "Copy message"
 msgstr "Copiază mesajul"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Copy the address"
+msgstr "Copiază adresa"
 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Copying the database"
@@ -643,7 +651,7 @@ msgstr "Nu s-a putut reîmprospăta acum – încearcă mai târziu"
 msgid "Couldn't save it on this phone"
 msgstr "Nu s-a putut salva pe acest telefon"
 
-#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex, lib/hoodride_web/controllers/setup_controller.ex, priv/static/app.js
 msgid "Couldn't save right now — try again in a moment."
 msgstr "Nu s-a putut salva acum – încearcă din nou peste câteva clipe."
 
@@ -863,6 +871,10 @@ msgstr "Dă-i un nume"
 msgid "Give this driver a minute before asking again"
 msgstr "Lasă-i acestui șofer un minut înainte să ceri din nou"
 
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/setup_controller.ex
+msgid "Go back to your terminal and run the install line again."
+msgstr "Întoarce-te în terminal și rulează din nou linia de instalare."
+
 #: priv/static/notfound.html
 msgid "Go to {brand}"
 msgstr "Mergi la {brand}"
@@ -884,6 +896,18 @@ msgstr "Google s-a întors cu alt cont — alege contul cu care ești conectat."
 #: priv/static/index.html
 msgid "Google can take a little while"
 msgstr "Google poate dura puțin"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Google can take from 5 minutes to a few hours to accept new keys. If it shows an error, wait a little and try again."
+msgstr "Google poate avea nevoie de la 5 minute până la câteva ore ca să accepte cheile noi. Dacă apare o eroare, așteaptă puțin și încearcă din nou."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Google shows two keys. Copy each one into its box below BEFORE you close Google's window: it never shows the secret again."
+msgstr "Google arată două chei. Copiază fiecare cheie în caseta ei de mai jos ÎNAINTE să închizi fereastra Google: nu mai arată niciodată codul Client secret."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Google sign-in"
+msgstr "Conectare cu Google"
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -937,6 +961,10 @@ msgstr "În demo: doar pe această pagină"
 msgid "Installing {version}"
 msgstr "Se instalează {version}"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "It's taking longer than it should."
+msgstr "Durează mai mult decât ar trebui."
+
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Joined {date}"
 msgstr "Înscris pe {date}"
@@ -953,11 +981,15 @@ msgstr "Păstrează suspendarea"
 msgid "Keep the ban on {name}"
 msgstr "Păstrează suspendarea: {name}"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Keep this page open. Google opens in another tab: do a step there, then come back for the next."
+msgstr "Ține pagina aceasta deschisă. Google se deschide în altă filă: fă un pas acolo, apoi revino aici pentru următorul."
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Kept on this phone until you sign out"
 msgstr "Păstrate pe acest telefon până te deconectezi"
 
-#: lib/hoodride_web/controllers/page_controller.ex, priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/page_controller.ex, priv/static/index.html
 msgid "Language"
 msgstr "Limbă"
 
@@ -1008,6 +1040,10 @@ msgstr "Logo (cel mai bine o imagine pătrată)"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Look"
 msgstr "Aspect"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Lost the secret? On Google's page, open {clients}, choose yours, and press {add_secret} for a new one."
+msgstr "Ai pierdut codul Client secret? Pe pagina Google, deschide {clients}, alege clientul tău și atinge {add_secret} ca să primești unul nou."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Made admin"
@@ -1265,6 +1301,18 @@ msgstr "Deschide indicațiile în"
 msgid "Open the dashboard"
 msgstr "Deschide panoul"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Open {link} and press {start}."
+msgstr "Deschide {link} și atinge {start}."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Open {link} and turn it on, if it's off. Google asks for it first."
+msgstr "Deschide {link} și activează opțiunea, dacă este dezactivată. Google o cere mai întâi."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Open {link}. Type any name for the project, then press {create}."
+msgstr "Deschide {link}. Scrie orice nume pentru proiect, apoi atinge {create}."
+
 #: priv/static/index.html
 msgid "Optional. When a ride starts, it's sent to the person you ride with, so they can call you if something's left behind. They keep it in their trips."
 msgstr "Opțional. Când începe o cursă, e trimis persoanei cu care mergi, ca să te poată suna dacă rămâne ceva în mașină. Îl păstrează în cursele sale."
@@ -1296,6 +1344,10 @@ msgstr "Pagina nu a fost găsită"
 msgid "Page not found — {brand}"
 msgstr "Pagina nu a fost găsită — {brand}"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Paste this address, then press {create}. Leave the rest as it is."
+msgstr "Lipește această adresă, apoi atinge {create}. Lasă restul așa cum este."
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Payment I accept"
 msgstr "Plăți pe care le accept"
@@ -1307,6 +1359,10 @@ msgstr "Problemă cu plata"
 #: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "People"
 msgstr "Persoane"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "People sign in with Google. Your site needs its own two keys from Google: free, about 10 minutes, done once."
+msgstr "Oamenii se conectează cu Google. Site-ul tău are nevoie de propriile lui două chei de la Google: e gratuit, durează cam 10 minute și se face o singură dată."
 
 #: priv/static/app.js
 msgid "Pick a reason"
@@ -1331,6 +1387,10 @@ msgstr "Preluare: prea lungă — cel mult {n}"
 #: priv/static/index.html
 msgid "Please read and agree to our {terms} and {privacy}."
 msgstr "Citește și acceptă {terms} și {privacy}."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Press {client}. Can't find it? Open {link}."
+msgstr "Atinge {client}. Nu găsești butonul? Deschide {link}."
 
 #: priv/static/index.html
 msgid "Privacy Policy"
@@ -1608,7 +1668,7 @@ msgstr "Rulează: {version}"
 msgid "Safari Websites (or your browser's name, if you don't use Safari)"
 msgstr "Site-uri Safari (sau numele browserului tău, dacă nu folosești Safari)"
 
-#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js, priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/setup_controller.ex, priv/static/app.js, priv/static/index.html
 msgid "Save"
 msgstr "Salvează"
 
@@ -1628,6 +1688,10 @@ msgstr "Locuri salvate"
 msgid "Saved."
 msgstr "Salvat."
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Saving the keys and restarting the app…"
+msgstr "Se salvează cheile și repornește aplicația…"
+
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Scam or spam"
 msgstr "Înșelătorie sau spam"
@@ -1635,6 +1699,10 @@ msgstr "Înșelătorie sau spam"
 #: priv/static/index.html
 msgid "Scan this with your phone's camera to open it."
 msgstr "Scanează asta cu camera telefonului ca să-l deschizi."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Scroll down to {redirect} and press {add} there. There are two of these buttons: not the first one."
+msgstr "Derulează în jos până la {redirect} și atinge {add} acolo. Sunt două butoane la fel: nu primul."
 
 #: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Search"
@@ -1647,6 +1715,10 @@ msgstr "Caută după nume"
 #: priv/static/index.html
 msgid "Search languages"
 msgstr "Caută limbi"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "See screenshots of these steps"
+msgstr "Vezi capturi de ecran ale acestor pași"
 
 #: priv/static/index.html
 msgid "Send"
@@ -1716,11 +1788,11 @@ msgstr "Afișează sau ascunde sursele hărții"
 msgid "Shown wherever the app shows its car or raised hand — on buttons and the map."
 msgstr "Apare oriunde aplicația își arată mașina sau mâna ridicată — pe butoane și pe hartă."
 
-#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex, lib/hoodride_web/controllers/setup_controller.ex
 msgid "Sign in with Google"
 msgstr "Conectează-te cu Google"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/setup_controller.ex
 msgid "Sign in with Google to become this install's admin."
 msgstr "Conectează-te cu Google ca să devii administratorul acestei instalări."
 
@@ -1781,6 +1853,10 @@ msgstr "Se pornește actualizarea…"
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Starting {version}"
 msgstr "Se pornește {version}"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Still an error? Enter the keys again"
+msgstr "Tot apare o eroare? Introdu cheile din nou"
 
 #: priv/static/app.js
 msgid "Still finding where you are — try again in a moment, or tap 📍 and pick it on the map"
@@ -1846,6 +1922,14 @@ msgstr "Nu pare a fi un număr de telefon"
 msgid "That driver isn't around anymore"
 msgstr "Șoferul acela nu mai e prin zonă"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "That isn't a Client ID. It ends with .apps.googleusercontent.com."
+msgstr "Acesta nu este un Client ID. Un Client ID se termină cu .apps.googleusercontent.com."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "That isn't a Client secret. Copy it again."
+msgstr "Acesta nu este un Client secret. Copiază-l din nou."
+
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "That line is too long."
 msgstr "Textul acesta e prea lung."
@@ -1885,6 +1969,10 @@ msgstr "Șoferul vede suma înainte să accepte. Lasă gol ca să ceri o cursă 
 #: priv/static/index.html
 msgid "The driver sees this before accepting. Put addresses in Pickup and Destination."
 msgstr "Șoferul vede asta înainte să accepte. Pune adresele la Preluare și Destinație."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "The keys are saved."
+msgstr "Cheile sunt salvate."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "The last admin can't be removed."
@@ -1954,6 +2042,14 @@ msgstr "Pagina aceasta nu există."
 msgid "This version wasn't installed by an update: it was built on the server, or installed before updates existed. Update it once with deploy/deploy.sh on the server."
 msgstr "Această versiune nu a fost instalată printr-o actualizare: a fost compilată pe server sau instalată înainte să existe actualizările. Actualizeaz-o o dată cu deploy/deploy.sh pe server."
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Those keys weren't accepted. Copy them again."
+msgstr "Cheile acestea nu au fost acceptate. Copiază-le din nou."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Tick the box to agree to Google's policy. Press {continue}, then {create}."
+msgstr "Bifează caseta ca să fii de acord cu politica Google. Atinge {continue}, apoi {create}."
+
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Time zone for counts"
 msgstr "Fusul orar pentru numărători"
@@ -2006,6 +2102,14 @@ msgstr "Scrie una, apoi atinge + Adaugă"
 msgid "Type where you're going"
 msgstr "Scrie destinația"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Type your app's name, choose your email address from the list, then press {next}."
+msgstr "Scrie numele aplicației tale, alege adresa ta de e-mail din listă, apoi atinge {next}."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Type your email address and press Enter, then press {next}."
+msgstr "Scrie adresa ta de e-mail și apasă Enter, apoi atinge {next}."
+
 #: priv/static/index.html
 msgid "Type {word} to confirm"
 msgstr "Scrie {word} pentru a confirma"
@@ -2021,6 +2125,10 @@ msgstr "Deblochează"
 #: priv/static/app.js
 msgid "Unblock {name}?"
 msgstr "Deblochezi pe {name}?"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Under {type}, choose {web}."
+msgstr "La {type}, alege {web}."
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Undo"
@@ -2069,6 +2177,10 @@ msgstr "Actualizările nu sunt configurate pe acest server — rulează acolo o 
 #: priv/static/app.js
 msgid "Use here"
 msgstr "Folosește aici"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Wait for the message that it's made, and press {select}. Your project's name must now be at the top of the page."
+msgstr "Așteaptă mesajul că a fost creat și atinge {select}. Numele proiectului tău trebuie să apară acum în partea de sus a paginii."
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Waiting"

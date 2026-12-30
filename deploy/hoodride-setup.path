@@ -1,0 +1,14 @@
+# Only while a new server is being set up (deploy/setup_keys.sh): the app's
+# request file starts the root-owned helper. Put there by install.sh, taken
+# away when setup is done.
+[Unit]
+Description=Hood Ride: the setup page's Google keys
+
+[Path]
+PathExists=/var/lib/hoodride/setup-request
+Unit=hoodride-setup.service
+TriggerLimitIntervalSec=60s
+TriggerLimitBurst=10
+
+[Install]
+WantedBy=multi-user.target

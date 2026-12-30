@@ -479,6 +479,10 @@ msgstr "Waxaa la hubinayaa in app-ku jawaabayo"
 msgid "Checking…"
 msgstr "Waa la hubinayaa…"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Choose {external}, then press {next}."
+msgstr "Dooro {external}, kadibna taabo {next}."
+
 #: priv/static/index.html
 msgid "Choose…"
 msgstr "Dooro…"
@@ -543,7 +547,7 @@ msgstr "Ku sii wad Facebook"
 msgid "Continue with Google"
 msgstr "Ku sii wad Google"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/setup_controller.ex, priv/static/app.js
 msgid "Copied ✓"
 msgstr "La koobiyeeyay ✓"
 
@@ -554,6 +558,10 @@ msgstr "Koobiyee"
 #: priv/static/app.js
 msgid "Copy message"
 msgstr "Koobiyee fariinta"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Copy the address"
+msgstr "Koobiyee cinwaanka"
 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Copying the database"
@@ -643,7 +651,7 @@ msgstr "Hadda lama cusboonaysiin karin — mar dambe isku day"
 msgid "Couldn't save it on this phone"
 msgstr "Lagama kaydin karin taleefankan"
 
-#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex, lib/hoodride_web/controllers/setup_controller.ex, priv/static/app.js
 msgid "Couldn't save right now — try again in a moment."
 msgstr "Hadda lama kaydin karin — isku day wax yar kadib."
 
@@ -862,6 +870,10 @@ msgstr "Magac sii"
 msgid "Give this driver a minute before asking again"
 msgstr "Darawalkan sii daqiiqad ka hor intaadan mar kale codsan"
 
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/setup_controller.ex
+msgid "Go back to your terminal and run the install line again."
+msgstr "Ku noqo terminal-kaaga oo mar kale socodsii amarka rakibidda."
+
 #: priv/static/notfound.html
 msgid "Go to {brand}"
 msgstr "U gudub {brand}"
@@ -883,6 +895,18 @@ msgstr "Google wuxuu la soo noqday akoon kale — dooro akoonka aad ku jirto."
 #: priv/static/index.html
 msgid "Google can take a little while"
 msgstr "Google wuxuu qaadan karaa wax yar"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Google can take from 5 minutes to a few hours to accept new keys. If it shows an error, wait a little and try again."
+msgstr "Google waxay ku qaadan kartaa 5 daqiiqo ilaa dhowr saacadood inay aqbasho furayaasha cusub. Haddii ay qalad muujiso, wax yar sug oo isku day mar kale."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Google shows two keys. Copy each one into its box below BEFORE you close Google's window: it never shows the secret again."
+msgstr "Google waxay muujinaysaa laba fure. Mid kasta ku koobiyee sanduuqiisa hoose KA HOR intaadan xirin daaqadda Google: mar dambe ma muujin doonto Client secret."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Google sign-in"
+msgstr "Gelitaanka Google"
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -936,6 +960,10 @@ msgstr "Bandhigga: boggan oo keliya"
 msgid "Installing {version}"
 msgstr "Waxaa la rakibayaa {version}"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "It's taking longer than it should."
+msgstr "Waxay qaadanaysaa waqti ka badan intii la rabay."
+
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Joined {date}"
 msgstr "Ku biiray {date}"
@@ -952,11 +980,15 @@ msgstr "Sii hay mamnuuca"
 msgid "Keep the ban on {name}"
 msgstr "Sii hay mamnuuca: {name}"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Keep this page open. Google opens in another tab: do a step there, then come back for the next."
+msgstr "Boggan ha xirin. Google waxay ku furmaysaa tab kale: halkaas tallaabo ka samee, kadibna u soo noqo tan xigta."
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Kept on this phone until you sign out"
 msgstr "Taleefankan ayaa lagu hayaa ilaa aad ka baxdo"
 
-#: lib/hoodride_web/controllers/page_controller.ex, priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/page_controller.ex, priv/static/index.html
 msgid "Language"
 msgstr "Luuqad"
 
@@ -1007,6 +1039,10 @@ msgstr "Astaan (sawir labajibbaaran ayaa ugu fiican)"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Look"
 msgstr "Muuqaal"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Lost the secret? On Google's page, open {clients}, choose yours, and press {add_secret} for a new one."
+msgstr "Ma lumisay Client secret? Bogga Google, ka fur {clients}, dooro kaaga, oo taabo {add_secret} si aad mid cusub u hesho."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Made admin"
@@ -1264,6 +1300,18 @@ msgstr "Ku fur tilmaamaha"
 msgid "Open the dashboard"
 msgstr "Fur dashboard-ka"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Open {link} and press {start}."
+msgstr "Fur {link} oo taabo {start}."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Open {link} and turn it on, if it's off. Google asks for it first."
+msgstr "Fur {link} oo shid haddii uu dansan yahay. Google ayaa taas marka hore u baahan."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Open {link}. Type any name for the project, then press {create}."
+msgstr "Fur {link}. U qor mashruuca magac kasta oo aad rabto, kadibna taabo {create}."
+
 #: priv/static/index.html
 msgid "Optional. When a ride starts, it's sent to the person you ride with, so they can call you if something's left behind. They keep it in their trips."
 msgstr "Ikhtiyaari. Marka safarku bilaabmo, waxaa loo diraa qofka aad wada raacdaan, si uu kuu wici karo haddii wax laga tago. Wuxuu ku hayaa safarradiisa."
@@ -1295,6 +1343,10 @@ msgstr "Bogga lama helin"
 msgid "Page not found — {brand}"
 msgstr "Bogga lama helin — {brand}"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Paste this address, then press {create}. Leave the rest as it is."
+msgstr "Ku dheji cinwaankan, kadibna taabo {create}. Inta kale sidooda u daa."
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Payment I accept"
 msgstr "Lacag-bixinta aan aqbalo"
@@ -1306,6 +1358,10 @@ msgstr "Dhibaato lacag bixin"
 #: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "People"
 msgstr "Dadka"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "People sign in with Google. Your site needs its own two keys from Google: free, about 10 minutes, done once."
+msgstr "Dadku waxay ku galaan Google. Website-kaagu wuxuu Google uga baahan yahay laba fure oo isaga u gaar ah: waa bilaash, qiyaastii 10 daqiiqo, hal mar oo keliya."
 
 #: priv/static/app.js
 msgid "Pick a reason"
@@ -1330,6 +1386,10 @@ msgstr "Meesha laga qaado: aad u dheer — ugu badnaan {n}"
 #: priv/static/index.html
 msgid "Please read and agree to our {terms} and {privacy}."
 msgstr "Fadlan akhri oo ogolow {terms} iyo {privacy}."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Press {client}. Can't find it? Open {link}."
+msgstr "Taabo {client}. Ma heli weyday? Fur {link}."
 
 #: priv/static/index.html
 msgid "Privacy Policy"
@@ -1606,7 +1666,7 @@ msgstr "Wuu shaqaynayaa: {version}"
 msgid "Safari Websites (or your browser's name, if you don't use Safari)"
 msgstr "Safari Websites (ama magaca browser-kaaga, haddii aadan isticmaalin Safari)"
 
-#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js, priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/setup_controller.ex, priv/static/app.js, priv/static/index.html
 msgid "Save"
 msgstr "Kaydi"
 
@@ -1626,6 +1686,10 @@ msgstr "Meelaha la keydiyay"
 msgid "Saved."
 msgstr "Waa la kaydiyay."
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Saving the keys and restarting the app…"
+msgstr "Furayaasha waa la kaydinayaa, app-kana dib ayaa loo bilaabayaa…"
+
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Scam or spam"
 msgstr "Khiyaano ama spam"
@@ -1633,6 +1697,10 @@ msgstr "Khiyaano ama spam"
 #: priv/static/index.html
 msgid "Scan this with your phone's camera to open it."
 msgstr "Ku iskaan garee tan kamaradda taleefankaaga si aad u furto."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Scroll down to {redirect} and press {add} there. There are two of these buttons: not the first one."
+msgstr "Hoos ugu dhaadhac {redirect} oo halkaas ka taabo {add}. Waxaa jira laba badhan oo sidan ah: ma aha kan koowaad."
 
 #: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Search"
@@ -1645,6 +1713,10 @@ msgstr "Ku raadi magac"
 #: priv/static/index.html
 msgid "Search languages"
 msgstr "Raadi luuqad"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "See screenshots of these steps"
+msgstr "Eeg sawirrada shaashadda ee tallaabooyinkan"
 
 #: priv/static/index.html
 msgid "Send"
@@ -1714,11 +1786,11 @@ msgstr "Muuji ama qari tixraacyada khariidadda"
 msgid "Shown wherever the app shows its car or raised hand — on buttons and the map."
 msgstr "Waxaa lagu muujiyaa meel kasta oo appku ku muujiyo baabuurkiisa ama gacanta kor loo qaaday — badhamada iyo khariidadda."
 
-#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex, lib/hoodride_web/controllers/setup_controller.ex
 msgid "Sign in with Google"
 msgstr "Ku gal Google"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/setup_controller.ex
 msgid "Sign in with Google to become this install's admin."
 msgstr "Ku gal Google si aad u noqoto maamulaha rakibaaddan."
 
@@ -1736,7 +1808,7 @@ msgstr "Ka bax dhammaan qalabkaaga?"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Sign-in didn't work — try again."
-msgstr "Galitaanku ma shaqayn — isku day mar kale."
+msgstr "Gelitaanku ma shaqayn — isku day mar kale."
 
 #: lib/hoodride_web/admin_auth.ex, lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/auth_controller.ex
 msgid "Sign-in is busy right now — try again in a moment."
@@ -1779,6 +1851,10 @@ msgstr "Cusboonaysiinta ayaa bilaabanaysa…"
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Starting {version}"
 msgstr "Waxaa la bilaabayaa {version}"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Still an error? Enter the keys again"
+msgstr "Weli qalad ma jiraa? Mar kale geli furayaasha"
 
 #: priv/static/app.js
 msgid "Still finding where you are — try again in a moment, or tap 📍 and pick it on the map"
@@ -1844,6 +1920,14 @@ msgstr "Taasi uma eka lambar taleefan"
 msgid "That driver isn't around anymore"
 msgstr "Darawalkaas hadda ma joogo"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "That isn't a Client ID. It ends with .apps.googleusercontent.com."
+msgstr "Kaasi ma aha Client ID. Wuxuu ku dhammaadaa .apps.googleusercontent.com."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "That isn't a Client secret. Copy it again."
+msgstr "Kaasi ma aha Client secret. Mar kale koobiyee."
+
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "That line is too long."
 msgstr "Qoraalkaas aad buu u dheer yahay."
@@ -1883,6 +1967,10 @@ msgstr "Darawalku wuxuu arkaa lacagta ka hor inta uusan aqbalin. Ka tag madhan s
 #: priv/static/index.html
 msgid "The driver sees this before accepting. Put addresses in Pickup and Destination."
 msgstr "Darawalku wuxuu arkaa tan ka hor inta uusan aqbalin. Cinwaannada ku qor Meesha laga qaado iyo Meesha loo socdo."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "The keys are saved."
+msgstr "Furayaasha waa la kaydiyay."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "The last admin can't be removed."
@@ -1952,6 +2040,14 @@ msgstr "Boggan ma jiro."
 msgid "This version wasn't installed by an update: it was built on the server, or installed before updates existed. Update it once with deploy/deploy.sh on the server."
 msgstr "Noocan laguma rakibin cusboonaysiin: waxaa lagu dhisay server-ka, ama waxaa la rakibay ka hor intaan cusboonaysiinnadu jirin. Hal mar ku cusboonaysii deploy/deploy.sh server-ka."
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Those keys weren't accepted. Copy them again."
+msgstr "Furayaashaas lama aqbalin. Mar kale koobiyee."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Tick the box to agree to Google's policy. Press {continue}, then {create}."
+msgstr "Calaamadee sanduuqa si aad u oggolaato siyaasadda Google. Taabo {continue}, kadibna {create}."
+
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Time zone for counts"
 msgstr "Aagga waqtiga ee tirinta"
@@ -2004,6 +2100,14 @@ msgstr "Qor mid, kadib taabo + Ku dar"
 msgid "Type where you're going"
 msgstr "Qor meesha aad u socoto"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Type your app's name, choose your email address from the list, then press {next}."
+msgstr "Qor magaca app-kaaga, liiska ka dooro cinwaanka iimaylkaaga, kadibna taabo {next}."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Type your email address and press Enter, then press {next}."
+msgstr "Qor cinwaanka iimaylkaaga oo riix Enter, kadibna taabo {next}."
+
 #: priv/static/index.html
 msgid "Type {word} to confirm"
 msgstr "Qor {word} si aad u xaqiijiso"
@@ -2019,6 +2123,10 @@ msgstr "Ka qaad xannibaadda"
 #: priv/static/app.js
 msgid "Unblock {name}?"
 msgstr "Ma ka qaadaysaa xannibaadda {name}?"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Under {type}, choose {web}."
+msgstr "Hoosta {type}, ka dooro {web}."
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Undo"
@@ -2067,6 +2175,10 @@ msgstr "Cusboonaysiinta laguma dejin server-kan — halkaas mar keliya ka socods
 #: priv/static/app.js
 msgid "Use here"
 msgstr "Halkan ku isticmaal"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Wait for the message that it's made, and press {select}. Your project's name must now be at the top of the page."
+msgstr "Sug fariinta sheegaysa in mashruuca la sameeyay, oo taabo {select}. Magaca mashruucaagu hadda waa inuu ku yaallaa bogga korkiisa."
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Waiting"

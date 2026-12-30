@@ -1,0 +1,9 @@
+# Only while a new server is being set up (deploy/setup_keys.sh)
+[Unit]
+Description=Hood Ride: save the setup page's Google keys
+StartLimitIntervalSec=0
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/hoodride-setup-keys
+TimeoutStartSec=120

@@ -479,6 +479,10 @@ msgstr "ஆப் பதில் அளிக்கிறதா என்று
 msgid "Checking…"
 msgstr "சரிபார்க்கப்படுகிறது…"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Choose {external}, then press {next}."
+msgstr "{external} என்பதைத் தேர்வுசெய்து, பிறகு {next} என்பதைத் தட்டவும்."
+
 #: priv/static/index.html
 msgid "Choose…"
 msgstr "தேர்வுசெய்யவும்…"
@@ -543,7 +547,7 @@ msgstr "Facebook மூலம் தொடர்க"
 msgid "Continue with Google"
 msgstr "Google மூலம் தொடர்க"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/setup_controller.ex, priv/static/app.js
 msgid "Copied ✓"
 msgstr "நகலெடுக்கப்பட்டது ✓"
 
@@ -554,6 +558,10 @@ msgstr "நகலெடு"
 #: priv/static/app.js
 msgid "Copy message"
 msgstr "மெசேஜை நகலெடு"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Copy the address"
+msgstr "முகவரியை நகலெடு"
 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Copying the database"
@@ -643,7 +651,7 @@ msgstr "இப்போது புதுப்பிக்க முடிய�
 msgid "Couldn't save it on this phone"
 msgstr "இந்த ஃபோனில் சேமிக்க முடியவில்லை"
 
-#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex, lib/hoodride_web/controllers/setup_controller.ex, priv/static/app.js
 msgid "Couldn't save right now — try again in a moment."
 msgstr "இப்போது சேமிக்க முடியவில்லை. சிறிது நேரத்தில் மீண்டும் முயலவும்."
 
@@ -862,6 +870,10 @@ msgstr "இதற்கு ஒரு பெயர் கொடுங்கள்
 msgid "Give this driver a minute before asking again"
 msgstr "மீண்டும் கேட்கும் முன் இந்த டிரைவருக்கு ஒரு நிமிடம் கொடுங்கள்"
 
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/setup_controller.ex
+msgid "Go back to your terminal and run the install line again."
+msgstr "உங்கள் டெர்மினலுக்குத் திரும்பிச் சென்று, நிறுவுவதற்கான வரியை மீண்டும் இயக்கவும்."
+
 #: priv/static/notfound.html
 msgid "Go to {brand}"
 msgstr "{brand} க்குச் செல்"
@@ -883,6 +895,18 @@ msgstr "Google வேறொரு கணக்குடன் திரும்
 #: priv/static/index.html
 msgid "Google can take a little while"
 msgstr "Google சிறிது நேரம் எடுக்கலாம்"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Google can take from 5 minutes to a few hours to accept new keys. If it shows an error, wait a little and try again."
+msgstr "புதிய விசைகளை Google ஏற்றுக்கொள்ள 5 நிமிடங்கள் முதல் சில மணிநேரம் வரை ஆகலாம். பிழை காட்டினால், சிறிது நேரம் காத்திருந்து மீண்டும் முயலவும்."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Google shows two keys. Copy each one into its box below BEFORE you close Google's window: it never shows the secret again."
+msgstr "Google இரண்டு விசைகளைக் காட்டும். Google சாளரத்தை மூடுவதற்கு முன்பே, இரண்டையும் நகலெடுத்து, கீழே அதனதன் பெட்டியில் இடவும்: Google மீண்டும் ஒருபோதும் Client secret என்பதைக் காட்டாது."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Google sign-in"
+msgstr "Google மூலம் உள்நுழைவு"
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -936,6 +960,10 @@ msgstr "டெமோவில்: இந்தப் பக்கத்தில
 msgid "Installing {version}"
 msgstr "{version} நிறுவுகிறது"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "It's taking longer than it should."
+msgstr "ஆக வேண்டியதைவிட அதிக நேரம் ஆகிறது."
+
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Joined {date}"
 msgstr "{date} அன்று சேர்ந்தார்"
@@ -952,11 +980,15 @@ msgstr "இடைநீக்கத்தைத் தொடர்"
 msgid "Keep the ban on {name}"
 msgstr "இடைநீக்கத்தைத் தொடர்: {name}"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Keep this page open. Google opens in another tab: do a step there, then come back for the next."
+msgstr "இந்தப் பக்கத்தைத் திறந்தே வைத்திருக்கவும். Google வேறொரு தாவலில் திறக்கும்: அங்கே ஒரு படியை முடித்துவிட்டு, அடுத்த படிக்கு இங்கே திரும்பி வரவும்."
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Kept on this phone until you sign out"
 msgstr "நீங்கள் வெளியேறும் வரை இந்த ஃபோனில் வைக்கப்படும்"
 
-#: lib/hoodride_web/controllers/page_controller.ex, priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/page_controller.ex, priv/static/index.html
 msgid "Language"
 msgstr "மொழி"
 
@@ -1007,6 +1039,10 @@ msgstr "லோகோ (சதுரப் படம் சிறந்தது)"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Look"
 msgstr "தோற்றம்"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Lost the secret? On Google's page, open {clients}, choose yours, and press {add_secret} for a new one."
+msgstr "Client secret தொலைந்துவிட்டதா? Google பக்கத்தில் {clients} என்பதைத் திறந்து, உங்களுடையதைத் தேர்வுசெய்து, புதியதைப் பெற {add_secret} என்பதைத் தட்டவும்."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Made admin"
@@ -1264,6 +1300,18 @@ msgstr "வழிகளை இதில் திற"
 msgid "Open the dashboard"
 msgstr "டாஷ்போர்டைத் திற"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Open {link} and press {start}."
+msgstr "{link} என்பதைத் திறந்து, {start} என்பதைத் தட்டவும்."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Open {link} and turn it on, if it's off. Google asks for it first."
+msgstr "{link} என்பதைத் திறந்து, அது முடக்கத்தில் இருந்தால் இயக்கவும். Google முதலில் கேட்பது இதைத்தான்."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Open {link}. Type any name for the project, then press {create}."
+msgstr "{link} என்பதைத் திறக்கவும். திட்டப்பணிக்கு ஏதேனும் ஒரு பெயரை உள்ளிட்டு, பிறகு {create} என்பதைத் தட்டவும்."
+
 #: priv/static/index.html
 msgid "Optional. When a ride starts, it's sent to the person you ride with, so they can call you if something's left behind. They keep it in their trips."
 msgstr "விருப்பத்துக்குரியது. பயணம் தொடங்கும்போது, உங்களுடன் பயணிப்பவருக்கு இது அனுப்பப்படும், ஏதாவது விட்டுச் சென்றால் அவர் உங்களை அழைக்கலாம். அவர் இதைத் தன் பயணங்களில் வைத்திருப்பார்."
@@ -1295,6 +1343,10 @@ msgstr "பக்கம் கிடைக்கவில்லை"
 msgid "Page not found — {brand}"
 msgstr "பக்கம் கிடைக்கவில்லை — {brand}"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Paste this address, then press {create}. Leave the rest as it is."
+msgstr "இந்த முகவரியை ஒட்டி, பிறகு {create} என்பதைத் தட்டவும். மற்றவற்றை அப்படியே விட்டுவிடவும்."
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Payment I accept"
 msgstr "நான் ஏற்கும் கட்டண முறைகள்"
@@ -1306,6 +1358,10 @@ msgstr "கட்டணச் சிக்கல்"
 #: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "People"
 msgstr "நபர்கள்"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "People sign in with Google. Your site needs its own two keys from Google: free, about 10 minutes, done once."
+msgstr "மக்கள் Google மூலம் உள்நுழைகிறார்கள். அதற்கு உங்கள் தளத்திற்கு Google இடமிருந்து அதற்கே உரிய இரண்டு விசைகள் தேவை: இலவசம், சுமார் 10 நிமிட வேலை, ஒருமுறை செய்தால் போதும்."
 
 #: priv/static/app.js
 msgid "Pick a reason"
@@ -1330,6 +1386,10 @@ msgstr "ஏறும் இடம்: மிக நீளம் — அதிக
 #: priv/static/index.html
 msgid "Please read and agree to our {terms} and {privacy}."
 msgstr "எங்கள் {terms}, {privacy} ஆகியவற்றைப் படித்து ஏற்கவும்."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Press {client}. Can't find it? Open {link}."
+msgstr "{client} என்பதைத் தட்டவும். அதைக் காணவில்லையா? {link} என்பதைத் திறக்கவும்."
 
 #: priv/static/index.html
 msgid "Privacy Policy"
@@ -1606,7 +1666,7 @@ msgstr "இயங்குகிறது: {version}"
 msgid "Safari Websites (or your browser's name, if you don't use Safari)"
 msgstr "Safari இணையதளங்கள் (அல்லது Safari ஐப் பயன்படுத்தவில்லை என்றால் உங்கள் உலாவியின் பெயர்)"
 
-#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js, priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/setup_controller.ex, priv/static/app.js, priv/static/index.html
 msgid "Save"
 msgstr "சேமி"
 
@@ -1626,6 +1686,10 @@ msgstr "சேமித்த இடங்கள்"
 msgid "Saved."
 msgstr "சேமிக்கப்பட்டது."
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Saving the keys and restarting the app…"
+msgstr "விசைகளைச் சேமித்து, செயலியை மறுதொடக்கம் செய்கிறது…"
+
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Scam or spam"
 msgstr "மோசடி அல்லது ஸ்பேம்"
@@ -1633,6 +1697,10 @@ msgstr "மோசடி அல்லது ஸ்பேம்"
 #: priv/static/index.html
 msgid "Scan this with your phone's camera to open it."
 msgstr "திறக்க, உங்கள் ஃபோன் கேமராவால் இதை ஸ்கேன் செய்யவும்."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Scroll down to {redirect} and press {add} there. There are two of these buttons: not the first one."
+msgstr "கீழே {redirect} வரை உருட்டி, அங்கே உள்ள {add} என்பதைத் தட்டவும். இதுபோல இரண்டு பொத்தான்கள் உள்ளன: முதலாவதைத் தட்ட வேண்டாம்."
 
 #: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Search"
@@ -1645,6 +1713,10 @@ msgstr "பெயரால் தேடு"
 #: priv/static/index.html
 msgid "Search languages"
 msgstr "மொழிகளைத் தேடுக"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "See screenshots of these steps"
+msgstr "இந்தப் படிகளின் ஸ்கிரீன்ஷாட்களைப் பார்க்கவும்"
 
 #: priv/static/index.html
 msgid "Send"
@@ -1714,11 +1786,11 @@ msgstr "வரைபடத்தின் கிரெடிட்களைக�
 msgid "Shown wherever the app shows its car or raised hand — on buttons and the map."
 msgstr "ஆப் தன் காரையோ உயர்த்திய கையையோ காட்டும் எல்லா இடங்களிலும் காட்டப்படும் — பொத்தான்களிலும் வரைபடத்திலும்."
 
-#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex, lib/hoodride_web/controllers/setup_controller.ex
 msgid "Sign in with Google"
 msgstr "Google மூலம் உள்நுழை"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/setup_controller.ex
 msgid "Sign in with Google to become this install's admin."
 msgstr "இந்த நிறுவலின் நிர்வாகி ஆக Google மூலம் உள்நுழையுங்கள்."
 
@@ -1779,6 +1851,10 @@ msgstr "புதுப்பிப்பைத் தொடங்குகி�
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Starting {version}"
 msgstr "{version} தொடங்குகிறது"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Still an error? Enter the keys again"
+msgstr "இன்னும் பிழையா? விசைகளை மீண்டும் உள்ளிடு"
 
 #: priv/static/app.js
 msgid "Still finding where you are — try again in a moment, or tap 📍 and pick it on the map"
@@ -1844,6 +1920,14 @@ msgstr "இது தொலைபேசி எண் போலத் தெர�
 msgid "That driver isn't around anymore"
 msgstr "அந்த டிரைவர் இப்போது அருகில் இல்லை"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "That isn't a Client ID. It ends with .apps.googleusercontent.com."
+msgstr "இது Client ID அல்ல. Client ID இன் முடிவில் .apps.googleusercontent.com இருக்கும்."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "That isn't a Client secret. Copy it again."
+msgstr "இது Client secret அல்ல. அதை மீண்டும் நகலெடுக்கவும்."
+
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "That line is too long."
 msgstr "அந்த உரை மிக நீளமாக உள்ளது."
@@ -1883,6 +1967,10 @@ msgstr "ஏற்கும் முன் டிரைவர் தொகைய
 #: priv/static/index.html
 msgid "The driver sees this before accepting. Put addresses in Pickup and Destination."
 msgstr "ஏற்கும் முன் டிரைவர் இதைப் பார்ப்பார். முகவரிகளை ஏறும் இடம் மற்றும் சேருமிடத்தில் எழுதுங்கள்."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "The keys are saved."
+msgstr "விசைகள் சேமிக்கப்பட்டன."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "The last admin can't be removed."
@@ -1952,6 +2040,14 @@ msgstr "இந்தப் பக்கம் இல்லை."
 msgid "This version wasn't installed by an update: it was built on the server, or installed before updates existed. Update it once with deploy/deploy.sh on the server."
 msgstr "இந்தப் பதிப்பு ஒரு புதுப்பிப்பால் நிறுவப்படவில்லை: இது சேவையகத்தில் உருவாக்கப்பட்டது, அல்லது புதுப்பிப்புகள் வருவதற்கு முன் நிறுவப்பட்டது. சேவையகத்தில் ஒருமுறை deploy/deploy.sh மூலம் புதுப்பியுங்கள்."
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Those keys weren't accepted. Copy them again."
+msgstr "அந்த விசைகள் ஏற்கப்படவில்லை. அவற்றை மீண்டும் நகலெடுக்கவும்."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Tick the box to agree to Google's policy. Press {continue}, then {create}."
+msgstr "Google கொள்கையை ஏற்க, பெட்டியில் டிக் செய்யவும். {continue} என்பதையும், பிறகு {create} என்பதையும் தட்டவும்."
+
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Time zone for counts"
 msgstr "எண்ணிக்கைக்கான நேர மண்டலம்"
@@ -2004,6 +2100,14 @@ msgstr "ஒன்றை எழுதி, + சேர் என்பதைத்
 msgid "Type where you're going"
 msgstr "நீங்கள் செல்லும் இடத்தை எழுதுங்கள்"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Type your app's name, choose your email address from the list, then press {next}."
+msgstr "உங்கள் செயலியின் பெயரை உள்ளிட்டு, பட்டியலிலிருந்து உங்கள் மின்னஞ்சல் முகவரியைத் தேர்வுசெய்து, பிறகு {next} என்பதைத் தட்டவும்."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Type your email address and press Enter, then press {next}."
+msgstr "உங்கள் மின்னஞ்சல் முகவரியை உள்ளிட்டு Enter அழுத்தி, பிறகு {next} என்பதைத் தட்டவும்."
+
 #: priv/static/index.html
 msgid "Type {word} to confirm"
 msgstr "உறுதிப்படுத்த {word} என டைப் செய்யவும்"
@@ -2019,6 +2123,10 @@ msgstr "தடையை நீக்கு"
 #: priv/static/app.js
 msgid "Unblock {name}?"
 msgstr "{name} அவர்களின் தடையை நீக்கவா?"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Under {type}, choose {web}."
+msgstr "{type} என்பதன் கீழ் {web} என்பதைத் தேர்வுசெய்யவும்."
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Undo"
@@ -2067,6 +2175,10 @@ msgstr "இந்தச் சேவையகத்தில் புதுப�
 #: priv/static/app.js
 msgid "Use here"
 msgstr "இங்கே பயன்படுத்து"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Wait for the message that it's made, and press {select}. Your project's name must now be at the top of the page."
+msgstr "திட்டப்பணி உருவாக்கப்பட்டது என்ற செய்தி வரும் வரை காத்திருந்து, {select} என்பதைத் தட்டவும். இப்போது பக்கத்தின் மேலே உங்கள் திட்டப்பணியின் பெயர் இருக்க வேண்டும்."
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Waiting"

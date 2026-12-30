@@ -479,6 +479,10 @@ msgstr "กำลังตรวจว่าแอปตอบสนอง"
 msgid "Checking…"
 msgstr "กำลังตรวจสอบ…"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Choose {external}, then press {next}."
+msgstr "เลือก {external} แล้วกด {next}"
+
 #: priv/static/index.html
 msgid "Choose…"
 msgstr "เลือก…"
@@ -543,7 +547,7 @@ msgstr "ดำเนินการต่อด้วย Facebook"
 msgid "Continue with Google"
 msgstr "ดำเนินการต่อด้วย Google"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/setup_controller.ex, priv/static/app.js
 msgid "Copied ✓"
 msgstr "คัดลอกแล้ว ✓"
 
@@ -554,6 +558,10 @@ msgstr "คัดลอก"
 #: priv/static/app.js
 msgid "Copy message"
 msgstr "คัดลอกข้อความ"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Copy the address"
+msgstr "คัดลอกที่อยู่เว็บ"
 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Copying the database"
@@ -589,7 +597,7 @@ msgstr "ลบบัญชีของคุณไม่ได้ โปรด�
 
 #: priv/static/app.js
 msgid "Couldn't delete your account. You've been signed out — sign in again to try again."
-msgstr "ลบบัญชีของคุณไม่ได้ คุณออกจากระบบแล้ว โปรดลงชื่อเข้าใช้อีกครั้งเพื่อลองใหม่"
+msgstr "ลบบัญชีของคุณไม่ได้ คุณออกจากระบบแล้ว โปรดเข้าสู่ระบบอีกครั้งเพื่อลองใหม่"
 
 #: priv/static/app.js
 msgid "Couldn't end the chat — try again"
@@ -643,7 +651,7 @@ msgstr "รีเฟรชไม่ได้ในขณะนี้ โปร�
 msgid "Couldn't save it on this phone"
 msgstr "บันทึกในโทรศัพท์เครื่องนี้ไม่ได้"
 
-#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex, lib/hoodride_web/controllers/setup_controller.ex, priv/static/app.js
 msgid "Couldn't save right now — try again in a moment."
 msgstr "บันทึกไม่ได้ในขณะนี้ โปรดลองอีกครั้งในอีกสักครู่"
 
@@ -661,7 +669,7 @@ msgstr "ส่งไม่ได้ — ลองอีกครั้ง"
 
 #: priv/static/app.js
 msgid "Couldn't sign in — try again"
-msgstr "ลงชื่อเข้าใช้ไม่ได้ โปรดลองอีกครั้ง"
+msgstr "เข้าสู่ระบบไม่ได้ โปรดลองอีกครั้ง"
 
 #: priv/static/app.js
 msgid "Couldn't sign out — try again"
@@ -861,6 +869,10 @@ msgstr "ตั้งชื่อให้"
 msgid "Give this driver a minute before asking again"
 msgstr "รอคนขับคนนี้สักนาทีก่อนขออีกครั้ง"
 
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/setup_controller.ex
+msgid "Go back to your terminal and run the install line again."
+msgstr "กลับไปที่เทอร์มินัลแล้วเรียกใช้คำสั่งติดตั้งอีกครั้ง"
+
 #: priv/static/notfound.html
 msgid "Go to {brand}"
 msgstr "ไปที่ {brand}"
@@ -882,6 +894,18 @@ msgstr "Google กลับมาพร้อมบัญชีอื่น — 
 #: priv/static/index.html
 msgid "Google can take a little while"
 msgstr "Google อาจใช้เวลาสักครู่"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Google can take from 5 minutes to a few hours to accept new keys. If it shows an error, wait a little and try again."
+msgstr "Google อาจใช้เวลาตั้งแต่ 5 นาทีถึงไม่กี่ชั่วโมงกว่าจะยอมรับคีย์ใหม่ หากแสดงข้อผิดพลาด ให้รอสักครู่แล้วลองอีกครั้ง"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Google shows two keys. Copy each one into its box below BEFORE you close Google's window: it never shows the secret again."
+msgstr "Google จะแสดงคีย์ 2 รายการ คัดลอกแต่ละรายการมาใส่ในช่องของมันด้านล่าง โดยต้องทำก่อนปิดหน้าต่างของ Google เท่านั้น เพราะ Client secret จะไม่แสดงอีกเลย"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Google sign-in"
+msgstr "การเข้าสู่ระบบด้วย Google"
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -935,6 +959,10 @@ msgstr "ในเดโม: เฉพาะในหน้านี้"
 msgid "Installing {version}"
 msgstr "กำลังติดตั้ง {version}"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "It's taking longer than it should."
+msgstr "ใช้เวลานานกว่าที่ควร"
+
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Joined {date}"
 msgstr "เข้าร่วมเมื่อ {date}"
@@ -951,11 +979,15 @@ msgstr "คงการแบนไว้"
 msgid "Keep the ban on {name}"
 msgstr "คงการแบนไว้: {name}"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Keep this page open. Google opens in another tab: do a step there, then come back for the next."
+msgstr "เปิดหน้านี้ค้างไว้ Google จะเปิดในอีกแท็บหนึ่ง ทำทีละขั้นตอนที่นั่น แล้วกลับมาที่นี่เพื่อดูขั้นตอนถัดไป"
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Kept on this phone until you sign out"
 msgstr "เก็บไว้ในโทรศัพท์เครื่องนี้จนกว่าคุณจะออกจากระบบ"
 
-#: lib/hoodride_web/controllers/page_controller.ex, priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/page_controller.ex, priv/static/index.html
 msgid "Language"
 msgstr "ภาษา"
 
@@ -1006,6 +1038,10 @@ msgstr "โลโก้ (รูปสี่เหลี่ยมจัตุร�
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Look"
 msgstr "หน้าตา"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Lost the secret? On Google's page, open {clients}, choose yours, and press {add_secret} for a new one."
+msgstr "ทำ Client secret หายใช่ไหม ในหน้าของ Google ให้เปิด {clients} เลือกรายการของคุณ แล้วกด {add_secret} เพื่อสร้างใหม่"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Made admin"
@@ -1263,6 +1299,18 @@ msgstr "เปิดเส้นทางใน"
 msgid "Open the dashboard"
 msgstr "เปิดแดชบอร์ด"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Open {link} and press {start}."
+msgstr "เปิด {link} แล้วกด {start}"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Open {link} and turn it on, if it's off. Google asks for it first."
+msgstr "เปิด {link} แล้วเปิดใช้งานหากปิดอยู่ Google กำหนดให้ทำขั้นตอนนี้ก่อน"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Open {link}. Type any name for the project, then press {create}."
+msgstr "เปิด {link} พิมพ์ชื่อโปรเจ็กต์เป็นอะไรก็ได้ แล้วกด {create}"
+
 #: priv/static/index.html
 msgid "Optional. When a ride starts, it's sent to the person you ride with, so they can call you if something's left behind. They keep it in their trips."
 msgstr "ไม่บังคับ เมื่อเริ่มเดินทาง เบอร์นี้จะส่งไปยังคนที่คุณเดินทางด้วย เพื่อให้เขาโทรหาคุณได้หากมีของลืมไว้ เขาจะเก็บไว้ในการเดินทางของเขา"
@@ -1294,6 +1342,10 @@ msgstr "ไม่พบหน้านี้"
 msgid "Page not found — {brand}"
 msgstr "ไม่พบหน้านี้ — {brand}"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Paste this address, then press {create}. Leave the rest as it is."
+msgstr "วางที่อยู่เว็บนี้ แล้วกด {create} ส่วนที่เหลือปล่อยไว้ตามเดิม"
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Payment I accept"
 msgstr "การชำระเงินที่ฉันรับ"
@@ -1305,6 +1357,10 @@ msgstr "ปัญหาการชำระเงิน"
 #: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "People"
 msgstr "ผู้คน"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "People sign in with Google. Your site needs its own two keys from Google: free, about 10 minutes, done once."
+msgstr "ผู้คนเข้าสู่ระบบด้วย Google เว็บไซต์ของคุณจึงต้องมีคีย์ของตัวเอง 2 รายการจาก Google ซึ่งฟรี ใช้เวลาประมาณ 10 นาที และทำเพียงครั้งเดียว"
 
 #: priv/static/app.js
 msgid "Pick a reason"
@@ -1329,6 +1385,10 @@ msgstr "จุดรับ: ยาวเกินไป — ไม่เกิ�
 #: priv/static/index.html
 msgid "Please read and agree to our {terms} and {privacy}."
 msgstr "โปรดอ่านและยอมรับ{terms}และ{privacy}ของเรา"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Press {client}. Can't find it? Open {link}."
+msgstr "กด {client} หากหาไม่พบ ให้เปิด {link}"
 
 #: priv/static/index.html
 msgid "Privacy Policy"
@@ -1604,7 +1664,7 @@ msgstr "กำลังทำงาน: {version}"
 msgid "Safari Websites (or your browser's name, if you don't use Safari)"
 msgstr "เว็บไซต์ Safari (หรือชื่อเบราว์เซอร์ของคุณ หากไม่ได้ใช้ Safari)"
 
-#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js, priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/setup_controller.ex, priv/static/app.js, priv/static/index.html
 msgid "Save"
 msgstr "บันทึก"
 
@@ -1624,6 +1684,10 @@ msgstr "สถานที่ที่บันทึกไว้"
 msgid "Saved."
 msgstr "บันทึกแล้ว"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Saving the keys and restarting the app…"
+msgstr "กำลังบันทึกคีย์และเริ่มแอปใหม่…"
+
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Scam or spam"
 msgstr "หลอกลวงหรือสแปม"
@@ -1631,6 +1695,10 @@ msgstr "หลอกลวงหรือสแปม"
 #: priv/static/index.html
 msgid "Scan this with your phone's camera to open it."
 msgstr "สแกนรหัสนี้ด้วยกล้องโทรศัพท์เพื่อเปิด"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Scroll down to {redirect} and press {add} there. There are two of these buttons: not the first one."
+msgstr "เลื่อนลงไปที่ {redirect} แล้วกด {add} ตรงนั้น ปุ่มนี้มี 2 ปุ่ม อย่ากดปุ่มแรก"
 
 #: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Search"
@@ -1643,6 +1711,10 @@ msgstr "ค้นหาตามชื่อ"
 #: priv/static/index.html
 msgid "Search languages"
 msgstr "ค้นหาภาษา"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "See screenshots of these steps"
+msgstr "ดูภาพหน้าจอของขั้นตอนเหล่านี้"
 
 #: priv/static/index.html
 msgid "Send"
@@ -1712,11 +1784,11 @@ msgstr "แสดงหรือซ่อนเครดิตของแผน
 msgid "Shown wherever the app shows its car or raised hand — on buttons and the map."
 msgstr "แสดงทุกที่ที่แอปแสดงรถหรือมือที่ยกขึ้น — บนปุ่มและบนแผนที่"
 
-#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex, lib/hoodride_web/controllers/setup_controller.ex
 msgid "Sign in with Google"
 msgstr "เข้าสู่ระบบด้วย Google"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/setup_controller.ex
 msgid "Sign in with Google to become this install's admin."
 msgstr "เข้าสู่ระบบด้วย Google เพื่อเป็นผู้ดูแลระบบของการติดตั้งนี้"
 
@@ -1738,7 +1810,7 @@ msgstr "เข้าสู่ระบบไม่สำเร็จ — ลอ�
 
 #: lib/hoodride_web/admin_auth.ex, lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/auth_controller.ex
 msgid "Sign-in is busy right now — try again in a moment."
-msgstr "ขณะนี้มีผู้ลงชื่อเข้าใช้จำนวนมาก โปรดลองอีกครั้งในอีกสักครู่"
+msgstr "ขณะนี้มีผู้เข้าสู่ระบบจำนวนมาก โปรดลองอีกครั้งในอีกสักครู่"
 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Signed out of the admin panel — sign in again to see the update."
@@ -1746,7 +1818,7 @@ msgstr "คุณออกจากระบบแผงผู้ดูแลร
 
 #: priv/static/app.js
 msgid "Signing in…"
-msgstr "กำลังลงชื่อเข้าใช้…"
+msgstr "กำลังเข้าสู่ระบบ…"
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -1777,6 +1849,10 @@ msgstr "กำลังเริ่มการอัปเดต…"
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Starting {version}"
 msgstr "กำลังเริ่ม {version}"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Still an error? Enter the keys again"
+msgstr "ยังมีข้อผิดพลาดอยู่ไหม ใส่คีย์อีกครั้ง"
 
 #: priv/static/app.js
 msgid "Still finding where you are — try again in a moment, or tap 📍 and pick it on the map"
@@ -1842,6 +1918,14 @@ msgstr "ดูไม่เหมือนเบอร์โทรศัพท์
 msgid "That driver isn't around anymore"
 msgstr "คนขับคนนั้นไม่อยู่แถวนี้แล้ว"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "That isn't a Client ID. It ends with .apps.googleusercontent.com."
+msgstr "นี่ไม่ใช่ Client ID ซึ่งต้องลงท้ายด้วย .apps.googleusercontent.com"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "That isn't a Client secret. Copy it again."
+msgstr "นี่ไม่ใช่ Client secret โปรดคัดลอกอีกครั้ง"
+
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "That line is too long."
 msgstr "ข้อความนั้นยาวเกินไป"
@@ -1881,6 +1965,10 @@ msgstr "คนขับเห็นจำนวนเงินก่อนรั
 #: priv/static/index.html
 msgid "The driver sees this before accepting. Put addresses in Pickup and Destination."
 msgstr "คนขับเห็นข้อความนี้ก่อนรับงาน ใส่ที่อยู่ในจุดรับและจุดหมาย"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "The keys are saved."
+msgstr "บันทึกคีย์แล้ว"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "The last admin can't be removed."
@@ -1932,7 +2020,7 @@ msgstr "เบราว์เซอร์นี้แสดงแผนที่
 
 #: priv/static/index.html
 msgid "This can't be undone. Your account is removed, you're taken off the map, your conversations are closed, and you're signed out on every device. Signing in again later starts a new account."
-msgstr "การดำเนินการนี้ไม่สามารถยกเลิกได้ ระบบจะลบบัญชีของคุณ นำคุณออกจากแผนที่ ปิดการสนทนาทั้งหมด และออกจากระบบในทุกอุปกรณ์ หากลงชื่อเข้าใช้อีกครั้งในภายหลัง จะเป็นการเริ่มบัญชีใหม่"
+msgstr "การดำเนินการนี้ไม่สามารถยกเลิกได้ ระบบจะลบบัญชีของคุณ นำคุณออกจากแผนที่ ปิดการสนทนาทั้งหมด และออกจากระบบในทุกอุปกรณ์ หากเข้าสู่ระบบอีกครั้งในภายหลัง จะเป็นการเริ่มบัญชีใหม่"
 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "This is the newest version."
@@ -1949,6 +2037,14 @@ msgstr "ไม่มีหน้านี้"
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "This version wasn't installed by an update: it was built on the server, or installed before updates existed. Update it once with deploy/deploy.sh on the server."
 msgstr "เวอร์ชันนี้ไม่ได้ติดตั้งด้วยการอัปเดต: สร้างบนเซิร์ฟเวอร์ หรือติดตั้งก่อนที่จะมีการอัปเดต อัปเดตหนึ่งครั้งด้วย deploy/deploy.sh บนเซิร์ฟเวอร์"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Those keys weren't accepted. Copy them again."
+msgstr "คีย์เหล่านี้ไม่ได้รับการยอมรับ โปรดคัดลอกอีกครั้ง"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Tick the box to agree to Google's policy. Press {continue}, then {create}."
+msgstr "ทำเครื่องหมายในช่องเพื่อยอมรับนโยบายของ Google กด {continue} แล้วกด {create}"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Time zone for counts"
@@ -2002,6 +2098,14 @@ msgstr "พิมพ์หนึ่งรายการ แล้วแตะ +
 msgid "Type where you're going"
 msgstr "พิมพ์ที่ที่คุณจะไป"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Type your app's name, choose your email address from the list, then press {next}."
+msgstr "พิมพ์ชื่อแอปของคุณ เลือกที่อยู่อีเมลของคุณจากรายการ แล้วกด {next}"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Type your email address and press Enter, then press {next}."
+msgstr "พิมพ์ที่อยู่อีเมลของคุณแล้วกด Enter จากนั้นกด {next}"
+
 #: priv/static/index.html
 msgid "Type {word} to confirm"
 msgstr "พิมพ์ {word} เพื่อยืนยัน"
@@ -2017,6 +2121,10 @@ msgstr "เลิกบล็อก"
 #: priv/static/app.js
 msgid "Unblock {name}?"
 msgstr "เลิกบล็อก {name} ไหม"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Under {type}, choose {web}."
+msgstr "ในส่วน {type} ให้เลือก {web}"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Undo"
@@ -2065,6 +2173,10 @@ msgstr "ยังไม่ได้ตั้งค่าการอัปเด
 #: priv/static/app.js
 msgid "Use here"
 msgstr "ใช้ตรงนี้"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Wait for the message that it's made, and press {select}. Your project's name must now be at the top of the page."
+msgstr "รอข้อความแจ้งว่าสร้างโปรเจ็กต์แล้ว จากนั้นกด {select} ตอนนี้ชื่อโปรเจ็กต์ของคุณต้องอยู่ที่ด้านบนของหน้า"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Waiting"

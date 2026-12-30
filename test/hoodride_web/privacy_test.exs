@@ -118,7 +118,21 @@ defmodule HoodrideWeb.PrivacyTest do
       for path <- Path.wildcard("priv/static/privacy.*.html"),
           do: assert(count.(path) == english, path)
 
-      assert div(Hoodride.Limits.admin_idle_ms(), 60_000) == 15
+      # every language says the hour, none the old 15 minutes (2026-12-30)
+      rows = &Regex.scan(~r/<tr><td>.*?<\/td><\/tr>/s, File.read!(&1))
+
+      at =
+        Enum.find_index(rows.("priv/static/privacy.html"), fn [row] ->
+          row =~ "sign-in to the admin panel"
+        end)
+
+      for path <- Path.wildcard("priv/static/privacy*.html") do
+        [row] = Enum.at(rows.(path), at)
+        assert row =~ "8", path
+        refute row =~ "15", path
+      end
+
+      assert div(Hoodride.Limits.admin_idle_ms(), 60_000) == 60
       assert div(Hoodride.Limits.admin_max_ms(), 3_600_000) == 8
     end
 
@@ -147,7 +161,7 @@ defmodule HoodrideWeb.PrivacyTest do
                # daily: Hoodride.Admin.prune_sessions, TokenPrune)
                [
                  "Admins only: their sign-in to the admin panel (which account, when it began and was last used)",
-                 "Until they sign out of the panel, 15 minutes after they last use it, or 8 hours at most; ended ones are deleted within a day"
+                 "Until they sign out of the panel, 1 hour after they last use it, or 8 hours at most; ended ones are deleted within a day"
                ],
                # (2026-11-15: blocks — a limit too, never "as long as necessary")
                [

@@ -249,7 +249,7 @@ await journey("chatended: a chat they ended stays, a row of its own, read-only t
   // (owner, 2026-12-17) the 14 days count from the LAST message — on screen
   // too, no reload: the list opened drops what's past it
   step("an ended row whose last message is 14 days old: gone when the list opens — no reload needed; the live chat with them stays");
-  await rita.eval(`(() => { const row = endedRowsOf(${samId})[0]; chats.get(row).msgs.forEach((m) => (m.ts -= ENDED_CHAT_KEEP_MS / 1000)); openChatList(); return true; })()`);
+  await rita.eval(`(() => { const row = endedRowsOf(${samId})[0]; chats.get(row).msgs.forEach((m) => (m.ts -= ENDED_CHAT_KEEP_MS / 1000 + 60)); openChatList(); return true; })()`);
   check(await rita.eval(`!${endedWith(samId)}`), "Sam's ended row: gone");
   check((await rita.eval(`${endedKeys(ritaId, samId)}.length`)) === 0, "and from her phone");
   check(await rita.eval(`${hasChatWith(samId)} && chats.get(realPeersById.get(${samId})).msgs.some((m) => m.text === "need a ride?")`), "the live chat with Sam kept");

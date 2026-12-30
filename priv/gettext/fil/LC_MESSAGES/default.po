@@ -479,6 +479,10 @@ msgstr "Tinitingnan kung sumasagot ang app"
 msgid "Checking…"
 msgstr "Sinusuri…"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Choose {external}, then press {next}."
+msgstr "Piliin ang {external}, pagkatapos ay i-tap ang {next}."
+
 #: priv/static/index.html
 msgid "Choose…"
 msgstr "Pumili…"
@@ -543,7 +547,7 @@ msgstr "Magpatuloy gamit ang Facebook"
 msgid "Continue with Google"
 msgstr "Magpatuloy gamit ang Google"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/setup_controller.ex, priv/static/app.js
 msgid "Copied ✓"
 msgstr "Nakopya ✓"
 
@@ -554,6 +558,10 @@ msgstr "Kopyahin"
 #: priv/static/app.js
 msgid "Copy message"
 msgstr "Kopyahin ang mensahe"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Copy the address"
+msgstr "Kopyahin ang address"
 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Copying the database"
@@ -643,7 +651,7 @@ msgstr "Hindi ma-refresh ngayon — subukan ulit mamaya"
 msgid "Couldn't save it on this phone"
 msgstr "Hindi ito ma-save sa phone na ito"
 
-#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex, lib/hoodride_web/controllers/setup_controller.ex, priv/static/app.js
 msgid "Couldn't save right now — try again in a moment."
 msgstr "Hindi ma-save ngayon — subukan ulit sa ilang sandali."
 
@@ -862,6 +870,10 @@ msgstr "Bigyan ito ng pangalan"
 msgid "Give this driver a minute before asking again"
 msgstr "Bigyan ng isang minuto ang driver na ito bago humingi ulit"
 
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/setup_controller.ex
+msgid "Go back to your terminal and run the install line again."
+msgstr "Bumalik sa terminal mo at patakbuhin ulit ang command sa pag-install."
+
 #: priv/static/notfound.html
 msgid "Go to {brand}"
 msgstr "Pumunta sa {brand}"
@@ -883,6 +895,18 @@ msgstr "Ibang account ang ibinalik ng Google — piliin ang account na naka-sign
 #: priv/static/index.html
 msgid "Google can take a little while"
 msgstr "Medyo matagal minsan ang Google"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Google can take from 5 minutes to a few hours to accept new keys. If it shows an error, wait a little and try again."
+msgstr "Puwedeng abutin ang Google nang 5 minuto hanggang ilang oras bago tanggapin ang mga bagong key. Kung may lumabas na error, maghintay sandali at subukan ulit."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Google shows two keys. Copy each one into its box below BEFORE you close Google's window: it never shows the secret again."
+msgstr "Dalawang key ang ipapakita ng Google. Kopyahin ang bawat isa sa kahon nito sa ibaba BAGO mo isara ang window ng Google: hindi na nito ipapakita ulit ang Client secret."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Google sign-in"
+msgstr "Pag-sign in gamit ang Google"
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -936,6 +960,10 @@ msgstr "Sa demo: sa page na ito lang"
 msgid "Installing {version}"
 msgstr "Ini-install ang {version}"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "It's taking longer than it should."
+msgstr "Mas matagal ito kaysa dapat."
+
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Joined {date}"
 msgstr "Sumali noong {date}"
@@ -952,11 +980,15 @@ msgstr "Panatilihin ang ban"
 msgid "Keep the ban on {name}"
 msgstr "Panatilihin ang ban: {name}"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Keep this page open. Google opens in another tab: do a step there, then come back for the next."
+msgstr "Panatilihing bukas ang page na ito. Magbubukas ang Google sa ibang tab: gawin doon ang isang hakbang, saka bumalik dito para sa susunod."
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Kept on this phone until you sign out"
 msgstr "Itinatago sa phone na ito hanggang mag-sign out ka"
 
-#: lib/hoodride_web/controllers/page_controller.ex, priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/page_controller.ex, priv/static/index.html
 msgid "Language"
 msgstr "Wika"
 
@@ -1007,6 +1039,10 @@ msgstr "Logo (mas mainam ang parisukat na larawan)"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Look"
 msgstr "Itsura"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Lost the secret? On Google's page, open {clients}, choose yours, and press {add_secret} for a new one."
+msgstr "Nawala ang Client secret? Sa page ng Google, buksan ang {clients}, piliin ang sa iyo, at i-tap ang {add_secret} para sa bago."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Made admin"
@@ -1264,6 +1300,18 @@ msgstr "Buksan ang direksyon sa"
 msgid "Open the dashboard"
 msgstr "Buksan ang dashboard"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Open {link} and press {start}."
+msgstr "Buksan ang {link} at i-tap ang {start}."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Open {link} and turn it on, if it's off. Google asks for it first."
+msgstr "Buksan ang {link} at i-on ito kung naka-off. Ito muna ang hinihingi ng Google."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Open {link}. Type any name for the project, then press {create}."
+msgstr "Buksan ang {link}. Mag-type ng kahit anong pangalan para sa project, pagkatapos ay i-tap ang {create}."
+
 #: priv/static/index.html
 msgid "Optional. When a ride starts, it's sent to the person you ride with, so they can call you if something's left behind. They keep it in their trips."
 msgstr "Opsyonal. Kapag nagsimula ang sakay, ipapadala ito sa kasama mo sa biyahe, para matawagan ka nila kung may naiwan. Itatago nila ito sa mga biyahe nila."
@@ -1295,6 +1343,10 @@ msgstr "Hindi nahanap ang page"
 msgid "Page not found — {brand}"
 msgstr "Hindi nahanap ang page — {brand}"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Paste this address, then press {create}. Leave the rest as it is."
+msgstr "I-paste ang address na ito, pagkatapos ay i-tap ang {create}. Huwag baguhin ang iba pa."
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Payment I accept"
 msgstr "Mga bayad na tinatanggap ko"
@@ -1306,6 +1358,10 @@ msgstr "Problema sa bayad"
 #: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "People"
 msgstr "Mga tao"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "People sign in with Google. Your site needs its own two keys from Google: free, about 10 minutes, done once."
+msgstr "Nagsa-sign in ang mga tao gamit ang Google. Kailangan ng site mo ng sarili nitong dalawang key mula sa Google: libre, mga 10 minuto, isang beses lang gagawin."
 
 #: priv/static/app.js
 msgid "Pick a reason"
@@ -1330,6 +1386,10 @@ msgstr "Sunduan: masyadong mahaba — hanggang {n}"
 #: priv/static/index.html
 msgid "Please read and agree to our {terms} and {privacy}."
 msgstr "Pakibasa at sumang-ayon sa aming {terms} at {privacy}."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Press {client}. Can't find it? Open {link}."
+msgstr "I-tap ang {client}. Hindi mo makita? Buksan ang {link}."
 
 #: priv/static/index.html
 msgid "Privacy Policy"
@@ -1606,7 +1666,7 @@ msgstr "Tumatakbo: {version}"
 msgid "Safari Websites (or your browser's name, if you don't use Safari)"
 msgstr "Safari Websites (o ang pangalan ng browser mo, kung hindi ka gumagamit ng Safari)"
 
-#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js, priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/setup_controller.ex, priv/static/app.js, priv/static/index.html
 msgid "Save"
 msgstr "I-save"
 
@@ -1626,6 +1686,10 @@ msgstr "Mga naka-save na lugar"
 msgid "Saved."
 msgstr "Na-save."
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Saving the keys and restarting the app…"
+msgstr "Sine-save ang mga key at nire-restart ang app…"
+
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Scam or spam"
 msgstr "Scam o spam"
@@ -1633,6 +1697,10 @@ msgstr "Scam o spam"
 #: priv/static/index.html
 msgid "Scan this with your phone's camera to open it."
 msgstr "I-scan ito gamit ang camera ng phone mo para buksan ito."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Scroll down to {redirect} and press {add} there. There are two of these buttons: not the first one."
+msgstr "Mag-scroll pababa sa {redirect} at i-tap doon ang {add}. Dalawa ang ganitong button: hindi iyong una."
 
 #: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Search"
@@ -1645,6 +1713,10 @@ msgstr "Maghanap ayon sa pangalan"
 #: priv/static/index.html
 msgid "Search languages"
 msgstr "Maghanap ng wika"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "See screenshots of these steps"
+msgstr "Tingnan ang mga screenshot ng mga hakbang na ito"
 
 #: priv/static/index.html
 msgid "Send"
@@ -1714,11 +1786,11 @@ msgstr "Ipakita o itago ang mga credit ng mapa"
 msgid "Shown wherever the app shows its car or raised hand — on buttons and the map."
 msgstr "Ipinapakita saanman ipinapakita ng app ang kotse o nakataas na kamay nito — sa mga button at sa mapa."
 
-#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex, lib/hoodride_web/controllers/setup_controller.ex
 msgid "Sign in with Google"
 msgstr "Mag-sign in gamit ang Google"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/setup_controller.ex
 msgid "Sign in with Google to become this install's admin."
 msgstr "Mag-sign in gamit ang Google para maging admin ng install na ito."
 
@@ -1779,6 +1851,10 @@ msgstr "Sinisimulan ang update…"
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Starting {version}"
 msgstr "Sinisimulan ang {version}"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Still an error? Enter the keys again"
+msgstr "May error pa rin? Ilagay ulit ang mga key"
 
 #: priv/static/app.js
 msgid "Still finding where you are — try again in a moment, or tap 📍 and pick it on the map"
@@ -1844,6 +1920,14 @@ msgstr "Mukhang hindi iyan numero ng phone"
 msgid "That driver isn't around anymore"
 msgstr "Wala na sa paligid ang driver na iyon"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "That isn't a Client ID. It ends with .apps.googleusercontent.com."
+msgstr "Hindi iyan Client ID. Nagtatapos ito sa .apps.googleusercontent.com."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "That isn't a Client secret. Copy it again."
+msgstr "Hindi iyan Client secret. Kopyahin ulit ito."
+
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "That line is too long."
 msgstr "Masyadong mahaba ang tekstong iyan."
@@ -1883,6 +1967,10 @@ msgstr "Nakikita ng driver ang halaga bago tumanggap. Iwanang walang laman para 
 #: priv/static/index.html
 msgid "The driver sees this before accepting. Put addresses in Pickup and Destination."
 msgstr "Nakikita ito ng driver bago tumanggap. Ilagay ang mga address sa Sunduan at Destinasyon."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "The keys are saved."
+msgstr "Na-save na ang mga key."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "The last admin can't be removed."
@@ -1952,6 +2040,14 @@ msgstr "Walang ganitong page."
 msgid "This version wasn't installed by an update: it was built on the server, or installed before updates existed. Update it once with deploy/deploy.sh on the server."
 msgstr "Hindi na-install ng isang update ang bersyong ito: binuo ito sa server, o na-install bago pa nagkaroon ng mga update. I-update ito nang isang beses gamit ang deploy/deploy.sh sa server."
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Those keys weren't accepted. Copy them again."
+msgstr "Hindi tinanggap ang mga key na iyon. Kopyahin ulit ang mga ito."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Tick the box to agree to Google's policy. Press {continue}, then {create}."
+msgstr "Lagyan ng check ang kahon para sumang-ayon sa patakaran ng Google. I-tap ang {continue}, pagkatapos ay ang {create}."
+
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Time zone for counts"
 msgstr "Time zone ng mga bilang"
@@ -2004,6 +2100,14 @@ msgstr "Mag-type ng isa, saka i-tap ang + Idagdag"
 msgid "Type where you're going"
 msgstr "I-type ang destinasyon mo"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Type your app's name, choose your email address from the list, then press {next}."
+msgstr "I-type ang pangalan ng app mo, piliin ang email address mo sa listahan, pagkatapos ay i-tap ang {next}."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Type your email address and press Enter, then press {next}."
+msgstr "I-type ang email address mo at pindutin ang Enter, pagkatapos ay i-tap ang {next}."
+
 #: priv/static/index.html
 msgid "Type {word} to confirm"
 msgstr "I-type ang {word} para kumpirmahin"
@@ -2019,6 +2123,10 @@ msgstr "I-unblock"
 #: priv/static/app.js
 msgid "Unblock {name}?"
 msgstr "I-unblock si {name}?"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Under {type}, choose {web}."
+msgstr "Sa ilalim ng {type}, piliin ang {web}."
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Undo"
@@ -2067,6 +2175,10 @@ msgstr "Hindi naka-set up ang mga update sa server na ito — patakbuhin doon na
 #: priv/static/app.js
 msgid "Use here"
 msgstr "Gamitin dito"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Wait for the message that it's made, and press {select}. Your project's name must now be at the top of the page."
+msgstr "Hintayin ang mensahe na nagawa na ang project, at i-tap ang {select}. Dapat nasa itaas na ng page ang pangalan ng project mo."
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Waiting"

@@ -2456,4 +2456,69 @@ hoodAdmin.part(function () {
   schedule();
 });
 
+// The page's language (AdminPage.languages): the list in the app's own order
+// (HoodLang: by each language's own name); a pick kept in the app's cookie
+// (HoodrideWeb.Lang), the page then loaded again in it
+hoodAdmin.part(function () {
+  var pick = document.getElementById("admin-lang");
+  if (!pick || typeof HoodLang === "undefined") return;
+  var here = pick.value;
+  var c = new Intl.Collator("und");
+  Array.from(pick.options)
+    .sort(function (a, b) {
+      return c.compare(a.text, b.text);
+    })
+    .forEach(function (o) {
+      pick.appendChild(o);
+    });
+  pick.value = here;
+  hoodAdmin.listen(pick, "change", function () {
+    document.cookie = HoodLang.cookie(pick.value, location.protocol === "https:");
+    location.reload();
+  });
+});
+
+// A new server's setup page (SetupController): the address copied for
+// Google's page (no clipboard here: it's selected, to copy by hand)
+hoodAdmin.part(function () {
+  var b = document.getElementById("setup-copy");
+  if (!b) return;
+  hoodAdmin.listen(b, "click", function () {
+    var from = document.getElementById("setup-address");
+    function byHand() {
+      getSelection().selectAllChildren(from);
+    }
+    if (!navigator.clipboard) return byHand();
+    navigator.clipboard.writeText(from.textContent).then(function () {
+      b.textContent = b.dataset.copied;
+    }, byHand);
+  });
+});
+
+// …the keys being saved, the app restarting: asked every 2 seconds until the
+// page says something else (an answer missing, or not ours, while it
+// restarts: asked again)
+hoodAdmin.part(function () {
+  if (!document.getElementById("setup-wait")) return;
+  var live = hoodAdmin.signal();
+  var began = Date.now();
+  function look() {
+    if (live.aborted) return;
+    fetch("/admin/setup?saving=1", { credentials: "same-origin", cache: "no-store" })
+      .then(function (r) {
+        return r.ok ? r.text() : "";
+      })
+      .catch(function () {
+        return "";
+      })
+      .then(function (html) {
+        if (live.aborted) return;
+        if (html.indexOf('class="admin') > 0 && html.indexOf('id="setup-wait"') < 0) return location.replace("/admin/setup");
+        if (Date.now() - began > 90000) document.getElementById("setup-slow").hidden = false;
+        setTimeout(look, 2000);
+      });
+  }
+  look();
+});
+
 hoodAdmin.start();

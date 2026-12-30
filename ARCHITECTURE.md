@@ -3003,10 +3003,12 @@ standard (the owner's rule: no wheels reinvented):
   sign-in and daily (TokenPrune) — so "Sign out of admin"
   ends it (the database refusing: busy, try again) and a copy of the
   cookie opens nothing after (OWASP: logout invalidates server-side).
-  15 minutes without an admin page, 8
-  hours at most (OWASP's
-  Session Management Cheat Sheet: idle 15–30 min for low-risk apps,
-  absolute 4–8 h; the admin touches no money and no one's details). Every
+  An hour without an admin page (owner, 2026-12-30, from 15 minutes: NIST
+  SP 800-63B-4's most, and Google's own Admin console's), 8 hours at most
+  (OWASP's Session Management Cheat Sheet: absolute 4–8 h). Google signs a
+  browser it knows back in without asking, so this bounds a stolen cookie,
+  not someone at the unlocked computer (later: a passkey before risky
+  actions — Google takes no request to ask again). Every
   admin request checks it all again: still signed in, still that account,
   still an admin, still fresh (HoodrideWeb.AdminAuth). Limits in
   Hoodride.Limits (admin_link_ms, admin_idle_ms, admin_max_ms).
@@ -3524,7 +3526,7 @@ adminlook (Today and Activity: page tests).
   waiting); Approvals and Appeals oldest first (queues), Activity newest
   first, every entry of its year reachable (owner, 2026-12-19 — Activity
   had shown the newest 100 only); each Limits.admin_list_page at a time
-  after the last shown — keyset (People: name, id — Moderation.people_page/3;
+  after the last shown — keyset (People: name, id — Moderation.people_page/4;
   Reports: reporters, first report's at and id — Reports.open_page/2, only
   that batch's chats read; Approvals: applied_at, id —
   Approvals.waiting_page/2; Appeals: at, id — Moderation.waiting_appeals_page/2;
@@ -4790,6 +4792,54 @@ here say the rest.
 - **Ids count nothing:** a message's id is its send time in microseconds
   (still in order); a ride's id is random (MessageIdTest).
 
+### A new server: the one-line install (wizard part 3, 2026-12-30)
+
+`curl … install.sh | sudo bash`, for someone else's server (hoodride.app was
+set up before it, and has none of this). Asked in the terminal: the web
+address and a limited Cloudflare key; the rest in the browser.
+
+- **deploy/install.sh**: everything inside `main` (a download cut short runs
+  nothing); asks through /dev/tty. Checks the server, gets the release and
+  checks its signature (the key inside is deploy/release.pub), runs its
+  setup.sh, connects the address, starts the app, prints the one-time admin
+  link. Run again: carries on.
+- **Hoodride.Tunnel** (from `Hoodride.Release`): makes the tunnel and points
+  the address at it, with the pasted key — used once, never saved. An address
+  already in use is said and left alone, looked at before anything is made.
+  The settings stay on the server (`config_src: local`), as by hand. The
+  link to Cloudflare's form fills in the permissions
+  (`permissionGroupKeys`; `argotunnel` isn't in their docs, tried on the
+  form 2026-12-30: an unknown one is dropped without a word).
+- **Setup page** (`Hoodride.Setup`, SetupController, `/admin/setup`): open
+  only while the installer's mark is there AND nobody is an admin, and only
+  through the one-time link (an hour while setup is open). Google's steps in
+  our words with their exact button names, and our own drawings
+  (they fit every language). Real screenshots are in the guides only
+  (`docs/images/`; the page links to them): cropped, with example names
+  — never an account, an email or a key.
+- **Saving the keys**: the app never reads or writes /etc/hoodride/env. It
+  writes `/var/lib/hoodride/setup-request`; `hoodride-setup.path` starts the
+  root-owned `hoodride-setup-keys` (deploy/setup_keys.sh), which reads it as
+  the app's user, checks it again, saves those two settings only, restarts
+  the app. The secret is never shown again. The first admin's sign-in sends
+  `done`: the helper removes the mark, its units and itself.
+
+### Lists that find, not scan (2026-12-30, owner)
+
+A scan of a big table is kept only where it's needed; a number nobody needs
+is removed instead. Migration 20261230095344: `users_waiting` (applied_at,
+id, only who applied), `users_unapproved` (Home's count of who would need
+approval), `users(name, id)`, `deleted_accounts(hash, at)`.
+- SQLite uses a partial index only when the query says its condition the same
+  way: `applied_at IS NOT NULL`, not Ecto's `NOT (… IS NULL)` (hence the
+  fragment in Approvals).
+- A next batch compares a pair, `(name, id) > (?, ?)`: found in the index.
+  The same said with OR walks to it from the start.
+- **test/hoodride_web/admin_scans_test.exs** opens every admin page and asks
+  SQLite how each query runs: a scan not listed there as fine, with why, fails.
+- Kept: People's search (looks anywhere in a name), lists read once into
+  memory at a start (blocks, bans…), tables of a few rows (admins, settings).
+
 ### The server's own permissions
 - **Deploy steps run root-owned helpers** in `/usr/local/sbin`
   (`deploy/sudo_rules.sh`): the database copy, the site's name, the tunnel
@@ -5595,9 +5645,10 @@ privacy page (priv/static/privacy.<lang>.html). Each language uses ONE word
 for each key term — the standard termbase practice — kept in
 test_js/glossary.json: per language, the word for pin, pickup, destination,
 map, driver, ride, trip, request, chat, block, location, a saved place, Home
-and Work, as a stem (a case-insensitive regex covering its inflections).
+and Work (and since: the admin panel's words, sign in, an access key, a
+project), as a stem (a case-insensitive regex covering its inflections).
 - **The check** (test_js/glossary.test.mjs, in `mix precommit`): every
-  translation whose English uses a term uses that language's word (the 11
+  translation whose English uses a term uses that language's word (the
   word terms by a pattern in the English; a saved place, Home and Work on
   their listed strings — `exact`); every
   privacy page lines up with the English one block by block (paragraphs,

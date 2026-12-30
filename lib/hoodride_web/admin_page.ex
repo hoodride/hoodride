@@ -62,10 +62,11 @@ defmodule HoodrideWeb.AdminPage do
       </head>
       <body>
       <main class="admin#{if menu?, do: " admin-menu", else: ""}">
-      <header class="admin-bar"><h1>#{title}</h1>#{actions}</header>
+      <header class="admin-bar"><h1>#{title}</h1>#{languages(lang)}#{actions}</header>
       #{body}
       </main>
       <script src="/turnstile.js"></script>
+      <script src="/langswitch.js"></script>
       <script src="/idiomorph.min.js"></script>
       <script src="/admin.js"></script>
       </body>
@@ -126,6 +127,26 @@ defmodule HoodrideWeb.AdminPage do
     Enum.find_value(@places, "/admin", fn {place, _label, tabs} ->
       if place == path or Enum.any?(tabs, &(elem(&1, 0) == path)), do: place
     end)
+  end
+
+  # the language of the page, picked (owner, 2026-12-09 and 12-30): each in
+  # its own words, no flags (W3C, the US design system) — kept in the app's
+  # own cookie (HoodrideWeb.Lang), so the app follows; admin.js sorts the
+  # list and sets it. One language on: nothing to pick
+  defp languages(lang) do
+    case Enum.reject(I18n.on(), &(&1 == I18n.pseudo() and &1 != lang)) do
+      [_, _ | _] = on ->
+        options =
+          for tag <- on do
+            picked = if tag == lang, do: " selected", else: ""
+            ~s(<option value="#{tag}" lang="#{tag}"#{picked}>#{e(I18n.name(tag))}</option>)
+          end
+
+        ~s(<label class="admin-lang"><span>#{e(I18n.t(lang, "Language"))}</span><select id="admin-lang" class="admin-input" autocomplete="off">#{Enum.join(options)}</select></label>)
+
+      _ ->
+        ""
+    end
   end
 
   @doc false

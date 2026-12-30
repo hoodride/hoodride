@@ -460,7 +460,8 @@ defmodule Hoodride.Moderation do
     q =
       case last do
         {at, id} when is_integer(at) and is_integer(id) ->
-          where(q, [a], a.decided_at < ^at or (a.decided_at == ^at and a.id < ^id))
+          # (as a pair: people_page/4)
+          where(q, [a], fragment("(?, ?) < (?, ?)", a.decided_at, a.id, ^at, ^id))
 
         _ ->
           q
@@ -625,15 +626,18 @@ defmodule Hoodride.Moderation do
     # — the decision lives on the account; approving clears a turn-down)
     q =
       case filter do
-        :approved -> where(q, [u], not is_nil(u.approved_at))
-        :rejected -> where(q, [u], not is_nil(u.rejected_at))
+        # (said as their index says it, or SQLite doesn't use it)
+        :approved -> where(q, [u], fragment("? IS NOT NULL", u.approved_at))
+        :rejected -> where(q, [u], fragment("? IS NOT NULL", u.rejected_at))
         _ -> q
       end
 
     q =
       case last do
         {name, id} when is_binary(name) and is_integer(id) ->
-          where(q, [u], u.name > ^name or (u.name == ^name and u.id > ^id))
+          # (compared as a pair — SQLite's scrolling window: found in the
+          # index, never walked to: AdminScansTest)
+          where(q, [u], fragment("(?, ?) > (?, ?)", u.name, u.id, ^name, ^id))
 
         _ ->
           q

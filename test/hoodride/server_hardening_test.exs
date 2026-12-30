@@ -62,11 +62,8 @@ defmodule Hoodride.ServerHardeningTest do
     refute @service =~ ~r/^MemoryDenyWriteExecute=true/m
   end
 
-  test "setup.sh --harden: no root login over SSH, checked before the reload" do
-    assert @setup =~ "'PermitRootLogin no'"
-    assert @setup =~ "grep -qx 'permitrootlogin no'"
-  end
-
+  # (setup.sh --harden's SSH lines are RUN: release_pipeline_test,
+  # setup_cases.sh's ssh_ cases)
   test "setup.sh --harden: SSH rate-limited, not just allowed" do
     assert @setup =~ "ufw limit OpenSSH"
     refute @setup =~ "ufw allow OpenSSH"

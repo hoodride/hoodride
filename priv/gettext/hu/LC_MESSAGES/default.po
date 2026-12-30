@@ -479,6 +479,10 @@ msgstr "Ellenőrzés, hogy az app válaszol-e"
 msgid "Checking…"
 msgstr "Ellenőrzés…"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Choose {external}, then press {next}."
+msgstr "Válaszd ezt: {external}, majd koppints erre: {next}."
+
 #: priv/static/index.html
 msgid "Choose…"
 msgstr "Válassz…"
@@ -543,7 +547,7 @@ msgstr "Folytatás a Facebookkal"
 msgid "Continue with Google"
 msgstr "Folytatás a Google-lal"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/setup_controller.ex, priv/static/app.js
 msgid "Copied ✓"
 msgstr "Másolva ✓"
 
@@ -554,6 +558,10 @@ msgstr "Másolás"
 #: priv/static/app.js
 msgid "Copy message"
 msgstr "Üzenet másolása"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Copy the address"
+msgstr "Cím másolása"
 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Copying the database"
@@ -643,7 +651,7 @@ msgstr "Most nem sikerült frissíteni – próbáld újra később"
 msgid "Couldn't save it on this phone"
 msgstr "Nem sikerült menteni ezen a telefonon"
 
-#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex, lib/hoodride_web/controllers/setup_controller.ex, priv/static/app.js
 msgid "Couldn't save right now — try again in a moment."
 msgstr "Most nem sikerült menteni – próbáld újra egy kicsit később."
 
@@ -862,6 +870,10 @@ msgstr "Adj neki nevet"
 msgid "Give this driver a minute before asking again"
 msgstr "Adj egy percet ennek a sofőrnek, mielőtt újra kérnéd"
 
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/setup_controller.ex
+msgid "Go back to your terminal and run the install line again."
+msgstr "Menj vissza a terminálba, és futtasd újra a telepítőparancsot."
+
 #: priv/static/notfound.html
 msgid "Go to {brand}"
 msgstr "Tovább a {brand}-ra"
@@ -883,6 +895,18 @@ msgstr "A Google egy másik fiókkal tért vissza — válaszd azt a fiókot, am
 #: priv/static/index.html
 msgid "Google can take a little while"
 msgstr "A Google válasza eltarthat egy kicsit"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Google can take from 5 minutes to a few hours to accept new keys. If it shows an error, wait a little and try again."
+msgstr "Az új kulcsok elfogadása a Google-nál 5 perctől néhány óráig tarthat. Ha hibát látsz, várj egy kicsit, és próbáld újra."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Google shows two keys. Copy each one into its box below BEFORE you close Google's window: it never shows the secret again."
+msgstr "A Google két kulcsot mutat. Másold be mindkettőt a saját mezőjébe itt lent, MIELŐTT bezárod a Google ablakát: a Client secret soha többé nem jelenik meg."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Google sign-in"
+msgstr "Bejelentkezés a Google-lal"
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -936,6 +960,10 @@ msgstr "A bemutatóban: csak ezen az oldalon"
 msgid "Installing {version}"
 msgstr "{version} telepítése"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "It's taking longer than it should."
+msgstr "Ez tovább tart, mint kellene."
+
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Joined {date}"
 msgstr "Csatlakozott: {date}"
@@ -952,11 +980,15 @@ msgstr "Felfüggesztés megtartása"
 msgid "Keep the ban on {name}"
 msgstr "Felfüggesztés megtartása: {name}"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Keep this page open. Google opens in another tab: do a step there, then come back for the next."
+msgstr "Hagyd nyitva ezt az oldalt. A Google egy másik lapon nyílik meg: végezz el ott egy lépést, aztán gyere vissza a következőért."
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Kept on this phone until you sign out"
 msgstr "Ezen a telefonon maradnak, amíg ki nem jelentkezel"
 
-#: lib/hoodride_web/controllers/page_controller.ex, priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/page_controller.ex, priv/static/index.html
 msgid "Language"
 msgstr "Nyelv"
 
@@ -1007,6 +1039,10 @@ msgstr "Logó (lehetőleg négyzetes kép)"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Look"
 msgstr "Megjelenés"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Lost the secret? On Google's page, open {clients}, choose yours, and press {add_secret} for a new one."
+msgstr "Elveszett a Client secret? A Google oldalán nyisd meg ezt: {clients}, válaszd ki a sajátodat, és koppints erre: {add_secret}. Így kapsz egy újat."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Made admin"
@@ -1264,6 +1300,18 @@ msgstr "Útvonal megnyitása itt:"
 msgid "Open the dashboard"
 msgstr "Az irányítópult megnyitása"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Open {link} and press {start}."
+msgstr "Nyisd meg ezt: {link}, és koppints erre: {start}."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Open {link} and turn it on, if it's off. Google asks for it first."
+msgstr "Nyisd meg ezt: {link}, és kapcsold be, ha ki van kapcsolva. A Google ezt kéri először."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Open {link}. Type any name for the project, then press {create}."
+msgstr "Nyisd meg ezt: {link}. Írj be egy tetszőleges nevet a projektnek, majd koppints erre: {create}."
+
 #: priv/static/index.html
 msgid "Optional. When a ride starts, it's sent to the person you ride with, so they can call you if something's left behind. They keep it in their trips."
 msgstr "Nem kötelező. Amikor egy fuvar elindul, elküldjük annak, akivel utazol, hogy fel tudjon hívni, ha valami ott marad. Ő az útjai között tartja."
@@ -1295,6 +1343,10 @@ msgstr "Az oldal nem található"
 msgid "Page not found — {brand}"
 msgstr "Az oldal nem található — {brand}"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Paste this address, then press {create}. Leave the rest as it is."
+msgstr "Illeszd be ezt a címet, majd koppints erre: {create}. A többit hagyd úgy, ahogy van."
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Payment I accept"
 msgstr "Elfogadott fizetési módok"
@@ -1306,6 +1358,10 @@ msgstr "Fizetési probléma"
 #: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "People"
 msgstr "Emberek"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "People sign in with Google. Your site needs its own two keys from Google: free, about 10 minutes, done once."
+msgstr "Az emberek a Google-lal jelentkeznek be. Ehhez a webhelyednek két saját kulcs kell a Google-tól: ingyenes, körülbelül 10 perc, és csak egyszer kell megcsinálni."
 
 #: priv/static/app.js
 msgid "Pick a reason"
@@ -1330,6 +1386,10 @@ msgstr "Felvétel: túl hosszú — legfeljebb {n}"
 #: priv/static/index.html
 msgid "Please read and agree to our {terms} and {privacy}."
 msgstr "Olvasd el és fogadd el a következőket: {terms} és {privacy}."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Press {client}. Can't find it? Open {link}."
+msgstr "Koppints erre: {client}. Nem találod? Nyisd meg ezt: {link}."
 
 #: priv/static/index.html
 msgid "Privacy Policy"
@@ -1606,7 +1666,7 @@ msgstr "Fut: {version}"
 msgid "Safari Websites (or your browser's name, if you don't use Safari)"
 msgstr "Safari-webhelyek (vagy a böngésződ neve, ha nem a Safarit használod)"
 
-#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js, priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/setup_controller.ex, priv/static/app.js, priv/static/index.html
 msgid "Save"
 msgstr "Mentés"
 
@@ -1626,6 +1686,10 @@ msgstr "Mentett helyek"
 msgid "Saved."
 msgstr "Mentve."
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Saving the keys and restarting the app…"
+msgstr "A kulcsok mentése és az app újraindítása…"
+
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Scam or spam"
 msgstr "Csalás vagy spam"
@@ -1633,6 +1697,10 @@ msgstr "Csalás vagy spam"
 #: priv/static/index.html
 msgid "Scan this with your phone's camera to open it."
 msgstr "Olvasd be ezt a telefonod kamerájával a megnyitáshoz."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Scroll down to {redirect} and press {add} there. There are two of these buttons: not the first one."
+msgstr "Görgess le idáig: {redirect}, és ott koppints erre: {add}. Két ilyen gomb van: nem az első kell."
 
 #: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Search"
@@ -1645,6 +1713,10 @@ msgstr "Keresés név szerint"
 #: priv/static/index.html
 msgid "Search languages"
 msgstr "Nyelv keresése"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "See screenshots of these steps"
+msgstr "Képernyőképek ezekről a lépésekről"
 
 #: priv/static/index.html
 msgid "Send"
@@ -1714,11 +1786,11 @@ msgstr "Térképforrások megjelenítése vagy elrejtése"
 msgid "Shown wherever the app shows its car or raised hand — on buttons and the map."
 msgstr "Mindenhol megjelenik, ahol az app az autóját vagy a felemelt kezet mutatja — a gombokon és a térképen."
 
-#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex, lib/hoodride_web/controllers/setup_controller.ex
 msgid "Sign in with Google"
 msgstr "Bejelentkezés a Google-lal"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/setup_controller.ex
 msgid "Sign in with Google to become this install's admin."
 msgstr "Jelentkezz be a Google-lal, hogy te legyél ennek a telepítésnek az adminisztrátora."
 
@@ -1779,6 +1851,10 @@ msgstr "A frissítés indul…"
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Starting {version}"
 msgstr "{version} indítása"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Still an error? Enter the keys again"
+msgstr "Még mindig hiba van? Add meg újra a kulcsokat"
 
 #: priv/static/app.js
 msgid "Still finding where you are — try again in a moment, or tap 📍 and pick it on the map"
@@ -1844,6 +1920,14 @@ msgstr "Ez nem tűnik telefonszámnak"
 msgid "That driver isn't around anymore"
 msgstr "Ez a sofőr már nincs a közelben"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "That isn't a Client ID. It ends with .apps.googleusercontent.com."
+msgstr "Ez nem Client ID. A Client ID vége: .apps.googleusercontent.com."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "That isn't a Client secret. Copy it again."
+msgstr "Ez nem Client secret. Másold ki újra."
+
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "That line is too long."
 msgstr "Ez a szöveg túl hosszú."
@@ -1883,6 +1967,10 @@ msgstr "A sofőr elfogadás előtt látja az összeget. Hagyd üresen, ha ingyen
 #: priv/static/index.html
 msgid "The driver sees this before accepting. Put addresses in Pickup and Destination."
 msgstr "A sofőr ezt elfogadás előtt látja. A címeket a Felvétel és az Úti cél mezőbe írd."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "The keys are saved."
+msgstr "A kulcsok mentve."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "The last admin can't be removed."
@@ -1952,6 +2040,14 @@ msgstr "Ez az oldal nem létezik."
 msgid "This version wasn't installed by an update: it was built on the server, or installed before updates existed. Update it once with deploy/deploy.sh on the server."
 msgstr "Ez a verzió nem frissítéssel lett telepítve: a szerveren készült, vagy még a frissítések előtt telepítették. Frissítsd egyszer a szerveren a deploy/deploy.sh paranccsal."
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Those keys weren't accepted. Copy them again."
+msgstr "Ezek a kulcsok nem lettek elfogadva. Másold ki őket újra."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Tick the box to agree to Google's policy. Press {continue}, then {create}."
+msgstr "Jelöld be a négyzetet, hogy elfogadod a Google szabályzatát. Koppints erre: {continue}, majd erre: {create}."
+
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Time zone for counts"
 msgstr "Időzóna a számláláshoz"
@@ -2004,6 +2100,14 @@ msgstr "Írj be egyet, majd koppints a + Hozzáadás gombra"
 msgid "Type where you're going"
 msgstr "Írd be, hová mész"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Type your app's name, choose your email address from the list, then press {next}."
+msgstr "Írd be az appod nevét, válaszd ki az e-mail-címedet a listából, majd koppints erre: {next}."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Type your email address and press Enter, then press {next}."
+msgstr "Írd be az e-mail-címedet, és nyomd meg az Entert, majd koppints erre: {next}."
+
 #: priv/static/index.html
 msgid "Type {word} to confirm"
 msgstr "A megerősítéshez írd be: {word}"
@@ -2019,6 +2123,10 @@ msgstr "Letiltás feloldása"
 #: priv/static/app.js
 msgid "Unblock {name}?"
 msgstr "Feloldod {name} letiltását?"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Under {type}, choose {web}."
+msgstr "A(z) {type} résznél válaszd ezt: {web}."
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Undo"
@@ -2067,6 +2175,10 @@ msgstr "A frissítések nincsenek beállítva ezen a szerveren — futtasd ott e
 #: priv/static/app.js
 msgid "Use here"
 msgstr "Használat itt"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Wait for the message that it's made, and press {select}. Your project's name must now be at the top of the page."
+msgstr "Várd meg az üzenetet, hogy elkészült a projekt, és koppints erre: {select}. A projekted nevének most az oldal tetején kell lennie."
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Waiting"

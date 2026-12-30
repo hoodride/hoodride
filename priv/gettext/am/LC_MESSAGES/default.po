@@ -479,6 +479,10 @@ msgstr "መተግበሪያው መመለሱን በማረጋገጥ ላይ"
 msgid "Checking…"
 msgstr "በማረጋገጥ ላይ…"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Choose {external}, then press {next}."
+msgstr "{external} የሚለውን ይምረጡ፣ ከዚያ {next} የሚለውን ይጫኑ።"
+
 #: priv/static/index.html
 msgid "Choose…"
 msgstr "ይምረጡ…"
@@ -543,7 +547,7 @@ msgstr "በFacebook ይቀጥሉ"
 msgid "Continue with Google"
 msgstr "በGoogle ይቀጥሉ"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/setup_controller.ex, priv/static/app.js
 msgid "Copied ✓"
 msgstr "ተቀድቷል ✓"
 
@@ -554,6 +558,10 @@ msgstr "ይቅዱ"
 #: priv/static/app.js
 msgid "Copy message"
 msgstr "መልእክቱን ይቅዱ"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Copy the address"
+msgstr "አድራሻውን ይቅዱ"
 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Copying the database"
@@ -643,7 +651,7 @@ msgstr "አሁን ማደስ አልተቻለም — ቆየት ብለው እንደ
 msgid "Couldn't save it on this phone"
 msgstr "በዚህ ስልክ ላይ ማስቀመጥ አልተቻለም"
 
-#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex, lib/hoodride_web/controllers/setup_controller.ex, priv/static/app.js
 msgid "Couldn't save right now — try again in a moment."
 msgstr "አሁን ማስቀመጥ አልተቻለም — ትንሽ ቆይተው እንደገና ይሞክሩ።"
 
@@ -862,6 +870,10 @@ msgstr "ስም ይስጡት"
 msgid "Give this driver a minute before asking again"
 msgstr "እንደገና ከመጠየቅዎ በፊት ለዚህ ሹፌር ትንሽ ጊዜ ይስጡ"
 
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/setup_controller.ex
+msgid "Go back to your terminal and run the install line again."
+msgstr "ወደ ተርሚናልዎ ይመለሱና የመጫኛ ትዕዛዙን እንደገና ያስኪዱ።"
+
 #: priv/static/notfound.html
 msgid "Go to {brand}"
 msgstr "ወደ {brand} ይሂዱ"
@@ -883,6 +895,18 @@ msgstr "Google በሌላ መለያ ተመልሷል — የገቡበትን መለ
 #: priv/static/index.html
 msgid "Google can take a little while"
 msgstr "Google ትንሽ ሊቆይ ይችላል"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Google can take from 5 minutes to a few hours to accept new keys. If it shows an error, wait a little and try again."
+msgstr "Google አዲስ ቁልፎችን ለመቀበል ከ5 ደቂቃ እስከ ጥቂት ሰዓታት ሊወስድበት ይችላል። ስህተት ካሳየ ትንሽ ይጠብቁና እንደገና ይሞክሩ።"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Google shows two keys. Copy each one into its box below BEFORE you close Google's window: it never shows the secret again."
+msgstr "Google ሁለት ቁልፎችን ያሳያል። እያንዳንዱን ከታች ወዳለው የራሱ ሳጥን ይቅዱ። ይህን የGoogleን መስኮት ከመዝጋትዎ በፊት ማድረግዎን ያረጋግጡ፦ Client secret ዳግመኛ በፍጹም አይታይም።"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Google sign-in"
+msgstr "በGoogle መግቢያ"
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -936,6 +960,10 @@ msgstr "በማሳያው፦ በዚህ ገጽ ላይ ብቻ"
 msgid "Installing {version}"
 msgstr "{version} በመጫን ላይ"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "It's taking longer than it should."
+msgstr "ከሚገባው በላይ ጊዜ እየወሰደ ነው።"
+
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Joined {date}"
 msgstr "በ{date} ተቀላቅሏል"
@@ -952,11 +980,15 @@ msgstr "ክልከላውን አቆይ"
 msgid "Keep the ban on {name}"
 msgstr "ክልከላውን አቆይ: {name}"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Keep this page open. Google opens in another tab: do a step there, then come back for the next."
+msgstr "ይህን ገጽ ክፍት ያድርጉት። Google በሌላ ትር ይከፈታል፦ እዚያ አንድ ደረጃ ይጨርሱ፣ ከዚያ ለቀጣዩ ወደዚህ ይመለሱ።"
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Kept on this phone until you sign out"
 msgstr "እስኪወጡ ድረስ በዚህ ስልክ ላይ ይቀመጣል"
 
-#: lib/hoodride_web/controllers/page_controller.ex, priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/page_controller.ex, priv/static/index.html
 msgid "Language"
 msgstr "ቋንቋ"
 
@@ -1007,6 +1039,10 @@ msgstr "አርማ (ካሬ ምስል ይመረጣል)"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Look"
 msgstr "ገጽታ"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Lost the secret? On Google's page, open {clients}, choose yours, and press {add_secret} for a new one."
+msgstr "Client secret ጠፋብዎት? በGoogle ገጽ ላይ {clients} የሚለውን ይክፈቱ፣ የእርስዎን ይምረጡ፣ እና አዲስ ለማግኘት {add_secret} የሚለውን ይጫኑ።"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Made admin"
@@ -1264,6 +1300,18 @@ msgstr "አቅጣጫውን ለመክፈት"
 msgid "Open the dashboard"
 msgstr "ዳሽቦርዱን ይክፈቱ"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Open {link} and press {start}."
+msgstr "{link} ይክፈቱ እና {start} የሚለውን ይጫኑ።"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Open {link} and turn it on, if it's off. Google asks for it first."
+msgstr "{link} ይክፈቱ እና ጠፍቶ ከሆነ ያብሩት። Google መጀመሪያ ይህን ይጠይቃል።"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Open {link}. Type any name for the project, then press {create}."
+msgstr "{link} ይክፈቱ። ለፕሮጀክቱ ማንኛውንም ስም ይጻፉ፣ ከዚያ {create} የሚለውን ይጫኑ።"
+
 #: priv/static/index.html
 msgid "Optional. When a ride starts, it's sent to the person you ride with, so they can call you if something's left behind. They keep it in their trips."
 msgstr "አማራጭ ነው። ጉዞ ሲጀመር አብረውት ለሚጓዙት ሰው ይላካል፣ የሆነ ነገር ከተረሳ እንዲደውሉልዎ። በጉዞዎቻቸው ውስጥ ያስቀምጡታል።"
@@ -1295,6 +1343,10 @@ msgstr "ገጹ አልተገኘም"
 msgid "Page not found — {brand}"
 msgstr "ገጹ አልተገኘም — {brand}"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Paste this address, then press {create}. Leave the rest as it is."
+msgstr "ይህን አድራሻ ይለጥፉ፣ ከዚያ {create} የሚለውን ይጫኑ። ሌላውን እንዳለ ይተዉት።"
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Payment I accept"
 msgstr "የምቀበለው ክፍያ"
@@ -1306,6 +1358,10 @@ msgstr "የክፍያ ችግር"
 #: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "People"
 msgstr "ሰዎች"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "People sign in with Google. Your site needs its own two keys from Google: free, about 10 minutes, done once."
+msgstr "ሰዎች በGoogle ይገባሉ። ጣቢያዎ ከGoogle የራሱ ሁለት ቁልፎች ያስፈልጉታል፦ ነፃ፣ 10 ደቂቃ ያህል፣ አንድ ጊዜ ብቻ የሚደረግ።"
 
 #: priv/static/app.js
 msgid "Pick a reason"
@@ -1330,6 +1386,10 @@ msgstr "የመሳፈሪያ ቦታ: በጣም ረጅም ነው — ቢበዛ {n}"
 #: priv/static/index.html
 msgid "Please read and agree to our {terms} and {privacy}."
 msgstr "እባክዎ {terms} እና {privacy} አንብበው ይስማሙ።"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Press {client}. Can't find it? Open {link}."
+msgstr "{client} የሚለውን ይጫኑ። ሊያገኙት አልቻሉም? {link} ይክፈቱ።"
 
 #: priv/static/index.html
 msgid "Privacy Policy"
@@ -1606,7 +1666,7 @@ msgstr "በመሥራት ላይ፦ {version}"
 msgid "Safari Websites (or your browser's name, if you don't use Safari)"
 msgstr "Safari Websites (ወይም Safari የማይጠቀሙ ከሆነ የአሳሽዎ ስም)"
 
-#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js, priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/setup_controller.ex, priv/static/app.js, priv/static/index.html
 msgid "Save"
 msgstr "ያስቀምጡ"
 
@@ -1626,6 +1686,10 @@ msgstr "የተቀመጡ ቦታዎች"
 msgid "Saved."
 msgstr "ተቀምጧል።"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Saving the keys and restarting the app…"
+msgstr "ቁልፎቹን በማስቀመጥ እና መተግበሪያውን እንደገና በማስጀመር ላይ…"
+
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Scam or spam"
 msgstr "ማጭበርበር ወይም አይፈለጌ መልእክት"
@@ -1633,6 +1697,10 @@ msgstr "ማጭበርበር ወይም አይፈለጌ መልእክት"
 #: priv/static/index.html
 msgid "Scan this with your phone's camera to open it."
 msgstr "ለመክፈት ይህን በስልክዎ ካሜራ ይቃኙ።"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Scroll down to {redirect} and press {add} there. There are two of these buttons: not the first one."
+msgstr "ወደ ታች እስከ {redirect} ድረስ ይሸብልሉ እና እዚያ {add} የሚለውን ይጫኑ። እንደዚህ ያሉ ሁለት አዝራሮች አሉ፦ የመጀመሪያውን አይጫኑ።"
 
 #: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Search"
@@ -1645,6 +1713,10 @@ msgstr "በስም ይፈልጉ"
 #: priv/static/index.html
 msgid "Search languages"
 msgstr "ቋንቋ ይፈልጉ"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "See screenshots of these steps"
+msgstr "የእነዚህን እርምጃዎች ቅጽበታዊ ገጽ እይታዎች ይመልከቱ"
 
 #: priv/static/index.html
 msgid "Send"
@@ -1714,11 +1786,11 @@ msgstr "የካርታውን ምንጮች ያሳዩ ወይም ይደብቁ"
 msgid "Shown wherever the app shows its car or raised hand — on buttons and the map."
 msgstr "መተግበሪያው መኪናውን ወይም የተነሳ እጁን በሚያሳይበት ሁሉ ይታያል — በአዝራሮች እና በካርታው ላይ።"
 
-#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex, lib/hoodride_web/controllers/setup_controller.ex
 msgid "Sign in with Google"
 msgstr "በGoogle ይግቡ"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/setup_controller.ex
 msgid "Sign in with Google to become this install's admin."
 msgstr "የዚህ ጭነት አስተዳዳሪ ለመሆን በGoogle ይግቡ።"
 
@@ -1779,6 +1851,10 @@ msgstr "ዝማኔውን በመጀመር ላይ…"
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Starting {version}"
 msgstr "{version} በመጀመር ላይ"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Still an error? Enter the keys again"
+msgstr "አሁንም ስህተት አለ? ቁልፎቹን እንደገና ያስገቡ"
 
 #: priv/static/app.js
 msgid "Still finding where you are — try again in a moment, or tap 📍 and pick it on the map"
@@ -1844,6 +1920,14 @@ msgstr "ይህ ስልክ ቁጥር አይመስልም"
 msgid "That driver isn't around anymore"
 msgstr "ያ ሹፌር ከአሁን በኋላ በአካባቢው የሉም"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "That isn't a Client ID. It ends with .apps.googleusercontent.com."
+msgstr "ይህ Client ID አይደለም። መጨረሻው .apps.googleusercontent.com ነው።"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "That isn't a Client secret. Copy it again."
+msgstr "ይህ Client secret አይደለም። እንደገና ይቅዱት።"
+
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "That line is too long."
 msgstr "ያ ጽሑፍ በጣም ረጅም ነው።"
@@ -1883,6 +1967,10 @@ msgstr "ሹፌሩ ከመቀበሉ በፊት መጠኑን ያያል። ነጻ ጉ
 #: priv/static/index.html
 msgid "The driver sees this before accepting. Put addresses in Pickup and Destination."
 msgstr "ሹፌሩ ይህን ከመቀበሉ በፊት ያየዋል። አድራሻዎችን በመሳፈሪያ ቦታ እና በመድረሻ ውስጥ ያስገቡ።"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "The keys are saved."
+msgstr "ቁልፎቹ ተቀምጠዋል።"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "The last admin can't be removed."
@@ -1952,6 +2040,14 @@ msgstr "ይህ ገጽ የለም።"
 msgid "This version wasn't installed by an update: it was built on the server, or installed before updates existed. Update it once with deploy/deploy.sh on the server."
 msgstr "ይህ ስሪት በዝማኔ አልተጫነም፦ በአገልጋዩ ላይ ተገንብቷል፣ ወይም ዝማኔዎች ከመኖራቸው በፊት ተጭኗል። በአገልጋዩ ላይ አንድ ጊዜ በ deploy/deploy.sh ያዘምኑት።"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Those keys weren't accepted. Copy them again."
+msgstr "እነዚህ ቁልፎች ተቀባይነት አላገኙም። እንደገና ይቅዷቸው።"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Tick the box to agree to Google's policy. Press {continue}, then {create}."
+msgstr "በGoogle ፖሊሲ ለመስማማት በሳጥኑ ላይ ምልክት ያድርጉ። {continue} የሚለውን፣ ከዚያ {create} የሚለውን ይጫኑ።"
+
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Time zone for counts"
 msgstr "የቆጠራዎቹ የሰዓት ሰቅ"
@@ -2004,6 +2100,14 @@ msgstr "አንዱን ይጻፉ፣ ከዚያ + ያክሉ የሚለውን ይን�
 msgid "Type where you're going"
 msgstr "መድረሻዎን ይጻፉ"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Type your app's name, choose your email address from the list, then press {next}."
+msgstr "የመተግበሪያዎን ስም ይጻፉ፣ የኢሜይል አድራሻዎን ከዝርዝሩ ይምረጡ፣ ከዚያ {next} የሚለውን ይጫኑ።"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Type your email address and press Enter, then press {next}."
+msgstr "የኢሜይል አድራሻዎን ይጻፉና Enter ይጫኑ፣ ከዚያ {next} የሚለውን ይጫኑ።"
+
 #: priv/static/index.html
 msgid "Type {word} to confirm"
 msgstr "ለማረጋገጥ {word} ብለው ይጻፉ"
@@ -2019,6 +2123,10 @@ msgstr "እገዳ አንሳ"
 #: priv/static/app.js
 msgid "Unblock {name}?"
 msgstr "የ{name}ን እገዳ ይነሳ?"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Under {type}, choose {web}."
+msgstr "በ {type} ስር {web} የሚለውን ይምረጡ።"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Undo"
@@ -2067,6 +2175,10 @@ msgstr "በዚህ አገልጋይ ላይ ዝማኔዎች አልተዋቀሩም �
 #: priv/static/app.js
 msgid "Use here"
 msgstr "እዚህ ይጠቀሙ"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Wait for the message that it's made, and press {select}. Your project's name must now be at the top of the page."
+msgstr "ፕሮጀክቱ መፈጠሩን የሚገልጸውን መልእክት ይጠብቁ፣ ከዚያ {select} የሚለውን ይጫኑ። አሁን የፕሮጀክትዎ ስም በገጹ አናት ላይ መሆን አለበት።"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Waiting"

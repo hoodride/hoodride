@@ -51,7 +51,8 @@ for d in /opt/hoodride /opt/hoodride/releases; do
   [ ! -L "$d" ] || { echo "$d is a link — refused (it must be a folder of its own)"; exit 1; }
 done
 [ -d /opt/hoodride ] || install -d -m 0755 /opt/hoodride
-chown -h "$ADMIN:$ADMIN" /opt/hoodride
+# (its own login group: not always one of its name)
+chown -h "$ADMIN:" /opt/hoodride
 chmod 0755 /opt/hoodride
 runuser -u "$ADMIN" -- mkdir -p /opt/hoodride/releases
 
@@ -215,35 +216,78 @@ echo "   updates: the admin panel's Update button, or sudo hoodride-update"
 
 if [ -n "$HARDEN" ]; then
   echo "== firewall: SSH in, nothing else (the tunnel needs no open port)"
-  apt-get install -y ufw >/dev/null
+  DEBIAN_FRONTEND=noninteractive apt-get -o DPkg::Lock::Timeout=600 install -y ufw >/dev/null
   ufw default deny incoming >/dev/null; ufw default allow outgoing >/dev/null
+  # every port SSH answers on, let in BEFORE the firewall is on: by its
+  # settings, its socket (systemd's, on Ubuntu 24.04), and those it holds now
+  ssh_ports() {
+    {
+      sshd -T 2>/dev/null | awk '$1 == "port" { print $2 } $1 == "listenaddress" { sub(/.*:/, "", $2); print $2 }'
+      systemctl show -p Listen ssh.socket 2>/dev/null | sed -nE 's/^(Listen=)?.*:([0-9]+) \(Stream\).*$/\2/p'
+      ss -Hltnp 2>/dev/null | awk '/\(\("sshd"|,\("sshd"/ && $4 !~ /^(127\.|\[::1\])/ { sub(/.*:/, "", $4); print $4 }'
+    } | sort -un | tr '\n' ' ' || true
+  }
   # limit: an address opening 6+ SSH connections in 30 s is held back a while
   # (the bots' guessing); with keys only below, it's quieter logs, not a lock
-  ufw limit OpenSSH >/dev/null; ufw --force enable >/dev/null
+  ufw limit OpenSSH >/dev/null
+  for port in $(ssh_ports); do [ "$port" = 22 ] || ufw limit "$port/tcp" >/dev/null; done
+  ufw --force enable >/dev/null
 
-  echo "== SSH: keys only, never as root (bots try passwords on every new server)"
-  # never without a key to get in by: $ADMIN logs in with one, and uses sudo
-  # (root: no SSH login at all, 2026-11-02). The host's web console (Linode
-  # Lish) still takes the root password — not SSH.
-  keys="$(getent passwd "$ADMIN" | cut -d: -f6)/.ssh/authorized_keys"
-  if grep -qE '^(ssh-|ecdsa-)' "$keys" 2>/dev/null; then
-    # 00-: sshd takes the FIRST value it reads, and Ubuntu's cloud images
-    # ship 50-cloudimg-settings.conf with PasswordAuthentication yes
-    printf '%s\n' 'PasswordAuthentication no' 'KbdInteractiveAuthentication no' 'PermitRootLogin no' \
-      > /etc/ssh/sshd_config.d/00-hoodride.conf
-    sshd -t   # a broken setting stops here (set -e), before any reload
-    sshd -T 2>/dev/null | grep -qx 'passwordauthentication no' || {
-      echo "   passwords still on — check /etc/ssh/sshd_config.d"; exit 1; }
-    sshd -T 2>/dev/null | grep -qx 'permitrootlogin no' || {
-      echo "   root login still on — check /etc/ssh/sshd_config.d"; exit 1; }
-    systemctl reload ssh
-    echo "   passwords off, root login off"
+  echo "== SSH: keys only (bots try passwords on every new server)"
+  # who logs in here: $ADMIN, with sudo — root then has no SSH login at all
+  # (2026-11-02). Or root itself, when $ADMIN is an account nobody can log in
+  # with (install.sh's, on a server that only has root): root keeps its key,
+  # never a password (OpenSSH's own default, prohibit-password). The host's
+  # web console (Linode Lish) still takes the root password — not SSH.
+  login="$ADMIN"; root_login=no
+  case "$(getent passwd "$ADMIN" | cut -d: -f7)" in
+    */nologin | */false) login=root; root_login=prohibit-password ;;
+  esac
+  ssh_conf=/etc/ssh/sshd_config.d/00-hoodride.conf
+  # 00-: sshd takes the FIRST value it reads, and Ubuntu's cloud images
+  # ship 50-cloudimg-settings.conf with PasswordAuthentication yes
+  ssh_want="$(printf '%s\n' 'PasswordAuthentication no' 'KbdInteractiveAuthentication no' "PermitRootLogin $root_login")"
+  keys="$(getent passwd "$login" | cut -d: -f6)/.ssh/authorized_keys"
+  if [ "$(cat "$ssh_conf" 2>/dev/null || true)" = "$ssh_want" ]; then
+    echo "   passwords already off"
+  elif ! grep -qE '^(ssh-|ecdsa-|sk-)' "$keys" 2>/dev/null; then
+    echo "   SKIPPED: $login has no key in $keys — passwords left on"
+  # (wizard part 3 — reproduced: a key only LISTED turned passwords off, and
+  # someone without that key any more was locked out) really used to log in,
+  # as ssh's own log says; -u ssh: a line another program wrote never counts.
+  # (review, 2026-12-30) and that very key still listed — never one a host's
+  # web console puts there for minutes (DigitalOcean's, Google's); a
+  # certificate's line ends with its authority's print: never counted
+  elif ! grep -qxFf <(grep -vE 'dotty_ssh|expire_at|expireOn|expiry-time=' "$keys" | ssh-keygen -lf - 2>/dev/null | awk '{ print $2 }') \
+    <(journalctl -q -u ssh --no-pager -o cat -g "^Accepted publickey for $login from " 2>/dev/null | grep -vE '\(serial [0-9]+\) CA ' | grep -oE 'SHA256:[A-Za-z0-9+/]+$'); then
+    echo "   SKIPPED: no key listed for $login has been used to log in (as far as ssh's log goes back) — passwords left on."
+    echo "   Once you have: https://github.com/hoodride/hoodride/blob/main/SELF_HOSTING.md#turning-ssh-passwords-off-later"
   else
-    echo "   SKIPPED: $ADMIN has no key in $keys — passwords left on"
+    # (Ubuntu 24.04 starts sshd at the first connection: before one, its
+    # folder isn't there and sshd -t fails whatever the settings)
+    install -d -m 0755 /run/sshd
+    # (the same — reproduced: settings sshd refused stayed in place, and ssh
+    # may not start with them after a reboot) taken away again unless sshd
+    # takes them, before any reload
+    ssh_before="$(cat "$ssh_conf" 2>/dev/null || true)"
+    printf '%s\n' "$ssh_want" > "$ssh_conf"
+    ssh_ok=1
+    sshd -t || ssh_ok=""
+    # (sshd -T names prohibit-password by its old name)
+    ssh_has="$(sshd -T 2>/dev/null || true)"
+    grep -qx 'passwordauthentication no' <<<"$ssh_has" || ssh_ok=""
+    grep -qxE "permitrootlogin (${root_login}$([ "$root_login" = no ] || echo '|without-password'))" <<<"$ssh_has" || ssh_ok=""
+    if [ -z "$ssh_ok" ]; then
+      if [ -n "$ssh_before" ]; then printf '%s\n' "$ssh_before" > "$ssh_conf"; else rm -f "$ssh_conf"; fi
+      echo "   sshd didn't take the new settings — put back as they were, passwords left as they were. Check /etc/ssh/sshd_config.d, then run this again."
+      exit 1
+    fi
+    systemctl try-reload-or-restart ssh
+    if [ "$root_login" = no ]; then echo "   passwords off, root login off"; else echo "   passwords off: root logs in with a key only"; fi
   fi
 
   echo "== automatic security updates"
-  apt-get install -y unattended-upgrades >/dev/null
+  DEBIAN_FRONTEND=noninteractive apt-get -o DPkg::Lock::Timeout=600 install -y unattended-upgrades >/dev/null
   dpkg-reconfigure -f noninteractive unattended-upgrades
 
   echo "== clock sync (session stamps and tokens use the clock)"

@@ -59,8 +59,11 @@ await journey("chatended3: 60 ended messages per person; 14 days from the last m
   await server(`many_msgs ${patId} ${ritaId} 1 live`);
   await rita.waitFor(`${hasChatWith(patId)} && chatFor(realPeersById.get(${patId})).msgs.some((m) => m.text === "live1")`, "the live chat", 10000);
   await rita.waitFor(`!!localStorage.getItem(${liveKey(ritaId, patId)})`, "(its copy kept)");
-  await rita.eval(`(chats.get(${rowsOf(patId)}[2]).msgs.forEach((m) => (m.ts -= ENDED_CHAT_KEEP_MS / 1000)), openChatList(), true)`);
-  check((await rita.eval(`${rowsOf(patId)}.length`)) === 3, "the old row (b): gone");
+  await rita.eval(`(chats.get(${rowsOf(patId)}[2]).msgs.forEach((m) => (m.ts -= ENDED_CHAT_KEEP_MS / 1000 + 60)), openChatList(), true)`);
+  // (a minute past, not the very moment: it was under a second past, and
+  // failed once in a full run, 2026-12-30 — what the page had, if it does again)
+  const left = await rita.eval(`${rowsOf(patId)}.map((r) => ({ text: chats.get(r).msgs.map((m) => m.text).join("+"), past_s: Math.round(serverNowS() - chats.get(r).msgs.at(-1).ts - ENDED_CHAT_KEEP_MS / 1000), skew: chatSkew }))`);
+  check(left.length === 3 && !left.some((r) => r.text === "b1"), "the old row (b): gone", left);
   check(!!(await rita.eval(`localStorage.getItem(${liveKey(ritaId, patId)})`)), "the live chat's copy: still on her phone");
 
   // (owner, 2026-12-18) everything kept with him goes, wherever she taps

@@ -64,7 +64,7 @@ await journey("chatsgone: chats that go while the list or a chat is open", async
   await sam.waitFor(`(endedRowsOf(${w15}).length ? chats.get(endedRowsOf(${w15})[0]).ended : null)`, "W15's chat ended, kept");
   const keptW15 = await listNow();
   check(keptW15.open && keptW15.list && keptW15.rows.length === 15 && keptW15.rows.includes("BT-W15"), "the list open: the 14 others and W15's, greyed", keptW15);
-  await sam.eval(`(chats.get(endedRowsOf(${w15})[0]).msgs.forEach((m) => (m.ts -= ENDED_CHAT_KEEP_MS / 1000)), pruneEmptyChats(), renderChat(), true)`);
+  await sam.eval(`(chats.get(endedRowsOf(${w15})[0]).msgs.forEach((m) => (m.ts -= ENDED_CHAT_KEEP_MS / 1000 + 60)), pruneEmptyChats(), renderChat(), true)`);
   const afterW15 = await listNow();
   check(afterW15.open && afterW15.list && afterW15.rows.length === 14 && !afterW15.rows.includes("BT-W15"), "14 days on: the list open, the 14 others", afterW15);
 
@@ -141,7 +141,7 @@ await journey("chatsgone: chats that go while the list or a chat is open", async
   await onServer(`close_chats ${samId}`);
   await sam.waitFor(`chats.size > 0 && [...chats.values()].every((c) => c.ended)`, "every chat ended, kept", 10000);
   check(await sam.eval(`!document.getElementById("chat").classList.contains("hidden") && state.chatView === "list"`), "the list stays: their rows greyed");
-  await sam.eval(`(chats.forEach((c) => c.ended && c.msgs.forEach((m) => (m.ts -= ENDED_CHAT_KEEP_MS / 1000))), openChatList(), true)`);
+  await sam.eval(`(chats.forEach((c) => c.ended && c.msgs.forEach((m) => (m.ts -= ENDED_CHAT_KEEP_MS / 1000 + 60))), openChatList(), true)`);
   await sam.waitFor(`document.getElementById("chat").classList.contains("hidden")`, "14 days on: the list closed", 10000);
   check((await sam.eval("chats.size")) === 0, "no chats", await sam.eval("chats.size"));
 

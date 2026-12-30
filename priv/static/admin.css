@@ -286,3 +286,24 @@ form[aria-busy="true"] button {
 .admin-done { margin: 0; font-weight: 600; }
 /* the next batch of a list (owner, 2026-12-19): under it, centered */
 .admin-more { margin: 12px 0 0; text-align: center; }
+
+/* the page's language, in the bar (AdminPage.languages) */
+.admin-lang { display: flex; align-items: center; gap: 8px; margin-inline-start: auto; }
+.admin-lang .admin-input { width: auto; max-width: 200px; padding: 8px; }
+/* A new server's setup page (SetupController): one small action a step,
+   beside each a plain drawing of what to press on Google's page (ours, in
+   the site's colors — never Google's look) */
+.admin-card.setup { max-width: 860px; }
+.setup-steps { margin: 12px 0; padding-inline-start: 1.6em; }
+.setup-steps > li { padding: 14px 0; border-top: 1px solid var(--line); }
+.setup-steps > li::marker { font-weight: 700; }
+.setup-pic { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; box-sizing: border-box; width: 100%; max-width: 420px; margin-top: 8px; padding: 12px; border: 1px dashed var(--line); border-radius: 10px; font-size: 14px; }
+.setup-pic .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; max-width: 100%; }
+.setup-pic .btn { padding: 4px 12px; border: 1px solid var(--line); border-radius: 999px; }
+.setup-pic .hot { border-color: transparent; background: var(--accent, #ffc107); color: var(--accent-text, #111); font-weight: 700; }
+.setup-pic .no { opacity: 0.5; text-decoration: line-through; }
+.setup-pic .box { box-sizing: border-box; min-width: 0; max-width: 100%; padding: 4px 10px; border: 1px solid var(--line); border-radius: 6px; overflow-wrap: break-word; overflow-wrap: anywhere; }
+/* a link to one of Google's pages: a button to tap, in the sentence */
+.setup-open { display: inline-block; padding: 6px 14px; margin: 2px 0; border: 1px solid currentColor; border-radius: 999px; font-weight: 700; text-decoration: none; }
+/* (a line of its own: Copy goes below it) */
+#setup-address { display: block; margin-bottom: 8px; overflow-wrap: break-word; overflow-wrap: anywhere; }

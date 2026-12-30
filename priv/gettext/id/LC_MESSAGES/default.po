@@ -479,6 +479,10 @@ msgstr "Memeriksa bahwa aplikasi menjawab"
 msgid "Checking…"
 msgstr "Memeriksa…"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Choose {external}, then press {next}."
+msgstr "Pilih {external}, lalu ketuk {next}."
+
 #: priv/static/index.html
 msgid "Choose…"
 msgstr "Pilih…"
@@ -543,7 +547,7 @@ msgstr "Lanjutkan dengan Facebook"
 msgid "Continue with Google"
 msgstr "Lanjutkan dengan Google"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/setup_controller.ex, priv/static/app.js
 msgid "Copied ✓"
 msgstr "Disalin ✓"
 
@@ -554,6 +558,10 @@ msgstr "Salin"
 #: priv/static/app.js
 msgid "Copy message"
 msgstr "Salin pesan"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Copy the address"
+msgstr "Salin alamat"
 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Copying the database"
@@ -643,7 +651,7 @@ msgstr "Tidak dapat memperbarui saat ini — coba lagi nanti"
 msgid "Couldn't save it on this phone"
 msgstr "Tidak dapat menyimpannya di ponsel ini"
 
-#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex, lib/hoodride_web/controllers/setup_controller.ex, priv/static/app.js
 msgid "Couldn't save right now — try again in a moment."
 msgstr "Tidak dapat menyimpan saat ini — coba lagi sebentar lagi."
 
@@ -861,6 +869,10 @@ msgstr "Beri nama"
 msgid "Give this driver a minute before asking again"
 msgstr "Beri pengemudi ini waktu semenit sebelum meminta lagi"
 
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/setup_controller.ex
+msgid "Go back to your terminal and run the install line again."
+msgstr "Kembali ke terminal Anda dan jalankan lagi perintah instalasi."
+
 #: priv/static/notfound.html
 msgid "Go to {brand}"
 msgstr "Buka {brand}"
@@ -882,6 +894,18 @@ msgstr "Google kembali dengan akun lain — pilih akun yang Anda gunakan untuk m
 #: priv/static/index.html
 msgid "Google can take a little while"
 msgstr "Google mungkin perlu sedikit waktu"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Google can take from 5 minutes to a few hours to accept new keys. If it shows an error, wait a little and try again."
+msgstr "Google bisa butuh 5 menit sampai beberapa jam untuk menerima kunci baru. Jika muncul error, tunggu sebentar lalu coba lagi."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Google shows two keys. Copy each one into its box below BEFORE you close Google's window: it never shows the secret again."
+msgstr "Google menampilkan dua kunci. Salin masing-masing ke kotaknya di bawah SEBELUM Anda menutup jendela Google: Client secret tidak akan pernah ditampilkan lagi."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Google sign-in"
+msgstr "Masuk dengan Google"
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -935,6 +959,10 @@ msgstr "Di demo: hanya di halaman ini"
 msgid "Installing {version}"
 msgstr "Memasang {version}"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "It's taking longer than it should."
+msgstr "Ini lebih lama dari seharusnya."
+
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Joined {date}"
 msgstr "Bergabung {date}"
@@ -951,11 +979,15 @@ msgstr "Tetap tangguhkan"
 msgid "Keep the ban on {name}"
 msgstr "Tetap tangguhkan: {name}"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Keep this page open. Google opens in another tab: do a step there, then come back for the next."
+msgstr "Biarkan halaman ini tetap terbuka. Google terbuka di tab lain: lakukan satu langkah di sana, lalu kembali untuk langkah berikutnya."
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Kept on this phone until you sign out"
 msgstr "Disimpan di ponsel ini sampai Anda keluar"
 
-#: lib/hoodride_web/controllers/page_controller.ex, priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/page_controller.ex, priv/static/index.html
 msgid "Language"
 msgstr "Bahasa"
 
@@ -1006,6 +1038,10 @@ msgstr "Logo (sebaiknya gambar persegi)"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Look"
 msgstr "Tampilan"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Lost the secret? On Google's page, open {clients}, choose yours, and press {add_secret} for a new one."
+msgstr "Client secret hilang? Di halaman Google, buka {clients}, pilih milik Anda, lalu ketuk {add_secret} untuk mendapatkan yang baru."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Made admin"
@@ -1263,6 +1299,18 @@ msgstr "Buka petunjuk arah di"
 msgid "Open the dashboard"
 msgstr "Buka dasbor"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Open {link} and press {start}."
+msgstr "Buka {link} lalu ketuk {start}."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Open {link} and turn it on, if it's off. Google asks for it first."
+msgstr "Buka {link} dan aktifkan jika belum aktif. Google memintanya lebih dulu."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Open {link}. Type any name for the project, then press {create}."
+msgstr "Buka {link}. Ketik nama apa saja untuk proyek, lalu ketuk {create}."
+
 #: priv/static/index.html
 msgid "Optional. When a ride starts, it's sent to the person you ride with, so they can call you if something's left behind. They keep it in their trips."
 msgstr "Opsional. Saat tumpangan dimulai, nomor ini dikirim ke orang yang naik bersama Anda, agar mereka bisa menelepon jika ada barang tertinggal. Mereka menyimpannya di perjalanan mereka."
@@ -1294,6 +1342,10 @@ msgstr "Halaman tidak ditemukan"
 msgid "Page not found — {brand}"
 msgstr "Halaman tidak ditemukan — {brand}"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Paste this address, then press {create}. Leave the rest as it is."
+msgstr "Tempel alamat ini, lalu ketuk {create}. Biarkan yang lain apa adanya."
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Payment I accept"
 msgstr "Pembayaran yang saya terima"
@@ -1305,6 +1357,10 @@ msgstr "Masalah pembayaran"
 #: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "People"
 msgstr "Orang"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "People sign in with Google. Your site needs its own two keys from Google: free, about 10 minutes, done once."
+msgstr "Orang masuk dengan Google. Situs Anda perlu dua kuncinya sendiri dari Google: gratis, sekitar 10 menit, cukup sekali."
 
 #: priv/static/app.js
 msgid "Pick a reason"
@@ -1329,6 +1385,10 @@ msgstr "Penjemputan: terlalu panjang — paling banyak {n}"
 #: priv/static/index.html
 msgid "Please read and agree to our {terms} and {privacy}."
 msgstr "Harap baca dan setujui {terms} dan {privacy} kami."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Press {client}. Can't find it? Open {link}."
+msgstr "Ketuk {client}. Tidak menemukannya? Buka {link}."
 
 #: priv/static/index.html
 msgid "Privacy Policy"
@@ -1604,7 +1664,7 @@ msgstr "Berjalan: {version}"
 msgid "Safari Websites (or your browser's name, if you don't use Safari)"
 msgstr "Situs Web Safari (atau nama browser Anda, jika tidak memakai Safari)"
 
-#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js, priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/setup_controller.ex, priv/static/app.js, priv/static/index.html
 msgid "Save"
 msgstr "Simpan"
 
@@ -1624,6 +1684,10 @@ msgstr "Tempat tersimpan"
 msgid "Saved."
 msgstr "Tersimpan."
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Saving the keys and restarting the app…"
+msgstr "Menyimpan kunci dan memulai ulang aplikasi…"
+
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Scam or spam"
 msgstr "Penipuan atau spam"
@@ -1631,6 +1695,10 @@ msgstr "Penipuan atau spam"
 #: priv/static/index.html
 msgid "Scan this with your phone's camera to open it."
 msgstr "Pindai ini dengan kamera ponsel Anda untuk membukanya."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Scroll down to {redirect} and press {add} there. There are two of these buttons: not the first one."
+msgstr "Gulir ke bawah ke {redirect} dan ketuk {add} di sana. Ada dua tombol seperti ini: bukan yang pertama."
 
 #: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Search"
@@ -1643,6 +1711,10 @@ msgstr "Cari berdasarkan nama"
 #: priv/static/index.html
 msgid "Search languages"
 msgstr "Cari bahasa"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "See screenshots of these steps"
+msgstr "Lihat tangkapan layar langkah-langkah ini"
 
 #: priv/static/index.html
 msgid "Send"
@@ -1712,11 +1784,11 @@ msgstr "Tampilkan atau sembunyikan kredit peta"
 msgid "Shown wherever the app shows its car or raised hand — on buttons and the map."
 msgstr "Ditampilkan di mana pun aplikasi menampilkan mobil atau tangan terangkatnya — di tombol dan di peta."
 
-#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex, lib/hoodride_web/controllers/setup_controller.ex
 msgid "Sign in with Google"
 msgstr "Masuk dengan Google"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/setup_controller.ex
 msgid "Sign in with Google to become this install's admin."
 msgstr "Masuk dengan Google untuk menjadi admin instalasi ini."
 
@@ -1777,6 +1849,10 @@ msgstr "Memulai pembaruan…"
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Starting {version}"
 msgstr "Memulai {version}"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Still an error? Enter the keys again"
+msgstr "Masih error? Masukkan lagi kuncinya"
 
 #: priv/static/app.js
 msgid "Still finding where you are — try again in a moment, or tap 📍 and pick it on the map"
@@ -1842,6 +1918,14 @@ msgstr "Itu tidak terlihat seperti nomor telepon"
 msgid "That driver isn't around anymore"
 msgstr "Pengemudi itu sudah tidak ada di sekitar"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "That isn't a Client ID. It ends with .apps.googleusercontent.com."
+msgstr "Itu bukan Client ID. Client ID berakhiran .apps.googleusercontent.com."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "That isn't a Client secret. Copy it again."
+msgstr "Itu bukan Client secret. Salin lagi."
+
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "That line is too long."
 msgstr "Teks itu terlalu panjang."
@@ -1881,6 +1965,10 @@ msgstr "Pengemudi melihat jumlahnya sebelum menerima. Biarkan kosong untuk memin
 #: priv/static/index.html
 msgid "The driver sees this before accepting. Put addresses in Pickup and Destination."
 msgstr "Pengemudi melihat ini sebelum menerima. Tulis alamat di Penjemputan dan Tujuan."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "The keys are saved."
+msgstr "Kunci sudah disimpan."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "The last admin can't be removed."
@@ -1950,6 +2038,14 @@ msgstr "Halaman ini tidak ada."
 msgid "This version wasn't installed by an update: it was built on the server, or installed before updates existed. Update it once with deploy/deploy.sh on the server."
 msgstr "Versi ini tidak dipasang lewat pembaruan: dibuat di server, atau dipasang sebelum ada pembaruan. Perbarui sekali dengan deploy/deploy.sh di server."
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Those keys weren't accepted. Copy them again."
+msgstr "Kunci itu tidak diterima. Salin lagi keduanya."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Tick the box to agree to Google's policy. Press {continue}, then {create}."
+msgstr "Centang kotak untuk menyetujui kebijakan Google. Ketuk {continue}, lalu {create}."
+
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Time zone for counts"
 msgstr "Zona waktu untuk hitungan"
@@ -2002,6 +2098,14 @@ msgstr "Ketik satu, lalu ketuk + Tambah"
 msgid "Type where you're going"
 msgstr "Tulis tujuan Anda"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Type your app's name, choose your email address from the list, then press {next}."
+msgstr "Ketik nama aplikasi Anda, pilih alamat email Anda dari daftar, lalu ketuk {next}."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Type your email address and press Enter, then press {next}."
+msgstr "Ketik alamat email Anda dan tekan Enter, lalu ketuk {next}."
+
 #: priv/static/index.html
 msgid "Type {word} to confirm"
 msgstr "Ketik {word} untuk mengonfirmasi"
@@ -2017,6 +2121,10 @@ msgstr "Buka blokir"
 #: priv/static/app.js
 msgid "Unblock {name}?"
 msgstr "Buka blokir {name}?"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Under {type}, choose {web}."
+msgstr "Di bawah {type}, pilih {web}."
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Undo"
@@ -2065,6 +2173,10 @@ msgstr "Pembaruan belum diatur di server ini — jalankan sudo bash deploy/setup
 #: priv/static/app.js
 msgid "Use here"
 msgstr "Gunakan di sini"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Wait for the message that it's made, and press {select}. Your project's name must now be at the top of the page."
+msgstr "Tunggu pesan bahwa proyek sudah dibuat, lalu ketuk {select}. Nama proyek Anda sekarang harus ada di bagian atas halaman."
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Waiting"

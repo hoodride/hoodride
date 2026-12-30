@@ -479,6 +479,10 @@ msgstr "Verificando se o app responde"
 msgid "Checking…"
 msgstr "Verificando…"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Choose {external}, then press {next}."
+msgstr "Escolha {external} e depois toque em {next}."
+
 #: priv/static/index.html
 msgid "Choose…"
 msgstr "Escolha…"
@@ -543,7 +547,7 @@ msgstr "Continuar com o Facebook"
 msgid "Continue with Google"
 msgstr "Continuar com o Google"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/setup_controller.ex, priv/static/app.js
 msgid "Copied ✓"
 msgstr "Copiado ✓"
 
@@ -554,6 +558,10 @@ msgstr "Copiar"
 #: priv/static/app.js
 msgid "Copy message"
 msgstr "Copiar mensagem"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Copy the address"
+msgstr "Copiar o endereço"
 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Copying the database"
@@ -643,7 +651,7 @@ msgstr "Não foi possível atualizar agora. Tente mais tarde"
 msgid "Couldn't save it on this phone"
 msgstr "Não foi possível salvar neste celular"
 
-#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex, lib/hoodride_web/controllers/setup_controller.ex, priv/static/app.js
 msgid "Couldn't save right now — try again in a moment."
 msgstr "Não foi possível salvar agora. Tente novamente daqui a pouco."
 
@@ -863,6 +871,10 @@ msgstr "Dê um nome a ele"
 msgid "Give this driver a minute before asking again"
 msgstr "Espere um minuto antes de pedir de novo a este motorista"
 
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/setup_controller.ex
+msgid "Go back to your terminal and run the install line again."
+msgstr "Volte ao seu terminal e rode a linha de instalação de novo."
+
 #: priv/static/notfound.html
 msgid "Go to {brand}"
 msgstr "Ir para o {brand}"
@@ -884,6 +896,18 @@ msgstr "O Google voltou com outra conta — escolha a conta com que você entrou
 #: priv/static/index.html
 msgid "Google can take a little while"
 msgstr "O Google pode demorar um pouco"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Google can take from 5 minutes to a few hours to accept new keys. If it shows an error, wait a little and try again."
+msgstr "O Google pode levar de 5 minutos a algumas horas para aceitar chaves novas. Se aparecer um erro, espere um pouco e tente de novo."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Google shows two keys. Copy each one into its box below BEFORE you close Google's window: it never shows the secret again."
+msgstr "O Google mostra duas chaves. Copie cada uma para o campo dela abaixo ANTES de fechar a janela do Google: ele nunca mais mostra o Client secret."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Google sign-in"
+msgstr "Login com o Google"
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -937,6 +961,10 @@ msgstr "Na demonstração: só nesta página"
 msgid "Installing {version}"
 msgstr "Instalando {version}"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "It's taking longer than it should."
+msgstr "Está demorando mais do que deveria."
+
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Joined {date}"
 msgstr "Entrou em {date}"
@@ -953,11 +981,15 @@ msgstr "Manter a suspensão"
 msgid "Keep the ban on {name}"
 msgstr "Manter a suspensão: {name}"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Keep this page open. Google opens in another tab: do a step there, then come back for the next."
+msgstr "Deixe esta página aberta. O Google abre em outra aba: faça um passo lá e depois volte aqui para ver o próximo."
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Kept on this phone until you sign out"
 msgstr "Ficam salvas neste celular até você sair"
 
-#: lib/hoodride_web/controllers/page_controller.ex, priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/page_controller.ex, priv/static/index.html
 msgid "Language"
 msgstr "Idioma"
 
@@ -1008,6 +1040,10 @@ msgstr "Logo (de preferência uma imagem quadrada)"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Look"
 msgstr "Aparência"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Lost the secret? On Google's page, open {clients}, choose yours, and press {add_secret} for a new one."
+msgstr "Perdeu o Client secret? Na página do Google, abra {clients}, escolha o seu e toque em {add_secret} para criar um novo."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Made admin"
@@ -1265,6 +1301,18 @@ msgstr "Abrir rota em"
 msgid "Open the dashboard"
 msgstr "Abrir o painel"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Open {link} and press {start}."
+msgstr "Abra {link} e toque em {start}."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Open {link} and turn it on, if it's off. Google asks for it first."
+msgstr "Abra {link} e ative a opção, se estiver desativada. O Google pede isso primeiro."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Open {link}. Type any name for the project, then press {create}."
+msgstr "Abra {link}. Digite qualquer nome para o projeto e depois toque em {create}."
+
 #: priv/static/index.html
 msgid "Optional. When a ride starts, it's sent to the person you ride with, so they can call you if something's left behind. They keep it in their trips."
 msgstr "Opcional. Quando uma carona começa, ele é enviado para quem viaja com você, para que possa te ligar se algo ficar esquecido. A pessoa guarda o número nas viagens dela."
@@ -1296,6 +1344,10 @@ msgstr "Página não encontrada"
 msgid "Page not found — {brand}"
 msgstr "Página não encontrada — {brand}"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Paste this address, then press {create}. Leave the rest as it is."
+msgstr "Cole este endereço e depois toque em {create}. Deixe o resto como está."
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Payment I accept"
 msgstr "Pagamentos que aceito"
@@ -1307,6 +1359,10 @@ msgstr "Problema com o pagamento"
 #: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "People"
 msgstr "Pessoas"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "People sign in with Google. Your site needs its own two keys from Google: free, about 10 minutes, done once."
+msgstr "As pessoas entram com o Google. Seu site precisa de duas chaves próprias do Google: é grátis, leva uns 10 minutos e só se faz uma vez."
 
 #: priv/static/app.js
 msgid "Pick a reason"
@@ -1331,6 +1387,10 @@ msgstr "Embarque: longo demais — no máximo {n}"
 #: priv/static/index.html
 msgid "Please read and agree to our {terms} and {privacy}."
 msgstr "Leia e aceite nossos {terms} e nossa {privacy}."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Press {client}. Can't find it? Open {link}."
+msgstr "Toque em {client}. Não encontrou? Abra {link}."
 
 #: priv/static/index.html
 msgid "Privacy Policy"
@@ -1608,7 +1668,7 @@ msgstr "Em uso: {version}"
 msgid "Safari Websites (or your browser's name, if you don't use Safari)"
 msgstr "Sites do Safari (ou o nome do seu navegador, se você não usa o Safari)"
 
-#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js, priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/setup_controller.ex, priv/static/app.js, priv/static/index.html
 msgid "Save"
 msgstr "Salvar"
 
@@ -1628,6 +1688,10 @@ msgstr "Lugares salvos"
 msgid "Saved."
 msgstr "Salvo."
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Saving the keys and restarting the app…"
+msgstr "Salvando as chaves e reiniciando o app…"
+
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Scam or spam"
 msgstr "Golpe ou spam"
@@ -1635,6 +1699,10 @@ msgstr "Golpe ou spam"
 #: priv/static/index.html
 msgid "Scan this with your phone's camera to open it."
 msgstr "Escaneie isto com a câmera do celular para abrir."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Scroll down to {redirect} and press {add} there. There are two of these buttons: not the first one."
+msgstr "Role para baixo até {redirect} e toque em {add} ali. Há dois botões iguais: não é o primeiro."
 
 #: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Search"
@@ -1647,6 +1715,10 @@ msgstr "Buscar por nome"
 #: priv/static/index.html
 msgid "Search languages"
 msgstr "Pesquisar idiomas"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "See screenshots of these steps"
+msgstr "Ver capturas de tela destes passos"
 
 #: priv/static/index.html
 msgid "Send"
@@ -1716,11 +1788,11 @@ msgstr "Mostrar ou ocultar os créditos do mapa"
 msgid "Shown wherever the app shows its car or raised hand — on buttons and the map."
 msgstr "Aparece onde o app mostra o carro ou a mão levantada — nos botões e no mapa."
 
-#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex, lib/hoodride_web/controllers/setup_controller.ex
 msgid "Sign in with Google"
 msgstr "Entrar com o Google"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/setup_controller.ex
 msgid "Sign in with Google to become this install's admin."
 msgstr "Entre com o Google para se tornar o administrador desta instalação."
 
@@ -1781,6 +1853,10 @@ msgstr "Iniciando a atualização…"
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Starting {version}"
 msgstr "Iniciando {version}"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Still an error? Enter the keys again"
+msgstr "Ainda dá erro? Digite as chaves de novo"
 
 #: priv/static/app.js
 msgid "Still finding where you are — try again in a moment, or tap 📍 and pick it on the map"
@@ -1846,6 +1922,14 @@ msgstr "Isso não parece um número de telefone"
 msgid "That driver isn't around anymore"
 msgstr "Esse motorista não está mais por perto"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "That isn't a Client ID. It ends with .apps.googleusercontent.com."
+msgstr "Isso não é um Client ID. Ele termina com .apps.googleusercontent.com."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "That isn't a Client secret. Copy it again."
+msgstr "Isso não é um Client secret. Copie de novo."
+
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "That line is too long."
 msgstr "Esse texto é longo demais."
@@ -1885,6 +1969,10 @@ msgstr "O motorista vê o valor antes de aceitar. Deixe vazio para pedir uma car
 #: priv/static/index.html
 msgid "The driver sees this before accepting. Put addresses in Pickup and Destination."
 msgstr "O motorista vê isto antes de aceitar. Coloque os endereços em Embarque e Destino."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "The keys are saved."
+msgstr "As chaves estão salvas."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "The last admin can't be removed."
@@ -1954,6 +2042,14 @@ msgstr "Esta página não existe."
 msgid "This version wasn't installed by an update: it was built on the server, or installed before updates existed. Update it once with deploy/deploy.sh on the server."
 msgstr "Esta versão não foi instalada por uma atualização: foi compilada no servidor ou instalada antes de existirem atualizações. Atualize-a uma vez com deploy/deploy.sh no servidor."
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Those keys weren't accepted. Copy them again."
+msgstr "Essas chaves não foram aceitas. Copie as duas de novo."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Tick the box to agree to Google's policy. Press {continue}, then {create}."
+msgstr "Marque a caixa para concordar com a política do Google. Toque em {continue} e depois em {create}."
+
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Time zone for counts"
 msgstr "Fuso horário das contagens"
@@ -2006,6 +2102,14 @@ msgstr "Digite uma e toque em + Adicionar"
 msgid "Type where you're going"
 msgstr "Digite o destino"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Type your app's name, choose your email address from the list, then press {next}."
+msgstr "Digite o nome do seu app, escolha seu e-mail na lista e depois toque em {next}."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Type your email address and press Enter, then press {next}."
+msgstr "Digite seu e-mail e aperte Enter; depois toque em {next}."
+
 #: priv/static/index.html
 msgid "Type {word} to confirm"
 msgstr "Digite {word} para confirmar"
@@ -2021,6 +2125,10 @@ msgstr "Desbloquear"
 #: priv/static/app.js
 msgid "Unblock {name}?"
 msgstr "Desbloquear {name}?"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Under {type}, choose {web}."
+msgstr "Em {type}, escolha {web}."
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Undo"
@@ -2069,6 +2177,10 @@ msgstr "As atualizações não estão configuradas neste servidor — execute l�
 #: priv/static/app.js
 msgid "Use here"
 msgstr "Usar aqui"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Wait for the message that it's made, and press {select}. Your project's name must now be at the top of the page."
+msgstr "Espere a mensagem de que ele foi criado e toque em {select}. O nome do seu projeto agora deve aparecer no alto da página."
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Waiting"

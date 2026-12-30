@@ -479,6 +479,10 @@ msgstr "アプリが応答するか確認中"
 msgid "Checking…"
 msgstr "確認中…"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Choose {external}, then press {next}."
+msgstr "{external} を選んで、{next} を押してください。"
+
 #: priv/static/index.html
 msgid "Choose…"
 msgstr "選択…"
@@ -543,7 +547,7 @@ msgstr "Facebook で続行"
 msgid "Continue with Google"
 msgstr "Google で続行"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/setup_controller.ex, priv/static/app.js
 msgid "Copied ✓"
 msgstr "コピーしました ✓"
 
@@ -554,6 +558,10 @@ msgstr "コピー"
 #: priv/static/app.js
 msgid "Copy message"
 msgstr "メッセージをコピー"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Copy the address"
+msgstr "アドレスをコピー"
 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Copying the database"
@@ -643,7 +651,7 @@ msgstr "今は更新できません。後でもう一度お試しください"
 msgid "Couldn't save it on this phone"
 msgstr "このスマホに保存できませんでした"
 
-#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex, lib/hoodride_web/controllers/setup_controller.ex, priv/static/app.js
 msgid "Couldn't save right now — try again in a moment."
 msgstr "今は保存できません。しばらくしてからもう一度お試しください。"
 
@@ -861,6 +869,10 @@ msgstr "名前を付けてください"
 msgid "Give this driver a minute before asking again"
 msgstr "このドライバーに再度リクエストするまで1分ほどお待ちください"
 
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/setup_controller.ex
+msgid "Go back to your terminal and run the install line again."
+msgstr "ターミナルに戻って、インストール用のコマンドをもう一度実行してください。"
+
 #: priv/static/notfound.html
 msgid "Go to {brand}"
 msgstr "{brand} へ移動"
@@ -882,6 +894,18 @@ msgstr "Google が別のアカウントで戻りました。ログインして�
 #: priv/static/index.html
 msgid "Google can take a little while"
 msgstr "Google は少し時間がかかることがあります"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Google can take from 5 minutes to a few hours to accept new keys. If it shows an error, wait a little and try again."
+msgstr "Google が新しいキーを受け付けるまで、5分から数時間かかることがあります。エラーが表示されたら、少し待ってからもう一度お試しください。"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Google shows two keys. Copy each one into its box below BEFORE you close Google's window: it never shows the secret again."
+msgstr "Google に2つのキーが表示されます。必ず Google の画面を閉じる前に、それぞれを下の入力欄にコピーしてください。Client secret は二度と表示されません。"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Google sign-in"
+msgstr "Google でログイン"
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -935,6 +959,10 @@ msgstr "デモでは：このページ内だけ"
 msgid "Installing {version}"
 msgstr "{version} をインストール中"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "It's taking longer than it should."
+msgstr "通常より時間がかかっています。"
+
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Joined {date}"
 msgstr "{date} に参加"
@@ -951,11 +979,15 @@ msgstr "利用停止を継続"
 msgid "Keep the ban on {name}"
 msgstr "利用停止を継続：{name}"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Keep this page open. Google opens in another tab: do a step there, then come back for the next."
+msgstr "このページは開いたままにしてください。Google は別のタブで開きます。そこで手順を1つ終えたら、ここに戻って次に進んでください。"
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Kept on this phone until you sign out"
 msgstr "ログアウトするまでこのスマホに保存されます"
 
-#: lib/hoodride_web/controllers/page_controller.ex, priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/page_controller.ex, priv/static/index.html
 msgid "Language"
 msgstr "言語"
 
@@ -1006,6 +1038,10 @@ msgstr "ロゴ（正方形の画像がおすすめ）"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Look"
 msgstr "見た目"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Lost the secret? On Google's page, open {clients}, choose yours, and press {add_secret} for a new one."
+msgstr "Client secret をなくしましたか？ Google のページで {clients} を開き、自分のものを選んで {add_secret} を押すと、新しく作れます。"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Made admin"
@@ -1263,6 +1299,18 @@ msgstr "経路を開くアプリ"
 msgid "Open the dashboard"
 msgstr "ダッシュボードを開く"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Open {link} and press {start}."
+msgstr "{link} を開いて、{start} を押してください。"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Open {link} and turn it on, if it's off. Google asks for it first."
+msgstr "{link} を開いて、オフならオンにしてください。Google が最初に求める設定です。"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Open {link}. Type any name for the project, then press {create}."
+msgstr "{link} を開きます。プロジェクトに好きな名前を入力して、{create} を押してください。"
+
 #: priv/static/index.html
 msgid "Optional. When a ride starts, it's sent to the person you ride with, so they can call you if something's left behind. They keep it in their trips."
 msgstr "任意です。乗車が始まると一緒に乗る相手に送られ、忘れ物があったときに電話できます。相手の乗車履歴に保存されます。"
@@ -1294,6 +1342,10 @@ msgstr "ページが見つかりません"
 msgid "Page not found — {brand}"
 msgstr "ページが見つかりません — {brand}"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Paste this address, then press {create}. Leave the rest as it is."
+msgstr "このアドレスを貼り付けて、{create} を押してください。ほかはそのままにしてください。"
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Payment I accept"
 msgstr "受け付ける支払い方法"
@@ -1305,6 +1357,10 @@ msgstr "支払いのトラブル"
 #: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "People"
 msgstr "ユーザー"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "People sign in with Google. Your site needs its own two keys from Google: free, about 10 minutes, done once."
+msgstr "利用者は Google でログインします。そのために、あなたのサイト専用の2つのキーを Google で取得します。無料で、約10分、一度だけの作業です。"
 
 #: priv/static/app.js
 msgid "Pick a reason"
@@ -1329,6 +1385,10 @@ msgstr "乗車場所：長すぎます — 最大 {n}"
 #: priv/static/index.html
 msgid "Please read and agree to our {terms} and {privacy}."
 msgstr "{terms}と{privacy}を読んで同意してください。"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Press {client}. Can't find it? Open {link}."
+msgstr "{client} を押してください。見つからないときは、{link} を開いてください。"
 
 #: priv/static/index.html
 msgid "Privacy Policy"
@@ -1604,7 +1664,7 @@ msgstr "実行中: {version}"
 msgid "Safari Websites (or your browser's name, if you don't use Safari)"
 msgstr "Safari Webサイト（Safari 以外を使っている場合はそのブラウザ名）"
 
-#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js, priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/setup_controller.ex, priv/static/app.js, priv/static/index.html
 msgid "Save"
 msgstr "保存"
 
@@ -1624,6 +1684,10 @@ msgstr "保存した場所"
 msgid "Saved."
 msgstr "保存しました。"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Saving the keys and restarting the app…"
+msgstr "キーを保存して、アプリを再起動しています…"
+
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Scam or spam"
 msgstr "詐欺・スパム"
@@ -1631,6 +1695,10 @@ msgstr "詐欺・スパム"
 #: priv/static/index.html
 msgid "Scan this with your phone's camera to open it."
 msgstr "スマートフォンのカメラでこれを読み取って開いてください。"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Scroll down to {redirect} and press {add} there. There are two of these buttons: not the first one."
+msgstr "下にスクロールして {redirect} を見つけ、そこにある {add} を押してください。同じボタンが2つありますが、1つ目ではありません。"
 
 #: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Search"
@@ -1643,6 +1711,10 @@ msgstr "名前で検索"
 #: priv/static/index.html
 msgid "Search languages"
 msgstr "言語を検索"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "See screenshots of these steps"
+msgstr "この手順のスクリーンショットを見る"
 
 #: priv/static/index.html
 msgid "Send"
@@ -1712,11 +1784,11 @@ msgstr "地図のクレジットを表示または非表示"
 msgid "Shown wherever the app shows its car or raised hand — on buttons and the map."
 msgstr "アプリが車や挙げた手を表示するすべての場所（ボタンや地図）に表示されます。"
 
-#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex, lib/hoodride_web/controllers/setup_controller.ex
 msgid "Sign in with Google"
 msgstr "Google でログイン"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/setup_controller.ex
 msgid "Sign in with Google to become this install's admin."
 msgstr "Google でログインすると、このインストールの管理者になります。"
 
@@ -1742,7 +1814,7 @@ msgstr "現在ログインが混み合っています。少し待ってからも
 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Signed out of the admin panel — sign in again to see the update."
-msgstr "管理者パネルからサインアウトされました — アップデートを見るにはもう一度サインインしてください。"
+msgstr "管理者パネルからログアウトされました — アップデートを見るにはもう一度ログインしてください。"
 
 #: priv/static/app.js
 msgid "Signing in…"
@@ -1777,6 +1849,10 @@ msgstr "アップデートを開始しています…"
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Starting {version}"
 msgstr "{version} を起動中"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Still an error? Enter the keys again"
+msgstr "まだエラーが出ますか？ キーをもう一度入力"
 
 #: priv/static/app.js
 msgid "Still finding where you are — try again in a moment, or tap 📍 and pick it on the map"
@@ -1842,6 +1918,14 @@ msgstr "電話番号ではないようです"
 msgid "That driver isn't around anymore"
 msgstr "そのドライバーはもう近くにいません"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "That isn't a Client ID. It ends with .apps.googleusercontent.com."
+msgstr "これは Client ID ではありません。Client ID の末尾は .apps.googleusercontent.com です。"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "That isn't a Client secret. Copy it again."
+msgstr "これは Client secret ではありません。もう一度コピーしてください。"
+
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "That line is too long."
 msgstr "その文は長すぎます。"
@@ -1881,6 +1965,10 @@ msgstr "ドライバーは承諾前に金額を見ます。無料の乗車をお
 #: priv/static/index.html
 msgid "The driver sees this before accepting. Put addresses in Pickup and Destination."
 msgstr "ドライバーは承諾前にこれを見ます。住所は乗車場所と行き先に入力してください。"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "The keys are saved."
+msgstr "キーを保存しました。"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "The last admin can't be removed."
@@ -1950,6 +2038,14 @@ msgstr "このページは存在しません。"
 msgid "This version wasn't installed by an update: it was built on the server, or installed before updates existed. Update it once with deploy/deploy.sh on the server."
 msgstr "このバージョンはアップデートでインストールされていません（サーバー上でビルドされたか、アップデート機能より前にインストールされました）。サーバーで一度 deploy/deploy.sh を使ってアップデートしてください。"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Those keys weren't accepted. Copy them again."
+msgstr "このキーは受け付けられませんでした。もう一度コピーしてください。"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Tick the box to agree to Google's policy. Press {continue}, then {create}."
+msgstr "チェックボックスをオンにして、Google のポリシーに同意します。{continue} を押し、次に {create} を押してください。"
+
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Time zone for counts"
 msgstr "集計のタイムゾーン"
@@ -2002,6 +2098,14 @@ msgstr "1つ入力して「+ 追加」をタップ"
 msgid "Type where you're going"
 msgstr "行き先を入力してください"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Type your app's name, choose your email address from the list, then press {next}."
+msgstr "アプリの名前を入力し、リストから自分のメールアドレスを選んで、{next} を押してください。"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Type your email address and press Enter, then press {next}."
+msgstr "自分のメールアドレスを入力して Enter を押し、次に {next} を押してください。"
+
 #: priv/static/index.html
 msgid "Type {word} to confirm"
 msgstr "確認のため「{word}」と入力してください"
@@ -2017,6 +2121,10 @@ msgstr "ブロック解除"
 #: priv/static/app.js
 msgid "Unblock {name}?"
 msgstr "{name}さんのブロックを解除しますか？"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Under {type}, choose {web}."
+msgstr "{type} で {web} を選んでください。"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Undo"
@@ -2065,6 +2173,10 @@ msgstr "このサーバーではアップデートが設定されていません
 #: priv/static/app.js
 msgid "Use here"
 msgstr "ここで使う"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Wait for the message that it's made, and press {select}. Your project's name must now be at the top of the page."
+msgstr "プロジェクトが作成されたというメッセージを待って、{select} を押してください。ページの上部にプロジェクトの名前が表示されていれば大丈夫です。"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Waiting"

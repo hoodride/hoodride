@@ -196,6 +196,36 @@ defmodule Hoodride.OpenSourceTest do
         refute report =~ "dev.exs"
       end
     end
+
+    # (2026-12-30) reproduced: gitleaks 8.30.1 skips a WHOLE file named in an
+    # allow list, whatever its regexes say, unless targetRules ties it to a rule
+    test "a real secret in an allowed file is still caught", %{tmp_dir: dir} = ctx do
+      if exe = ctx[:exe] do
+        toml = File.read!(Path.join(@root, ".gitleaks.toml"))
+        File.write!(Path.join(dir, ".gitleaks.toml"), toml)
+
+        # every list there names its files, and its rules
+        [_ | lists] = String.split(toml, "[[allowlists]]")
+        assert length(lists) == 3
+        for list <- lists, do: assert(list =~ ~r/^targetRules = \["/m, list)
+
+        for f <- [
+              "config/dev.exs",
+              "config/test.exs",
+              "test/hoodride_web/ws_frame_limit_test.exs",
+              "deploy/install.sh"
+            ] do
+          File.mkdir_p!(Path.join(dir, Path.dirname(f)))
+          own = File.read!(Path.join(@root, f))
+          File.write!(Path.join(dir, f), own)
+          assert {:ok, 2} = Secrets.scan_files(exe, dir, [".gitleaks.toml", f]), f
+
+          File.write!(Path.join(dir, f), own <> ~s(\ntoken = "#{fake_github_token()}"\n))
+          assert {:leaks, report} = Secrets.scan_files(exe, dir, [".gitleaks.toml", f]), f
+          assert report =~ "github-pat", f
+        end
+      end
+    end
   end
 
   # gitleaks missing used to pass precommit with a note — the only secret

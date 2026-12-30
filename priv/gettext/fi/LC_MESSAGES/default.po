@@ -479,6 +479,10 @@ msgstr "Tarkistetaan, että sovellus vastaa"
 msgid "Checking…"
 msgstr "Tarkistetaan…"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Choose {external}, then press {next}."
+msgstr "Valitse {external} ja napauta sitten {next}."
+
 #: priv/static/index.html
 msgid "Choose…"
 msgstr "Valitse…"
@@ -543,7 +547,7 @@ msgstr "Jatka Facebookilla"
 msgid "Continue with Google"
 msgstr "Jatka Googlella"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/setup_controller.ex, priv/static/app.js
 msgid "Copied ✓"
 msgstr "Kopioitu ✓"
 
@@ -554,6 +558,10 @@ msgstr "Kopioi"
 #: priv/static/app.js
 msgid "Copy message"
 msgstr "Kopioi viesti"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Copy the address"
+msgstr "Kopioi osoite"
 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Copying the database"
@@ -643,7 +651,7 @@ msgstr "Päivittäminen ei onnistu juuri nyt. Yritä myöhemmin uudelleen"
 msgid "Couldn't save it on this phone"
 msgstr "Tallennus tähän puhelimeen ei onnistunut"
 
-#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex, lib/hoodride_web/controllers/setup_controller.ex, priv/static/app.js
 msgid "Couldn't save right now — try again in a moment."
 msgstr "Tallentaminen ei onnistu juuri nyt. Yritä hetken päästä uudelleen."
 
@@ -862,6 +870,10 @@ msgstr "Anna sille nimi"
 msgid "Give this driver a minute before asking again"
 msgstr "Anna kuljettajalle hetki aikaa ennen kuin pyydät uudelleen"
 
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/setup_controller.ex
+msgid "Go back to your terminal and run the install line again."
+msgstr "Palaa päätteeseen ja suorita asennuskomento uudelleen."
+
 #: priv/static/notfound.html
 msgid "Go to {brand}"
 msgstr "Siirry {brand}en"
@@ -883,6 +895,18 @@ msgstr "Google palasi eri tilillä — valitse tili, jolla olet kirjautunut."
 #: priv/static/index.html
 msgid "Google can take a little while"
 msgstr "Googlella voi kestää hetki"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Google can take from 5 minutes to a few hours to accept new keys. If it shows an error, wait a little and try again."
+msgstr "Voi kestää 5 minuutista muutamaan tuntiin, ennen kuin Google hyväksyy uudet avaimet. Jos näet virheen, odota hetki ja yritä uudelleen."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Google shows two keys. Copy each one into its box below BEFORE you close Google's window: it never shows the secret again."
+msgstr "Google näyttää kaksi avainta. Kopioi kumpikin omaan kenttäänsä alla ENNEN kuin suljet Googlen ikkunan: Client secret ei näy enää koskaan uudelleen."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Google sign-in"
+msgstr "Kirjautuminen Googlella"
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -936,6 +960,10 @@ msgstr "Esittelyssä: vain tällä sivulla"
 msgid "Installing {version}"
 msgstr "Asennetaan {version}"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "It's taking longer than it should."
+msgstr "Tämä kestää pidempään kuin pitäisi."
+
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Joined {date}"
 msgstr "Liittynyt {date}"
@@ -952,11 +980,15 @@ msgstr "Pidä käyttökielto"
 msgid "Keep the ban on {name}"
 msgstr "Pidä käyttökielto: {name}"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Keep this page open. Google opens in another tab: do a step there, then come back for the next."
+msgstr "Pidä tämä sivu auki. Google avautuu toiseen välilehteen: tee siellä yksi vaihe ja palaa sitten katsomaan seuraava."
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Kept on this phone until you sign out"
 msgstr "Säilytetään tässä puhelimessa, kunnes kirjaudut ulos"
 
-#: lib/hoodride_web/controllers/page_controller.ex, priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/page_controller.ex, priv/static/index.html
 msgid "Language"
 msgstr "Kieli"
 
@@ -1007,6 +1039,10 @@ msgstr "Logo (mieluiten neliön muotoinen kuva)"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Look"
 msgstr "Ulkoasu"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Lost the secret? On Google's page, open {clients}, choose yours, and press {add_secret} for a new one."
+msgstr "Onko Client secret kadonnut? Avaa Googlen sivulla {clients}, valitse omasi ja napauta {add_secret}, niin saat uuden."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Made admin"
@@ -1264,6 +1300,18 @@ msgstr "Avaa reittiohjeet sovelluksessa"
 msgid "Open the dashboard"
 msgstr "Avaa kojelauta"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Open {link} and press {start}."
+msgstr "Avaa {link} ja napauta {start}."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Open {link} and turn it on, if it's off. Google asks for it first."
+msgstr "Avaa {link} ja ota se käyttöön, jos se on pois päältä. Google vaatii sen ensin."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Open {link}. Type any name for the project, then press {create}."
+msgstr "Avaa {link}. Kirjoita projektille mikä tahansa nimi ja napauta sitten {create}."
+
 #: priv/static/index.html
 msgid "Optional. When a ride starts, it's sent to the person you ride with, so they can call you if something's left behind. They keep it in their trips."
 msgstr "Vapaaehtoinen. Kun kyyti alkaa, se lähetetään henkilölle, jonka kanssa matkustat, jotta hän voi soittaa sinulle, jos jotain jää autoon. Hän säilyttää sen matkoissaan."
@@ -1295,6 +1343,10 @@ msgstr "Sivua ei löytynyt"
 msgid "Page not found — {brand}"
 msgstr "Sivua ei löytynyt — {brand}"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Paste this address, then press {create}. Leave the rest as it is."
+msgstr "Liitä tämä osoite ja napauta sitten {create}. Jätä muut kohdat ennalleen."
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Payment I accept"
 msgstr "Hyväksymäni maksutavat"
@@ -1306,6 +1358,10 @@ msgstr "Maksuongelma"
 #: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "People"
 msgstr "Ihmiset"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "People sign in with Google. Your site needs its own two keys from Google: free, about 10 minutes, done once."
+msgstr "Ihmiset kirjautuvat Googlella. Sivustosi tarvitsee siihen kaksi omaa avainta Googlelta: ilmaista, noin 10 minuuttia, tehdään vain kerran."
 
 #: priv/static/app.js
 msgid "Pick a reason"
@@ -1330,6 +1386,10 @@ msgstr "Nouto: liian pitkä — enintään {n}"
 #: priv/static/index.html
 msgid "Please read and agree to our {terms} and {privacy}."
 msgstr "Lue ja hyväksy seuraavat: {terms} ja {privacy}."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Press {client}. Can't find it? Open {link}."
+msgstr "Napauta {client}. Etkö löydä sitä? Avaa {link}."
 
 #: priv/static/index.html
 msgid "Privacy Policy"
@@ -1606,7 +1666,7 @@ msgstr "Käytössä: {version}"
 msgid "Safari Websites (or your browser's name, if you don't use Safari)"
 msgstr "Safari-verkkosivustot (tai selaimesi nimi, jos et käytä Safaria)"
 
-#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js, priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/setup_controller.ex, priv/static/app.js, priv/static/index.html
 msgid "Save"
 msgstr "Tallenna"
 
@@ -1626,6 +1686,10 @@ msgstr "Tallennetut paikat"
 msgid "Saved."
 msgstr "Tallennettu."
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Saving the keys and restarting the app…"
+msgstr "Tallennetaan avaimet ja käynnistetään sovellus uudelleen…"
+
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Scam or spam"
 msgstr "Huijaus tai roskaposti"
@@ -1633,6 +1697,10 @@ msgstr "Huijaus tai roskaposti"
 #: priv/static/index.html
 msgid "Scan this with your phone's camera to open it."
 msgstr "Avaa se skannaamalla tämä puhelimesi kameralla."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Scroll down to {redirect} and press {add} there. There are two of these buttons: not the first one."
+msgstr "Vieritä alas kohtaan {redirect} ja napauta siellä {add}. Näitä painikkeita on kaksi: älä valitse ensimmäistä."
 
 #: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Search"
@@ -1645,6 +1713,10 @@ msgstr "Hae nimellä"
 #: priv/static/index.html
 msgid "Search languages"
 msgstr "Hae kieliä"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "See screenshots of these steps"
+msgstr "Katso kuvakaappaukset näistä vaiheista"
 
 #: priv/static/index.html
 msgid "Send"
@@ -1714,11 +1786,11 @@ msgstr "Näytä tai piilota kartan tekijätiedot"
 msgid "Shown wherever the app shows its car or raised hand — on buttons and the map."
 msgstr "Näkyy kaikkialla, missä sovellus näyttää autonsa tai nostetun kätensä – painikkeissa ja kartalla."
 
-#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex, lib/hoodride_web/controllers/setup_controller.ex
 msgid "Sign in with Google"
 msgstr "Kirjaudu Googlella"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/setup_controller.ex
 msgid "Sign in with Google to become this install's admin."
 msgstr "Kirjaudu Googlella, niin sinusta tulee tämän asennuksen ylläpitäjä."
 
@@ -1779,6 +1851,10 @@ msgstr "Päivitys käynnistyy…"
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Starting {version}"
 msgstr "Käynnistetään {version}"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Still an error? Enter the keys again"
+msgstr "Vieläkin virhe? Anna avaimet uudelleen"
 
 #: priv/static/app.js
 msgid "Still finding where you are — try again in a moment, or tap 📍 and pick it on the map"
@@ -1844,6 +1920,14 @@ msgstr "Tuo ei näytä puhelinnumerolta"
 msgid "That driver isn't around anymore"
 msgstr "Kuljettaja ei ole enää lähellä"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "That isn't a Client ID. It ends with .apps.googleusercontent.com."
+msgstr "Tämä ei ole Client ID. Client ID:n lopussa on .apps.googleusercontent.com."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "That isn't a Client secret. Copy it again."
+msgstr "Tämä ei ole Client secret. Kopioi se uudelleen."
+
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "That line is too long."
 msgstr "Teksti on liian pitkä."
@@ -1883,6 +1967,10 @@ msgstr "Kuljettaja näkee summan ennen hyväksymistä. Jätä tyhjäksi, jos pyy
 #: priv/static/index.html
 msgid "The driver sees this before accepting. Put addresses in Pickup and Destination."
 msgstr "Kuljettaja näkee tämän ennen hyväksymistä. Kirjoita osoitteet Noutoon ja Määränpäähän."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "The keys are saved."
+msgstr "Avaimet on tallennettu."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "The last admin can't be removed."
@@ -1952,6 +2040,14 @@ msgstr "Tätä sivua ei ole olemassa."
 msgid "This version wasn't installed by an update: it was built on the server, or installed before updates existed. Update it once with deploy/deploy.sh on the server."
 msgstr "Tätä versiota ei asennettu päivityksellä: se koottiin palvelimella tai asennettiin ennen kuin päivityksiä oli. Päivitä se kerran komennolla deploy/deploy.sh palvelimella."
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Those keys weren't accepted. Copy them again."
+msgstr "Näitä avaimia ei hyväksytty. Kopioi ne uudelleen."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Tick the box to agree to Google's policy. Press {continue}, then {create}."
+msgstr "Hyväksy Googlen käytäntö rastittamalla ruutu. Napauta {continue} ja sitten {create}."
+
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Time zone for counts"
 msgstr "Laskennan aikavyöhyke"
@@ -2004,6 +2100,14 @@ msgstr "Kirjoita yksi ja napauta + Lisää"
 msgid "Type where you're going"
 msgstr "Kirjoita määränpää"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Type your app's name, choose your email address from the list, then press {next}."
+msgstr "Kirjoita sovelluksesi nimi, valitse sähköpostiosoitteesi luettelosta ja napauta sitten {next}."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Type your email address and press Enter, then press {next}."
+msgstr "Kirjoita sähköpostiosoitteesi ja paina Enter, ja napauta sitten {next}."
+
 #: priv/static/index.html
 msgid "Type {word} to confirm"
 msgstr "Vahvista kirjoittamalla {word}"
@@ -2019,6 +2123,10 @@ msgstr "Poista esto"
 #: priv/static/app.js
 msgid "Unblock {name}?"
 msgstr "Poistetaanko käyttäjän {name} esto?"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Under {type}, choose {web}."
+msgstr "Valitse kohdassa {type} vaihtoehto {web}."
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Undo"
@@ -2067,6 +2175,10 @@ msgstr "Päivityksiä ei ole otettu käyttöön tällä palvelimella – suorita
 #: priv/static/app.js
 msgid "Use here"
 msgstr "Käytä tässä"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Wait for the message that it's made, and press {select}. Your project's name must now be at the top of the page."
+msgstr "Odota ilmoitusta, että projekti on luotu, ja napauta {select}. Projektisi nimen pitää nyt näkyä sivun yläreunassa."
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Waiting"

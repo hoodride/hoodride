@@ -107,6 +107,7 @@ const TIMERS = [
   // update one of them began — a few at most, never the app's many phones;
   // less often while nothing changes, a 429 waited out as told
   ["admin.js", "timer = setTimeout(ask, ms || every);", "every = Math.min(Math.round(every * 1.5), most);", "own", "an update's steps: the admins watching an update they began (a few at most)"],
+  ["admin.js", "setTimeout(look, 2000);", "});", "own", "the setup page's keys being saved: one person's page, asked again"],
   ["sync.js", "settleTimer = deps.setTimeout(flush, SETTLE_MS);", "", "own", "the map settling after the person's own pan or zoom"],
   ["sync.js", "retryTimer = deps.setTimeout(flush, ms);", "", "jittered", "retryIn"],
   ["sync.js", "deps.setTimeout(() => {", "if (joined && !inFlight && !retryPending) flush();", "jittered", "jittered(SAFETY_RESYNC_MS"],

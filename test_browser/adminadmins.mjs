@@ -236,7 +236,8 @@ await journey("adminadmins: the page menu (bar / rail); the Admins page — remo
   await submitAndWait(ann, `document.querySelectorAll(".admin-person")[1].querySelector("form button").click()`, "asked to confirm").catch(async (err) => {
     check(false, "the form went somewhere", { refused: await ann.eval(`window.__refused || null`), at: await ann.eval(`location.href`), err: String(err) });
   });
-  const asked = await ann.eval(`({ at: location.href, link: (document.querySelector('a[href="/auth/google?admin=1"]') || {}).textContent || null, text: document.body ? document.body.innerText.slice(0, 300) : null })`);
+  const asked = await ann.eval(`({ at: location.href, link: (document.querySelector('a[href="/auth/google?admin=1"]') || {}).textContent || null, text: document.body ? document.body.innerText : "" })`);
+  // (all of it: the language list is before the message)
   // (owner, 2026-12-15: in place — the address the page's own, its
   // one-time "confirm" gone)
   check(asked.at === `${BASE}/admin/admins`, "on our own page", { asked, google: answers.seen("https://accounts.google.com") });

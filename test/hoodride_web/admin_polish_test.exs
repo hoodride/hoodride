@@ -196,7 +196,7 @@ defmodule HoodrideWeb.AdminPolishTest do
   # (round 37, two reviewers) the Today card's own refresh is the page
   # being watched, not the admin using it: it never restarts the idle clock
   # (OWASP: idle = no user activity; as LiveDashboard's check) — a panel
-  # left open in front on an unlocked computer still closes after 15 minutes
+  # left open in front on an unlocked computer still closes after an hour
   test "GET /admin/stats: answered, but the idle clock not restarted", %{ann: ann} do
     now = System.os_time(:second)
     token = AdminAuth.new_session("google:g-ann", now - 120, now - (AdminAuth.idle_s() - 5))

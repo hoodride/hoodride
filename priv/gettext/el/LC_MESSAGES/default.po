@@ -479,6 +479,10 @@ msgstr "Έλεγχος ότι η εφαρμογή απαντά"
 msgid "Checking…"
 msgstr "Γίνεται έλεγχος…"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Choose {external}, then press {next}."
+msgstr "Επιλέξτε {external} και μετά πατήστε {next}."
+
 #: priv/static/index.html
 msgid "Choose…"
 msgstr "Επίλεξε…"
@@ -543,7 +547,7 @@ msgstr "Συνέχεια με Facebook"
 msgid "Continue with Google"
 msgstr "Συνέχεια με Google"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/setup_controller.ex, priv/static/app.js
 msgid "Copied ✓"
 msgstr "Αντιγράφηκε ✓"
 
@@ -554,6 +558,10 @@ msgstr "Αντιγραφή"
 #: priv/static/app.js
 msgid "Copy message"
 msgstr "Αντιγραφή μηνύματος"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Copy the address"
+msgstr "Αντιγραφή διεύθυνσης"
 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Copying the database"
@@ -643,9 +651,9 @@ msgstr "Δεν ήταν δυνατή η ανανέωση τώρα — δοκίμ
 msgid "Couldn't save it on this phone"
 msgstr "Δεν ήταν δυνατή η αποθήκευση σε αυτό το τηλέφωνο"
 
-#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex, lib/hoodride_web/controllers/setup_controller.ex, priv/static/app.js
 msgid "Couldn't save right now — try again in a moment."
-msgstr "Δεν ήταν δυνατή η αποθήκευση τώρα — δοκίμασε ξανά σε λίγο."
+msgstr "Δεν ήταν δυνατή η αποθήκευση τώρα — δοκιμάστε ξανά σε λίγο."
 
 #: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't save that — try again"
@@ -862,6 +870,10 @@ msgstr "Δώσε του ένα όνομα"
 msgid "Give this driver a minute before asking again"
 msgstr "Δώσε ένα λεπτό σε αυτόν τον οδηγό πριν ζητήσεις ξανά"
 
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/setup_controller.ex
+msgid "Go back to your terminal and run the install line again."
+msgstr "Επιστρέψτε στο τερματικό σας και εκτελέστε ξανά τη γραμμή εγκατάστασης."
+
 #: priv/static/notfound.html
 msgid "Go to {brand}"
 msgstr "Μετάβαση στο {brand}"
@@ -883,6 +895,18 @@ msgstr "Το Google επέστρεψε με άλλον λογαριασμό — 
 #: priv/static/index.html
 msgid "Google can take a little while"
 msgstr "Η Google μπορεί να αργήσει λίγο"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Google can take from 5 minutes to a few hours to accept new keys. If it shows an error, wait a little and try again."
+msgstr "Η Google μπορεί να χρειαστεί από 5 λεπτά έως λίγες ώρες για να δεχτεί νέα κλειδιά. Αν εμφανίσει σφάλμα, περιμένετε λίγο και δοκιμάστε ξανά."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Google shows two keys. Copy each one into its box below BEFORE you close Google's window: it never shows the secret again."
+msgstr "Η Google εμφανίζει δύο κλειδιά. Αντιγράψτε το καθένα στο πεδίο του παρακάτω ΠΡΙΝ κλείσετε το παράθυρο της Google: δεν θα εμφανίσει ποτέ ξανά το Client secret."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Google sign-in"
+msgstr "Σύνδεση με Google"
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -936,6 +960,10 @@ msgstr "Στην επίδειξη: μόνο σε αυτή τη σελίδα"
 msgid "Installing {version}"
 msgstr "Εγκατάσταση {version}"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "It's taking longer than it should."
+msgstr "Αργεί περισσότερο από όσο θα έπρεπε."
+
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Joined {date}"
 msgstr "Μέλος από {date}"
@@ -952,11 +980,15 @@ msgstr "Διατήρηση αναστολής"
 msgid "Keep the ban on {name}"
 msgstr "Διατήρηση αναστολής: {name}"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Keep this page open. Google opens in another tab: do a step there, then come back for the next."
+msgstr "Κρατήστε αυτή τη σελίδα ανοιχτή. Η Google ανοίγει σε άλλη καρτέλα: κάντε εκεί ένα βήμα και μετά επιστρέψτε εδώ για το επόμενο."
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Kept on this phone until you sign out"
 msgstr "Αποθηκεύονται σε αυτό το τηλέφωνο μέχρι να αποσυνδεθείς"
 
-#: lib/hoodride_web/controllers/page_controller.ex, priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/page_controller.ex, priv/static/index.html
 msgid "Language"
 msgstr "Γλώσσα"
 
@@ -1007,6 +1039,10 @@ msgstr "Λογότυπο (καλύτερα τετράγωνη εικόνα)"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Look"
 msgstr "Εμφάνιση"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Lost the secret? On Google's page, open {clients}, choose yours, and press {add_secret} for a new one."
+msgstr "Χάσατε το Client secret; Στη σελίδα της Google, ανοίξτε {clients}, επιλέξτε το δικό σας και πατήστε {add_secret} για να πάρετε νέο."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Made admin"
@@ -1264,6 +1300,18 @@ msgstr "Άνοιγμα οδηγιών σε"
 msgid "Open the dashboard"
 msgstr "Άνοιγμα του πίνακα"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Open {link} and press {start}."
+msgstr "Ανοίξτε {link} και πατήστε {start}."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Open {link} and turn it on, if it's off. Google asks for it first."
+msgstr "Ανοίξτε {link} και ενεργοποιήστε τη λειτουργία, αν είναι ανενεργή. Η Google τη ζητάει πρώτα."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Open {link}. Type any name for the project, then press {create}."
+msgstr "Ανοίξτε {link}. Γράψτε όποιο όνομα θέλετε για το έργο και μετά πατήστε {create}."
+
 #: priv/static/index.html
 msgid "Optional. When a ride starts, it's sent to the person you ride with, so they can call you if something's left behind. They keep it in their trips."
 msgstr "Προαιρετικό. Όταν ξεκινά μια διαδρομή, στέλνεται στο άτομο με το οποίο ταξιδεύεις, για να μπορεί να σε καλέσει αν ξεχαστεί κάτι. Το κρατά στις διαδρομές του."
@@ -1295,6 +1343,10 @@ msgstr "Η σελίδα δεν βρέθηκε"
 msgid "Page not found — {brand}"
 msgstr "Η σελίδα δεν βρέθηκε — {brand}"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Paste this address, then press {create}. Leave the rest as it is."
+msgstr "Επικολλήστε αυτή τη διεύθυνση και μετά πατήστε {create}. Αφήστε τα υπόλοιπα όπως είναι."
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Payment I accept"
 msgstr "Τρόποι πληρωμής που δέχομαι"
@@ -1306,6 +1358,10 @@ msgstr "Πρόβλημα με την πληρωμή"
 #: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "People"
 msgstr "Άτομα"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "People sign in with Google. Your site needs its own two keys from Google: free, about 10 minutes, done once."
+msgstr "Οι χρήστες συνδέονται με Google. Ο ιστότοπός σας χρειάζεται δύο δικά του κλειδιά από την Google: δωρεάν, περίπου 10 λεπτά, μία φορά μόνο."
 
 #: priv/static/app.js
 msgid "Pick a reason"
@@ -1330,6 +1386,10 @@ msgstr "Παραλαβή: πολύ μεγάλη — έως {n}"
 #: priv/static/index.html
 msgid "Please read and agree to our {terms} and {privacy}."
 msgstr "Διάβασε και αποδέξου τα εξής: {terms} και {privacy}."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Press {client}. Can't find it? Open {link}."
+msgstr "Πατήστε {client}. Δεν το βρίσκετε; Ανοίξτε {link}."
 
 #: priv/static/index.html
 msgid "Privacy Policy"
@@ -1606,7 +1666,7 @@ msgstr "Σε λειτουργία: {version}"
 msgid "Safari Websites (or your browser's name, if you don't use Safari)"
 msgstr "Ιστότοποι Safari (ή το όνομα του προγράμματος περιήγησής σου, αν δεν χρησιμοποιείς Safari)"
 
-#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js, priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/setup_controller.ex, priv/static/app.js, priv/static/index.html
 msgid "Save"
 msgstr "Αποθήκευση"
 
@@ -1626,6 +1686,10 @@ msgstr "Αποθηκευμένα μέρη"
 msgid "Saved."
 msgstr "Αποθηκεύτηκε."
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Saving the keys and restarting the app…"
+msgstr "Αποθήκευση των κλειδιών και επανεκκίνηση της εφαρμογής…"
+
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Scam or spam"
 msgstr "Απάτη ή ανεπιθύμητο"
@@ -1633,6 +1697,10 @@ msgstr "Απάτη ή ανεπιθύμητο"
 #: priv/static/index.html
 msgid "Scan this with your phone's camera to open it."
 msgstr "Σάρωσε αυτόν τον κωδικό με την κάμερα του κινητού σου για να το ανοίξεις."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Scroll down to {redirect} and press {add} there. There are two of these buttons: not the first one."
+msgstr "Κάντε κύλιση προς τα κάτω μέχρι {redirect} και πατήστε εκεί {add}. Υπάρχουν δύο τέτοια κουμπιά: όχι το πρώτο."
 
 #: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Search"
@@ -1645,6 +1713,10 @@ msgstr "Αναζήτηση με όνομα"
 #: priv/static/index.html
 msgid "Search languages"
 msgstr "Αναζήτηση γλωσσών"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "See screenshots of these steps"
+msgstr "Δείτε στιγμιότυπα οθόνης αυτών των βημάτων"
 
 #: priv/static/index.html
 msgid "Send"
@@ -1714,13 +1786,13 @@ msgstr "Εμφάνιση ή απόκρυψη των αναφορών του χά
 msgid "Shown wherever the app shows its car or raised hand — on buttons and the map."
 msgstr "Εμφανίζεται όπου η εφαρμογή δείχνει το αυτοκίνητο ή το σηκωμένο χέρι — σε κουμπιά και στον χάρτη."
 
-#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex, lib/hoodride_web/controllers/setup_controller.ex
 msgid "Sign in with Google"
 msgstr "Σύνδεση με Google"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/setup_controller.ex
 msgid "Sign in with Google to become this install's admin."
-msgstr "Συνδέσου με το Google για να γίνεις ο διαχειριστής αυτής της εγκατάστασης."
+msgstr "Συνδεθείτε με το Google για να γίνετε ο διαχειριστής αυτής της εγκατάστασης."
 
 #: priv/static/app.js, priv/static/index.html
 msgid "Sign out"
@@ -1779,6 +1851,10 @@ msgstr "Έναρξη της ενημέρωσης…"
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Starting {version}"
 msgstr "Εκκίνηση {version}"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Still an error? Enter the keys again"
+msgstr "Ακόμα σφάλμα; Βάλτε ξανά τα κλειδιά"
 
 #: priv/static/app.js
 msgid "Still finding where you are — try again in a moment, or tap 📍 and pick it on the map"
@@ -1844,6 +1920,14 @@ msgstr "Δεν μοιάζει με αριθμό τηλεφώνου"
 msgid "That driver isn't around anymore"
 msgstr "Αυτός ο οδηγός δεν είναι πια κοντά"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "That isn't a Client ID. It ends with .apps.googleusercontent.com."
+msgstr "Αυτό δεν είναι Client ID. Το Client ID τελειώνει σε .apps.googleusercontent.com."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "That isn't a Client secret. Copy it again."
+msgstr "Αυτό δεν είναι Client secret. Αντιγράψτε το ξανά."
+
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "That line is too long."
 msgstr "Αυτό το κείμενο είναι πολύ μεγάλο."
@@ -1883,6 +1967,10 @@ msgstr "Ο οδηγός βλέπει το ποσό πριν αποδεχτεί. 
 #: priv/static/index.html
 msgid "The driver sees this before accepting. Put addresses in Pickup and Destination."
 msgstr "Ο οδηγός το βλέπει πριν αποδεχτεί. Βάλε τις διευθύνσεις στην Παραλαβή και τον Προορισμό."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "The keys are saved."
+msgstr "Τα κλειδιά αποθηκεύτηκαν."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "The last admin can't be removed."
@@ -1952,6 +2040,14 @@ msgstr "Αυτή η σελίδα δεν υπάρχει."
 msgid "This version wasn't installed by an update: it was built on the server, or installed before updates existed. Update it once with deploy/deploy.sh on the server."
 msgstr "Αυτή η έκδοση δεν εγκαταστάθηκε από ενημέρωση: δημιουργήθηκε στον διακομιστή ή εγκαταστάθηκε πριν υπάρξουν ενημερώσεις. Ενημερώστε την μία φορά με deploy/deploy.sh στον διακομιστή."
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Those keys weren't accepted. Copy them again."
+msgstr "Αυτά τα κλειδιά δεν έγιναν δεκτά. Αντιγράψτε τα ξανά."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Tick the box to agree to Google's policy. Press {continue}, then {create}."
+msgstr "Τσεκάρετε το κουτάκι για να συμφωνήσετε με την πολιτική της Google. Πατήστε {continue} και μετά {create}."
+
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Time zone for counts"
 msgstr "Ζώνη ώρας για τις μετρήσεις"
@@ -2004,6 +2100,14 @@ msgstr "Γράψτε έναν και πατήστε + Προσθήκη"
 msgid "Type where you're going"
 msgstr "Γράψε τον προορισμό σου"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Type your app's name, choose your email address from the list, then press {next}."
+msgstr "Γράψτε το όνομα της εφαρμογής σας, επιλέξτε το email σας από τη λίστα και μετά πατήστε {next}."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Type your email address and press Enter, then press {next}."
+msgstr "Γράψτε το email σας και πατήστε Enter. Μετά πατήστε {next}."
+
 #: priv/static/index.html
 msgid "Type {word} to confirm"
 msgstr "Πληκτρολόγησε {word} για επιβεβαίωση"
@@ -2019,6 +2123,10 @@ msgstr "Άρση αποκλεισμού"
 #: priv/static/app.js
 msgid "Unblock {name}?"
 msgstr "Άρση αποκλεισμού του/της {name};"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Under {type}, choose {web}."
+msgstr "Στο {type}, επιλέξτε {web}."
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Undo"
@@ -2067,6 +2175,10 @@ msgstr "Οι ενημερώσεις δεν έχουν ρυθμιστεί σε α
 #: priv/static/app.js
 msgid "Use here"
 msgstr "Χρήση εδώ"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Wait for the message that it's made, and press {select}. Your project's name must now be at the top of the page."
+msgstr "Περιμένετε το μήνυμα ότι δημιουργήθηκε και πατήστε {select}. Το όνομα του έργου σας πρέπει τώρα να φαίνεται στο πάνω μέρος της σελίδας."
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Waiting"

@@ -479,6 +479,10 @@ msgstr "Uygulamanın yanıt verdiği denetleniyor"
 msgid "Checking…"
 msgstr "Kontrol ediliyor…"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Choose {external}, then press {next}."
+msgstr "{external} seçeneğini seçin, sonra {next} düğmesine dokunun."
+
 #: priv/static/index.html
 msgid "Choose…"
 msgstr "Seç…"
@@ -543,7 +547,7 @@ msgstr "Facebook ile devam et"
 msgid "Continue with Google"
 msgstr "Google ile devam et"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/setup_controller.ex, priv/static/app.js
 msgid "Copied ✓"
 msgstr "Kopyalandı ✓"
 
@@ -554,6 +558,10 @@ msgstr "Kopyala"
 #: priv/static/app.js
 msgid "Copy message"
 msgstr "Mesajı kopyala"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Copy the address"
+msgstr "Adresi kopyala"
 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Copying the database"
@@ -643,9 +651,9 @@ msgstr "Şu anda yenilenemedi. Daha sonra tekrar dene"
 msgid "Couldn't save it on this phone"
 msgstr "Bu telefona kaydedilemedi"
 
-#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex, lib/hoodride_web/controllers/setup_controller.ex, priv/static/app.js
 msgid "Couldn't save right now — try again in a moment."
-msgstr "Şu anda kaydedilemedi. Birazdan tekrar dene."
+msgstr "Şu anda kaydedilemedi. Birazdan tekrar deneyin."
 
 #: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't save that — try again"
@@ -862,6 +870,10 @@ msgstr "Bir ad ver"
 msgid "Give this driver a minute before asking again"
 msgstr "Tekrar istemeden önce bu sürücüye bir dakika ver"
 
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/setup_controller.ex
+msgid "Go back to your terminal and run the install line again."
+msgstr "Terminale dönün ve kurulum komutunu yeniden çalıştırın."
+
 #: priv/static/notfound.html
 msgid "Go to {brand}"
 msgstr "{brand}'a git"
@@ -883,6 +895,18 @@ msgstr "Google başka bir hesapla döndü — giriş yaptığınız hesabı seç
 #: priv/static/index.html
 msgid "Google can take a little while"
 msgstr "Google biraz zaman alabilir"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Google can take from 5 minutes to a few hours to accept new keys. If it shows an error, wait a little and try again."
+msgstr "Google'ın yeni anahtarları kabul etmesi 5 dakika ile birkaç saat arasında sürebilir. Hata görürseniz biraz bekleyip tekrar deneyin."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Google shows two keys. Copy each one into its box below BEFORE you close Google's window: it never shows the secret again."
+msgstr "Google iki anahtar gösterir. Google'ın penceresini kapatmadan ÖNCE her birini aşağıdaki kendi kutusuna kopyalayın: Client secret bir daha asla gösterilmez."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Google sign-in"
+msgstr "Google ile giriş"
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -936,6 +960,10 @@ msgstr "Demoda: yalnızca bu sayfada"
 msgid "Installing {version}"
 msgstr "{version} kuruluyor"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "It's taking longer than it should."
+msgstr "Bu, olması gerekenden uzun sürüyor."
+
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Joined {date}"
 msgstr "{date} tarihinde katıldı"
@@ -952,11 +980,15 @@ msgstr "Yasağı sürdür"
 msgid "Keep the ban on {name}"
 msgstr "Yasağı sürdür: {name}"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Keep this page open. Google opens in another tab: do a step there, then come back for the next."
+msgstr "Bu sayfayı açık tutun. Google başka bir sekmede açılır: orada bir adımı yapın, sonra bir sonraki adım için buraya dönün."
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Kept on this phone until you sign out"
 msgstr "Çıkış yapana kadar bu telefonda saklanır"
 
-#: lib/hoodride_web/controllers/page_controller.ex, priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/page_controller.ex, priv/static/index.html
 msgid "Language"
 msgstr "Dil"
 
@@ -1007,6 +1039,10 @@ msgstr "Logo (en iyisi kare bir görsel)"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Look"
 msgstr "Görünüm"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Lost the secret? On Google's page, open {clients}, choose yours, and press {add_secret} for a new one."
+msgstr "Client secret kayıp mı? Google'ın sayfasında {clients} bölümünü açın, listeden sizinkini seçin ve yenisini almak için {add_secret} düğmesine dokunun."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Made admin"
@@ -1264,6 +1300,18 @@ msgstr "Yol tarifini şurada aç"
 msgid "Open the dashboard"
 msgstr "Paneli aç"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Open {link} and press {start}."
+msgstr "{link} sayfasını açın ve {start} düğmesine dokunun."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Open {link} and turn it on, if it's off. Google asks for it first."
+msgstr "{link} sayfasını açın ve kapalıysa etkinleştirin. Google önce bunu ister."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Open {link}. Type any name for the project, then press {create}."
+msgstr "{link} sayfasını açın. Proje için istediğiniz bir ad yazın, sonra {create} düğmesine dokunun."
+
 #: priv/static/index.html
 msgid "Optional. When a ride starts, it's sent to the person you ride with, so they can call you if something's left behind. They keep it in their trips."
 msgstr "İsteğe bağlı. Yolculuk başladığında birlikte yolculuk ettiğin kişiye gönderilir, böylece bir şey unutulursa seni arayabilir. Onu kendi yolculuklarında saklar."
@@ -1295,6 +1343,10 @@ msgstr "Sayfa bulunamadı"
 msgid "Page not found — {brand}"
 msgstr "Sayfa bulunamadı — {brand}"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Paste this address, then press {create}. Leave the rest as it is."
+msgstr "Bu adresi yapıştırın, sonra {create} düğmesine dokunun. Gerisini olduğu gibi bırakın."
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Payment I accept"
 msgstr "Kabul ettiğim ödemeler"
@@ -1306,6 +1358,10 @@ msgstr "Ödeme sorunu"
 #: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "People"
 msgstr "Kişiler"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "People sign in with Google. Your site needs its own two keys from Google: free, about 10 minutes, done once."
+msgstr "İnsanlar Google ile giriş yapar. Bunun için sitenizin Google'dan alınan kendi iki anahtarı olmalı: ücretsiz, yaklaşık 10 dakika, yalnızca bir kez."
 
 #: priv/static/app.js
 msgid "Pick a reason"
@@ -1330,6 +1386,10 @@ msgstr "Alınma yeri: çok uzun — en fazla {n}"
 #: priv/static/index.html
 msgid "Please read and agree to our {terms} and {privacy}."
 msgstr "Lütfen {terms} ve {privacy} metinlerimizi okuyup kabul et."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Press {client}. Can't find it? Open {link}."
+msgstr "{client} düğmesine dokunun. Bulamıyor musunuz? {link} sayfasını açın."
 
 #: priv/static/index.html
 msgid "Privacy Policy"
@@ -1606,7 +1666,7 @@ msgstr "Çalışan: {version}"
 msgid "Safari Websites (or your browser's name, if you don't use Safari)"
 msgstr "Safari Siteleri (Safari kullanmıyorsan tarayıcının adı)"
 
-#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js, priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/setup_controller.ex, priv/static/app.js, priv/static/index.html
 msgid "Save"
 msgstr "Kaydet"
 
@@ -1626,6 +1686,10 @@ msgstr "Kayıtlı yerler"
 msgid "Saved."
 msgstr "Kaydedildi."
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Saving the keys and restarting the app…"
+msgstr "Anahtarlar kaydediliyor ve uygulama yeniden başlatılıyor…"
+
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Scam or spam"
 msgstr "Dolandırıcılık veya spam"
@@ -1633,6 +1697,10 @@ msgstr "Dolandırıcılık veya spam"
 #: priv/static/index.html
 msgid "Scan this with your phone's camera to open it."
 msgstr "Açmak için bunu telefonunun kamerasıyla tara."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Scroll down to {redirect} and press {add} there. There are two of these buttons: not the first one."
+msgstr "{redirect} bölümüne kadar aşağı kaydırın ve oradaki {add} düğmesine dokunun. Bu düğmeden iki tane var: ilki değil."
 
 #: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Search"
@@ -1645,6 +1713,10 @@ msgstr "Ada göre ara"
 #: priv/static/index.html
 msgid "Search languages"
 msgstr "Dil ara"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "See screenshots of these steps"
+msgstr "Bu adımların ekran görüntülerini görün"
 
 #: priv/static/index.html
 msgid "Send"
@@ -1714,11 +1786,11 @@ msgstr "Harita kaynaklarını göster veya gizle"
 msgid "Shown wherever the app shows its car or raised hand — on buttons and the map."
 msgstr "Uygulamanın aracını veya kaldırılmış elini gösterdiği her yerde görünür — düğmelerde ve haritada."
 
-#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex, lib/hoodride_web/controllers/setup_controller.ex
 msgid "Sign in with Google"
 msgstr "Google ile giriş yap"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/setup_controller.ex
 msgid "Sign in with Google to become this install's admin."
 msgstr "Bu kurulumun yöneticisi olmak için Google ile giriş yapın."
 
@@ -1779,6 +1851,10 @@ msgstr "Güncelleme başlatılıyor…"
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Starting {version}"
 msgstr "{version} başlatılıyor"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Still an error? Enter the keys again"
+msgstr "Hâlâ hata mı var? Anahtarları yeniden girin"
 
 #: priv/static/app.js
 msgid "Still finding where you are — try again in a moment, or tap 📍 and pick it on the map"
@@ -1844,6 +1920,14 @@ msgstr "Bu bir telefon numarasına benzemiyor"
 msgid "That driver isn't around anymore"
 msgstr "Bu sürücü artık yakında değil"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "That isn't a Client ID. It ends with .apps.googleusercontent.com."
+msgstr "Bu bir Client ID değil. Client ID'nin sonu .apps.googleusercontent.com şeklindedir."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "That isn't a Client secret. Copy it again."
+msgstr "Bu bir Client secret değil. Yeniden kopyalayın."
+
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "That line is too long."
 msgstr "Bu metin çok uzun."
@@ -1883,6 +1967,10 @@ msgstr "Sürücü tutarı kabul etmeden önce görür. Ücretsiz yolculuk isteme
 #: priv/static/index.html
 msgid "The driver sees this before accepting. Put addresses in Pickup and Destination."
 msgstr "Sürücü bunu kabul etmeden önce görür. Adresleri Alınma yeri ve Varış yeri'ne yaz."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "The keys are saved."
+msgstr "Anahtarlar kaydedildi."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "The last admin can't be removed."
@@ -1952,6 +2040,14 @@ msgstr "Bu sayfa mevcut değil."
 msgid "This version wasn't installed by an update: it was built on the server, or installed before updates existed. Update it once with deploy/deploy.sh on the server."
 msgstr "Bu sürüm bir güncellemeyle kurulmadı: sunucuda derlendi ya da güncellemeler var olmadan önce kuruldu. Sunucuda bir kez deploy/deploy.sh ile güncelleyin."
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Those keys weren't accepted. Copy them again."
+msgstr "Bu anahtarlar kabul edilmedi. Yeniden kopyalayın."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Tick the box to agree to Google's policy. Press {continue}, then {create}."
+msgstr "Google'ın politikasını kabul etmek için kutuyu işaretleyin. {continue} düğmesine, sonra {create} düğmesine dokunun."
+
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Time zone for counts"
 msgstr "Sayımların saat dilimi"
@@ -2004,6 +2100,14 @@ msgstr "Birini yazın, sonra + Ekle'ye dokunun"
 msgid "Type where you're going"
 msgstr "Nereye gittiğini yaz"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Type your app's name, choose your email address from the list, then press {next}."
+msgstr "Uygulamanızın adını yazın, listeden e-posta adresinizi seçin, sonra {next} düğmesine dokunun."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Type your email address and press Enter, then press {next}."
+msgstr "E-posta adresinizi yazıp Enter tuşuna basın, sonra {next} düğmesine dokunun."
+
 #: priv/static/index.html
 msgid "Type {word} to confirm"
 msgstr "Onaylamak için {word} yaz"
@@ -2019,6 +2123,10 @@ msgstr "Engeli kaldır"
 #: priv/static/app.js
 msgid "Unblock {name}?"
 msgstr "{name} kişisinin engeli kaldırılsın mı?"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Under {type}, choose {web}."
+msgstr "{type} altında {web} seçeneğini seçin."
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Undo"
@@ -2067,6 +2175,10 @@ msgstr "Bu sunucuda güncellemeler kurulmamış — orada bir kez sudo bash depl
 #: priv/static/app.js
 msgid "Use here"
 msgstr "Burada kullan"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Wait for the message that it's made, and press {select}. Your project's name must now be at the top of the page."
+msgstr "Projenin oluşturulduğunu bildiren mesajı bekleyin ve {select} düğmesine dokunun. Projenizin adı artık sayfanın üstünde görünmelidir."
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Waiting"

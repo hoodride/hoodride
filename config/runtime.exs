@@ -80,6 +80,13 @@ if config_env() in [:prod, :loadtest] do
     status: "/var/lib/hoodride-update/status",
     release: "/opt/hoodride/current/RELEASE"
 
+  # a new server's setup page (Hoodride.Setup): the installer's mark, the
+  # app's request, the helper's answer (deploy/setup_keys.sh has the same)
+  config :hoodride, :setup,
+    open: "/var/lib/hoodride-install/setup-open",
+    request: "/var/lib/hoodride/setup-request",
+    answer: "/var/lib/hoodride-install/keys"
+
   # The secret key base is used to sign/encrypt cookies and other secrets.
   # A default value is used in config/dev.exs and config/test.exs but you
   # want to use a different value for prod and you most likely don't want

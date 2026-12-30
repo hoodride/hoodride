@@ -52,8 +52,20 @@ defmodule HoodrideWeb.AdminController do
     lang = HoodrideWeb.Lang.pick(conn)
     user = conn.assigns[:current_user]
     status = AdminAuth.status(get_session(conn), user)
+    setting_up = Hoodride.Setup.open?()
 
     cond do
+      # a new server, its setup not done: that page (a sign-in that failed
+      # comes back to it, where the keys can be typed again); or, the link
+      # too old or not this browser's: said, no sign-in that can't work yet
+      setting_up and Admin.claim_pending?(get_session(conn, :admin_claim)) ->
+        why = if note(lang, params["signin"]) != "", do: "?signin=" <> params["signin"], else: ""
+        redirect(conn, to: "/admin/setup" <> why)
+
+      setting_up ->
+        again = I18n.t(lang, "Go back to your terminal and run the install line again.")
+        send_page(conn, lang, solo(note(lang, "link") <> "<p>#{e(again)}</p>"))
+
       # (a computer, say — the app itself is phone-only: the sign-in
       # starts here, the bot check included; owner, 2026-12-11)
       is_nil(user) ->
@@ -85,7 +97,10 @@ defmodule HoodrideWeb.AdminController do
   # junk here can't replace a real one (review round 1)
   def claim(conn, %{"code" => code}) when is_binary(code) and byte_size(code) <= 64 do
     if Admin.claim_pending?(code),
-      do: conn |> put_session(:admin_claim, code) |> redirect(to: "/admin"),
+      do:
+        conn
+        |> put_session(:admin_claim, code)
+        |> redirect(to: if(Hoodride.Setup.open?(), do: "/admin/setup", else: "/admin")),
       else: redirect(conn, to: "/admin?signin=link")
   end
 
@@ -264,8 +279,8 @@ defmodule HoodrideWeb.AdminController do
     """
   end
 
-  # the sign-in's outcome (`?signin=`), in words
-  defp note(lang, "link"),
+  @doc "The sign-in's outcome (`?signin=`), in words; \"\" for anything else."
+  def note(lang, "link"),
     do:
       warn(
         String.replace(
@@ -274,13 +289,13 @@ defmodule HoodrideWeb.AdminController do
             "This admin link didn't work — it was already used, replaced by a newer one, or more than {n} minutes old. Ask for a new one."
           ),
           "{n}",
-          Integer.to_string(Admin.claim_minutes())
+          Integer.to_string(div(Hoodride.Setup.link_ms(), 60_000))
         )
       )
 
-  defp note(lang, "not_admin"), do: warn(I18n.t(lang, "This account isn't the admin."))
+  def note(lang, "not_admin"), do: warn(I18n.t(lang, "This account isn't the admin."))
 
-  defp note(lang, "other"),
+  def note(lang, "other"),
     do:
       warn(
         I18n.t(
@@ -289,18 +304,18 @@ defmodule HoodrideWeb.AdminController do
         )
       )
 
-  defp note(lang, "limit"),
+  def note(lang, "limit"),
     do: warn(I18n.t(lang, "Too many tries — wait a few minutes, then try again."))
 
   # (the admin step refused by the database — AdminAuth.after_sign_in:
   # round 43)
-  defp note(lang, "busy"),
+  def note(lang, "busy"),
     do: warn(I18n.t(lang, "Sign-in is busy right now — try again in a moment."))
 
-  defp note(lang, why) when why in ["failed", "blocked"],
+  def note(lang, why) when why in ["failed", "blocked"],
     do: warn(I18n.t(lang, "Sign-in didn't work — try again."))
 
-  defp note(_lang, _), do: ""
+  def note(_lang, _), do: ""
 
   defp panel(lang, params) do
     code = Admin.currency()

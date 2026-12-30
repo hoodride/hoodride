@@ -54,6 +54,28 @@ flags both --harden --new-release-key
 flags key_only --new-release-key
 flags typo --hardn
 
+# (2026-12-30) the firewall: every port SSH answers on let in BEFORE it's
+# switched on — a server with SSH on 2222 was locked out for good. Its lines
+# RUN, the programs stand-ins
+fire="$(sed -n '/^  echo "== firewall:/,/^  echo "== SSH: keys only/p' "$D/setup.sh" | sed '$d')"
+firewall() {
+  local name="$1" set_to="$2" socket="$3" held="$4"
+  out="$(set -euo pipefail
+    apt-get() { :; }
+    ufw() { echo "ufw $*" >&2; }
+    sshd() { [ -n "$set_to" ] || return 255; printf 'port 22\nport %s\nlistenaddress [::]:%s\n' "$set_to" "$set_to"; }
+    systemctl() { [ -z "$socket" ] || echo "Listen=0.0.0.0:$socket (Stream)"; }
+    ss() { printf 'LISTEN 0 1 %s 0.0.0.0:* users:(("sshd",pid=9,fd=3))\nLISTEN 0 1 0.0.0.0:80 0.0.0.0:* users:(("nginx",pid=7,fd=6))\n' "$held"; }
+    eval "$fire" 2>&1 >/dev/null)"
+  echo "case firewall_$name: exit $? | $(grep -v default <<<"$out" | tr '\n' '|')"
+}
+firewall plain 22 22 0.0.0.0:22
+firewall set_to 2222 "" 0.0.0.0:22
+firewall socket "" 2223 0.0.0.0:22
+firewall held "" "" "[::]:2224"
+# (an open SSH window's own forwarding, this machine only: not let in)
+firewall forward 22 "" 127.0.0.1:6010
+
 # (round P1 — CERT POS01-C, CVE-2017-16933) setup.sh's own /opt/hoodride
 # lines RUN (the updater runs them as root, unattended): made when missing;
 # a LINK in place of either folder refused — the folder it points to left
@@ -109,6 +131,77 @@ aptrun() {
 aptrun first 1
 aptrun third 3
 aptrun never 99
+
+# (wizard part 3) setup.sh's own SSH lines RUN: passwords go off only once a
+# key has really been USED to log in (ssh's own log), never because one is
+# listed — and settings sshd refuses are taken away again. LOGIN is who
+# really logs in: the account itself, or root when the account can't log in
+# (the installer's, on a server that only has root). Paths moved under this
+# test's folder; sshd, systemctl, journalctl and getent stand-ins
+sshsec="$(sed -n '/^  echo "== SSH: keys only/,/^  echo "== automatic security updates"/p' "$D/setup.sh" | sed '$d' | sed "s|/etc/ssh|$R/ssh/etc|g; s|/run/sshd|$R/ssh/run|g")"
+[ -n "$sshsec" ] || echo "case ssh_section: missing"
+mkdir -p "$R/ssh/bin" "$R/ssh/home/.ssh" "$R/ssh/roothome/.ssh"
+cat > "$R/ssh/bin/getent" <<SH
+#!/bin/sh
+case "\$2" in
+  root) echo "root:x:0:0:root:$R/ssh/roothome:/bin/bash" ;;
+  hoodride-deploy) echo "hoodride-deploy:x:990:990::/nonexistent:/usr/sbin/nologin" ;;
+  *) echo "\$2:x:1000:1000::$R/ssh/home:/bin/bash" ;;
+esac
+SH
+cat > "$R/ssh/bin/sshd" <<SH
+#!/bin/bash
+case "\$1" in
+  -t) [ -d "$R/ssh/run" ] || { echo "Missing privilege separation directory: /run/sshd" >&2; exit 255; }
+    [ -z "\${SSHD_BAD:-}" ] || { echo "bad configuration option" >&2; exit 255; } ;;
+  -T) [ -z "\${SSHD_YES:-}" ] || { echo "passwordauthentication yes"; exit 0; }; cat "$R/ssh/etc/sshd_config.d/"*.conf 2>/dev/null | tr A-Z a-z | sed 's/prohibit-password/without-password/' ;;
+esac
+SH
+printf '#!/bin/sh\necho "systemctl $*" >> "%s/ssh/log"\n' "$R" > "$R/ssh/bin/systemctl"
+cat > "$R/ssh/bin/journalctl" <<'SH'
+#!/bin/bash
+# "KEY_USED" is who logged in with a key; -g PATTERN as journalctl's
+while [ $# -gt 0 ]; do [ "$1" = -g ] && pat="$2"; shift; done
+grep -E "$pat" <<<"${KEY_USED:+Accepted publickey for $KEY_USED from 1.2.3.4 port 5 ssh2: ${KEY_KIND:-ED25519} $KEY_PRINT}"
+SH
+chmod +x "$R/ssh/bin/"*
+# two real keys: one's print is what ssh's log says was used
+for k in mine other; do ssh-keygen -q -t ed25519 -N '' -C me -f "$R/ssh/$k"; done
+export KEY_PRINT; KEY_PRINT="$(ssh-keygen -lf "$R/ssh/mine.pub" | awk '{ print $2 }')"
+sshrun() { # NAME ACCOUNT KEY_LISTED_FOR
+  local name="$1" out code
+  rm -rf "$R/ssh/run" "$R/ssh/etc" "$R/ssh/log" "$R/ssh/home/.ssh/authorized_keys" "$R/ssh/roothome/.ssh/authorized_keys"
+  mkdir -p "$R/ssh/etc/sshd_config.d"; : > "$R/ssh/log"
+  [ -z "${BEFORE:-}" ] || printf '%s\n' "$BEFORE" > "$R/ssh/etc/sshd_config.d/00-hoodride.conf"
+  case "$3" in
+    root) cp "$R/ssh/mine.pub" "$R/ssh/roothome/.ssh/authorized_keys" ;;
+    user) { echo "# my keys"; cat "$R/ssh/other.pub" "$R/ssh/mine.pub"; } > "$R/ssh/home/.ssh/authorized_keys" ;;
+    another) cp "$R/ssh/other.pub" "$R/ssh/home/.ssh/authorized_keys" ;;
+    console) sed 's/ me$/ {"os_user":"root","expire_at":"2026-12-30T10:00:00Z"}-dotty_ssh/' "$R/ssh/mine.pub" > "$R/ssh/roothome/.ssh/authorized_keys" ;;
+  esac
+  out="$(PATH="$R/ssh/bin:$PATH" ADMIN="$2" bash -c "set -euo pipefail; $sshsec" 2>&1)"; code=$?
+  echo "case ssh_$name: exit $code | file=$(cat "$R/ssh/etc/sshd_config.d/00-hoodride.conf" 2>/dev/null | tr '\n' ',') | reloads=$(grep -c 'try-reload-or-restart ssh' "$R/ssh/log") | $(printf '%s' "$out" | sed 1d | sed "s|$R|R|g" | tr '\n' '|')"
+}
+KEY_USED=ann sshrun user_key_used ann user
+sshrun user_key_never_used ann user
+KEY_USED=root sshrun user_only_root_used_one ann user
+KEY_USED=ann sshrun user_no_key ann none
+# (review, 2026-12-30) the key used isn't listed any more; a host's web
+# console's own key (DigitalOcean's), gone in minutes: neither lets them in
+KEY_USED=ann sshrun user_used_key_gone ann another
+KEY_USED=root sshrun root_console_key hoodride-deploy console
+# a certificate's line ends with its authority's print, not a listed key's
+KEY_USED=ann KEY_KIND="ED25519-CERT SHA256:abc ID me (serial 0) CA ED25519" sshrun user_certificate ann user
+KEY_USED=root sshrun root_key_used hoodride-deploy root
+sshrun root_key_never_used hoodride-deploy root
+KEY_USED=root sshrun root_no_key hoodride-deploy none
+# run again, long after (no login with a key in the log any more): left as it is
+BEFORE="PasswordAuthentication no
+KbdInteractiveAuthentication no
+PermitRootLogin no" sshrun already_off ann user
+KEY_USED=ann SSHD_BAD=1 sshrun refused_settings ann user
+KEY_USED=ann SSHD_YES=1 sshrun not_in_effect ann user
+KEY_USED=ann SSHD_BAD=1 BEFORE="PermitRootLogin no" sshrun refused_settings_before ann user
 
 # (round E10) setup.sh's own "released versions" lines RUN, with each set of
 # flags and a stand-in apt-get: root's key is installed with no flag too

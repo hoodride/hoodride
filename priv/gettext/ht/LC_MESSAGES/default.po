@@ -479,6 +479,10 @@ msgstr "N ap verifye si aplikasyon an reponn"
 msgid "Checking…"
 msgstr "N ap verifye…"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Choose {external}, then press {next}."
+msgstr "Chwazi {external}, epi tape {next}."
+
 #: priv/static/index.html
 msgid "Choose…"
 msgstr "Chwazi…"
@@ -543,7 +547,7 @@ msgstr "Kontinye ak Facebook"
 msgid "Continue with Google"
 msgstr "Kontinye ak Google"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/setup_controller.ex, priv/static/app.js
 msgid "Copied ✓"
 msgstr "Kopye ✓"
 
@@ -554,6 +558,10 @@ msgstr "Kopye"
 #: priv/static/app.js
 msgid "Copy message"
 msgstr "Kopye mesaj la"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Copy the address"
+msgstr "Kopye adrès la"
 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Copying the database"
@@ -643,7 +651,7 @@ msgstr "Pa ka mete ajou kounye a — eseye ankò pita"
 msgid "Couldn't save it on this phone"
 msgstr "Nou pa t ka anrejistre l sou telefòn sa a"
 
-#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex, lib/hoodride_web/controllers/setup_controller.ex, priv/static/app.js
 msgid "Couldn't save right now — try again in a moment."
 msgstr "Pa ka anrejistre kounye a — eseye ankò nan yon ti moman."
 
@@ -861,6 +869,10 @@ msgstr "Ba l yon non"
 msgid "Give this driver a minute before asking again"
 msgstr "Bay chofè sa a yon minit anvan ou mande ankò"
 
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/setup_controller.ex
+msgid "Go back to your terminal and run the install line again."
+msgstr "Tounen nan tèminal ou a epi lanse liy enstalasyon an ankò."
+
 #: priv/static/notfound.html
 msgid "Go to {brand}"
 msgstr "Ale sou {brand}"
@@ -882,6 +894,18 @@ msgstr "Google tounen ak yon lòt kont — chwazi kont ou konekte avè l la."
 #: priv/static/index.html
 msgid "Google can take a little while"
 msgstr "Google ka pran yon ti tan"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Google can take from 5 minutes to a few hours to accept new keys. If it shows an error, wait a little and try again."
+msgstr "Google ka pran ant 5 minit ak kèk èdtan pou l aksepte nouvo kle. Si li montre yon erè, tann yon ti moman epi eseye ankò."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Google shows two keys. Copy each one into its box below BEFORE you close Google's window: it never shows the secret again."
+msgstr "Google montre de kle. Kopye chak kle nan bwat pa l anba a ANVAN ou fèmen fenèt Google la: li p ap janm montre Client secret la ankò."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Google sign-in"
+msgstr "Koneksyon ak Google"
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -935,6 +959,10 @@ msgstr "Nan demo a: sou paj sa a sèlman"
 msgid "Installing {version}"
 msgstr "N ap enstale {version}"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "It's taking longer than it should."
+msgstr "Sa ap pran plis tan pase sa l ta dwe pran."
+
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Joined {date}"
 msgstr "Antre {date}"
@@ -951,11 +979,15 @@ msgstr "Kenbe entèdiksyon an"
 msgid "Keep the ban on {name}"
 msgstr "Kenbe entèdiksyon an: {name}"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Keep this page open. Google opens in another tab: do a step there, then come back for the next."
+msgstr "Kite paj sa a louvri. Google ap louvri nan yon lòt onglè: fè yon etap laba a, epi tounen isit la pou pwochen an."
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Kept on this phone until you sign out"
 msgstr "Yo rete sou telefòn sa a jiskaske ou dekonekte"
 
-#: lib/hoodride_web/controllers/page_controller.ex, priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/page_controller.ex, priv/static/index.html
 msgid "Language"
 msgstr "Lang"
 
@@ -1006,6 +1038,10 @@ msgstr "Logo (yon imaj kare pi bon)"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Look"
 msgstr "Aparans"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Lost the secret? On Google's page, open {clients}, choose yours, and press {add_secret} for a new one."
+msgstr "Ou pèdi Client secret la? Sou paj Google la, louvri {clients}, chwazi pa w la, epi tape {add_secret} pou w jwenn yon nouvo."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Made admin"
@@ -1263,6 +1299,18 @@ msgstr "Louvri direksyon nan"
 msgid "Open the dashboard"
 msgstr "Louvri tablo a"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Open {link} and press {start}."
+msgstr "Louvri {link} epi tape {start}."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Open {link} and turn it on, if it's off. Google asks for it first."
+msgstr "Louvri {link} epi aktive l, si li pa aktive. Google mande sa an premye."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Open {link}. Type any name for the project, then press {create}."
+msgstr "Louvri {link}. Ekri nenpòt non pou pwojè a, epi tape {create}."
+
 #: priv/static/index.html
 msgid "Optional. When a ride starts, it's sent to the person you ride with, so they can call you if something's left behind. They keep it in their trips."
 msgstr "Opsyonèl. Lè yon woulib kòmanse, yo voye l bay moun w ap vwayaje avè l la, pou l ka rele w si yon bagay rete nan machin nan. Li kenbe l nan vwayaj li yo."
@@ -1294,6 +1342,10 @@ msgstr "Paj la pa egziste"
 msgid "Page not found — {brand}"
 msgstr "Paj la pa egziste — {brand}"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Paste this address, then press {create}. Leave the rest as it is."
+msgstr "Kole adrès sa a, epi tape {create}. Kite tout rès la jan l ye a."
+
 #: priv/static/app.js, priv/static/index.html
 msgid "Payment I accept"
 msgstr "Peman mwen aksepte"
@@ -1305,6 +1357,10 @@ msgstr "Pwoblèm peman"
 #: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "People"
 msgstr "Moun"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "People sign in with Google. Your site needs its own two keys from Google: free, about 10 minutes, done once."
+msgstr "Moun yo konekte ak Google. Sit ou a bezwen de kle pa l ki soti nan Google: li gratis, li pran anviwon 10 minit, epi ou fè l yon sèl fwa."
 
 #: priv/static/app.js
 msgid "Pick a reason"
@@ -1329,6 +1385,10 @@ msgstr "Kote pou vin pran w: twò long — pou pi plis {n}"
 #: priv/static/index.html
 msgid "Please read and agree to our {terms} and {privacy}."
 msgstr "Tanpri li epi dakò ak {terms} ak {privacy} nou yo."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Press {client}. Can't find it? Open {link}."
+msgstr "Tape {client}. Ou pa jwenn li? Louvri {link}."
 
 #: priv/static/index.html
 msgid "Privacy Policy"
@@ -1604,7 +1664,7 @@ msgstr "K ap mache: {version}"
 msgid "Safari Websites (or your browser's name, if you don't use Safari)"
 msgstr "Safari Websites (oswa non navigatè ou, si ou pa sèvi ak Safari)"
 
-#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js, priv/static/index.html
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/setup_controller.ex, priv/static/app.js, priv/static/index.html
 msgid "Save"
 msgstr "Anrejistre"
 
@@ -1624,6 +1684,10 @@ msgstr "Kote ki anrejistre"
 msgid "Saved."
 msgstr "Anrejistre."
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Saving the keys and restarting the app…"
+msgstr "N ap anrejistre kle yo epi rekòmanse aplikasyon an…"
+
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Scam or spam"
 msgstr "Twonpri oswa espam"
@@ -1631,6 +1695,10 @@ msgstr "Twonpri oswa espam"
 #: priv/static/index.html
 msgid "Scan this with your phone's camera to open it."
 msgstr "Eskane sa a ak kamera telefòn ou pou louvri l."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Scroll down to {redirect} and press {add} there. There are two of these buttons: not the first one."
+msgstr "Desann jis nan {redirect} epi tape {add} la a. Gen de bouton ki sanble: se pa premye a."
 
 #: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Search"
@@ -1643,6 +1711,10 @@ msgstr "Chèche pa non"
 #: priv/static/index.html
 msgid "Search languages"
 msgstr "Chèche yon lang"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "See screenshots of these steps"
+msgstr "Gade kapti ekran etap sa yo"
 
 #: priv/static/index.html
 msgid "Send"
@@ -1712,11 +1784,11 @@ msgstr "Montre oswa kache kredi kat la"
 msgid "Shown wherever the app shows its car or raised hand — on buttons and the map."
 msgstr "Li parèt tout kote aplikasyon an montre machin li oswa men leve li — sou bouton yo ak sou kat la."
 
-#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex, lib/hoodride_web/controllers/setup_controller.ex
 msgid "Sign in with Google"
 msgstr "Konekte ak Google"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/setup_controller.ex
 msgid "Sign in with Google to become this install's admin."
 msgstr "Konekte ak Google pou w vin administratè enstalasyon sa a."
 
@@ -1777,6 +1849,10 @@ msgstr "N ap kòmanse mizajou a…"
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Starting {version}"
 msgstr "N ap kòmanse {version}"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Still an error? Enter the keys again"
+msgstr "Toujou gen yon erè? Antre kle yo ankò"
 
 #: priv/static/app.js
 msgid "Still finding where you are — try again in a moment, or tap 📍 and pick it on the map"
@@ -1842,6 +1918,14 @@ msgstr "Sa pa sanble yon nimewo telefòn"
 msgid "That driver isn't around anymore"
 msgstr "Chofè sa a pa la ankò"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "That isn't a Client ID. It ends with .apps.googleusercontent.com."
+msgstr "Sa a se pa yon Client ID. Yon Client ID fini ak .apps.googleusercontent.com."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "That isn't a Client secret. Copy it again."
+msgstr "Sa a se pa yon Client secret. Kopye l ankò."
+
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "That line is too long."
 msgstr "Tèks sa a twò long."
@@ -1881,6 +1965,10 @@ msgstr "Chofè a wè montan an anvan li aksepte. Kite l vid pou mande yon woulib
 #: priv/static/index.html
 msgid "The driver sees this before accepting. Put addresses in Pickup and Destination."
 msgstr "Chofè a wè sa anvan li aksepte. Mete adrès yo nan Kote pou vin pran w ak Destinasyon."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "The keys are saved."
+msgstr "Kle yo anrejistre."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "The last admin can't be removed."
@@ -1950,6 +2038,14 @@ msgstr "Paj sa a pa egziste."
 msgid "This version wasn't installed by an update: it was built on the server, or installed before updates existed. Update it once with deploy/deploy.sh on the server."
 msgstr "Vèsyon sa a pa t enstale pa yon mizajou: yo te bati l sou sèvè a, oswa yo te enstale l anvan te gen mizajou. Mete l ajou yon fwa ak deploy/deploy.sh sou sèvè a."
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Those keys weren't accepted. Copy them again."
+msgstr "Kle sa yo pa t aksepte. Kopye yo ankò."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Tick the box to agree to Google's policy. Press {continue}, then {create}."
+msgstr "Koche ti bwat la pou w dakò ak règ Google yo. Tape {continue}, epi {create}."
+
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Time zone for counts"
 msgstr "Zòn lè pou kontaj yo"
@@ -2002,6 +2098,14 @@ msgstr "Ekri youn, epi tape + Ajoute"
 msgid "Type where you're going"
 msgstr "Ekri kote w prale"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Type your app's name, choose your email address from the list, then press {next}."
+msgstr "Ekri non aplikasyon w lan, chwazi adrès imèl ou nan lis la, epi tape {next}."
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Type your email address and press Enter, then press {next}."
+msgstr "Ekri adrès imèl ou epi peze Enter, apre sa tape {next}."
+
 #: priv/static/index.html
 msgid "Type {word} to confirm"
 msgstr "Tape {word} pou konfime"
@@ -2017,6 +2121,10 @@ msgstr "Debloke"
 #: priv/static/app.js
 msgid "Unblock {name}?"
 msgstr "Debloke {name}?"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Under {type}, choose {web}."
+msgstr "Anba {type}, chwazi {web}."
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Undo"
@@ -2065,6 +2173,10 @@ msgstr "Mizajou pa konfigire sou sèvè sa a — kouri sudo bash deploy/setup.sh
 #: priv/static/app.js
 msgid "Use here"
 msgstr "Sèvi isit"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Wait for the message that it's made, and press {select}. Your project's name must now be at the top of the page."
+msgstr "Tann mesaj ki di li kreye a, epi tape {select}. Kounye a non pwojè w la dwe parèt anlè paj la."
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Waiting"

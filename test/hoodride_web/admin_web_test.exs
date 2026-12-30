@@ -257,21 +257,22 @@ defmodule HoodrideWeb.AdminWebTest do
       refute body =~ ~s(action="/admin/sign-out")
     end
 
-    test "the admin time ends: 15 minutes unused, 8 hours at most (OWASP)" do
+    test "the admin time ends: an hour unused, 8 hours at most" do
       u = google_user("g-ann")
       make_admin("google:g-ann")
 
       assert u |> conn_for(60) |> get("/admin/log") |> response(200)
-      assert u |> conn_for(16 * 60) |> get("/admin/log") |> redirected_to() == "/admin"
+      assert u |> conn_for(59 * 60) |> get("/admin/log") |> response(200)
+      assert u |> conn_for(61 * 60) |> get("/admin/log") |> redirected_to() == "/admin"
       # used a minute ago, opened 8 hours ago: over
       assert u |> conn_for(8 * 3600 + 1, 60) |> get("/admin/log") |> redirected_to() == "/admin"
       assert u |> conn_for(8 * 3600 - 120, 60) |> get("/admin/log") |> response(200)
     end
 
-    test "each admin page starts the 15 minutes again" do
+    test "each admin page starts the hour again" do
       u = google_user("g-ann")
       make_admin("google:g-ann")
-      conn = u |> conn_for(600, 14 * 60) |> get("/admin/log")
+      conn = u |> conn_for(4000, 59 * 60) |> get("/admin/log")
       assert response(conn, 200)
 
       {_, _, seen} = Hoodride.TestHelpers.admin_session(get_session(conn, :admin_token))
@@ -920,7 +921,7 @@ defmodule HoodrideWeb.AdminWebTest do
 
       for bad <- [
             session(u),
-            with_token.("google:g-ann", now - 600, now - 16 * 60),
+            with_token.("google:g-ann", now - 4000, now - 61 * 60),
             with_token.("google:someone-else", now - 60, now - 60),
             # another ADMIN's open session, Ann signed in
             (fn ->
