@@ -2098,6 +2098,8 @@ defmodule Hoodride.DeployRollbackTest do
       assert {out, 4} = switch(ctx, healthy: relinked, steps: true)
       assert out =~ "::result changed_meanwhile", out
       assert out =~ "the release in place was changed meanwhile: #{old} — not", out
+      # (facts — review of 2026.12.7: a release may have none)
+      assert out =~ "its database changes, if it has any, were run before it started", out
       refute out =~ "live:", out
       assert live(ctx) == @old
       assert log(ctx) == ["migrate stop", "stop", "migrate #{@new}", "start #{@new}"]

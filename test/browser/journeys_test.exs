@@ -154,6 +154,20 @@ defmodule HoodrideWeb.BrowserJourneysTest do
     if what, do: Agent.update(log, &[" #{at} ms: #{what} (took #{ms} ms)" | &1])
   end
 
+  @doc false
+  # (only the first answer of that path; 60 s at most, whatever happens)
+  def hold(_event, _measured, %{conn: conn}, {held, path}) do
+    if conn.request_path == path and :atomics.compare_exchange(held, 1, 0, 1) == :ok,
+      do: wait_let_go(held, System.monotonic_time(:millisecond) + 60_000)
+  end
+
+  defp wait_let_go(held, until) do
+    if :atomics.get(held, 2) == 0 and System.monotonic_time(:millisecond) < until do
+      receive after: (20 -> :ok)
+      wait_let_go(held, until)
+    end
+  end
+
   # earlier runs' builds left behind (stopped part-way, or their cleanup not
   # done when the VM ended) — only ones untouched for 2 hours: never a run
   # still going. Best effort: one that won't go is tried again next time.
@@ -1142,6 +1156,47 @@ defmodule HoodrideWeb.BrowserJourneysTest do
   # a long update (a restart alone no longer does: owner, 2026-12-29)
   defp server("admin_signout_all") do
     Hoodride.Repo.query!("DELETE FROM admin_sessions")
+    "ok"
+  end
+
+  # (signinrace, adminsigninrace) the next answer of `path`, finished — its
+  # cookie decided — held on the server just before it's sent (Plug.Telemetry's
+  # stop event: the request's own process, waiting) until "let_answer_go"
+  defp server("hold_answer " <> path) do
+    held = :atomics.new(2, [])
+    Process.put(:held_answer, held)
+    name = "journeys-hold-#{System.unique_integer([:positive])}"
+    :ok = :telemetry.attach(name, [:phoenix, :endpoint, :stop], &__MODULE__.hold/4, {held, path})
+
+    on_exit(fn ->
+      :telemetry.detach(name)
+      :atomics.put(held, 2, 1)
+    end)
+
+    "ok"
+  end
+
+  defp server("answer_held"),
+    do: if(:atomics.get(Process.get(:held_answer), 1) == 1, do: "yes", else: "no")
+
+  defp server("let_answer_go") do
+    :atomics.put(Process.get(:held_answer), 2, 1)
+    "ok"
+  end
+
+  # (adminupdate) the last check made to be that many seconds ago, and what
+  # GitHub answers from now on
+  defp server("update_checked_ago " <> args) do
+    [ago, version] = String.split(args)
+    {result, _} = Hoodride.Updates.last_check()
+    at = System.os_time(:second) - String.to_integer(ago)
+    result = if ago == "0", do: {:ok, version}, else: result
+    :ets.insert(:hoodride_update_check, {:last, result, at})
+
+    Application.put_env(:hoodride, :update_req,
+      plug: fn conn -> Req.Test.json(conn, %{"tag_name" => "v" <> version}) end
+    )
+
     "ok"
   end
 

@@ -192,8 +192,8 @@ defmodule HoodrideWeb.AdminSessionsTest do
   end
 
   # (test-gap review — let_go/1) a session already over (idle), its row's
-  # delete refused: never a crash page — the sign-in page, the cookie's
-  # token gone; the row can't open again (the sweep takes it)
+  # delete refused: never a crash page — the sign-in page; the row can't
+  # open again (the sweep takes it)
   test "an idle session let go, its delete refused: the sign-in page, never a 500", %{ann: ann} do
     now = System.os_time(:second)
     token = AdminAuth.new_session("google:g-ann", now - 100, now - AdminAuth.idle_s() - 5)
@@ -204,10 +204,9 @@ defmodule HoodrideWeb.AdminSessionsTest do
 
     home = ann |> conn_for(token) |> get("/admin")
     assert home.status == 200
-    refute get_session(home, :admin_token)
+    assert home.resp_body =~ "/auth/google?admin=1"
     other = ann |> conn_for(token) |> get("/admin/people")
     assert redirected_to(other) == "/admin"
-    refute get_session(other, :admin_token)
     Repo.query!("DROP TRIGGER no_session_delete")
     assert AdminAuth.status(session(ann, token), ann) == :closed
   end
@@ -250,10 +249,83 @@ defmodule HoodrideWeb.AdminSessionsTest do
       assert get_resp_header(asked, "set-cookie") == [], path
     end
 
-    # (a page the admin asks for: the dead token let go, as before)
-    asked = page |> recycle() |> get("/admin/people")
-    assert redirected_to(asked) == "/admin"
-    refute get_session(asked, :admin_token)
+    # (reviews of 2026.12.7) any page asked for by a script — the search as
+    # you type, Show more, a tab of the menu, a save in place: the same 401
+    script = fn conn ->
+      conn
+      |> put_req_header("sec-fetch-dest", "empty")
+      |> put_req_header("sec-fetch-mode", "cors")
+    end
+
+    for path <- ["/admin/people?q=An", "/admin/reports", "/admin/admins"] do
+      asked = page |> recycle() |> script.() |> get(path)
+      assert asked.status == 401, path
+      assert get_resp_header(asked, "location") == [], path
+      assert get_resp_header(asked, "set-cookie") == [], path
+    end
+
+    # …a save too: a 401, nothing saved
+    [csrf] =
+      Regex.run(~r/name="_csrf_token" value="([^"]+)"/, page.resp_body, capture: :all_but_first)
+
+    saved =
+      page
+      |> recycle()
+      |> script.()
+      |> put_req_header("content-type", "application/x-www-form-urlencoded")
+      |> post("/admin/currency", URI.encode_query(%{"_csrf_token" => csrf, "currency" => "EUR"}))
+
+    assert saved.status == 401
+    assert get_resp_header(saved, "location") == []
+    assert get_resp_header(saved, "set-cookie") == []
+    refute Hoodride.Admin.currency() == "EUR"
+
+    # a page the admin goes to — the browser says so, or (an old one) says
+    # nothing: to sign in, and back here after
+    for headers <- [[{"sec-fetch-dest", "document"}, {"sec-fetch-mode", "navigate"}], []] do
+      asked =
+        Enum.reduce(headers, recycle(page), fn {k, v}, c -> put_req_header(c, k, v) end)
+        |> get("/admin/people")
+
+      assert redirected_to(asked) == "/admin"
+      assert get_session(asked, :admin_return) == "/admin/people"
+    end
+
+    # /admin itself, where a page can go with no tap (the server dashboard,
+    # signed out): the sign-in page, the cookie not written
+    home = page |> recycle() |> get("/admin")
+    assert html_response(home, 200) =~ "/auth/google?admin=1"
+    assert get_resp_header(home, "set-cookie") == []
+  end
+
+  # (let_go/1) a session that's over: its row deleted at once, though its
+  # cookie is left as it is
+  test "a session over: its row deleted when the panel is opened", %{ann: ann} do
+    now = System.os_time(:second)
+    token = AdminAuth.new_session("google:g-ann", now - 100, now - AdminAuth.idle_s() - 5)
+    assert ann |> conn_for(token) |> get("/admin") |> html_response(200)
+    assert row(token) == nil
+
+    # (any other page of the panel: the same, before /admin is reached)
+    token = AdminAuth.new_session("google:g-ann", now - 100, now - AdminAuth.idle_s() - 5)
+    assert ann |> conn_for(token) |> get("/admin/people") |> redirected_to() == "/admin"
+    assert row(token) == nil
+  end
+
+  # (test-gap review of 2026.12.8) someone else signed in on this browser:
+  # the other's admin session ended — its token, left in the cookie, opens
+  # nothing for them when they're back
+  test "another account on the same browser: the admin's session ended", %{ann: ann} do
+    {:ok, bo} = Accounts.upsert_oauth_user(%{provider: "google", provider_id: "g-bo", name: "Bo"})
+    :ok = Accounts.agree_to_terms(bo.id)
+    now = System.os_time(:second)
+
+    for path <- ["/admin", "/admin/people"] do
+      token = AdminAuth.new_session("google:g-ann", now, now)
+      get(conn_for(Accounts.get_user(bo.id), token), path)
+      assert row(token) == nil, path
+      assert ann |> conn_for(token) |> get("/admin/people") |> redirected_to() == "/admin"
+    end
   end
 
   # (test-gap review) the table as built: its key the hash (no row id —

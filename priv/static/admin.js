@@ -514,7 +514,9 @@ hoodAdmin.part(function () {
         // (sent elsewhere — her admin time over: the panel's page, which
         // says what to do; never "Saved." for a picture kept nowhere —
         // round 15)
+        // (a 401: the same, to a script — AdminAuth)
         if (r.redirected) leave(r.url);
+        else if (r.status === 401) leave("/admin");
         // (the page in place, as a save — owner, 2026-12-15)
         else if (r.ok) {
           hoodAdmin.end();
@@ -1108,6 +1110,11 @@ hoodAdmin.part(function () {
             location.assign(r.url);
             throw new Error("left");
           }
+          // (signed out: the browser goes to the page itself — AdminAuth)
+          if (r.status === 401) {
+            location.assign(u.href);
+            throw new Error("left");
+          }
           // (busy, or too many at once — 503, 429: the page and the typing
           // kept; the next change asks again: round B2)
           if (!r.ok) {
@@ -1266,6 +1273,11 @@ hoodAdmin.part(function () {
       .then(function (r) {
         if (r.redirected) {
           location.assign(r.url);
+          throw new Error("left");
+        }
+        // (signed out: the page itself asked for again — AdminAuth)
+        if (r.status === 401) {
+          location.reload();
           throw new Error("left");
         }
         if (!r.ok) throw new Error("not ok");

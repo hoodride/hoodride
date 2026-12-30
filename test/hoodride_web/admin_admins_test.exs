@@ -361,7 +361,13 @@ defmodule HoodrideWeb.AdminAdminsTest do
 
       next = conn |> recycle() |> get("/admin/admins?error=last")
       assert redirected_to(next) == "/admin"
-      refute get_session(next, :admin_token)
+      home = next |> recycle() |> get("/admin") |> html_response(200)
+      refute home =~ "Server dashboard"
+      # her admin session ended for good (its row deleted — the cookie's
+      # token, left there, opens nothing: AdminAuth.let_go/1), an admin
+      # again or not
+      make_admin("google:g-ann")
+      assert next |> recycle() |> get("/admin/people") |> redirected_to() == "/admin"
     end
 
     test "the only admin, Remove sent for yourself: refused — still an admin" do

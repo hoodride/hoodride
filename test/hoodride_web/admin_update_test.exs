@@ -301,58 +301,20 @@ defmodule HoodrideWeb.AdminUpdateTest do
       assert Updates.check() == :error
     end
 
-    # (the 80-item check, C1 — GitHub allows 60 unauthenticated asks an
-    # hour per address, and the updater's own ask shares them: Check
-    # pressed again and again could lock updates out for up to an hour.
-    # GitHub's REST best practices: poll as efficiently as possible) an
-    # answer under Limits.admin_update_check_reuse_s old is the answer —
-    # GitHub not asked again; older, asked. (Tests run with it off:
-    # config/test.exs; on here)
-    test "a check within the reuse time answers from the last one — GitHub not asked again" do
-      before = Application.fetch_env!(:hoodride, :update_check_reuse_s)
-      on_exit(fn -> Application.put_env(:hoodride, :update_check_reuse_s, before) end)
-
-      Application.put_env(
-        :hoodride,
-        :update_check_reuse_s,
-        Hoodride.Limits.admin_update_check_reuse_s()
-      )
-
-      test_pid = self()
-
-      github(fn conn ->
-        send(test_pid, :asked)
-        Req.Test.json(conn, %{"tag_name" => "v2099.1.0"})
-      end)
-
-      assert Updates.check() == {:ok, "2099.1.0"}
-      assert_received :asked
-      {_, at} = Updates.last_check()
-
-      github(fn conn ->
-        send(test_pid, :asked)
-        Req.Test.json(conn, %{"tag_name" => "v2099.2.0"})
-      end)
-
-      # asked again at once: the last answer, and when it was got, unchanged
-      assert Updates.check() == {:ok, "2099.1.0"}
-      refute_received :asked
-      assert {{:ok, "2099.1.0"}, ^at} = Updates.last_check()
-
-      # older than the reuse time: asked
-      old = System.os_time(:second) - Hoodride.Limits.admin_update_check_reuse_s()
+    # (owner, 2026-12-29: Check pressed at 9:05 still said "Last checked
+    # 9:03" — an answer under 2 minutes old was shown again) a tap asks:
+    # WordPress's "Check Again" passes its cache by the same way
+    test "Check for updates always asks GitHub: the time and the version of this tap" do
+      Application.put_env(:hoodride, :update_refused_wait_s, 120)
+      on_exit(fn -> Application.put_env(:hoodride, :update_refused_wait_s, 0) end)
+      github("v2099.2.0")
+      # (one just got, 5 seconds ago)
+      old = System.os_time(:second) - 5
       :ets.insert(:hoodride_update_check, {:last, {:ok, "2099.1.0"}, old})
-      assert Updates.check() == {:ok, "2099.2.0"}
-      assert_received :asked
-
-      # a clock set back (the last answer "from the future"): asked
-      :ets.insert(
-        :hoodride_update_check,
-        {:last, {:ok, "2099.1.0"}, System.os_time(:second) + 3600}
-      )
 
       assert Updates.check() == {:ok, "2099.2.0"}
-      assert_received :asked
+      assert {{:ok, "2099.2.0"}, at} = Updates.last_check()
+      assert at > old
     end
 
     test "newer: number by number" do
@@ -526,22 +488,16 @@ defmodule HoodrideWeb.AdminUpdateTest do
       assert File.exists?(paths.request)
     end
 
-    # (test-gap review, 2026-12-29 — C5's own fix, blind for the 2 minutes a
-    # GitHub answer is reused: the tests run with that at 0) Update tapped
-    # right after a check, a newer one released in between: GitHub asked
-    # again for a tap (CWE-367: the check made at the act) — shown, not asked
+    # (test-gap review, 2026-12-29) Update tapped right after a check, a
+    # newer one released in between: GitHub asked again for a tap (CWE-367:
+    # the check made at the act) — shown, not asked
     test "a newer one released moments after the check: shown, nothing asked", %{paths: paths} do
-      Application.put_env(:hoodride, :update_check_reuse_s, 120)
-      on_exit(fn -> Application.put_env(:hoodride, :update_check_reuse_s, 0) end)
       released(paths)
       github("v2099.1.0")
       Updates.check()
       conn = admin_conn() |> get("/admin/update")
       html = html_response(conn, 200)
       github("v2099.2.0")
-
-      # (Check for updates: the recent answer still the answer)
-      assert Updates.check() == {:ok, "2099.1.0"}
 
       conn =
         recycle(conn)
@@ -581,8 +537,8 @@ defmodule HoodrideWeb.AdminUpdateTest do
     # facts: "couldn't get" said for an ask never made) any other failure is
     # asked again at once; and a tap's failure never replaces a good answer
     test "GitHub failing once: asked again; refusing (403, 429): waited for" do
-      Application.put_env(:hoodride, :update_check_reuse_s, 120)
-      on_exit(fn -> Application.put_env(:hoodride, :update_check_reuse_s, 0) end)
+      Application.put_env(:hoodride, :update_refused_wait_s, 120)
+      on_exit(fn -> Application.put_env(:hoodride, :update_refused_wait_s, 0) end)
       fails = fn code -> github(fn conn -> Plug.Conn.send_resp(conn, code, "") end) end
 
       fails.(500)
@@ -601,6 +557,54 @@ defmodule HoodrideWeb.AdminUpdateTest do
         github("v2099.1.0")
         assert Updates.check() == :error, "#{code}: asked again at once"
       end
+    end
+
+    # (test-gap review of 2026.12.8) GitHub refusing: Check waits, no longer
+    # than its time (a clock set back: not at all) — and not once GitHub has
+    # answered again
+    test "a refusal waited out: over after its time, and once GitHub answers again", %{
+      paths: paths
+    } do
+      Application.put_env(:hoodride, :update_refused_wait_s, 120)
+      on_exit(fn -> Application.put_env(:hoodride, :update_refused_wait_s, 0) end)
+      now = System.os_time(:second)
+      github("v2099.1.0")
+
+      for {at, expected} <- [
+            {now - 60, :error},
+            {now - 121, {:ok, "2099.1.0"}},
+            {now + 3600, {:ok, "2099.1.0"}}
+          ] do
+        Updates.forget_check()
+        :ets.insert(:hoodride_update_check, {:refused, at})
+        assert Updates.check() == expected, "refused #{now - at} s ago"
+      end
+
+      # Update tapped while Check waits: GitHub asked all the same — a newer
+      # one shown, not installed — and, it having answered, Check asks too
+      released(paths)
+      Updates.forget_check()
+      Updates.check()
+      html = admin_conn() |> get("/admin/update") |> html_response(200)
+      assert html =~ ~s(id="update-start")
+      :ets.insert(:hoodride_update_check, {:refused, now})
+      github("v2099.2.0")
+      conn = admin_conn() |> get("/admin/update")
+
+      conn =
+        recycle(conn)
+        |> put_req_header("content-type", "application/x-www-form-urlencoded")
+        |> post(
+          "/admin/update/start",
+          URI.encode_query(%{
+            "_csrf_token" => token_from(html_response(conn, 200)),
+            "version" => "2099.1.0"
+          })
+        )
+
+      assert redirected_to(conn) == "/admin/update?newer=1"
+      refute File.exists?(paths.request)
+      assert Updates.check() == {:ok, "2099.2.0"}
     end
 
     # (test-gap review) "?newer=1" with none newer known (a restart since):

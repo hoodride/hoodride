@@ -8,7 +8,7 @@ defmodule HoodrideWeb.Router do
   pipeline :api do
     plug :no_store
     plug :accepts, ["json"]
-    plug :fetch_session
+    plug HoodrideWeb.FetchSession
     plug HoodrideWeb.CurrentUser
     plug HoodrideWeb.HttpBudget
     # the tab shows the account signed in (HoodrideWeb.SameUser) — after the
@@ -28,7 +28,7 @@ defmodule HoodrideWeb.Router do
   # sign-in (/auth/*): its OWN budget, so it can't use up the app's
   # (AuthController has the refresh and failed-code limits)
   pipeline :session do
-    plug :fetch_session
+    plug HoodrideWeb.FetchSession
     plug HoodrideWeb.CurrentUser
     plug HoodrideWeb.HttpBudget, config: :sign_in_budget, name: :sign_in, by: :address
   end
@@ -39,7 +39,7 @@ defmodule HoodrideWeb.Router do
   pipeline :chat_api do
     plug :no_store
     plug :accepts, ["json"]
-    plug :fetch_session
+    plug HoodrideWeb.FetchSession
     plug HoodrideWeb.CurrentUser
     plug HoodrideWeb.HttpBudget, config: :chat_budget, name: :chat
     plug HoodrideWeb.SameUser
@@ -49,7 +49,7 @@ defmodule HoodrideWeb.Router do
   # profile photos (HoodrideWeb.AvatarController): signed-in only, with
   # their own budget; a banned (or waiting) session its own photo only
   pipeline :avatar do
-    plug :fetch_session
+    plug HoodrideWeb.FetchSession
     plug HoodrideWeb.CurrentUser
     plug HoodrideWeb.HttpBudget, config: :avatar_budget, name: :avatar
     plug HoodrideWeb.BannedGate
@@ -137,7 +137,7 @@ defmodule HoodrideWeb.Router do
       pass: ["*/*"],
       length: Hoodride.Limits.admin_form_bytes()
 
-    plug :fetch_session
+    plug HoodrideWeb.FetchSession
     # (busy: the panel's own busy page — round 42)
     plug HoodrideWeb.CurrentUser, page: :admin
     plug HoodrideWeb.HttpBudget

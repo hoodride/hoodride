@@ -2991,11 +2991,14 @@ standard (the owner's rule: no wheels reinvented):
   the admins signed in), read there on every request as phx.gen.auth
   reads its tokens — no copy in memory (test-gap review: a cache let a
   sign-out racing another request come undone); when last used written at
-  each admin page (never a page's own background asks, which never write
-  the session's cookie either — GitLab #607459: one answered after a new
-  Google confirmation put the old cookie back; its session over, a plain
-  401 as Google's IAP answers scripts, never a redirect: the browser
-  follows it to /admin, which writes the cookie); a new one written
+  each admin page (never a page's own background asks). Its session over:
+  a page the admin goes to is sent to sign in, and back after; anything a
+  script asks for (Fetch Metadata: `sec-fetch-dest: empty` — the search as
+  you type, Show more, a save in place, the background asks) gets a plain
+  401, as Google's IAP answers scripts, and admin.js has the browser go to
+  the page itself; the cookie's dead token is left as it is (`let_go/1`) —
+  so a late answer from before a new Google confirmation doesn't put the
+  old cookie back (GitLab #607459; adminsigninrace.mjs); a new one written
   BEFORE the old is ended (busy: the old kept); ended ones deleted at
   sign-in and daily (TokenPrune) — so "Sign out of admin"
   ends it (the database refusing: busy, try again) and a copy of the
@@ -4570,6 +4573,16 @@ here say the rest.
   documented anti-pattern). The only pause: Google or Facebook throttling
   us — their Retry-After, else Google's truncated exponential backoff
   (1 s doubling to 32 s, jitter) (SignInHardeningTest, SignInFailuresTest).
+- **The session cookie is sent only when the session changed**
+  (`HoodrideWeb.FetchSession`, every pipeline's `fetch_session`): the whole
+  session is in it, and Plug sends it at every put/delete, changed or not —
+  an answer to a request from before a new sign-in, arriving after it, put
+  the OLD one back: signed out (reproduced in a real browser:
+  signinrace.mjs). As Django and express-session's `resave: false`. Its 30
+  days in the browser start again at the weekly renewal. What's left: a
+  request that really changes the session (the weekly renewal, an approval
+  noted, a panel page gone to with the admin time over — it's remembered,
+  to come back to) crossing a sign-in can still do it.
 - **The session cookie is encrypted** too (`encryption_salt`): changing it
   signed everyone out once.
 - **…and named `__Host-hoodride` in production** (sign-in review round 5,
@@ -5122,11 +5135,10 @@ here say the rest.
   milliseconds; the page waits only while that run is still the last),
   and the status is read again right before the request (CWE-367: another
   admin's update begun during the GitHub check — none asked on top). The
-  tap itself asks GitHub anew, never a check's reused answer
-  (`Updates.check_now/0`): a newer version just out is shown, not
-  installed unsaid. A failed ask is asked again at the next tap; only a
-  refusal (403, 429) is waited out, and neither takes a good answer's
-  place. The
+  tap itself asks GitHub anew (`Updates.check_now/0`): a newer version
+  just out is shown, not installed unsaid. Check for updates asks at every
+  tap too (`Updates.check/0`); only a refusal (403, 429) is waited out,
+  and a failed ask never takes a good answer's place. The
   Activity entry first ("Update asked for" — a fact when written), and
   "Update couldn't be started" after it if the
   request failed. The run moved on: the card fetched and put in place only

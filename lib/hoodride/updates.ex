@@ -148,41 +148,33 @@ defmodule Hoodride.Updates do
   an admin asks (Check for updates); the answer kept for the page.
   """
   def check do
-    # (the 80-item check, C1 — GitHub: 60 unauthenticated asks an hour per
-    # address, shared with the updater's own; its REST best practices: poll
-    # as efficiently as possible) a recent answer is the answer — asked
-    # again only once it's older than the reuse time (a clock set back:
-    # asked). (Tests run with it 0: config/test.exs)
-    reuse =
+    # (owner, 2026-12-29: Check pressed at 9:05 still said "Last checked
+    # 9:03" — an answer under 2 minutes old was shown again) a tap asks, as
+    # WordPress's "Check Again" does. Only a refusal is waited out (GitHub's
+    # best practices: 403 or 429, wait before asking again — 60
+    # unauthenticated asks an hour per address, shared with the updater's
+    # own); any other failure is asked again at the next tap. (Tests run
+    # with it 0: config/test.exs)
+    wait =
       Application.get_env(
         :hoodride,
-        :update_check_reuse_s,
-        Hoodride.Limits.admin_update_check_reuse_s()
+        :update_refused_wait_s,
+        Hoodride.Limits.admin_update_refused_wait_s()
       )
 
     now = System.os_time(:second)
 
-    # (review of 2026.12.6 — GitHub's best practices: wait when it refuses,
-    # 403 or 429; any other failure — a dropped line, its own error — is no
-    # reason to: asked again, never "couldn't get" said for an ask not made)
-    case last_check() do
-      {{:ok, _} = result, at} when at <= now and now - at < reuse ->
-        result
-
-      _ ->
-        case :ets.lookup(@checked, :refused) do
-          [{:refused, at}] when at <= now and now - at < reuse -> :error
-          _ -> ask_github()
-        end
+    case :ets.lookup(@checked, :refused) do
+      [{:refused, at}] when at <= now and now - at < wait -> :error
+      _ -> ask_github()
     end
   end
 
   @doc """
-  As `check/0`, GitHub asked now whatever the last answer's age: for the
-  Update tap itself — the version tapped judged against the newest at that
-  moment (CWE-367: checked at the use; test-gap review, 2026-12-29: a
-  reused answer let a newer one, just out, be installed unsaid). One ask a
-  tap, behind a recent Google confirmation.
+  As `check/0`, GitHub asked now even right after a refusal: for the Update
+  tap itself — the version tapped judged against the newest at that moment
+  (CWE-367: checked at the use). One ask a tap, behind a recent Google
+  confirmation.
   """
   def check_now, do: ask_github()
 
@@ -208,6 +200,9 @@ defmodule Hoodride.Updates do
     result =
       case Req.get(url, opts) do
         {:ok, %{status: 200, body: %{"tag_name" => "v" <> version}}} ->
+          # (answering again — the Update tap asks even while Check waits:
+          # nothing left to wait out)
+          :ets.delete(@checked, :refused)
           if version =~ @version, do: {:ok, version}, else: :error
 
         {:ok, %{status: status}} when status in [403, 429] ->

@@ -337,8 +337,12 @@ await journey("admin: a one-time link makes an admin; currency, log, the live da
   step("Bob, signed in, never an admin: every admin page sends him to /admin");
   await bob.goto(`${BASE}/admin/dashboard/home`);
   check((await where(bob)) === "/admin", "the dashboard: /admin", await where(bob));
-  const bl = await bob.eval(`fetch("/admin/log").then((r) => ({ redirected: r.redirected, url: new URL(r.url).pathname, text: r.headers.get("content-type") }))`);
-  check(bl.redirected && bl.url === "/admin", "the log: /admin, nothing downloaded", bl);
+  // the log: gone to (its button), he's sent to /admin; asked for by a
+  // script, a plain 401 (AdminAuth) — never a word of it either way
+  await bob.goto(`${BASE}/admin/log`);
+  check((await where(bob)) === "/admin", "the log: /admin, nothing downloaded", await where(bob));
+  const bl = await bob.eval(`fetch("/admin/log").then((r) => r.text().then((t) => ({ status: r.status, redirected: r.redirected, text: t })))`);
+  check(bl.status === 401 && !bl.redirected && bl.text === "", "the log, a script's ask: a 401, nothing in it", bl);
   check(ann.errors.length === 0 && bob.errors.length === 0, "no page errors", [ann.errors, bob.errors]);
 
   await server("admin_reset");

@@ -179,6 +179,11 @@ defmodule HoodrideWeb.AdminAuth do
   that didn't happen.
   """
   def sign_out(conn) do
+    delete_row(conn)
+    delete_session(conn, :admin_token)
+  end
+
+  defp delete_row(conn) do
     case get_session(conn, :admin_token) do
       token when is_binary(token) ->
         Repo.delete_all(from(s in "admin_sessions", where: s.token_hash == ^hex(hash(token))))
@@ -186,23 +191,22 @@ defmodule HoodrideWeb.AdminAuth do
       _ ->
         :ok
     end
-
-    delete_session(conn, :admin_token)
   end
 
   @doc """
   An admin session already closed (idle, over, not this account's, no
-  longer an admin) let go: as `sign_out/1`, the database refusing only
-  logged — its row can't open again (`status/3` checks it all each time)
-  and the sweep takes it.
+  longer an admin) let go: its row deleted — the database refusing, left:
+  `status/3` checks it all each time (it opens only for its own account,
+  still an admin, within its time) and the sweep takes it. The cookie is left as it is — its token opens nothing: a page
+  that goes to /admin by itself (LiveDashboard's minute check), sent before
+  a new Google confirmation and answered after it, put the old cookie back
+  over the new one (reviews of 2026.12.7; adminsigninrace.mjs).
   """
   def let_go(conn) do
-    sign_out(conn)
+    delete_row(conn)
+    conn
   rescue
-    e ->
-      if Hoodride.Repo.down?(e),
-        do: delete_session(conn, :admin_token),
-        else: reraise(e, __STACKTRACE__)
+    e -> if Hoodride.Repo.down?(e), do: conn, else: reraise(e, __STACKTRACE__)
   end
 
   @doc """
@@ -338,12 +342,20 @@ defmodule HoodrideWeb.AdminAuth do
         # put the old cookie back over the new one: signed out. It gets a
         # plain 401, as Google's IAP answers a script's ask — never a
         # redirect: the browser follows it by itself, to /admin, which
-        # writes the session. Only a page the admin asked for does
-        if Keyword.get(opts, :touch, true),
+        # writes the session. Only a page the admin asked for does: a
+        # script's ask of any page (the search as you type, Show more, a
+        # save in place) gets the 401 too, and admin.js then has the
+        # browser go to the page itself
+        if Keyword.get(opts, :touch, true) and not script_ask?(conn),
           do: conn |> let_go() |> remember_page(opts, now) |> redirect(to: "/admin") |> halt(),
           else: conn |> put_resp_content_type("text/plain") |> send_resp(401, "") |> halt()
     end
   end
+
+  # a script's fetch, never the browser going to a page (W3C Fetch
+  # Metadata: the browser says so itself — `document` for a page, `empty`
+  # for what a script asks). Not said (a browser from before 2023): as a page
+  defp script_ask?(conn), do: get_req_header(conn, "sec-fetch-dest") == ["empty"]
 
   # (round P3 — phx.gen.auth's maybe_store_return_to) a panel page asked
   # for by its address (a GET — never a page's own background asks, which

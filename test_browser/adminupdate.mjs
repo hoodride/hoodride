@@ -58,6 +58,19 @@ await journey("adminupdate: Updates — check, Update (asks only), the steps liv
   check(t.includes("Newest release: 2099.1.0"), "the newest release named", t.slice(0, 400));
   check(await ann.eval(`document.getElementById("update-start").textContent.trim()`) === "Update to 2099.1.0", "Update to 2099.1.0");
 
+  // (owner, 2026-12-29: pressed at 9:05, it still said "Last checked 9:03")
+  step("Check pressed again a minute and a half later: GitHub asked again — this tap's time, and a version released since");
+  await server("update_checked_ago 90 2099.2.0");
+  await ann.goto(`${BASE}/admin/update`);
+  const LAST = `(() => { const t = document.querySelector("#update-checked time"); return { at: Date.parse(t.getAttribute("datetime")), said: t.textContent }; })()`;
+  const before = await ann.eval(LAST);
+  await submitAndWait(ann, `document.getElementById("update-check").click()`, "the page checked again");
+  const after = await ann.eval(LAST);
+  check(after.at - before.at >= 85000 && after.said !== before.said, "'Last checked' moved to this tap", { before, after });
+  check((await text(ann)).includes("Newest release: 2099.2.0"), "the version released since");
+  await server("update_checked_ago 0 2099.1.0");
+  await ann.goto(`${BASE}/admin/update`);
+
   step("Update: it asks the server (the request file) — recorded — and waits for the updater to begin");
   await submitAndWait(ann, `document.getElementById("update-start").click()`, "the started page");
   check((await serverAsk("update_requested")) === "yes", "the request made (the file the updater's path unit watches)");

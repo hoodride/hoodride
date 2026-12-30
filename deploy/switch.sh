@@ -250,7 +250,7 @@ if healthy; then
   if [ "$now" != "$NEW" ] && [ "$now" != "$(readlink -e "$NEW" 2>/dev/null || true)" ]; then
     # (facts — review of 2026.12.6: what the next start runs, never "not
     # live" of a version that may be the one answering)
-    say "the release in place was changed meanwhile: ${now:-none} — not $NEW: that's what the app's next start runs. Nothing switched back; $NEW's database changes were run before it started; the copy from before them: /var/lib/hoodride-copies/$TAG"
+    say "the release in place was changed meanwhile: ${now:-none} — not $NEW: that's what the app's next start runs. Nothing switched back. What was started: $NEW — its database changes, if it has any, were run before it started; the copy from before them: /var/lib/hoodride-copies/$TAG"
     mark result changed_meanwhile
     # (its own code — test-gap review, 2026-12-29: the app runs from $NEW,
     # started and answering; deploy.sh keeps that folder, never removing it
