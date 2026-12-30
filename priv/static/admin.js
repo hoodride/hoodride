@@ -719,7 +719,7 @@ hoodAdmin.part(function () {
   function redraw() {
     return get("/admin/update/card", "text/html")
       .then(function (r) {
-        if (r.redirected) return { out: true };
+        if (r.redirected || r.status === 401) return { out: true };
         var busy = busyFor(r);
         if (busy) return { busy: busy };
         if (r.status === 500) return { error: true };
@@ -753,8 +753,8 @@ hoodAdmin.part(function () {
   function ask() {
     get("/admin/update/status", "application/json")
       .then(function (r) {
-        // (sent to sign in: signed out — round P2)
-        if (r.redirected) return { out: true };
+        // (a 401, or sent to sign in: signed out — round P2)
+        if (r.redirected || r.status === 401) return { out: true };
         // (a "busy": waited out as told — never "No answer — still asking")
         var busy = busyFor(r);
         if (busy) return { busy: busy };

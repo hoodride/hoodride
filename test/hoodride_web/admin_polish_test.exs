@@ -87,18 +87,19 @@ defmodule HoodrideWeb.AdminPolishTest do
     for k <- ~w(accounts drivers_online rides_today rides_week requests_waiting),
         do: assert(is_integer(stats[k]), k)
 
-    # (not an admin: the panel's sign-in, never the numbers)
+    # (not an admin: a 401, never the numbers — nor a redirect a script's
+    # ask would follow: AdminSessionsTest)
     conn = bo |> admin_conn() |> get("/admin/stats")
-    assert redirected_to(conn) == "/admin"
+    assert response(conn, 401) == ""
 
-    # (signed out of the panel: sent to its page — nothing answered)
+    # (signed out of the panel: the same — nothing answered)
     conn =
       build_conn()
       |> init_test_session(Hoodride.TestHelpers.session_for(ann.id))
       |> put_req_header("accept", "application/json")
       |> get("/admin/stats")
 
-    assert redirected_to(conn) == "/admin"
+    assert response(conn, 401) == ""
   end
 
   test "Approvals: Reject (never Turn down); the Activity says Rejected", %{ann: ann, bo: bo} do

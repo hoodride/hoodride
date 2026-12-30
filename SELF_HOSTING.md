@@ -163,7 +163,8 @@ nothing else brings the app back — anything written after it would be lost.
    written after it is lost:
    1. `sudo systemctl stop hoodride` — it prints nothing. Anything it
       prints: stop here (restore refuses while the app runs).
-   2. `cat /opt/hoodride/current/RELEASE` — not FROM: find a folder of
+   2. `cat /opt/hoodride/current/RELEASE` — not FROM: note which folder is
+      in place, `readlink -f /opt/hoodride/current` (NOW), and find one of
       version FROM (PREVIOUS) with `grep . /opt/hoodride/releases/*/RELEASE`,
       then `ln -sfn /opt/hoodride/releases/PREVIOUS /opt/hoodride/current`
       (first, before the copy goes back: the app starts at boot — a
@@ -175,7 +176,9 @@ nothing else brings the app back — anything written after it would be lost.
       free space on the disk of `/var/lib/hoodride` (`df -h
       /var/lib/hoodride`), then this step again. It says the copy is
       settled (the database changed since — the app answered, or started,
-      after it), or there's no finished copy: start the app again (`sudo
+      after it), or there's no finished copy: if you changed it in 2, put
+      the release back first (`ln -sfn NOW /opt/hoodride/current` — the
+      database is still that version's), then start the app again (`sudo
       systemctl start hoodride`) and see why it doesn't answer in
       `journalctl -u hoodride -n 50`
    4. `sudo systemctl start hoodride`, then check it answers (step 2).

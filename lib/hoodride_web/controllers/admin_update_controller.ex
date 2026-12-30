@@ -255,8 +255,10 @@ defmodule HoodrideWeb.AdminUpdateController do
 
         # (the 80-item check, C5) a newer one out than the version tapped
         %{"newer" => "1"} ->
-          case newer(running) do
-            nil ->
+          # (review of 2026.12.6: with an Update to tap, as "Confirmed" —
+          # never beside another admin's run begun meanwhile)
+          case offered? && newer(running) do
+            v when v in [nil, false] ->
               ""
 
             v ->
@@ -268,7 +270,7 @@ defmodule HoodrideWeb.AdminUpdateController do
           end
 
         %{"confirm" => "1"} ->
-          confirm_first(lang)
+          if offered?, do: confirm_first(lang), else: ""
 
         _ ->
           ""

@@ -135,6 +135,12 @@ await journey("adminupdatewait: Updates — busy answers waited out, a stalled a
   await ann.waitFor(`!document.getElementById("update-unreadable").hidden`, "'can't be read' said", 15000);
   await server("admin_signout_all");
   await ann.waitFor(`!document.getElementById("update-signedout").hidden`, "'Signed out' said", 15000);
+  // (review of 2026.12.7 — the first fix undone by the browser itself:
+  // sent to /admin, it went there, and that page put the old cookie back)
+  // each background ask, followed to its end as the browser does: a 401,
+  // no other page asked for
+  const asks = await ann.eval(`(async () => { performance.clearResourceTimings(); const out = []; for (const u of ["/admin/waiting", "/admin/stats", "/admin/update/status", "/admin/update/card"]) { const r = await fetch(u, { credentials: "same-origin" }); out.push([u, r.status, r.redirected, new URL(r.url).pathname]); } return out; })()`);
+  check(asks.every(([u, code, moved, at]) => code === 401 && !moved && at === u), "a background ask, signed out: a 401 — the browser taken nowhere", asks);
   check(await ann.eval(`document.getElementById("update-restarting").hidden`), "not 'No answer — still asking'");
   check(await ann.eval(`document.getElementById("update-unreadable").hidden`), "not 'can't be read — still asking'");
   const asksAfter = await ann.holdRequests(["*/admin/update/status", "*/admin/update/card"]);

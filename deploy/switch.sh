@@ -197,14 +197,20 @@ fi
 # cut off before the switch: the running version (still "current") starts
 # again. Set before the stop: no moment stopped without it (starting a
 # running app does nothing)
-trap '"${SYSTEMCTL[@]}" start hoodride' EXIT
+# (said if it doesn't: review of 2026.12.6 — "the running version starts
+# again" was said before trying, its start refused on a half put-back
+# database)
+start_again() {
+  "${SYSTEMCTL[@]}" start hoodride || say "the app didn't start — see: journalctl -u hoodride -n 50"
+}
+trap start_again EXIT
 # (its copy's name said BEFORE it's made — written down first, as a
 # write-ahead log's: an updater killed in between still knows which it is)
 mark copying "$TAG"
 mark step copy
 "${SYSTEMCTL[@]}" stop hoodride
 if ! "${DBCOPY[@]}" snapshot "$TAG"; then
-  say "couldn't copy the database — nothing switched; the running version starts again"
+  say "couldn't copy the database — nothing switched; starting the app again"
   mark result unchanged
   exit 1
 fi
@@ -242,7 +248,9 @@ if healthy; then
   # the copy kept as the way back
   now="$(current)"
   if [ "$now" != "$NEW" ] && [ "$now" != "$(readlink -e "$NEW" 2>/dev/null || true)" ]; then
-    say "the release in place was changed meanwhile: ${now:-none} — not $NEW. Nothing switched back; the copy kept: /var/lib/hoodride-copies/$TAG"
+    # (facts — review of 2026.12.6: what the next start runs, never "not
+    # live" of a version that may be the one answering)
+    say "the release in place was changed meanwhile: ${now:-none} — not $NEW: that's what the app's next start runs. Nothing switched back; $NEW's database changes were run before it started; the copy from before them: /var/lib/hoodride-copies/$TAG"
     mark result changed_meanwhile
     # (its own code — test-gap review, 2026-12-29: the app runs from $NEW,
     # started and answering; deploy.sh keeps that folder, never removing it

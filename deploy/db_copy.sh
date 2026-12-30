@@ -229,6 +229,10 @@ restore() {
   # disk, a missing file — leaves the live database exactly as it was
   # (a global, not local: the cleanup can run after this function is gone)
   STAGED=()
+  # (facts — review of 2026.12.6: a put-back cut off before this one left a
+  # mix there, never "untouched")
+  local asis="the database untouched"
+  if as_app test -f "$MARK"; then asis="the database still half put back from before: do this again"; fi
   # (round P8: as the app's user too — its folder)
   trap 'as_app rm -f -- "${STAGED[@]/#/$DIR/.restoring-}"' EXIT
   while IFS= read -r f; do
@@ -237,13 +241,13 @@ restore() {
     # written by the app's user, as a new file (anything at that name —
     # a link planted there — removed first, never written through)
     as_app rm -rf -- "$DIR/.restoring-$f"
-    write_app "$DIR/.restoring-$f" < "$from/$f" || fail "couldn't copy $f back — the database untouched"
-    read_app "$DIR/.restoring-$f" | cmp -s "$from/$f" - || fail "$f copied back differs — the database untouched"
+    write_app "$DIR/.restoring-$f" < "$from/$f" || fail "couldn't copy $f back — $asis"
+    read_app "$DIR/.restoring-$f" | cmp -s "$from/$f" - || fail "$f copied back differs — $asis"
     as_app chmod "$(perms "$from/$f")" "$DIR/.restoring-$f"
   done < "$from/complete"
   # (round P29) the staged files on disk before they're renamed over the
   # live ones (else a power cut can leave a live name holding no data)
-  as_app sync -f -- "$DIR" || fail "couldn't flush the copy to disk — the database untouched"
+  as_app sync -f -- "$DIR" || fail "couldn't flush the copy to disk — $asis"
   # then: the scratch index and any live file the copy doesn't have (its
   # -wal) go; each copy is RENAMED over its live file — never deleted
   # first: no moment without a database (a crash then, and the next start
@@ -251,9 +255,24 @@ restore() {
   # (not to be cut off between the renames: a Ctrl-C now waits)
   trap '' INT TERM HUP
   # (B1) marked first, on disk before any live file is touched
-  as_app rm -rf -- "$MARK"
-  { printf '%s\n' "$1" | write_app "$MARK" && as_app sync -f -- "$DIR"; } ||
-    { as_app rm -f -- "$MARK"; fail "couldn't mark the put-back on disk — the database untouched"; }
+  # (review of 2026.12.6 — reproduced: removed, then written again; that
+  # failing, or killed in between, a half put-back database had no mark) one
+  # already there stays: naming this copy, as it is (flushed above); naming
+  # another, replaced the standard way — written beside, flushed, renamed
+  # over it, flushed — never a moment without one
+  if [ "$(marked)" != "$1" ]; then
+    as_app rm -rf -- "$MARK.new"
+    # (review of 2026.12.7 — reproduced: a folder there, a mistake by hand,
+    # and no put-back could finish — `mv` never replaces one) it names no
+    # copy: cleared
+    if as_app test -d "$MARK" && ! as_app test -L "$MARK"; then as_app rm -rf -- "$MARK"; fi
+    { printf '%s\n' "$1" | write_app "$MARK.new" && as_app sync -f -- "$DIR" &&
+      as_app mv -fT -- "$MARK.new" "$MARK" && as_app sync -f -- "$DIR"; } || {
+      as_app rm -f -- "$MARK.new"
+      [ "$asis" != "the database untouched" ] || as_app rm -f -- "$MARK"
+      fail "couldn't mark the put-back on disk — $asis"
+    }
+  fi
   as_app rm -f -- "$DIR/$DB-shm"
   for f in "${FILES[@]}"; do
     [[ " ${STAGED[*]+"${STAGED[*]}"} " == *" $f "* ]] || as_app rm -f -- "$DIR/$f"

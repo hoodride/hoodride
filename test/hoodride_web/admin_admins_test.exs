@@ -374,6 +374,25 @@ defmodule HoodrideWeb.AdminAdminsTest do
 
     # (test-gap review) an admin whose account is gone: named so on the
     # confirm button — never an empty one
+    # (review of 2026.12.6 — the Updates page's, found here too: the other
+    # admin removed while this one was at Google) "tap Remove again" only
+    # with a Remove to tap
+    test "'tap Remove again' only with someone to remove" do
+      ann = google_user("g-ann", "Ann")
+      _ = google_user("g-bo", "Bo")
+      make_admin("google:g-ann")
+      make_admin("google:g-bo")
+
+      says = fn query ->
+        html = ann |> conn_for(60) |> get("/admin/admins?" <> query) |> html_response(200)
+        {html =~ "tap Remove again", html =~ ~s(action="/admin/admins/remove")}
+      end
+
+      for q <- ["confirmed=1", "confirm=1"], do: assert(says.(q) == {true, true}, q)
+      assert Admin.remove_admin("google:g-bo", "google:g-ann") == :ok
+      for q <- ["confirmed=1", "confirm=1"], do: assert(says.(q) == {false, false}, q)
+    end
+
     test "an admin with no account: the confirm button says so" do
       ann = google_user("g-ann", "Ann")
       make_admin("google:g-ann", 500)

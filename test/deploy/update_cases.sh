@@ -811,6 +811,17 @@ until [ -e "$R/locked" ]; do sleep 0.1; done
 CASE_SECS=30 RUNPATH="$R/deploysleep:$PATH" HOODRIDE_HEALTH="$R/bin/health200" run started_stopped_in_deploy --started
 : > "${R:?}/unlock"; wait "$holder" 2>/dev/null; rm -f "${R:?}/unlock" "${R:?}/locked"
 echo "case started_stopped_in_deploy_mark: $([ -e "$R/copies/20261225-000001/unsettled" ] && echo kept || echo gone)"
+# (review of 2026.12.6 — reproduced: the switch killed once the new version
+# was put in place, no result said: "nothing switched, FROM still in place")
+# from the start's step on, the new one may be: said as cut off, with how to
+# see which — the app asked, never supposed
+for step in start health; do
+  fresh 2026.12.0; latest v2026.12.1
+  DEPLOY_SAYS="::copying 20261225-000004|::step copy|::step changes|::step start$([ "$step" = start ] || echo '|::step health')" run "switch_killed_at_$step" --run
+done
+# …the app answering, nothing switched: said as that
+fresh 2026.12.0; latest v2026.12.1
+HOODRIDE_HEALTH="$R/bin/health200" DEPLOY_SAYS="::copying 20261224-000001|::step copy|couldn't copy the database|::result unchanged" run unchanged_answers --run
 # (the 80-item check, A12) …a stop on the second ask never comes: the one
 # 200, after both copies were made, settled both at once (before: the first
 # settled, the second asked about again and said kept when stopped)

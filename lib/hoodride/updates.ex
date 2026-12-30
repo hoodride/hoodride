@@ -162,9 +162,18 @@ defmodule Hoodride.Updates do
 
     now = System.os_time(:second)
 
+    # (review of 2026.12.6 — GitHub's best practices: wait when it refuses,
+    # 403 or 429; any other failure — a dropped line, its own error — is no
+    # reason to: asked again, never "couldn't get" said for an ask not made)
     case last_check() do
-      {result, at} when at <= now and now - at < reuse -> result
-      _ -> ask_github()
+      {{:ok, _} = result, at} when at <= now and now - at < reuse ->
+        result
+
+      _ ->
+        case :ets.lookup(@checked, :refused) do
+          [{:refused, at}] when at <= now and now - at < reuse -> :error
+          _ -> ask_github()
+        end
     end
   end
 
@@ -194,16 +203,26 @@ defmodule Hoodride.Updates do
         max_redirects: 5
       ] ++ Application.get_env(:hoodride, :update_req, [])
 
+    now = System.os_time(:second)
+
     result =
       case Req.get(url, opts) do
         {:ok, %{status: 200, body: %{"tag_name" => "v" <> version}}} ->
           if version =~ @version, do: {:ok, version}, else: :error
 
+        {:ok, %{status: status}} when status in [403, 429] ->
+          :ets.insert(@checked, {:refused, now})
+          :error
+
         _ ->
           :error
       end
 
-    :ets.insert(@checked, {:last, result, System.os_time(:second)})
+    # (a failure never takes a good answer's place: it's still the newest as
+    # of its own time, which the page says)
+    if result != :error or not match?({{:ok, _}, _}, last_check()),
+      do: :ets.insert(@checked, {:last, result, now})
+
     result
   rescue
     _ -> :error
@@ -218,7 +237,10 @@ defmodule Hoodride.Updates do
   end
 
   @doc false
-  def forget_check, do: :ets.delete(@checked, :last)
+  def forget_check do
+    :ets.delete(@checked, :refused)
+    :ets.delete(@checked, :last)
+  end
 
   @doc """
   (round P6 — an idempotent claim: one atomic add-if-absent, before any side

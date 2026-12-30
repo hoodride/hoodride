@@ -339,11 +339,6 @@ defmodule HoodrideWeb.AdminUpdateTest do
       refute_received :asked
       assert {{:ok, "2099.1.0"}, ^at} = Updates.last_check()
 
-      # a failed answer is reused the same way (GitHub refusing is the case)
-      :ets.insert(:hoodride_update_check, {:last, :error, System.os_time(:second)})
-      assert Updates.check() == :error
-      refute_received :asked
-
       # older than the reuse time: asked
       old = System.os_time(:second) - Hoodride.Limits.admin_update_check_reuse_s()
       :ets.insert(:hoodride_update_check, {:last, {:ok, "2099.1.0"}, old})
@@ -390,9 +385,10 @@ defmodule HoodrideWeb.AdminUpdateTest do
         )
 
       assert redirected_to(get(plain, "/admin/update")) =~ "/admin"
-      assert redirected_to(get(plain, "/admin/update/status")) =~ "/admin"
+      # (the page's own asks: a 401, never a redirect — AdminSessionsTest)
+      assert get(plain, "/admin/update/status").status == 401
       # (round P3) the card, and Check for updates — GitHub never asked
-      assert redirected_to(get(plain, "/admin/update/card")) =~ "/admin"
+      assert get(plain, "/admin/update/card").status == 401
       me = self()
 
       github(fn conn ->
@@ -557,6 +553,54 @@ defmodule HoodrideWeb.AdminUpdateTest do
 
       assert redirected_to(conn) == "/admin/update?newer=1"
       refute File.exists?(paths.request)
+    end
+
+    # (review of 2026.12.6 — reproduced: another admin's update begun while
+    # this tap's GitHub answer was on its way) neither "tap Update again" nor
+    # "confirm, then tap Update again" without an Update to tap
+    test "a run going, asked for, or unreadable: never told to tap Update again", %{paths: paths} do
+      released(paths)
+      github("v2099.2.0")
+      Updates.check()
+
+      for query <- ["newer=1", "confirm=1", "confirmed=1"] do
+        html = admin_conn() |> get("/admin/update?" <> query) |> html_response(200)
+        assert html =~ "tap Update again", query
+        assert html =~ ~s(id="update-start"), query
+      end
+
+      for state <- ["running", "strangestate"],
+          query <- ["newer=1", "confirm=1", "confirmed=1"] do
+        status(paths, run(state, "download"))
+        html = admin_conn() |> get("/admin/update?" <> query) |> html_response(200)
+        refute html =~ "tap Update again", "#{state} #{query}"
+      end
+    end
+
+    # (review of 2026.12.6 — GitHub: wait only when it says so, 403 or 429;
+    # facts: "couldn't get" said for an ask never made) any other failure is
+    # asked again at once; and a tap's failure never replaces a good answer
+    test "GitHub failing once: asked again; refusing (403, 429): waited for" do
+      Application.put_env(:hoodride, :update_check_reuse_s, 120)
+      on_exit(fn -> Application.put_env(:hoodride, :update_check_reuse_s, 0) end)
+      fails = fn code -> github(fn conn -> Plug.Conn.send_resp(conn, code, "") end) end
+
+      fails.(500)
+      assert Updates.check() == :error
+      github("v2099.1.0")
+      assert Updates.check() == {:ok, "2099.1.0"}
+
+      fails.(502)
+      assert Updates.check_now() == :error
+      assert {{:ok, "2099.1.0"}, _} = Updates.last_check()
+
+      for code <- [403, 429] do
+        Updates.forget_check()
+        fails.(code)
+        assert Updates.check() == :error
+        github("v2099.1.0")
+        assert Updates.check() == :error, "#{code}: asked again at once"
+      end
     end
 
     # (test-gap review) "?newer=1" with none newer known (a restart since):
@@ -1143,7 +1187,7 @@ defmodule HoodrideWeb.AdminUpdateTest do
 
       for path <- ["/admin/update/status", "/admin/update/card"] do
         polled = get(conn, path)
-        assert redirected_to(polled) == "/admin"
+        assert polled.status == 401, path
         assert get_session(polled, :admin_return) == nil, path
       end
     end

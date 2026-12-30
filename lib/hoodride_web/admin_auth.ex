@@ -332,11 +332,16 @@ defmodule HoodrideWeb.AdminAuth do
         busy(conn)
 
       :closed ->
-        conn
-        |> let_go()
-        |> remember_page(opts, now)
-        |> redirect(to: "/admin")
-        |> halt()
+        # (reviews of 2026.12.6/7 — GitLab #607459: a request that only
+        # reads never sends the session's cookie) a page's own background
+        # ask, sent before a new Google confirmation and answered after it,
+        # put the old cookie back over the new one: signed out. It gets a
+        # plain 401, as Google's IAP answers a script's ask — never a
+        # redirect: the browser follows it by itself, to /admin, which
+        # writes the session. Only a page the admin asked for does
+        if Keyword.get(opts, :touch, true),
+          do: conn |> let_go() |> remember_page(opts, now) |> redirect(to: "/admin") |> halt(),
+          else: conn |> put_resp_content_type("text/plain") |> send_resp(401, "") |> halt()
     end
   end
 

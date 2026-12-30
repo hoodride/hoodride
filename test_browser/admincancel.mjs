@@ -65,6 +65,30 @@ await journey("admincancel: a confirm fold's Cancel — on rows loaded later, wi
   check(!(await ann.eval(`${FOLD}.open`)), "the opener shuts it");
   await blocked.stop();
 
+  step("a row's name never squeezed by its open confirm, at any width (People's and Approvals' rows too)");
+  await ann.goto(`${BASE}/admin/approvals`);
+  const squeezed = await ann.eval(`(() => {
+    const ul = document.querySelector("ul.admin-people"), li = ${row("BT-Ca002")};
+    const strong = li.querySelector(".admin-person-text strong"), was = strong.textContent;
+    li.querySelector("details.admin-confirm").open = true;
+    const bad = [];
+    for (const name of ["Maria", "Maria Lopez", "김민서"]) {
+      strong.textContent = name;
+      for (const b of li.querySelectorAll("details bdi")) b.textContent = name;
+      for (let w = 300; w <= 760; w += 5) {
+        ul.style.width = w + "px";
+        const line = parseFloat(getComputedStyle(strong).lineHeight) || parseFloat(getComputedStyle(strong).fontSize) * 1.5;
+        const r = strong.getBoundingClientRect();
+        if (r.height > line * 1.6) bad.push(name + " at " + w + " px: " + Math.round(r.width) + " wide, " + Math.round(r.height) + " tall");
+      }
+    }
+    ul.style.width = ""; strong.textContent = was;
+    for (const b of li.querySelectorAll("details bdi")) b.textContent = was;
+    li.querySelector("details.admin-confirm").open = false;
+    return bad;
+  })()`);
+  check(squeezed.length === 0, "a short name on one line at every width, Reject open", squeezed.slice(0, 6));
+
   step("a double tap on Cancel: the rows come up, the second tap on another row's Approve — nothing sent; once settled, sent");
   await ann.goto(`${BASE}/admin/approvals`);
   await settle(ann, 3000);

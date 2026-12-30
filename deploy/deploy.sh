@@ -229,12 +229,23 @@ switched=0
 # (Capistrano #1922 — never the release in use: test-gap review,
 # 2026-12-29) does the running app come from FOLDER? Its command line says
 # (Elixir's release scripts start the VM with -root FOLDER, resolved — any
-# account may read it in /proc). None running: no. Unreadable: yes — a
-# folder kept costs space, one removed under the app breaks it
+# account may read it in /proc). None running: no. Unreadable, or systemctl
+# not answering: yes — a folder kept costs space, one removed under the app
+# breaks it. Nor while database changes run, or can't be told stopped: they
+# run from it too (review of 2026.12.6 — reproduced: "couldn't stop the
+# database changes", then their folder removed); stopped only as migrate.sh
+# --stop judges it: "inactive" or "failed"
 in_use() {
-  local pid args
+  local pid args u
+  for u in hoodride-migrate hoodride-migrate-check; do
+    case "$(systemctl show -p ActiveState --value "$u" 2>/dev/null || true)" in
+      inactive | failed) ;;
+      *) return 0 ;;
+    esac
+  done
   pid="$(systemctl show -p MainPID --value hoodride 2>/dev/null || true)"
-  [ -n "$pid" ] && [ "$pid" != 0 ] || return 1
+  [ -n "$pid" ] || return 0
+  [ "$pid" != 0 ] || return 1
   args="$(tr '\0' '\n' < "/proc/$pid/cmdline" 2>/dev/null)" || return 0
   # (a here-string, no pipe: under pipefail, grep -q leaving early fails
   # the writer — "not in use" on a match)

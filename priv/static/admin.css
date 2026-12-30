@@ -100,7 +100,10 @@ a { color: var(--link); }
 .admin-people { list-style: none; margin: 0; padding: 0; }
 .admin-person { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
 .admin-person:last-child { border-bottom: 0; }
-.admin-person-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+/* (review of 2026.12.6 — CSS Flexbox 9.3: a line breaks by each item's
+   flex-basis) 10em counted for the name, not 0: what doesn't fit beside it
+   goes to its own line — never the name squeezed to a letter a line */
+.admin-person-text { flex: 1 1 10em; min-width: 0; display: flex; flex-direction: column; }
 .admin-person-text strong { overflow-wrap: break-word; overflow-wrap: anywhere; }
 .admin-person-text span { color: var(--muted); font-size: 14px; }
 /* (the Banned pill: its own width, not stretched across the column) */

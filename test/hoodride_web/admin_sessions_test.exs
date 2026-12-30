@@ -227,6 +227,35 @@ defmodule HoodrideWeb.AdminSessionsTest do
     assert row(token).seen_at == now - 100
   end
 
+  # (review of 2026.12.6 — GitLab #607459: a request that only reads never
+  # sends the session's cookie) a page's background ask, sent with the cookie
+  # from before a new Google confirmation, answered after it: its Set-Cookie
+  # put the old session back — signed out of the panel and the app
+  test "a background ask, its admin session over: sent to sign in, the cookie never written", %{
+    ann: ann
+  } do
+    now = System.os_time(:second)
+    token = AdminAuth.new_session("google:g-ann", now, now)
+    page = ann |> conn_for(token) |> get("/admin/people")
+    assert html_response(page, 200)
+    Repo.delete_all("admin_sessions")
+
+    for path <- ["/admin/waiting", "/admin/stats", "/admin/update/status", "/admin/update/card"] do
+      asked = page |> recycle() |> get(path)
+      # (a 401, as Google's IAP answers a script's ask — never a redirect:
+      # the browser follows it by itself, and /admin's own page wrote the
+      # cookie: the first fix, undone there)
+      assert asked.status == 401, path
+      assert get_resp_header(asked, "location") == [], path
+      assert get_resp_header(asked, "set-cookie") == [], path
+    end
+
+    # (a page the admin asks for: the dead token let go, as before)
+    asked = page |> recycle() |> get("/admin/people")
+    assert redirected_to(asked) == "/admin"
+    refute get_session(asked, :admin_token)
+  end
+
   # (test-gap review) the table as built: its key the hash (no row id —
   # read by its key alone), nothing left empty
   test "the table: keyed by the hash, WITHOUT ROWID, nothing empty" do

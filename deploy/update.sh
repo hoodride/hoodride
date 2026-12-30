@@ -541,9 +541,11 @@ run() {
     # perhaps stopped by it — what's known, and where to look)
     # (the 80-item check, A27) "current" pointed elsewhere by hand while
     # the new version started: not live — said so, its copy kept carried
+    # (review of 2026.12.6 — facts: the version answering may be S_TO, so
+    # never "isn't live", nor the panel's "Not updated": cut off part way)
     changed_meanwhile)
-      finish failed
-      echo "update: the release in place was changed meanwhile — $S_TO isn't live; the database copy kept"
+      finish interrupted
+      echo "update: the release in place was changed meanwhile (above) — nothing switched back. Which one the app's next start runs: readlink -f /opt/hoodride/current"
       exit 1 ;;
     changes_running)
       finish failed
@@ -552,8 +554,18 @@ run() {
     *)
       # (the copy never made: its name, written before it, taken back)
       [ -n "$S_COPY" ] && [ -z "$(copy_made "copy=$S_COPY")" ] && S_COPY=""
-      finish failed
-      echo "update: nothing switched — $S_FROM still runs"
+      # (review of 2026.12.6 — reproduced: "still runs" said of an app that
+      # was down) asked, then said
+      local runs="the app answers"
+      app_answers || runs="the app doesn't answer (SELF_HOSTING.md: If an update was stopped part way)"
+      # (the switch killed, no result said: from its start on, the new
+      # version may be the one in place — cut off part way, the panel's
+      # word too, never "Not updated")
+      case "$S_STEP" in start | health) finish interrupted ;; *) finish failed ;; esac
+      case "$S_STEP" in
+        start | health) echo "update: the switch to $S_TO was cut off — $runs. Which version is in place: readlink -f /opt/hoodride/current" ;;
+        *) echo "update: nothing switched, $S_FROM still in place — $runs" ;;
+      esac
       # (round P4) stopped by one of deploy.sh's own checks (above): the
       # same next step as a settings step that failed
       [ "$S_STEP" != install ] || echo "update: $by_hand"

@@ -198,10 +198,10 @@ switch_block="$(sed -n '/^switched=0$/,/^fi$/p' "$R/deploy.sh.copy")"
 rm -rf "$A"; mkdir -p "$A/releases/20261201-000001" "$A/releases/20261202-000001" "$R/sw"
 ln -s "$A/releases/20261201-000001" "$A/current"
 printf '#!/bin/bash\necho "switched back"; exit 1\n' > "$R/sw/switch.sh"; chmod +x "$R/sw/switch.sh"
-said="$(set -euo pipefail; APP="$A"; HERE="$R/sw"; NEW="$A/releases/20261202-000001"; eval "$switch_block"; echo "went on" 2>&1)"; code=$?
+said="$(set -euo pipefail; APP="$A"; HERE="$R/sw"; systemctl() { case "$*" in *migrate*) echo inactive ;; *) echo 0 ;; esac; }; NEW="$A/releases/20261202-000001"; eval "$switch_block"; echo "went on" 2>&1)"; code=$?
 echo "case switch_failed: exit $code | $(ls "$A/releases" | tr '\n' ' ')| $(printf '%s' "$said" | tr '\n' '|')"
 printf '#!/bin/bash\nln -sfn "$1" "%s/current"; echo "couldn'"'"'t stop the app"; exit 1\n' "$A" > "$R/sw/switch.sh"
-said="$(set -euo pipefail; APP="$A"; HERE="$R/sw"; NEW="$A/releases/20261202-000002"; mkdir -p "$NEW"; eval "$switch_block"; echo "went on" 2>&1)"; code=$?
+said="$(set -euo pipefail; APP="$A"; HERE="$R/sw"; systemctl() { case "$*" in *migrate*) echo inactive ;; *) echo 0 ;; esac; }; NEW="$A/releases/20261202-000002"; mkdir -p "$NEW"; eval "$switch_block"; echo "went on" 2>&1)"; code=$?
 echo "case switch_failed_in_place: exit $code | $(ls "$A/releases" | tr '\n' ' ')| $(printf '%s' "$said" | tr '\n' '|')"
 # (test-gap review, 2026-12-29 — reproduced: switch.sh's "changed
 # meanwhile" — NEW started and answers, "current" relinked elsewhere by
@@ -209,14 +209,14 @@ echo "case switch_failed_in_place: exit $code | $(ls "$A/releases" | tr '\n' ' '
 rm -rf "$A"; mkdir -p "$A/releases/20261201-000001" "$A/releases/20261202-000003"
 ln -s "$A/releases/20261202-000003" "$A/current"
 printf '#!/bin/bash\nln -sfn "%s/releases/20261201-000001" "%s/current"; echo "changed meanwhile"; exit 4\n' "$A" "$A" > "$R/sw/switch.sh"
-said="$(set -euo pipefail; APP="$A"; HERE="$R/sw"; NEW="$A/releases/20261202-000003"; eval "$switch_block"; echo "went on" 2>&1)"; code=$?
+said="$(set -euo pipefail; APP="$A"; HERE="$R/sw"; systemctl() { case "$*" in *migrate*) echo inactive ;; *) echo 0 ;; esac; }; NEW="$A/releases/20261202-000003"; eval "$switch_block"; echo "went on" 2>&1)"; code=$?
 echo "case switch_changed_meanwhile: exit $code | $(ls "$A/releases" | tr '\n' ' ')| $(printf '%s' "$said" | tr '\n' '|')"
 # (the same review) a release that never went live and can't be removed:
 # said, with how — the deploy still stopped
 rm -rf "$A"; mkdir -p "$A/releases/20261201-000001" "$A/releases/20261202-000004"
 ln -s "$A/releases/20261201-000001" "$A/current"
 printf '#!/bin/bash\necho "switched back"; exit 1\n' > "$R/sw/switch.sh"
-said="$(set -euo pipefail; rm() { return 1; }; APP="$A"; HERE="$R/sw"; NEW="$A/releases/20261202-000004"; eval "$switch_block"; echo "went on" 2>&1)"; code=$?
+said="$(set -euo pipefail; rm() { return 1; }; systemctl() { case "$*" in *migrate*) echo inactive ;; *) echo 0 ;; esac; }; APP="$A"; HERE="$R/sw"; NEW="$A/releases/20261202-000004"; eval "$switch_block"; echo "went on" 2>&1)"; code=$?
 echo "case switch_failed_unremovable: exit $code | $(ls "$A/releases" | tr '\n' ' ')| $(printf '%s' "$said" | sed "s|$A|A|g" | tr '\n' '|')"
 # (test-gap review, 2026-12-29 — Capistrano #1922: never the release in
 # use) a plain failure, but the app runs from NEW — as its command line
@@ -225,14 +225,23 @@ rm -rf "$A"; mkdir -p "$A/releases/20261201-000001" "$A/releases/20261202-000005
 ln -s "$A/releases/20261201-000001" "$A/current"
 printf '#!/bin/bash\necho "switched back"; exit 1\n' > "$R/sw/switch.sh"
 bash -c 'sleep 60; :' fakebeam -root "$A/releases/20261202-000005" & fake=$!
-said="$(set -euo pipefail; systemctl() { echo "$fake"; }; APP="$A"; HERE="$R/sw"; NEW="$A/releases/20261202-000005"; eval "$switch_block"; echo "went on" 2>&1)"; code=$?
+said="$(set -euo pipefail; systemctl() { case "$*" in *migrate*) echo inactive ;; *) echo "$fake" ;; esac; }; APP="$A"; HERE="$R/sw"; NEW="$A/releases/20261202-000005"; eval "$switch_block"; echo "went on" 2>&1)"; code=$?
 kill "$fake" 2>/dev/null; wait "$fake" 2>/dev/null
 echo "case switch_failed_in_use: exit $code | $(ls "$A/releases" | tr '\n' ' ')| $(printf '%s' "$said" | tr '\n' '|')"
 # (the same) no app running: removed, as before
 rm -rf "$A"; mkdir -p "$A/releases/20261201-000001" "$A/releases/20261202-000006"
 ln -s "$A/releases/20261201-000001" "$A/current"
-said="$(set -euo pipefail; systemctl() { echo 0; }; APP="$A"; HERE="$R/sw"; NEW="$A/releases/20261202-000006"; eval "$switch_block"; echo "went on" 2>&1)"; code=$?
+said="$(set -euo pipefail; systemctl() { case "$*" in *migrate*) echo inactive ;; *) echo 0 ;; esac; }; APP="$A"; HERE="$R/sw"; NEW="$A/releases/20261202-000006"; eval "$switch_block"; echo "went on" 2>&1)"; code=$?
 echo "case switch_failed_none_running: exit $code | $(ls "$A/releases" | tr '\n' ' ')| $(printf '%s' "$said" | tr '\n' '|')"
+# (review of 2026.12.6 — reproduced: the database changes that couldn't be
+# stopped still ran from the folder removed) kept: while they run, while
+# they stop, or systemctl not answering at all
+for how in active deactivating silent; do
+  rm -rf "$A"; mkdir -p "$A/releases/20261201-000001" "$A/releases/20261202-000007"
+  ln -s "$A/releases/20261201-000001" "$A/current"
+  said="$(set -euo pipefail; systemctl() { [ "$how" != silent ] || return 1; case "$*" in *hoodride-migrate) echo "$how" ;; *migrate-check) echo inactive ;; *) echo 0 ;; esac; }; APP="$A"; HERE="$R/sw"; NEW="$A/releases/20261202-000007"; eval "$switch_block"; echo "went on" 2>&1)"; code=$?
+  echo "case switch_failed_changes_$how: exit $code | $(ls "$A/releases" | tr '\n' ' ')"
+done
 
 # (round E12) no release folder at all: pruning does nothing, and fails nothing
 rm -rf "$A"; mkdir -p "$A/releases"

@@ -63,6 +63,11 @@ defmodule HoodrideWeb.AdminInplaceTest do
   end
 
   test "what didn't happen: marked as the last action's result, on every page", %{adm: adm} do
+    # (someone to remove: "tap Remove again" only then)
+    Hoodride.Repo.insert_all("admins", [
+      %{identity: "google:ip-other", inserted_at: System.os_time(:second)}
+    ])
+
     for {path, text} <- [
           {"/admin?error=failed", "Couldn't save right now — try again in a moment."},
           {"/admin?error=currency", "Not a currency code — pick one from the list."},

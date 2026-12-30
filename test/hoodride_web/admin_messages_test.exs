@@ -90,16 +90,18 @@ defmodule HoodrideWeb.AdminMessagesTest do
     {"/admin/admins", "confirmed=1", :ok, "Confirmed — tap Remove again."},
     {"/admin/admins", "error=last", :warn, "The last admin can&#39;t be removed."},
     # Updates (wizard part 2 — round P3). "Confirmed — tap Update again."
-    # is said only beside an Update to tap (the 80-item check, C4): checked
-    # there, with one offered — AdminUpdateTest
-    {"/admin/update", "confirm=1", :warn,
-     "Confirm it&#39;s you with Google, then tap Update again."},
+    # and "Confirm…, then tap Update again." are said only beside an Update
+    # to tap (the 80-item check, C4): checked there, with one offered —
+    # AdminUpdateTest
     {"/admin/update", "error=check", :warn,
      "Couldn&#39;t get the newest version from GitHub — try again later."},
     {"/admin/update", "error=request", :warn, "Couldn&#39;t start the update — try again."}
   ]
 
   test "after each action: its message, in its note — never without it", %{ann: ann} do
+    # (someone to remove: "tap Remove again" only then)
+    Repo.insert_all("admins", [%{identity: "google:g-bo", inserted_at: System.os_time(:second)}])
+
     for {path, query, kind, text} <- @messages do
       assert page(ann, path <> "?" <> query) =~ note(kind, text), "#{path}?#{query}"
       refute page(ann, path) =~ note(kind, text), "#{path} (nothing done)"

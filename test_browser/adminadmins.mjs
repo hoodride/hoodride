@@ -107,6 +107,30 @@ await journey("adminadmins: the page menu (bar / rail); the Admins page — remo
   check(list.every((x) => x.date !== x.iso && /\d{4}/.test(x.date)), "the date written out by the browser (Intl), not 2026-12-11", list);
   // (owner, 2026-12-29) never on your own row — another admin removes you
   check((await ann.eval(`document.querySelectorAll(".admin-person")[0].querySelectorAll("summary, form").length`)) === 0, "Ann's own row: no Remove");
+  // (review of 2026.12.6 — reproduced: at some widths the open confirm just
+  // fitted beside the photo, the name squeezed to a letter a line) short
+  // names whole on one line at every width, the confirm open
+  const squeezed = await ann.eval(`(() => {
+    const ul = document.querySelector("ul.admin-people"), li = document.querySelectorAll(".admin-person")[1];
+    const strong = li.querySelector(".admin-person-text strong"), was = strong.textContent;
+    li.querySelector("details.admin-confirm").open = true;
+    const bad = [];
+    for (const name of ["Maria", "Maria Lopez", "김민서"]) {
+      strong.textContent = name;
+      for (const b of li.querySelectorAll("details bdi")) b.textContent = name;
+      for (let w = 300; w <= 760; w += 5) {
+        ul.style.width = w + "px";
+        const line = parseFloat(getComputedStyle(strong).lineHeight) || parseFloat(getComputedStyle(strong).fontSize) * 1.5;
+        const r = strong.getBoundingClientRect();
+        if (r.height > line * 1.6) bad.push(name + " at " + w + " px: " + Math.round(r.width) + " wide, " + Math.round(r.height) + " tall");
+      }
+    }
+    ul.style.width = ""; strong.textContent = was;
+    for (const b of li.querySelectorAll("details bdi")) b.textContent = was;
+    li.querySelector("details.admin-confirm").open = false;
+    return bad;
+  })()`);
+  check(squeezed.length === 0, "a short name on one line at every width, Remove open", squeezed.slice(0, 6));
   // two steps: the first only opens the second
   await ann.eval(`(document.querySelectorAll(".admin-person")[1].querySelector("summary").click(), true)`);
   check((await ann.eval(`document.querySelectorAll(".admin-person").length`)) === 2, "the first tap removes nothing");

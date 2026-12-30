@@ -789,17 +789,21 @@ defmodule HoodrideWeb.AdminController do
   # The Admins page: each admin (photo, name, since when) with Remove — two
   # steps (Remove, then "Remove as admin" — no script needed: <details>)
   defp admins_page(lang, params, me) do
+    admins = Admin.admins()
+    # (review of 2026.12.6) "tap Remove again" only with a Remove to tap
+    others? = Enum.any?(admins, &(&1.identity != me))
+
     note =
       case params do
         %{"removed" => "1"} -> ok(I18n.t(lang, "Removed."))
         %{"error" => "last"} -> failed(I18n.t(lang, "The last admin can't be removed."))
-        %{"confirmed" => "1"} -> ok(I18n.t(lang, "Confirmed — tap Remove again."))
-        %{"confirm" => "1"} -> confirm_first(lang)
+        %{"confirmed" => "1"} when others? -> ok(I18n.t(lang, "Confirmed — tap Remove again."))
+        %{"confirm" => "1"} when others? -> confirm_first(lang)
         _ -> ""
       end
 
     rows =
-      for a <- Admin.admins() do
+      for a <- admins do
         name = a.name || I18n.t(lang, "No account")
 
         # (owner, 2026-12-29) never on your own row — another admin removes

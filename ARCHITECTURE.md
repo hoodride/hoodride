@@ -2991,7 +2991,11 @@ standard (the owner's rule: no wheels reinvented):
   the admins signed in), read there on every request as phx.gen.auth
   reads its tokens — no copy in memory (test-gap review: a cache let a
   sign-out racing another request come undone); when last used written at
-  each admin page (never a page's own background asks); a new one written
+  each admin page (never a page's own background asks, which never write
+  the session's cookie either — GitLab #607459: one answered after a new
+  Google confirmation put the old cookie back; its session over, a plain
+  401 as Google's IAP answers scripts, never a redirect: the browser
+  follows it to /admin, which writes the cookie); a new one written
   BEFORE the old is ended (busy: the old kept); ended ones deleted at
   sign-in and daily (TokenPrune) — so "Sign out of admin"
   ends it (the database refusing: busy, try again) and a copy of the
@@ -5094,7 +5098,8 @@ here say the rest.
   its copy kept — its own exit code, 4: deploy.sh removes a release that
   never went live, but never one in use (Capistrano #1922): not
   `current`'s, not after a 4, nor the one the running app was started from,
-  as its command line says), as the A/B standard
+  as its command line says, nor while database changes run — or can't be
+  told stopped: they run from it too), as the A/B standard
   has it — the app can already change the live database itself); every run
   that ends with one kept says it last ("update: if the app doesn't answer, the database from
   before: copy …"), on `sudo hoodride-update`'s screen too. A shutdown
@@ -5119,7 +5124,9 @@ here say the rest.
   admin's update begun during the GitHub check — none asked on top). The
   tap itself asks GitHub anew, never a check's reused answer
   (`Updates.check_now/0`): a newer version just out is shown, not
-  installed unsaid. The
+  installed unsaid. A failed ask is asked again at the next tap; only a
+  refusal (403, 429) is waited out, and neither takes a good answer's
+  place. The
   Activity entry first ("Update asked for" — a fact when written), and
   "Update couldn't be started" after it if the
   request failed. The run moved on: the card fetched and put in place only
