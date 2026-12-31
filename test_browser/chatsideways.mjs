@@ -101,6 +101,15 @@ await journey("chatsideways: sideways the chat is a side sheet — room to read;
   const long = await layout(rita);
   check(long.banner.left >= long.chat.right + 8 && long.banner.right <= SIDE.w - 8, "a long one wraps inside the map area", { banner: long.banner, chat: long.chat });
 
+  // (2026-12-30) the one that stays until closed: its ✕ in reach there too
+  await rita.eval(`(transientBanner("Location is blocked for this site. Turn it on in your browser's settings for this site, then tap the locate button again.", BANNER_STAYS_MS, true), addBannerClose(), true)`);
+  await frames(rita, 6);
+  const stays = await layout(rita);
+  const x = await rita.eval(`(() => { const e = document.querySelector("#banner .banner-close"), r = e.getBoundingClientRect(); return { top: document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2) === e, right: Math.round(r.right) }; })()`);
+  check(x.top && x.right <= SIDE.w - 8 && stays.banner.left >= stays.chat.right + 8 && stays.banner.right <= SIDE.w - 8, "one that stays: beside the chat, its ✕ in reach", { x, banner: stays.banner, chat: stays.chat });
+  await rita.eval(`(document.querySelector("#banner .banner-close").click(), true)`);
+  check(await rita.eval(`(() => { const b = document.getElementById("banner"); return b.classList.contains("hidden") || !b.querySelector(".banner-close"); })()`), "…and closes");
+
   step("the bottom buttons: in the map area too");
   check(b.buttons.length > 0 && b.buttons.every((x) => x.left >= b.chat.right), "none under the chat", { buttons: b.buttons, chat: b.chat });
 

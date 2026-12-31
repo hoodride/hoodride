@@ -705,12 +705,29 @@ body.picking .topbar button:disabled { cursor: default; }
 /* a message's banner: a tap opens that chat (owner, 2026-11-17) */
 .banner.tappable { cursor: pointer; }
 /* one that stays until closed: its ✕ in the corner, 44 px to tap (Apple's
-   minimum), the text clear of it */
-.banner.closes { padding-inline-end: 42px; }
+   minimum), the text clear of it. Never down over ◎ and the bottom button
+   (they covered the last lines on the smallest phones in long languages):
+   the text scrolls, the ✕ stays — as Material's dialogs do */
+.banner.closes {
+  padding-inline-end: 42px;
+  /* 62 px down, ◎'s top 144 px up, 8 px between */
+  --banner-room: calc(100vh - 214px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  max-height: var(--banner-room);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+@supports (height: 100dvh) {
+  .banner.closes { --banner-room: calc(100dvh - 214px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
+}
 .banner-close {
-  position: absolute;
+  position: sticky;
   top: 0;
-  inset-inline-end: 0;
+  z-index: 1;
+  display: block;
+  /* no room of its own above the text (−10 −34 + 44 = 0): it sits in the
+     box's padding, on the end side */
+  margin: -10px 0 -34px;
+  margin-inline: auto -42px;
   width: 44px;
   height: 44px;
   padding: 0;

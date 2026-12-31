@@ -521,7 +521,10 @@ only what its **server-derived role** (`Hoodride.Roles`) allows:
     closed (✕, any phone or computer) instead of 12 s, only while the banner
     has nothing else to say; a line to show (a shift, a ride,
     "Reconnecting…") takes its place at once (`onLocMessage`,
-    `refreshSituation`). (`test_browser/iphoneno.mjs`)
+    `refreshSituation`). Too long for the screen, its text scrolls and the ✕
+    stays (Material's dialogs do the same): never down over ◎ and the bottom
+    button. (`test_browser/iphoneno.mjs`, `test_browser/blockedstays.mjs`,
+    `test_browser/blockedstays2.mjs`)
   - **Navigate is a real link (2026-10-29, owner's iPhone).** It was
     `window.open(…, "_blank")`: iOS made a new tab, handed it to the Google
     Maps app, and left the tab behind blank. Now an `<a>` styled as the

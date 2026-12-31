@@ -103,6 +103,14 @@ await journey("iphoneno: an iPhone's Don't Allow — the steps end with Safari, 
   await dan.click("btn-online");
   await bannerLike(dan, START, WAY_OUT);
 
+  step("GO ONLINE again with the steps still up: asked again, said once");
+  await dan.eval(`(window.__asks = 0, true)`);
+  await dan.click("btn-online");
+  await dan.waitFor(`window.__asks === 1 && !!document.querySelector("#banner .banner-close")`, "asked again, the steps back");
+  await bannerLike(dan, START, WAY_OUT);
+  const once = await dan.eval(`({ boxes: document.querySelectorAll(".banner:not(.hidden)").length, closes: document.querySelectorAll("#banner .banner-close").length, online: state.online, waiting: loc.pending.online })`);
+  check(once.closes === 1 && !once.online && !once.waiting, "one ✕, not online, nothing left waiting", once);
+
   step("something to say meanwhile (the connection lost): it gives way");
   await dan.eval(`(socket.disconnect(), connWatch.down(), true)`);
   await dan.waitFor(`contextBanner() && document.getElementById("banner").textContent.includes("Reconnecting")`, "Reconnecting… shown, not the steps", 15000);

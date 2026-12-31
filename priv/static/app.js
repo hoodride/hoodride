@@ -583,7 +583,8 @@ function addBannerClose() {
   x.textContent = "✕";
   x.setAttribute("aria-label", t("Close"));
   x.addEventListener("click", () => setBanner(contextBanner()));
-  $("banner").append(x);
+  // (first in the box: it stays at the top while the text scrolls under it)
+  $("banner").prepend(x);
   $("banner").classList.add("closes");
 }
 function drawBanner(text) {
@@ -690,7 +691,7 @@ function fitBanner(b, text) {
   const range = document.createRange();
   range.selectNodeContents(b);
   const x = b.querySelector(".banner-close");
-  if (x) range.setEndBefore(x);
+  if (x) range.setStartAfter(x);
   const lines = range.getBoundingClientRect().width;
   const cs = getComputedStyle(b);
   const sides =
