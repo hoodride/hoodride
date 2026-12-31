@@ -491,7 +491,7 @@ msgstr "Valitse…"
 msgid "Clear search"
 msgstr "Tyhjennä haku"
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Close"
 msgstr "Sulje"
 
@@ -2444,6 +2444,10 @@ msgstr "Olen täällä! {car}"
 msgid "hey! I'm at the laundromat on 3rd, can you grab me? 🙏"
 msgstr "Moi! Oon Kolmannen kadun pesulan luona, voitko hakea mut? 🙏"
 
+#: priv/static/sendfilter.js
+msgid "in Safari, tap the Page Menu button by the web address › Website Settings › Location › Allow, then reload the page. Still not working? {phone}"
+msgstr "napauta Safarissa verkko-osoitteen vieressä olevaa Sivuvalikko-painiketta › Sivuston asetukset › Sijainti › Salli ja lataa sivu sitten uudelleen. Eikö vieläkään toimi? {phone}"
+
 #: priv/static/ridepos.js
 msgid "last seen over an hour ago"
 msgstr "nähty yli tunti sitten"
@@ -2756,6 +2760,10 @@ msgstr "{site}, ja puhelimessasi: {steps} › Salli, ja Käytä tarkkaa sijainti
 #: priv/static/app.js
 msgid "{status} · Reconnecting…"
 msgstr "{status} · Yhdistetään uudelleen…"
+
+#: priv/static/sendfilter.js
+msgid "{steps} Still not working? Open {brand} in Safari and allow location there."
+msgstr "{steps} Eikö vieläkään toimi? Avaa {brand} Safarissa ja salli sijainti siellä."
 
 #: priv/static/sendfilter.js
 msgid "{steps} — or, if you chose Approximate for {brand}: tap the icon at the left of the web address › Permissions › Reset permissions, then try again and choose Precise"

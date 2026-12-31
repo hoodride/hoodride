@@ -491,7 +491,7 @@ msgstr "選択…"
 msgid "Clear search"
 msgstr "検索をクリア"
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Close"
 msgstr "閉じる"
 
@@ -2442,6 +2442,10 @@ msgstr "着きました！{car}"
 msgid "hey! I'm at the laundromat on 3rd, can you grab me? 🙏"
 msgstr "こんにちは！3番街のコインランドリーにいるんだけど、乗せてもらえる？🙏"
 
+#: priv/static/sendfilter.js
+msgid "in Safari, tap the Page Menu button by the web address › Website Settings › Location › Allow, then reload the page. Still not working? {phone}"
+msgstr "Safari で、アドレスの横にあるページメニューボタンをタップ › ウェブサイトの設定 › 位置情報 › 許可、そのあとページを再読み込みしてください。それでもうまくいかない場合：{phone}"
+
 #: priv/static/ridepos.js
 msgid "last seen over an hour ago"
 msgstr "最終確認は1時間以上前"
@@ -2747,6 +2751,10 @@ msgstr "{site}。さらにスマートフォンの{steps} › 許可 で「正�
 #: priv/static/app.js
 msgid "{status} · Reconnecting…"
 msgstr "{status} · 再接続しています…"
+
+#: priv/static/sendfilter.js
+msgid "{steps} Still not working? Open {brand} in Safari and allow location there."
+msgstr "{steps}それでもうまくいかない場合は、Safari で {brand} を開き、そこで位置情報を許可してください。"
 
 #: priv/static/sendfilter.js
 msgid "{steps} — or, if you chose Approximate for {brand}: tap the icon at the left of the web address › Permissions › Reset permissions, then try again and choose Precise"

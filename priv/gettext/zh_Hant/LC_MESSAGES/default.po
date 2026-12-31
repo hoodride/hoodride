@@ -491,7 +491,7 @@ msgstr "請選擇…"
 msgid "Clear search"
 msgstr "清除搜尋"
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Close"
 msgstr "關閉"
 
@@ -2442,6 +2442,10 @@ msgstr "我到了！{car}"
 msgid "hey! I'm at the laundromat on 3rd, can you grab me? 🙏"
 msgstr "嗨！我在三街的自助洗衣店，可以來載我嗎？🙏"
 
+#: priv/static/sendfilter.js
+msgid "in Safari, tap the Page Menu button by the web address › Website Settings › Location › Allow, then reload the page. Still not working? {phone}"
+msgstr "在 Safari 中，點一下網址旁的「頁面選單」按鈕 › 網站設定 › 位置 › 允許，然後重新載入頁面。還是不行嗎？{phone}"
+
 #: priv/static/ridepos.js
 msgid "last seen over an hour ago"
 msgstr "一個多小時前上線"
@@ -2747,6 +2751,10 @@ msgstr "{site}；並在手機的{steps} › 允許，同時開啟「使用精確
 #: priv/static/app.js
 msgid "{status} · Reconnecting…"
 msgstr "{status} · 正在重新連線…"
+
+#: priv/static/sendfilter.js
+msgid "{steps} Still not working? Open {brand} in Safari and allow location there."
+msgstr "{steps}還是不行嗎？請在 Safari 中開啟 {brand}，並在那裡允許使用位置。"
 
 #: priv/static/sendfilter.js
 msgid "{steps} — or, if you chose Approximate for {brand}: tap the icon at the left of the web address › Permissions › Reset permissions, then try again and choose Precise"

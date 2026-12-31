@@ -491,7 +491,7 @@ msgstr "Pumili…"
 msgid "Clear search"
 msgstr "I-clear ang paghahanap"
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Close"
 msgstr "Isara"
 
@@ -2444,6 +2444,10 @@ msgstr "Nandito na ako! {car}"
 msgid "hey! I'm at the laundromat on 3rd, can you grab me? 🙏"
 msgstr "Hi! Nasa laundry shop ako sa 3rd Street, puwede mo ba akong sunduin? 🙏"
 
+#: priv/static/sendfilter.js
+msgid "in Safari, tap the Page Menu button by the web address › Website Settings › Location › Allow, then reload the page. Still not working? {phone}"
+msgstr "sa Safari, i-tap ang Page Menu button sa tabi ng web address › Website Settings › Location (lokasyon) › Allow, tapos i-reload ang page. Hindi pa rin gumagana? {phone}"
+
 #: priv/static/ridepos.js
 msgid "last seen over an hour ago"
 msgstr "huling nakita mahigit isang oras na ang nakalipas"
@@ -2756,6 +2760,10 @@ msgstr "{site} — at sa phone mo: {steps} › Payagan, na naka-on ang Gamitin a
 #: priv/static/app.js
 msgid "{status} · Reconnecting…"
 msgstr "{status} · Kumokonekta ulit…"
+
+#: priv/static/sendfilter.js
+msgid "{steps} Still not working? Open {brand} in Safari and allow location there."
+msgstr "{steps} Hindi pa rin gumagana? Buksan ang {brand} sa Safari at payagan ang lokasyon doon."
 
 #: priv/static/sendfilter.js
 msgid "{steps} — or, if you chose Approximate for {brand}: tap the icon at the left of the web address › Permissions › Reset permissions, then try again and choose Precise"

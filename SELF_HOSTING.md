@@ -25,7 +25,7 @@ in `deploy/`, tested under systemd on Ubuntu 24.04.
 
 - **A server** running **Ubuntu 24.04** on an **x86-64 (amd64)** processor —
   releases are built for it (not ARM) — that you reach with an SSH key.
-  hoodride.app runs on 2 CPUs and 4 GB of memory; a released version is
+  hoodride.app runs on 1 CPU and 1 GB of memory; a released version is
   downloaded ready-built (building on the server yourself needs about 2 GB). Pick a provider with basic DDoS
   protection.
 - **An IPv4 address** on that server (most have one): GitHub, where Hood

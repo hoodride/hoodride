@@ -209,18 +209,32 @@
     return t("allow precise location for this site in your browser's settings");
   }
 
+  // (null: looks like Safari — browserOf; the home-screen app has no page menu)
+  function inSafari(app, standalone) {
+    return !app && !standalone;
+  }
+
   // in a browser tab: the browser's own site permission (Google's address-bar
   // steps for Chrome and the browsers built on it; Samsung's and Firefox's
   // menus), then the phone's switch for that app. An installed app
-  // (standalone) has no address bar: the browser's own settings. iPhone
-  // keeps one Settings path for both.
+  // (standalone) has no address bar: the browser's own settings.
   function allowSteps(p, app, standalone) {
     // Precise too, on the same screen: Hood Ride places you within one block,
     // which "approximate" can't
-    if (p === "ios")
-      return t("Settings › Privacy & Security › Location Services › {app} › While Using the App, and turn on Precise Location", {
+    if (p === "ios") {
+      const phone = t("Settings › Privacy & Security › Location Services › {app} › While Using the App, and turn on Precise Location", {
         app: iosEntry(app),
       });
+      // Safari alone has a switch for one website (Apple's iPhone guide:
+      // Page Menu › Website Settings) — first: a "Don't Allow" to the site
+      // isn't undone by the phone's switch (owner's iPhone, 2026-12-30)
+      if (inSafari(app, standalone))
+        return t(
+          "in Safari, tap the Page Menu button by the web address › Website Settings › Location › Allow, then reload the page. Still not working? {phone}",
+          { phone }
+        );
+      return phone;
+    }
     if (p === "android") {
       const site =
         app === "Samsung Internet"
@@ -269,7 +283,17 @@
               steps: allowSteps(p, app, standalone),
             })
           : t("📍 Location is blocked for {brand} — allow it {why}: {steps}", { why, steps: allowSteps(p, app, standalone) });
-      return p === "other" ? steps : t("{steps}. {brand} reloads when you come back.", { steps });
+      // (Safari's own steps say to reload already)
+      const safari = p === "ios" && inSafari(app, standalone);
+      if (p === "other" || safari) return steps;
+      const back = t("{steps}. {brand} reloads when you come back.", { steps });
+      // iPhone, not Safari: the browser remembers the site's "Don't Allow"
+      // and has no switch to undo it — WebKit refuses unasked for 24 h after
+      // the last try (WKWebGeolocationPolicyDeciderIOS.mm; Brave and Chrome
+      // leave the question to it). Safari is the way out at once
+      return p === "ios"
+        ? t("{steps} Still not working? Open {brand} in Safari and allow location there.", { steps: back })
+        : back;
     }
     if (status === "unavailable") return t("📍 Location is off on this device — {steps} {why}", { steps: DEVICE_STEPS[p](), why });
     // (readings come, none good for 15 s: it's the setting or the walls —

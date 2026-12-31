@@ -491,7 +491,7 @@ msgstr "Välj…"
 msgid "Clear search"
 msgstr "Rensa sökning"
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Close"
 msgstr "Stäng"
 
@@ -2444,6 +2444,10 @@ msgstr "Jag är här! {car}"
 msgid "hey! I'm at the laundromat on 3rd, can you grab me? 🙏"
 msgstr "Hej! Jag står vid tvättomaten på Tredje gatan, kan du hämta mig? 🙏"
 
+#: priv/static/sendfilter.js
+msgid "in Safari, tap the Page Menu button by the web address › Website Settings › Location › Allow, then reload the page. Still not working? {phone}"
+msgstr "i Safari trycker du på sidmenyknappen vid webbadressen › Webbplatsinställningar › Plats › Tillåt och läser sedan in sidan igen. Fungerar det fortfarande inte? {phone}"
+
 #: priv/static/ridepos.js
 msgid "last seen over an hour ago"
 msgstr "sågs för över en timme sedan"
@@ -2756,6 +2760,10 @@ msgstr "{site}, och i telefonens {steps} › Tillåt, med Använd exakt plats p�
 #: priv/static/app.js
 msgid "{status} · Reconnecting…"
 msgstr "{status} · Ansluter igen…"
+
+#: priv/static/sendfilter.js
+msgid "{steps} Still not working? Open {brand} in Safari and allow location there."
+msgstr "{steps} Fungerar det fortfarande inte? Öppna {brand} i Safari och tillåt plats där."
 
 #: priv/static/sendfilter.js
 msgid "{steps} — or, if you chose Approximate for {brand}: tap the icon at the left of the web address › Permissions › Reset permissions, then try again and choose Precise"

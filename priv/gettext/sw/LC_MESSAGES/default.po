@@ -491,7 +491,7 @@ msgstr "Chagua…"
 msgid "Clear search"
 msgstr "Futa utafutaji"
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Close"
 msgstr "Funga"
 
@@ -2444,6 +2444,10 @@ msgstr "Nimefika! {car}"
 msgid "hey! I'm at the laundromat on 3rd, can you grab me? 🙏"
 msgstr "Habari! Niko kwenye dobi la barabara ya 3, unaweza kunichukua? 🙏"
 
+#: priv/static/sendfilter.js
+msgid "in Safari, tap the Page Menu button by the web address › Website Settings › Location › Allow, then reload the page. Still not working? {phone}"
+msgstr "katika Safari, gusa kitufe cha Page Menu karibu na anwani ya wavuti › Website Settings › Location (mahali) › Allow, kisha upakie ukurasa upya. Bado haifanyi kazi? {phone}"
+
 #: priv/static/ridepos.js
 msgid "last seen over an hour ago"
 msgstr "alionekana mara ya mwisho zaidi ya saa moja iliyopita"
@@ -2756,6 +2760,10 @@ msgstr "{site} — na kwenye simu yako: {steps} › Ruhusu, huku Tumia data sahi
 #: priv/static/app.js
 msgid "{status} · Reconnecting…"
 msgstr "{status} · Inaunganisha tena…"
+
+#: priv/static/sendfilter.js
+msgid "{steps} Still not working? Open {brand} in Safari and allow location there."
+msgstr "{steps} Bado haifanyi kazi? Fungua {brand} katika Safari na uruhusu mahali ulipo hapo."
 
 #: priv/static/sendfilter.js
 msgid "{steps} — or, if you chose Approximate for {brand}: tap the icon at the left of the web address › Permissions › Reset permissions, then try again and choose Precise"

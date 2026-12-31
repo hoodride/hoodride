@@ -491,7 +491,7 @@ msgstr "Chwazi…"
 msgid "Clear search"
 msgstr "Efase rechèch la"
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Close"
 msgstr "Fèmen"
 
@@ -2442,6 +2442,10 @@ msgstr "m la! {car}"
 msgid "hey! I'm at the laundromat on 3rd, can you grab me? 🙏"
 msgstr "alo! m bò lavri ki sou 3rd la, ou ka vin pran m? 🙏"
 
+#: priv/static/sendfilter.js
+msgid "in Safari, tap the Page Menu button by the web address › Website Settings › Location › Allow, then reload the page. Still not working? {phone}"
+msgstr "nan Safari, peze bouton Page Menu ki bò kote adrès entènèt la › Website Settings › Location (pozisyon) › Allow, epi rechaje paj la. Li toujou pa mache? {phone}"
+
 #: priv/static/ridepos.js
 msgid "last seen over an hour ago"
 msgstr "dènye fwa: gen plis pase inè"
@@ -2747,6 +2751,10 @@ msgstr "{site} — epi sou telefòn ou: {steps} › Allow, ak Use precise locati
 #: priv/static/app.js
 msgid "{status} · Reconnecting…"
 msgstr "{status} · N ap rekonekte…"
+
+#: priv/static/sendfilter.js
+msgid "{steps} Still not working? Open {brand} in Safari and allow location there."
+msgstr "{steps} Li toujou pa mache? Louvri {brand} nan Safari epi pèmèt pozisyon la."
 
 #: priv/static/sendfilter.js
 msgid "{steps} — or, if you chose Approximate for {brand}: tap the icon at the left of the web address › Permissions › Reset permissions, then try again and choose Precise"

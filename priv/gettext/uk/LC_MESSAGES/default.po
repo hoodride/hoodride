@@ -491,7 +491,7 @@ msgstr "Виберіть…"
 msgid "Clear search"
 msgstr "Очистити пошук"
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Close"
 msgstr "Закрити"
 
@@ -2446,6 +2446,10 @@ msgstr "Я на місці! {car}"
 msgid "hey! I'm at the laundromat on 3rd, can you grab me? 🙏"
 msgstr "Привіт! Я біля пральні на Третій вулиці, можеш мене забрати? 🙏"
 
+#: priv/static/sendfilter.js
+msgid "in Safari, tap the Page Menu button by the web address › Website Settings › Location › Allow, then reload the page. Still not working? {phone}"
+msgstr "у Safari торкніться кнопки «Меню сторінки» біля вебадреси › Параметри вебсайту › Розташування › Дозволити, а потім перезавантажте сторінку. Досі не працює? {phone}"
+
 #: priv/static/ridepos.js
 msgid "last seen over an hour ago"
 msgstr "в мережі понад годину тому"
@@ -2765,6 +2769,10 @@ msgstr "{site}, а на телефоні: {steps} › Дозволити, з у�
 #: priv/static/app.js
 msgid "{status} · Reconnecting…"
 msgstr "{status} · Повторне підключення…"
+
+#: priv/static/sendfilter.js
+msgid "{steps} Still not working? Open {brand} in Safari and allow location there."
+msgstr "{steps} Досі не працює? Відкрийте {brand} у Safari й дозвольте там доступ до місцезнаходження."
 
 #: priv/static/sendfilter.js
 msgid "{steps} — or, if you chose Approximate for {brand}: tap the icon at the left of the web address › Permissions › Reset permissions, then try again and choose Precise"

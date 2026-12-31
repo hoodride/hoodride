@@ -491,7 +491,7 @@ msgstr "चुनें…"
 msgid "Clear search"
 msgstr "खोज साफ़ करें"
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Close"
 msgstr "बंद करें"
 
@@ -2444,6 +2444,10 @@ msgstr "मैं यहाँ हूँ! {car}"
 msgid "hey! I'm at the laundromat on 3rd, can you grab me? 🙏"
 msgstr "नमस्ते! मैं तीसरी गली वाली लॉन्ड्री पर हूं, क्या मुझे ले सकते हैं? 🙏"
 
+#: priv/static/sendfilter.js
+msgid "in Safari, tap the Page Menu button by the web address › Website Settings › Location › Allow, then reload the page. Still not working? {phone}"
+msgstr "Safari में, वेब पते के पास बने पृष्ठ मेन्यू बटन पर टैप करें › वेबसाइट सेटिंग › स्थान › अनुमति दें, फिर पेज दोबारा लोड करें। फिर भी काम नहीं कर रहा? {phone}"
+
 #: priv/static/ridepos.js
 msgid "last seen over an hour ago"
 msgstr "एक घंटे से ज़्यादा पहले देखा गया"
@@ -2756,6 +2760,10 @@ msgstr "{site} — और अपने फ़ोन में {steps} › अन
 #: priv/static/app.js
 msgid "{status} · Reconnecting…"
 msgstr "{status} · फिर से कनेक्ट हो रहा है…"
+
+#: priv/static/sendfilter.js
+msgid "{steps} Still not working? Open {brand} in Safari and allow location there."
+msgstr "{steps} फिर भी काम नहीं कर रहा? {brand} को Safari में खोलें और वहां लोकेशन की अनुमति दें।"
 
 #: priv/static/sendfilter.js
 msgid "{steps} — or, if you chose Approximate for {brand}: tap the icon at the left of the web address › Permissions › Reset permissions, then try again and choose Precise"

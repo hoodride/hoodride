@@ -828,6 +828,10 @@
         {
           "term": "ride",
           "msgid": "📍 Share your location so your ride partner can find you"
+        },
+        {
+          "term": "location",
+          "msgid": "in Safari, tap the Page Menu button by the web address › Website Settings › Location › Allow, then reload the page. Still not working? {phone}"
         }
       ]
     },
@@ -2148,6 +2152,10 @@
         {
           "term": "location",
           "msgid": "{steps} › Use precise location"
+        },
+        {
+          "term": "location",
+          "msgid": "in Safari, tap the Page Menu button by the web address › Website Settings › Location › Allow, then reload the page. Still not working? {phone}"
         }
       ]
     },
@@ -4508,6 +4516,10 @@
         {
           "term": "location",
           "msgid": "open ⋮ › Settings › Site settings › Exceptions › this site › Location › Allowed"
+        },
+        {
+          "term": "location",
+          "msgid": "in Safari, tap the Page Menu button by the web address › Website Settings › Location › Allow, then reload the page. Still not working? {phone}"
         }
       ]
     },
@@ -4764,6 +4776,10 @@
         {
           "term": "location",
           "msgid": "turn on Location Services (Settings › Privacy & Security)"
+        },
+        {
+          "term": "location",
+          "msgid": "in Safari, tap the Page Menu button by the web address › Website Settings › Location › Allow, then reload the page. Still not working? {phone}"
         }
       ]
     },
@@ -4934,6 +4950,10 @@
         {
           "term": "location",
           "msgid": "turn on Location Services (Settings › Privacy & Security)"
+        },
+        {
+          "term": "location",
+          "msgid": "in Safari, tap the Page Menu button by the web address › Website Settings › Location › Allow, then reload the page. Still not working? {phone}"
         }
       ],
       "privacyExempt": [
@@ -6242,6 +6262,10 @@
         {
           "term": "location",
           "msgid": "open ⋮ › Settings › Site settings › Exceptions › this site › Location › Allowed"
+        },
+        {
+          "term": "location",
+          "msgid": "in Safari, tap the Page Menu button by the web address › Website Settings › Location › Allow, then reload the page. Still not working? {phone}"
         }
       ]
     },

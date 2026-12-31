@@ -505,6 +505,23 @@ only what its **server-derived role** (`Hoodride.Roles`) allows:
     payment and phone forms all count as "a form open" for the quiet
     reloads (busyView, typing). No link can open Settings: iOS refuses
     prefs:/App-Prefs: from the web, Chrome refuses non-BROWSABLE intents.
+  - **A website's "Don't Allow" on an iPhone (2026-12-30, owner's iPhone in
+    Brave).** WebKit remembers the answer per website: after two "Don't
+    Allow" it refuses without asking until 24 hours after the last try
+    (`WKWebGeolocationPolicyDeciderIOS.mm`; Brave and Chrome leave the
+    question to it), its permission check still saying "ask". The phone's
+    switch doesn't undo it, and only Safari has a switch for one website. So
+    the iPhone steps name Safari's (Page Menu › Website Settings, first) or,
+    in any other browser and the home-screen app, end with "open in Safari".
+    And after a "no" nothing asks without a tap: `saidNo` (sessionStorage
+    `hoodride_loc_no`, this tab only, cleared by any reading) makes a resumed
+    shift or ride show the "Share your location" button — an ask at every
+    page load would start the 24 hours again. The 24 hours aren't shown: read
+    in WebKit's code, not promised by Apple. A "blocked" message stays until
+    closed (✕, any phone or computer) instead of 12 s, only while the banner
+    has nothing else to say; a line to show (a shift, a ride,
+    "Reconnecting…") takes its place at once (`onLocMessage`,
+    `refreshSituation`). (`test_browser/iphoneno.mjs`)
   - **Navigate is a real link (2026-10-29, owner's iPhone).** It was
     `window.open(…, "_blank")`: iOS made a new tab, handed it to the Google
     Maps app, and left the tab behind blank. Now an `<a>` styled as the

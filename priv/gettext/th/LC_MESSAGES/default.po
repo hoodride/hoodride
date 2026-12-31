@@ -491,7 +491,7 @@ msgstr "เลือก…"
 msgid "Clear search"
 msgstr "ล้างการค้นหา"
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Close"
 msgstr "ปิด"
 
@@ -2442,6 +2442,10 @@ msgstr "ถึงแล้ว! {car}"
 msgid "hey! I'm at the laundromat on 3rd, can you grab me? 🙏"
 msgstr "สวัสดี! อยู่ที่ร้านซักผ้าถนนสาม มารับหน่อยได้ไหม 🙏"
 
+#: priv/static/sendfilter.js
+msgid "in Safari, tap the Page Menu button by the web address › Website Settings › Location › Allow, then reload the page. Still not working? {phone}"
+msgstr "ใน Safari แตะปุ่มเมนูหน้าข้างที่อยู่เว็บ › การตั้งค่าเว็บไซต์ › ตำแหน่งที่ตั้ง › อนุญาต แล้วโหลดหน้านี้ซ้ำ หากยังใช้ไม่ได้: {phone}"
+
 #: priv/static/ridepos.js
 msgid "last seen over an hour ago"
 msgstr "เห็นล่าสุดเมื่อกว่าหนึ่งชั่วโมงที่แล้ว"
@@ -2747,6 +2751,10 @@ msgstr "{site} และในโทรศัพท์ของคุณ: {steps
 #: priv/static/app.js
 msgid "{status} · Reconnecting…"
 msgstr "{status} · กำลังเชื่อมต่ออีกครั้ง…"
+
+#: priv/static/sendfilter.js
+msgid "{steps} Still not working? Open {brand} in Safari and allow location there."
+msgstr "{steps} หากยังใช้ไม่ได้ โปรดเปิด {brand} ใน Safari แล้วอนุญาตตำแหน่งที่นั่น"
 
 #: priv/static/sendfilter.js
 msgid "{steps} — or, if you chose Approximate for {brand}: tap the icon at the left of the web address › Permissions › Reset permissions, then try again and choose Precise"

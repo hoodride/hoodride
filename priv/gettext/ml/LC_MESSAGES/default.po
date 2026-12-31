@@ -491,7 +491,7 @@ msgstr "തിരഞ്ഞെടുക്കുക…"
 msgid "Clear search"
 msgstr "തിരയൽ മായ്ക്കുക"
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Close"
 msgstr "അടയ്ക്കുക"
 
@@ -2444,6 +2444,10 @@ msgstr "ഞാൻ എത്തി! {car}"
 msgid "hey! I'm at the laundromat on 3rd, can you grab me? 🙏"
 msgstr "ഹായ്! ഞാൻ 3-ാം റോഡിലെ ലോൺഡ്രിയുടെ അടുത്താണ്, എന്നെ പിക്ക് ചെയ്യാമോ? 🙏"
 
+#: priv/static/sendfilter.js
+msgid "in Safari, tap the Page Menu button by the web address › Website Settings › Location › Allow, then reload the page. Still not working? {phone}"
+msgstr "Safari-യിൽ, വെബ് വിലാസത്തിന് അടുത്തുള്ള പേജ് മെനു ബട്ടണിൽ ടാപ്പ് ചെയ്യുക › വെബ്സൈറ്റ് ക്രമീകരണം › ലൊക്കേഷൻ › അനുവദിക്കുക, തുടർന്ന് പേജ് റീലോഡ് ചെയ്യുക. ഇപ്പോഴും പ്രവർത്തിക്കുന്നില്ലേ? {phone}"
+
 #: priv/static/ridepos.js
 msgid "last seen over an hour ago"
 msgstr "അവസാനം കണ്ടത് ഒരു മണിക്കൂറിലേറെ മുമ്പ്"
@@ -2756,6 +2760,10 @@ msgstr "{site} — കൂടാതെ ഫോണിൽ {steps} › അനുവ�
 #: priv/static/app.js
 msgid "{status} · Reconnecting…"
 msgstr "{status} · വീണ്ടും കണക്റ്റ് ചെയ്യുന്നു…"
+
+#: priv/static/sendfilter.js
+msgid "{steps} Still not working? Open {brand} in Safari and allow location there."
+msgstr "{steps} ഇപ്പോഴും പ്രവർത്തിക്കുന്നില്ലേ? Safari-യിൽ {brand} തുറന്ന് അവിടെ ലൊക്കേഷൻ അനുവദിക്കുക."
 
 #: priv/static/sendfilter.js
 msgid "{steps} — or, if you chose Approximate for {brand}: tap the icon at the left of the web address › Permissions › Reset permissions, then try again and choose Precise"

@@ -491,7 +491,7 @@ msgstr "Pilih…"
 msgid "Clear search"
 msgstr "Kosongkan carian"
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Close"
 msgstr "Tutup"
 
@@ -2442,6 +2442,10 @@ msgstr "Saya dah sampai! {car}"
 msgid "hey! I'm at the laundromat on 3rd, can you grab me? 🙏"
 msgstr "Hai! Saya di kedai dobi di Jalan 3, boleh ambil saya? 🙏"
 
+#: priv/static/sendfilter.js
+msgid "in Safari, tap the Page Menu button by the web address › Website Settings › Location › Allow, then reload the page. Still not working? {phone}"
+msgstr "dalam Safari, ketik butang Menu Halaman di sebelah alamat web › Seting Tapak Web › Lokasi › Benarkan, kemudian muat semula halaman. Masih tidak berfungsi? {phone}"
+
 #: priv/static/ridepos.js
 msgid "last seen over an hour ago"
 msgstr "kali terakhir dilihat lebih sejam yang lalu"
@@ -2747,6 +2751,10 @@ msgstr "{site} — dan dalam telefon anda: {steps} › Benarkan, dengan Gunakan 
 #: priv/static/app.js
 msgid "{status} · Reconnecting…"
 msgstr "{status} · Menyambung semula…"
+
+#: priv/static/sendfilter.js
+msgid "{steps} Still not working? Open {brand} in Safari and allow location there."
+msgstr "{steps} Masih tidak berfungsi? Buka {brand} dalam Safari dan benarkan lokasi di sana."
 
 #: priv/static/sendfilter.js
 msgid "{steps} — or, if you chose Approximate for {brand}: tap the icon at the left of the web address › Permissions › Reset permissions, then try again and choose Precise"

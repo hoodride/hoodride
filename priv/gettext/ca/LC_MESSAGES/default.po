@@ -491,7 +491,7 @@ msgstr "Tria…"
 msgid "Clear search"
 msgstr "Esborra la cerca"
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Close"
 msgstr "Tanca"
 
@@ -2446,6 +2446,10 @@ msgstr "Ja soc aquí! {car}"
 msgid "hey! I'm at the laundromat on 3rd, can you grab me? 🙏"
 msgstr "Ei! Soc a la bugaderia del carrer 3, em pots recollir? 🙏"
 
+#: priv/static/sendfilter.js
+msgid "in Safari, tap the Page Menu button by the web address › Website Settings › Location › Allow, then reload the page. Still not working? {phone}"
+msgstr "al Safari, toca el botó Menú de pàgina, al costat de l'adreça web › Configuració del lloc web › Ubicació › Permet, i torna a carregar la pàgina. Encara no funciona? {phone}"
+
 #: priv/static/ridepos.js
 msgid "last seen over an hour ago"
 msgstr "vist fa més d'una hora"
@@ -2765,6 +2769,10 @@ msgstr "{site}; i al telèfon: {steps} › Permet, amb Utilitza la ubicació pre
 #: priv/static/app.js
 msgid "{status} · Reconnecting…"
 msgstr "{status} · S'està tornant a connectar…"
+
+#: priv/static/sendfilter.js
+msgid "{steps} Still not working? Open {brand} in Safari and allow location there."
+msgstr "{steps} Encara no funciona? Obre {brand} al Safari i permet-hi la ubicació."
 
 #: priv/static/sendfilter.js
 msgid "{steps} — or, if you chose Approximate for {brand}: tap the icon at the left of the web address › Permissions › Reset permissions, then try again and choose Precise"

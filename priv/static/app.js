@@ -318,6 +318,8 @@ let requestTimer = null;
 let bannerTimer = null;
 // the message showing is location's own (transientBanner's fromLoc)
 let bannerIsLoc = false;
+// "until closed": the longest a browser's timer can be (24 days)
+const BANNER_STAYS_MS = 2 ** 31 - 1;
 // ◎ tapped: what location says next is its answer — said even while her
 // request waits (round DA review, 2026-12-08)
 // (until it's answered — the browser's own question can sit 25 s and more;
@@ -340,7 +342,14 @@ function onLocMessage(text) {
   // round SK review)
   if (blocked) locTapPendingAt = -Infinity;
   if (waiting && blocked && !answersTap) return;
-  transientBanner(text, 12000, true);
+  // refused: steps to follow, partly in Settings — they went after 12 s, too
+  // soon to read. They stay until closed (✕) — Flutter's messages with
+  // something to do stay too — but only where the banner has nothing else to
+  // say: a shift, a ride or "Reconnecting…" is never hidden behind them
+  // (owner, 2026-12-30)
+  const stays = loc.status === "denied" && !contextBanner();
+  transientBanner(text, stays ? BANNER_STAYS_MS : 12000, true);
+  if (stays) addBannerClose();
 }
 // her request just sent: a "blocked / off" message still up from before
 // (said as she filled the form) gives way — the wait is said now; location
@@ -561,8 +570,21 @@ function setBanner(text) {
 // back when it ends (transientBanner). Her own taps call setBanner and
 // replace it at once (owner, 2026-12-05 — the sweep after rounds Q4/R2: a
 // background redraw cut "💬 Dan: I'm outside" after a moment)
+// (one that stays until closed gives way as soon as there's a line to show)
 function refreshSituation() {
-  if (!bannerTimer) setBanner(contextBanner());
+  const line = contextBanner();
+  if (!bannerTimer || (line && bannerCloses())) setBanner(line);
+}
+const bannerCloses = () => !!$("banner").querySelector(".banner-close");
+// the ✕ of a message that stays; any other text drawn takes it away
+function addBannerClose() {
+  const x = document.createElement("button");
+  x.className = "banner-close";
+  x.textContent = "✕";
+  x.setAttribute("aria-label", t("Close"));
+  x.addEventListener("click", () => setBanner(contextBanner()));
+  $("banner").append(x);
+  $("banner").classList.add("closes");
 }
 function drawBanner(text) {
   const b = $("banner");
@@ -610,7 +632,7 @@ function drawBanner(text) {
       bannerFitted(b);
     }
     setIconText(b, text);
-    b.classList.remove("hidden");
+    b.classList.remove("hidden", "closes");
     if (changed)
       requestAnimationFrame(() =>
         requestAnimationFrame(() => {
@@ -633,6 +655,7 @@ function holdBanner(b) {
   const was = $("banner-was");
   if (!was || !was.classList.contains("hidden") || b.classList.contains("hidden") || b.classList.contains("fitting")) return;
   was.replaceChildren(...[...b.childNodes].map((n) => n.cloneNode(true)));
+  was.classList.toggle("closes", b.classList.contains("closes"));
   // (a copy never carries listeners — the DOM standard: the admin's car or
   // ✋ in it gets its own fallback, or its own picture if it failed already:
   // review round N4)
@@ -666,6 +689,8 @@ function fitBanner(b, text) {
   if (!text || b.dataset.text !== text || b.classList.contains("hidden")) return;
   const range = document.createRange();
   range.selectNodeContents(b);
+  const x = b.querySelector(".banner-close");
+  if (x) range.setEndBefore(x);
   const lines = range.getBoundingClientRect().width;
   const cs = getComputedStyle(b);
   const sides =
@@ -7697,6 +7722,7 @@ function deviceInfo() {
 const BROWSER = HoodSendFilter.browserOf(navigator.userAgent, !!navigator.brave, deviceInfo());
 const PLATFORM = BROWSER.platform;
 
+const LOC_NO = "hoodride_loc_no";
 const loc = HoodLocator.create({
   geolocation: "geolocation" in navigator ? navigator.geolocation : null,
   queryPermission: async () =>
@@ -7711,6 +7737,22 @@ const loc = HoodLocator.create({
   browser: BROWSER.app,
   // an installed app has no web address bar (the steps differ)
   standalone: window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true,
+  // (this tab only: gone with it, never sent)
+  saidNo: {
+    get() {
+      try {
+        return tabStorage().getItem(LOC_NO) === "1";
+      } catch (_) {
+        return false;
+      }
+    },
+    set(no) {
+      try {
+        if (no) tabStorage().setItem(LOC_NO, "1");
+        else tabStorage().removeItem(LOC_NO);
+      } catch (_) {}
+    },
+  },
   app: {
     state: () => state,
     onReading(pos, { first, centre }) {

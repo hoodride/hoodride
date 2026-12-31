@@ -47,6 +47,8 @@
     appleLocation = platform === "ios",
     browser = null,
     standalone,
+    // iPhone/iPad: did location get a "no" in this tab? (reconcile)
+    saidNo = { get: () => false, set: () => {} },
     app,
     setTimer = (fn, ms) => setTimeout(fn, ms),
     clearTimer = (id) => clearTimeout(id),
@@ -134,6 +136,7 @@
       if (s.status !== "watching") s.status = s.watchId !== null ? "watching" : "idle";
       const centre = s.wantsCentre;
       s.wantsCentre = false;
+      if (appleLocation) saidNo.set(false);
       // a reading means location is allowed: the Share button has done its job
       app.hideShare();
       app.onReading(pos, { first, centre });
@@ -173,6 +176,7 @@
         // sent: the server drops a silent car within 3 min), waiting taps
         // are cancelled, and the steps to allow it again are shown.
         s.status = "denied";
+        if (appleLocation) saidNo.set(true);
         s.trusted = false;
         app.onTrustLost();
         stop();
@@ -272,7 +276,9 @@
     // offers the one-tap "Share your location" — except for a shift or ride
     // already under way when the page loaded (resumeAtLoad): that starts at
     // once, button too (iPhones forget an "allow" on reload; a browser may
-    // still hold its question for a tap)
+    // still hold its question for a tap). Not after a "no" on an iPhone: its
+    // check says "ask" even then, and every refused try starts WebKit's 24
+    // hours of refusing again — the button's tap asks (2026-12-30)
     async function reconcile() {
       // (a check already under way when resumeAtLoad comes: it takes the
       // resume with it — the flag lasts until a check DECIDES)
@@ -296,14 +302,15 @@
       const resume = s.resuming;
       s.resuming = false;
       if (!needed() || s.watchId !== null) return; // moved on while asking
-      if (perm === "granted" || perm === "unknown") startWatch();
+      const refused = appleLocation && perm !== "granted" && saidNo.get();
+      if (perm === "granted" || (perm === "unknown" && !refused)) startWatch();
       else if (perm === "denied") {
         s.status = "denied";
         // (the check's own "denied" counts too: recheckDenied — round AW)
         s.deniedPerm = "denied";
         tellBlocked();
       } else {
-        if (resume) startWatch();
+        if (resume && !refused) startWatch();
         app.showShare(
           app.state().ride ? t("📍 Share your location so your ride partner can find you") : t("📍 Share your location")
         );

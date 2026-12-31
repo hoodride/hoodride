@@ -491,7 +491,7 @@ msgstr "Válassz…"
 msgid "Clear search"
 msgstr "Keresés törlése"
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Close"
 msgstr "Bezárás"
 
@@ -2444,6 +2444,10 @@ msgstr "Itt vagyok! {car}"
 msgid "hey! I'm at the laundromat on 3rd, can you grab me? 🙏"
 msgstr "Szia! A 3. utcai mosodánál vagyok, fel tudnál venni? 🙏"
 
+#: priv/static/sendfilter.js
+msgid "in Safari, tap the Page Menu button by the web address › Website Settings › Location › Allow, then reload the page. Still not working? {phone}"
+msgstr "a Safariban koppints az Oldalmenü gombra a webcím mellett › Webhelybeállítások › Helyzet › Engedélyezés, majd töltsd újra az oldalt. Még mindig nem megy? {phone}"
+
 #: priv/static/ridepos.js
 msgid "last seen over an hour ago"
 msgstr "több mint egy órája volt aktív"
@@ -2756,6 +2760,10 @@ msgstr "{site} – és a telefonodon: {steps} › Engedélyezés, bekapcsolt Pon
 #: priv/static/app.js
 msgid "{status} · Reconnecting…"
 msgstr "{status} · Újracsatlakozás…"
+
+#: priv/static/sendfilter.js
+msgid "{steps} Still not working? Open {brand} in Safari and allow location there."
+msgstr "{steps} Még mindig nem megy? Nyisd meg a {brand} oldalát a Safariban, és ott engedélyezd a helyadatokat."
 
 #: priv/static/sendfilter.js
 msgid "{steps} — or, if you chose Approximate for {brand}: tap the icon at the left of the web address › Permissions › Reset permissions, then try again and choose Precise"

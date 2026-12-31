@@ -704,6 +704,22 @@ body.picking .topbar button:disabled { cursor: default; }
 #banner-was { pointer-events: none; }
 /* a message's banner: a tap opens that chat (owner, 2026-11-17) */
 .banner.tappable { cursor: pointer; }
+/* one that stays until closed: its ✕ in the corner, 44 px to tap (Apple's
+   minimum), the text clear of it */
+.banner.closes { padding-inline-end: 42px; }
+.banner-close {
+  position: absolute;
+  top: 0;
+  inset-inline-end: 0;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 16px;
+  cursor: pointer;
+}
 /* typing with the keyboard up: the chat sits on the keyboard — top and
    height set from the visual viewport (fitChatToKeyboard). Its shape the
    same as on the screen's bottom (.chat: rounded on top only, so no

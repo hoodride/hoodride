@@ -491,7 +491,7 @@ msgstr "Xaiv…"
 msgid "Clear search"
 msgstr "Lwv kev nrhiav"
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Close"
 msgstr "Kaw"
 
@@ -2442,6 +2442,10 @@ msgstr "tuaj txog lawm! {car}"
 msgid "hey! I'm at the laundromat on 3rd, can you grab me? 🙏"
 msgstr "nyob zoo! kuv nyob ntawm lub khw ntxhua khaub ncaws ntawm 3rd, koj tuaj tos tau kuv puas? 🙏"
 
+#: priv/static/sendfilter.js
+msgid "in Safari, tap the Page Menu button by the web address › Website Settings › Location › Allow, then reload the page. Still not working? {phone}"
+msgstr "hauv Safari, nias lub khawm Page Menu ntawm ib sab ntawm qhov chaw sau web address › Website Settings › Location › Allow, ces rov thauj nplooj no. Tseem tsis ua haujlwm? {phone}"
+
 #: priv/static/ridepos.js
 msgid "last seen over an hour ago"
 msgstr "pom zaum kawg tshaj ib teev dhau los"
@@ -2747,6 +2751,10 @@ msgstr "{site} — thiab hauv koj lub xov tooj {steps} › Allow, qhib Use preci
 #: priv/static/app.js
 msgid "{status} · Reconnecting…"
 msgstr "{status} · Tab tom rov txuas…"
+
+#: priv/static/sendfilter.js
+msgid "{steps} Still not working? Open {brand} in Safari and allow location there."
+msgstr "{steps} Tseem tsis ua haujlwm? Qhib {brand} hauv Safari thiab cia siv koj qhov chaw nyob ntawd."
 
 #: priv/static/sendfilter.js
 msgid "{steps} — or, if you chose Approximate for {brand}: tap the icon at the left of the web address › Permissions › Reset permissions, then try again and choose Precise"

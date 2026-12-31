@@ -491,7 +491,7 @@ msgstr "선택…"
 msgid "Clear search"
 msgstr "검색어 지우기"
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Close"
 msgstr "닫기"
 
@@ -2442,6 +2442,10 @@ msgstr "도착했어요! {car}"
 msgid "hey! I'm at the laundromat on 3rd, can you grab me? 🙏"
 msgstr "안녕하세요! 3번가 빨래방에 있는데 태워 주실 수 있나요? 🙏"
 
+#: priv/static/sendfilter.js
+msgid "in Safari, tap the Page Menu button by the web address › Website Settings › Location › Allow, then reload the page. Still not working? {phone}"
+msgstr "Safari에서 웹 주소 옆의 페이지 메뉴 버튼을 탭 › 웹사이트 설정 › 위치 › 허용을 선택한 다음 페이지를 새로고침하세요. 그래도 안 되면: {phone}"
+
 #: priv/static/ridepos.js
 msgid "last seen over an hour ago"
 msgstr "1시간 이상 전에 접속"
@@ -2747,6 +2751,10 @@ msgstr "{site}. 그리고 휴대폰의 {steps} › 허용에서 정확한 위치
 #: priv/static/app.js
 msgid "{status} · Reconnecting…"
 msgstr "{status} · 다시 연결하는 중…"
+
+#: priv/static/sendfilter.js
+msgid "{steps} Still not working? Open {brand} in Safari and allow location there."
+msgstr "{steps} 그래도 안 되면 Safari에서 {brand}를 열고 거기서 위치를 허용하세요."
 
 #: priv/static/sendfilter.js
 msgid "{steps} — or, if you chose Approximate for {brand}: tap the icon at the left of the web address › Permissions › Reset permissions, then try again and choose Precise"

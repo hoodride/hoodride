@@ -17,7 +17,7 @@ const flush = () => new Promise((r) => setImmediate(r));
 
 // a phone: GPS you can feed, a permission you can set, a clock you can move,
 // and an app that records what it was told
-function phone({ perm = "prompt", mode = "rider", platform = "android", appleLocation = false } = {}) {
+function phone({ perm = "prompt", mode = "rider", platform = "android", appleLocation = false, saidNo } = {}) {
   const t = { now: 1_000_000, perm };
   const watches = new Map();
   const lookups = [];
@@ -73,6 +73,7 @@ function phone({ perm = "prompt", mode = "rider", platform = "android", appleLoc
     platform,
     appleLocation,
     standalone: false,
+    ...(saidNo ? { saidNo } : {}),
     app,
   });
   // (stamp: the reading's own time — the phone's; none: not given)
@@ -1079,4 +1080,66 @@ test("a new watch: an earlier watch's poor reading doesn't count — 15 s on, st
   p.loc.tick();
   await flush();
   assert.equal(p.loc.banner(), "📍 Finding your location… If your browser asks, allow it");
+});
+
+// ── after a "no" on an iPhone, a page load doesn't ask by itself (owner "go",
+// 2026-12-30). Its check says "ask" even when the site is refused, and WebKit
+// counts every refused try: asking at each load starts its 24 hours again.
+// The tap (Share your location, GO ONLINE) still asks. Google, web.dev
+// "permissions best practices": never ask on page load.
+function tabNote(value = false) {
+  const n = { value };
+  return { get: () => n.value, set: (v) => (n.value = v), n };
+}
+const onShift = (p) => {
+  p.st.online = true;
+  return p.loc.resumeAtLoad();
+};
+
+for (const perm of ["prompt", "throws"]) {
+  test(`iPhone, refused before, reload mid-shift (check: ${perm}): the button, no ask by itself`, async () => {
+    const p = phone({ perm, mode: "driver", platform: "ios", appleLocation: true, saidNo: tabNote(true) });
+    await onShift(p);
+    assert.equal(p.watches.size, 0, "nothing asked");
+    assert.equal(p.did("share").length, 1, "the button");
+    p.loc.shareTapped();
+    assert.equal(p.watches.size, 1, "the tap asks");
+  });
+}
+
+test("iPhone, refused: noted; a reading: forgotten", () => {
+  const saidNo = tabNote();
+  const p = phone({ mode: "driver", platform: "ios", appleLocation: true, saidNo });
+  p.loc.tapOnline();
+  p.fail(3);
+  p.fail(2);
+  assert.equal(saidNo.n.value, false, "no signal is not a no");
+  p.fail(1);
+  assert.equal(saidNo.n.value, true);
+  p.loc.tapOnline();
+  p.fix(10);
+  assert.equal(saidNo.n.value, false, "allowed now: a later reload resumes by itself again");
+});
+
+test("iPhone, never refused: a reload mid-shift still asks at once (owner, 2026-10-29)", async () => {
+  const p = phone({ mode: "driver", platform: "ios", appleLocation: true, saidNo: tabNote() });
+  await onShift(p);
+  assert.equal(p.watches.size, 1);
+});
+
+test("iPhone, refused before but the check says allowed: GPS starts by itself", async () => {
+  const p = phone({ perm: "granted", mode: "driver", platform: "ios", appleLocation: true, saidNo: tabNote(true) });
+  await onShift(p);
+  assert.equal(p.watches.size, 1);
+});
+
+test("not an iPhone: nothing noted, a reload mid-shift as before", async () => {
+  const saidNo = tabNote();
+  const p = phone({ mode: "driver", saidNo });
+  p.loc.tapOnline();
+  p.fail(1);
+  assert.equal(saidNo.n.value, false);
+  const q = phone({ mode: "driver", saidNo: tabNote(true) });
+  await onShift(q);
+  assert.equal(q.watches.size, 1);
 });

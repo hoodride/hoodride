@@ -233,7 +233,7 @@ test("iPhone, blocked: Apple's path to THIS browser's switch", () => {
   ]) {
     const m = denied(ua);
     assert.match(m, new RegExp(`Settings › Privacy & Security › Location Services › ${app} › While Using the App`), app);
-    assert.doesNotMatch(m, /Safari/, `${app}: never sent to Safari's switch`);
+    assert.doesNotMatch(m, /Safari Websites/, `${app}: never sent to Safari's switch`);
   }
 });
 
@@ -285,7 +285,7 @@ test("an installed app (no address bar) on Android: the browser's own menu, name
 test("iPhone, blocked: While Using the App AND Precise Location, and the reload said", () => {
   const m = denied(UA.braveIos);
   assert.match(m, /› Brave › While Using the App, and turn on Precise Location\./);
-  assert.match(m, /Hood Ride reloads when you come back\.$/);
+  assert.match(m, /Hood Ride reloads when you come back\. Still/);
 });
 
 test("Android, blocked: Precise in Chrome's question and in the phone's switch, and the reload said", () => {
@@ -339,4 +339,46 @@ test("an iPad saying it's a Mac, an Android tablet in desktop mode: their own st
   assert.deepEqual(F.browserOf(LINUX + " Edg/131.0.0.0", false, { coarse: true }), { platform: "android", app: "Edge" });
   const ipad = F.locationMessage({ status: "denied", context: "hand", ...F.browserOf(MAC, false, { maxTouchPoints: 5 }) });
   assert.match(ipad, /Location Services/);
+});
+
+// ── a WEBSITE's "Don't Allow" on an iPhone (owner's iPhone, Brave,
+// 2026-12-30): the phone's switch was on and it stayed blocked — our steps
+// named only that switch. Two answers of "Don't Allow" and WebKit refuses
+// without asking until 24 h after the last try
+// (WKWebGeolocationPolicyDeciderIOS.mm); only Safari has a switch for one
+// website (Apple's iPhone guide: Page Menu › Website Settings).
+const iosDenied = (ua, more = {}) =>
+  F.locationMessage({ status: "denied", ...F.browserOf(ua), context: "drive", standalone: false, ...more });
+
+test("iPhone, blocked, any browser but Safari: the phone's switch, then a way out — Safari", () => {
+  for (const [ua, name] of [[UA.braveIos, "Brave"], [UA.chromeIos, "Chrome"], [UA.firefoxIos, "Firefox"], [UA.edgeIos, "Edge"], [UA.instagram, "Instagram"], [UA.facebook, "Facebook"]]) {
+    const m = iosDenied(ua);
+    assert.match(m, new RegExp(`Location Services › ${name} › While Using the App`), name);
+    assert.match(m, /Still not working\? Open Hood Ride in Safari and allow location there\.$/, name);
+    assert.doesNotMatch(m, /Website Settings/, `${name} has no switch for one website`);
+  }
+});
+
+test("iPhone, blocked in Safari: the website's own switch first, then the phone's — not 'open in Safari'", () => {
+  const m = iosDenied(UA.safari);
+  const site = m.indexOf("Page Menu button by the web address › Website Settings › Location › Allow, then reload the page");
+  const phone = m.indexOf("Location Services › Safari Websites");
+  assert.ok(site > 0, m);
+  assert.ok(phone > site, "the phone's switch after it");
+  // (said "reload the page" already; on a 320 px phone in Malayalam and Tamil
+  // the bottom button covered this last line)
+  assert.doesNotMatch(m, /reloads when you come back/);
+  assert.doesNotMatch(m, /Open Hood Ride in Safari/);
+});
+
+test("iPhone, blocked in the home-screen app: no web address there — Safari is the way out", () => {
+  const m = iosDenied(UA.safari, { standalone: true });
+  assert.doesNotMatch(m, /web address|Website Settings/);
+  assert.match(m, /Open Hood Ride in Safari and allow location there\.$/);
+});
+
+test("Android and computers, blocked: nothing about Safari", () => {
+  for (const platform of ["android", "other"])
+    for (const standalone of [false, true])
+      assert.doesNotMatch(F.locationMessage({ status: "denied", platform, app: platform === "android" ? "Chrome" : null, context: "drive", standalone }), /Safari/);
 });

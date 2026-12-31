@@ -491,7 +491,7 @@ msgstr "Dooro…"
 msgid "Clear search"
 msgstr "Tirtir raadinta"
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Close"
 msgstr "Xir"
 
@@ -2444,6 +2444,10 @@ msgstr "waan imid! {car}"
 msgid "hey! I'm at the laundromat on 3rd, can you grab me? 🙏"
 msgstr "haye! waxaan joogaa dhaqaanka dharka ee waddada 3aad, ma i soo qaadi kartaa? 🙏"
 
+#: priv/static/sendfilter.js
+msgid "in Safari, tap the Page Menu button by the web address › Website Settings › Location › Allow, then reload the page. Still not working? {phone}"
+msgstr "Safari gudaheeda, taabo badhanka Page Menu ee ku ag yaal cinwaanka webka › Website Settings › Location (goobta) › Allow, dabadeed dib u fur bogga. Weli ma shaqaynayo? {phone}"
+
 #: priv/static/ridepos.js
 msgid "last seen over an hour ago"
 msgstr "la arkay in ka badan saacad ka hor"
@@ -2756,6 +2760,10 @@ msgstr "{site} — iyo taleefankaaga: {steps} › Allow, adigoo shidaya Use prec
 #: priv/static/app.js
 msgid "{status} · Reconnecting…"
 msgstr "{status} · Dib u xirmaya…"
+
+#: priv/static/sendfilter.js
+msgid "{steps} Still not working? Open {brand} in Safari and allow location there."
+msgstr "{steps} Weli ma shaqaynayo? Ka fur {brand} Safari oo halkaas ka oggolow goobta."
 
 #: priv/static/sendfilter.js
 msgid "{steps} — or, if you chose Approximate for {brand}: tap the icon at the left of the web address › Permissions › Reset permissions, then try again and choose Precise"

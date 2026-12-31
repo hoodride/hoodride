@@ -491,7 +491,7 @@ msgstr "Izberi …"
 msgid "Clear search"
 msgstr "Počisti iskanje"
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Close"
 msgstr "Zapri"
 
@@ -2448,6 +2448,10 @@ msgstr "Tukaj sem! {car}"
 msgid "hey! I'm at the laundromat on 3rd, can you grab me? 🙏"
 msgstr "Živjo! Pri pralnici na Tretji ulici sem, me lahko pobereš? 🙏"
 
+#: priv/static/sendfilter.js
+msgid "in Safari, tap the Page Menu button by the web address › Website Settings › Location › Allow, then reload the page. Still not working? {phone}"
+msgstr "v brskalniku Safari tapni menijski gumb za stran ob spletnem naslovu › Nastavitve spletnega mesta › Lokacija › Dovoli, nato znova naloži stran. Še vedno ne deluje? {phone}"
+
 #: priv/static/ridepos.js
 msgid "last seen over an hour ago"
 msgstr "zadnja aktivnost pred več kot eno uro"
@@ -2774,6 +2778,10 @@ msgstr "{site} – in v telefonu {steps} › Dovoli, z vklopljeno možnostjo Upo
 #: priv/static/app.js
 msgid "{status} · Reconnecting…"
 msgstr "{status} · Vnovično povezovanje …"
+
+#: priv/static/sendfilter.js
+msgid "{steps} Still not working? Open {brand} in Safari and allow location there."
+msgstr "{steps} Še vedno ne deluje? Odpri {brand} v brskalniku Safari in tam dovoli lokacijo."
 
 #: priv/static/sendfilter.js
 msgid "{steps} — or, if you chose Approximate for {brand}: tap the icon at the left of the web address › Permissions › Reset permissions, then try again and choose Precise"

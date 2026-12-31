@@ -488,7 +488,7 @@ msgstr ""
 msgid "Clear search"
 msgstr ""
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Close"
 msgstr ""
 
@@ -2441,6 +2441,10 @@ msgstr ""
 msgid "hey! I'm at the laundromat on 3rd, can you grab me? 🙏"
 msgstr ""
 
+#: priv/static/sendfilter.js
+msgid "in Safari, tap the Page Menu button by the web address › Website Settings › Location › Allow, then reload the page. Still not working? {phone}"
+msgstr ""
+
 #: priv/static/ridepos.js
 msgid "last seen over an hour ago"
 msgstr ""
@@ -2752,6 +2756,10 @@ msgstr ""
 
 #: priv/static/app.js
 msgid "{status} · Reconnecting…"
+msgstr ""
+
+#: priv/static/sendfilter.js
+msgid "{steps} Still not working? Open {brand} in Safari and allow location there."
 msgstr ""
 
 #: priv/static/sendfilter.js

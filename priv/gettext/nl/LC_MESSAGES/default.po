@@ -491,7 +491,7 @@ msgstr "Kies…"
 msgid "Clear search"
 msgstr "Zoekopdracht wissen"
 
-#: priv/static/index.html
+#: priv/static/app.js, priv/static/index.html
 msgid "Close"
 msgstr "Sluiten"
 
@@ -2444,6 +2444,10 @@ msgstr "Ik ben er! {car}"
 msgid "hey! I'm at the laundromat on 3rd, can you grab me? 🙏"
 msgstr "Hoi! Ik sta bij de wasserette in de Derde Straat, kun je me ophalen? 🙏"
 
+#: priv/static/sendfilter.js
+msgid "in Safari, tap the Page Menu button by the web address › Website Settings › Location › Allow, then reload the page. Still not working? {phone}"
+msgstr "tik in Safari op de paginamenuknop bij het webadres › Website-instellingen › Locatie › Sta toe en laad de pagina daarna opnieuw. Werkt het nog steeds niet? {phone}"
+
 #: priv/static/ridepos.js
 msgid "last seen over an hour ago"
 msgstr "meer dan een uur geleden gezien"
@@ -2756,6 +2760,10 @@ msgstr "{site}, en op je telefoon: {steps} › Toestaan, met Exacte locatie gebr
 #: priv/static/app.js
 msgid "{status} · Reconnecting…"
 msgstr "{status} · Opnieuw verbinden…"
+
+#: priv/static/sendfilter.js
+msgid "{steps} Still not working? Open {brand} in Safari and allow location there."
+msgstr "{steps} Werkt het nog steeds niet? Open {brand} in Safari en sta locatie daar toe."
 
 #: priv/static/sendfilter.js
 msgid "{steps} — or, if you chose Approximate for {brand}: tap the icon at the left of the web address › Permissions › Reset permissions, then try again and choose Precise"
