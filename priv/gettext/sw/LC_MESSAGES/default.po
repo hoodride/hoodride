@@ -41,10 +41,6 @@ msgstr "Inakubali…"
 msgid "Accounts"
 msgstr "Akaunti"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Accounts that would need approval now: {n}"
-msgstr "Akaunti ambazo sasa zingehitaji idhini: {n}"
-
 #: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex
 msgid "Activity"
 msgstr "Shughuli"
@@ -151,7 +147,7 @@ msgid "Amounts in ride requests and Trips are shown in it."
 msgstr "Kiasi katika maombi ya safari na katika Safari huonyeshwa kwa sarafu hii."
 
 #: priv/static/app.js
-msgid "An admin sees your name and photo, and approves or turns it down."
+msgid "An admin sees your name and photo, and approves or rejects your application."
 msgstr "Msimamizi anaona jina na picha yako, kisha anaidhinisha au kukataa."
 
 #: priv/static/app.js
@@ -403,7 +399,7 @@ msgstr "Ghairi ombi kwa {name}"
 msgid "Cancel your ride request first"
 msgstr "Ghairi kwanza ombi lako la safari"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Cancel your ride request first."
 msgstr "Ghairi kwanza ombi lako la safari."
 
@@ -480,6 +476,10 @@ msgid "Checking…"
 msgstr "Inakagua…"
 
 #: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Choose your language"
+msgstr "Chagua lugha yako"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
 msgid "Choose {external}, then press {next}."
 msgstr "Chagua {external}, kisha gusa {next}."
 
@@ -539,6 +539,10 @@ msgstr "Tatizo la muunganisho — inajaribu tena"
 msgid "Contact email"
 msgstr "Barua pepe ya mawasiliano"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Continue"
+msgstr "Endelea"
+
 #: priv/static/index.html
 msgid "Continue with Facebook"
 msgstr "Endelea na Facebook"
@@ -585,7 +589,7 @@ msgstr "Imeshindwa kukagua kivinjari chako — ruhusu challenges.cloudflare.com,
 
 #: priv/static/app.js
 msgid "Couldn't confirm — check Blocked people"
-msgstr "Imeshindwa kuthibitisha — angalia Watu uliowazuia"
+msgstr "Imeshindwa kuthibitisha — angalia Watu waliozuiwa"
 
 #: priv/static/app.js
 msgid "Couldn't copy"
@@ -597,7 +601,7 @@ msgstr "Imeshindwa kufuta akaunti yako — tafadhali jaribu tena."
 
 #: priv/static/app.js
 msgid "Couldn't delete your account. You've been signed out — sign in again to try again."
-msgstr "Imeshindwa kufuta akaunti yako. Umetolewa kwenye akaunti — ingia tena ili ujaribu tena."
+msgstr "Imeshindwa kufuta akaunti yako. Umeondolewa kwenye akaunti — ingia tena ili ujaribu tena."
 
 #: priv/static/app.js
 msgid "Couldn't end the chat — try again"
@@ -673,7 +677,7 @@ msgstr "Imeshindwa kuingia — jaribu tena"
 
 #: priv/static/app.js
 msgid "Couldn't sign out — try again"
-msgstr "Imeshindwa kutoka — jaribu tena"
+msgstr "Imeshindwa kuondoka — jaribu tena"
 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Couldn't start the update — try again."
@@ -796,7 +800,7 @@ msgstr "Dereva hawezi kuchukua safari hii — jaribu mwingine"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Drivers online now"
-msgstr "Madereva walio mtandaoni sasa"
+msgstr "Madereva walio kazini sasa"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Drivers only"
@@ -822,7 +826,7 @@ msgstr "Maliza safari"
 msgid "End your ride first"
 msgstr "Maliza safari yako kwanza"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "End your ride first."
 msgstr "Maliza safari yako kwanza."
 
@@ -877,6 +881,10 @@ msgstr "Rudi kwenye terminal yako na uendeshe tena amri ya usakinishaji."
 #: priv/static/notfound.html
 msgid "Go to {brand}"
 msgstr "Nenda kwenye {brand}"
+
+#: priv/static/index.html
+msgid "Go to {site} on your phone"
+msgstr "Kwenye simu yako, nenda kwenye {site}"
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -1132,7 +1140,7 @@ msgstr "Programu ya maelekezo"
 msgid "Need a ride"
 msgstr "Nahitaji safari"
 
-#: priv/static/app.js
+#: lib/hoodride_web/admin_page.ex, priv/static/app.js
 msgid "Neighbor"
 msgstr "Jirani"
 
@@ -1168,7 +1176,7 @@ msgstr "Hakuna rufaa zinazosubiri."
 msgid "No decided appeals."
 msgstr "Hakuna rufaa zilizoamuliwa."
 
-#: priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, priv/static/index.html
 msgid "No languages found"
 msgstr "Hakuna lugha iliyopatikana"
 
@@ -1361,7 +1369,7 @@ msgstr "Watu"
 
 #: lib/hoodride_web/controllers/setup_controller.ex
 msgid "People sign in with Google. Your site needs its own two keys from Google: free, about 10 minutes, done once."
-msgstr "Watu huingia kwa Google. Tovuti yako inahitaji funguo zake mbili kutoka Google: ni bila malipo, dakika 10 hivi, mara moja tu."
+msgstr "Watu huingia kwa Google. Tovuti yako inahitaji funguo zake mbili kutoka Google: ni bure, dakika 10 hivi, mara moja tu."
 
 #: priv/static/app.js
 msgid "Pick a reason"
@@ -1620,7 +1628,7 @@ msgstr "Abiria huona haya kwenye kadi yako"
 
 #: priv/static/app.js
 msgid "Riders see these on your card. Add one to go online."
-msgstr "Abiria huona haya kwenye kadi yako. Ongeza moja ili uwe mtandaoni."
+msgstr "Abiria huona haya kwenye kadi yako. Ongeza moja ili uanze kazi."
 
 #: priv/static/app.js, priv/static/index.html
 msgid "Riders see this so they can find you"
@@ -1710,7 +1718,7 @@ msgstr "Tafuta"
 msgid "Search by name"
 msgstr "Tafuta kwa jina"
 
-#: priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, priv/static/index.html
 msgid "Search languages"
 msgstr "Tafuta lugha"
 
@@ -1786,7 +1794,7 @@ msgstr "Onyesha au ficha wachangiaji wa ramani"
 msgid "Shown wherever the app shows its car or raised hand — on buttons and the map."
 msgstr "Huonyeshwa popote programu inapoonyesha gari lake au mkono ulioinuliwa — kwenye vitufe na kwenye ramani."
 
-#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex, lib/hoodride_web/controllers/setup_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Sign in with Google"
 msgstr "Ingia kwa Google"
 
@@ -1800,7 +1808,7 @@ msgstr "Ondoka"
 
 #: lib/hoodride_web/admin_page.ex
 msgid "Sign out of admin"
-msgstr "Toka kwenye msimamizi"
+msgstr "Ondoka kwenye msimamizi"
 
 #: priv/static/index.html
 msgid "Sign out on all your devices?"
@@ -1810,13 +1818,13 @@ msgstr "Ungependa kuondoka kwenye vifaa vyako vyote?"
 msgid "Sign-in didn't work — try again."
 msgstr "Kuingia hakukufanikiwa — jaribu tena."
 
-#: lib/hoodride_web/admin_auth.ex, lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/auth_controller.ex
+#: lib/hoodride_web/admin_auth.ex, lib/hoodride_web/controllers/admin_controller.ex
 msgid "Sign-in is busy right now — try again in a moment."
 msgstr "Kuingia kuna msongamano sasa hivi — jaribu tena baada ya muda mfupi."
 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Signed out of the admin panel — sign in again to see the update."
-msgstr "Umetolewa kwenye paneli ya msimamizi — ingia tena ili uone sasisho."
+msgstr "Umeondoka kwenye akaunti kwenye paneli ya msimamizi — ingia tena ili uone sasisho."
 
 #: priv/static/app.js
 msgid "Signing in…"
@@ -1863,6 +1871,10 @@ msgstr "Bado tunatafuta ulipo — jaribu tena baada ya muda mfupi, au gusa 📍 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Stop their reports"
 msgstr "Zuia ripoti zake"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Switch accounts"
+msgstr "Badilisha akaunti"
 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Switched back to {old}, which didn't answer."
@@ -2022,7 +2034,7 @@ msgstr "Kivinjari hiki hakiwezi kuonyesha ramani — washa uongezaji kasi wa mau
 
 #: priv/static/index.html
 msgid "This can't be undone. Your account is removed, you're taken off the map, your conversations are closed, and you're signed out on every device. Signing in again later starts a new account."
-msgstr "Hatua hii haiwezi kutenduliwa. Akaunti yako itafutwa, utaondolewa kwenye ramani, mazungumzo yako yatafungwa na utatolewa kwenye vifaa vyote. Ukiingia tena baadaye, utaanza akaunti mpya."
+msgstr "Hatua hii haiwezi kutenduliwa. Akaunti yako itafutwa, utaondolewa kwenye ramani, mazungumzo yako yatafungwa na utaondolewa kwenye akaunti kwenye vifaa vyote. Ukiingia tena baadaye, utaanza akaunti mpya."
 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "This is the newest version."
@@ -2084,7 +2096,7 @@ msgstr "Majaribio mengi mno — subiri dakika chache, kisha ujaribu tena."
 msgid "Trips"
 msgstr "Safari"
 
-#: lib/hoodride_web/controllers/page_controller.ex, priv/static/app.js
+#: lib/hoodride_web/controllers/page_controller.ex, lib/hoodride_web/sign_in_page.ex, priv/static/app.js
 msgid "Try again"
 msgstr "Jaribu tena"
 
@@ -2144,7 +2156,7 @@ msgstr "Hadi maeneo 10 — ondoa moja ili kuongeza jingine"
 msgid "Update asked for"
 msgstr "Sasisho limeombwa"
 
-#: priv/static/app.js
+#: lib/hoodride_web/admin_page.ex, priv/static/app.js
 msgid "Update available — tap to reload"
 msgstr "Sasisho linapatikana — gusa ili upakie upya"
 
@@ -2352,6 +2364,10 @@ msgstr "Gari lako"
 msgid "Your community's pages, shown under the sign-in buttons and in the app's menu. Leave a box empty to hide it."
 msgstr "Kurasa za jumuiya yako, chini ya vitufe vya kuingia na kwenye menyu ya programu. Acha kisanduku kitupu ili kukificha."
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Your legal pages don't have your details yet. Add your name or your company's name, and a contact email."
+msgstr "Kurasa zako za kisheria bado hazina maelezo yako. Ongeza jina lako au la kampuni yako, na barua pepe ya mawasiliano."
+
 #: priv/static/app.js
 msgid "Your name and photo come from {provider}"
 msgstr "Jina na picha yako vinatoka {provider}"
@@ -2498,7 +2514,7 @@ msgstr "fungua ⋮ › Settings › Site settings › Exceptions › tovuti hii 
 
 #: priv/static/index.html
 msgid "or go to {site} on your phone"
-msgstr "au nenda {site} kwenye simu yako"
+msgstr "au kwenye simu yako, nenda kwenye {site}"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "rider"
@@ -2699,7 +2715,7 @@ msgstr "{name} anataka safari"
 
 #: priv/static/app.js
 msgid "{name}'s gone offline — try another driver"
-msgstr "{name} hayupo mtandaoni tena — jaribu dereva mwingine"
+msgstr "{name} hayupo kazini tena — jaribu dereva mwingine"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "{network}: not a link to that site (https only)."
@@ -2971,11 +2987,11 @@ msgstr "🟢 Uko kazini · bado hakuna mtu karibu"
 
 #: priv/static/app.js
 msgid "🧭 Navigate to destination"
-msgstr "🧭 Ongoza hadi unakoenda"
+msgstr "🧭 Elekeza njia hadi unakoenda"
 
 #: priv/static/app.js
 msgid "🧭 Navigate to pickup"
-msgstr "🧭 Ongoza hadi mahali pa kuchukuliwa"
+msgstr "🧭 Elekeza njia hadi mahali pa kuchukuliwa"
 
 #: priv/static/app.js
 msgid "🧭 Open in maps"

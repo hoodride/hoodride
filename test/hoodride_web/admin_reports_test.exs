@@ -104,10 +104,67 @@ defmodule HoodrideWeb.AdminReportsTest do
     assert nav =~ ~r{href="/admin/reports"[^>]*>[^<]*<span class="admin-badge"[^>]*>1</span>}
   end
 
+  # (each tab its own: the menu's number is both together)
+  test "the tabs: Reports its count, Appeals its own", %{ann: ann} do
+    body = ann |> admin_conn() |> get("/admin/reports") |> html_response(200)
+    [tabs] = Regex.run(~r{<nav class="admin-tabs".*?</nav>}s, body)
+    assert tabs =~ ~r{href="/admin/reports"[^>]*>[^<]*<span class="admin-badge"[^>]*>1</span>}
+    refute tabs =~ ~r{href="/admin/appeals"[^>]*>[^<]*<span class="admin-badge"}
+  end
+
+  # (the owner's example, 2026-12-31) one of each: the menu 2, each tab 1;
+  # each handled: its own tab's gone, the menu one less, then none
+  test "one report and one appeal: the menu 2, each tab 1 — then each handled", %{
+    ann: ann,
+    bo: bo,
+    cy: cy
+  } do
+    :ok = Moderation.ban(cy.id, "Spam", "google:g-ann")
+    :ok = Moderation.appeal(cy.id, "sorry")
+
+    count = fn html, nav, href ->
+      [within] = Regex.run(~r{<nav class="#{nav}".*?</nav>}s, html)
+
+      case Regex.run(
+             ~r{href="#{href}"[^>]*>[^<]*<span class="admin-badge"[^>]*>(\d+)</span>},
+             within
+           ) do
+        [_, n] -> String.to_integer(n)
+        nil -> nil
+      end
+    end
+
+    counts = fn page ->
+      html = ann |> admin_conn() |> get(page) |> html_response(200)
+
+      {count.(html, "admin-nav", "/admin/reports"), count.(html, "admin-tabs", "/admin/reports"),
+       count.(html, "admin-tabs", "/admin/appeals")}
+    end
+
+    for page <- ["/admin/reports", "/admin/appeals"], do: assert(counts.(page) == {2, 1, 1}, page)
+
+    [a] = Moderation.waiting_appeals()
+    :ok = Moderation.decide(a.id, :keep, "google:g-ann")
+
+    for page <- ["/admin/reports", "/admin/appeals"],
+        do: assert(counts.(page) == {1, 1, nil}, page)
+
+    :ok = Reports.dismiss(bo.id, "google:g-ann")
+    assert counts.("/admin/reports") == {nil, nil, nil}
+  end
+
+  test "two people reporting the same person: counted once, on the tab too", %{ann: ann, bo: bo} do
+    {:ok, di} = Accounts.upsert_oauth_user(%{provider: "google", provider_id: "g-di", name: "Di"})
+    :ok = Reports.report(di.id, bo.id, "other", "again")
+    body = ann |> admin_conn() |> get("/admin/reports") |> html_response(200)
+    [tabs] = Regex.run(~r{<nav class="admin-tabs".*?</nav>}s, body)
+    assert tabs =~ ~r{href="/admin/reports"[^>]*>[^<]*<span class="admin-badge"[^>]*>1</span>}
+  end
+
   test "none: said so", %{ann: ann, bo: bo} do
     :ok = Reports.dismiss(bo.id, "google:g-ann")
     body = ann |> admin_conn() |> get("/admin/reports") |> html_response(200)
-    assert body =~ "No reports waiting."
+    assert body =~ "No reports waiting"
   end
 
   # (round 40: the branches no test reached)

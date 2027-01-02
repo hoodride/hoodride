@@ -65,12 +65,19 @@ defmodule HoodrideWeb.HttpBudget do
       {:deny, _} ->
         wait = max(Hoodride.RateBudget.wait_ms(key, name, per_minute, burst), 1)
 
-        conn
-        |> put_resp_header("retry-after", Integer.to_string(div(wait + 999, 1000)))
-        |> put_resp_header("cache-control", "no-store")
-        |> put_resp_content_type("application/json")
-        |> send_resp(429, Jason.encode!(%{error: "rate_limited", retry_ms: wait}))
-        |> halt()
+        # (a sign-in link opened in the browser: a page — HoodrideWeb.SignInPage)
+        if name == :sign_in and HoodrideWeb.SignInPage.asked?(conn),
+          do: conn |> HoodrideWeb.SignInPage.busy(429, wait) |> halt(),
+          else: refused(conn, wait)
     end
+  end
+
+  defp refused(conn, wait) do
+    conn
+    |> put_resp_header("retry-after", Integer.to_string(div(wait + 999, 1000)))
+    |> put_resp_header("cache-control", "no-store")
+    |> put_resp_content_type("application/json")
+    |> send_resp(429, Jason.encode!(%{error: "rate_limited", retry_ms: wait}))
+    |> halt()
   end
 end

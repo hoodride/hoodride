@@ -187,7 +187,7 @@ defmodule HoodrideWeb.FacebookLoginTest do
         get(recycle(conn1), "/auth/facebook/callback", %{"code" => "c-1", "state" => q["state"]})
 
       assert conn1.status == 503
-      assert conn1.resp_body =~ "sign-in failed — go back and try again"
+      assert conn1.resp_body =~ "Sign-in didn&#39;t work"
       Hoodride.Repo.query!("ALTER TABLE users_away RENAME TO users")
       assert me(recycle(conn1)) == nil
 

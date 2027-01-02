@@ -43,6 +43,49 @@ defmodule HoodrideWeb.ApprovalsWebTest do
       assert id == u.id
     end
 
+    # (the owner's Bobby, 2026-12-31) joined with Everyone on, the setting
+    # then Off, then Drivers only: never asked to drive — not in the queue,
+    # the app offers Apply; his own Apply puts him there; Everyone on again:
+    # opening the app asks again
+    test "joined under Everyone, then Off, then Drivers only: not waiting until he applies", %{
+      u: u
+    } do
+      state = fn -> u |> conn_for() |> get("/api/state") |> json_response(200) end
+      assert state.()["approval"]["status"] == "waiting"
+      :ok = Approvals.set_mode("off", "google:a")
+      :ok = Approvals.set_mode("drivers", "google:a")
+      assert Approvals.waiting() == []
+      assert state.()["drive"]["status"] == "none"
+      assert Approvals.waiting() == [], "opening the app under Drivers only asks nothing"
+
+      :ok = Approvals.apply(u.id)
+      assert [_] = Approvals.waiting()
+      assert state.()["drive"]["status"] == "waiting"
+
+      Hoodride.Repo.update_all(Hoodride.Accounts.User, set: [applied_at: nil])
+      :ok = Approvals.set_mode("everyone", "google:a")
+      assert state.()["approval"]["status"] == "waiting"
+      assert [_] = Approvals.waiting()
+    end
+
+    test "Everyone turned off as the app opens: answered as the setting is, nobody queued", %{
+      u: u
+    } do
+      on_exit(&Hoodride.RaceHooks.clear/0)
+
+      for mode <- ["drivers", "off"] do
+        :ok = Approvals.set_mode("everyone", "google:a")
+        Hoodride.RaceHooks.set(:opening, fn -> Approvals.set_mode(mode, "google:a") end)
+        conn = u |> conn_for() |> get("/api/state")
+        body = json_response(conn, 200)
+        Hoodride.RaceHooks.clear()
+        refute Map.has_key?(body, "approval")
+        assert body["drive"]["status"] == if(mode == "drivers", do: "none")
+        refute get_session(conn, :approval_pending)
+        assert Accounts.get_user(u.id).applied_at == nil
+      end
+    end
+
     test "turned down: the screen says so, with the reason", %{u: u} do
       :ok = Approvals.reject(u.id, "Not from our area", "google:a")
       body = u |> conn_for() |> get("/api/state") |> json_response(200)

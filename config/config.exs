@@ -131,8 +131,8 @@ config :hoodride, :warm_start, path: :next_to_database, max_age_ms: 600_000, max
 config :hoodride, :map_batch_ms, 500
 
 # the community links shown before the admin sets any (Hoodride.Links —
-# admin batch 2): Hood Ride's own Discord, as before. An install of its own
-# changes or clears them in its admin panel.
+# admin batch 2): Hood Ride's own Discord. On a server only at hoodride.app:
+# any other install starts with none (runtime.exs).
 config :hoodride, :community_links, [{"discord", "https://discord.gg/ehce7eGQFt"}]
 
 # Database changes the version before can't run on fail the precommit

@@ -39,8 +39,125 @@ defmodule HoodrideWeb.SetupWebTest do
     Application.put_env(:hoodride, :google_client_secret, secret)
   end
 
-  defp linked,
-    do: build_conn() |> get("/admin/claim?code=" <> Admin.new_claim_code())
+  # (its language picked already: the first question, tested by itself)
+  defp linked, do: "hoodride_lang" |> then(&put_req_cookie(build_conn(), &1, "en")) |> opened()
+
+  defp opened(conn), do: get(conn, "/admin/claim?code=" <> Admin.new_claim_code())
+
+  # (owner, 2026-12-31) the picker in the corner went unseen: asked first
+  test "the first question: the language, the browser's own ticked; picked, kept and never asked again" do
+    conn = build_conn() |> put_req_header("accept-language", "es-MX,en;q=0.5") |> opened()
+    asked = get(conn, "/admin/setup")
+    page = html_response(asked, 200)
+    assert page =~ "<h2>Elige tu idioma</h2>"
+    assert page =~ ">Continuar</button>"
+    assert page =~ ~s(<input type="radio" name="lang" value="es" checked>)
+    assert length(String.split(page, " checked")) == 2
+
+    assert length(String.split(page, ~s(type="radio"))) - 1 ==
+             length(Hoodride.I18n.on()) - 1
+
+    # one list on the page, no steps yet, nothing kept until it's picked
+    refute page =~ "admin-lang"
+    refute page =~ "setup-steps"
+    assert asked.resp_cookies["hoodride_lang"] == nil
+    [_, token] = Regex.run(~r/name="_csrf_token" value="([^"]+)"/, page)
+
+    pick = fn lang ->
+      asked
+      |> recycle()
+      |> put_req_header("content-type", "application/x-www-form-urlencoded")
+      |> post(
+        "/admin/setup/language",
+        URI.encode_query(%{"_csrf_token" => token, "lang" => lang})
+      )
+    end
+
+    # (made up: kept nowhere, asked again)
+    for bad <- ["xx", "", "../en"] do
+      made_up = pick.(bad)
+      assert redirected_to(made_up) == "/admin/setup"
+      assert made_up.resp_cookies["hoodride_lang"] == nil
+    end
+
+    picked = pick.("ja")
+    assert redirected_to(picked) == "/admin/setup"
+    assert %{value: "ja", max_age: age, same_site: "Lax"} = picked.resp_cookies["hoodride_lang"]
+    assert age > 360 * 86_400
+    steps = picked |> get("/admin/setup") |> html_response(200)
+    assert steps =~ ~s(<html lang="ja")
+    assert steps =~ "setup-steps"
+    assert steps =~ ~s(id="admin-lang")
+  end
+
+  test "the language picked: kept as the app keeps it — https only on an https site; one switched off since is asked again" do
+    for {site, secure} <- [{"https://rides.example.com", true}, {"http://localhost:4000", false}] do
+      %{resp_cookies: %{"hoodride_lang" => cookie}} =
+        HoodrideWeb.Lang.keep(build_conn(), "ja", site)
+
+      assert cookie == %{
+               value: "ja",
+               max_age: 365 * 86_400,
+               path: "/",
+               same_site: "Lax",
+               secure: secure,
+               http_only: false
+             }
+    end
+
+    conn = build_conn() |> put_req_cookie("hoodride_lang", "ja") |> opened()
+    assert conn |> get("/admin/setup") |> html_response(200) =~ "setup-steps"
+    Application.put_env(:hoodride, :languages, ["en", "es"])
+    on_exit(fn -> Application.put_env(:hoodride, :languages, :all) end)
+    page = conn |> get("/admin/setup") |> html_response(200)
+    assert page =~ "Choose your language"
+    assert length(String.split(page, ~s(type="radio"))) - 1 == 2
+  end
+
+  # (hunt 2, 2026-12-31: raw JSON for the one setting a server up)
+  test "the database busy: said so on a page, and nothing lost" do
+    conn = linked()
+    Repo.query!("ALTER TABLE admin_claims RENAME TO admin_claims_away")
+
+    page = get(conn, "/admin/setup")
+    assert html_response(page, 503) =~ "load this page right now"
+    assert [_] = get_resp_header(page, "retry-after")
+
+    for {path, back} <- [
+          {"/admin/setup/keys", "/admin/setup?change=1&wrong=save"},
+          {"/admin/setup/language", "/admin/setup"}
+        ],
+        do: assert(conn |> post(path, %{"id" => @id, "lang" => "es"}) |> redirected_to() == back)
+
+    Repo.query!("ALTER TABLE admin_claims_away RENAME TO admin_claims")
+    assert conn |> get("/admin/setup") |> html_response(200) =~ "setup-steps"
+  end
+
+  test "the language's form needs the page's own token" do
+    conn = opened(build_conn())
+
+    assert_error_sent 403, fn ->
+      conn
+      |> recycle()
+      |> put_private(:plug_skip_csrf_protection, false)
+      |> post("/admin/setup/language", %{"lang" => "es"})
+    end
+  end
+
+  test "the language isn't asked in the middle of a step, nor when there's one, nor of a stranger" do
+    # (a browser that keeps no pick: its answer still shown)
+    conn = opened(build_conn())
+    assert conn |> get("/admin/setup?change=1") |> html_response(200) =~ "setup-steps"
+    assert conn |> get("/admin/setup?change=1&wrong=id") |> html_response(200) =~ "setup-steps"
+
+    assert build_conn()
+           |> post("/admin/setup/language", %{"lang" => "es"})
+           |> redirected_to() == "/admin"
+
+    Application.put_env(:hoodride, :languages, ["en"])
+    on_exit(fn -> Application.put_env(:hoodride, :languages, :all) end)
+    assert conn |> get("/admin/setup") |> html_response(200) =~ "setup-steps"
+  end
 
   defp save(conn, id, secret) do
     page = get(conn, "/admin/setup?change=1")
@@ -53,6 +170,30 @@ defmodule HoodrideWeb.SetupWebTest do
       "/admin/setup/keys",
       URI.encode_query(%{"_csrf_token" => token, "id" => id, "secret" => secret})
     )
+  end
+
+  # (2026-12-31) the installer turns the bot check on from the start: the
+  # first admin's own sign-in, right after the keys, passes it too
+  test "the bot check on: the sign-in after the keys carries it" do
+    Application.put_env(:hoodride, :turnstile_site_key, "0x4AAsite")
+    Application.put_env(:hoodride, :turnstile_secret, "0x4AAsecret")
+
+    keys(@id, @secret)
+
+    on_exit(fn ->
+      for k <- [:turnstile_site_key, :turnstile_secret], do: Application.delete_env(:hoodride, k)
+    end)
+
+    # (a plain link there: the start refused, nobody could finish an install)
+    body = linked() |> get("/admin/setup") |> html_response(200)
+    assert body =~ ~r/id="admin-google"[^>]* data-turnstile="0x4AAsite"/
+    # …where the check draws itself, and what it says when it doesn't pass
+    for id <- ~w(turnstile-box admin-blocked admin-failed admin-unavailable),
+        do: assert(body =~ ~s(id="#{id}"), id)
+
+    # off: the plain link
+    Application.delete_env(:hoodride, :turnstile_site_key)
+    refute linked() |> get("/admin/setup") |> html_response(200) =~ "data-turnstile"
   end
 
   test "the link opens the keys' page, its code gone from the address" do
@@ -70,6 +211,12 @@ defmodule HoodrideWeb.SetupWebTest do
     [steps] = Regex.run(~r{<ol class="setup-steps">.*?</ol>}s, body)
     assert length(String.split(steps, "<li>")) - 1 == 13
     assert length(String.split(steps, ~s(class="setup-pic"))) - 1 == 12
+
+    # (2026-12-31, the spare-server test) Cloudflare rewrites every address
+    # in a page to "[email protected]" until its own script has run: the
+    # made-up ones in the drawings are marked to be left alone
+    assert length(String.split(steps, "you@gmail.com")) - 1 == 2
+    refute String.replace(steps, ~r{<!--email_off-->.*?<!--/email_off-->}s, "") =~ "@gmail"
     refute steps =~ ~r/\{\w+\}/
 
     address = HoodrideWeb.Endpoint.url() <> "/auth/google/callback"
@@ -123,12 +270,16 @@ defmodule HoodrideWeb.SetupWebTest do
         |> get(path)
         |> html_response(200)
 
-      [list] = Regex.run(~r{<select id="admin-lang".*?</select>}s, body)
-      assert list =~ ~s(<option value="es" lang="es" selected>Español</option>)
-      assert list =~ ">日本語</option>"
+      assert body =~ ~r{<button type="button" id="admin-lang"[^>]*>Español</button>}
+      [list] = Regex.run(~r{<div id="lang-list".*?</div>}s, body)
+
+      assert list =~
+               ~s(<button type="button" data-tag="es" lang="es" aria-current="true"><span dir="auto">Español</span></button>)
+
+      assert list =~ ">日本語</span>"
       refute list =~ "en-XA"
-      assert length(String.split(list, "<option")) - 1 == length(Hoodride.I18n.on()) - 1
-      assert length(String.split(list, " selected")) == 2
+      assert length(String.split(list, "<button")) - 1 == length(Hoodride.I18n.on()) - 1
+      assert length(String.split(list, "aria-current")) == 2
     end
 
     # one language on: nothing to pick

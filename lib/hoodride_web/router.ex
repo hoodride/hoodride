@@ -29,7 +29,7 @@ defmodule HoodrideWeb.Router do
   # (AuthController has the refresh and failed-code limits)
   pipeline :session do
     plug HoodrideWeb.FetchSession
-    plug HoodrideWeb.CurrentUser
+    plug HoodrideWeb.CurrentUser, page: :sign_in
     plug HoodrideWeb.HttpBudget, config: :sign_in_budget, name: :sign_in, by: :address
   end
 
@@ -180,6 +180,7 @@ defmodule HoodrideWeb.Router do
     # (a new server's setup, before anyone can sign in: only with its
     # one-time link — HoodrideWeb.SetupController)
     get "/setup", SetupController, :page
+    post "/setup/language", SetupController, :language
     post "/setup/keys", SetupController, :keys
     post "/sign-out", AdminController, :sign_out
   end
@@ -226,7 +227,9 @@ defmodule HoodrideWeb.Router do
     plug Plug.Parsers,
       parsers: [:multipart],
       pass: ["*/*"],
-      length: Hoodride.Limits.brand_upload_bytes()
+      # (the files, all together; and the words beside them, kept in memory)
+      file_length: Hoodride.Limits.brand_upload_bytes(),
+      length: Hoodride.Limits.admin_form_bytes()
   end
 
   scope "/admin", HoodrideWeb do

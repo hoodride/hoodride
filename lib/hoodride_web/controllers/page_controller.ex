@@ -172,11 +172,14 @@ defmodule HoodrideWeb.PageController do
     if qr_shown?(host),
       do: html,
       else:
-        String.replace(
+        Enum.reduce(
+          [
+            {~s(<div class="desktop-scan">), ~s(<div class="desktop-scan" hidden>)},
+            {~s(desktop-or" data-t>), ~s(desktop-or" hidden data-t>)},
+            {~s(desktop-go" hidden data-t>), ~s(desktop-go" data-t>)}
+          ],
           html,
-          ~s(<div class="desktop-scan">),
-          ~s(<div class="desktop-scan" hidden>),
-          global: false
+          fn {from, to}, html -> String.replace(html, from, to, global: false) end
         )
   end
 

@@ -199,5 +199,9 @@
   }
 
   load(null);
-  return { load, t, tc, tn, fill, translatePage, lang: () => lang, CTX, PLURAL };
+  // a short message shown on its own ("Report sent"): without the period its
+  // text ends in — as the server's Hoodride.I18n.short, which says why
+  const short = (text) => text.replace(/\s*[.。।።۔]$/u, "");
+
+  return { load, t, tc, tn, short, fill, translatePage, lang: () => lang, CTX, PLURAL };
 });

@@ -201,12 +201,12 @@ defmodule HoodrideWeb.AdminHistoryTest do
   test "People's filter with no one in it: said as that, not as a search", %{ann: ann} do
     for view <- ~w(approved rejected) do
       html = admin_conn(ann) |> get("/admin/people?view=#{view}") |> html_response(200)
-      refute html =~ "No one by that name.", view
-      assert html =~ "Nothing yet.", view
+      refute html =~ "No one by that name", view
+      assert html =~ "Nothing yet", view
     end
 
     html = admin_conn(ann) |> get("/admin/people?view=rejected&q=Zzz") |> html_response(200)
-    assert html =~ "No one by that name."
+    assert html =~ "No one by that name"
   end
 
   test "People: All, Approved, Rejected — A→Z; a search keeps the filter", %{ann: ann} do

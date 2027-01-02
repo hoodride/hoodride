@@ -49,15 +49,11 @@ defmodule HoodrideWeb.AdminApprovalsTest do
     |> post(path, URI.encode_query(Map.put(fields, "_csrf_token", token_from(html))))
   end
 
-  test "Home: the setting — its three choices, the one in force checked, how many it would stop",
-       %{ann: ann} do
+  test "Home: the setting — its three choices, the one in force checked", %{ann: ann} do
     body = ann |> admin_conn() |> get("/admin") |> html_response(200)
     assert body =~ ~s(action="/admin/approval")
     for v <- ~w(off drivers everyone), do: assert(body =~ ~s(name="mode" value="#{v}"))
     assert body =~ ~r{value="off" checked}
-    # Bo (Ann is an admin: never counted)
-    # (no plural forms to translate: a count after a colon)
-    assert body =~ "Accounts that would need approval now: 1"
   end
 
   test "saved: in force, told; anything else refused", %{ann: ann} do
@@ -368,7 +364,7 @@ defmodule HoodrideWeb.AdminApprovalsTest do
 
       assert redirected_to(conn) == back
       told = ann |> admin_conn() |> get(back) |> html_response(200)
-      assert told =~ ~s(<p class="admin-ok" role="status">Already approved.</p>), back
+      assert told =~ ~s(<p class="admin-ok" role="status">Already approved</p>), back
       refute told =~ "data-result", back
     end
   end
@@ -456,7 +452,7 @@ defmodule HoodrideWeb.AdminApprovalsTest do
     assert Approvals.status(Accounts.get_user(bo.id)) == {:approved, nil}
   end
 
-  test "Reject with a reason: told; the reason kept; the page says Rejected.", %{ann: ann, bo: bo} do
+  test "Reject with a reason: told; the reason kept; the page says Rejected", %{ann: ann, bo: bo} do
     :ok = Approvals.apply(bo.id)
 
     conn =
@@ -471,7 +467,7 @@ defmodule HoodrideWeb.AdminApprovalsTest do
     assert Approvals.status(Accounts.get_user(bo.id)) == {:rejected, "Not from here"}
     # (the page it comes back to says so — "Rejected.", owner 2026-12-12)
     body = ann |> admin_conn() |> get("/admin/approvals?done=rejected") |> html_response(200)
-    assert body =~ "Rejected."
+    assert body =~ "Rejected"
     refute body =~ "Turned down"
   end
 
@@ -574,6 +570,25 @@ defmodule HoodrideWeb.AdminApprovalsTest do
     # (round 17) approvals off: nothing waits on an admin — no badge
     :ok = Approvals.set_mode("off", "google:g-ann")
     refute nav.() =~ ~r{href="/admin/people"[^>]*>[^<]*<span class="admin-badge"}
+  end
+
+  # (owner, 2026-12-31) People said 1, and nothing said which tab
+  test "the Approvals tab has the same count; none while approvals are off", %{ann: ann, bo: bo} do
+    :ok = Approvals.set_mode("drivers", "google:g-ann")
+    :ok = Approvals.apply(bo.id)
+
+    tabs = fn ->
+      body = ann |> admin_conn() |> get("/admin/people") |> html_response(200)
+      [tabs] = Regex.run(~r{<nav class="admin-tabs".*?</nav>}s, body)
+      tabs
+    end
+
+    assert tabs.() =~
+             ~r{href="/admin/approvals"[^>]*>[^<]*<span class="admin-badge"[^>]*>1</span>}
+
+    refute tabs.() =~ ~r{href="/admin/people"[^>]*>[^<]*<span class="admin-badge"}
+    :ok = Approvals.set_mode("off", "google:g-ann")
+    refute tabs.() =~ "admin-badge"
   end
 
   test "People: someone not approved, with approvals on — Approve there too", %{ann: ann, bo: bo} do

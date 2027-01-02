@@ -248,8 +248,7 @@ defmodule HoodrideWeb.GoogleRefreshWiringTest do
     # waits, said again by location at the ride's start: owner (b), later
     # list #13, 2026-12-08)
     assert @app =~ "message: (text) => queueMicrotask(() => onLocMessage(text)),"
-    assert @app =~ "  transientBanner(text, 12000, true);
-}"
+    assert @app =~ "  transientBanner(text, stays ? BANNER_STAYS_MS : 12000, true);"
     [redraw] = Regex.run(~r/redrawBanner: \(\) => \{\n.*?\n    \},/s, @app)
     assert redraw =~ "clearTimeout(bannerTimer);"
     assert redraw =~ "bannerTimer = null;"

@@ -39,11 +39,7 @@ msgstr "સ્વીકારી રહ્યાં છીએ…"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Accounts"
-msgstr "ખાતાં"
-
-#: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Accounts that would need approval now: {n}"
-msgstr "હવે મંજૂરીની જરૂર પડે એવાં ખાતાં: {n}"
+msgstr "એકાઉન્ટ"
 
 #: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex
 msgid "Activity"
@@ -151,12 +147,12 @@ msgid "Amounts in ride requests and Trips are shown in it."
 msgstr "રાઇડ વિનંતીઓ અને સફરોમાં રકમ તેમાં બતાવાય છે."
 
 #: priv/static/app.js
-msgid "An admin sees your name and photo, and approves or turns it down."
+msgid "An admin sees your name and photo, and approves or rejects your application."
 msgstr "એક એડમિન તમારું નામ અને ફોટો જુએ છે, અને મંજૂરી આપે છે અથવા નકારે છે."
 
 #: priv/static/app.js
 msgid "An admin will look at your account. This screen updates by itself."
-msgstr "એક એડમિન તમારું ખાતું તપાસશે. આ સ્ક્રીન આપમેળે અપડેટ થાય છે."
+msgstr "એક એડમિન તમારું એકાઉન્ટ તપાસશે. આ સ્ક્રીન આપમેળે અપડેટ થાય છે."
 
 #: priv/static/index.html
 msgid "Appeal"
@@ -377,15 +373,15 @@ msgstr "રિપોર્ટ કરી શકતા નથી"
 
 #: priv/static/app.js
 msgid "Can't save changes on this phone"
-msgstr "આ ફોન પર ફેરફારો સાચવી શકાતા નથી"
+msgstr "આ ફોન પર ફેરફારો સેવ કરી શકાતા નથી"
 
 #: priv/static/app.js
 msgid "Can't save more on this phone"
-msgstr "આ ફોન પર વધુ સાચવી શકાતું નથી"
+msgstr "આ ફોન પર વધુ સેવ કરી શકાતું નથી"
 
 #: priv/static/app.js
 msgid "Can't save on this phone"
-msgstr "આ ફોન પર સાચવી શકાતું નથી"
+msgstr "આ ફોન પર સેવ કરી શકાતું નથી"
 
 #: lib/hoodride_web/admin_page.ex, priv/static/index.html
 msgid "Cancel"
@@ -403,7 +399,7 @@ msgstr "{name} પાસેની વિનંતી રદ કરો"
 msgid "Cancel your ride request first"
 msgstr "પહેલાં તમારી રાઇડની વિનંતી રદ કરો"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Cancel your ride request first."
 msgstr "પહેલાં તમારી રાઇડની વિનંતી રદ કરો."
 
@@ -480,6 +476,10 @@ msgid "Checking…"
 msgstr "તપાસી રહ્યાં છીએ…"
 
 #: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Choose your language"
+msgstr "તમારી ભાષા પસંદ કરો"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
 msgid "Choose {external}, then press {next}."
 msgstr "{external} પસંદ કરો, પછી {next} પર ટૅપ કરો."
 
@@ -538,6 +538,10 @@ msgstr "કનેક્શનમાં સમસ્યા. ફરી પ્ર�
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Contact email"
 msgstr "સંપર્ક ઇમેઇલ"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Continue"
+msgstr "ચાલુ રાખો"
 
 #: priv/static/index.html
 msgid "Continue with Facebook"
@@ -649,7 +653,7 @@ msgstr "અત્યારે રિફ્રેશ કરી શકાયું
 
 #: priv/static/app.js
 msgid "Couldn't save it on this phone"
-msgstr "આ ફોન પર સાચવી શકાયું નહીં"
+msgstr "આ ફોન પર સેવ કરી શકાયું નહીં"
 
 #: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex, lib/hoodride_web/controllers/setup_controller.ex, priv/static/app.js
 msgid "Couldn't save right now — try again in a moment."
@@ -822,7 +826,7 @@ msgstr "રાઇડ પૂરી કરો"
 msgid "End your ride first"
 msgstr "પહેલાં તમારી રાઇડ પૂરી કરો"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "End your ride first."
 msgstr "પહેલાં તમારી રાઇડ પૂરી કરો."
 
@@ -877,6 +881,10 @@ msgstr "તમારા ટર્મિનલ પર પાછા જાઓ અ�
 #: priv/static/notfound.html
 msgid "Go to {brand}"
 msgstr "{brand} પર જાઓ"
+
+#: priv/static/index.html
+msgid "Go to {site} on your phone"
+msgstr "તમારા ફોન પર {site} પર જાઓ"
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -1132,7 +1140,7 @@ msgstr "નેવિગેશન ઍપ"
 msgid "Need a ride"
 msgstr "રાઇડ જોઈએ છે"
 
-#: priv/static/app.js
+#: lib/hoodride_web/admin_page.ex, priv/static/app.js
 msgid "Neighbor"
 msgstr "પડોશી"
 
@@ -1154,7 +1162,7 @@ msgstr "સૌથી નવું વર્ઝન: {version}"
 
 #: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No account"
-msgstr "કોઈ ખાતું નથી"
+msgstr "કોઈ એકાઉન્ટ નથી"
 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "No answer from the server — still asking."
@@ -1168,7 +1176,7 @@ msgstr "બાકી કોઈ અપીલ નથી."
 msgid "No decided appeals."
 msgstr "નિર્ણય થયેલી કોઈ અપીલ નથી."
 
-#: priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, priv/static/index.html
 msgid "No languages found"
 msgstr "કોઈ ભાષા મળી નથી"
 
@@ -1470,7 +1478,7 @@ msgstr "નકારવામાં આવ્યું."
 
 #: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js, priv/static/index.html
 msgid "Remove"
-msgstr "કાઢો"
+msgstr "દૂર કરો"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Remove as admin: {name}"
@@ -1680,7 +1688,7 @@ msgstr "તમે સાઇન આઉટ કરો ત્યાં સુધી 
 
 #: priv/static/index.html
 msgid "Saved places"
-msgstr "સાચવેલી જગ્યાઓ"
+msgstr "સેવ કરેલી જગ્યાઓ"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Saved."
@@ -1710,7 +1718,7 @@ msgstr "શોધો"
 msgid "Search by name"
 msgstr "નામથી શોધો"
 
-#: priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, priv/static/index.html
 msgid "Search languages"
 msgstr "ભાષાઓ શોધો"
 
@@ -1786,7 +1794,7 @@ msgstr "નકશાની ક્રેડિટ બતાવો અથવા �
 msgid "Shown wherever the app shows its car or raised hand — on buttons and the map."
 msgstr "ઍપ જ્યાં પણ તેની કાર અથવા ઊંચો કરેલો હાથ બતાવે છે ત્યાં દેખાય છે — બટનો પર અને નકશા પર."
 
-#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex, lib/hoodride_web/controllers/setup_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Sign in with Google"
 msgstr "Google વડે સાઇન ઇન કરો"
 
@@ -1810,9 +1818,9 @@ msgstr "તમારા બધા ડિવાઇસ પરથી સાઇન �
 msgid "Sign-in didn't work — try again."
 msgstr "સાઇન ઇન થયું નહીં — ફરી પ્રયાસ કરો."
 
-#: lib/hoodride_web/admin_auth.ex, lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/auth_controller.ex
+#: lib/hoodride_web/admin_auth.ex, lib/hoodride_web/controllers/admin_controller.ex
 msgid "Sign-in is busy right now — try again in a moment."
-msgstr "સાઇન ઇન અત્યારે વ્યસ્ત છે. થોડી વાર પછી ફરી પ્રયાસ કરો."
+msgstr "સાઇન ઇન અત્યારે વ્યસ્ત છે. થોડી વારમાં ફરી પ્રયાસ કરો."
 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Signed out of the admin panel — sign in again to see the update."
@@ -1864,6 +1872,10 @@ msgstr "હજુ તમારું સ્થાન શોધી રહ્ય�
 msgid "Stop their reports"
 msgstr "તેમના રિપોર્ટ બંધ કરો"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Switch accounts"
+msgstr "એકાઉન્ટ બદલો"
+
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Switched back to {old}, which didn't answer."
 msgstr "પાછા {old} પર ગયા, જેણે જવાબ ન આપ્યો."
@@ -1874,7 +1886,7 @@ msgstr "પાછા {old} પર ગયા."
 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "System settings"
-msgstr "સિસ્ટમ સેટિંગ્સ"
+msgstr "સિસ્ટમ સેટિંગ"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Take back approval"
@@ -1890,7 +1902,7 @@ msgstr "સમાપ્ત કરવા ફરી ટૅપ કરો"
 
 #: priv/static/app.js
 msgid "Tap again to remove"
-msgstr "કાઢવા ફરી ટૅપ કરો"
+msgstr "દૂર કરવા ફરી ટૅપ કરો"
 
 #: priv/static/app.js
 msgid "Tap to remove"
@@ -1906,7 +1918,7 @@ msgstr "શરતો"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "That account is gone."
-msgstr "તે ખાતું હવે નથી."
+msgstr "તે એકાઉન્ટ હવે નથી."
 
 #: priv/static/app.js
 msgid "That account was deleted"
@@ -2006,7 +2018,7 @@ msgstr "આ પેજ એક ટેમ્પ્લેટ છે. તેની �
 
 #: priv/static/index.html
 msgid "This account can't use {brand}"
-msgstr "આ ખાતું {brand} વાપરી શકતું નથી"
+msgstr "આ એકાઉન્ટ {brand} વાપરી શકતું નથી"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "This account isn't the admin."
@@ -2084,7 +2096,7 @@ msgstr "ઘણા પ્રયાસો — થોડી મિનિટ રા�
 msgid "Trips"
 msgstr "સફરો"
 
-#: lib/hoodride_web/controllers/page_controller.ex, priv/static/app.js
+#: lib/hoodride_web/controllers/page_controller.ex, lib/hoodride_web/sign_in_page.ex, priv/static/app.js
 msgid "Try again"
 msgstr "ફરી પ્રયાસ કરો"
 
@@ -2138,13 +2150,13 @@ msgstr "જોખમી ડ્રાઇવિંગ"
 
 #: priv/static/app.js, priv/static/index.html
 msgid "Up to 10 places — remove one to add another"
-msgstr "વધુમાં વધુ 10 જગ્યાઓ — બીજી ઉમેરવા એક કાઢો"
+msgstr "વધુમાં વધુ 10 જગ્યાઓ — બીજી ઉમેરવા એક દૂર કરો"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Update asked for"
 msgstr "અપડેટ માંગવામાં આવ્યું"
 
-#: priv/static/app.js
+#: lib/hoodride_web/admin_page.ex, priv/static/app.js
 msgid "Update available — tap to reload"
 msgstr "અપડેટ ઉપલબ્ધ છે. ફરી લોડ કરવા માટે ટૅપ કરો"
 
@@ -2212,7 +2224,7 @@ msgstr "સફેદ"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Who needs an admin's OK first. Turned on, accounts made before need it too; admins never do."
-msgstr "કોને પહેલાં એડમિનની સંમતિ જોઈએ. ચાલુ કરવાથી અગાઉનાં ખાતાંને પણ જોઈશે; એડમિનને ક્યારેય નહીં."
+msgstr "કોને પહેલાં એડમિનની સંમતિ જોઈએ. ચાલુ કરવાથી અગાઉનાં એકાઉન્ટને પણ જોઈશે; એડમિનને ક્યારેય નહીં."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Who runs it (a person or a company)"
@@ -2286,7 +2298,7 @@ msgstr "તમે ફરીથી એકબીજાને જોઈ અને �
 
 #: priv/static/index.html
 msgid "You'll be taken off the map, and your chats, trips, saved places and phone number on this phone will be removed."
-msgstr "તમને નકશા પરથી દૂર કરવામાં આવશે, અને આ ફોન પરની તમારી ચૅટ, સફરો, સાચવેલી જગ્યાઓ અને ફોન નંબર કાઢી નાખવામાં આવશે."
+msgstr "તમને નકશા પરથી દૂર કરવામાં આવશે, અને આ ફોન પરની તમારી ચૅટ, સફરો, સેવ કરેલી જગ્યાઓ અને ફોન નંબર કાઢી નાખવામાં આવશે."
 
 #: priv/static/rehydrate.js
 msgid "You're no longer online — tap GO ONLINE to drive again"
@@ -2352,13 +2364,17 @@ msgstr "તમારી કાર"
 msgid "Your community's pages, shown under the sign-in buttons and in the app's menu. Leave a box empty to hide it."
 msgstr "તમારા સમુદાયનાં પેજ, સાઇન-ઇન બટનની નીચે અને ઍપના મેનૂમાં દેખાય છે. છુપાવવા બૉક્સ ખાલી રાખો."
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Your legal pages don't have your details yet. Add your name or your company's name, and a contact email."
+msgstr "તમારા કાનૂની પેજમાં હજી તમારી વિગતો નથી. તમારું નામ અથવા તમારી કંપનીનું નામ અને સંપર્ક ઇમેઇલ ઉમેરો."
+
 #: priv/static/app.js
 msgid "Your name and photo come from {provider}"
 msgstr "તમારું નામ અને ફોટો {provider} પરથી આવે છે"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Your own Privacy Policy page (optional)"
-msgstr "તમારું પોતાનું ગોપનીયતા નીતિ પેજ (વૈકલ્પિક)"
+msgstr "તમારું પોતાનું પ્રાઇવસી પૉલિસી પેજ (વૈકલ્પિક)"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Your own Terms of Use page (optional)"

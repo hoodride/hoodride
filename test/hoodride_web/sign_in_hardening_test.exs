@@ -85,7 +85,7 @@ defmodule HoodrideWeb.SignInHardeningTest do
       calls = counting(HoodrideWeb.Google, &refused/1)
       {conn, state} = started()
       first = back(conn, "google", state)
-      assert first.status in [502, 302]
+      assert first.status in [403, 503, 302]
 
       # the SAME cookie (as an attacker would save it), again
       again = back(conn, "google", state)

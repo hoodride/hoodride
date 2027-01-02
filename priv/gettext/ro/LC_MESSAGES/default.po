@@ -41,10 +41,6 @@ msgstr "Se acceptă…"
 msgid "Accounts"
 msgstr "Conturi"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Accounts that would need approval now: {n}"
-msgstr "Conturi care ar avea acum nevoie de aprobare: {n}"
-
 #: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex
 msgid "Activity"
 msgstr "Activitate"
@@ -151,8 +147,8 @@ msgid "Amounts in ride requests and Trips are shown in it."
 msgstr "Sumele din cererile de cursă și din Curse sunt afișate în ea."
 
 #: priv/static/app.js
-msgid "An admin sees your name and photo, and approves or turns it down."
-msgstr "Un administrator îți vede numele și fotografia și aprobă sau respinge."
+msgid "An admin sees your name and photo, and approves or rejects your application."
+msgstr "Un administrator îți vede numele și fotografia și îți aprobă sau respinge cererea."
 
 #: priv/static/app.js
 msgid "An admin will look at your account. This screen updates by itself."
@@ -403,7 +399,7 @@ msgstr "Anulează cererea către {name}"
 msgid "Cancel your ride request first"
 msgstr "Mai întâi anulează-ți cererea de cursă"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Cancel your ride request first."
 msgstr "Mai întâi anulează-ți cererea de cursă."
 
@@ -480,6 +476,10 @@ msgid "Checking…"
 msgstr "Se verifică…"
 
 #: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Choose your language"
+msgstr "Alege-ți limba"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
 msgid "Choose {external}, then press {next}."
 msgstr "Alege {external}, apoi atinge {next}."
 
@@ -539,6 +539,10 @@ msgstr "Problemă de conexiune – reîncercăm"
 msgid "Contact email"
 msgstr "E-mail de contact"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Continue"
+msgstr "Continuă"
+
 #: priv/static/index.html
 msgid "Continue with Facebook"
 msgstr "Continuă cu Facebook"
@@ -577,7 +581,7 @@ msgstr "Nu s-a putut bloca – încearcă din nou"
 
 #: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't check right now — try again in a moment"
-msgstr "Nu am putut verifica acum – încearcă din nou peste puțin timp"
+msgstr "Nu am putut verifica acum – încearcă din nou peste câteva momente"
 
 #: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't check your browser — allow challenges.cloudflare.com, or try another browser"
@@ -693,7 +697,7 @@ msgstr "Textul acela nu poate fi folosit — verifică-l și salvează din nou."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Country of who runs it"
-msgstr "Țara operatorului"
+msgstr "Țara celui care îl administrează"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Currency"
@@ -823,7 +827,7 @@ msgstr "Încheie cursa"
 msgid "End your ride first"
 msgstr "Mai întâi încheie cursa"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "End your ride first."
 msgstr "Mai întâi încheie cursa."
 
@@ -878,6 +882,10 @@ msgstr "Întoarce-te în terminal și rulează din nou linia de instalare."
 #: priv/static/notfound.html
 msgid "Go to {brand}"
 msgstr "Mergi la {brand}"
+
+#: priv/static/index.html
+msgid "Go to {site} on your phone"
+msgstr "Intră pe {site} de pe telefon"
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -1133,7 +1141,7 @@ msgstr "Aplicație de navigare"
 msgid "Need a ride"
 msgstr "Am nevoie de o cursă"
 
-#: priv/static/app.js
+#: lib/hoodride_web/admin_page.ex, priv/static/app.js
 msgid "Neighbor"
 msgstr "Vecin"
 
@@ -1169,7 +1177,7 @@ msgstr "Nicio contestație în așteptare."
 msgid "No decided appeals."
 msgstr "Nicio contestație decisă."
 
-#: priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, priv/static/index.html
 msgid "No languages found"
 msgstr "Nu s-au găsit limbi"
 
@@ -1479,7 +1487,7 @@ msgstr "Scoate din administratori: {name}"
 
 #: priv/static/index.html
 msgid "Remove my number"
-msgstr "Șterge numărul meu"
+msgstr "Elimină numărul meu"
 
 #: priv/static/index.html
 msgid "Remove the pin"
@@ -1495,7 +1503,7 @@ msgstr "Eliminat."
 
 #: priv/static/index.html
 msgid "Removing it later stops it being sent on new rides; people you've already ridden with keep it."
-msgstr "Dacă îl ștergi mai târziu, nu mai e trimis la cursele noi; cei cu care ai mers deja îl păstrează."
+msgstr "Dacă îl elimini mai târziu, nu mai e trimis la cursele noi; cei cu care ai mers deja îl păstrează."
 
 #: priv/static/index.html
 msgid "Report"
@@ -1712,7 +1720,7 @@ msgstr "Caută"
 msgid "Search by name"
 msgstr "Caută după nume"
 
-#: priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, priv/static/index.html
 msgid "Search languages"
 msgstr "Caută limbi"
 
@@ -1788,7 +1796,7 @@ msgstr "Afișează sau ascunde sursele hărții"
 msgid "Shown wherever the app shows its car or raised hand — on buttons and the map."
 msgstr "Apare oriunde aplicația își arată mașina sau mâna ridicată — pe butoane și pe hartă."
 
-#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex, lib/hoodride_web/controllers/setup_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Sign in with Google"
 msgstr "Conectează-te cu Google"
 
@@ -1802,7 +1810,7 @@ msgstr "Deconectează-te"
 
 #: lib/hoodride_web/admin_page.ex
 msgid "Sign out of admin"
-msgstr "Ieși din administrare"
+msgstr "Deconectează-te din administrare"
 
 #: priv/static/index.html
 msgid "Sign out on all your devices?"
@@ -1812,7 +1820,7 @@ msgstr "Te deconectezi pe toate dispozitivele tale?"
 msgid "Sign-in didn't work — try again."
 msgstr "Conectarea nu a reușit — încearcă din nou."
 
-#: lib/hoodride_web/admin_auth.ex, lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/auth_controller.ex
+#: lib/hoodride_web/admin_auth.ex, lib/hoodride_web/controllers/admin_controller.ex
 msgid "Sign-in is busy right now — try again in a moment."
 msgstr "Conectarea e aglomerată acum – încearcă din nou peste câteva clipe."
 
@@ -1865,6 +1873,10 @@ msgstr "Încă îți căutăm locul — încearcă din nou peste un moment sau a
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Stop their reports"
 msgstr "Oprește raportările lui"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Switch accounts"
+msgstr "Schimbă contul"
 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Switched back to {old}, which didn't answer."
@@ -2024,7 +2036,7 @@ msgstr "Acest browser nu poate afișa harta – activează accelerarea hardware 
 
 #: priv/static/index.html
 msgid "This can't be undone. Your account is removed, you're taken off the map, your conversations are closed, and you're signed out on every device. Signing in again later starts a new account."
-msgstr "Acțiunea nu poate fi anulată. Contul tău este șters, dispari de pe hartă, conversațiile se închid și sesiunea se încheie pe toate dispozitivele. Dacă te conectezi din nou mai târziu, începi cu un cont nou."
+msgstr "Acțiunea nu poate fi anulată. Contul tău este șters, dispari de pe hartă, conversațiile se închid și te deconectăm de pe toate dispozitivele. Dacă te conectezi din nou mai târziu, începi cu un cont nou."
 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "This is the newest version."
@@ -2086,7 +2098,7 @@ msgstr "Prea multe încercări — așteaptă câteva minute, apoi încearcă di
 msgid "Trips"
 msgstr "Curse"
 
-#: lib/hoodride_web/controllers/page_controller.ex, priv/static/app.js
+#: lib/hoodride_web/controllers/page_controller.ex, lib/hoodride_web/sign_in_page.ex, priv/static/app.js
 msgid "Try again"
 msgstr "Încearcă din nou"
 
@@ -2146,7 +2158,7 @@ msgstr "Până la 10 locuri — elimină unul ca să adaugi altul"
 msgid "Update asked for"
 msgstr "Actualizare cerută"
 
-#: priv/static/app.js
+#: lib/hoodride_web/admin_page.ex, priv/static/app.js
 msgid "Update available — tap to reload"
 msgstr "Actualizare disponibilă – atinge pentru reîncărcare"
 
@@ -2353,6 +2365,10 @@ msgstr "Mașina ta"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Your community's pages, shown under the sign-in buttons and in the app's menu. Leave a box empty to hide it."
 msgstr "Paginile comunității tale, sub butoanele de conectare și în meniul aplicației. Lasă o casetă goală ca s-o ascunzi."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Your legal pages don't have your details yet. Add your name or your company's name, and a contact email."
+msgstr "Paginile tale legale nu au încă datele tale. Adaugă numele tău sau al firmei tale și un e-mail de contact."
 
 #: priv/static/app.js
 msgid "Your name and photo come from {provider}"

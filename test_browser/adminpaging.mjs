@@ -452,7 +452,8 @@ await journey("adminpaging: People and Reports a batch at a time — scrolled to
   // old list's — nothing sent (the row under it is another person's now),
   // as a save's landing (rounds 5, 7, 9)
   step("a search's list landing under a tap: nothing sent for whoever is there now");
-  await ann.goto(`${BASE}/admin/people`);
+  // (the list without her own row: that one has no button to tap)
+  await ann.goto(`${BASE}/admin/people?q=BT-Pg0`);
   // (a settle long enough that a busy PC's slow tap still falls in it — as
   // adminsave's round 10)
   await ann.eval(`(document.querySelector("nav.admin-nav").setAttribute("data-settle-ms", "3000"), true)`);
@@ -485,7 +486,7 @@ await journey("adminpaging: People and Reports a batch at a time — scrolled to
   sent.stop();
   // (round B3) pressed while a search is on its way, lifted once it landed:
   // the old list's tap — nothing sent
-  await ann.goto(`${BASE}/admin/people`);
+  await ann.goto(`${BASE}/admin/people?q=BT-Pg0`);
   await ann.eval(STUB({ match: "/admin/people?q=" }));
   const spot2 = await ann.eval(`(() => { const b = document.querySelector('ul[data-paged] form[action="/admin/people/reports"] button'); b.scrollIntoView({ block: "center" }); const r = b.getBoundingClientRect(); return { x: Math.round(r.left + r.width / 2), y: Math.round(r.top + r.height / 2) }; })()`);
   await ann.eval(typeIn("BT-Pg05"));
@@ -813,7 +814,7 @@ await journey("adminpaging: People and Reports a batch at a time — scrolled to
   // (the page drawn again with as many as were showing — her row back in
   // its place, the last one past the end now, under Show more)
   const liveAq = `[...document.querySelectorAll("ul.admin-people[data-paged] > li:not(.admin-row-done)")].some((l) => l.textContent.includes("BT-Aq053"))`;
-  check((await ann.eval(liveAq)) && (await ann.eval(`!${greyedAq}`)) && (await ann.eval(`document.body.innerText.includes("Approval taken back.")`)), "BT-Aq053 waiting again — her live row back, told", { live: await ann.eval(ROWS), liveAq: await ann.eval(liveAq), greyed: await ann.eval(`!!${greyedAq}`), told: await ann.eval(`document.body.innerText.includes("Approval taken back.")`), toasts: await ann.eval(`[...document.querySelectorAll(".admin-toast, .admin-ok, [data-result]")].map((t) => t.textContent)`), href: await ann.eval(`location.href`) });
+  check((await ann.eval(liveAq)) && (await ann.eval(`!${greyedAq}`)) && (await ann.eval(`document.body.innerText.includes("Approval taken back")`)), "BT-Aq053 waiting again — her live row back, told", { live: await ann.eval(ROWS), liveAq: await ann.eval(liveAq), greyed: await ann.eval(`!!${greyedAq}`), told: await ann.eval(`document.body.innerText.includes("Approval taken back")`), toasts: await ann.eval(`[...document.querySelectorAll(".admin-toast, .admin-ok, [data-result]")].map((t) => t.textContent)`), href: await ann.eval(`location.href`) });
   // (round B4) Undo only for an Approve — a Reject's greyed row has none
   const rejRow = `[...document.querySelectorAll("ul.admin-people[data-paged] > li:not(.admin-row-done)")].find((l) => l.textContent.includes("BT-Aq051"))`;
   await ann.eval(`(${rejRow}.querySelector('[id^="reject-fold-"]').open = true, true)`);
@@ -908,7 +909,7 @@ await journey("adminpaging: People and Reports a batch at a time — scrolled to
   await submitAndWait(ann, `${greyLast}.querySelector(".admin-undo-form button").click()`, `${lastWho}: undone`);
   // (at once, before anything else loads: the page the Undo's answer drew)
   const atOnce = await ann.eval(`({ live: ${liveOf(lastWho)}, grey: !!${greyLast}, rows: ${ROWS} })`);
-  check(!atOnce.grey && atOnce.live === 1, "at once: their live row back — no greyed \"Approved.\" left", { who: lastWho, beforeUndo, ...atOnce });
+  check(!atOnce.grey && atOnce.live === 1, "at once: their live row back — no greyed \"Approved\" left", { who: lastWho, beforeUndo, ...atOnce });
   await ann.eval(toEnd);
   await new Promise((r) => setTimeout(r, 1500));
   const after = await ann.eval(`({ live: ${liveOf(lastWho)}, grey: !!${greyLast}, more: ${MORE} })`);

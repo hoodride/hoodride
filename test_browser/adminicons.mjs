@@ -67,7 +67,7 @@ await journey("adminicons: the admin's own car and raised hand — drawn here, k
 
   step("a wide car (4:1, see-through around it): drawn 192 × 96 here, sent, kept — the card shows it");
   await submitAndWait(ann, pick("car", 800, 200), "the car saved");
-  check((await ann.eval(`document.body.innerText`)).includes("Saved."), "saved");
+  check((await ann.eval(`document.body.innerText`)).includes("Saved"), "saved");
   const car = await sample(ann, "car");
   check(car.length === 2 && car.every((s) => s.startsWith("/brand/car.png?v=")), "the card: her car, on the button and in the marker", car);
   const carFile = await served(ann, car[0]);

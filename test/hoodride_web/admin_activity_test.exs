@@ -217,7 +217,7 @@ defmodule HoodrideWeb.AdminActivityTest do
 
   test "Activity: nothing yet — said so", %{ann: ann} do
     body = ann |> admin_conn() |> get("/admin/activity") |> html_response(200)
-    assert body =~ "Nothing yet."
+    assert body =~ "Nothing yet"
   end
 
   # (privacy: the log names accounts — "google:…" — so it isn't kept for

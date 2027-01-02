@@ -128,7 +128,7 @@ await journey("adminhistory: Resolved reports, Decided appeals, People's Approve
   await server("approve_named HyQ001");
   await submitAndWait(ann, `${qRow}.querySelector('form[action="/admin/approvals/approve"] button').click()`, "already approved");
   const qGrey = `[...document.querySelectorAll(".admin-person.admin-row-done")].find((li) => li.textContent.includes("HyQ001"))`;
-  check((await ann.eval(`${qGrey} ? ${qGrey}.textContent : ""`)).includes("Already approved."), "the row kept, greyed: Already approved.", await ann.eval(`${qGrey} ? ${qGrey}.textContent : ""`));
+  check((await ann.eval(`${qGrey} ? ${qGrey}.textContent : ""`)).includes("Already approved"), "the row kept, greyed: Already approved", await ann.eval(`${qGrey} ? ${qGrey}.textContent : ""`));
   check(!(await ann.eval(`!!document.querySelector("[data-result]")`)), "no error said");
   check(!(await ann.eval(`!!(${qGrey} && ${qGrey}.querySelector(".admin-undo-form"))`)), "no Undo — it wasn't hers");
 

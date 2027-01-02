@@ -126,8 +126,9 @@ defmodule HoodrideWeb.BodyGate do
   # read it only for these methods, and nothing reads a CSP report anywhere
   # but its own address; any other body was read by Bandit after the
   # answer, chunked up to 8 MB):
-  #   * the app's JSON on POST/PUT/PATCH/DELETE (Plug.Parsers' methods —
-  #     read up to the limit, past it refused, the connection closed);
+  #   * the app's JSON on POST/PUT/PATCH/DELETE (Plug.Parsers' methods, and
+  #     QUERY, which the app never sends: closed after — read up to the
+  #     limit, past it refused, the connection closed);
   #   * the browser's CSP reports at POST /api/csp-report, their size
   #     declared (so at most the limit above), while reporting is on —
   #     off, CspReportController answers 404 unread (round 43).

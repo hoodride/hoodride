@@ -41,10 +41,6 @@ msgstr "Menerima…"
 msgid "Accounts"
 msgstr "Akun"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Accounts that would need approval now: {n}"
-msgstr "Akun yang sekarang akan perlu persetujuan: {n}"
-
 #: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex
 msgid "Activity"
 msgstr "Aktivitas"
@@ -151,7 +147,7 @@ msgid "Amounts in ride requests and Trips are shown in it."
 msgstr "Jumlah dalam permintaan tumpangan dan Perjalanan ditampilkan dengannya."
 
 #: priv/static/app.js
-msgid "An admin sees your name and photo, and approves or turns it down."
+msgid "An admin sees your name and photo, and approves or rejects your application."
 msgstr "Admin melihat nama dan foto Anda, lalu menyetujui atau menolak."
 
 #: priv/static/app.js
@@ -403,7 +399,7 @@ msgstr "Batalkan permintaan kepada {name}"
 msgid "Cancel your ride request first"
 msgstr "Batalkan permintaan tumpangan Anda dulu"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Cancel your ride request first."
 msgstr "Batalkan permintaan tumpangan Anda dulu."
 
@@ -480,6 +476,10 @@ msgid "Checking…"
 msgstr "Memeriksa…"
 
 #: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Choose your language"
+msgstr "Pilih bahasa Anda"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
 msgid "Choose {external}, then press {next}."
 msgstr "Pilih {external}, lalu ketuk {next}."
 
@@ -538,6 +538,10 @@ msgstr "Masalah koneksi — mencoba lagi"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Contact email"
 msgstr "Email kontak"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Continue"
+msgstr "Lanjutkan"
 
 #: priv/static/index.html
 msgid "Continue with Facebook"
@@ -795,7 +799,7 @@ msgstr "Pengemudi tidak bisa mengambil perjalanan ini — coba yang lain"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Drivers online now"
-msgstr "Pengemudi yang online sekarang"
+msgstr "Pengemudi yang aktif sekarang"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Drivers only"
@@ -821,7 +825,7 @@ msgstr "Akhiri tumpangan"
 msgid "End your ride first"
 msgstr "Akhiri tumpangan Anda dulu"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "End your ride first."
 msgstr "Akhiri tumpangan Anda dulu."
 
@@ -876,6 +880,10 @@ msgstr "Kembali ke terminal Anda dan jalankan lagi perintah instalasi."
 #: priv/static/notfound.html
 msgid "Go to {brand}"
 msgstr "Buka {brand}"
+
+#: priv/static/index.html
+msgid "Go to {site} on your phone"
+msgstr "Buka {site} di ponsel Anda"
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -1131,7 +1139,7 @@ msgstr "Aplikasi navigasi"
 msgid "Need a ride"
 msgstr "Butuh tumpangan"
 
-#: priv/static/app.js
+#: lib/hoodride_web/admin_page.ex, priv/static/app.js
 msgid "Neighbor"
 msgstr "Tetangga"
 
@@ -1167,7 +1175,7 @@ msgstr "Tidak ada banding yang menunggu."
 msgid "No decided appeals."
 msgstr "Tidak ada banding yang sudah diputuskan."
 
-#: priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, priv/static/index.html
 msgid "No languages found"
 msgstr "Bahasa tidak ditemukan"
 
@@ -1618,7 +1626,7 @@ msgstr "Penumpang melihat ini di kartu Anda"
 
 #: priv/static/app.js
 msgid "Riders see these on your card. Add one to go online."
-msgstr "Penumpang melihat ini di kartu Anda. Tambahkan satu untuk online."
+msgstr "Penumpang melihat ini di kartu Anda. Tambahkan satu untuk mulai aktif."
 
 #: priv/static/app.js, priv/static/index.html
 msgid "Riders see this so they can find you"
@@ -1708,7 +1716,7 @@ msgstr "Cari"
 msgid "Search by name"
 msgstr "Cari berdasarkan nama"
 
-#: priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, priv/static/index.html
 msgid "Search languages"
 msgstr "Cari bahasa"
 
@@ -1746,7 +1754,7 @@ msgstr "Atur tempat penjemputan — ketuk 📍 dan pilih di peta"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Setting changed"
-msgstr "Pengaturan diubah"
+msgstr "Setelan diubah"
 
 #: priv/static/index.html
 msgid "Settings"
@@ -1784,7 +1792,7 @@ msgstr "Tampilkan atau sembunyikan kredit peta"
 msgid "Shown wherever the app shows its car or raised hand — on buttons and the map."
 msgstr "Ditampilkan di mana pun aplikasi menampilkan mobil atau tangan terangkatnya — di tombol dan di peta."
 
-#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex, lib/hoodride_web/controllers/setup_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Sign in with Google"
 msgstr "Masuk dengan Google"
 
@@ -1808,7 +1816,7 @@ msgstr "Keluar di semua perangkat Anda?"
 msgid "Sign-in didn't work — try again."
 msgstr "Gagal masuk — coba lagi."
 
-#: lib/hoodride_web/admin_auth.ex, lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/auth_controller.ex
+#: lib/hoodride_web/admin_auth.ex, lib/hoodride_web/controllers/admin_controller.ex
 msgid "Sign-in is busy right now — try again in a moment."
 msgstr "Proses masuk sedang sibuk — coba lagi sebentar lagi."
 
@@ -1862,6 +1870,10 @@ msgstr "Masih mencari lokasi Anda — coba lagi sebentar lagi, atau ketuk 📍 d
 msgid "Stop their reports"
 msgstr "Hentikan laporannya"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Switch accounts"
+msgstr "Ganti akun"
+
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Switched back to {old}, which didn't answer."
 msgstr "Kembali ke {old}, yang tidak menjawab."
@@ -1872,7 +1884,7 @@ msgstr "Kembali ke {old}."
 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "System settings"
-msgstr "Pengaturan sistem"
+msgstr "Setelan sistem"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Take back approval"
@@ -2012,7 +2024,7 @@ msgstr "Akun ini bukan admin."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "This admin link didn't work — it was already used, replaced by a newer one, or more than {n} minutes old. Ask for a new one."
-msgstr "Link admin ini tidak berfungsi — sudah dipakai, sudah diganti yang lebih baru, atau sudah lebih dari {n} menit. Minta yang baru."
+msgstr "Tautan admin ini tidak berfungsi — sudah dipakai, sudah diganti yang lebih baru, atau sudah lebih dari {n} menit. Minta yang baru."
 
 #: priv/static/app.js
 msgid "This browser can't show the map — turn on hardware acceleration in its settings, or try another browser"
@@ -2082,7 +2094,7 @@ msgstr "Terlalu banyak percobaan — tunggu beberapa menit, lalu coba lagi."
 msgid "Trips"
 msgstr "Perjalanan"
 
-#: lib/hoodride_web/controllers/page_controller.ex, priv/static/app.js
+#: lib/hoodride_web/controllers/page_controller.ex, lib/hoodride_web/sign_in_page.ex, priv/static/app.js
 msgid "Try again"
 msgstr "Coba lagi"
 
@@ -2142,7 +2154,7 @@ msgstr "Paling banyak 10 tempat — hapus satu untuk menambah yang lain"
 msgid "Update asked for"
 msgstr "Pembaruan diminta"
 
-#: priv/static/app.js
+#: lib/hoodride_web/admin_page.ex, priv/static/app.js
 msgid "Update available — tap to reload"
 msgstr "Pembaruan tersedia — ketuk untuk memuat ulang"
 
@@ -2349,6 +2361,10 @@ msgstr "Mobil Anda"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Your community's pages, shown under the sign-in buttons and in the app's menu. Leave a box empty to hide it."
 msgstr "Halaman komunitas Anda, ditampilkan di bawah tombol masuk dan di menu aplikasi. Kosongkan kolom untuk menyembunyikannya."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Your legal pages don't have your details yet. Add your name or your company's name, and a contact email."
+msgstr "Halaman hukum Anda belum memuat data Anda. Tambahkan nama Anda atau nama perusahaan Anda, dan email kontak."
 
 #: priv/static/app.js
 msgid "Your name and photo come from {provider}"

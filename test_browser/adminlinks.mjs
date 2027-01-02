@@ -31,7 +31,7 @@ await journey("adminlinks: the admin's community links — the sign-in screen sh
     f.requestSubmit();
     return true;
   })()`);
-  await ann.waitFor(`${LANDED} !== ${JSON.stringify(before)} && document.body.innerText.includes("Saved.")`, "saved", 15000);
+  await ann.waitFor(`${LANDED} !== ${JSON.stringify(before)} && document.body.innerText.includes("Saved")`, "saved", 15000);
 
   step("a visitor's sign-in screen: GitHub, then Telegram — white, a new tab; no Discord");
   const vic = await browser.visitor("BT-LinkVic");
@@ -73,7 +73,7 @@ await journey("adminlinks: the admin's community links — the sign-in screen sh
     f.requestSubmit();
     return true;
   })()`);
-  await ann.waitFor(`${LANDED} !== ${JSON.stringify(beforeAll)} && document.body.innerText.includes("Saved.")`, "all ten saved", 15000);
+  await ann.waitFor(`${LANDED} !== ${JSON.stringify(beforeAll)} && document.body.innerText.includes("Saved")`, "all ten saved", 15000);
   const reachable = (sel) => `(async () => {
     const as = [...document.querySelectorAll(${JSON.stringify(sel)} + " a.source-link")];
     await Promise.all(as.map((a) => a.querySelector("img").decode().catch(() => {})));

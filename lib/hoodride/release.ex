@@ -59,12 +59,14 @@ defmodule Hoodride.Release do
   as the app's user. What it needs comes on its INPUT, a line each — the
   address, the limited key, the tunnel's name and its secret: never on a
   command line, which others on the server can read. Its answer, one line:
-  "connected ADDRESS ACCOUNT TUNNEL", or "no WHY".
+  "connected ADDRESS ACCOUNT TUNNEL SITEKEY SECRET" (the bot check's keys; "- WHY"
+  in their place when it couldn't be made), "key WHY" (the key's own trouble), or
+  "no WHY".
   """
   def connect_tunnel(input \\ :stdio) do
     {:ok, _} = Application.ensure_all_started(:req)
 
-    [typed, key, name, secret] =
+    [typed, pasted, name, secret] =
       for _ <- 1..4 do
         case IO.read(input, :line) do
           line when is_binary(line) -> String.trim(line)
@@ -73,16 +75,29 @@ defmodule Hoodride.Release do
       end
 
     with {:ok, address} <- Hoodride.Tunnel.address(typed),
-         true <- key =~ ~r/\A[A-Za-z0-9_-]{20,200}\z/ || :key,
-         {:ok, %{account: account, id: id}} <-
+         {:key, {:ok, key}} <- {:key, Hoodride.Tunnel.key(pasted)},
+         {:ok, %{account: account, id: id, check: check}} <-
            Hoodride.Tunnel.connect(address, key, name, secret) do
-      "connected #{address} #{account} #{id}"
+      check =
+        case check do
+          {:ok, %{site: site, secret: secret}} -> "#{site} #{secret}"
+          {:error, why} -> "- #{why}"
+        end
+
+      "connected #{address} #{account} #{id} #{check}"
     else
       :error ->
         "no That isn't a web address like rides.example.com."
 
-      :key ->
-        "no That doesn't look like a Cloudflare key: it's one long line with no spaces. Copy it again."
+      {:key, :global} ->
+        "key That's your Global API Key: it opens your whole Cloudflare account, so it isn't used here. Make a limited key with the link above."
+
+      {:key, :error} ->
+        "key That doesn't look like a Cloudflare key. Copy it again, with the small button right beside it."
+
+      # (the key's own trouble: asked for alone, the address kept)
+      {:error, "Cloudflare refused this key" <> _ = why} ->
+        "key " <> why
 
       {:error, why} ->
         "no " <> why

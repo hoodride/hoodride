@@ -49,20 +49,20 @@ defmodule Hoodride.IndexAdminListsMigrationTest do
       assert "users_applied_at_index" in old
       seen = lists()
       # (Ann 3 asked first; the approved, turned down, banned and the admin left out)
-      assert %{waiting: [3, 2], badge: 2, unapproved: 5, people: [2, 3, 4, 7, 5, 6, 1]} = seen
+      assert %{waiting: [3, 2], badge: 2, people: [2, 3, 4, 7, 5, 6, 1]} = seen
 
       run(pid, :up, @version)
 
       assert Enum.sort(indexes() -- old) ==
-               ~w(users_approved users_name_id_index users_rejected users_unapproved users_waiting)
+               ~w(users_approved users_name_id_index users_rejected users_waiting)
 
       assert old -- indexes() == ["users_applied_at_index"]
       assert Repo.query!("SELECT * FROM users ORDER BY id").rows == accounts
       assert lists() == seen
 
-      # approved: off both indexes at once
+      # approved: off the waiting index at once
       Repo.query!("UPDATE users SET approved_at = 90 WHERE id = 3")
-      assert %{waiting: [2], badge: 1, unapproved: 4} = lists()
+      assert %{waiting: [2], badge: 1} = lists()
       Repo.query!("UPDATE users SET approved_at = NULL WHERE id = 3")
       assert lists() == seen
       assert Repo.query!("PRAGMA integrity_check").rows == [["ok"]]
@@ -94,7 +94,6 @@ defmodule Hoodride.IndexAdminListsMigrationTest do
     %{
       waiting: Approvals.waiting_ids(),
       badge: Approvals.waiting_count(),
-      unapproved: Approvals.needing_count(),
       people: Enum.map(people, & &1.id)
     }
   end

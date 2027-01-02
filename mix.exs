@@ -4,7 +4,7 @@ defmodule Hoodride.MixProject do
   def project do
     [
       app: :hoodride,
-      version: "2026.12.8",
+      version: "2027.1.0",
       elixir: "~> 1.17",
       elixirc_paths: elixirc_paths(Mix.env()),
       start_permanent: Mix.env() == :prod,
@@ -14,15 +14,7 @@ defmodule Hoodride.MixProject do
       # os_mon serves only the admin dashboard's OS page: if it ever gives
       # up, the page goes — never the app (Mix's default for an app is
       # :permanent: its end stops the node — admin panel review round 7)
-      releases: [hoodride: [applications: [os_mon: :temporary]]],
-      # advisories that don't affect us (hex.audit, precommit):
-      # - CVE-2026-155471 (plug ≤ 1.20.6, low): uploads in a temp dir other
-      #   local users can read. The app runs with its own /tmp
-      #   (PrivateTmp=true) and UMask=0007 (deploy/hoodride.service) — the
-      #   advisory's own "not exposed" case. Fixed in plug 1.21.0 (backwards
-      #   incompatible upload/length changes): upgrade after the wizard
-      #   (owner, 2026-12-22)
-      hex: [ignore_advisories: ["CVE-2026-155471"]]
+      releases: [hoodride: [applications: [os_mon: :temporary]]]
     ]
   end
 

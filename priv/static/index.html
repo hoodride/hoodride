@@ -67,7 +67,9 @@
         <img class="desktop-qr" src="qr-hoodride.svg" width="200" height="200" alt="" />
         <p class="desktop-line" data-t>Scan this with your phone's camera to open it.</p>
       </div>
-      <p class="desktop-line" data-t>or go to <span data-t-slot="site">__HOODRIDE_SITE__</span> on your phone</p>
+      <p class="desktop-line desktop-or" data-t>or go to <span data-t-slot="site">__HOODRIDE_SITE__</span> on your phone</p>
+      <!-- (the same with no QR code above it: nothing for an "or" to follow) -->
+      <p class="desktop-line desktop-go" hidden data-t>Go to <span data-t-slot="site">__HOODRIDE_SITE__</span> on your phone</p>
       <p class="desktop-links"><a href="/terms" data-t>Terms</a> · <a href="/privacy" data-t>Privacy Policy</a></p>
     </div>
 
@@ -693,6 +695,7 @@
   <script src="readstore.js"></script>
   <script src="chatstore.js"></script>
   <script src="tripstore.js"></script>
+  <script src="others.js"></script>
   <script src="requestform.js"></script>
   <script src="car.js"></script>
   <script src="icons.js"></script>

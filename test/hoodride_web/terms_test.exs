@@ -75,6 +75,31 @@ defmodule HoodrideWeb.TermsTest do
       assert Terms.version() >= "2026-11-02"
     end
 
+    # "hood ride" is common slang and others use names like it: nothing we
+    # publish says the name is ours (owner, 2027-01-01)
+    test "nowhere says we own the name" do
+      terms = File.read!("priv/static/terms.html")
+      assert terms =~ "<h2>16. The app, and your ideas</h2>"
+
+      assert terms =~
+               "These terms let you use {brand}; they don't give you any other rights to its name or its software."
+
+      for file <-
+            Path.wildcard("{README,SELF_HOSTING,GOOGLE_SETUP,THIRD-PARTY,SECURITY}.md") ++
+              ~w(priv/static/terms.html priv/static/privacy.html priv/static/index.html priv/gettext/default.pot),
+          text = File.read!(file),
+          claim <- [
+            ~r/belongs? to us/i,
+            ~r/is ours\b/i,
+            ~r/are ours\b/i,
+            ~r/aren't yours/i,
+            ~r/all rights reserved/i,
+            ~r/our (trade)?mark\b/i,
+            ~r/hood ride\W{0,4}(™|®|\(tm\)|\(r\))/iu
+          ],
+          do: refute(text =~ claim, "#{file} claims the name: #{inspect(claim)}")
+    end
+
     # conspicuous: courts look for it (owner, 2026-10-31)
     test "the limit of responsibility is in bold, $100", %{conn: conn} do
       html = conn |> get("/terms") |> html_response(200)

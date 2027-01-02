@@ -23,17 +23,18 @@ end
 config :hoodride, HoodrideWeb.Endpoint,
   http: [port: String.to_integer(System.get_env("PORT", "4000"))]
 
-# the languages switched on, e.g. LANGUAGES=en,es (Hoodride.I18n): unset,
-# English only. A language stays off until its translation and its legal
-# pages are reviewed. (Tests switch on the made-up en-XA: config/test.exs)
-if languages = System.get_env("LANGUAGES") do
-  config :hoodride,
-         :languages,
-         String.split(languages, ",", trim: true) |> Enum.map(&String.trim/1)
-end
-
 # (:loadtest is the prod build for the capacity test: config/loadtest.exs)
 if config_env() in [:prod, :loadtest] do
+  # the languages switched on (Hoodride.I18n): every translated one, or only
+  # those LANGUAGES names, e.g. LANGUAGES=en,es. (Unset was English only: a
+  # new install then had no language picker — owner, 2026-12-31.)
+  config :hoodride,
+         :languages,
+         (case String.split(System.get_env("LANGUAGES") || "", ",", trim: true) do
+            [] -> :translated
+            some -> Enum.map(some, &String.trim/1)
+          end)
+
   database_path =
     System.get_env("DATABASE_PATH") ||
       raise """
@@ -111,6 +112,10 @@ if config_env() in [:prod, :loadtest] do
             "environment variable PHX_HOST is missing (the site's address, like hoodride.app)"
           ),
         else: "localhost"
+
+  # the community links before the admin sets any: Hood Ride's own Discord
+  # is hoodride.app's, never another install's (owner, 2026-12-31)
+  if host != "hoodride.app", do: config(:hoodride, :community_links, [])
 
   bind_ip =
     case :inet.parse_strict_address(String.to_charlist(System.get_env("BIND_IP", "127.0.0.1"))) do

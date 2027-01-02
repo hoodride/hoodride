@@ -40,7 +40,8 @@ defmodule HoodrideWeb.AdminPeopleController do
       csrf: 0,
       e: 1,
       int: 1,
-      name_html: 1
+      name_html: 2,
+      person_name: 2
     ]
 
   # GET /admin/people?q=…
@@ -58,7 +59,13 @@ defmodule HoodrideWeb.AdminPeopleController do
   def people(conn, params) do
     lang = HoodrideWeb.Lang.pick(conn)
     q = text(params["q"])
-    send_admin(conn, lang, "/admin/people", people_page(lang, q, batch_ask(conn, params)))
+
+    send_admin(
+      conn,
+      lang,
+      "/admin/people",
+      people_page(lang, q, batch_ask(conn, params), AdminAuth.admin_identity(conn))
+    )
   catch
     {:restart, to} -> redirect(conn, to: to)
   end
@@ -164,14 +171,16 @@ defmodule HoodrideWeb.AdminPeopleController do
           # (names isolated — a right-to-left page drew a name's own "!" on the
           # wrong side: W3C's <bdi> for user names, round 63)
           reporter:
-            avatar_mini(r[:reporter_photo], r.reporter) <> "<bdi>" <> e(r.reporter) <> "</bdi>",
+            avatar_mini(r[:reporter_photo], person_name(lang, r.reporter)) <>
+              name_html(lang, r.reporter),
           reporter_role: e(by_role),
-          name: "<bdi>" <> e(name) <> "</bdi>",
+          name: name_html(lang, name),
           target_role: e(of_role)
         )
 
       _ ->
-        avatar_mini(r[:reporter_photo], r.reporter) <> "<bdi>" <> e(r.reporter) <> "</bdi>"
+        avatar_mini(r[:reporter_photo], person_name(lang, r.reporter)) <>
+          name_html(lang, r.reporter)
     end
   end
 
@@ -425,30 +434,30 @@ defmodule HoodrideWeb.AdminPeopleController do
 
   # ===== The pages =====
 
-  defp people_page(lang, q, params) do
+  defp people_page(lang, q, params, me) do
     note =
       case params do
         %{"done" => "banned"} ->
-          ok(I18n.t(lang, "Banned."))
+          ok(I18n.short(I18n.t(lang, "Banned.")))
 
         %{"done" => "unbanned"} ->
-          ok(I18n.t(lang, "Ban lifted."))
+          ok(I18n.short(I18n.t(lang, "Ban lifted.")))
 
         %{"done" => "reports_off"} ->
-          ok(I18n.t(lang, "Reporting turned off."))
+          ok(I18n.short(I18n.t(lang, "Reporting turned off.")))
 
         %{"done" => "reports_on"} ->
-          ok(I18n.t(lang, "Reporting turned back on."))
+          ok(I18n.short(I18n.t(lang, "Reporting turned back on.")))
 
         %{"done" => "approved"} ->
-          ok(I18n.t(lang, "Approved."))
+          ok(I18n.short(I18n.t(lang, "Approved.")))
 
         # (cleanup batch: another admin approved them first)
         %{"done" => "already"} ->
-          ok(I18n.t(lang, "Already approved."))
+          ok(I18n.short(I18n.t(lang, "Already approved.")))
 
         %{"done" => "taken_back"} ->
-          ok(I18n.t(lang, "Approval taken back."))
+          ok(I18n.short(I18n.t(lang, "Approval taken back.")))
 
         %{"error" => "changed"} ->
           failed(I18n.t(lang, "Nothing was taken back."))
@@ -493,7 +502,15 @@ defmodule HoodrideWeb.AdminPeopleController do
     # a time, the next as the admin nears the bottom)
     last = uncursor(params["after"], :people)
     view = people_view(params)
-    {found, next} = Moderation.people_page(q, last, batch(params), view_filter(view))
+
+    {found, next} =
+      Moderation.people_page(
+        q,
+        last,
+        batch(params),
+        view_filter(view),
+        person_name(lang, "Neighbor")
+      )
 
     results =
       case found do
@@ -507,15 +524,16 @@ defmodule HoodrideWeb.AdminPeopleController do
         # (a filter with no one in it, nothing searched: said as that —
         # never "by that name" for a name never typed: review round N7)
         [] when q == "" and view != nil ->
-          ~s(<p class="admin-muted">#{e(I18n.t(lang, "Nothing yet."))}</p>)
+          ~s(<p class="admin-muted">#{e(I18n.short(I18n.t(lang, "Nothing yet.")))}</p>)
 
         [] ->
-          ~s(<p class="admin-muted">#{e(I18n.t(lang, "No one by that name."))}</p>)
+          ~s(<p class="admin-muted">#{e(I18n.short(I18n.t(lang, "No one by that name.")))}</p>)
 
         found ->
           # (read once for the page, never per row — round 29: up to
           # Limits.admin_list_shown_max rows a page now)
           ctx = %{
+            me: me,
             sent: Hoodride.Reports.sent_open(),
             admins: MapSet.new(Hoodride.Admin.identities()),
             approvals: Hoodride.Approvals.mode(),
@@ -543,6 +561,10 @@ defmodule HoodrideWeb.AdminPeopleController do
   end
 
   defp person(lang, p, q, %{sent: sent, admins: admins, approvals: approvals} = ctx) do
+    # (your own row: no Ban, no Stop their reports — as no Remove on the
+    # Admins page, owner 2026-12-29; an admin's ban is refused anyway)
+    own? = ctx.me == "#{p.provider}:#{p.provider_id}"
+
     status =
       if(p.banned, do: ~s(<span class="admin-tag">#{e(I18n.t(lang, "Banned"))}</span>), else: "") <>
         if(p.reports_off and not p.banned,
@@ -564,7 +586,7 @@ defmodule HoodrideWeb.AdminPeopleController do
     # (their reporting off, or on again — someone who misuses it: owner,
     # 2026-12-12; not for a banned account, which can't report at all)
     reports_switch =
-      if p.banned do
+      if p.banned or (own? and not p.reports_off) do
         ""
       else
         {what, label} =
@@ -585,46 +607,51 @@ defmodule HoodrideWeb.AdminPeopleController do
       end
 
     action =
-      if p.banned do
-        """
-        <p class="admin-muted admin-reason">#{e(I18n.t(lang, "Reason"))}: <bdi>#{e(p.reason)}</bdi></p>
-        <details class="admin-confirm" id="unban-fold-#{p.id}">
-          <summary class="admin-link">#{e(I18n.t(lang, "Lift ban"))}</summary>
-          <form method="post" action="/admin/people/unban" class="admin-form">
-            #{csrf()}
-            <input type="hidden" name="user_id" value="#{p.id}">
-            <input type="hidden" name="ban_at" value="#{p.banned_at}">
-            <input type="hidden" name="q" value="#{e(q)}">#{view_field(ctx[:view])}
-            <button type="submit" class="admin-button">#{fill(I18n.t(lang, "Lift the ban on {name}"), name: name_html(p.name))}</button>
-            #{fold_cancel(lang)}
-          </form>
-        </details>
-        """
-      else
-        ride =
-          if Moderation.in_ride?(p.id),
-            do: warn(I18n.t(lang, "In a ride now — banning ends it.")),
-            else: ""
+      cond do
+        own? and not p.banned ->
+          ""
 
-        """
-        <details class="admin-confirm admin-ban" id="ban-fold-#{p.id}">
-          <summary class="admin-link">#{e(I18n.t(lang, "Ban"))}</summary>
-          <form method="post" action="/admin/people/ban" class="admin-form">
-            #{csrf()}
-            <input type="hidden" name="user_id" value="#{p.id}">
-            <input type="hidden" name="q" value="#{e(q)}">#{view_field(ctx[:view])}
-            <input type="hidden" name="ride" value="#{if ride == "", do: 0, else: 1}">
-            #{ride}
-            <label>#{e(I18n.t(lang, "Reason — they'll see it"))}
-              <textarea name="reason" id="ban-reason-#{p.id}" class="admin-input" rows="3" required maxlength="#{Limits.ban_reason_chars()}"></textarea>
-            </label>
-            <p class="admin-muted">#{e(I18n.t(lang, "Don't name who reported them."))}</p>
-            #{dismiss_sent_box(lang, sent[p.id], false, "ban-#{p.id}")}
-            <button type="submit" class="admin-button admin-danger">#{fill(I18n.t(lang, "Ban {name}"), name: name_html(p.name))}</button>
-            #{fold_cancel(lang)}
-          </form>
-        </details>
-        """
+        p.banned ->
+          """
+          <p class="admin-muted admin-reason">#{e(I18n.t(lang, "Reason"))}: <bdi>#{e(p.reason)}</bdi></p>
+          <details class="admin-confirm" id="unban-fold-#{p.id}">
+            <summary class="admin-link">#{e(I18n.t(lang, "Lift ban"))}</summary>
+            <form method="post" action="/admin/people/unban" class="admin-form">
+              #{csrf()}
+              <input type="hidden" name="user_id" value="#{p.id}">
+              <input type="hidden" name="ban_at" value="#{p.banned_at}">
+              <input type="hidden" name="q" value="#{e(q)}">#{view_field(ctx[:view])}
+              <button type="submit" class="admin-button">#{fill(I18n.t(lang, "Lift the ban on {name}"), name: name_html(lang, p.name))}</button>
+              #{fold_cancel(lang)}
+            </form>
+          </details>
+          """
+
+        true ->
+          ride =
+            if Moderation.in_ride?(p.id),
+              do: warn(I18n.t(lang, "In a ride now — banning ends it.")),
+              else: ""
+
+          """
+          <details class="admin-confirm admin-ban" id="ban-fold-#{p.id}">
+            <summary class="admin-link">#{e(I18n.t(lang, "Ban"))}</summary>
+            <form method="post" action="/admin/people/ban" class="admin-form">
+              #{csrf()}
+              <input type="hidden" name="user_id" value="#{p.id}">
+              <input type="hidden" name="q" value="#{e(q)}">#{view_field(ctx[:view])}
+              <input type="hidden" name="ride" value="#{if ride == "", do: 0, else: 1}">
+              #{ride}
+              <label>#{e(I18n.t(lang, "Reason — they'll see it"))}
+                <textarea name="reason" id="ban-reason-#{p.id}" class="admin-input" rows="3" required maxlength="#{Limits.ban_reason_chars()}"></textarea>
+              </label>
+              <p class="admin-muted">#{e(I18n.t(lang, "Don't name who reported them."))}</p>
+              #{dismiss_sent_box(lang, sent[p.id], false, "ban-#{p.id}")}
+              <button type="submit" class="admin-button admin-danger">#{fill(I18n.t(lang, "Ban {name}"), name: name_html(lang, p.name))}</button>
+              #{fold_cancel(lang)}
+            </form>
+          </details>
+          """
       end
 
     approve =
@@ -655,7 +682,7 @@ defmodule HoodrideWeb.AdminPeopleController do
               <input type="hidden" name="user_id" value="#{p.id}">
               <input type="hidden" name="from" value="people">
               <input type="hidden" name="q" value="#{e(q)}">#{view_field(ctx[:view])}
-              <button type="submit" class="admin-button admin-danger">#{fill(I18n.t(lang, "Take back approval: {name}"), name: name_html(p.name))}</button>
+              <button type="submit" class="admin-button admin-danger">#{fill(I18n.t(lang, "Take back approval: {name}"), name: name_html(lang, p.name))}</button>
               #{fold_cancel(lang)}
             </form>
           </details>
@@ -669,8 +696,8 @@ defmodule HoodrideWeb.AdminPeopleController do
 
     """
     <li class="admin-person">
-      #{avatar(p.photo, p.name)}
-      <div class="admin-person-text"><strong>#{name_html(p.name)}</strong> #{status}<span>#{fill(I18n.t(lang, "Joined {date}"), date: date(p.joined))}</span>#{rejected_why}</div>
+      #{avatar(p.photo, person_name(lang, p.name))}
+      <div class="admin-person-text"><strong>#{name_html(lang, p.name)}</strong> #{status}<span>#{fill(I18n.t(lang, "Joined {date}"), date: date(p.joined))}</span>#{rejected_why}</div>
       <div class="admin-person-action">#{action}</div>
     </li>
     """
@@ -680,14 +707,14 @@ defmodule HoodrideWeb.AdminPeopleController do
     note =
       case params do
         %{"done" => "approved"} ->
-          ok(I18n.t(lang, "Approved."))
+          ok(I18n.short(I18n.t(lang, "Approved.")))
 
         # (cleanup batch: another admin approved them first)
         %{"done" => "already"} ->
-          ok(I18n.t(lang, "Already approved."))
+          ok(I18n.short(I18n.t(lang, "Already approved.")))
 
         %{"done" => "taken_back"} ->
-          ok(I18n.t(lang, "Approval taken back."))
+          ok(I18n.short(I18n.t(lang, "Approval taken back.")))
 
         %{"error" => "changed"} ->
           failed(I18n.t(lang, "Nothing was taken back."))
@@ -697,7 +724,7 @@ defmodule HoodrideWeb.AdminPeopleController do
           failed_row(I18n.t(lang, "Not approved — they were rejected meanwhile."))
 
         %{"done" => "rejected"} ->
-          ok(I18n.t(lang, "Rejected."))
+          ok(I18n.short(I18n.t(lang, "Rejected.")))
 
         %{"error" => "reason"} ->
           failed(I18n.t(lang, "That reason is too long."))
@@ -735,15 +762,15 @@ defmodule HoodrideWeb.AdminPeopleController do
             else: throw({:restart, start_of("/admin/approvals", %{}, params)})
 
         [] ->
-          ~s(<p class="admin-muted" data-empty>#{e(I18n.t(lang, "No one is waiting."))}</p>)
+          ~s(<p class="admin-muted" data-empty>#{e(I18n.short(I18n.t(lang, "No one is waiting.")))}</p>)
 
         list ->
           items =
             Enum.map_join(list, fn p ->
               """
               <li class="admin-person">
-                #{avatar(p.photo, p.name)}
-                <div class="admin-person-text"><strong>#{name_html(p.name)}</strong><span>#{fill(I18n.t(lang, "Joined {date}"), date: date(p.joined))}</span><span>#{fill(I18n.t(lang, "Asked {date}"), date: date(p.applied_at))}</span></div>
+                #{avatar(p.photo, person_name(lang, p.name))}
+                <div class="admin-person-text"><strong>#{name_html(lang, p.name)}</strong><span>#{fill(I18n.t(lang, "Joined {date}"), date: date(p.joined))}</span><span>#{fill(I18n.t(lang, "Asked {date}"), date: date(p.applied_at))}</span></div>
                 <div class="admin-person-action admin-decide">
                   <form method="post" action="/admin/approvals/approve">
                     #{csrf()}
@@ -759,7 +786,7 @@ defmodule HoodrideWeb.AdminPeopleController do
                       <label>#{e(I18n.t(lang, "Reason (optional) — they'll see it"))}
                         <textarea name="reason" id="reject-reason-#{p.id}" class="admin-input" rows="2" maxlength="#{Limits.reject_reason_chars()}"></textarea>
                       </label>
-                      <button type="submit" class="admin-button admin-danger">#{fill(I18n.t(lang, "Reject {name}"), name: name_html(p.name))}</button>
+                      <button type="submit" class="admin-button admin-danger">#{fill(I18n.t(lang, "Reject {name}"), name: name_html(lang, p.name))}</button>
                       #{fold_cancel(lang)}
                     </form>
                   </details>
@@ -797,9 +824,9 @@ defmodule HoodrideWeb.AdminPeopleController do
       whose =
         if m.mine,
           do:
-            avatar_mini(r[:reporter_photo], reporter) <>
-              fill(I18n.t(lang, "{name} (reporter)"), name: name_html(reporter)),
-          else: avatar_mini(target_photo, target) <> name_html(target)
+            avatar_mini(r[:reporter_photo], person_name(lang, reporter)) <>
+              fill(I18n.t(lang, "{name} (reporter)"), name: name_html(lang, reporter)),
+          else: avatar_mini(target_photo, person_name(lang, target)) <> name_html(lang, target)
 
       ~s(<li><strong>#{whose}</strong> · #{clock(m.ts)}<p dir="auto">#{e(m.text)}</p></li>)
     end
@@ -865,7 +892,7 @@ defmodule HoodrideWeb.AdminPeopleController do
             else: throw({:restart, "/admin/reports?view=resolved"})
 
         [] ->
-          ~s(<p class="admin-muted" data-empty>#{e(I18n.t(lang, "No resolved reports."))}</p>)
+          ~s(<p class="admin-muted" data-empty>#{e(I18n.short(I18n.t(lang, "No resolved reports.")))}</p>)
 
         list ->
           items =
@@ -875,7 +902,7 @@ defmodule HoodrideWeb.AdminPeopleController do
                   by = r.reporter_name || I18n.t(lang, "No account")
 
                   """
-                  <li><strong>#{e(reason_label(lang, r.reason))}</strong> · #{name_html(by)} · #{date(r.at)}#{if r.details, do: ~s(<p dir="auto">#{e(r.details)}</p>), else: ""}</li>
+                  <li><strong>#{e(reason_label(lang, r.reason))}</strong> · #{name_html(lang, by)} · #{date(r.at)}#{if r.details, do: ~s(<p dir="auto">#{e(r.details)}</p>), else: ""}</li>
                   """
                 end)
 
@@ -899,10 +926,10 @@ defmodule HoodrideWeb.AdminPeopleController do
 
               """
               <li class="admin-person admin-appeal admin-history">
-                #{avatar(g.photo, name)}
+                #{avatar(g.photo, person_name(lang, name))}
                 <div class="admin-person-text">
-                  <strong>#{name_html(name)}</strong>#{deleted_tag(lang, g)}
-                  <span><span class="admin-tag">#{e(decision)}</span> · #{name_html(who)} · #{date(g.decided_at)}</span>
+                  <strong>#{name_html(lang, name)}</strong>#{deleted_tag(lang, g)}
+                  <span><span class="admin-tag">#{e(decision)}</span> · #{name_html(lang, who)} · #{date(g.decided_at)}</span>
                   <span>#{reported_by(lang, g.reporters)}</span>
                   <ul class="admin-reports">#{reports}</ul>
                 </div>
@@ -927,10 +954,10 @@ defmodule HoodrideWeb.AdminPeopleController do
     note =
       case params do
         %{"done" => "dismissed"} ->
-          ok(I18n.t(lang, "Dismissed."))
+          ok(I18n.short(I18n.t(lang, "Dismissed.")))
 
         %{"done" => "banned"} ->
-          ok(I18n.t(lang, "Banned."))
+          ok(I18n.short(I18n.t(lang, "Banned.")))
 
         %{"error" => "reason"} ->
           failed(I18n.t(lang, "Write the reason — they'll see it."))
@@ -981,7 +1008,7 @@ defmodule HoodrideWeb.AdminPeopleController do
             else: throw({:restart, start_of("/admin/reports", %{}, params)})
 
         [] ->
-          ~s(<p class="admin-muted" data-empty>#{e(I18n.t(lang, "No reports waiting."))}</p>)
+          ~s(<p class="admin-muted" data-empty>#{e(I18n.short(I18n.t(lang, "No reports waiting.")))}</p>)
 
         list ->
           sent = Hoodride.Reports.sent_open()
@@ -1019,7 +1046,7 @@ defmodule HoodrideWeb.AdminPeopleController do
                       </label>
                       <p class="admin-muted">#{e(I18n.t(lang, "Don't name who reported them."))}</p>
                       #{if t.deleted, do: "", else: dismiss_sent_box(lang, sent[t.target_id], false, "ban-#{t.target_id}")}
-                      <button type="submit" class="admin-button admin-danger">#{fill(I18n.t(lang, "Ban {name}"), name: name_html(t.name))}</button>
+                      <button type="submit" class="admin-button admin-danger">#{fill(I18n.t(lang, "Ban {name}"), name: name_html(lang, t.name))}</button>
                       #{fold_cancel(lang)}
                     </form>
                   </details>
@@ -1027,9 +1054,9 @@ defmodule HoodrideWeb.AdminPeopleController do
 
               """
               <li class="admin-person admin-appeal">
-                #{avatar(t.photo, t.name)}
+                #{avatar(t.photo, person_name(lang, t.name))}
                 <div class="admin-person-text">
-                  <strong>#{name_html(t.name)}</strong>#{deleted_tag(lang, t)}
+                  <strong>#{name_html(lang, t.name)}</strong>#{deleted_tag(lang, t)}
                   <span>#{reported_by(lang, t.reporters)}</span>
                   <ul class="admin-reports">#{reports}</ul>
                 </div>
@@ -1041,7 +1068,7 @@ defmodule HoodrideWeb.AdminPeopleController do
                       #{csrf()}
                       <input type="hidden" name="user_id" value="#{t.target_id}">
                       <input type="hidden" name="upto" value="#{t.upto}">
-                      <button type="submit" class="admin-button">#{fill(I18n.t(lang, "Dismiss reports: {name}"), name: name_html(t.name))}</button>
+                      <button type="submit" class="admin-button">#{fill(I18n.t(lang, "Dismiss reports: {name}"), name: name_html(lang, t.name))}</button>
                       #{fold_cancel(lang)}
                     </form>
                   </details>
@@ -1081,7 +1108,7 @@ defmodule HoodrideWeb.AdminPeopleController do
             else: throw({:restart, "/admin/appeals?view=decided"})
 
         [] ->
-          ~s(<p class="admin-muted" data-empty>#{e(I18n.t(lang, "No decided appeals."))}</p>)
+          ~s(<p class="admin-muted" data-empty>#{e(I18n.short(I18n.t(lang, "No decided appeals.")))}</p>)
 
         list ->
           items =
@@ -1095,10 +1122,10 @@ defmodule HoodrideWeb.AdminPeopleController do
 
               """
               <li class="admin-person admin-appeal admin-history">
-                #{avatar(a.photo, a.name)}
+                #{avatar(a.photo, person_name(lang, a.name))}
                 <div class="admin-person-text">
-                  <strong>#{name_html(a.name)}</strong>
-                  <span><span class="admin-tag">#{e(decision)}</span> · #{name_html(who)} · #{date(a.decided_at)}</span>
+                  <strong>#{name_html(lang, a.name)}</strong>
+                  <span><span class="admin-tag">#{e(decision)}</span> · #{name_html(lang, who)} · #{date(a.decided_at)}</span>
                   <p dir="auto">#{e(a.message)}</p>
                 </div>
               </li>
@@ -1122,10 +1149,10 @@ defmodule HoodrideWeb.AdminPeopleController do
     note =
       case params do
         %{"done" => "lifted"} ->
-          ok(I18n.t(lang, "Ban lifted."))
+          ok(I18n.short(I18n.t(lang, "Ban lifted.")))
 
         %{"done" => "kept"} ->
-          ok(I18n.t(lang, "Ban kept."))
+          ok(I18n.short(I18n.t(lang, "Ban kept.")))
 
         %{"error" => "failed"} ->
           failed(I18n.t(lang, "Couldn't save right now — try again in a moment."))
@@ -1149,16 +1176,16 @@ defmodule HoodrideWeb.AdminPeopleController do
             else: throw({:restart, start_of("/admin/appeals", %{}, params)})
 
         [] ->
-          ~s(<p class="admin-muted" data-empty>#{e(I18n.t(lang, "No appeals waiting."))}</p>)
+          ~s(<p class="admin-muted" data-empty>#{e(I18n.short(I18n.t(lang, "No appeals waiting.")))}</p>)
 
         list ->
           items =
             Enum.map_join(list, fn a ->
               """
               <li class="admin-person admin-appeal">
-                #{avatar(a.photo, a.name)}
+                #{avatar(a.photo, person_name(lang, a.name))}
                 <div class="admin-person-text">
-                  <strong>#{name_html(a.name)}</strong>
+                  <strong>#{name_html(lang, a.name)}</strong>
                   <span>#{fill(I18n.t(lang, "Banned {date}"), date: date(a.banned_at))}</span>
                   <p><span class="admin-muted">#{e(I18n.t(lang, "Reason"))}:</span> <bdi>#{e(a.reason)}</bdi></p>
                   <p><span class="admin-muted">#{e(I18n.t(lang, "Their appeal"))}:</span> <bdi>#{e(a.message)}</bdi></p>
@@ -1170,7 +1197,7 @@ defmodule HoodrideWeb.AdminPeopleController do
                       #{csrf()}
                       <input type="hidden" name="id" value="#{a.id}">
                       <input type="hidden" name="decision" value="lift">
-                      <button type="submit" class="admin-button">#{fill(I18n.t(lang, "Lift the ban on {name}"), name: name_html(a.name))}</button>
+                      <button type="submit" class="admin-button">#{fill(I18n.t(lang, "Lift the ban on {name}"), name: name_html(lang, a.name))}</button>
                       #{fold_cancel(lang)}
                     </form>
                   </details>
@@ -1180,7 +1207,7 @@ defmodule HoodrideWeb.AdminPeopleController do
                       #{csrf()}
                       <input type="hidden" name="id" value="#{a.id}">
                       <input type="hidden" name="decision" value="keep">
-                      <button type="submit" class="admin-button admin-danger">#{fill(I18n.t(lang, "Keep the ban on {name}"), name: name_html(a.name))}</button>
+                      <button type="submit" class="admin-button admin-danger">#{fill(I18n.t(lang, "Keep the ban on {name}"), name: name_html(lang, a.name))}</button>
                       #{fold_cancel(lang)}
                     </form>
                   </details>

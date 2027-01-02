@@ -119,6 +119,12 @@
   // request_amount_max — the request form's AMOUNT_MAX): not one — dropped
   const PRICE_MAX = 9999999;
 
+  function tidyParts(x) {
+    if (!x || typeof x !== "object") return null;
+    const [color, make, model] = [x.color, x.make, x.model].map((v) => str(v, 100));
+    return color && make && model ? { color, make, model } : null;
+  }
+
   // one trip, only the known fields (anything else dropped)
   function tidyTrip(x) {
     if (!x || typeof x !== "object") return null;
@@ -132,7 +138,10 @@
       peer: x.peer,
       name: str(x.name, 200) || "",
       photo: str(x.photo, 2000),
+      // (the car's parts: its words in the language it's READ in — `car` is
+      // the words of the day, all an older trip has: owner, 2027-01-01)
       car: str(x.car, 300),
+      car_parts: tidyParts(x.car_parts),
       payments: Array.isArray(x.payments) ? x.payments.filter((p) => typeof p === "string" && p.length <= 100).slice(0, 5) : [],
       phone: cleanPhone(x.phone),
       pickup: tidyPlace(x.pickup),

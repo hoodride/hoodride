@@ -102,7 +102,7 @@ await journey("chatended: a chat they ended stays, a row of its own, read-only t
   check(await rita.eval(`!document.getElementById("report-chat-note").classList.contains("hidden")`), "the note: the chat goes with it");
   await rita.eval(`(document.querySelector('input[name="report-reason"][value="harassment"]').checked = true, document.getElementById("report-also-block").checked = false, true)`);
   await rita.click("report-send");
-  await rita.waitFor(`document.getElementById("toast").textContent === "Report sent."`, "Report sent.", 10000);
+  await rita.waitFor(`document.getElementById("toast").textContent === "Report sent"`, "Report sent", 10000);
   const ann = await browser.person("BT-CeAnn");
   const code = await serverAsk("admin_link");
   await ann.goto(`${BASE}/admin/claim?code=${code}`);
@@ -196,7 +196,7 @@ await journey("chatended: a chat they ended stays, a row of its own, read-only t
   check(JSON.stringify(both) === JSON.stringify(["hello Sam*", "need a ride?"]), "her phone sends both chats, the ended one marked", both);
   await rita.eval(`(document.querySelector('input[name="report-reason"][value="harassment"]').checked = true, document.getElementById("report-also-block").checked = false, true)`);
   await rita.click("report-send");
-  await rita.waitFor(`document.getElementById("toast").textContent === "Report sent."`, "Report sent.", 10000);
+  await rita.waitFor(`document.getElementById("toast").textContent === "Report sent"`, "Report sent", 10000);
   await ann.goto(`${BASE}/admin/reports`);
   await ann.waitFor(`document.querySelector(".admin-chat-break")`, "the line where the new chat began");
   const fold2 = await ann.eval(`(() => { const d = [...document.querySelectorAll(".admin-report-chat")].find((x) => x.querySelector(".admin-chat-break")); d.open = true; return [...d.querySelectorAll("li")].map((li) => li.classList.contains("admin-chat-break") ? "—" + li.textContent : li.querySelector("p").textContent); })()`);

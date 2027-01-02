@@ -5,9 +5,16 @@
 # apt-get — nothing of this machine is read or changed. Piped into bash, as
 # people run it. Each case prints "case NAME: exit N | begun=yes|no
 # release=yes|no | what it said".
-# Usage: install_cases.sh PROJECT
+# Its parts share nothing: run at once, each in a folder of its own.
+# Usage: install_cases.sh PROJECT [PART]
 set -u
-PROJ="${1:?usage: install_cases.sh PROJECT}"
+PROJ="${1:?usage: install_cases.sh PROJECT [PART]}"
+PART="${2:-}"
+if [ -z "$PART" ]; then
+  ALL="$(mktemp -d)"
+  for PART in server app left paste shell says refused cut1 cut2; do bash "$0" "$PROJ" "$PART" > "$ALL/$PART" 2>&1 & done
+  wait; cat "$ALL"/*; rm -rf "${ALL:?}"; exit 0
+fi
 R="$(mktemp -d)"
 trap 'chmod -R u+rwX "${R:?}" 2>/dev/null; rm -rf "${R:?}"' EXIT
 M="$(command -v minisign || echo "$HOME/.local/minisign/usr/bin/minisign")"
@@ -52,11 +59,18 @@ release() {
 #!/bin/bash
 read -r address; read -r key; read -r name; read -r secret
 echo "app args=[\$*] host=\$PHX_HOST key=\${#key} name=\$name secret=\${#secret} fds=\$([ -e /proc/self/fd/3 ] && echo open || echo closed) in=\$PWD" >> "$R/ran"
+case "\$key" in *"Bearer "*) key="\${key##*Bearer }"; key="\${key%%\"*}" ;; esac
+# (CFKEY, not written out here: the key is looked for in every file)
+[[ "\$key" =~ ^k{40}\$ ]] || { echo "key That doesn't look like a Cloudflare key."; exit 0; }
 case "\$address" in
   taken*) echo "no \$address is already in use: it points to A 203.0.113.5." ;;
   crash*) echo "boom" >&2; exit 1 ;;
+  oddcheck*) echo "connected \$address acc1 11111111-2222-3333-4444-555555555555 a/b&c x|y" ;;
   odd*) echo 'connected a/b&c x y' ;;
-  *) echo "some log line"; echo "connected \$address acc1 11111111-2222-3333-4444-555555555555" ;;
+  halfodd*) echo "connected \$address acc1 11111111-2222-3333-4444-555555555555 0x4AAsite x|y" ;;
+  halfnone*) echo "connected \$address acc1 11111111-2222-3333-4444-555555555555 0x4AAsite" ;;
+  nocheck*) echo "connected \$address acc1 11111111-2222-3333-4444-555555555555 - Cloudflare refused this key (no). It needs the permission: Turnstile Sites Write." ;;
+  *) echo "some log line"; echo "connected \$address acc1 11111111-2222-3333-4444-555555555555 0x4AAsite 0x4AA-sec_ret" ;;
 esac
 SH
   chmod 0700 "$app/bin/hoodride"
@@ -64,6 +78,8 @@ SH
   cat > "$app/deploy/deploy.sh" <<'SH'
 #!/bin/bash
 echo "deploy $1 $2 $([ -f "$3/deploy/setup.sh" ] && echo release-folder) in=$PWD lock=$([ -e /proc/self/fd/9 ] && echo held || echo free)" >> "$T_RAN"
+echo "[info] == Running 20260101 Migration.up/0 forward"
+sleep "${T_SLOW:-0}"
 [ -z "${T_DEPLOY_FAILS:-}" ] || { echo "deploy: broke"; exit 1; }
 mkdir -p "$HOODRIDE_AT/opt/hoodride/current"; cp "$3/RELEASE" "$HOODRIDE_AT/opt/hoodride/current/"
 SH
@@ -78,7 +94,7 @@ echo "setup $* for ${SUDO_USER:-nobody} lock=$([ -e /proc/self/fd/9 ] && echo he
 mkdir -p "$HOODRIDE_AT/etc/hoodride" "$HOODRIDE_AT/etc/cloudflared" "$HOODRIDE_AT/etc/systemd/system" "$HOODRIDE_AT/usr/local/sbin"
 printf '#!/bin/bash\n[ -z "${T_LINK_FAILS:-}" ] || { echo "admin link: no"; exit 1; }\necho "One-time admin link:"; echo "https://rides.example.com/admin/claim?code=abc-_1"\n' > "$HOODRIDE_AT/usr/local/sbin/hoodride-admin-link"
 chmod +x "$HOODRIDE_AT/usr/local/sbin/hoodride-admin-link"
-[ -e "$HOODRIDE_AT/etc/hoodride/env" ] || printf 'PHX_HOST=hood.example.com\nSECRET_KEY_BASE=abc/+=\n' > "$HOODRIDE_AT/etc/hoodride/env"
+[ -e "$HOODRIDE_AT/etc/hoodride/env" ] || printf 'PHX_HOST=hood.example.com\nTURNSTILE_SITE_KEY=\nTURNSTILE_SECRET_KEY=\nSECRET_KEY_BASE=abc/+=\n' > "$HOODRIDE_AT/etc/hoodride/env"
 SH
   tar czf "$dir/$f" -C "$app" .
   minisign -S -s "$key" -m "$dir/$f" -x "$dir/$f.minisig" -t "$comment" >/dev/null
@@ -122,8 +138,11 @@ run() {
   echo "case $name: exit $code | begun=$begun release=$got | $(printf '%s' "$out" | tr '\n' '|')"
 }
 
+ran() { grep -E "$1" "$R/ran" | tr '\n' ';'; }
+wait_for() { local i; for i in $(seq 1 100); do eval "$1" && return 0; sleep 0.1; done; return 1; }
 release "$V"
 
+if [ "$PART" = server ]; then
 # ---------- the server ----------
 server good; run good
 echo "case good_left: $(ls -A "$AT/var/lib/hoodride-install" | sort | tr '\n' ' ')$(stat -c %a "$AT/var/lib/hoodride-install")"
@@ -153,9 +172,10 @@ server s5; WHO="" T_NO_ACCOUNT=1 run no_account; echo "case no_account_ran: $(sa
 server s6; VER=2026.12.99 run refused_first; echo "case refused_first_ran: $(said_setup || echo nothing)"
 server good2; run good2 >/dev/null
 
+fi
+if [ "$PART" = app ]; then
 # ---------- the address, and the app ----------
 ID=11111111-2222-3333-4444-555555555555
-ran() { grep -E "$1" "$R/ran" | tr '\n' ';'; }
 server c1; run conn
 echo "case conn_app: $(ran '^app' | sed -E 's/hoodride-[0-9a-f]{8} /hoodride-HEX /')"
 echo "case conn_as: $(ran '^runuser' | sed -E 's/ (env|bash) .*//')$(grep -c "^runuser -u hoodride " "$R/ran") $(grep -c "^runuser -u ann -- bash .*/deploy.sh --from $V " "$R/ran")"
@@ -175,6 +195,29 @@ run conn_asked_again; echo "case conn_same_tunnel: $(grep '^app' "$R/ran" | sed 
 # a slip in the address: typed again before anything is asked of Cloudflare
 server c11; printf 'ridez.example.com\nn\nrides.example.com\n\n%s\n' $CFKEY > "$AT/typed"; run conn_slip
 echo "case conn_slip_ran: $(grep -c '^app' "$R/ran") $(grep '^PHX_HOST' "$AT/etc/hoodride/env")"
+# the bot check couldn't be made, or its keys read oddly: said, and on it goes
+for one in nocheck oddcheck halfodd halfnone; do
+  server "$one"; printf '%s.example.com\n\n%s\n' "$one" $CFKEY > "$AT/typed"; mv "$AT/site/rides.example.com" "$AT/site/$one.example.com"
+  run "$one"; echo "case ${one}_env: $(tr '\n' '|' < "$AT/etc/hoodride/env")"
+done
+# settings from a run cut off at this step, for another address: that check's
+# keys never kept beside this address (sign-in would be refused)
+old_env() { mkdir -p "$AT/etc/hoodride" "$AT/var/lib/hoodride-install"; : > "$AT/var/lib/hoodride-install/begun"; printf "$1" > "$AT/etc/hoodride/env"; }
+server nocheck_old; printf 'nocheck.example.com\n\n%s\n' $CFKEY > "$AT/typed"; mv "$AT/site/rides.example.com" "$AT/site/nocheck.example.com"
+old_env 'PHX_HOST=a.example.com\nTURNSTILE_SITE_KEY=old1\nTURNSTILE_SECRET_KEY=old2\nSECRET_KEY_BASE=abc\n'
+run nocheck_old; echo "case nocheck_old_env: $(tr '\n' '|' < "$AT/etc/hoodride/env")"
+# the two lines missing: added
+server nolines; old_env 'PHX_HOST=a.example.com\nSECRET_KEY_BASE=abc\n'
+run nolines; echo "case nolines_env: $(tr '\n' '|' < "$AT/etc/hoodride/env")"
+# cut off while the settings are written: the old ones whole, not an empty file
+server env_cut; old_env 'PHX_HOST=a.example.com\nSECRET_KEY_BASE=abc\n'
+cat > "$R/bin/sed" <<'SH'
+#!/bin/bash
+[ "$1" != -f ] || kill -9 $$
+exec /usr/bin/sed "$@"
+SH
+chmod +x "$R/bin/sed"; run env_cut; rm "$R/bin/sed"
+echo "case env_cut_env: $(tr '\n' '|' < "$AT/etc/hoodride/env")$([ -e "$AT/var/lib/hoodride-install/connected" ] && echo connected)"
 # no more answers: stops, and carries on later with the same tunnel
 server c3; printf 'taken.example.com\n\n%s\n' $CFKEY > "$AT/typed"; run conn_no_answer
 one="$(cat "$AT/var/lib/hoodride-install/tunnel")"; printf 'rides.example.com\n\n%s\n' $CFKEY > "$AT/typed"; run conn_later
@@ -193,6 +236,154 @@ server c10; T_PATH_FAILS=1 run path_fails
 # another run holding the lock
 (exec 8>"$AT/var/lib/hoodride-install/.lock"; flock 8; run second_at_once)
 
+fi
+if [ "$PART" = left ]; then
+# (2026-12-31, the spare-server test) the connection cut while it waited for
+# an answer: the server kept that run, holding the lock, for two hours — "run
+# the same line again" was refused. A run left at a question gives way.
+# (typed: a pipe held open, nobody answering)
+server left; rm "$AT/typed"; mkfifo "$AT/typed"; exec 7<>"$AT/typed"
+STATE="$AT/var/lib/hoodride-install"
+run left_waiting > "$R/left" 7>&- & left=$!
+wait_for '[ -s "$STATE/asking" ]' && echo "case left_asking: yes" || echo "case left_asking: no"
+rm "$AT/typed"; printf 'rides.example.com\n\n%s\n' "$CFKEY" > "$AT/typed"
+run took_over
+exec 7>&-; wait "$left"; cat "$R/left"
+echo "case took_over_left: $([ -e "$STATE/asking" ] && echo asking || echo nothing)"
+# (review, 2026-12-31) the same, paused with Ctrl-Z: a stopped process keeps
+# its end waiting until it's woken — every later run was refused, for good
+server paused; rm "$AT/typed"; mkfifo "$AT/typed"; exec 7<>"$AT/typed"
+STATE="$AT/var/lib/hoodride-install"
+run paused_waiting > "$R/left" 7>&- & left=$!
+wait_for '[ -s "$STATE/asking" ]'; old="$(cat "$STATE/asking")"; kill -STOP "$old"
+rm "$AT/typed"; printf 'rides.example.com\n\n%s\n' "$CFKEY" > "$AT/typed"
+run paused_took_over
+kill -CONT "$old" 2>/dev/null; kill "$old" 2>/dev/null; exec 7>&-; wait "$left"; cat "$R/left"
+# the mark names a process that isn't the one holding the lock (its number
+# used again by another program): never stopped, and the lock still refuses
+server reused; mkdir -p "$AT/var/lib/hoodride-install"; sleep 60 & other=$!
+echo "$other" > "$AT/var/lib/hoodride-install/asking"
+(exec 8>"$AT/var/lib/hoodride-install/.lock"; flock 8; run number_reused)
+kill "$other" 2>/dev/null && echo "case number_reused_other: still running" || echo "case number_reused_other: stopped"
+# on a real terminal (script's), quiet for a while: something invisible is
+# sent, so the connection isn't dropped for being idle; the answers count
+server beat; rm "$AT/typed"; ln -s /dev/tty "$AT/typed"
+export T_RAN="$R/ran" SUDO_USER=ann HOODRIDE_TEST=1 HOODRIDE_AT="$AT" HOODRIDE_VERSION="$V" HOODRIDE_RELEASES="file://$R/served"
+HOODRIDE_KEY="$(sed -n 2p "$R/key.pub")"; export HOODRIDE_KEY
+# (0.3 s, with this run's own number: its sleeps told from any other's)
+export HOODRIDE_BEAT="0.3$$" T_SLOW=2
+(wait_for 'grep -qa "web address people will open" "$R/tty"'; sleep 2; echo rides.example.com; sleep 0.5; echo; sleep 0.5; echo "$CFKEY"; sleep 3) |
+  PATH="$R/bin:$R/mini:/usr/bin:/bin" timeout 60 script -qec "bash -s < '$SCRIPT'" /dev/null > "$R/tty" 2>&1
+beats="$(tr -dc '\000' < "$R/tty" | wc -c)"
+echo "case beat: $([ "$beats" -ge 3 ] && echo sent || echo "quiet ($beats)") $(grep -qa 'Your site is running' "$R/tty" && echo finished) $(grep -qa "$CFKEY" "$R/tty" && echo KEY-SHOWN || echo key-hidden)"
+sleep 1; echo "case beat_left: $(pgrep -fc "^sleep $HOODRIDE_BEAT$")"
+# (review, 2026-12-31) after the last question too: the app starting says
+# nothing for minutes, and a connection dropped then never shows the link
+beats="$(sed -n '/starting it/,$p' "$R/tty" | tr -dc '\000' | wc -c)"
+echo "case beat_start: $([ "$beats" -ge 3 ] && echo sent || echo "quiet ($beats)")"
+# a run left on a real terminal, its next beat a minute off: that wait
+# doesn't keep the lock once the run is stopped
+# (the terminal outlives the run, as under sudo: closing, it would end the
+# wait by itself)
+export HOODRIDE_BEAT=60 T_SLOW=0
+server beat_lock; rm "$AT/typed"; ln -s /dev/tty "$AT/typed"; export HOODRIDE_AT="$AT"
+STATE="$AT/var/lib/hoodride-install"; mkfifo "$R/hold"; exec 7<>"$R/hold"
+PATH="$R/bin:$R/mini:/usr/bin:/bin" timeout 60 script -qec "bash -s < '$SCRIPT'; sleep 20" /dev/null < "$R/hold" > "$R/tty" 2>&1 7>&- & left=$!
+wait_for '[ -s "$STATE/asking" ]' || echo "case beat_lock_asking: no"
+rm "$AT/typed"; printf 'rides.example.com\n\n%s\n' "$CFKEY" > "$AT/typed"
+run beat_lock
+exec 7>&-; kill "$left" 2>/dev/null; wait "$left"
+unset HOODRIDE_BEAT T_SLOW
+unset T_RAN SUDO_USER HOODRIDE_TEST HOODRIDE_AT HOODRIDE_VERSION HOODRIDE_RELEASES HOODRIDE_KEY
+
+fi
+# typing at a terminal: once it has asked
+asked() { local i; for i in $(seq 1 150); do [ "$(grep -ca "$1" "$R/tty")" -ge "${2:-1}" ] && break; sleep 0.1; done; sleep 0.4; }
+address() { asked 'The web address people will open'; printf 'rides.example.com\n'; sleep 0.4; printf '\n'; }
+if [ "$PART" = paste ]; then
+# (2026-12-31, seen: the owner's own install) Cloudflare's page has two copy
+# buttons: the lower one copies an example command, two lines, the key in the
+# second. Only the first was read: the key spilled onto the screen, and the
+# next question was the address — where the right key, pasted again, showed.
+# On a real terminal, typed as a paste is
+# paste NAME: this case's typing comes on its input
+paste() {
+  server "$1"; rm "$AT/typed"; ln -s /dev/tty "$AT/typed"; : > "$R/ran"; : > "$R/tty"
+  T_RAN="$R/ran" SUDO_USER=ann HOODRIDE_TEST=1 HOODRIDE_AT="$AT" HOODRIDE_VERSION="$V" HOODRIDE_RELEASES="file://$R/served" \
+    HOODRIDE_KEY="$(sed -n 2p "$R/key.pub")" PATH="$R/bin:$R/mini:/usr/bin:/bin" \
+    timeout 40 script -qec "trap : INT; bash -s < '$SCRIPT'; echo; stty -a | grep -ow -- '-*echo'" /dev/null > "$R/tty" 2>&1
+  echo "case $1: $(grep -qa "$CFKEY" "$R/tty" && echo KEY-SHOWN || echo key-hidden) $(grep -qa 'Your site is running' "$R/tty" && echo finished) addresses=$(grep -ca 'The web address people will open' "$R/tty") keys=$(grep -ca 'The Cloudflare key:' "$R/tty") $(tail -n 1 "$R/tty" | tr -d '\r')"
+  tr -d '\000\r' < "$R/tty" | tr '\n' '|' | sed "s/^/case $1_said: /"; echo
+}
+example() { printf 'curl -X GET "https://api.cloudflare.com/client/v4/user/tokens/verify" \\\n  -H "Authorization: Bearer %s"' "$CFKEY"; }
+: > "$R/tty"; (address; asked 'The Cloudflare key:'; example; sleep 0.5; printf '\n'; sleep 4) | paste paste_example
+# junk of several lines, the key among them, then the key alone: only the key
+# asked for again, nothing pasted ever shown
+: > "$R/tty"; (address; asked 'The Cloudflare key:'; printf 'first line\nsecond %s\nthird %s' "$CFKEY" "$CFKEY"; sleep 0.2; asked 'The Cloudflare key:' 2; printf '%s\n' "$CFKEY"; sleep 4) | paste paste_junk
+# --- on a real terminal
+: > "$R/tty"; (address; asked 'The Cloudflare key:'; example | sed 's/$/\r/'; sleep 0.5; printf '\n'; sleep 4) | paste paste_windows
+# the address in that example alone, no key in it: said what to press (it
+# waited in silence, four lines long, as if frozen), then the key asked again
+: > "$R/tty"; (address; asked 'The Cloudflare key:'; printf 'https://api.cloudflare.com/client/v4/user/tokens/verify\n'; asked 'Press Enter once more'; printf '\n'; sleep 0.4; printf '\n'; asked 'The Cloudflare key:' 2; printf '%s\n' "$CFKEY"; sleep 4) | paste paste_url
+# Ctrl-C, and Ctrl-D, at the hidden question: what's typed shows again after
+: > "$R/tty"; (address; asked 'The Cloudflare key:'; printf '\003'; sleep 2) | paste ctrl_c
+: > "$R/tty"; (address; asked 'The Cloudflare key:'; printf '\004'; sleep 2) | paste ctrl_d
+fi
+if [ "$PART" = shell ]; then
+# the same installer run as a person does, from a shell that goes on reading
+# the terminal once it ends (script's own command above reads nothing more)
+# at_shell NAME: its typing comes on its input
+at_shell() {
+  server "$1"; rm "$AT/typed"; ln -s /dev/tty "$AT/typed"; : > "$R/ran"; : > "$R/tty"
+  T_RAN="$R/ran" SUDO_USER=ann HOODRIDE_TEST=1 HOODRIDE_AT="$AT" HOODRIDE_VERSION="$V" HOODRIDE_RELEASES="file://$R/served" \
+    HOODRIDE_KEY="$(sed -n 2p "$R/key.pub")" PATH="$R/bin:$R/mini:/usr/bin:/bin" HOME="$R" PS1='ready> ' \
+    timeout 50 script -qec "bash --norc --noprofile -i" /dev/null > "$R/tty" 2>&1
+  echo "case $1: $(grep -qa "$CFKEY" "$R/tty" && echo KEY-SHOWN || echo key-hidden) $(grep -qa 'Your site is running' "$R/tty" && echo finished) ran=$([ -e "$R/pwned3" ] && echo yes || echo no) $(grep -qa 'this one goes on' "$R/tty" && echo took-over)"
+  tr -d '\000\r' < "$R/tty" | tr '\n' '|' | sed "s/^/case $1_said: /"; echo
+}
+install_line() { printf "bash -s < '%s'\n" "$SCRIPT"; }
+# more pasted than the key: never left for the shell to run once this ends
+: > "$R/tty"; (asked 'ready>'; install_line; address; asked 'The Cloudflare key:'; printf '%s\ntouch %s/pwned3\ntouch %s/pwned3' "$CFKEY" "$R" "$R"; asked 'Your site is running'; sleep 2; printf '\n'; sleep 0.5; printf 'exit\n') | at_shell paste_more
+# paused with Ctrl-Z at the hidden question, and run again
+: > "$R/tty"; (asked 'ready>'; install_line; address; asked 'The Cloudflare key:'; printf '\032'; asked 'Stopped'; install_line; asked 'The web address people will open' 2; printf 'rides.example.com\n'; sleep 0.4; printf '\n'; asked 'The Cloudflare key:' 2; printf '%s\n' "$CFKEY"; asked 'Your site is running'; printf 'exit\nexit\n') | at_shell paused_shell
+fi
+if [ "$PART" = says ]; then
+# the key in the address's place: refused there, said, never repeated back
+server key_as_address; printf 'cfut_%s\nrides.example.com\n\n%s\n' "$CFKEY" "$CFKEY" > "$AT/typed"; run key_as_address
+# a key it won't take: the key again, not the address
+server key_again; printf 'rides.example.com\n\nnot a key\n%s\n' "$CFKEY" > "$AT/typed"; run key_again
+
+# every other way people answer (typed, from a file)
+# says NAME LINES…: this case's answers, in order
+says() { local n="$1"; shift; server "$n"; printf '%s\n' "$@" > "$AT/typed"; run "$n"; echo "case ${n}_host: $(grep '^PHX_HOST' "$AT/etc/hoodride/env") asked=$(grep -c '^app' "$R/ran")"; }
+OK=(rides.example.com "" "$CFKEY")
+# --- the address
+says a_empty "" "   " "${OK[@]}"
+says a_as_copied "  HTTPS://Rides.Example.com/  " "" "$CFKEY"
+says a_wrong rides 192.0.2.1 rides.example.com/app "rides example.com" me@example.com rides.example.com:8080 \
+  -a.example.com a..com .example.com example.com. "bücher.example" $'rides\e[D.example.com' '*' '$(touch '"$R"'/pwned2).com' '`id`.com' 'a\' "${OK[@]}"
+echo "case a_wrong_ran: $([ -e "$R/pwned2" ] && echo yes || echo no)"
+says a_too_long "$(printf 'a%.0s' $(seq 1 64)).example.com" "$(printf 'aaaaaaaaa.%.0s' $(seq 1 26))com" "${OK[@]}"
+# --- "spelled right?": yes, no, and neither
+says s_yes rides.example.com YES "$CFKEY"
+says s_no ridez.example.com No rides.example.com y "$CFKEY"
+says s_other rides.example.com rides.example.com maybe "" "$CFKEY"
+says s_key rides.example.com "cfut_$CFKEY" "" "$CFKEY"
+# the whole account's key, where the typing shows: its own way to change it
+says a_global "cfk_$CFKEY" "${OK[@]}"
+says s_global rides.example.com "cfk_$CFKEY" "" "$CFKEY"
+# --- the key
+says k_empty rides.example.com "" "" "   " "$CFKEY"
+says k_three_wrong rides.example.com "" one "two words" 'back\slash' "$CFKEY"
+# --- after a try that failed for the address's sake: Enter keeps it
+says e_kept crash.example.com "" "$CFKEY" "" "$CFKEY" rides.example.com "" "$CFKEY"
+# the terminal gone, at each question
+says g_address ""
+says g_spelled rides.example.com
+says g_key rides.example.com ""
+says g_key_again rides.example.com "" wrong
+fi
+if [ "$PART" = refused ]; then
 server not_root; T_UID=1000 run not_root
 server debian; printf 'ID=debian\nVERSION_ID="12"\n' > "$AT/etc/os-release"; run debian
 server newer; printf 'ID=ubuntu\nVERSION_ID="26.04"\n' > "$AT/etc/os-release"; run newer_ubuntu
@@ -269,13 +460,17 @@ if [ ! -x /usr/bin/minisign ]; then
   rm -f "$R/bin/minisign"
 fi
 
+fi
+case "$PART" in cut*)
 # ---------- cut off, or run by sh ----------
 # cut after every line but the last, and in the middle of the last: nothing ran
 server cut; bad=0; n="$(wc -l < "$SCRIPT")"; : > "$R/ran_cut"
-for i in $(seq 1 $((n - 1))); do
+# (every other line in each of its two parts)
+for i in $(seq "${PART#cut}" 2 $((n - 1))); do
   head -n "$i" "$SCRIPT" > "$R/cut.sh"
   FILE="$R/cut.sh" run cut >/dev/null; [ ! -s "$R/ran" ] || bad=$((bad + 1))
 done
-echo "case cut_off: lines=$((n - 1)) ran_something=$bad left=$(ls -A "$AT/var/lib" | wc -l)"
+echo "case cut_off_${PART#cut}: lines=$((n - 1)) ran_something=$bad left=$(ls -A "$AT/var/lib" | wc -l)"
 out="$(HOODRIDE_TEST=1 HOODRIDE_AT="$AT" PATH="$R/bin:/usr/bin:/bin" dash < "$SCRIPT" 2>&1)"; code=$?
 echo "case by_sh: exit $code | $out"
+;; esac

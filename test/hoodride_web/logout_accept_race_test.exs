@@ -371,8 +371,11 @@ defmodule HoodrideWeb.LogoutAcceptRaceTest do
     auth = File.read!("lib/hoodride_web/controllers/auth_controller.ex")
     [logout] = Regex.run(~r/defp do_logout\(conn, user\) do.*?\n  end\n/s, auth)
     {signed_out, _} = :binary.match(logout, "Accounts.mark_logged_out(user.id)")
-    {look2, _} = :binary.match(logout, "Hoodride.Rides.after_sign_out(user.id)")
+    {look2, _} = :binary.match(logout, "signed_out_everywhere(user.id)")
     assert signed_out < look2
+    # (shared with the admin's Switch accounts, since 2027-01-01)
+    [everywhere] = Regex.run(~r/defp signed_out_everywhere\(user_id\) do.*?\n  end\n/s, auth)
+    assert everywhere =~ "Hoodride.Rides.after_sign_out(user_id)"
 
     # the channel hands its own sign-in check to Accept and to a request
     channel = File.read!("lib/hoodride_web/channels/user_channel.ex")

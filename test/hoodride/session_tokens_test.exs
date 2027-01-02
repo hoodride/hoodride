@@ -30,6 +30,82 @@ defmodule Hoodride.SessionTokensTest do
     :ok
   end
 
+  # (Switch accounts, 2026-12-31)
+  test "one sign-in ended: that one only — gone from memory and the database" do
+    u = user("st-one")
+    other = user("st-two")
+    {:ok, here} = SessionTokens.create(u.id)
+    {:ok, phone} = SessionTokens.create(u.id)
+    {:ok, theirs} = SessionTokens.create(other.id)
+    assert SessionTokens.revoke(u.id, here) == :ok
+    assert SessionTokens.lookup(here) == :error
+    assert {:ok, _} = SessionTokens.lookup(phone)
+    assert rows(u.id) == [[SessionTokens.hash(phone)]]
+    SessionTokens.reset_memory()
+    assert SessionTokens.lookup(here) == :error
+    # again, one that never was, and someone else's: nothing else ended
+    assert SessionTokens.revoke(u.id, here) == :ok
+    assert SessionTokens.revoke(u.id, "made-up") == :ok
+    assert SessionTokens.revoke(u.id, theirs) == :ok
+    assert {:ok, _} = SessionTokens.lookup(theirs)
+    assert {:ok, _} = SessionTokens.lookup(phone)
+  end
+
+  # (OWASP: every ID of one sign-in ended together) renewed each week, the
+  # cookies before still opened the account up to 30 days
+  test "one sign-in ended: the ones it was renewed from and to, too — another device's kept" do
+    u = user("st-chain")
+    {:ok, first} = SessionTokens.create(u.id)
+    {:ok, phone} = SessionTokens.create(u.id)
+    age(first, 8 * @day)
+    {:ok, second} = SessionTokens.rotate(first)
+    {:ok, _} = SessionTokens.lookup(second)
+    age(second, 8 * @day)
+    {:ok, third} = SessionTokens.rotate(second)
+    assert SessionTokens.revoke(u.id, second) == :ok
+    for raw <- [first, second, third], do: assert(SessionTokens.lookup(raw) == :error)
+    assert {:ok, _} = SessionTokens.lookup(phone)
+    assert rows(u.id) == [[SessionTokens.hash(phone)]]
+  end
+
+  test "…also through a Refresh from Google in between" do
+    u = user("st-chain2")
+    {:ok, first} = SessionTokens.create(u.id)
+    age(first, 8 * @day)
+    {:ok, second} = SessionTokens.rotate(first)
+    {:ok, _} = SessionTokens.lookup(second)
+    {:ok, third} = SessionTokens.create(u.id, second)
+    # (the old one stays as it was: good, never renewed again — a restart too)
+    assert {:ok, _} = SessionTokens.lookup(first)
+    assert SessionTokens.rotate(first) == :error
+    SessionTokens.reset_memory()
+    assert SessionTokens.rotate(first) == :error
+    assert SessionTokens.revoke(u.id, third) == :ok
+    for raw <- [first, second, third], do: assert(SessionTokens.lookup(raw) == :error)
+    assert rows(u.id) == []
+  end
+
+  # (round 3) the link's new owner found among the person's own sign-ins,
+  # never by reading everyone's (300,000 links: about a quarter second each)
+  test "signing in again costs the same however many others are signed in" do
+    u = user("st-many")
+    {:ok, raw} = SessionTokens.create(u.id)
+    others = for i <- 1..300_000, do: {{:other, i}, {:other, -i}, i}
+    :ets.insert(:session_token_links, others)
+
+    on_exit(fn ->
+      :ets.match_delete(:session_token_links, {{:other, :_}, :_, :_})
+    end)
+
+    {took, _} =
+      Enum.map_reduce(1..7, raw, fn _, last ->
+        {us, {:ok, next}} = :timer.tc(fn -> SessionTokens.create(u.id, last) end)
+        {us, next}
+      end)
+
+    assert took |> Enum.sort() |> Enum.at(3) < 80_000, inspect(took)
+  end
+
   test "a sign-in: valid at once; only its SHA-256 is stored, never the token" do
     u = user("st-new")
     {:ok, raw} = SessionTokens.create(u.id)

@@ -30,7 +30,7 @@ async function openReport(p, id) {
 async function sendReport(p, reason) {
   await p.eval(`(document.querySelector('input[name="report-reason"][value="${reason}"]').checked = true, document.getElementById("report-also-block").checked = false, true)`);
   await p.click("report-send");
-  await p.waitFor(`document.getElementById("report-sheet").classList.contains("hidden") && document.getElementById("toast").textContent === "Report sent."`, `${p.name}: Report sent.`, 10000);
+  await p.waitFor(`document.getElementById("report-sheet").classList.contains("hidden") && document.getElementById("toast").textContent === "Report sent"`, `${p.name}: Report sent.`, 10000);
 }
 
 // this phone's kept copy of the chat with `peer`: { m: [id, ts, mine, text] rows, t: { id: mark } }

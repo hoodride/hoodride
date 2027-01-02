@@ -58,7 +58,7 @@ await journey("adminsave: a save in place — where the admin was, said in its c
   check(at.hist === hist0, "no new history entry: Back goes where it did", { hist0, at });
   check(at.code === "EUR", "the saved value shown", at);
   let t = await toast(ann);
-  check(t && t.text === "Saved." && !t.error, "said in its corner", t);
+  check(t && t.text === "Saved" && !t.error, "said in its corner", t);
   check(t.top <= 40 && t.w - t.right <= 40, "top right on a computer (its 16 px, the scrollbar)", t);
   check((await ann.eval(`!document.querySelector("main .admin-ok")`)) === true, "said once: not in the page too");
   await ann.waitFor(`!document.querySelector(".admin-toast")`, "'Saved.' fades", 12000);
@@ -69,6 +69,37 @@ await journey("adminsave: a save in place — where the admin was, said in its c
   check(t && t.error && t.text === "Not a currency code — pick one from the list.", "the error in its corner", t);
   check((await ann.eval(`(document.querySelector("main [data-result]") || {}).textContent`)) === t.text, "and in the page", t);
   check((await ann.eval(`window.__stay === 1 && !location.search`)) === true, "in place; the address its own");
+
+  // (2026-12-31) the page put in place takes the open list's "open" mark off:
+  // the list gone, the page behind it still locked
+  step("the languages open as a save lands: still open, its search kept; closed, the page answers again");
+  const sheet = () =>
+    ann.eval(`(() => { const s = document.getElementById("lang-sheet"); return { open: s.open, modal: !!document.querySelector("dialog:modal"), search: document.getElementById("lang-search").value, rows: Array.from(document.getElementById("lang-list").children).filter((r) => r.getBoundingClientRect().height > 0).map((r) => r.textContent.trim()).join() }; })()`);
+  // what a real press at the picker's middle would reach
+  const reach = () =>
+    ann.eval(`(() => { const b = document.getElementById("admin-lang"); b.scrollIntoView({ block: "center" }); const r = b.getBoundingClientRect(); const e = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return !!e && (e === b || b.contains(e)); })()`);
+  await ann.click("admin-lang");
+  await ann.eval(`(() => { const s = document.getElementById("lang-search"); s.value = "espanol"; s.dispatchEvent(new Event("input", { bubbles: true })); return true; })()`);
+  const open = await sheet();
+  check(open.open && open.modal && open.rows === "Español", "open, searched", open);
+  await submitAndWait(ann, saveCurrency("USD"), "saved behind it");
+  const still = await sheet();
+  check(JSON.stringify(still) === JSON.stringify(open), "as it was", { open, still });
+  await submitAndWait(ann, saveCurrency("ZZZ"), "refused behind it");
+  const again = await sheet();
+  check(JSON.stringify(again) === JSON.stringify(open), "as it was, the save refused", { open, again });
+  await submitAndWait(ann, saveCurrency("USD"), "saved again behind it");
+  await ann.key("Escape");
+  await ann.waitFor(`!document.querySelector("dialog:modal") && !document.getElementById("lang-sheet").open`, "Esc closes it", 5000);
+  check(await reach(), "the page answers again");
+  await ann.click("admin-lang");
+  const back = await sheet();
+  check(back.open && back.search === "" && back.rows.split(",").length > 40, "opened again after a save: every language, the search empty", back);
+  check((await ann.eval(`(() => { const l = document.getElementById("lang-list").getBoundingClientRect(), n = document.querySelector('#lang-list [aria-current="true"]').getBoundingClientRect(); return n.top >= l.top && n.bottom <= l.bottom; })()`)), "the one in use in view");
+  // (past a double press's time: its second one is never taken as beside it)
+  await ann.eval(`new Promise((ok) => setTimeout(() => ok(true), 700))`);
+  await ann.tapAt(5, 5);
+  await ann.waitFor(`!document.querySelector("dialog:modal")`, "a tap beside it closes it", 5000);
 
   step("the page's parts started again once — not once per save");
   // (each live poller asks once when the tab is seen again — the Page
@@ -257,7 +288,7 @@ await journey("adminsave: a save in place — where the admin was, said in its c
   step("a page loaded with its result: said once; Refresh never again");
   await ann.goto(`${BASE}/admin/reports?done=dismissed`);
   t = await toast(ann);
-  check(t && t.text === "Dismissed." && (await ann.eval(`location.search`)) === "" && (await ann.eval(`!document.querySelector("main .admin-ok")`)), "said in its corner; the address its own", t);
+  check(t && t.text === "Dismissed" && (await ann.eval(`location.search`)) === "" && (await ann.eval(`!document.querySelector("main .admin-ok")`)), "said in its corner; the address its own", t);
   // (put away first: a Refresh leaves the last word to fade on its own —
   // review round 2 — what's checked is that it isn't said again)
   await ann.eval(`(document.querySelector(".admin-toast").click(), true)`);
@@ -268,7 +299,7 @@ await journey("adminsave: a save in place — where the admin was, said in its c
   // "Saved." never stands for it
   await ann.goto(`${BASE}/admin`);
   await submitAndWait(ann, saveCurrency("EUR"), "saved");
-  check(((await toast(ann)) || {}).text === "Saved.", "the last word: Saved.");
+  check(((await toast(ann)) || {}).text === "Saved", "the last word: Saved");
   await submitAndWait(ann, `(() => { const f = document.querySelector('form[action="/admin/approval"]'); const r = f.querySelector('input[name="mode"]'); r.value = "nonesuch"; r.checked = true; f.requestSubmit(f.querySelector('button[type="submit"]')); })()`, "said nothing");
   check((await toast(ann)) === null, "a save that says nothing: the last word put away", await toast(ann));
 
@@ -353,7 +384,7 @@ await journey("adminsave: a save in place — where the admin was, said in its c
   })()`);
   await ann.waitFor(`performance.timeOrigin !== ${savedAt} && document.readyState !== "loading" && !!document.querySelector(".admin-toast")`, "the page loaded, said", 20000);
   t = await toast(ann);
-  check(t && t.text === "Saved." && !t.error, "the picture's 'Saved.' said", t);
+  check(t && t.text === "Saved" && !t.error, "the picture's 'Saved.' said", t);
 
   step("on a phone: 'Saved.' at the bottom, just above the menu");
   await ann.phone(390, 800);
@@ -364,7 +395,7 @@ await journey("adminsave: a save in place — where the admin was, said in its c
   await submitAndWait(ann, saveCurrency("EUR"), "saved on a phone");
   t = await toast(ann);
   const navTop = await ann.eval(`document.querySelector("nav.admin-nav").getBoundingClientRect().top`);
-  check(t && t.text === "Saved." && t.bottom <= navTop && t.bottom > navTop - 60, "just above the menu's bar", { t, navTop });
+  check(t && t.text === "Saved" && t.bottom <= navTop && t.bottom > navTop - 60, "just above the menu's bar", { t, navTop });
   check(Math.abs((t.left + t.right) / 2 - t.w / 2) <= 2, "in the middle", t);
   // (review round 2) turned sideways while it shows (a big phone: the
   // computer's layout): its corner, its own height — never stretched
@@ -380,4 +411,47 @@ await journey("adminsave: a save in place — where the admin was, said in its c
   const typingToast = await toast(ann);
   check(typingToast && typingToast.top <= 60, "typing: said at the top", typingToast);
   await ann.normalView();
+
+  // (hunt 2) the sheet gone at the first press, the second reached what was
+  // behind it: a Save, sent
+  step("Cancel pressed twice: a Save right behind it isn't sent");
+  await ann.goto(`${BASE}/admin`);
+  await ann.click("admin-lang");
+  const spot = await ann.eval(`(() => {
+    const r = document.getElementById("lang-cancel").getBoundingClientRect();
+    const f = document.createElement("form");
+    f.method = "post"; f.action = "/admin/currency"; f.id = "behind";
+    f.style.position = "fixed"; f.style.left = r.left + "px"; f.style.top = r.top + "px";
+    const b = document.createElement("button");
+    b.style.width = r.width + "px"; b.style.height = r.height + "px"; b.style.margin = 0;
+    f.append(b); document.body.append(f);
+    window.__sent = 0; window.__reached = 0;
+    b.addEventListener("click", () => window.__reached++);
+    // (after the page's own guard, which has the say — and never really sent)
+    window.addEventListener("submit", (e) => { if (!e.defaultPrevented) window.__sent++; e.preventDefault(); });
+    return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+  })()`);
+  // (there a while, as a page's own: one just come on screen is guarded)
+  await ann.eval(`new Promise((ok) => setTimeout(() => ok(true), 1200))`);
+  const swaps0 = await ann.eval(LANDED);
+  const behind0 = await asks(ann, "/admin/currency");
+  await ann.doubleClick(spot.x, spot.y);
+  await ann.eval(`new Promise((ok) => setTimeout(() => ok(true), 800))`);
+  const twice = { reached: await ann.eval(`window.__reached`), sent: await ann.eval(`window.__sent`), posts: (await asks(ann, "/admin/currency")) - behind0, same: (await ann.eval(LANDED)) === swaps0 };
+  check(twice.reached === 1 && twice.sent === 0 && twice.posts === 0 && twice.same, "the second press reached the Save, and sent nothing", twice);
+
+  step("a language picked on People: that page again, in it; then back");
+  await ann.goto(`${BASE}/admin/people`);
+  // (People's search landing starts the page's parts again: the open list
+  // jumped back to the language in use)
+  await ann.click("admin-lang");
+  const at0 = await ann.eval(`(() => { const l = document.getElementById("lang-list"); l.scrollTop = 1200; return l.scrollTop; })()`);
+  await ann.eval(`(hoodAdmin.start(), true)`);
+  check(Math.abs((await ann.eval(`document.getElementById("lang-list").scrollTop`)) - at0) < 2, "the parts started again: the open list where it was", at0);
+  await ann.click("lang-cancel");
+  for (const [tag, name] of [["es", "Español"], ["en", "English"]]) {
+    await ann.click("admin-lang");
+    await ann.eval(`(document.querySelector('#lang-list [data-tag="${tag}"]').click(), true)`);
+    await ann.waitFor(`document.readyState === "complete" && document.documentElement.lang === "${tag}" && location.pathname === "/admin/people" && document.getElementById("admin-lang").textContent === "${name}"`, `People in ${name}`, 15000);
+  }
 });

@@ -41,10 +41,6 @@ msgstr "Accepteren…"
 msgid "Accounts"
 msgstr "Accounts"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Accounts that would need approval now: {n}"
-msgstr "Accounts die nu goedkeuring nodig zouden hebben: {n}"
-
 #: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex
 msgid "Activity"
 msgstr "Activiteit"
@@ -151,8 +147,8 @@ msgid "Amounts in ride requests and Trips are shown in it."
 msgstr "Bedragen in ritverzoeken en in Ritten worden erin getoond."
 
 #: priv/static/app.js
-msgid "An admin sees your name and photo, and approves or turns it down."
-msgstr "Een beheerder ziet je naam en foto, en geeft goedkeuring of wijst het af."
+msgid "An admin sees your name and photo, and approves or rejects your application."
+msgstr "Een beheerder ziet je naam en foto en kan je aanmelding goedkeuren of afwijzen."
 
 #: priv/static/app.js
 msgid "An admin will look at your account. This screen updates by itself."
@@ -403,7 +399,7 @@ msgstr "Verzoek aan {name} annuleren"
 msgid "Cancel your ride request first"
 msgstr "Annuleer eerst je ritverzoek"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Cancel your ride request first."
 msgstr "Annuleer eerst je ritverzoek."
 
@@ -480,6 +476,10 @@ msgid "Checking…"
 msgstr "Controleren…"
 
 #: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Choose your language"
+msgstr "Kies je taal"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
 msgid "Choose {external}, then press {next}."
 msgstr "Kies {external} en tik dan op {next}."
 
@@ -539,6 +539,10 @@ msgstr "Verbindingsprobleem. Opnieuw proberen"
 msgid "Contact email"
 msgstr "Contact-e-mail"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Continue"
+msgstr "Doorgaan"
+
 #: priv/static/index.html
 msgid "Continue with Facebook"
 msgstr "Doorgaan met Facebook"
@@ -577,7 +581,7 @@ msgstr "Blokkeren lukt niet. Probeer het opnieuw"
 
 #: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't check right now — try again in a moment"
-msgstr "Controleren lukte nu niet. Probeer het zo opnieuw"
+msgstr "Controleren lukte nu niet. Probeer het zo meteen opnieuw"
 
 #: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't check your browser — allow challenges.cloudflare.com, or try another browser"
@@ -585,7 +589,7 @@ msgstr "Je browser kon niet worden gecontroleerd. Sta challenges.cloudflare.com 
 
 #: priv/static/app.js
 msgid "Couldn't confirm — check Blocked people"
-msgstr "Kon niet worden bevestigd. Kijk bij Geblokkeerde personen"
+msgstr "Kon niet worden bevestigd. Kijk bij Geblokkeerde mensen"
 
 #: priv/static/app.js
 msgid "Couldn't copy"
@@ -605,7 +609,7 @@ msgstr "Chat beëindigen lukt niet. Probeer het opnieuw"
 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Couldn't get the newest version from GitHub — try again later."
-msgstr "De nieuwste versie kon niet van GitHub worden opgehaald — probeer het later nog eens."
+msgstr "De nieuwste versie kon niet van GitHub worden opgehaald — probeer het later opnieuw."
 
 #: priv/static/app.js
 msgid "Couldn't load messages — try again"
@@ -649,7 +653,7 @@ msgstr "Vernieuwen lukt nu niet. Probeer het later opnieuw"
 
 #: priv/static/app.js
 msgid "Couldn't save it on this phone"
-msgstr "Kon het niet op deze telefoon bewaren"
+msgstr "Kon het niet op deze telefoon opslaan"
 
 #: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex, lib/hoodride_web/controllers/setup_controller.ex, priv/static/app.js
 msgid "Couldn't save right now — try again in a moment."
@@ -677,7 +681,7 @@ msgstr "Uitloggen mislukt. Probeer het opnieuw"
 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Couldn't start the update — try again."
-msgstr "De update kon niet starten — probeer het nog eens."
+msgstr "De update kon niet starten — probeer het opnieuw."
 
 #: priv/static/app.js
 msgid "Couldn't unblock — try again"
@@ -822,7 +826,7 @@ msgstr "Rit beëindigen"
 msgid "End your ride first"
 msgstr "Beëindig eerst je rit"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "End your ride first."
 msgstr "Beëindig eerst je rit."
 
@@ -877,6 +881,10 @@ msgstr "Ga terug naar je terminal en voer de installatieregel opnieuw uit."
 #: priv/static/notfound.html
 msgid "Go to {brand}"
 msgstr "Naar {brand}"
+
+#: priv/static/index.html
+msgid "Go to {site} on your phone"
+msgstr "Ga op je telefoon naar {site}"
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -1132,7 +1140,7 @@ msgstr "Navigatie-app"
 msgid "Need a ride"
 msgstr "Rit nodig"
 
-#: priv/static/app.js
+#: lib/hoodride_web/admin_page.ex, priv/static/app.js
 msgid "Neighbor"
 msgstr "Buur"
 
@@ -1168,7 +1176,7 @@ msgstr "Geen bezwaren open."
 msgid "No decided appeals."
 msgstr "Geen beslist bezwaren."
 
-#: priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, priv/static/index.html
 msgid "No languages found"
 msgstr "Geen talen gevonden"
 
@@ -1710,7 +1718,7 @@ msgstr "Zoeken"
 msgid "Search by name"
 msgstr "Zoeken op naam"
 
-#: priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, priv/static/index.html
 msgid "Search languages"
 msgstr "Talen zoeken"
 
@@ -1732,7 +1740,7 @@ msgstr "Melding versturen"
 
 #: priv/static/index.html
 msgid "Send request"
-msgstr "Verzoek sturen"
+msgstr "Verzoek versturen"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Server"
@@ -1786,7 +1794,7 @@ msgstr "Bronvermelding van de kaart tonen of verbergen"
 msgid "Shown wherever the app shows its car or raised hand — on buttons and the map."
 msgstr "Overal te zien waar de app zijn auto of opgestoken hand toont — op knoppen en op de kaart."
 
-#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex, lib/hoodride_web/controllers/setup_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Sign in with Google"
 msgstr "Inloggen met Google"
 
@@ -1810,9 +1818,9 @@ msgstr "Uitloggen op al je apparaten?"
 msgid "Sign-in didn't work — try again."
 msgstr "Inloggen is niet gelukt — probeer het opnieuw."
 
-#: lib/hoodride_web/admin_auth.ex, lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/auth_controller.ex
+#: lib/hoodride_web/admin_auth.ex, lib/hoodride_web/controllers/admin_controller.ex
 msgid "Sign-in is busy right now — try again in a moment."
-msgstr "Inloggen is nu erg druk. Probeer het zo opnieuw."
+msgstr "Inloggen is nu erg druk. Probeer het zo meteen opnieuw."
 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Signed out of the admin panel — sign in again to see the update."
@@ -1858,11 +1866,15 @@ msgstr "Nog steeds een fout? Voer de sleutels opnieuw in"
 
 #: priv/static/app.js
 msgid "Still finding where you are — try again in a moment, or tap 📍 and pick it on the map"
-msgstr "We zoeken nog waar je bent — probeer het zo opnieuw, of tik op 📍 en kies het op de kaart"
+msgstr "We zoeken nog waar je bent — probeer het zo meteen opnieuw, of tik op 📍 en kies het op de kaart"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Stop their reports"
 msgstr "Meldingen van deze persoon stoppen"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Switch accounts"
+msgstr "Van account wisselen"
 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Switched back to {old}, which didn't answer."
@@ -2084,7 +2096,7 @@ msgstr "Te veel pogingen — wacht een paar minuten en probeer het dan opnieuw."
 msgid "Trips"
 msgstr "Ritten"
 
-#: lib/hoodride_web/controllers/page_controller.ex, priv/static/app.js
+#: lib/hoodride_web/controllers/page_controller.ex, lib/hoodride_web/sign_in_page.ex, priv/static/app.js
 msgid "Try again"
 msgstr "Opnieuw proberen"
 
@@ -2144,7 +2156,7 @@ msgstr "Tot 10 plekken — verwijder er een om een andere toe te voegen"
 msgid "Update asked for"
 msgstr "Update gevraagd"
 
-#: priv/static/app.js
+#: lib/hoodride_web/admin_page.ex, priv/static/app.js
 msgid "Update available — tap to reload"
 msgstr "Update beschikbaar. Tik om opnieuw te laden"
 
@@ -2351,6 +2363,10 @@ msgstr "Je auto"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Your community's pages, shown under the sign-in buttons and in the app's menu. Leave a box empty to hide it."
 msgstr "De pagina's van je community, onder de inlogknoppen en in het menu van de app. Laat een vak leeg om het te verbergen."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Your legal pages don't have your details yet. Add your name or your company's name, and a contact email."
+msgstr "Je gegevens staan nog niet op je juridische pagina's. Voeg je naam of die van je bedrijf toe, en een contact-e-mail."
 
 #: priv/static/app.js
 msgid "Your name and photo come from {provider}"

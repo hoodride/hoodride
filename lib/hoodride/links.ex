@@ -11,8 +11,8 @@ defmodule Hoodride.Links do
   Each address: https only, on that network's own site (or one of its
   subdomains — www., m.), at most Limits.link_chars characters, nothing that could break
   out of the link — anything else refused, nothing saved. Never set: Hood
-  Ride's own Discord (`config :hoodride, :community_links`), as before;
-  all cleared: none.
+  Ride's own Discord at hoodride.app, none on any other install
+  (`config :hoodride, :community_links`; runtime.exs); all cleared: none.
 
   The marks: Discord's own white symbol (discord.com/branding); the others
   Simple Icons (CC0) in white, the website Fluent's globe (MIT) —

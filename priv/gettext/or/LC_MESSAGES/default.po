@@ -41,10 +41,6 @@ msgstr "ଗ୍ରହଣ କରାଯାଉଛି…"
 msgid "Accounts"
 msgstr "ଆକାଉଣ୍ଟ"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Accounts that would need approval now: {n}"
-msgstr "ଏବେ ଅନୁମୋଦନ ଦରକାର ହେବା ଆକାଉଣ୍ଟ: {n}"
-
 #: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex
 msgid "Activity"
 msgstr "କାର୍ଯ୍ୟକଳାପ"
@@ -151,8 +147,8 @@ msgid "Amounts in ride requests and Trips are shown in it."
 msgstr "ରାଇଡ ଅନୁରୋଧ ଓ ଯାତ୍ରାରେ ରାଶି ଏଥିରେ ଦେଖାଯାଏ।"
 
 #: priv/static/app.js
-msgid "An admin sees your name and photo, and approves or turns it down."
-msgstr "ଜଣେ ଆଡମିନ ଆପଣଙ୍କ ନାମ ଓ ଫଟୋ ଦେଖି ଅନୁମୋଦନ କରନ୍ତି କିମ୍ବା ମନା କରନ୍ତି।"
+msgid "An admin sees your name and photo, and approves or rejects your application."
+msgstr "ଜଣେ ଆଡମିନ ଆପଣଙ୍କ ନାମ ଓ ଫଟୋ ଦେଖି ଅନୁମୋଦନ କରନ୍ତି କିମ୍ବା ପ୍ରତ୍ୟାଖ୍ୟାନ କରନ୍ତି।"
 
 #: priv/static/app.js
 msgid "An admin will look at your account. This screen updates by itself."
@@ -403,7 +399,7 @@ msgstr "{name}ଙ୍କୁ କରାଯାଇଥିବା ଅନୁରୋଧ ବ
 msgid "Cancel your ride request first"
 msgstr "ପ୍ରଥମେ ଆପଣଙ୍କ ରାଇଡ ଅନୁରୋଧ ବାତିଲ କରନ୍ତୁ"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Cancel your ride request first."
 msgstr "ପ୍ରଥମେ ଆପଣଙ୍କ ରାଇଡ ଅନୁରୋଧ ବାତିଲ କରନ୍ତୁ।"
 
@@ -480,6 +476,10 @@ msgid "Checking…"
 msgstr "ଯାଞ୍ଚ କରାଯାଉଛି…"
 
 #: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Choose your language"
+msgstr "ଆପଣଙ୍କ ଭାଷା ବାଛନ୍ତୁ"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
 msgid "Choose {external}, then press {next}."
 msgstr "{external} ବାଛନ୍ତୁ, ତା’ପରେ {next} ଉପରେ ଟ୍ୟାପ କରନ୍ତୁ।"
 
@@ -539,6 +539,10 @@ msgstr "ସଂଯୋଗରେ ସମସ୍ୟା — ପୁଣି ଚେଷ୍�
 msgid "Contact email"
 msgstr "ଯୋଗାଯୋଗ ଇମେଲ"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Continue"
+msgstr "ଜାରି ରଖନ୍ତୁ"
+
 #: priv/static/index.html
 msgid "Continue with Facebook"
 msgstr "Facebook ସହ ଜାରି ରଖନ୍ତୁ"
@@ -577,7 +581,7 @@ msgstr "ବ୍ଲକ କରିହେଲା ନାହିଁ — ପୁଣି ଚ�
 
 #: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't check right now — try again in a moment"
-msgstr "ବର୍ତ୍ତମାନ ଯାଞ୍ଚ କରିହେଲା ନାହିଁ — କିଛି ସମୟ ପରେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ"
+msgstr "ବର୍ତ୍ତମାନ ଯାଞ୍ଚ କରିହେଲା ନାହିଁ — ଟିକେ ପରେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ"
 
 #: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't check your browser — allow challenges.cloudflare.com, or try another browser"
@@ -822,7 +826,7 @@ msgstr "ରାଇଡ ଶେଷ କରନ୍ତୁ"
 msgid "End your ride first"
 msgstr "ପ୍ରଥମେ ଆପଣଙ୍କ ରାଇଡ ଶେଷ କରନ୍ତୁ"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "End your ride first."
 msgstr "ପ୍ରଥମେ ଆପଣଙ୍କ ରାଇଡ ଶେଷ କରନ୍ତୁ।"
 
@@ -877,6 +881,10 @@ msgstr "ଆପଣଙ୍କ ଟର୍ମିନାଲକୁ ଫେରିଯାଇ 
 #: priv/static/notfound.html
 msgid "Go to {brand}"
 msgstr "{brand} କୁ ଯାଆନ୍ତୁ"
+
+#: priv/static/index.html
+msgid "Go to {site} on your phone"
+msgstr "ଆପଣଙ୍କ ଫୋନରେ {site} କୁ ଯାଆନ୍ତୁ"
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -1126,13 +1134,13 @@ msgstr "ନାଭିଗେଟ କରନ୍ତୁ"
 
 #: priv/static/index.html
 msgid "Navigation app"
-msgstr "ନାଭିଗେସନ ଆପ"
+msgstr "ନାଭିଗେସନ ଆପ୍"
 
 #: lib/hoodride_web/controllers/admin_controller.ex, priv/static/index.html
 msgid "Need a ride"
 msgstr "ରାଇଡ ଦରକାର"
 
-#: priv/static/app.js
+#: lib/hoodride_web/admin_page.ex, priv/static/app.js
 msgid "Neighbor"
 msgstr "ପଡ଼ୋଶୀ"
 
@@ -1168,7 +1176,7 @@ msgstr "ଅପେକ୍ଷାରେ କୌଣସି ଅପିଲ ନାହିଁ
 msgid "No decided appeals."
 msgstr "ନିଷ୍ପତ୍ତି ହୋଇଥିବା କୌଣସି ଅପିଲ ନାହିଁ।"
 
-#: priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, priv/static/index.html
 msgid "No languages found"
 msgstr "କୌଣସି ଭାଷା ମିଳିଲା ନାହିଁ"
 
@@ -1710,7 +1718,7 @@ msgstr "ଖୋଜନ୍ତୁ"
 msgid "Search by name"
 msgstr "ନାମରେ ଖୋଜନ୍ତୁ"
 
-#: priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, priv/static/index.html
 msgid "Search languages"
 msgstr "ଭାଷା ଖୋଜନ୍ତୁ"
 
@@ -1786,7 +1794,7 @@ msgstr "ମାନଚିତ୍ରର କ୍ରେଡିଟ ଦେଖାନ୍ତ�
 msgid "Shown wherever the app shows its car or raised hand — on buttons and the map."
 msgstr "ଆପ୍ ଯେଉଁଠି ଏହାର କାର କିମ୍ବା ଉଠାଯାଇଥିବା ହାତ ଦେଖାଏ ସେଠାରେ ଦେଖାଯାଏ — ବଟନ୍‌ରେ ଏବଂ ମାନଚିତ୍ରରେ।"
 
-#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex, lib/hoodride_web/controllers/setup_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Sign in with Google"
 msgstr "Google ସହ ସାଇନ ଇନ କରନ୍ତୁ"
 
@@ -1810,7 +1818,7 @@ msgstr "ଆପଣଙ୍କ ସମସ୍ତ ଡିଭାଇସରୁ ସାଇନ
 msgid "Sign-in didn't work — try again."
 msgstr "ସାଇନ ଇନ ହେଲା ନାହିଁ — ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।"
 
-#: lib/hoodride_web/admin_auth.ex, lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/auth_controller.ex
+#: lib/hoodride_web/admin_auth.ex, lib/hoodride_web/controllers/admin_controller.ex
 msgid "Sign-in is busy right now — try again in a moment."
 msgstr "ସାଇନ ଇନ ଏବେ ବ୍ୟସ୍ତ ଅଛି — ଟିକେ ପରେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।"
 
@@ -1864,6 +1872,10 @@ msgstr "ଆପଣ କେଉଁଠି ଅଛନ୍ତି ଏବେ ବି ଖୋ�
 msgid "Stop their reports"
 msgstr "ତାଙ୍କ ରିପୋର୍ଟ ବନ୍ଦ କରନ୍ତୁ"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Switch accounts"
+msgstr "ଆକାଉଣ୍ଟ ବଦଳାନ୍ତୁ"
+
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Switched back to {old}, which didn't answer."
 msgstr "ପୁଣି {old} କୁ ଫେରିଗଲା, ଯାହା ଉତ୍ତର ଦେଲା ନାହିଁ।"
@@ -1874,7 +1886,7 @@ msgstr "ପୁଣି {old} କୁ ଫେରିଗଲା।"
 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "System settings"
-msgstr "ସିଷ୍ଟମ୍ ସେଟିଂସ୍"
+msgstr "ସିଷ୍ଟମ୍ ସେଟିଂସ"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Take back approval"
@@ -2062,7 +2074,7 @@ msgstr "ଆଜି ({zone})"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Too dark to read on the app — pick a lighter color."
-msgstr "ଆପରେ ପଢ଼ିବା ପାଇଁ ବହୁତ ଗାଢ଼ — ହାଲୁକା ରଙ୍ଗ ବାଛନ୍ତୁ।"
+msgstr "ଆପ୍‌ରେ ପଢ଼ିବା ପାଇଁ ବହୁତ ଗାଢ଼ — ହାଲୁକା ରଙ୍ଗ ବାଛନ୍ତୁ।"
 
 #: priv/static/app.js, priv/static/chatlist.js
 msgid "Too long — shorten your message to send"
@@ -2084,7 +2096,7 @@ msgstr "ଅତ୍ୟଧିକ ଚେଷ୍ଟା — କିଛି ମିନି�
 msgid "Trips"
 msgstr "ଯାତ୍ରା"
 
-#: lib/hoodride_web/controllers/page_controller.ex, priv/static/app.js
+#: lib/hoodride_web/controllers/page_controller.ex, lib/hoodride_web/sign_in_page.ex, priv/static/app.js
 msgid "Try again"
 msgstr "ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ"
 
@@ -2102,7 +2114,7 @@ msgstr "ଗନ୍ତବ୍ୟ ଲେଖନ୍ତୁ"
 
 #: lib/hoodride_web/controllers/setup_controller.ex
 msgid "Type your app's name, choose your email address from the list, then press {next}."
-msgstr "ଆପଣଙ୍କ ଆପର ନାମ ଲେଖନ୍ତୁ, ତାଲିକାରୁ ଆପଣଙ୍କ ଇମେଲ ଠିକଣା ବାଛନ୍ତୁ, ତା’ପରେ {next} ଉପରେ ଟ୍ୟାପ କରନ୍ତୁ।"
+msgstr "ଆପଣଙ୍କ ଆପ୍‌ର ନାମ ଲେଖନ୍ତୁ, ତାଲିକାରୁ ଆପଣଙ୍କ ଇମେଲ ଠିକଣା ବାଛନ୍ତୁ, ତା’ପରେ {next} ଉପରେ ଟ୍ୟାପ କରନ୍ତୁ।"
 
 #: lib/hoodride_web/controllers/setup_controller.ex
 msgid "Type your email address and press Enter, then press {next}."
@@ -2144,7 +2156,7 @@ msgstr "ସର୍ବାଧିକ 10ଟି ସ୍ଥାନ — ଅନ୍ୟଟି
 msgid "Update asked for"
 msgstr "ଅପଡେଟ୍ ମଗାଗଲା"
 
-#: priv/static/app.js
+#: lib/hoodride_web/admin_page.ex, priv/static/app.js
 msgid "Update available — tap to reload"
 msgstr "ଅପଡେଟ ଉପଲବ୍ଧ — ରିଲୋଡ କରିବାକୁ ଟାପ କରନ୍ତୁ"
 
@@ -2190,7 +2202,7 @@ msgstr "ଅନୁମୋଦନ ପାଇଁ ଅପେକ୍ଷା"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Warnings and errors from the last few days, as a text file — to send to whoever fixes the app."
-msgstr "ଗତ କିଛି ଦିନର ଚେତାବନୀ ଓ ତ୍ରୁଟି, ଟେକ୍ସଟ ଫାଇଲ ଭାବେ — ଆପ ଠିକ କରୁଥିବା ବ୍ୟକ୍ତିଙ୍କୁ ପଠାଇବାକୁ।"
+msgstr "ଗତ କିଛି ଦିନର ଚେତାବନୀ ଓ ତ୍ରୁଟି, ଟେକ୍ସଟ ଫାଇଲ ଭାବେ — ଆପ୍ ଠିକ କରୁଥିବା ବ୍ୟକ୍ତିଙ୍କୁ ପଠାଇବାକୁ।"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Website"
@@ -2330,7 +2342,7 @@ msgstr "ଆପଣ ବହୁତ ଚାଟ୍ ଆରମ୍ଭ କରିଛନ୍�
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Your app's name, color and logo, and what a shared link shows."
-msgstr "ଆପଣଙ୍କ ଆପର ନାମ, ରଙ୍ଗ ଓ ଲୋଗୋ, ଏବଂ ସେୟାର କରାଯାଇଥିବା ଲିଙ୍କ କଣ ଦେଖାଏ।"
+msgstr "ଆପଣଙ୍କ ଆପ୍‌ର ନାମ, ରଙ୍ଗ ଓ ଲୋଗୋ, ଏବଂ ସେୟାର କରାଯାଇଥିବା ଲିଙ୍କ କଣ ଦେଖାଏ।"
 
 #: priv/static/app.js
 msgid "Your appeal was reviewed. The decision stands."
@@ -2350,7 +2362,11 @@ msgstr "ଆପଣଙ୍କ କାର"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Your community's pages, shown under the sign-in buttons and in the app's menu. Leave a box empty to hide it."
-msgstr "ଆପଣଙ୍କ ସମୁଦାୟର ପୃଷ୍ଠା, ସାଇନ-ଇନ ବଟନ ତଳେ ଓ ଆପର ମେନୁରେ ଦେଖାଯାଏ। ଲୁଚାଇବାକୁ ବାକ୍ସ ଖାଲି ଛାଡ଼ନ୍ତୁ।"
+msgstr "ଆପଣଙ୍କ ସମୁଦାୟର ପୃଷ୍ଠା, ସାଇନ-ଇନ ବଟନ ତଳେ ଓ ଆପ୍‌ର ମେନୁରେ ଦେଖାଯାଏ। ଲୁଚାଇବାକୁ ବାକ୍ସ ଖାଲି ଛାଡ଼ନ୍ତୁ।"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Your legal pages don't have your details yet. Add your name or your company's name, and a contact email."
+msgstr "ଆପଣଙ୍କ ଆଇନଗତ ପୃଷ୍ଠାରେ ଏପର୍ଯ୍ୟନ୍ତ ଆପଣଙ୍କ ବିବରଣୀ ନାହିଁ। ଆପଣଙ୍କ ନାମ କିମ୍ବା ଆପଣଙ୍କ କମ୍ପାନୀର ନାମ ଏବଂ ଏକ ଯୋଗାଯୋଗ ଇମେଲ ଯୋଡ଼ନ୍ତୁ।"
 
 #: priv/static/app.js
 msgid "Your name and photo come from {provider}"
@@ -2971,11 +2987,11 @@ msgstr "🟢 ଆପଣ ଅନଲାଇନ ଅଛନ୍ତି · ଏପର୍ଯ�
 
 #: priv/static/app.js
 msgid "🧭 Navigate to destination"
-msgstr "🧭 ଗନ୍ତବ୍ୟକୁ ନେଭିଗେଟ କରନ୍ତୁ"
+msgstr "🧭 ଗନ୍ତବ୍ୟକୁ ନାଭିଗେଟ କରନ୍ତୁ"
 
 #: priv/static/app.js
 msgid "🧭 Navigate to pickup"
-msgstr "🧭 ପିକଅପକୁ ନେଭିଗେଟ କରନ୍ତୁ"
+msgstr "🧭 ପିକଅପକୁ ନାଭିଗେଟ କରନ୍ତୁ"
 
 #: priv/static/app.js
 msgid "🧭 Open in maps"

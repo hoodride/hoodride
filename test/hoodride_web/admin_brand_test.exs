@@ -110,6 +110,51 @@ defmodule HoodrideWeb.AdminBrandTest do
     assert json_response(conn, 422) == %{"error" => "logo"}
   end
 
+  # a browser's own request: the body as it's sent, read by the app's parser
+  # (the other tests hand over files already read)
+  defp sent(u, path, parts) do
+    body =
+      for({name, file, bytes} <- parts, into: "") do
+        file = if file, do: ~s(; filename="#{file}"\r\ncontent-type: image/png), else: ""
+
+        ~s(--B\r\ncontent-disposition: form-data; name="#{name}"#{file}\r\n\r\n) <>
+          bytes <> "\r\n"
+      end <> "--B--\r\n"
+
+    u
+    |> admin_conn()
+    |> put_req_header("content-type", "multipart/form-data; boundary=B")
+    |> post(path, body)
+  end
+
+  # (plug 1.21.0, 2026-12-31) the files' limit and the words' are two: files
+  # up to Limits.brand_upload_bytes, over all of them; words, kept in memory,
+  # only a form's (Limits.admin_form_bytes) — even with no size declared
+  test "uploads as a browser sends them: pictures to their limit, words to a form's", %{ann: ann} do
+    fat = png(1200, 630) <> :binary.copy(<<0>>, 1_100_000)
+    conn = sent(ann, "/admin/look/preview", [{"image", "p.png", fat}])
+    assert json_response(conn, 200) == %{"ok" => true}
+    assert BrandFiles.preview_bytes() == byte_size(fat)
+
+    four = for s <- [512, 192, 180, 32], do: {"i#{s}", "#{s}.png", png(s, s)}
+    assert ann |> sent("/admin/look/logo", four) |> json_response(200) == %{"ok" => true}
+
+    max = Hoodride.Limits.brand_upload_bytes()
+    half = :binary.copy(<<0>>, div(max, 2) + 1)
+    words = String.duplicate("a", Hoodride.Limits.admin_form_bytes() + 1)
+
+    for parts <- [
+          [{"image", "p.png", :binary.copy(<<0>>, max + 1)}],
+          # (all the files together, not each)
+          [{"a", "a.png", half}, {"b", "b.png", half}],
+          [{"kind", nil, words}, {"image", "p.png", png(1200, 630)}]
+        ] do
+      assert_error_sent(413, fn -> sent(ann, "/admin/look/preview", parts) end)
+    end
+
+    assert BrandFiles.preview_bytes() == byte_size(fat)
+  end
+
   # (round 41) a real picture's request is far over the app's 64 KB for
   # its JSON: the endpoint's BodyGate refused it (413) before it reached
   # the upload — only near-blank pictures saved. The uploads have their own
@@ -274,6 +319,65 @@ defmodule HoodrideWeb.AdminBrandTest do
 
       assert body =~ ~s(<option value="US" selected>United States</option>)
       assert body =~ "These pages are a template"
+    end
+
+    # (owner, 2026-12-31) a new install's Privacy Policy named Hood Ride and
+    # its email: its people would write to someone else about their data.
+    # Said on top of the panel, with the way to the card, until it's done
+    test "Hood Ride's details still shown: said on top, until the admin's own are in", %{ann: ann} do
+      home = fn -> ann |> admin_conn() |> get("/admin") |> html_response(200) end
+      told? = fn -> home.() =~ ~s(id="legal-unset") end
+      set = fn map -> :ok = Hoodride.Legal.save(map, "google:ann") end
+      ours = %{"operator" => "Bob's Rides", "email" => "bob@example.com"}
+
+      body = home.()
+      [_, note] = Regex.run(~r{<div class="admin-note" id="legal-unset">(.*?)</div>}s, body)
+
+      assert note =~
+               "Your legal pages don&#39;t have your details yet. Add your name or your company&#39;s name, and a contact email."
+
+      assert note =~ ~s(href="#legal-card")
+      assert body =~ ~s(id="legal-card")
+      # above every card
+      assert :binary.match(body, "legal-unset") < :binary.match(body, "admin-card")
+
+      # half of it: still Hood Ride's name, or its email
+      set.(Map.delete(ours, "email"))
+      assert told?.()
+      set.(Map.delete(ours, "operator"))
+      assert told?.()
+
+      set.(ours)
+      refute told?.()
+
+      # pages of their own instead: both, not one
+      own = %{"privacy_url" => "https://bob.example/privacy"}
+      set.(own)
+      assert told?.()
+      set.(Map.put(own, "terms_url", "https://bob.example/terms"))
+      refute told?.()
+
+      # Hood Ride's own email typed in (the box shows it as its example):
+      # still Hood Ride's
+      set.(%{ours | "email" => "contact@hoodride.app"})
+      assert told?.()
+
+      # their own Privacy Policy, the Terms still the template: those show
+      # the email only — a name would change nothing there
+      set.(Map.put(own, "email", "bob@example.com"))
+      refute told?.()
+      refute File.read!("priv/static/terms.html") =~ "{operator}"
+
+      # the app renamed: its name is the operator's, only the email is asked
+      :ok = Hoodride.Brand.save_name("Southside Rides", "google:ann")
+      set.(%{"email" => "bob@example.com"})
+      refute told?.()
+      set.(%{})
+      assert told?.()
+
+      # at hoodride.app they're true
+      assert Hoodride.Legal.unset?("rides.example.com")
+      refute Hoodride.Legal.unset?("hoodride.app")
     end
 
     # (round 41) "sorted by name" — by the language's own order (CLDR

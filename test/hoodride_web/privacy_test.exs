@@ -256,8 +256,9 @@ defmodule HoodrideWeb.PrivacyTest do
       # (deploy day of the ride-requests + sign-in release: owner, 2026-12-07;
       # 2026-12-11: reports, bans, appeals, approvals — admin batch 2,
       # deployed 2026-12-16 UTC, the evening of the 15th in the US;
-      # 2026-12-29: the admins' panel sign-ins, kept in the database)
-      assert html =~ "Effective December 29, 2026"
+      # 2026-12-29: the admins' panel sign-ins, kept in the database;
+      # 2027-01-01: one word for each thing, in every language)
+      assert html =~ "Effective January 1, 2027"
     end
 
     # your phone number and Trips (owner, 2026-12-03): optional, on your

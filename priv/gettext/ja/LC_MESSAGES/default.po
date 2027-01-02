@@ -41,10 +41,6 @@ msgstr "承諾しています…"
 msgid "Accounts"
 msgstr "アカウント"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Accounts that would need approval now: {n}"
-msgstr "今、承認が必要になるアカウント：{n}"
-
 #: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex
 msgid "Activity"
 msgstr "アクティビティ"
@@ -151,8 +147,8 @@ msgid "Amounts in ride requests and Trips are shown in it."
 msgstr "乗車リクエストと乗車履歴の金額はこの通貨で表示されます。"
 
 #: priv/static/app.js
-msgid "An admin sees your name and photo, and approves or turns it down."
-msgstr "管理者があなたの名前と写真を見て、承認するか断ります。"
+msgid "An admin sees your name and photo, and approves or rejects your application."
+msgstr "管理者があなたの名前と写真を見て、承認するか却下します。"
 
 #: priv/static/app.js
 msgid "An admin will look at your account. This screen updates by itself."
@@ -403,7 +399,7 @@ msgstr "{name}さんへのリクエストをキャンセル"
 msgid "Cancel your ride request first"
 msgstr "先に乗車リクエストをキャンセルしてください"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Cancel your ride request first."
 msgstr "先に乗車リクエストをキャンセルしてください。"
 
@@ -480,6 +476,10 @@ msgid "Checking…"
 msgstr "確認中…"
 
 #: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Choose your language"
+msgstr "言語を選んでください"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
 msgid "Choose {external}, then press {next}."
 msgstr "{external} を選んで、{next} を押してください。"
 
@@ -539,6 +539,10 @@ msgstr "接続に問題があります。再試行しています"
 msgid "Contact email"
 msgstr "連絡先メール"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Continue"
+msgstr "続ける"
+
 #: priv/static/index.html
 msgid "Continue with Facebook"
 msgstr "Facebook で続行"
@@ -577,7 +581,7 @@ msgstr "ブロックできませんでした。もう一度お試しください
 
 #: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't check right now — try again in a moment"
-msgstr "今は確認できませんでした。少し待ってからもう一度お試しください"
+msgstr "今は確認できませんでした。しばらくしてからもう一度お試しください"
 
 #: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't check your browser — allow challenges.cloudflare.com, or try another browser"
@@ -821,7 +825,7 @@ msgstr "乗車を終了"
 msgid "End your ride first"
 msgstr "先に乗車を終了してください"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "End your ride first."
 msgstr "先に乗車を終了してください。"
 
@@ -876,6 +880,10 @@ msgstr "ターミナルに戻って、インストール用のコマンドをも
 #: priv/static/notfound.html
 msgid "Go to {brand}"
 msgstr "{brand} へ移動"
+
+#: priv/static/index.html
+msgid "Go to {site} on your phone"
+msgstr "スマートフォンで {site} を開いてください"
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -1131,7 +1139,7 @@ msgstr "ナビアプリ"
 msgid "Need a ride"
 msgstr "乗車希望"
 
-#: priv/static/app.js
+#: lib/hoodride_web/admin_page.ex, priv/static/app.js
 msgid "Neighbor"
 msgstr "ご近所さん"
 
@@ -1167,7 +1175,7 @@ msgstr "待っている異議申し立てはありません。"
 msgid "No decided appeals."
 msgstr "判断済みの異議申し立てはありません。"
 
-#: priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, priv/static/index.html
 msgid "No languages found"
 msgstr "言語が見つかりません"
 
@@ -1708,7 +1716,7 @@ msgstr "検索"
 msgid "Search by name"
 msgstr "名前で検索"
 
-#: priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, priv/static/index.html
 msgid "Search languages"
 msgstr "言語を検索"
 
@@ -1784,7 +1792,7 @@ msgstr "地図のクレジットを表示または非表示"
 msgid "Shown wherever the app shows its car or raised hand — on buttons and the map."
 msgstr "アプリが車や挙げた手を表示するすべての場所（ボタンや地図）に表示されます。"
 
-#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex, lib/hoodride_web/controllers/setup_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Sign in with Google"
 msgstr "Google でログイン"
 
@@ -1808,9 +1816,9 @@ msgstr "すべてのデバイスでログアウトしますか？"
 msgid "Sign-in didn't work — try again."
 msgstr "ログインできませんでした。もう一度お試しください。"
 
-#: lib/hoodride_web/admin_auth.ex, lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/auth_controller.ex
+#: lib/hoodride_web/admin_auth.ex, lib/hoodride_web/controllers/admin_controller.ex
 msgid "Sign-in is busy right now — try again in a moment."
-msgstr "現在ログインが混み合っています。少し待ってからもう一度お試しください。"
+msgstr "現在ログインが混み合っています。しばらくしてからもう一度お試しください。"
 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Signed out of the admin panel — sign in again to see the update."
@@ -1861,6 +1869,10 @@ msgstr "現在地をまだ探しています — 少ししてからもう一度�
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Stop their reports"
 msgstr "この人の通報を止める"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Switch accounts"
+msgstr "アカウントを切り替える"
 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Switched back to {old}, which didn't answer."
@@ -2082,7 +2094,7 @@ msgstr "試行回数が多すぎます。数分待ってから、もう一度お
 msgid "Trips"
 msgstr "乗車履歴"
 
-#: lib/hoodride_web/controllers/page_controller.ex, priv/static/app.js
+#: lib/hoodride_web/controllers/page_controller.ex, lib/hoodride_web/sign_in_page.ex, priv/static/app.js
 msgid "Try again"
 msgstr "もう一度試す"
 
@@ -2142,7 +2154,7 @@ msgstr "場所は最大10か所 — 追加するには1つ削除してくださ�
 msgid "Update asked for"
 msgstr "アップデートを依頼"
 
-#: priv/static/app.js
+#: lib/hoodride_web/admin_page.ex, priv/static/app.js
 msgid "Update available — tap to reload"
 msgstr "アップデートがあります。タップして再読み込み"
 
@@ -2349,6 +2361,10 @@ msgstr "あなたの車"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Your community's pages, shown under the sign-in buttons and in the app's menu. Leave a box empty to hide it."
 msgstr "コミュニティのページ。ログインボタンの下とアプリのメニューに表示されます。空欄にすると非表示になります。"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Your legal pages don't have your details yet. Add your name or your company's name, and a contact email."
+msgstr "法的ページにまだあなたの情報が入っていません。ご自身の名前または会社名と、連絡先メールを追加してください。"
 
 #: priv/static/app.js
 msgid "Your name and photo come from {provider}"

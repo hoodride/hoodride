@@ -573,9 +573,10 @@ defmodule Hoodride.Moderation do
   whose name contains `text` — `n` at a time after `last` (`{name, id}`:
   the last one shown — keyset, never an offset: a sign-up meanwhile never
   shifts a row twice or skips one) → `{rows, {name, id} of the last | nil
-  when no more}`. Rows as search/1's.
+  when no more}`. Rows as search/1's. `stand_in`: the word the admin reads
+  for a name we don't have ("Neighbor", kept in English) — found by it.
   """
-  def people_page(text, last, n, filter \\ nil)
+  def people_page(text, last, n, filter \\ nil, stand_in \\ nil)
       when is_binary(text) and is_integer(n) and n > 0 do
     text = String.trim(text)
 
@@ -618,6 +619,12 @@ defmodule Hoodride.Moderation do
           |> Enum.reduce(dynamic(false), fn p, acc ->
             dynamic([u], ^acc or fragment("? LIKE ? ESCAPE '\\'", u.name, ^p))
           end)
+
+        matches =
+          if is_binary(stand_in) and
+               String.contains?(String.downcase(stand_in), String.downcase(text)),
+             do: dynamic([u], ^matches or u.name == "Neighbor"),
+             else: matches
 
         where(q, ^matches)
       end

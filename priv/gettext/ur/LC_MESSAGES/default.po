@@ -41,10 +41,6 @@ msgstr "قبول کیا جا رہا ہے…"
 msgid "Accounts"
 msgstr "اکاؤنٹس"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Accounts that would need approval now: {n}"
-msgstr "وہ اکاؤنٹس جنہیں ابھی منظوری درکار ہوگی: {n}"
-
 #: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex
 msgid "Activity"
 msgstr "سرگرمی"
@@ -151,8 +147,8 @@ msgid "Amounts in ride requests and Trips are shown in it."
 msgstr "سواری کی درخواستوں اور سفر میں رقمیں اسی میں دکھائی جاتی ہیں۔"
 
 #: priv/static/app.js
-msgid "An admin sees your name and photo, and approves or turns it down."
-msgstr "ایک ایڈمن آپ کا نام اور تصویر دیکھتا ہے، اور منظوری دیتا ہے یا انکار کرتا ہے۔"
+msgid "An admin sees your name and photo, and approves or rejects your application."
+msgstr "ایک ایڈمن آپ کا نام اور تصویر دیکھتا ہے، اور منظوری دیتا ہے یا مسترد کرتا ہے۔"
 
 #: priv/static/app.js
 msgid "An admin will look at your account. This screen updates by itself."
@@ -403,7 +399,7 @@ msgstr "{name} کو بھیجی گئی درخواست منسوخ کریں"
 msgid "Cancel your ride request first"
 msgstr "پہلے اپنی سواری کی درخواست منسوخ کریں"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Cancel your ride request first."
 msgstr "پہلے اپنی سواری کی درخواست منسوخ کریں۔"
 
@@ -480,6 +476,10 @@ msgid "Checking…"
 msgstr "جانچ ہو رہی ہے…"
 
 #: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Choose your language"
+msgstr "اپنی زبان چنیں"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
 msgid "Choose {external}, then press {next}."
 msgstr "{external} چنیں، پھر {next} دبائیں۔"
 
@@ -539,6 +539,10 @@ msgstr "کنکشن میں مسئلہ، دوبارہ کوشش کی جا رہی ہ
 msgid "Contact email"
 msgstr "رابطے کی ای میل"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Continue"
+msgstr "جاری رکھیں"
+
 #: priv/static/index.html
 msgid "Continue with Facebook"
 msgstr "Facebook کے ساتھ جاری رکھیں"
@@ -577,7 +581,7 @@ msgstr "بلاک نہیں ہو سکا، دوبارہ کوشش کریں"
 
 #: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't check right now — try again in a moment"
-msgstr "ابھی جانچ نہیں ہو سکی، تھوڑی دیر بعد دوبارہ کوشش کریں"
+msgstr "ابھی جانچ نہیں ہو سکی، تھوڑی دیر میں دوبارہ کوشش کریں"
 
 #: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't check your browser — allow challenges.cloudflare.com, or try another browser"
@@ -625,7 +629,7 @@ msgstr "{brand} لوڈ نہیں ہو سکا، اپنا کنکشن چیک کری�
 
 #: priv/static/app.js
 msgid "Couldn't load — tap to try again"
-msgstr "لوڈ نہیں ہو سکا، دوبارہ کوشش کرنے کے لیے تھپتھپائیں"
+msgstr "لوڈ نہیں ہو سکا، دوبارہ کوشش کرنے کے لیے ٹیپ کریں"
 
 #: priv/static/app.js
 msgid "Couldn't reach the server — try again"
@@ -822,7 +826,7 @@ msgstr "سواری ختم کریں"
 msgid "End your ride first"
 msgstr "پہلے اپنی سواری ختم کریں"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "End your ride first."
 msgstr "پہلے اپنی سواری ختم کریں۔"
 
@@ -877,6 +881,10 @@ msgstr "اپنے ٹرمینل پر واپس جائیں اور انسٹال کی 
 #: priv/static/notfound.html
 msgid "Go to {brand}"
 msgstr "{brand} پر جائیں"
+
+#: priv/static/index.html
+msgid "Go to {site} on your phone"
+msgstr "اپنے فون پر {site} پر جائیں"
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -938,7 +946,7 @@ msgstr "گھر"
 
 #: priv/static/app.js
 msgid "How riders can pay"
-msgstr "سوار کیسے ادائیگی کر سکتے ہیں"
+msgstr "مسافر کیسے ادائیگی کر سکتے ہیں"
 
 #: priv/static/index.html
 msgid "I agree"
@@ -1132,7 +1140,7 @@ msgstr "نیویگیشن ایپ"
 msgid "Need a ride"
 msgstr "سواری چاہیے"
 
-#: priv/static/app.js
+#: lib/hoodride_web/admin_page.ex, priv/static/app.js
 msgid "Neighbor"
 msgstr "پڑوسی"
 
@@ -1168,7 +1176,7 @@ msgstr "کوئی اپیل باقی نہیں۔"
 msgid "No decided appeals."
 msgstr "کوئی فیصلہ شدہ اپیل نہیں۔"
 
-#: priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, priv/static/index.html
 msgid "No languages found"
 msgstr "کوئی زبان نہیں ملی"
 
@@ -1616,11 +1624,11 @@ msgstr "جب آپ مسافروں کو لینے جاتے ہیں تو وہ اسے 
 
 #: priv/static/app.js, priv/static/index.html
 msgid "Riders see these on your card"
-msgstr "سوار یہ آپ کے کارڈ پر دیکھتے ہیں"
+msgstr "مسافر یہ آپ کے کارڈ پر دیکھتے ہیں"
 
 #: priv/static/app.js
 msgid "Riders see these on your card. Add one to go online."
-msgstr "سوار یہ آپ کے کارڈ پر دیکھتے ہیں۔ آن لائن ہونے کے لیے ایک شامل کریں۔"
+msgstr "مسافر یہ آپ کے کارڈ پر دیکھتے ہیں۔ آن لائن ہونے کے لیے ایک شامل کریں۔"
 
 #: priv/static/app.js, priv/static/index.html
 msgid "Riders see this so they can find you"
@@ -1710,7 +1718,7 @@ msgstr "تلاش کریں"
 msgid "Search by name"
 msgstr "نام سے تلاش کریں"
 
-#: priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, priv/static/index.html
 msgid "Search languages"
 msgstr "زبانیں تلاش کریں"
 
@@ -1748,7 +1756,7 @@ msgstr "طے کریں کہ آپ کو کہاں سے لینا ہے — 📍 ٹیپ
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Setting changed"
-msgstr "سیٹنگ بدل گئی"
+msgstr "ترتیب بدل گئی"
 
 #: priv/static/index.html
 msgid "Settings"
@@ -1786,7 +1794,7 @@ msgstr "نقشے کے کریڈٹس دکھائیں یا چھپائیں"
 msgid "Shown wherever the app shows its car or raised hand — on buttons and the map."
 msgstr "ایپ جہاں بھی اپنی گاڑی یا اٹھا ہوا ہاتھ دکھاتی ہے وہاں دکھائی دیتی ہے — بٹنوں پر اور نقشے پر۔"
 
-#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex, lib/hoodride_web/controllers/setup_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Sign in with Google"
 msgstr "Google سے سائن ان کریں"
 
@@ -1810,9 +1818,9 @@ msgstr "اپنے تمام آلات پر سائن آؤٹ کریں؟"
 msgid "Sign-in didn't work — try again."
 msgstr "سائن ان نہیں ہوا — دوبارہ کوشش کریں۔"
 
-#: lib/hoodride_web/admin_auth.ex, lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/auth_controller.ex
+#: lib/hoodride_web/admin_auth.ex, lib/hoodride_web/controllers/admin_controller.ex
 msgid "Sign-in is busy right now — try again in a moment."
-msgstr "سائن ان اس وقت مصروف ہے، تھوڑی دیر بعد دوبارہ کوشش کریں۔"
+msgstr "سائن ان اس وقت مصروف ہے، تھوڑی دیر میں دوبارہ کوشش کریں۔"
 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Signed out of the admin panel — sign in again to see the update."
@@ -1863,6 +1871,10 @@ msgstr "ابھی آپ کی جگہ تلاش کی جا رہی ہے — تھوڑی 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Stop their reports"
 msgstr "ان کی رپورٹس روکیں"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Switch accounts"
+msgstr "اکاؤنٹ تبدیل کریں"
 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Switched back to {old}, which didn't answer."
@@ -2084,7 +2096,7 @@ msgstr "بہت زیادہ کوششیں — چند منٹ انتظار کریں،
 msgid "Trips"
 msgstr "سفر"
 
-#: lib/hoodride_web/controllers/page_controller.ex, priv/static/app.js
+#: lib/hoodride_web/controllers/page_controller.ex, lib/hoodride_web/sign_in_page.ex, priv/static/app.js
 msgid "Try again"
 msgstr "دوبارہ کوشش کریں"
 
@@ -2144,7 +2156,7 @@ msgstr "زیادہ سے زیادہ 10 جگہیں — دوسری شامل کرن�
 msgid "Update asked for"
 msgstr "اپ ڈیٹ مانگی گئی"
 
-#: priv/static/app.js
+#: lib/hoodride_web/admin_page.ex, priv/static/app.js
 msgid "Update available — tap to reload"
 msgstr "اپ ڈیٹ دستیاب ہے، دوبارہ لوڈ کرنے کے لیے تھپتھپائیں"
 
@@ -2352,13 +2364,17 @@ msgstr "آپ کی گاڑی"
 msgid "Your community's pages, shown under the sign-in buttons and in the app's menu. Leave a box empty to hide it."
 msgstr "آپ کی کمیونٹی کے صفحات، سائن ان بٹنوں کے نیچے اور ایپ کے مینو میں دکھائی دیتے ہیں۔ چھپانے کے لیے خانہ خالی چھوڑ دیں۔"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Your legal pages don't have your details yet. Add your name or your company's name, and a contact email."
+msgstr "آپ کے قانونی صفحات میں ابھی آپ کی تفصیلات نہیں ہیں۔ اپنا یا اپنی کمپنی کا نام اور رابطے کی ایک ای میل شامل کریں۔"
+
 #: priv/static/app.js
 msgid "Your name and photo come from {provider}"
 msgstr "آپ کا نام اور تصویر {provider} سے آتے ہیں"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Your own Privacy Policy page (optional)"
-msgstr "آپ کا اپنا رازداری پالیسی صفحہ (اختیاری)"
+msgstr "آپ کا اپنا رازداری کی پالیسی کا صفحہ (اختیاری)"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Your own Terms of Use page (optional)"
@@ -2502,7 +2518,7 @@ msgstr "یا اپنے فون پر {site} پر جائیں"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "rider"
-msgstr "سواری"
+msgstr "مسافر"
 
 #: priv/static/sendfilter.js
 msgctxt "why location is needed"

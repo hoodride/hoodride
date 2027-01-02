@@ -41,10 +41,6 @@ msgstr "מאשרים…"
 msgid "Accounts"
 msgstr "חשבונות"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Accounts that would need approval now: {n}"
-msgstr "חשבונות שיצטרכו אישור עכשיו: {n}"
-
 #: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex
 msgid "Activity"
 msgstr "פעילות"
@@ -67,7 +63,7 @@ msgstr "צריך להוסיף אותה לפני הנהיגה"
 
 #: priv/static/app.js
 msgid "Add your car"
-msgstr "הוספת הרכב שלך"
+msgstr "הוספת המכונית שלך"
 
 #: priv/static/index.html
 msgid "Add your phone number?"
@@ -151,7 +147,7 @@ msgid "Amounts in ride requests and Trips are shown in it."
 msgstr "הסכומים בבקשות נסיעה ובנסיעות מוצגים בו."
 
 #: priv/static/app.js
-msgid "An admin sees your name and photo, and approves or turns it down."
+msgid "An admin sees your name and photo, and approves or rejects your application."
 msgstr "מנהל רואה את השם והתמונה שלך, ומאשר או דוחה."
 
 #: priv/static/app.js
@@ -403,13 +399,13 @@ msgstr "ביטול הבקשה ל־{name}"
 msgid "Cancel your ride request first"
 msgstr "קודם צריך לבטל את בקשת הנסיעה"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Cancel your ride request first."
 msgstr "קודם צריך לבטל את בקשת הנסיעה."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Car picture"
-msgstr "תמונת הרכב"
+msgstr "תמונת המכונית"
 
 #: priv/static/app.js
 msgid "Cash"
@@ -480,6 +476,10 @@ msgid "Checking…"
 msgstr "בודק…"
 
 #: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Choose your language"
+msgstr "בחירת שפה"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
 msgid "Choose {external}, then press {next}."
 msgstr "בוחרים {external} ואז לוחצים על {next}."
 
@@ -538,6 +538,10 @@ msgstr "בעיה בחיבור — מנסים שוב"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Contact email"
 msgstr "אימייל ליצירת קשר"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Continue"
+msgstr "המשך"
 
 #: priv/static/index.html
 msgid "Continue with Facebook"
@@ -823,7 +827,7 @@ msgstr "סיום הנסיעה"
 msgid "End your ride first"
 msgstr "קודם צריך לסיים את הנסיעה"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "End your ride first."
 msgstr "קודם צריך לסיים את הנסיעה."
 
@@ -861,7 +865,7 @@ msgstr "ניתוק"
 
 #: priv/static/app.js, priv/static/index.html
 msgid "GO ONLINE"
-msgstr "התחברות"
+msgstr "מעבר למצב מחובר"
 
 #: priv/static/app.js
 msgid "Give it a name"
@@ -878,6 +882,10 @@ msgstr "צריך לחזור למסוף (terminal) ולהריץ שוב את פק�
 #: priv/static/notfound.html
 msgid "Go to {brand}"
 msgstr "מעבר ל-{brand}"
+
+#: priv/static/index.html
+msgid "Go to {site} on your phone"
+msgstr "יש להיכנס ל-{site} בטלפון"
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -1133,7 +1141,7 @@ msgstr "אפליקציית ניווט"
 msgid "Need a ride"
 msgstr "דרושה נסיעה"
 
-#: priv/static/app.js
+#: lib/hoodride_web/admin_page.ex, priv/static/app.js
 msgid "Neighbor"
 msgstr "שכן"
 
@@ -1169,7 +1177,7 @@ msgstr "אין ערעורים ממתינים."
 msgid "No decided appeals."
 msgstr "אין ערעורים שהוכרעו."
 
-#: priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, priv/static/index.html
 msgid "No languages found"
 msgstr "לא נמצאו שפות"
 
@@ -1614,7 +1622,7 @@ msgstr "הנוסעים לא רואים אותך. {why}"
 
 #: priv/static/app.js
 msgid "Riders look for it when you pick them up. Add it to go online."
-msgstr "הנוסעים מחפשים אותו כשבאים לאסוף אותם. צריך להוסיף אותו כדי להתחבר."
+msgstr "הנוסעים מחפשים אותה כשבאים לאסוף אותם. צריך להוסיף אותה כדי לעבור למצב מחובר."
 
 #: priv/static/app.js, priv/static/index.html
 msgid "Riders see these on your card"
@@ -1622,7 +1630,7 @@ msgstr "הנוסעים רואים את אלה בכרטיס שלך"
 
 #: priv/static/app.js
 msgid "Riders see these on your card. Add one to go online."
-msgstr "הנוסעים רואים את אלה בכרטיס שלך. יש להוסיף אחד כדי להתחבר."
+msgstr "הנוסעים רואים את אלה בכרטיס שלך. יש להוסיף אחד כדי לעבור למצב מחובר."
 
 #: priv/static/app.js, priv/static/index.html
 msgid "Riders see this so they can find you"
@@ -1674,7 +1682,7 @@ msgstr "שמירה"
 
 #: priv/static/app.js
 msgid "Save & go online"
-msgstr "שמירה והתחברות"
+msgstr "שמירה ומעבר למצב מחובר"
 
 #: priv/static/app.js, priv/static/index.html
 msgid "Saved on this phone until you sign out"
@@ -1712,7 +1720,7 @@ msgstr "חיפוש"
 msgid "Search by name"
 msgstr "חיפוש לפי שם"
 
-#: priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, priv/static/index.html
 msgid "Search languages"
 msgstr "חיפוש שפה"
 
@@ -1786,9 +1794,9 @@ msgstr "הצגה או הסתרה של הקרדיטים של המפה"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Shown wherever the app shows its car or raised hand — on buttons and the map."
-msgstr "מוצגת בכל מקום שבו האפליקציה מציגה את הרכב או את היד המורמת — בכפתורים ובמפה."
+msgstr "מוצגת בכל מקום שבו האפליקציה מציגה את המכונית או את היד המורמת — בכפתורים ובמפה."
 
-#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex, lib/hoodride_web/controllers/setup_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Sign in with Google"
 msgstr "התחברות עם Google"
 
@@ -1812,7 +1820,7 @@ msgstr "לצאת בכל המכשירים שלך?"
 msgid "Sign-in didn't work — try again."
 msgstr "ההתחברות לא הצליחה — צריך לנסות שוב."
 
-#: lib/hoodride_web/admin_auth.ex, lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/auth_controller.ex
+#: lib/hoodride_web/admin_auth.ex, lib/hoodride_web/controllers/admin_controller.ex
 msgid "Sign-in is busy right now — try again in a moment."
 msgstr "יש עומס בהתחברות כרגע — כדאי לנסות שוב בעוד רגע."
 
@@ -1865,6 +1873,10 @@ msgstr "עדיין מאתרים איפה אתם — נסו שוב בעוד רג�
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Stop their reports"
 msgstr "לעצור את הדיווחים שלו"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Switch accounts"
+msgstr "החלפת חשבון"
 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Switched back to {old}, which didn't answer."
@@ -1960,15 +1972,15 @@ msgstr "האפליקציה נשארה עצורה."
 
 #: priv/static/index.html
 msgid "The driver sees the addresses before accepting."
-msgstr "הנהג/ת רואה את הכתובות לפני הקבלה."
+msgstr "הנהג/ת רואה את הכתובות לפני האישור."
 
 #: priv/static/index.html
 msgid "The driver sees the amount before accepting. Leave empty to ask for a free ride."
-msgstr "הנהג/ת רואה את הסכום לפני הקבלה. השאירו ריק כדי לבקש נסיעה בחינם."
+msgstr "הנהג/ת רואה את הסכום לפני האישור. השאירו ריק כדי לבקש נסיעה בחינם."
 
 #: priv/static/index.html
 msgid "The driver sees this before accepting. Put addresses in Pickup and Destination."
-msgstr "הנהג/ת רואה את זה לפני הקבלה. כתבו כתובות באיסוף וביעד."
+msgstr "הנהג/ת רואה את זה לפני האישור. כתבו כתובות באיסוף וביעד."
 
 #: lib/hoodride_web/controllers/setup_controller.ex
 msgid "The keys are saved."
@@ -2086,7 +2098,7 @@ msgstr "יותר מדי ניסיונות — צריך לחכות כמה דקות
 msgid "Trips"
 msgstr "נסיעות"
 
-#: lib/hoodride_web/controllers/page_controller.ex, priv/static/app.js
+#: lib/hoodride_web/controllers/page_controller.ex, lib/hoodride_web/sign_in_page.ex, priv/static/app.js
 msgid "Try again"
 msgstr "נסה שוב"
 
@@ -2146,7 +2158,7 @@ msgstr "עד 10 מקומות — הסירו אחד כדי להוסיף אחר"
 msgid "Update asked for"
 msgstr "התבקש עדכון"
 
-#: priv/static/app.js
+#: lib/hoodride_web/admin_page.ex, priv/static/app.js
 msgid "Update available — tap to reload"
 msgstr "יש עדכון — מקישים כדי לטעון מחדש"
 
@@ -2292,7 +2304,7 @@ msgstr "המיקום שלך יוסר מהמפה, והצ׳אטים, הנסיעו�
 
 #: priv/static/rehydrate.js
 msgid "You're no longer online — tap GO ONLINE to drive again"
-msgstr "כבר לא מחוברים — מקישים על התחברות כדי לחזור לנהוג"
+msgstr "כבר לא מחוברים — מקישים על ״מעבר למצב מחובר״ כדי לחזור לנהוג"
 
 #: priv/static/app.js
 msgid "You've already reported {name} — an admin will look at it."
@@ -2348,11 +2360,15 @@ msgstr "הדפדפן שלך ישן מדי בשביל {brand} — צריך לעד
 
 #: priv/static/app.js, priv/static/index.html
 msgid "Your car"
-msgstr "הרכב שלך"
+msgstr "המכונית שלך"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Your community's pages, shown under the sign-in buttons and in the app's menu. Leave a box empty to hide it."
 msgstr "הדפים של הקהילה שלך, מתחת לכפתורי ההתחברות ובתפריט של האפליקציה. השאר שדה ריק כדי להסתיר אותו."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Your legal pages don't have your details yet. Add your name or your company's name, and a contact email."
+msgstr "הפרטים שלך עדיין לא מופיעים בדפים המשפטיים שלך. יש להוסיף את השם שלך או של החברה שלך, ואימייל ליצירת קשר."
 
 #: priv/static/app.js
 msgid "Your name and photo come from {provider}"
@@ -2700,7 +2716,7 @@ msgstr "{name} לא זמין/ה כרגע — כדאי לנסות נהג אחר"
 
 #: priv/static/app.js
 msgid "{name} isn't in view — zoom in and find their car again"
-msgstr "{name} לא מופיע/ה בתצוגה — צריך להגדיל את המפה ולמצוא שוב את הרכב"
+msgstr "{name} לא מופיע/ה בתצוגה — צריך להגדיל את המפה ולמצוא שוב את המכונית"
 
 #: priv/static/app.js
 msgid "{name} wants a ride"

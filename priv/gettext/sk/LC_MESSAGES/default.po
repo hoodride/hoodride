@@ -41,10 +41,6 @@ msgstr "Prijímanie…"
 msgid "Accounts"
 msgstr "Účty"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Accounts that would need approval now: {n}"
-msgstr "Účty, ktoré by teraz potrebovali schválenie: {n}"
-
 #: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex
 msgid "Activity"
 msgstr "Aktivita"
@@ -151,8 +147,8 @@ msgid "Amounts in ride requests and Trips are shown in it."
 msgstr "Zobrazujú sa v nej sumy v žiadostiach o jazdu a v Jazdách."
 
 #: priv/static/app.js
-msgid "An admin sees your name and photo, and approves or turns it down."
-msgstr "Správca uvidí vaše meno a fotku a schváli alebo zamietne."
+msgid "An admin sees your name and photo, and approves or rejects your application."
+msgstr "Správca uvidí vaše meno a fotku a vašu žiadosť schváli alebo zamietne."
 
 #: priv/static/app.js
 msgid "An admin will look at your account. This screen updates by itself."
@@ -403,7 +399,7 @@ msgstr "Zrušiť žiadosť: {name}"
 msgid "Cancel your ride request first"
 msgstr "Najprv zruš svoju žiadosť o jazdu"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Cancel your ride request first."
 msgstr "Najprv zruš svoju žiadosť o jazdu."
 
@@ -480,6 +476,10 @@ msgid "Checking…"
 msgstr "Overuje sa…"
 
 #: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Choose your language"
+msgstr "Vyber svoj jazyk"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
 msgid "Choose {external}, then press {next}."
 msgstr "Vyber {external} a potom ťukni na {next}."
 
@@ -513,7 +513,7 @@ msgstr "Potvrď cez Google, že si to ty, a otvor panel správcu."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Confirm it's you with Google, then tap Remove again."
-msgstr "Potvrďte cez Google, že ste to vy, a potom znova ťuknite na Odobrať."
+msgstr "Potvrďte cez Google, že ste to vy, a potom znova ťuknite na Odstrániť."
 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Confirm it's you with Google, then tap Update again."
@@ -521,7 +521,7 @@ msgstr "Potvrďte cez Google, že ste to vy, a potom znova ťuknite na Aktualizo
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Confirmed — tap Remove again."
-msgstr "Potvrdené — ťuknite znova na Odobrať."
+msgstr "Potvrdené — ťuknite znova na Odstrániť."
 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Confirmed — tap Update again."
@@ -538,6 +538,10 @@ msgstr "Problém s pripojením – skúšame to znova"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Contact email"
 msgstr "Kontaktný e-mail"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Continue"
+msgstr "Pokračovať"
 
 #: priv/static/index.html
 msgid "Continue with Facebook"
@@ -585,7 +589,7 @@ msgstr "Tvoj prehliadač sa nepodarilo overiť – povoľ challenges.cloudflare.
 
 #: priv/static/app.js
 msgid "Couldn't confirm — check Blocked people"
-msgstr "Nepodarilo sa overiť. Pozri sa do Blokovaných ľudí"
+msgstr "Nepodarilo sa overiť. Pozri sa do Zablokovaných ľudí"
 
 #: priv/static/app.js
 msgid "Couldn't copy"
@@ -641,7 +645,7 @@ msgstr "Nepodarilo sa spojiť s {brand} – skús to znova"
 
 #: priv/static/googlerefresh.js
 msgid "Couldn't refresh automatically — tap your profile picture at the top left, then Change, then Refresh from Google"
-msgstr "Automatická aktualizácia zlyhala – ťukni vľavo hore na svoju profilovú fotku, potom na Zmeniť a potom na Načítať znova z účtu Google"
+msgstr "Automatická aktualizácia zlyhala – ťukni vľavo hore na svoju profilovú fotku, potom na Zmeniť a potom na Aktualizovať z účtu Google"
 
 #: priv/static/googlerefresh.js
 msgid "Couldn't refresh right now — try again later"
@@ -823,7 +827,7 @@ msgstr "Ukončiť jazdu"
 msgid "End your ride first"
 msgstr "Najprv ukonči jazdu"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "End your ride first."
 msgstr "Najprv ukonči jazdu."
 
@@ -878,6 +882,10 @@ msgstr "Vráť sa do terminálu a spusti inštalačný príkaz znova."
 #: priv/static/notfound.html
 msgid "Go to {brand}"
 msgstr "Prejsť na {brand}"
+
+#: priv/static/index.html
+msgid "Go to {site} on your phone"
+msgstr "V telefóne otvor {site}"
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -939,7 +947,7 @@ msgstr "Domov"
 
 #: priv/static/app.js
 msgid "How riders can pay"
-msgstr "Ako môžu cestujúci platiť"
+msgstr "Ako môžu spolujazdci platiť"
 
 #: priv/static/index.html
 msgid "I agree"
@@ -1133,7 +1141,7 @@ msgstr "Navigačná aplikácia"
 msgid "Need a ride"
 msgstr "Hľadám jazdu"
 
-#: priv/static/app.js
+#: lib/hoodride_web/admin_page.ex, priv/static/app.js
 msgid "Neighbor"
 msgstr "Sused"
 
@@ -1169,7 +1177,7 @@ msgstr "Žiadne odvolania nečakajú."
 msgid "No decided appeals."
 msgstr "Žiadne rozhodnuté odvolania."
 
-#: priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, priv/static/index.html
 msgid "No languages found"
 msgstr "Nenašli sa žiadne jazyky"
 
@@ -1446,7 +1454,7 @@ msgstr "Obnoviť"
 
 #: priv/static/index.html
 msgid "Refresh from Google"
-msgstr "Načítať znova z účtu Google"
+msgstr "Aktualizovať z účtu Google"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Reject"
@@ -1618,11 +1626,11 @@ msgstr "Spolujazdci podľa neho spoznajú, že ideš po nich. Bez neho nemôže�
 
 #: priv/static/app.js, priv/static/index.html
 msgid "Riders see these on your card"
-msgstr "Cestujúci to uvidia na vašej karte"
+msgstr "Spolujazdci to uvidia na vašej karte"
 
 #: priv/static/app.js
 msgid "Riders see these on your card. Add one to go online."
-msgstr "Cestujúci to uvidia na vašej karte. Pridajte aspoň jednu, aby ste mohli byť online."
+msgstr "Spolujazdci to uvidia na vašej karte. Pridajte aspoň jednu, aby ste mohli byť online."
 
 #: priv/static/app.js, priv/static/index.html
 msgid "Riders see this so they can find you"
@@ -1630,7 +1638,7 @@ msgstr "Spolujazdci ho uvidia, aby ťa ľahko našli"
 
 #: priv/static/index.html
 msgid "Riders who leave something in your car can call you. It's sent only to the people you ride with, and never shown on your card."
-msgstr "Cestujúci, ktorí v tvojom aute niečo zabudnú, ti budú môcť zavolať. Posiela sa len ľuďom, s ktorými ideš, a nikdy sa nezobrazuje na tvojej karte."
+msgstr "Spolujazdci, ktorí v tvojom aute niečo zabudnú, ti budú môcť zavolať. Posiela sa len ľuďom, s ktorými ideš, a nikdy sa nezobrazuje na tvojej karte."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Rides are counted by the day in this time zone."
@@ -1712,7 +1720,7 @@ msgstr "Hľadať"
 msgid "Search by name"
 msgstr "Hľadať podľa mena"
 
-#: priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, priv/static/index.html
 msgid "Search languages"
 msgstr "Hľadať jazyk"
 
@@ -1788,7 +1796,7 @@ msgstr "Zobraziť alebo skryť zdroje mapy"
 msgid "Shown wherever the app shows its car or raised hand — on buttons and the map."
 msgstr "Zobrazí sa všade, kde aplikácia ukazuje auto alebo zdvihnutú ruku — na tlačidlách aj na mape."
 
-#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex, lib/hoodride_web/controllers/setup_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Sign in with Google"
 msgstr "Prihlásiť sa cez Google"
 
@@ -1812,7 +1820,7 @@ msgstr "Odhlásiť sa na všetkých tvojich zariadeniach?"
 msgid "Sign-in didn't work — try again."
 msgstr "Prihlásenie sa nepodarilo — skús to znova."
 
-#: lib/hoodride_web/admin_auth.ex, lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/auth_controller.ex
+#: lib/hoodride_web/admin_auth.ex, lib/hoodride_web/controllers/admin_controller.ex
 msgid "Sign-in is busy right now — try again in a moment."
 msgstr "Prihlasovanie je teraz preťažené – skús to o chvíľu znova."
 
@@ -1865,6 +1873,10 @@ msgstr "Stále hľadáme, kde si — skús to o chvíľu znova alebo ťukni na �
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Stop their reports"
 msgstr "Zastaviť jeho nahlásenia"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Switch accounts"
+msgstr "Prepnúť účet"
 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Switched back to {old}, which didn't answer."
@@ -2086,7 +2098,7 @@ msgstr "Príliš veľa pokusov — počkaj pár minút a potom to skús znova."
 msgid "Trips"
 msgstr "Jazdy"
 
-#: lib/hoodride_web/controllers/page_controller.ex, priv/static/app.js
+#: lib/hoodride_web/controllers/page_controller.ex, lib/hoodride_web/sign_in_page.ex, priv/static/app.js
 msgid "Try again"
 msgstr "Skúsiť znova"
 
@@ -2146,7 +2158,7 @@ msgstr "Najviac 10 miest — na pridanie ďalšieho jedno odstráň"
 msgid "Update asked for"
 msgstr "Aktualizácia vyžiadaná"
 
-#: priv/static/app.js
+#: lib/hoodride_web/admin_page.ex, priv/static/app.js
 msgid "Update available — tap to reload"
 msgstr "K dispozícii je aktualizácia – ťuknutím načítaš znova"
 
@@ -2354,13 +2366,17 @@ msgstr "Tvoje auto"
 msgid "Your community's pages, shown under the sign-in buttons and in the app's menu. Leave a box empty to hide it."
 msgstr "Stránky vašej komunity, pod tlačidlami prihlásenia a v ponuke aplikácie. Nechajte pole prázdne, ak ho chcete skryť."
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Your legal pages don't have your details yet. Add your name or your company's name, and a contact email."
+msgstr "Na vašich právnych stránkach zatiaľ nie sú vaše údaje. Doplňte svoje meno alebo názov firmy a kontaktný e-mail."
+
 #: priv/static/app.js
 msgid "Your name and photo come from {provider}"
 msgstr "Tvoje meno a fotka sú z účtu {provider}"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Your own Privacy Policy page (optional)"
-msgstr "Vaša vlastná stránka zásad ochrany súkromia (nepovinné)"
+msgstr "Vaša vlastná stránka zásad ochrany osobných údajov (nepovinné)"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Your own Terms of Use page (optional)"

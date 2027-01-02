@@ -41,10 +41,6 @@ msgstr "در حال پذیرفتن…"
 msgid "Accounts"
 msgstr "حساب‌ها"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Accounts that would need approval now: {n}"
-msgstr "حساب‌هایی که اکنون به تأیید نیاز خواهند داشت: {n}"
-
 #: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex
 msgid "Activity"
 msgstr "فعالیت"
@@ -151,7 +147,7 @@ msgid "Amounts in ride requests and Trips are shown in it."
 msgstr "مبلغ‌ها در درخواست‌های سفر و در سفرها با آن نشان داده می‌شوند."
 
 #: priv/static/app.js
-msgid "An admin sees your name and photo, and approves or turns it down."
+msgid "An admin sees your name and photo, and approves or rejects your application."
 msgstr "یک مدیر نام و عکس شما را می‌بیند و تأیید یا رد می‌کند."
 
 #: priv/static/app.js
@@ -403,7 +399,7 @@ msgstr "لغو درخواست به {name}"
 msgid "Cancel your ride request first"
 msgstr "اول درخواست سفرتان را لغو کنید"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Cancel your ride request first."
 msgstr "اول درخواست سفرتان را لغو کنید."
 
@@ -480,6 +476,10 @@ msgid "Checking…"
 msgstr "در حال بررسی…"
 
 #: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Choose your language"
+msgstr "زبان خود را انتخاب کنید"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
 msgid "Choose {external}, then press {next}."
 msgstr "{external} را انتخاب کنید، سپس روی {next} بزنید."
 
@@ -538,6 +538,10 @@ msgstr "مشکل اتصال — تلاش دوباره"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Contact email"
 msgstr "ایمیل تماس"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Continue"
+msgstr "ادامه"
 
 #: priv/static/index.html
 msgid "Continue with Facebook"
@@ -822,7 +826,7 @@ msgstr "پایان سفر"
 msgid "End your ride first"
 msgstr "اول سفرتان را تمام کنید"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "End your ride first."
 msgstr "اول سفرتان را تمام کنید."
 
@@ -836,7 +840,7 @@ msgstr "همه"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Fake profile"
-msgstr "نمایه جعلی"
+msgstr "پروفایل جعلی"
 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Finding the newest version"
@@ -877,6 +881,10 @@ msgstr "به ترمینال برگردید و دستور نصب را دوبار�
 #: priv/static/notfound.html
 msgid "Go to {brand}"
 msgstr "رفتن به {brand}"
+
+#: priv/static/index.html
+msgid "Go to {site} on your phone"
+msgstr "در گوشی‌تان به {site} بروید"
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -970,7 +978,7 @@ msgstr "عضویت از {date}"
 
 #: priv/static/app.js
 msgid "Just the name — share links, handles and numbers in chat"
-msgstr "فقط نام — لینک، نام کاربری و شماره را در گفتگو بفرستید"
+msgstr "فقط نام — پیوند، نام کاربری و شماره را در گفتگو بفرستید"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Keep ban"
@@ -1132,7 +1140,7 @@ msgstr "برنامهٔ مسیریابی"
 msgid "Need a ride"
 msgstr "سفر می‌خواهم"
 
-#: priv/static/app.js
+#: lib/hoodride_web/admin_page.ex, priv/static/app.js
 msgid "Neighbor"
 msgstr "همسایه"
 
@@ -1168,7 +1176,7 @@ msgstr "اعتراضی در انتظار نیست."
 msgid "No decided appeals."
 msgstr "اعتراض تصمیم‌گرفته‌شده‌ای نیست."
 
-#: priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, priv/static/index.html
 msgid "No languages found"
 msgstr "زبانی پیدا نشد"
 
@@ -1710,7 +1718,7 @@ msgstr "جستجو"
 msgid "Search by name"
 msgstr "جستجو با نام"
 
-#: priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, priv/static/index.html
 msgid "Search languages"
 msgstr "جستجوی زبان"
 
@@ -1724,11 +1732,11 @@ msgstr "ارسال"
 
 #: priv/static/index.html
 msgid "Send appeal"
-msgstr "فرستادن اعتراض"
+msgstr "ارسال اعتراض"
 
 #: priv/static/index.html
 msgid "Send report"
-msgstr "فرستادن گزارش"
+msgstr "ارسال گزارش"
 
 #: priv/static/index.html
 msgid "Send request"
@@ -1786,7 +1794,7 @@ msgstr "نمایش یا پنهان کردن منابع نقشه"
 msgid "Shown wherever the app shows its car or raised hand — on buttons and the map."
 msgstr "هر جا که برنامه ماشین یا دست بالا رفته‌اش را نشان می‌دهد دیده می‌شود — روی دکمه‌ها و روی نقشه."
 
-#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex, lib/hoodride_web/controllers/setup_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Sign in with Google"
 msgstr "ورود با Google"
 
@@ -1810,7 +1818,7 @@ msgstr "از همهٔ دستگاه‌هایتان خارج می‌شوید؟"
 msgid "Sign-in didn't work — try again."
 msgstr "ورود انجام نشد — دوباره امتحان کنید."
 
-#: lib/hoodride_web/admin_auth.ex, lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/auth_controller.ex
+#: lib/hoodride_web/admin_auth.ex, lib/hoodride_web/controllers/admin_controller.ex
 msgid "Sign-in is busy right now — try again in a moment."
 msgstr "ورود الان شلوغ است — کمی بعد دوباره امتحان کنید."
 
@@ -1863,6 +1871,10 @@ msgstr "هنوز در حال یافتن مکان شما هستیم — کمی ب
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Stop their reports"
 msgstr "توقف گزارش‌های او"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Switch accounts"
+msgstr "تغییر حساب"
 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Switched back to {old}, which didn't answer."
@@ -2084,7 +2096,7 @@ msgstr "تلاش‌های زیاد — چند دقیقه صبر کنید و دو
 msgid "Trips"
 msgstr "سفرها"
 
-#: lib/hoodride_web/controllers/page_controller.ex, priv/static/app.js
+#: lib/hoodride_web/controllers/page_controller.ex, lib/hoodride_web/sign_in_page.ex, priv/static/app.js
 msgid "Try again"
 msgstr "دوباره امتحان کنید"
 
@@ -2144,9 +2156,9 @@ msgstr "حداکثر 10 مکان — برای افزودن مکانی دیگر �
 msgid "Update asked for"
 msgstr "به‌روزرسانی درخواست شد"
 
-#: priv/static/app.js
+#: lib/hoodride_web/admin_page.ex, priv/static/app.js
 msgid "Update available — tap to reload"
-msgstr "نسخهٔ جدید آمده — برای بارگذاری دوباره بزنید"
+msgstr "به‌روزرسانی آماده است — برای بارگذاری دوباره بزنید"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Update couldn't be started"
@@ -2352,13 +2364,17 @@ msgstr "ماشین شما"
 msgid "Your community's pages, shown under the sign-in buttons and in the app's menu. Leave a box empty to hide it."
 msgstr "صفحه‌های انجمن شما، زیر دکمه‌های ورود و در منوی برنامه نمایش داده می‌شوند. برای پنهان کردن، کادر را خالی بگذارید."
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Your legal pages don't have your details yet. Add your name or your company's name, and a contact email."
+msgstr "صفحه‌های حقوقی شما هنوز مشخصات شما را ندارند. نام خودتان یا شرکتتان و یک ایمیل تماس را اضافه کنید."
+
 #: priv/static/app.js
 msgid "Your name and photo come from {provider}"
 msgstr "نام و عکس شما از {provider} می‌آید"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Your own Privacy Policy page (optional)"
-msgstr "صفحه سیاست حریم خصوصی خودتان (اختیاری)"
+msgstr "صفحه سیاست حفظ حریم خصوصی خودتان (اختیاری)"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Your own Terms of Use page (optional)"
@@ -2446,7 +2462,7 @@ msgstr "سلام! جلوی لباسشویی خیابون سوم هستم، می�
 
 #: priv/static/sendfilter.js
 msgid "in Safari, tap the Page Menu button by the web address › Website Settings › Location › Allow, then reload the page. Still not working? {phone}"
-msgstr "در Safari، روی دکمه Page Menu کنار نشانی وب بزنید › Website Settings › Location (موقعیت) › Allow و بعد صفحه را دوباره بارگذاری کنید. هنوز کار نمی‌کند؟ {phone}"
+msgstr "در Safari، روی دکمه Page Menu کنار آدرس وب بزنید › Website Settings › Location (موقعیت) › Allow و بعد صفحه را دوباره بارگذاری کنید. هنوز کار نمی‌کند؟ {phone}"
 
 #: priv/static/ridepos.js
 msgid "last seen over an hour ago"

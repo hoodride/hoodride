@@ -17,9 +17,13 @@ defmodule HoodrideWeb.AdminLists do
 
   @lists ~w(reports appeals approvals activity)
 
-  @doc "The poll's answer: `%{badges: %{place => n}, markers: %{list => marker}}`."
+  @doc "The poll's answer: `%{badges: %{place => n}, tabs: %{tab => n}, version: …, markers: %{list => marker}}`."
   def state,
-    do: %{badges: HoodrideWeb.AdminPage.badges(), markers: Map.new(@lists, &{&1, marker(&1)})}
+    do:
+      Map.merge(HoodrideWeb.AdminPage.waiting(), %{
+        version: HoodrideWeb.AdminPage.version(),
+        markers: Map.new(@lists, &{&1, marker(&1)})
+      })
 
   @doc """
   A list's marker: a fingerprint of the items its page shows. A page reads

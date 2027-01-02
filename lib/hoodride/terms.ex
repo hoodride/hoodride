@@ -12,7 +12,7 @@ defmodule Hoodride.Terms do
   # policy (s. 10), breaking these terms named in the
   # indemnity (s. 14), and the law's own deadline for
   # claims, no longer one year (s. 15) — owner
-  @version "2026-11-02"
+  @version "2027-01-01"
 
   @doc """
   The current version: the terms' effective date (ISO). (`config :hoodride,

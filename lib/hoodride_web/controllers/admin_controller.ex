@@ -34,6 +34,8 @@ defmodule HoodrideWeb.AdminController do
   import HoodrideWeb.AdminPage,
     only: [
       name_html: 1,
+      name_html: 2,
+      person_name: 2,
       send_page: 3,
       send_admin: 4,
       warn: 1,
@@ -259,6 +261,26 @@ defmodule HoodrideWeb.AdminController do
         do: I18n.t(lang, "Sign in with Google to become this install's admin."),
         else: I18n.t(lang, "Confirm it's you with Google to open the admin panel.")
 
+    """
+    #{note(lang, why)}
+    <p>#{e(lead)}</p>
+    #{google_button(lang, signed_out)}
+    #{if signed_out, do: "", else: switch_accounts(lang)}
+    """
+  end
+
+  # (owner, 2026-12-31) signed in to the app as someone else: the button
+  # only ever confirmed that account. As Google's "You need permission" page
+  defp switch_accounts(lang),
+    do:
+      ~s(<p><a class="admin-link" href="/auth/google?admin=1&amp;switch=1">#{e(I18n.t(lang, "Switch accounts"))}</a></p>)
+
+  @doc """
+  Its button, and what the bot check says when it doesn't pass — the setup
+  page's too (SetupController): there it was a plain link, and with the check
+  on the first admin's sign-in was refused (2026-12-31).
+  """
+  def google_button(lang, signed_out) do
     check =
       case signed_out && HoodrideWeb.Turnstile.on?() && HoodrideWeb.Turnstile.site_key() do
         key when is_binary(key) ->
@@ -269,8 +291,6 @@ defmodule HoodrideWeb.AdminController do
       end
 
     """
-    #{note(lang, why)}
-    <p>#{e(lead)}</p>
     <p><a id="admin-google" class="admin-button" href="/auth/google?admin=1" data-lang="#{lang}"#{check}>#{e(I18n.t(lang, "Sign in with Google"))}</a></p>
     <div id="turnstile-box" class="admin-turnstile"></div>
     <p id="admin-blocked" class="admin-note" role="alert" hidden>#{e(I18n.t(lang, "Couldn't check your browser — allow challenges.cloudflare.com, or try another browser"))}</p>
@@ -304,6 +324,10 @@ defmodule HoodrideWeb.AdminController do
         )
       )
 
+  # (Switch accounts, in a ride or with a request out — as signing out)
+  def note(lang, "ride"), do: warn(I18n.t(lang, "End your ride first."))
+  def note(lang, "request"), do: warn(I18n.t(lang, "Cancel your ride request first."))
+
   def note(lang, "limit"),
     do: warn(I18n.t(lang, "Too many tries — wait a few minutes, then try again."))
 
@@ -320,7 +344,7 @@ defmodule HoodrideWeb.AdminController do
   defp panel(lang, params) do
     code = Admin.currency()
 
-    saved = if params["saved"] == "currency", do: ok(I18n.t(lang, "Saved.")), else: ""
+    saved = if params["saved"] == "currency", do: ok(I18n.short(I18n.t(lang, "Saved."))), else: ""
 
     error =
       case params["error"] do
@@ -336,7 +360,7 @@ defmodule HoodrideWeb.AdminController do
         else: ""
 
     """
-    #{failed}<div class="admin-grid">
+    #{failed}#{legal_unset(lang)}<div class="admin-grid">
     #{today_card(lang, params)}
     <section class="admin-card">
       <h2>#{e(I18n.t(lang, "Server dashboard"))}</h2>
@@ -375,7 +399,7 @@ defmodule HoodrideWeb.AdminController do
     note =
       case params do
         %{"saved" => "look"} ->
-          ok(I18n.t(lang, "Saved."))
+          ok(I18n.short(I18n.t(lang, "Saved.")))
 
         %{"error" => "name"} ->
           # (failed escapes it: the number filled plainly, never escaped twice)
@@ -483,7 +507,7 @@ defmodule HoodrideWeb.AdminController do
     note =
       case params do
         %{"saved" => "legal"} ->
-          ok(I18n.t(lang, "Saved."))
+          ok(I18n.short(I18n.t(lang, "Saved.")))
 
         %{"error" => "legal"} ->
           failed(I18n.t(lang, "One of these isn't right — check it and save again."))
@@ -508,7 +532,7 @@ defmodule HoodrideWeb.AdminController do
     # round 2)
 
     """
-    <section class="admin-card">
+    <section class="admin-card" id="legal-card">
       <h2>#{e(I18n.t(lang, "Legal pages"))}</h2>
       <p class="admin-note">#{e(I18n.t(lang, "These pages are a template. You're responsible for them — check them with a lawyer where you are."))}</p>
       #{note}
@@ -526,6 +550,17 @@ defmodule HoodrideWeb.AdminController do
     """
   end
 
+  # Not done yet: said on top until it is, with the one way to do it — a
+  # banner that stays while action is needed (Shopify's Polaris: warning,
+  # a clear next step; closable only where nothing must be done)
+  defp legal_unset(lang) do
+    if Hoodride.Legal.unset?(HoodrideWeb.Endpoint.host()),
+      do: """
+      <div class="admin-note" id="legal-unset"><p>#{e(I18n.t(lang, "Your legal pages don't have your details yet. Add your name or your company's name, and a contact email."))}</p><p><a class="admin-button" href="#legal-card">#{e(I18n.t(lang, "Legal pages"))}</a></p></div>
+      """,
+      else: ""
+  end
+
   # The community's links (Hoodride.Links): a box per network, https only,
   # each optional — shown under the app's sign-in buttons and in its menu
   defp links_card(lang, params) do
@@ -534,7 +569,7 @@ defmodule HoodrideWeb.AdminController do
     note =
       case params do
         %{"saved" => "links"} ->
-          ok(I18n.t(lang, "Saved."))
+          ok(I18n.short(I18n.t(lang, "Saved.")))
 
         %{"error" => "links", "which" => key} ->
           name = Enum.find_value(Hoodride.Links.networks(), "", &(&1.key == key && &1.name))
@@ -582,7 +617,7 @@ defmodule HoodrideWeb.AdminController do
 
     note =
       case params do
-        %{"saved" => "zone"} -> ok(I18n.t(lang, "Saved."))
+        %{"saved" => "zone"} -> ok(I18n.short(I18n.t(lang, "Saved.")))
         %{"error" => "zone"} -> failed(I18n.t(lang, "Not a time zone — pick one from the list."))
         _ -> ""
       end
@@ -689,7 +724,7 @@ defmodule HoodrideWeb.AdminController do
             else: throw({:restart, start_of("/admin/activity", %{}, params)})
 
         [] ->
-          ~s(<p class="admin-muted">#{e(I18n.t(lang, "Nothing yet."))}</p>)
+          ~s(<p class="admin-muted">#{e(I18n.short(I18n.t(lang, "Nothing yet.")))}</p>)
 
         _ ->
           items =
@@ -703,7 +738,7 @@ defmodule HoodrideWeb.AdminController do
                 if a.target, do: Map.get(names, a.target) || I18n.t(lang, "No account"), else: nil
 
               """
-              <li>#{date(a.at)} · <strong>#{name_html(who)}</strong> · #{e(action_label(lang, a.action))}#{if whom, do: " · " <> name_html(whom), else: ""}#{if a.note, do: ~s( · <q><bdi>#{e(note_label(lang, a.action, a.note))}</bdi></q>), else: ""}</li>
+              <li>#{date(a.at)} · <strong>#{name_html(lang, who)}</strong> · #{e(action_label(lang, a.action))}#{if whom, do: " · " <> name_html(lang, whom), else: ""}#{if a.note, do: ~s( · <q><bdi>#{e(note_label(lang, a.action, a.note))}</bdi></q>), else: ""}</li>
               """
             end)
 
@@ -763,8 +798,8 @@ defmodule HoodrideWeb.AdminController do
   defp action_label(_lang, other), do: other
 
   # Approvals (Hoodride.Approvals): Off / Drivers only / Everyone, the one
-  # in force checked; how many accounts it would stop, said before saving
-  # (owner, 2026-12-11)
+  # in force checked. (How many accounts it would stop isn't said: a number
+  # nobody acts on, the same for either choice — owner, 2026-12-31)
   defp approval_card(lang, params) do
     mode = Hoodride.Approvals.mode()
 
@@ -779,12 +814,7 @@ defmodule HoodrideWeb.AdminController do
         ~s(<label class="admin-choice"><input type="radio" name="mode" value="#{v}"#{checked}> #{e(label)}</label>)
       end
 
-    count =
-      fill(I18n.t(lang, "Accounts that would need approval now: {n}"),
-        n: Integer.to_string(Hoodride.Approvals.needing_count())
-      )
-
-    saved = if params["saved"] == "approval", do: ok(I18n.t(lang, "Saved.")), else: ""
+    saved = if params["saved"] == "approval", do: ok(I18n.short(I18n.t(lang, "Saved."))), else: ""
 
     """
     <section class="admin-card">
@@ -794,7 +824,6 @@ defmodule HoodrideWeb.AdminController do
       <form method="post" action="/admin/approval" class="admin-form">
         #{csrf()}
         #{Enum.join(choices)}
-        <p class="admin-muted">#{count}</p>
         <button type="submit" class="admin-button">#{e(I18n.t(lang, "Save"))}</button>
       </form>
     </section>
@@ -810,7 +839,7 @@ defmodule HoodrideWeb.AdminController do
 
     note =
       case params do
-        %{"removed" => "1"} -> ok(I18n.t(lang, "Removed."))
+        %{"removed" => "1"} -> ok(I18n.short(I18n.t(lang, "Removed.")))
         %{"error" => "last"} -> failed(I18n.t(lang, "The last admin can't be removed."))
         %{"confirmed" => "1"} when others? -> ok(I18n.t(lang, "Confirmed — tap Remove again."))
         %{"confirm" => "1"} when others? -> confirm_first(lang)
@@ -833,7 +862,7 @@ defmodule HoodrideWeb.AdminController do
               <form method="post" action="/admin/admins/remove">
                 #{csrf()}
                 <input type="hidden" name="identity" value="#{e(a.identity)}">
-                <button type="submit" class="admin-button admin-danger">#{fill(I18n.t(lang, "Remove as admin: {name}"), name: name_html(name))}</button>
+                <button type="submit" class="admin-button admin-danger">#{fill(I18n.t(lang, "Remove as admin: {name}"), name: name_html(lang, name))}</button>
                 #{fold_cancel(lang)}
               </form>
             </details>
@@ -841,8 +870,8 @@ defmodule HoodrideWeb.AdminController do
 
         """
         <li class="admin-person">
-          #{avatar(a.photo, name)}
-          <div class="admin-person-text"><strong>#{name_html(name)}</strong><span>#{fill(I18n.t(lang, "Admin since {date}"), date: date(a.since))}</span></div>
+          #{avatar(a.photo, person_name(lang, name))}
+          <div class="admin-person-text"><strong>#{name_html(lang, name)}</strong><span>#{fill(I18n.t(lang, "Admin since {date}"), date: date(a.since))}</span></div>
           #{remove}
         </li>
         """

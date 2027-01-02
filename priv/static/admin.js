@@ -48,6 +48,12 @@ var hoodAdmin = (function () {
   };
 })();
 
+// What another account left saved in this browser (others.js)
+if (typeof HoodOthers !== "undefined")
+  try {
+    HoodOthers.forget(window.localStorage, document.body.getAttribute("data-user"));
+  } catch (_) {}
+
 // The admin's sign-in from a computer (owner, 2026-12-11 — the app itself
 // is phone-only): signed out, the button runs Cloudflare's check first, as
 // the app's own sign-in does (HoodTurnstile, turnstile.js: the pass POSTed
@@ -93,6 +99,40 @@ hoodAdmin.part(function () {
       }
     });
   }
+  // (owner, 2026-12-31) signed in meanwhile — in another tab, this page from
+  // before: it ran the check for nobody and said "didn't work". The page
+  // asked again: "in" (its button needs no check now), "open" (the panel
+  // itself), else null — as it was
+  var since = function () {
+    // (no answer in 3 s: the check, as before)
+    var stop = new AbortController();
+    var giveUp = setTimeout(function () {
+      stop.abort();
+    }, 3000);
+    return fetch("/admin", { credentials: "same-origin", headers: { accept: "text/html" }, signal: stop.signal })
+      .then(function (r) {
+        return r.ok ? r.text() : "";
+      })
+      .finally(function () {
+        clearTimeout(giveUp);
+      })
+      .then(function (html) {
+        var doc = new DOMParser().parseFromString(html, "text/html");
+        if (doc.querySelector("main.admin-menu")) return "open";
+        var b = doc.getElementById("admin-google");
+        return b && !b.hasAttribute("data-turnstile") ? "in" : null;
+      })
+      .catch(function () {
+        return null;
+      });
+  };
+  // back to this tab: the page as it is now (nothing typed on it)
+  hoodAdmin.listen(document, "visibilitychange", function () {
+    if (document.hidden || busy) return;
+    since().then(function (now) {
+      if (now && !busy) location.reload();
+    });
+  });
   hoodAdmin.listen(a, "click", function (e) {
     e.preventDefault();
     if (busy) return;
@@ -100,6 +140,20 @@ hoodAdmin.part(function () {
     document.getElementById("admin-blocked").hidden = true;
     document.getElementById("admin-failed").hidden = true;
     document.getElementById("admin-unavailable").hidden = true;
+    // (signed in already: straight there. Asked first, THEN the check —
+    // never both: the check's late answer could write over the cookie of the
+    // sign-in just begun — review, 2027-01-01)
+    since().then(function (now) {
+      if (now) {
+        a.dataset.leaving = "1";
+        if (now === "open") location.assign("/admin");
+        else location.href = a.href;
+        return;
+      }
+      check();
+    });
+  });
+  function check() {
     HoodTurnstile.start("google", {
       siteKey: key,
       getTurnstile: function () {
@@ -143,7 +197,7 @@ hoodAdmin.part(function () {
         go.error === "blocked" ? "admin-blocked" : go.error === "unavailable" ? "admin-unavailable" : "admin-failed"
       ).hidden = false;
     });
-  });
+  }
 });
 
 // The admin panel's currency picker (AdminController): the browser's own
@@ -195,6 +249,8 @@ hoodAdmin.part(function () {
 
   var select = document.createElement("select");
   select.name = "currency";
+  // (its saved choice — a search can leave that one off the list)
+  select.setAttribute("data-saved", current);
   select.id = "currency-code";
   select.className = "admin-input";
   select.size = 8;
@@ -286,7 +342,8 @@ hoodAdmin.part(function () {
   try {
     mine = now(Intl.DateTimeFormat().resolvedOptions().timeZone || "");
   } catch (_) {}
-  if (box.hasAttribute("data-unset") && picked === current && mine) picked = mine;
+  var suggest = box.hasAttribute("data-unset") && !!mine;
+  if (suggest && picked === current && !box.hasAttribute("data-chosen")) picked = mine;
   // (Etc/GMT+5 is five hours BEHIND — IANA's signs read backwards: picked
   // for "GMT+5", counts ten hours off. Places only, unless already chosen —
   // round B1)
@@ -326,6 +383,8 @@ hoodAdmin.part(function () {
   });
   var select = document.createElement("select");
   select.name = "zone";
+  select.setAttribute("data-saved", current);
+  if (suggest) select.setAttribute("data-suggested", mine);
   select.id = "zone-name";
   select.className = "admin-input";
   select.size = 8;
@@ -522,7 +581,8 @@ hoodAdmin.part(function () {
           hoodAdmin.end();
           hoodAdmin.go("/admin?saved=look");
         }
-        else fail(error, r.status === 422 ? "picture" : "save");
+        // (413: over the limit — the same one again never saves)
+        else fail(error, r.status === 422 || r.status === 413 ? "picture" : "save");
       },
       function () {
         fail(error, "reach");
@@ -640,6 +700,106 @@ function hoodAdminIconSize(iw, ih, px) {
   return { w: Math.min(px, Math.max(half, Math.round((iw * px) / ih))), h: px };
 }
 
+// The tabs longer than a small phone's screen (15 languages at 320 px): the
+// open one in sight (Material's scrollable tabs) — the row alone scrolled,
+// and only when it's out of sight
+// — the tabs and a list's filters, a row each
+hoodAdmin.openInSight = function () {
+  document.querySelectorAll("nav.admin-tabs").forEach(function (tabs) {
+    var open = tabs.querySelector('[aria-current="page"]');
+    if (!open) return;
+    var box = tabs.getBoundingClientRect();
+    var at = open.getBoundingClientRect();
+    if (at.right > box.right) tabs.scrollLeft += Math.ceil(at.right - box.right);
+    else if (at.left < box.left) tabs.scrollLeft += Math.floor(at.left - box.left);
+  });
+};
+hoodAdmin.part(hoodAdmin.openInSight);
+
+// The app updated while this page stayed open (owner, 2026-12-31): every
+// link loads a page whole, but one left open kept the old script, its saves
+// put in place by it. Google's pattern (Chrome for Developers, "Handling
+// service worker updates"): said, with a tap to reload — never forced,
+// something may be typed. The Updates page, nothing typed: by itself, once
+// its run has ended — once per version (sessionStorage), never a loop.
+(function () {
+  var shownAt = -1e9;
+  function nav() {
+    return document.querySelector("nav.admin-nav[data-version]");
+  }
+  // (a save or a picture on its way: leaving could cut it off)
+  function sending() {
+    return document.documentElement.classList.contains("admin-sending");
+  }
+  function reload() {
+    var u = new URL(location.href);
+    hoodAdmin.once.forEach(function (k) {
+      u.searchParams.delete(k);
+    });
+    u.hash = "";
+    location.replace(u.href);
+  }
+  // typed, picked or ticked and not saved — in any form but `sent`
+  hoodAdmin.unsaved = function (sent) {
+    return [].some.call(document.querySelectorAll("main.admin-menu form"), function (f) {
+      if (f === sent) return false;
+      // (a search: words typed it hasn't asked yet)
+      if (f.classList.contains("admin-search")) {
+        var q = f.querySelector('input[name="q"]');
+        return !!q && q.value.trim() !== (new URL(location.href).searchParams.get("q") || "").trim();
+      }
+      return [].some.call(f.elements, function (el) {
+        if (!el.name || /^(hidden|submit|button)$/.test(el.type) || el.tagName === "BUTTON") return false;
+        if (el.type === "file") return el.files && el.files.length > 0;
+        if (el.type === "checkbox" || el.type === "radio") return el.checked !== el.defaultChecked;
+        // (a list: its saved choice, or its first — and never the one the
+        // page suggests itself, a new server's time zone)
+        if (el.tagName === "SELECT") {
+          var was = [].filter.call(el.options, function (o) {
+            return o.defaultSelected;
+          })[0];
+          var kept = el.hasAttribute("data-saved") ? el.getAttribute("data-saved") : (was || el.options[0] || el).value;
+          return el.value !== (el.getAttribute("data-suggested") || kept);
+        }
+        // (a colour's own value is lower case, whatever was saved)
+        if (el.type === "color") return el.value.toLowerCase() !== el.defaultValue.toLowerCase();
+        return el.value !== el.defaultValue;
+      });
+    });
+  };
+  hoodAdmin.newer = function (version) {
+    var n = nav();
+    var b = document.getElementById("admin-new");
+    if (!n || !b) return;
+    var other = version !== n.getAttribute("data-version");
+    // (switched back: this page is the running one again)
+    if (other && b.hidden) shownAt = performance.now();
+    b.hidden = !other;
+    document.documentElement.classList.toggle("admin-newer", other);
+    if (!other || location.pathname !== "/admin/update" || hoodAdmin.unsaved()) return;
+    var box = document.getElementById("update");
+    if (!box || box.hasAttribute("data-watch")) return;
+    // (never over what the page just said — refused, "Continue with Google" —
+    // nor while it's asking: the next poll looks again)
+    if (document.querySelector("main.admin-menu [data-result], main.admin-menu [data-asks]") || sending()) return;
+    try {
+      if (sessionStorage.getItem("hood-admin-newer") === version) return;
+      sessionStorage.setItem("hood-admin-newer", version);
+    } catch (_) {
+      return;
+    }
+    reload();
+  };
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest || !e.target.closest("#admin-new") || sending()) return;
+    // (a tap as it came up was for what was there before it — Chromium's
+    // InputEventActivationProtector: what's typed would be lost)
+    var n = nav();
+    if (e.isTrusted && performance.now() - shownAt < (Number(n && n.getAttribute("data-settle-ms")) || 500)) return;
+    reload();
+  });
+})();
+
 // An update running (the Updates tab — wizard part 2, owner 2026-12-25):
 // the updater's steps asked for (GET /admin/update/status) — every
 // data-every-ms at first, then less often while nothing changes (×1.5, at
@@ -745,6 +905,8 @@ hoodAdmin.part(function () {
         box.replaceWith(document.importNode(fresh, true));
         // (the card's own parts — this one among them — begun again on it)
         hoodAdmin.start();
+        // (ended: the app running now may be a newer one than this page's)
+        if (!fresh.hasAttribute("data-watch") && hoodAdmin.askWaiting) hoodAdmin.askWaiting();
       })
       .catch(function () {
         if (live.aborted) return;
@@ -1537,6 +1699,7 @@ hoodAdmin.part(function () {
   // admin changed it since
   function saved(el) {
     if (el.tagName === "SELECT") {
+      if (el.hasAttribute("data-saved")) return el.getAttribute("data-saved");
       var d = [].filter.call(el.options, function (o) {
         return o.defaultSelected;
       })[0];
@@ -1554,7 +1717,7 @@ hoodAdmin.part(function () {
     return el.defaultValue;
   }
   function changed(el) {
-    if (el.tagName === "SELECT") return el.value !== saved(el);
+    if (el.tagName === "SELECT") return el.value !== (el.getAttribute("data-suggested") || saved(el));
     if (el.type === "radio" || el.type === "checkbox") return el.checked !== el.defaultChecked;
     return el.value !== el.defaultValue;
   }
@@ -1615,6 +1778,8 @@ hoodAdmin.part(function () {
         if (!el.hasAttribute("data-keep") && (!changed(el) || saved(el) !== saved(same))) return;
         if (check) same.checked = el.checked;
         else same.value = el.value;
+        // (the admin's own choice: the page's suggestion never over it)
+        if (el.hasAttribute("data-suggested")) same.setAttribute("data-chosen", "");
       });
     });
     return refocus;
@@ -1770,8 +1935,31 @@ hoodAdmin.part(function () {
     var anchorOffset = anchorRow ? sentBox.top - anchorRow.getBoundingClientRect().top : 0;
     var anchorSeen = !!sentBox && sentBox.bottom > 0 && sentBox.top < window.innerHeight;
     var refused = !!fresh.querySelector("[data-result]");
+    // (the app updated meanwhile — its page isn't this script's: the browser
+    // loads it whole, as Turbo's data-turbo-track="reload". Not when that
+    // would lose something: refused, its words still in the form, or typed in
+    // another — put in place as ever, still this page's version, the bar up)
+    var navNow = now.querySelector("nav[data-version]");
+    var navNext = fresh.querySelector("nav[data-version]");
+    var updated = navNow && navNext && navNow.getAttribute("data-version") !== navNext.getAttribute("data-version");
+    if (updated) {
+      if (!refused && !hoodAdmin.unsaved(saving ? sent : null)) return false;
+      var running = navNext.getAttribute("data-version");
+      navNext.setAttribute("data-version", navNow.getAttribute("data-version"));
+    }
     var refocus = keepWork(now, fresh, sent, refused);
     keepOpen(now, fresh);
+    // (the languages open just then: as they are, what's typed included — the
+    // "open" mark taken off by the morph left the page behind it locked)
+    var sheet = now.querySelector("dialog[open]");
+    var freshSheet = sheet && sheet.id && fresh.querySelector("#" + sheet.id);
+    if (freshSheet) {
+      freshSheet.replaceWith(sheet.cloneNode(true));
+      // (the morph goes by the mark-up: a box without `value` is emptied)
+      fresh.querySelectorAll("#" + sheet.id + " input").forEach(function (box) {
+        box.setAttribute("value", box.value);
+      });
+    }
     // (a save's own: what it said, its row kept in place — a Refresh, the
     // list as it is)
     var done = fresh.querySelector(".admin-ok");
@@ -1792,7 +1980,13 @@ hoodAdmin.part(function () {
     if (typeof Idiomorph !== "undefined") Idiomorph.morph(now, fresh, { morphStyle: "outerHTML" });
     else now.replaceWith(fresh);
     if (address) history.replaceState(history.state, "", address.href);
+    // (the whole page again, its menu too — a search only its list)
+    hoodAdmin.pages = (hoodAdmin.pages || 0) + 1;
     hoodAdmin.start();
+    if (updated) hoodAdmin.newer(running);
+    // (switched back meanwhile: this page is the running one — no bar, nor
+    // its room)
+    else document.documentElement.classList.remove("admin-newer");
     // (a field the script rebuilt — the currency list: found again by its id)
     if (refocus && !refocus.isConnected && refocus.id) refocus = document.getElementById(refocus.id);
     // (the field still the one being typed in — morphed, never replaced: left
@@ -1838,10 +2032,13 @@ hoodAdmin.part(function () {
     root.setAttribute("data-swaps", String((Number(root.getAttribute("data-swaps")) || 0) + 1));
     return true;
   }
-  // the browser's own way there (the page as the server has it now)
+  // the browser's own way there (the page as the server has it now) —
+  // without its #part: the same address with one is only a jump within the
+  // page, never asked of the server (HTML "navigate": a fragment navigation),
+  // and every Save stayed greyed (review, 2026-12-31)
   function leave(href) {
     native = true;
-    location.assign(href);
+    location.assign(String(href).split("#")[0]);
     return "left";
   }
   // its answer read: in place, or the browser's own — "left" when it goes.
@@ -2368,9 +2565,9 @@ hoodAdmin.part(function () {
     clearTimeout(timer);
   });
 
-  // a place's badge: shown with its count, gone at none
-  function badge(place, n) {
-    var a = nav.querySelector('a[href="' + place + '"]');
+  // a place's (or a tab's) badge: shown with its count, gone at none
+  function badge(within, place, n) {
+    var a = within && within.querySelector('a[href="' + place + '"]');
     if (!a) return;
     var b = a.querySelector(".admin-badge");
     if (n > 0) {
@@ -2385,11 +2582,22 @@ hoodAdmin.part(function () {
       b.remove();
     }
   }
-  function show(state) {
-    var badges = (state && state.badges) || {};
-    Object.keys(badges).forEach(function (place) {
-      if (typeof badges[place] === "number") badge(place, badges[place]);
-    });
+  function show(state, pages) {
+    // (asked before a save put the page again: its counts are newer. A
+    // search landing changes only the list: round 2)
+    if (pages !== hoodAdmin.pages) return;
+    var all = function (within, counts) {
+      Object.keys(counts || {}).forEach(function (place) {
+        if (typeof counts[place] === "number") badge(within, place, counts[place]);
+      });
+    };
+    all(nav, state && state.badges);
+    var tabs = document.querySelector("nav.admin-tabs");
+    var wide = tabs && tabs.scrollWidth;
+    all(tabs, state && state.tabs);
+    // (a number come: the open tab still in sight)
+    if (tabs && tabs.scrollWidth !== wide) hoodAdmin.openInSight();
+    if (state && state.version) hoodAdmin.newer(state.version);
     if (bar && state && state.markers) {
       var m = state.markers[bar.getAttribute("data-list")];
       // (once shown it stays — until the admin refreshes)
@@ -2399,6 +2607,7 @@ hoodAdmin.part(function () {
   function ask() {
     if (asking) return Promise.resolve();
     asking = true;
+    var pages = hoodAdmin.pages;
     var stop = new AbortController();
     var giveUp = setTimeout(function () {
       stop.abort();
@@ -2411,7 +2620,9 @@ hoodAdmin.part(function () {
       .finally(function () {
         clearTimeout(giveUp);
       })
-      .then(show)
+      .then(function (state) {
+        show(state, pages);
+      })
       .catch(function () {})
       .then(function () {
         asking = false;
@@ -2440,6 +2651,12 @@ hoodAdmin.part(function () {
       });
     }
   });
+  // (asked at once: an update just ended — the Updates card; Back to a page
+  // the browser kept whole — bfcache, web.dev)
+  hoodAdmin.askWaiting = ask;
+  hoodAdmin.listen(window, "pageshow", function (e) {
+    if (e.persisted) ask();
+  });
   if (bar) {
     // (round 66) the list as it is now — without the last action's note
     // ("Dismissed.", "Couldn't save…"): said once, never again on Refresh
@@ -2456,25 +2673,134 @@ hoodAdmin.part(function () {
   schedule();
 });
 
-// The page's language (AdminPage.languages): the list in the app's own order
-// (HoodLang: by each language's own name); a pick kept in the app's cookie
-// (HoodrideWeb.Lang), the page then loaded again in it
+// The languages (AdminPage.languages: the bar's sheet; SetupController: a new
+// server's first question): the list in the app's own order, searched as the
+// app's (HoodLang: own names, English, others; no accents or capitals needed)
 hoodAdmin.part(function () {
-  var pick = document.getElementById("admin-lang");
-  if (!pick || typeof HoodLang === "undefined") return;
-  var here = pick.value;
-  var c = new Intl.Collator("und");
-  Array.from(pick.options)
-    .sort(function (a, b) {
-      return c.compare(a.text, b.text);
-    })
-    .forEach(function (o) {
-      pick.appendChild(o);
+  var list = document.getElementById("lang-list");
+  var search = document.getElementById("lang-search");
+  if (!list || !search || typeof HoodLang === "undefined") return;
+  var none = document.getElementById("lang-none");
+  var sheet = document.getElementById("lang-sheet");
+  var go = sheet ? null : list.closest("form").querySelector("button");
+  var rows = {};
+  Array.from(list.children).forEach(function (row) {
+    rows[row.dataset.tag] = row;
+  });
+  // (no :has() here: an older browser throws at it, and nothing below ran)
+  function current() {
+    var now = list.querySelector('[aria-current="true"], input:checked');
+    return now ? now.closest("[data-tag]") : null;
+  }
+  var chosen = current() ? current().dataset.tag : "";
+  function show() {
+    var found = HoodLang.search(Object.keys(rows), search.value, document.documentElement.lang);
+    Object.keys(rows).forEach(function (tag) {
+      rows[tag].hidden = true;
     });
-  pick.value = here;
-  hoodAdmin.listen(pick, "change", function () {
-    document.cookie = HoodLang.cookie(pick.value, location.protocol === "https:");
-    location.reload();
+    found.forEach(function (x) {
+      rows[x.tag].hidden = false;
+      list.appendChild(rows[x.tag]);
+    });
+    none.hidden = found.length > 0;
+    list.hidden = found.length === 0;
+    list.scrollTop = 0;
+    if (go) tick(found);
+  }
+  // the setup question: what Continue takes is always one in sight — the
+  // pick, or the only one found; neither: it waits
+  function tick(found) {
+    var tags = found.map(function (x) {
+      return x.tag;
+    });
+    var one = tags.indexOf(chosen) >= 0 ? chosen : tags.length === 1 ? tags[0] : "";
+    Object.keys(rows).forEach(function (tag) {
+      rows[tag].querySelector("input").checked = tag === one;
+    });
+    go.disabled = !one;
+  }
+  // the one in use in view, in the middle, others either side (as the app's)
+  function middle() {
+    var now = current();
+    if (now) list.scrollTop = now.offsetTop - list.offsetTop - (list.clientHeight - now.offsetHeight) / 2;
+  }
+  search.hidden = false;
+  // (the setup question's list keeps its full height: Continue moved up as
+  // the list grew shorter, and a press right after typing didn't count)
+  var room = go && document.getElementById("lang-room");
+  if (room) room.style.minHeight = "min(50vh, " + list.scrollHeight + "px)";
+  // (open as the page's parts start again — a save or a search landed: left
+  // as it is)
+  if (!sheet || !sheet.hasAttribute("open")) {
+    show();
+    middle();
+  }
+  hoodAdmin.listen(search, "input", function () {
+    show();
+    if (!search.value) middle();
+  });
+  // the Search key puts a phone's keyboard down; never sends the form
+  hoodAdmin.listen(search, "keydown", function (e) {
+    if (e.key !== "Enter" || e.isComposing) return;
+    e.preventDefault();
+    search.blur();
+  });
+  // (a click too: the one the search ticked, tapped, is no "change")
+  if (go)
+    ["change", "click"].forEach(function (type) {
+      hoodAdmin.listen(list, type, function (e) {
+        var row = e.target.closest("[data-tag]");
+        if (!row) return;
+        chosen = row.dataset.tag;
+        go.disabled = false;
+      });
+    });
+
+  var open = document.getElementById("admin-lang");
+  if (!open || !sheet) return;
+  // (a browser without <dialog>: shown in the page, at its top)
+  // (a second press of a double one, on what was behind it: sends nothing)
+  function shut() {
+    if (hoodAdmin.landed) hoodAdmin.landed();
+    if (sheet.close) sheet.close();
+    else sheet.removeAttribute("open");
+  }
+  // (a double press's second, wherever it lands: neither shuts nor picks)
+  var opened = -1e9;
+  function settled() {
+    var nav = document.querySelector("nav[data-settle-ms]");
+    return performance.now() - opened >= (Number(nav && nav.dataset.settleMs) || 500);
+  }
+  hoodAdmin.listen(open, "click", function () {
+    search.value = "";
+    show();
+    if (sheet.showModal) sheet.showModal();
+    else sheet.setAttribute("open", "");
+    opened = performance.now();
+    middle();
+  });
+  hoodAdmin.listen(document.getElementById("lang-cancel"), "click", shut);
+  // a press beside the sheet closes it — begun there too: never one between
+  // its parts, nor words selected with the mouse let go outside
+  var began = false;
+  function beside(e) {
+    var b = sheet.getBoundingClientRect();
+    return e.target === sheet && (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom);
+  }
+  hoodAdmin.listen(sheet, "pointerdown", function (e) {
+    began = beside(e);
+  });
+  hoodAdmin.listen(sheet, "click", function (e) {
+    if (began && beside(e) && settled()) shut();
+  });
+  // a pick kept in the app's cookie (HoodrideWeb.Lang), the page then loaded
+  // again in it (the same one: kept too — another tab may have changed it)
+  hoodAdmin.listen(list, "click", function (e) {
+    var row = e.target.closest("button[data-tag]");
+    if (!row || (e.detail > 1 && !settled())) return;
+    document.cookie = HoodLang.cookie(row.dataset.tag, location.protocol === "https:");
+    if (row.dataset.tag === document.documentElement.lang) shut();
+    else location.reload();
   });
 });
 

@@ -41,10 +41,6 @@ msgstr "Menerima…"
 msgid "Accounts"
 msgstr "Akaun"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Accounts that would need approval now: {n}"
-msgstr "Akaun yang kini memerlukan kelulusan: {n}"
-
 #: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex
 msgid "Activity"
 msgstr "Aktiviti"
@@ -151,8 +147,8 @@ msgid "Amounts in ride requests and Trips are shown in it."
 msgstr "Jumlah dalam permintaan tumpangan dan Perjalanan dipaparkan dalamnya."
 
 #: priv/static/app.js
-msgid "An admin sees your name and photo, and approves or turns it down."
-msgstr "Pentadbir akan melihat nama dan foto anda, kemudian meluluskan atau menolak."
+msgid "An admin sees your name and photo, and approves or rejects your application."
+msgstr "Pentadbir akan melihat nama dan gambar anda, kemudian meluluskan atau menolak."
 
 #: priv/static/app.js
 msgid "An admin will look at your account. This screen updates by itself."
@@ -403,7 +399,7 @@ msgstr "Batalkan permintaan kepada {name}"
 msgid "Cancel your ride request first"
 msgstr "Batalkan permintaan tumpangan anda dahulu"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Cancel your ride request first."
 msgstr "Batalkan permintaan tumpangan anda dahulu."
 
@@ -480,6 +476,10 @@ msgid "Checking…"
 msgstr "Menyemak…"
 
 #: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Choose your language"
+msgstr "Pilih bahasa anda"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
 msgid "Choose {external}, then press {next}."
 msgstr "Pilih {external}, kemudian ketik {next}."
 
@@ -539,6 +539,10 @@ msgstr "Masalah sambungan — mencuba semula"
 msgid "Contact email"
 msgstr "E-mel hubungan"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Continue"
+msgstr "Teruskan"
+
 #: priv/static/index.html
 msgid "Continue with Facebook"
 msgstr "Teruskan dengan Facebook"
@@ -577,7 +581,7 @@ msgstr "Tidak dapat menyekat — cuba lagi"
 
 #: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't check right now — try again in a moment"
-msgstr "Tidak dapat disemak sekarang — cuba lagi sebentar nanti"
+msgstr "Tidak dapat disemak sekarang — cuba lagi sebentar lagi"
 
 #: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't check your browser — allow challenges.cloudflare.com, or try another browser"
@@ -821,7 +825,7 @@ msgstr "Tamatkan tumpangan"
 msgid "End your ride first"
 msgstr "Tamatkan tumpangan anda dahulu"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "End your ride first."
 msgstr "Tamatkan tumpangan anda dahulu."
 
@@ -876,6 +880,10 @@ msgstr "Kembali ke terminal anda dan jalankan arahan pemasangan sekali lagi."
 #: priv/static/notfound.html
 msgid "Go to {brand}"
 msgstr "Pergi ke {brand}"
+
+#: priv/static/index.html
+msgid "Go to {site} on your phone"
+msgstr "Pergi ke {site} pada telefon anda"
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -1125,13 +1133,13 @@ msgstr "Navigasi"
 
 #: priv/static/index.html
 msgid "Navigation app"
-msgstr "Apl navigasi"
+msgstr "Aplikasi navigasi"
 
 #: lib/hoodride_web/controllers/admin_controller.ex, priv/static/index.html
 msgid "Need a ride"
 msgstr "Perlukan tumpangan"
 
-#: priv/static/app.js
+#: lib/hoodride_web/admin_page.ex, priv/static/app.js
 msgid "Neighbor"
 msgstr "Jiran"
 
@@ -1167,7 +1175,7 @@ msgstr "Tiada rayuan yang menunggu."
 msgid "No decided appeals."
 msgstr "Tiada rayuan yang sudah diputuskan."
 
-#: priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, priv/static/index.html
 msgid "No languages found"
 msgstr "Tiada bahasa ditemui"
 
@@ -1277,7 +1285,7 @@ msgstr "Mati — tiada kelulusan diperlukan"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Offensive name or photo"
-msgstr "Nama atau foto yang menyinggung"
+msgstr "Nama atau gambar yang menyinggung"
 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "On the server: journalctl -u hoodride-update"
@@ -1708,7 +1716,7 @@ msgstr "Cari"
 msgid "Search by name"
 msgstr "Cari mengikut nama"
 
-#: priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, priv/static/index.html
 msgid "Search languages"
 msgstr "Cari bahasa"
 
@@ -1784,7 +1792,7 @@ msgstr "Tunjukkan atau sembunyikan kredit peta"
 msgid "Shown wherever the app shows its car or raised hand — on buttons and the map."
 msgstr "Dipaparkan di mana-mana sahaja aplikasi menunjukkan kereta atau tangan diangkatnya — pada butang dan pada peta."
 
-#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex, lib/hoodride_web/controllers/setup_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Sign in with Google"
 msgstr "Log masuk dengan Google"
 
@@ -1808,7 +1816,7 @@ msgstr "Log keluar pada semua peranti anda?"
 msgid "Sign-in didn't work — try again."
 msgstr "Log masuk tidak berjaya — cuba lagi."
 
-#: lib/hoodride_web/admin_auth.ex, lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/auth_controller.ex
+#: lib/hoodride_web/admin_auth.ex, lib/hoodride_web/controllers/admin_controller.ex
 msgid "Sign-in is busy right now — try again in a moment."
 msgstr "Log masuk sedang sibuk sekarang — cuba lagi sebentar lagi."
 
@@ -1856,11 +1864,15 @@ msgstr "Masih ada ralat? Masukkan kunci sekali lagi"
 
 #: priv/static/app.js
 msgid "Still finding where you are — try again in a moment, or tap 📍 and pick it on the map"
-msgstr "Masih mencari lokasi anda — cuba lagi sebentar nanti, atau ketik 📍 dan pilih pada peta"
+msgstr "Masih mencari lokasi anda — cuba lagi sebentar lagi, atau ketik 📍 dan pilih pada peta"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Stop their reports"
 msgstr "Hentikan laporannya"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Switch accounts"
+msgstr "Tukar akaun"
 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Switched back to {old}, which didn't answer."
@@ -2082,7 +2094,7 @@ msgstr "Terlalu banyak cubaan — tunggu beberapa minit, kemudian cuba lagi."
 msgid "Trips"
 msgstr "Perjalanan"
 
-#: lib/hoodride_web/controllers/page_controller.ex, priv/static/app.js
+#: lib/hoodride_web/controllers/page_controller.ex, lib/hoodride_web/sign_in_page.ex, priv/static/app.js
 msgid "Try again"
 msgstr "Cuba lagi"
 
@@ -2142,7 +2154,7 @@ msgstr "Hingga 10 tempat — buang satu untuk menambah yang lain"
 msgid "Update asked for"
 msgstr "Kemas kini diminta"
 
-#: priv/static/app.js
+#: lib/hoodride_web/admin_page.ex, priv/static/app.js
 msgid "Update available — tap to reload"
 msgstr "Kemas kini tersedia — ketik untuk memuat semula"
 
@@ -2256,7 +2268,7 @@ msgstr "Anda boleh memuat semula selepas tumpangan anda"
 
 #: priv/static/googlerefresh.js
 msgid "You can refresh your name and photo after your ride"
-msgstr "Anda boleh memuat semula nama dan foto anda selepas tumpangan"
+msgstr "Anda boleh memuat semula nama dan gambar anda selepas tumpangan"
 
 #: priv/static/app.js
 msgid "You can report it until {date} — then it's deleted."
@@ -2350,9 +2362,13 @@ msgstr "Kereta anda"
 msgid "Your community's pages, shown under the sign-in buttons and in the app's menu. Leave a box empty to hide it."
 msgstr "Halaman komuniti anda, dipaparkan di bawah butang log masuk dan dalam menu aplikasi. Biarkan kotak kosong untuk menyembunyikannya."
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Your legal pages don't have your details yet. Add your name or your company's name, and a contact email."
+msgstr "Halaman undang-undang anda belum mengandungi butiran anda. Tambahkan nama anda atau nama syarikat anda, dan e-mel hubungan."
+
 #: priv/static/app.js
 msgid "Your name and photo come from {provider}"
-msgstr "Nama dan foto anda datang daripada {provider}"
+msgstr "Nama dan gambar anda datang daripada {provider}"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Your own Privacy Policy page (optional)"

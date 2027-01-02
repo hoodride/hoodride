@@ -30,7 +30,7 @@ await journey("desktopqr: a desktop gets the QR code, a phone or tablet the app"
     // line: it would send a phone to hoodride.app. The address line stays)
     check(await dee.eval(`document.querySelector(".desktop-qr").offsetParent === null && document.querySelector(".desktop-scan").hidden`), "no QR code here (not hoodride.app)");
     const goTo = await dee.eval(`[...document.querySelectorAll(".desktop-line")].filter((p) => p.offsetParent !== null).map((p) => p.textContent)`);
-    check(goTo.length === 1 && goTo[0] === `or go to ${new URL(BASE).hostname} on your phone`, "'or go to' this address, shown", goTo);
+    check(goTo.length === 1 && goTo[0] === `Go to ${new URL(BASE).hostname} on your phone`, "'Go to' this address, shown — no 'or' with nothing before it", goTo);
     check(
       (await dee.eval(`document.querySelector(".desktop-title").textContent`)) === "Hood Ride works on your phone",
       "says so"

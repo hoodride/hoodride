@@ -41,10 +41,6 @@ msgstr "Accepterer…"
 msgid "Accounts"
 msgstr "Konti"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Accounts that would need approval now: {n}"
-msgstr "Konti, der ville skulle godkendes nu: {n}"
-
 #: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex
 msgid "Activity"
 msgstr "Aktivitet"
@@ -151,8 +147,8 @@ msgid "Amounts in ride requests and Trips are shown in it."
 msgstr "Beløb i turanmodninger og i Ture vises i den."
 
 #: priv/static/app.js
-msgid "An admin sees your name and photo, and approves or turns it down."
-msgstr "En administrator ser dit navn og billede og godkender eller afviser."
+msgid "An admin sees your name and photo, and approves or rejects your application."
+msgstr "En administrator ser dit navn og billede og godkender eller afviser din ansøgning."
 
 #: priv/static/app.js
 msgid "An admin will look at your account. This screen updates by itself."
@@ -403,7 +399,7 @@ msgstr "Annuller anmodningen til {name}"
 msgid "Cancel your ride request first"
 msgstr "Annuller først din anmodning om en tur"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Cancel your ride request first."
 msgstr "Annuller først din anmodning om en tur."
 
@@ -480,6 +476,10 @@ msgid "Checking…"
 msgstr "Tjekker…"
 
 #: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Choose your language"
+msgstr "Vælg dit sprog"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
 msgid "Choose {external}, then press {next}."
 msgstr "Vælg {external}, og tryk derefter på {next}."
 
@@ -538,6 +538,10 @@ msgstr "Forbindelsesproblem. Prøver igen"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Contact email"
 msgstr "Kontaktmail"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Continue"
+msgstr "Fortsæt"
 
 #: priv/static/index.html
 msgid "Continue with Facebook"
@@ -822,7 +826,7 @@ msgstr "Afslut tur"
 msgid "End your ride first"
 msgstr "Afslut først din tur"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "End your ride first."
 msgstr "Afslut først din tur."
 
@@ -877,6 +881,10 @@ msgstr "Gå tilbage til din terminal, og kør installationskommandoen igen."
 #: priv/static/notfound.html
 msgid "Go to {brand}"
 msgstr "Gå til {brand}"
+
+#: priv/static/index.html
+msgid "Go to {site} on your phone"
+msgstr "Gå til {site} på din telefon"
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -1132,7 +1140,7 @@ msgstr "Navigationsapp"
 msgid "Need a ride"
 msgstr "Brug for en tur"
 
-#: priv/static/app.js
+#: lib/hoodride_web/admin_page.ex, priv/static/app.js
 msgid "Neighbor"
 msgstr "Nabo"
 
@@ -1168,7 +1176,7 @@ msgstr "Ingen klager venter."
 msgid "No decided appeals."
 msgstr "Ingen afgjorte klager."
 
-#: priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, priv/static/index.html
 msgid "No languages found"
 msgstr "Ingen sprog fundet"
 
@@ -1710,7 +1718,7 @@ msgstr "Søg"
 msgid "Search by name"
 msgstr "Søg efter navn"
 
-#: priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, priv/static/index.html
 msgid "Search languages"
 msgstr "Søg efter sprog"
 
@@ -1786,7 +1794,7 @@ msgstr "Vis eller skjul kortets kildeangivelser"
 msgid "Shown wherever the app shows its car or raised hand — on buttons and the map."
 msgstr "Vises overalt, hvor appen viser sin bil eller løftede hånd – på knapper og på kortet."
 
-#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex, lib/hoodride_web/controllers/setup_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Sign in with Google"
 msgstr "Log ind med Google"
 
@@ -1810,9 +1818,9 @@ msgstr "Log ud på alle dine enheder?"
 msgid "Sign-in didn't work — try again."
 msgstr "Login virkede ikke — prøv igen."
 
-#: lib/hoodride_web/admin_auth.ex, lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/auth_controller.ex
+#: lib/hoodride_web/admin_auth.ex, lib/hoodride_web/controllers/admin_controller.ex
 msgid "Sign-in is busy right now — try again in a moment."
-msgstr "Der er travlt med login lige nu. Prøv igen om et øjeblik."
+msgstr "Der er travlt med login lige nu. Prøv igen om lidt."
 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Signed out of the admin panel — sign in again to see the update."
@@ -1863,6 +1871,10 @@ msgstr "Finder stadig, hvor du er — prøv igen om lidt, eller tryk på 📍 og
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Stop their reports"
 msgstr "Stop vedkommendes anmeldelser"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Switch accounts"
+msgstr "Skift konto"
 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Switched back to {old}, which didn't answer."
@@ -2084,7 +2096,7 @@ msgstr "For mange forsøg — vent et par minutter, og prøv så igen."
 msgid "Trips"
 msgstr "Ture"
 
-#: lib/hoodride_web/controllers/page_controller.ex, priv/static/app.js
+#: lib/hoodride_web/controllers/page_controller.ex, lib/hoodride_web/sign_in_page.ex, priv/static/app.js
 msgid "Try again"
 msgstr "Prøv igen"
 
@@ -2144,7 +2156,7 @@ msgstr "Op til 10 steder — fjern et for at tilføje et andet"
 msgid "Update asked for"
 msgstr "Opdatering bedt om"
 
-#: priv/static/app.js
+#: lib/hoodride_web/admin_page.ex, priv/static/app.js
 msgid "Update available — tap to reload"
 msgstr "Opdatering tilgængelig. Tryk for at genindlæse"
 
@@ -2351,6 +2363,10 @@ msgstr "Din bil"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Your community's pages, shown under the sign-in buttons and in the app's menu. Leave a box empty to hide it."
 msgstr "Dit fællesskabs sider, under login-knapperne og i appens menu. Lad et felt stå tomt for at skjule det."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Your legal pages don't have your details yet. Add your name or your company's name, and a contact email."
+msgstr "Dine juridiske sider har ikke dine oplysninger endnu. Tilføj dit navn eller din virksomheds navn og en kontaktmail."
 
 #: priv/static/app.js
 msgid "Your name and photo come from {provider}"

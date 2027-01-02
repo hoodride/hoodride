@@ -85,7 +85,7 @@ defmodule HoodrideWeb.CraftedRequestsTest do
         conn =
           get(recycle(started), "/auth/google/callback", %{"code" => "c", "state" => bad})
 
-        assert response(conn, 403) =~ "Sign-in session mismatch"
+        assert response(conn, 403) =~ "Sign-in didn&#39;t work"
       end
 
       refute_received :google_called
@@ -95,7 +95,7 @@ defmodule HoodrideWeb.CraftedRequestsTest do
       google_says(%{"access_token" => "at"}, %{"sub" => "x"})
 
       for bad <- [["x"], %{"a" => "b"}] do
-        assert response(sign_in_returning(%{"code" => bad}), 403) =~ "Sign-in session mismatch"
+        assert response(sign_in_returning(%{"code" => bad}), 403) =~ "Sign-in didn&#39;t work"
       end
 
       refute_received :google_called
@@ -104,14 +104,14 @@ defmodule HoodrideWeb.CraftedRequestsTest do
     test "an access token that isn't text: the failed page, not a crash" do
       for bad <- [123, %{"a" => 1}, ["x"], nil] do
         google_says(%{"access_token" => bad}, %{"sub" => "cr-sub-new"})
-        assert response(sign_in_returning(%{"code" => "c"}), 502) =~ "sign-in failed"
+        assert response(sign_in_returning(%{"code" => "c"}), 503) =~ "Sign-in didn&#39;t work"
       end
     end
 
     test "a Google profile with no sub, a sub that isn't text, or not a map: failed, no account" do
       for info <- [%{"given_name" => "Nobody"}, %{"sub" => 42}, %{"sub" => ["x"]}, ["x"], "oops"] do
         google_says(%{"access_token" => "at"}, info)
-        assert response(sign_in_returning(%{"code" => "c"}), 502) =~ "sign-in failed"
+        assert response(sign_in_returning(%{"code" => "c"}), 503) =~ "Sign-in didn&#39;t work"
       end
 
       refute Hoodride.Repo.exists?(from(u in Accounts.User, where: u.name == "Nobody"))

@@ -1,6 +1,8 @@
 defmodule HoodrideWeb.SetupController do
   @moduledoc """
-  /admin/setup — a new server's first page (wizard part 3): the Google
+  /admin/setup — a new server's first page (wizard part 3): the language
+  (owner, 2026-12-31: asked first — the picker in the corner went unseen;
+  WordPress's and elementary OS's installers ask first too), the Google
   sign-in keys, then "Sign in with Google", which makes that account the
   admin and ends setup (Hoodride.Setup). Only for the browser that opened the
   installer's one-time link (`:admin_claim`, HoodrideWeb.AdminController),
@@ -17,30 +19,76 @@ defmodule HoodrideWeb.SetupController do
   # drawings here are for every language)
   @screenshots "https://github.com/hoodride/hoodride/blob/main/GOOGLE_SETUP.md#1-create-the-keys"
 
-  plug :only_setting_up
-
-  defp only_setting_up(conn, _) do
+  # every door here: only while setting up, only with the link; the database
+  # busy: said so (as AdminController's — here it was raw JSON: hunt 2)
+  def action(conn, _) do
     if Setup.open?() and Admin.claim_pending?(get_session(conn, :admin_claim)),
-      do: conn,
-      else: conn |> redirect(to: "/admin") |> halt()
+      do: apply(__MODULE__, action_name(conn), [conn, conn.params]),
+      else: redirect(conn, to: "/admin")
+  rescue
+    e ->
+      cond do
+        not Hoodride.Repo.down?(e) -> reraise(e, __STACKTRACE__)
+        conn.method == "GET" -> HoodrideWeb.AdminPage.unavailable(conn)
+        action_name(conn) == :keys -> redirect(conn, to: "/admin/setup?change=1&wrong=save")
+        true -> redirect(conn, to: "/admin/setup")
+      end
   end
 
   def page(conn, params) do
     lang = HoodrideWeb.Lang.pick(conn)
     state = Setup.state()
+    # (only as the page is first opened: never in the middle of a step)
+    ask? =
+      params == %{} and state == nil and not HoodrideWeb.Lang.picked?(conn) and
+        length(HoodrideWeb.AdminPage.languages_on(lang)) > 1
+
+    conn = assign(conn, :picking_language, ask?)
 
     body =
       cond do
+        ask? -> language_form(lang)
         # (asked, and no answer yet: the helper took it a moment ago)
         state == "working" or (state == nil and params["saving"] == "1") -> waiting(lang)
         # (the keys just typed, before an earlier try's answer)
         params["wrong"] in ["id", "secret", "save"] -> form(lang, wrong(lang, params["wrong"]))
         state in ["refused", "failed"] -> form(lang, failed(said(lang, state)))
-        Setup.google?() and params["change"] != "1" -> sign_in(lang, params["signin"])
+        Setup.google?() and params["change"] != "1" -> sign_in(conn, lang, params["signin"])
         true -> form(lang, "")
       end
 
     send_page(conn, lang, ~s(<section class="admin-card setup">) <> body <> "</section>")
+  end
+
+  def language(conn, params) do
+    lang = params["lang"]
+
+    conn =
+      if is_binary(lang) and lang in Hoodride.I18n.on(),
+        do: HoodrideWeb.Lang.keep(conn, lang),
+        else: conn
+
+    redirect(conn, to: "/admin/setup")
+  end
+
+  # the browser's own language ticked: most people only press Continue
+  defp language_form(lang) do
+    rows =
+      for tag <- HoodrideWeb.AdminPage.languages_on(lang) do
+        now = if tag == lang, do: " checked", else: ""
+
+        ~s(<label data-tag="#{tag}" lang="#{tag}"><input type="radio" name="lang" value="#{tag}"#{now}><span dir="auto">#{e(I18n.name(tag))}</span></label>)
+      end
+
+    """
+    <h2>#{e(I18n.t(lang, "Choose your language"))}</h2>
+    <form class="admin-form setup-lang" method="post" action="/admin/setup/language" autocomplete="off">#{csrf()}
+    #{HoodrideWeb.AdminPage.language_search(lang)}
+    <div id="lang-room"><div id="lang-list" class="lang-list">#{Enum.join(rows)}</div>
+    #{HoodrideWeb.AdminPage.no_language(lang)}</div>
+    <button class="admin-button">#{e(I18n.t(lang, "Continue"))}</button>
+    </form>
+    """
   end
 
   def keys(conn, params) do
@@ -194,7 +242,9 @@ defmodule HoodrideWeb.SetupController do
   # a drawing: what the step says already, so a screen reader skips it
   defp pic(rows) do
     rows = for row <- rows, do: ~s(<div class="row">#{drawn(row)}</div>)
-    ~s(<div class="setup-pic" dir="ltr" aria-hidden="true">#{rows}</div>)
+    # (email_off: Cloudflare leaves the made-up addresses as they are —
+    # else "[email protected]" shows until its own script has run)
+    ~s(<div class="setup-pic" dir="ltr" aria-hidden="true"><!--email_off-->#{rows}<!--/email_off--></div>)
   end
 
   defp drawn({:html, html}), do: html
@@ -213,19 +263,21 @@ defmodule HoodrideWeb.SetupController do
     """
   end
 
-  defp sign_in(lang, why) do
+  defp sign_in(conn, lang, why) do
+    signed_out = conn.assigns[:current_user] == nil
+
     """
     <h2>#{e(I18n.t(lang, "Google sign-in"))}</h2>
     #{HoodrideWeb.AdminController.note(lang, why) |> or_saved(lang)}
     <p>#{e(I18n.t(lang, "Sign in with Google to become this install's admin."))}</p>
-    <p><a class="admin-button" href="/auth/google?admin=1">#{e(I18n.t(lang, "Sign in with Google"))}</a></p>
+    #{HoodrideWeb.AdminController.google_button(lang, signed_out)}
     <p>#{e(I18n.t(lang, "Google can take from 5 minutes to a few hours to accept new keys. If it shows an error, wait a little and try again."))}</p>
     <p><a href="/admin/setup?change=1">#{e(I18n.t(lang, "Still an error? Enter the keys again"))}</a></p>
     """
   end
 
   # (a sign-in that didn't work: that, not "saved" again)
-  defp or_saved("", lang), do: ok(I18n.t(lang, "The keys are saved."))
+  defp or_saved("", lang), do: ok(I18n.short(I18n.t(lang, "The keys are saved.")))
   defp or_saved(note, _), do: note
 
   defp said(lang, "refused"), do: I18n.t(lang, "Those keys weren't accepted. Copy them again.")

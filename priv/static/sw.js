@@ -37,6 +37,7 @@ const ASSETS = [
   "readstore.js",
   "chatstore.js",
   "tripstore.js",
+  "others.js",
   "requestform.js",
   "car.js",
   "icons.js",

@@ -180,7 +180,7 @@ await journey("demoblock: in the demo, End chat closes the chat; Block hides the
   check(await dee.eval(`document.getElementById("report-also-block").checked`), "Also block: ticked");
   await dee.eval(`(document.getElementById("toast").textContent = "", document.querySelector('input[name="report-reason"][value="harassment"]').checked = true, true)`);
   await dee.click("report-send");
-  await dee.waitFor(`!${shown("report-sheet")} && document.getElementById("toast").textContent === "Report sent."`, "Report sent.", 5000);
+  await dee.waitFor(`!${shown("report-sheet")} && document.getElementById("toast").textContent === "Report sent"`, "Report sent", 5000);
   await dee.waitFor(`demoBlocked.some((p) => p.name === HAND_RIDER.name) && !(mockHand && mockHand.visible)`, "blocked: the ✋ gone", 5000);
 
   // (review round 2: the demo took a second report of the same person —
@@ -193,7 +193,7 @@ await journey("demoblock: in the demo, End chat closes the chat; Block hides the
     await dee.click("report-send");
   };
   await reportFirst();
-  await dee.waitFor(`!${shown("report-sheet")} && document.getElementById("toast").textContent === "Report sent."`, "the first: Report sent.", 5000);
+  await dee.waitFor(`!${shown("report-sheet")} && document.getElementById("toast").textContent === "Report sent"`, "the first: Report sent", 5000);
   await dee.waitFor(`!document.querySelector(".closing")`, "faded", 5000);
   await reportFirst();
   await dee.waitFor(`document.getElementById("report-error").textContent.startsWith("You've already reported")`, "the second: already reported", 5000);

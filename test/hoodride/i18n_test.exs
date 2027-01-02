@@ -32,13 +32,42 @@ defmodule Hoodride.I18nTest do
       assert I18n.on() == ["en"]
     end
 
-    test "hoodride.app: unset, English only — every language is on in tests alone" do
-      # only the LANGUAGES setting switches one on outside tests
-      for f <- ~w(config/config.exs config/prod.exs config/dev.exs),
-          do: refute(File.read!(f) =~ ":languages", f)
+    # (2026-12-31, the owner on a new install: "i didn't come across language
+    # picker" — it was on English alone, and one language has no picker. The
+    # tests have every language on, so only the server's real settings show it)
+    test "a server's own settings: every language, unless LANGUAGES names some" do
+      env = %{
+        "LANGUAGES" => nil,
+        "DATABASE_PATH" => "/tmp/none.db",
+        "SECRET_KEY_BASE" => String.duplicate("x", 64),
+        "PHX_HOST" => "rides.example.com"
+      }
 
-      assert File.read!("config/runtime.exs") =~ ~s[if languages = System.get_env("LANGUAGES") do]
-      assert File.read!("config/test.exs") =~ "config :hoodride, :languages, :all"
+      before = Map.new(env, fn {k, _} -> {k, System.get_env(k)} end)
+      on_exit(fn -> System.put_env(before) end)
+
+      on = fn languages ->
+        System.put_env(%{env | "LANGUAGES" => languages})
+
+        set =
+          Config.Reader.merge(
+            Config.Reader.read!("config/config.exs", env: :prod),
+            Config.Reader.read!("config/runtime.exs", env: :prod)
+          )[:hoodride][:languages]
+
+        Application.put_env(:hoodride, :languages, set)
+        I18n.on()
+      end
+
+      # the made-up language is for tests: never on a real site
+      assert on.(nil) == I18n.known() -- [I18n.pseudo()]
+      assert length(on.(nil)) == 51
+      assert on.("") == on.(nil)
+      assert on.("en") == ["en"]
+      assert on.("es, fr") == ["en", "es", "fr"]
+
+      # (a new server's settings file leaves it unset)
+      refute File.read!("deploy/env.example") =~ ~r/^LANGUAGES=/m
     end
 
     test ":all (tests) is every language the code knows" do
@@ -131,5 +160,32 @@ defmodule Hoodride.I18nTest do
     assert I18n.t("en-XA", msg) == I18n.pseudo_text(msg)
     assert I18n.t("en-XA", "not one of ours") == "not one of ours"
     assert I18n.t("xx", msg) == msg
+  end
+
+  # (owner, 2026-12-31) a short message shown on its own has no period, in
+  # any language: every text given to short/1, in all of them
+  test "short messages: no final mark left in any language, nothing else changed" do
+    files = Path.wildcard("lib/hoodride_web/**/*.ex") ++ ["priv/static/app.js"]
+
+    said =
+      for f <- files,
+          [_, text] <-
+            Regex.scan(~r/short\((?:I18n\.)?t\((?:lang, )?"([^"]+)"\)\)/, File.read!(f)),
+          uniq: true,
+          do: text
+
+    assert "Approved." in said and "No reports waiting." in said and "Report sent." in said
+
+    for lang <- I18n.on(), text <- said do
+      full = I18n.t(lang, text)
+      shown = I18n.short(full)
+      refute shown =~ ~r/[.。।።۔]\s*$/u, "#{lang}: #{shown}"
+
+      assert String.starts_with?(full, shown) and String.length(full) - String.length(shown) <= 1,
+             "#{lang}: #{full}"
+    end
+
+    # the app's own, the same marks (i18n.js)
+    assert File.read!("priv/static/i18n.js") =~ "text.replace(/\\s*[.。।።۔]$/u"
   end
 end

@@ -38,10 +38,6 @@ msgstr ""
 msgid "Accounts"
 msgstr ""
 
-#: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Accounts that would need approval now: {n}"
-msgstr ""
-
 #: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex
 msgid "Activity"
 msgstr ""
@@ -148,7 +144,7 @@ msgid "Amounts in ride requests and Trips are shown in it."
 msgstr ""
 
 #: priv/static/app.js
-msgid "An admin sees your name and photo, and approves or turns it down."
+msgid "An admin sees your name and photo, and approves or rejects your application."
 msgstr ""
 
 #: priv/static/app.js
@@ -400,7 +396,7 @@ msgstr ""
 msgid "Cancel your ride request first"
 msgstr ""
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Cancel your ride request first."
 msgstr ""
 
@@ -477,6 +473,10 @@ msgid "Checking…"
 msgstr ""
 
 #: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Choose your language"
+msgstr ""
+
+#: lib/hoodride_web/controllers/setup_controller.ex
 msgid "Choose {external}, then press {next}."
 msgstr ""
 
@@ -534,6 +534,10 @@ msgstr ""
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Contact email"
+msgstr ""
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Continue"
 msgstr ""
 
 #: priv/static/index.html
@@ -819,7 +823,7 @@ msgstr ""
 msgid "End your ride first"
 msgstr ""
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "End your ride first."
 msgstr ""
 
@@ -873,6 +877,10 @@ msgstr ""
 
 #: priv/static/notfound.html
 msgid "Go to {brand}"
+msgstr ""
+
+#: priv/static/index.html
+msgid "Go to {site} on your phone"
 msgstr ""
 
 #: priv/static/car.js
@@ -1129,7 +1137,7 @@ msgstr ""
 msgid "Need a ride"
 msgstr ""
 
-#: priv/static/app.js
+#: lib/hoodride_web/admin_page.ex, priv/static/app.js
 msgid "Neighbor"
 msgstr ""
 
@@ -1165,7 +1173,7 @@ msgstr ""
 msgid "No decided appeals."
 msgstr ""
 
-#: priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, priv/static/index.html
 msgid "No languages found"
 msgstr ""
 
@@ -1707,7 +1715,7 @@ msgstr ""
 msgid "Search by name"
 msgstr ""
 
-#: priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, priv/static/index.html
 msgid "Search languages"
 msgstr ""
 
@@ -1783,7 +1791,7 @@ msgstr ""
 msgid "Shown wherever the app shows its car or raised hand — on buttons and the map."
 msgstr ""
 
-#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex, lib/hoodride_web/controllers/setup_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Sign in with Google"
 msgstr ""
 
@@ -1807,7 +1815,7 @@ msgstr ""
 msgid "Sign-in didn't work — try again."
 msgstr ""
 
-#: lib/hoodride_web/admin_auth.ex, lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/auth_controller.ex
+#: lib/hoodride_web/admin_auth.ex, lib/hoodride_web/controllers/admin_controller.ex
 msgid "Sign-in is busy right now — try again in a moment."
 msgstr ""
 
@@ -1859,6 +1867,10 @@ msgstr ""
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Stop their reports"
+msgstr ""
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Switch accounts"
 msgstr ""
 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
@@ -2081,7 +2093,7 @@ msgstr ""
 msgid "Trips"
 msgstr ""
 
-#: lib/hoodride_web/controllers/page_controller.ex, priv/static/app.js
+#: lib/hoodride_web/controllers/page_controller.ex, lib/hoodride_web/sign_in_page.ex, priv/static/app.js
 msgid "Try again"
 msgstr ""
 
@@ -2141,7 +2153,7 @@ msgstr ""
 msgid "Update asked for"
 msgstr ""
 
-#: priv/static/app.js
+#: lib/hoodride_web/admin_page.ex, priv/static/app.js
 msgid "Update available — tap to reload"
 msgstr ""
 
@@ -2347,6 +2359,10 @@ msgstr ""
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Your community's pages, shown under the sign-in buttons and in the app's menu. Leave a box empty to hide it."
+msgstr ""
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Your legal pages don't have your details yet. Add your name or your company's name, and a contact email."
 msgstr ""
 
 #: priv/static/app.js

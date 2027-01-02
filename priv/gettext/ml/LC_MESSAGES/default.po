@@ -41,10 +41,6 @@ msgstr "സ്വീകരിക്കുന്നു…"
 msgid "Accounts"
 msgstr "അക്കൗണ്ടുകൾ"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Accounts that would need approval now: {n}"
-msgstr "ഇപ്പോൾ അംഗീകാരം വേണ്ടിവരുന്ന അക്കൗണ്ടുകൾ: {n}"
-
 #: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex
 msgid "Activity"
 msgstr "പ്രവർത്തനം"
@@ -151,7 +147,7 @@ msgid "Amounts in ride requests and Trips are shown in it."
 msgstr "റൈഡ് അഭ്യർത്ഥനകളിലെയും യാത്രകളിലെയും തുകകൾ ഇതിൽ കാണിക്കുന്നു."
 
 #: priv/static/app.js
-msgid "An admin sees your name and photo, and approves or turns it down."
+msgid "An admin sees your name and photo, and approves or rejects your application."
 msgstr "ഒരു അഡ്മിൻ നിങ്ങളുടെ പേരും ഫോട്ടോയും കണ്ട് അംഗീകരിക്കുകയോ നിരസിക്കുകയോ ചെയ്യും."
 
 #: priv/static/app.js
@@ -333,7 +329,7 @@ msgstr "ബ്ലോക്ക് ചെയ്തു."
 
 #: priv/static/app.js
 msgid "Blocked. To undo it, tap your profile picture at the top left, then Blocked people at the bottom."
-msgstr "ബ്ലോക്ക് ചെയ്തു. പഴയപടിയാക്കാൻ, മുകളിൽ ഇടതുവശത്തുള്ള നിങ്ങളുടെ പ്രൊഫൈൽ ചിത്രത്തിൽ ടാപ്പ് ചെയ്യുക, തുടർന്ന് താഴെയുള്ള “ബ്ലോക്ക് ചെയ്ത ആളുകൾ”."
+msgstr "ബ്ലോക്ക് ചെയ്തു. പഴയപടിയാക്കാൻ, മുകളിൽ ഇടതുവശത്തുള്ള നിങ്ങളുടെ പ്രൊഫൈൽ ഫോട്ടോയിൽ ടാപ്പ് ചെയ്യുക, തുടർന്ന് താഴെയുള്ള “ബ്ലോക്ക് ചെയ്ത ആളുകൾ”."
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -377,15 +373,15 @@ msgstr "റിപ്പോർട്ട് ചെയ്യാൻ കഴിയി�
 
 #: priv/static/app.js
 msgid "Can't save changes on this phone"
-msgstr "ഈ ഫോണിൽ മാറ്റങ്ങൾ സേവ് ചെയ്യാനാകില്ല"
+msgstr "ഈ ഫോണിൽ മാറ്റങ്ങൾ സംരക്ഷിക്കാനാകില്ല"
 
 #: priv/static/app.js
 msgid "Can't save more on this phone"
-msgstr "ഈ ഫോണിൽ ഇനി കൂടുതൽ സേവ് ചെയ്യാനാകില്ല"
+msgstr "ഈ ഫോണിൽ ഇനി കൂടുതൽ സംരക്ഷിക്കാനാകില്ല"
 
 #: priv/static/app.js
 msgid "Can't save on this phone"
-msgstr "ഈ ഫോണിൽ സേവ് ചെയ്യാനാകില്ല"
+msgstr "ഈ ഫോണിൽ സംരക്ഷിക്കാനാകില്ല"
 
 #: lib/hoodride_web/admin_page.ex, priv/static/index.html
 msgid "Cancel"
@@ -403,7 +399,7 @@ msgstr "{name}-നുള്ള അഭ്യർത്ഥന റദ്ദാക്
 msgid "Cancel your ride request first"
 msgstr "ആദ്യം നിങ്ങളുടെ റൈഡ് അഭ്യർത്ഥന റദ്ദാക്കുക"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Cancel your ride request first."
 msgstr "ആദ്യം നിങ്ങളുടെ റൈഡ് അഭ്യർത്ഥന റദ്ദാക്കുക."
 
@@ -425,7 +421,7 @@ msgstr "മാറ്റുക"
 
 #: priv/static/index.html
 msgid "Change it anytime: tap your profile picture at the top left, then {setting}"
-msgstr "എപ്പോൾ വേണമെങ്കിലും മാറ്റാം: മുകളിൽ ഇടതുവശത്തുള്ള നിങ്ങളുടെ പ്രൊഫൈൽ ചിത്രത്തിൽ ടാപ്പ് ചെയ്യുക, തുടർന്ന് {setting}"
+msgstr "എപ്പോൾ വേണമെങ്കിലും മാറ്റാം: മുകളിൽ ഇടതുവശത്തുള്ള നിങ്ങളുടെ പ്രൊഫൈൽ ഫോട്ടോയിൽ ടാപ്പ് ചെയ്യുക, തുടർന്ന് {setting}"
 
 #: priv/static/app.js
 msgid "Change on {provider} ↗"
@@ -478,6 +474,10 @@ msgstr "ആപ്പ് പ്രതികരിക്കുന്നുണ്�
 #: priv/static/app.js
 msgid "Checking…"
 msgstr "പരിശോധിക്കുന്നു…"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Choose your language"
+msgstr "നിങ്ങളുടെ ഭാഷ തിരഞ്ഞെടുക്കുക"
 
 #: lib/hoodride_web/controllers/setup_controller.ex
 msgid "Choose {external}, then press {next}."
@@ -539,6 +539,10 @@ msgstr "കണക്ഷൻ പ്രശ്നം — വീണ്ടും ശ�
 msgid "Contact email"
 msgstr "ബന്ധപ്പെടാനുള്ള ഇമെയിൽ"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Continue"
+msgstr "തുടരുക"
+
 #: priv/static/index.html
 msgid "Continue with Facebook"
 msgstr "Facebook ഉപയോഗിച്ച് തുടരുക"
@@ -577,7 +581,7 @@ msgstr "ബ്ലോക്ക് ചെയ്യാനായില്ല — വ
 
 #: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't check right now — try again in a moment"
-msgstr "ഇപ്പോൾ പരിശോധിക്കാനായില്ല — അൽപ്പസമയത്തിനു ശേഷം വീണ്ടും ശ്രമിക്കുക"
+msgstr "ഇപ്പോൾ പരിശോധിക്കാനായില്ല — അൽപ്പസമയത്തിന് ശേഷം വീണ്ടും ശ്രമിക്കുക"
 
 #: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't check your browser — allow challenges.cloudflare.com, or try another browser"
@@ -641,7 +645,7 @@ msgstr "{brand}-ലേക്ക് കണക്റ്റ് ചെയ്യാ�
 
 #: priv/static/googlerefresh.js
 msgid "Couldn't refresh automatically — tap your profile picture at the top left, then Change, then Refresh from Google"
-msgstr "സ്വയമേവ റിഫ്രഷ് ചെയ്യാനായില്ല — മുകളിൽ ഇടതുവശത്തുള്ള നിങ്ങളുടെ പ്രൊഫൈൽ ചിത്രത്തിൽ ടാപ്പ് ചെയ്യുക, തുടർന്ന് “മാറ്റുക”, തുടർന്ന് “Google-ൽ നിന്ന് റിഫ്രഷ് ചെയ്യുക”"
+msgstr "സ്വയമേവ റിഫ്രഷ് ചെയ്യാനായില്ല — മുകളിൽ ഇടതുവശത്തുള്ള നിങ്ങളുടെ പ്രൊഫൈൽ ഫോട്ടോയിൽ ടാപ്പ് ചെയ്യുക, തുടർന്ന് “മാറ്റുക”, തുടർന്ന് “Google-ൽ നിന്ന് റിഫ്രഷ് ചെയ്യുക”"
 
 #: priv/static/googlerefresh.js
 msgid "Couldn't refresh right now — try again later"
@@ -649,7 +653,7 @@ msgstr "ഇപ്പോൾ റിഫ്രഷ് ചെയ്യാനായി�
 
 #: priv/static/app.js
 msgid "Couldn't save it on this phone"
-msgstr "ഈ ഫോണിൽ സേവ് ചെയ്യാനായില്ല"
+msgstr "ഈ ഫോണിൽ സംരക്ഷിക്കാനായില്ല"
 
 #: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex, lib/hoodride_web/controllers/setup_controller.ex, priv/static/app.js
 msgid "Couldn't save right now — try again in a moment."
@@ -689,7 +693,7 @@ msgstr "ആ ചിത്രം ഉപയോഗിക്കാനായില്�
 
 #: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Couldn't use that text — check it and save again."
-msgstr "ആ എഴുത്ത് ഉപയോഗിക്കാനായില്ല — പരിശോധിച്ച് വീണ്ടും സേവ് ചെയ്യുക."
+msgstr "ആ എഴുത്ത് ഉപയോഗിക്കാനായില്ല — പരിശോധിച്ച് വീണ്ടും സംരക്ഷിക്കുക."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Country of who runs it"
@@ -822,7 +826,7 @@ msgstr "റൈഡ് അവസാനിപ്പിക്കുക"
 msgid "End your ride first"
 msgstr "ആദ്യം നിങ്ങളുടെ റൈഡ് അവസാനിപ്പിക്കുക"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "End your ride first."
 msgstr "ആദ്യം നിങ്ങളുടെ റൈഡ് അവസാനിപ്പിക്കുക."
 
@@ -877,6 +881,10 @@ msgstr "നിങ്ങളുടെ ടെർമിനലിലേക്ക് �
 #: priv/static/notfound.html
 msgid "Go to {brand}"
 msgstr "{brand}-ലേക്ക് പോകുക"
+
+#: priv/static/index.html
+msgid "Go to {site} on your phone"
+msgstr "ഫോണിൽ {site} തുറക്കുക"
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -1132,7 +1140,7 @@ msgstr "നാവിഗേഷൻ ആപ്പ്"
 msgid "Need a ride"
 msgstr "റൈഡ് വേണം"
 
-#: priv/static/app.js
+#: lib/hoodride_web/admin_page.ex, priv/static/app.js
 msgid "Neighbor"
 msgstr "അയൽക്കാരൻ"
 
@@ -1168,7 +1176,7 @@ msgstr "കാത്തിരിക്കുന്ന അപ്പീലുക�
 msgid "No decided appeals."
 msgstr "തീരുമാനിച്ച അപ്പീലുകളില്ല."
 
-#: priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, priv/static/index.html
 msgid "No languages found"
 msgstr "ഭാഷകളൊന്നും കണ്ടെത്തിയില്ല"
 
@@ -1286,7 +1294,7 @@ msgstr "സെർവറിൽ: journalctl -u hoodride-update"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "One of these isn't right — check it and save again."
-msgstr "ഇവയിലൊന്ന് ശരിയല്ല — പരിശോധിച്ച് വീണ്ടും സേവ് ചെയ്യുക."
+msgstr "ഇവയിലൊന്ന് ശരിയല്ല — പരിശോധിച്ച് വീണ്ടും സംരക്ഷിക്കുക."
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Open"
@@ -1353,7 +1361,7 @@ msgstr "ഞാൻ സ്വീകരിക്കുന്ന പേയ്‌മ�
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Payment problem"
-msgstr "പണമടയ്ക്കലിലെ പ്രശ്നം"
+msgstr "പേയ്‌മെന്റ് പ്രശ്നം"
 
 #: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "People"
@@ -1680,7 +1688,7 @@ msgstr "സൈൻ ഔട്ട് ചെയ്യുന്നതുവരെ ഈ
 
 #: priv/static/index.html
 msgid "Saved places"
-msgstr "സേവ് ചെയ്ത സ്ഥലങ്ങൾ"
+msgstr "സംരക്ഷിച്ച സ്ഥലങ്ങൾ"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Saved."
@@ -1710,7 +1718,7 @@ msgstr "തിരയുക"
 msgid "Search by name"
 msgstr "പേര് കൊണ്ട് തിരയുക"
 
-#: priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, priv/static/index.html
 msgid "Search languages"
 msgstr "ഭാഷകൾ തിരയുക"
 
@@ -1786,7 +1794,7 @@ msgstr "മാപ്പിന്റെ ക്രെഡിറ്റുകൾ ക�
 msgid "Shown wherever the app shows its car or raised hand — on buttons and the map."
 msgstr "ആപ്പ് കാറോ ഉയർത്തിയ കൈയോ കാണിക്കുന്ന എല്ലായിടത്തും കാണിക്കും — ബട്ടണുകളിലും മാപ്പിലും."
 
-#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex, lib/hoodride_web/controllers/setup_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Sign in with Google"
 msgstr "Google ഉപയോഗിച്ച് സൈൻ ഇൻ ചെയ്യുക"
 
@@ -1810,9 +1818,9 @@ msgstr "നിങ്ങളുടെ എല്ലാ ഉപകരണങ്ങള�
 msgid "Sign-in didn't work — try again."
 msgstr "സൈൻ ഇൻ ആയില്ല — വീണ്ടും ശ്രമിക്കുക."
 
-#: lib/hoodride_web/admin_auth.ex, lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/auth_controller.ex
+#: lib/hoodride_web/admin_auth.ex, lib/hoodride_web/controllers/admin_controller.ex
 msgid "Sign-in is busy right now — try again in a moment."
-msgstr "സൈൻ ഇൻ ഇപ്പോൾ തിരക്കിലാണ് — അൽപ്പം കഴിഞ്ഞ് വീണ്ടും ശ്രമിക്കുക."
+msgstr "സൈൻ ഇൻ ഇപ്പോൾ തിരക്കിലാണ് — അൽപ്പസമയത്തിന് ശേഷം വീണ്ടും ശ്രമിക്കുക."
 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Signed out of the admin panel — sign in again to see the update."
@@ -1863,6 +1871,10 @@ msgstr "നിങ്ങൾ എവിടെയാണെന്ന് ഇപ്പ�
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Stop their reports"
 msgstr "അവരുടെ റിപ്പോർട്ടുകൾ നിർത്തുക"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Switch accounts"
+msgstr "അക്കൗണ്ട് മാറുക"
 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Switched back to {old}, which didn't answer."
@@ -1938,7 +1950,7 @@ msgstr "ആ കാരണം വളരെ നീളമുള്ളതാണ്."
 
 #: priv/static/app.js
 msgid "That rider isn't looking anymore"
-msgstr "ആ റൈഡർ ഇപ്പോൾ റൈഡ് തിരയുന്നില്ല"
+msgstr "ആ യാത്രക്കാരൻ ഇപ്പോൾ റൈഡ് തിരയുന്നില്ല"
 
 #: priv/static/googlerefresh.js
 msgid "That's a different Google account — sign out first to use it"
@@ -2084,7 +2096,7 @@ msgstr "വളരെയധികം ശ്രമങ്ങൾ — കുറച്
 msgid "Trips"
 msgstr "യാത്രകൾ"
 
-#: lib/hoodride_web/controllers/page_controller.ex, priv/static/app.js
+#: lib/hoodride_web/controllers/page_controller.ex, lib/hoodride_web/sign_in_page.ex, priv/static/app.js
 msgid "Try again"
 msgstr "വീണ്ടും ശ്രമിക്കുക"
 
@@ -2144,9 +2156,9 @@ msgstr "പരമാവധി 10 സ്ഥലങ്ങൾ — മറ്റൊന
 msgid "Update asked for"
 msgstr "അപ്‌ഡേറ്റ് ആവശ്യപ്പെട്ടു"
 
-#: priv/static/app.js
+#: lib/hoodride_web/admin_page.ex, priv/static/app.js
 msgid "Update available — tap to reload"
-msgstr "അപ്ഡേറ്റ് ലഭ്യമാണ് — റീലോഡ് ചെയ്യാൻ ടാപ്പ് ചെയ്യുക"
+msgstr "അപ്‌ഡേറ്റ് ലഭ്യമാണ് — റീലോഡ് ചെയ്യാൻ ടാപ്പ് ചെയ്യുക"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Update couldn't be started"
@@ -2286,7 +2298,7 @@ msgstr "നിങ്ങൾക്ക് വീണ്ടും പരസ്പര�
 
 #: priv/static/index.html
 msgid "You'll be taken off the map, and your chats, trips, saved places and phone number on this phone will be removed."
-msgstr "നിങ്ങളെ മാപ്പിൽ നിന്ന് നീക്കും, ഈ ഫോണിലെ നിങ്ങളുടെ ചാറ്റുകളും യാത്രകളും സേവ് ചെയ്ത സ്ഥലങ്ങളും ഫോൺ നമ്പറും ഇല്ലാതാക്കും."
+msgstr "നിങ്ങളെ മാപ്പിൽ നിന്ന് നീക്കും, ഈ ഫോണിലെ നിങ്ങളുടെ ചാറ്റുകളും യാത്രകളും സംരക്ഷിച്ച സ്ഥലങ്ങളും ഫോൺ നമ്പറും ഇല്ലാതാക്കും."
 
 #: priv/static/rehydrate.js
 msgid "You're no longer online — tap GO ONLINE to drive again"
@@ -2342,7 +2354,7 @@ msgstr "നിങ്ങളുടെ അപേക്ഷ ഒരു അഡ്മി
 
 #: lib/hoodride_web/controllers/page_controller.ex
 msgid "Your browser is too old for {brand} — update it to continue"
-msgstr "നിങ്ങളുടെ ബ്രൗസർ {brand}-ന് വളരെ പഴയതാണ് — തുടരാൻ അത് അപ്ഡേറ്റ് ചെയ്യുക"
+msgstr "നിങ്ങളുടെ ബ്രൗസർ {brand}-ന് വളരെ പഴയതാണ് — തുടരാൻ അത് അപ്‌ഡേറ്റ് ചെയ്യുക"
 
 #: priv/static/app.js, priv/static/index.html
 msgid "Your car"
@@ -2351,6 +2363,10 @@ msgstr "നിങ്ങളുടെ കാർ"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Your community's pages, shown under the sign-in buttons and in the app's menu. Leave a box empty to hide it."
 msgstr "നിങ്ങളുടെ കമ്മ്യൂണിറ്റിയുടെ പേജുകൾ, സൈൻ-ഇൻ ബട്ടണുകൾക്ക് താഴെയും ആപ്പിന്റെ മെനുവിലും കാണും. മറയ്ക്കാൻ ഒരു ബോക്സ് ശൂന്യമായി വിടുക."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Your legal pages don't have your details yet. Add your name or your company's name, and a contact email."
+msgstr "നിങ്ങളുടെ നിയമ പേജുകളിൽ ഇതുവരെ നിങ്ങളുടെ വിവരങ്ങളില്ല. നിങ്ങളുടെയോ നിങ്ങളുടെ കമ്പനിയുടെയോ പേരും ബന്ധപ്പെടാനുള്ള ഒരു ഇമെയിലും ചേർക്കുക."
 
 #: priv/static/app.js
 msgid "Your name and photo come from {provider}"
@@ -2378,7 +2394,7 @@ msgstr "നിങ്ങളുടെ റൈഡ് അഭ്യർത്ഥന അ
 
 #: priv/static/app.js
 msgid "Your rider"
-msgstr "നിങ്ങളുടെ റൈഡർ"
+msgstr "നിങ്ങളുടെ യാത്രക്കാരൻ"
 
 #: priv/static/rehydrate.js
 msgid "Your ✋ ended — tap ✋ again if you still need a ride"

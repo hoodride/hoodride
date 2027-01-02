@@ -165,6 +165,55 @@ defmodule Hoodride.DocsTest do
            "shows the name outside Hoodride.Brand: #{inspect(showing -- defaults)}"
   end
 
+  # (owner, 2026-12-31: "for all terminal commands or anything requiring
+  # copy paste make sure copy button is there") GitHub puts one beside a
+  # fenced block only — never beside `code` inside a sentence or a table
+  # (a list of the commands and values we use — a new kind is added here)
+  @to_copy ~r/^(sudo(edit)?|cd|cat|ln|df|rm|mv|mkdir|echo|nano|apt|bash|mix|grep|readlink|journalctl|systemctl|printf|curl|ssh|ssh-keygen|cloudflared tunnel|git (add|clone|commit|fetch|checkout|switch|merge|config)|deploy\/\S+\.sh) \S|^\$env:|^GOOGLE_CLIENT_ID=.* mix |^https?:\/\/(YOUR-DOMAIN|localhost|127)|^v=DMARC1|^TRUSTED_PROXIES=/
+  test "the guides: everything to copy is in a box of its own (GitHub's copy button)" do
+    for page <- ["SELF_HOSTING.md", "GOOGLE_SETUP.md"] do
+      text = String.replace(doc(page), "\r\n", "\n")
+      fenced = ~r/^( *)```\w*\n.*?^\1```$/ms
+      # (each box closed: an odd one would hide the rest of the page)
+      assert rem(length(Regex.scan(~r/^ *```/m, text)), 2) == 0, page
+
+      boxes =
+        for [box | _] <- Regex.scan(fenced, text),
+            do: box |> String.split("\n") |> Enum.slice(1..-2//1) |> Enum.map(&String.trim/1)
+
+      assert length(boxes) > 10, page
+
+      {settings, commands} =
+        Enum.split_with(boxes, &Enum.all?(&1, fn l -> l =~ ~r/^[A-Z_]+=\S*( #.*)?$/ end))
+
+      # the button copies the whole box: a line that asks something (sudo's
+      # password, an editor, a log's viewer) would take the next line as its
+      # answer — so one command, or joined with && (read whole before the
+      # first one runs)
+      asks =
+        for lines <- commands, l <- Enum.drop(lines, -1), not String.ends_with?(l, "&&"), do: l
+
+      assert asks == [], "#{page}, more lines after:\n#{Enum.join(asks, "\n")}"
+
+      # a settings line keeps all that's after its = : a remark there became
+      # part of the key (systemd: only a line's first # starts a comment)
+      assert settings != [], page
+      remarks = for lines <- settings, l <- lines, l =~ " #", do: l
+      assert remarks == [], "#{page}, a remark in a setting:\n#{Enum.join(remarks, "\n")}"
+
+      outside = Regex.replace(fenced, text, "")
+      refute outside =~ "```", page
+
+      loose =
+        for [_, code] <- Regex.scan(~r/`([^`]+)`/, outside),
+            code = String.replace(code, ~r/\s+/, " "),
+            code =~ @to_copy,
+            do: code
+
+      assert loose == [], "#{page}, not in a box:\n#{Enum.join(loose, "\n")}"
+    end
+  end
+
   # the load and stress scripts live in test_load/, beside test_js/ and
   # test_browser/ — not loose at the top of the repository (owner,
   # 2026-11-04); each loads the app's own code from ../priv/static
@@ -252,5 +301,12 @@ defmodule Hoodride.DocsTest do
     # the tunnel steps match the tunnel file
     assert File.read!("deploy/cloudflared-config.yml") =~ "SELF_HOSTING.md, step 6"
     assert guide =~ "6. **The tunnel**"
+  end
+
+  # (hunt 2: the guide still said 15 minutes)
+  test "the guide's admin sign-out time is the app's" do
+    assert Hoodride.Limits.admin_idle_ms() == 60 * 60_000
+    guide = "SELF_HOSTING.md" |> File.read!() |> String.replace(~r/\s+/, " ")
+    assert guide =~ "(an hour without using the panel, 8 hours at most)"
   end
 end

@@ -41,10 +41,6 @@ msgstr "Đang nhận…"
 msgid "Accounts"
 msgstr "Tài khoản"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Accounts that would need approval now: {n}"
-msgstr "Số tài khoản sẽ cần phê duyệt ngay bây giờ: {n}"
-
 #: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex
 msgid "Activity"
 msgstr "Hoạt động"
@@ -151,7 +147,7 @@ msgid "Amounts in ride requests and Trips are shown in it."
 msgstr "Số tiền trong yêu cầu chuyến đi và trong Chuyến đi được hiển thị bằng tiền tệ này."
 
 #: priv/static/app.js
-msgid "An admin sees your name and photo, and approves or turns it down."
+msgid "An admin sees your name and photo, and approves or rejects your application."
 msgstr "Quản trị viên sẽ xem tên và ảnh của bạn, rồi phê duyệt hoặc từ chối."
 
 #: priv/static/app.js
@@ -403,7 +399,7 @@ msgstr "Hủy yêu cầu gửi {name}"
 msgid "Cancel your ride request first"
 msgstr "Hãy hủy yêu cầu chuyến đi trước"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Cancel your ride request first."
 msgstr "Hãy hủy yêu cầu chuyến đi trước."
 
@@ -480,6 +476,10 @@ msgid "Checking…"
 msgstr "Đang kiểm tra…"
 
 #: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Choose your language"
+msgstr "Chọn ngôn ngữ của bạn"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
 msgid "Choose {external}, then press {next}."
 msgstr "Chọn {external}, rồi nhấn {next}."
 
@@ -513,7 +513,7 @@ msgstr "Xác nhận với Google rằng đó là bạn để mở bảng quản 
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Confirm it's you with Google, then tap Remove again."
-msgstr "Xác nhận với Google rằng đó là bạn, rồi chạm Gỡ thêm lần nữa."
+msgstr "Xác nhận với Google rằng đó là bạn, rồi chạm Xóa thêm lần nữa."
 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Confirm it's you with Google, then tap Update again."
@@ -521,7 +521,7 @@ msgstr "Xác nhận với Google rằng đó là bạn, rồi chạm Cập nhậ
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Confirmed — tap Remove again."
-msgstr "Đã xác nhận — chạm Gỡ thêm lần nữa."
+msgstr "Đã xác nhận — chạm Xóa thêm lần nữa."
 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Confirmed — tap Update again."
@@ -538,6 +538,10 @@ msgstr "Lỗi kết nối — đang thử lại"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Contact email"
 msgstr "Email liên hệ"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Continue"
+msgstr "Tiếp tục"
 
 #: priv/static/index.html
 msgid "Continue with Facebook"
@@ -795,7 +799,7 @@ msgstr "Tài xế không nhận được chuyến này — hãy thử người k
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Drivers online now"
-msgstr "Tài xế đang trực tuyến"
+msgstr "Tài xế đang nhận chuyến"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Drivers only"
@@ -821,7 +825,7 @@ msgstr "Kết thúc chuyến"
 msgid "End your ride first"
 msgstr "Hãy kết thúc chuyến đi trước"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "End your ride first."
 msgstr "Hãy kết thúc chuyến đi trước."
 
@@ -876,6 +880,10 @@ msgstr "Hãy quay lại cửa sổ dòng lệnh (terminal) và chạy lại lệ
 #: priv/static/notfound.html
 msgid "Go to {brand}"
 msgstr "Đến {brand}"
+
+#: priv/static/index.html
+msgid "Go to {site} on your phone"
+msgstr "Truy cập {site} trên điện thoại"
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -1131,7 +1139,7 @@ msgstr "Ứng dụng chỉ đường"
 msgid "Need a ride"
 msgstr "Cần đi xe"
 
-#: priv/static/app.js
+#: lib/hoodride_web/admin_page.ex, priv/static/app.js
 msgid "Neighbor"
 msgstr "Hàng xóm"
 
@@ -1167,7 +1175,7 @@ msgstr "Không có kháng nghị nào đang chờ."
 msgid "No decided appeals."
 msgstr "Không có kháng nghị nào đã quyết định."
 
-#: priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, priv/static/index.html
 msgid "No languages found"
 msgstr "Không tìm thấy ngôn ngữ nào"
 
@@ -1618,7 +1626,7 @@ msgstr "Hành khách thấy những mục này trên thẻ của bạn"
 
 #: priv/static/app.js
 msgid "Riders see these on your card. Add one to go online."
-msgstr "Hành khách thấy những mục này trên thẻ của bạn. Thêm một mục để trực tuyến."
+msgstr "Hành khách thấy những mục này trên thẻ của bạn. Thêm một mục để bật nhận chuyến."
 
 #: priv/static/app.js, priv/static/index.html
 msgid "Riders see this so they can find you"
@@ -1708,7 +1716,7 @@ msgstr "Tìm kiếm"
 msgid "Search by name"
 msgstr "Tìm theo tên"
 
-#: priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, priv/static/index.html
 msgid "Search languages"
 msgstr "Tìm ngôn ngữ"
 
@@ -1784,7 +1792,7 @@ msgstr "Hiện hoặc ẩn thông tin ghi công của bản đồ"
 msgid "Shown wherever the app shows its car or raised hand — on buttons and the map."
 msgstr "Hiện ở mọi nơi ứng dụng hiện xe hoặc bàn tay giơ lên — trên các nút và trên bản đồ."
 
-#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex, lib/hoodride_web/controllers/setup_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Sign in with Google"
 msgstr "Đăng nhập bằng Google"
 
@@ -1808,7 +1816,7 @@ msgstr "Đăng xuất trên tất cả thiết bị của bạn?"
 msgid "Sign-in didn't work — try again."
 msgstr "Đăng nhập không thành công — hãy thử lại."
 
-#: lib/hoodride_web/admin_auth.ex, lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/auth_controller.ex
+#: lib/hoodride_web/admin_auth.ex, lib/hoodride_web/controllers/admin_controller.ex
 msgid "Sign-in is busy right now — try again in a moment."
 msgstr "Đăng nhập đang quá tải — hãy thử lại sau giây lát."
 
@@ -1861,6 +1869,10 @@ msgstr "Vẫn đang tìm vị trí của bạn — thử lại sau giây lát, h
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Stop their reports"
 msgstr "Dừng báo cáo của người này"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Switch accounts"
+msgstr "Chuyển tài khoản"
 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Switched back to {old}, which didn't answer."
@@ -2082,7 +2094,7 @@ msgstr "Thử quá nhiều lần — hãy đợi vài phút rồi thử lại."
 msgid "Trips"
 msgstr "Chuyến đi"
 
-#: lib/hoodride_web/controllers/page_controller.ex, priv/static/app.js
+#: lib/hoodride_web/controllers/page_controller.ex, lib/hoodride_web/sign_in_page.ex, priv/static/app.js
 msgid "Try again"
 msgstr "Thử lại"
 
@@ -2142,7 +2154,7 @@ msgstr "Tối đa 10 địa điểm — xóa một để thêm cái khác"
 msgid "Update asked for"
 msgstr "Đã yêu cầu cập nhật"
 
-#: priv/static/app.js
+#: lib/hoodride_web/admin_page.ex, priv/static/app.js
 msgid "Update available — tap to reload"
 msgstr "Đã có bản cập nhật — nhấn để tải lại"
 
@@ -2349,6 +2361,10 @@ msgstr "Xe của bạn"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Your community's pages, shown under the sign-in buttons and in the app's menu. Leave a box empty to hide it."
 msgstr "Các trang của cộng đồng bạn, hiện dưới các nút đăng nhập và trong menu của ứng dụng. Để trống ô nào thì ô đó bị ẩn."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Your legal pages don't have your details yet. Add your name or your company's name, and a contact email."
+msgstr "Các trang pháp lý của bạn chưa có thông tin của bạn. Hãy thêm tên của bạn hoặc tên công ty của bạn, và một email liên hệ."
 
 #: priv/static/app.js
 msgid "Your name and photo come from {provider}"
@@ -2962,11 +2978,11 @@ msgstr "🟢 Bạn đang nhận chuyến · chưa có ai ở gần"
 
 #: priv/static/app.js
 msgid "🧭 Navigate to destination"
-msgstr "🧭 Dẫn đường tới điểm đến"
+msgstr "🧭 Chỉ đường tới điểm đến"
 
 #: priv/static/app.js
 msgid "🧭 Navigate to pickup"
-msgstr "🧭 Dẫn đường tới điểm đón"
+msgstr "🧭 Chỉ đường tới điểm đón"
 
 #: priv/static/app.js
 msgid "🧭 Open in maps"

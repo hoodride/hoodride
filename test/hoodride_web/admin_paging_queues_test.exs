@@ -361,13 +361,13 @@ defmodule HoodrideWeb.AdminPagingQueuesTest do
     end
 
     test "empty: said so, no list, no Show more", %{ann: ann} do
-      assert ann |> admin_conn() |> get("/admin/activity") |> html_response(200) =~ "Nothing yet."
+      assert ann |> admin_conn() |> get("/admin/activity") |> html_response(200) =~ "Nothing yet"
 
       assert ann |> admin_conn() |> get("/admin/approvals") |> html_response(200) =~
-               "No one is waiting."
+               "No one is waiting"
 
       assert ann |> admin_conn() |> get("/admin/appeals") |> html_response(200) =~
-               "No appeals waiting."
+               "No appeals waiting"
     end
 
     # (round B1) every way back from Approvals and Appeals keeps the place —
@@ -659,7 +659,7 @@ defmodule HoodrideWeb.AdminPagingQueuesTest do
 
       # (the note, and the Activity's words)
       assert ann |> admin_conn() |> get("/admin/approvals?done=taken_back") |> html_response(200) =~
-               "Approval taken back."
+               "Approval taken back"
 
       assert ann |> admin_conn() |> get("/admin/activity") |> html_response(200) =~
                "Approval taken back"
@@ -865,8 +865,8 @@ defmodule HoodrideWeb.AdminPagingQueuesTest do
       assert redirected_to(conn) == "/admin/approvals?shown=60&done=already"
       assert Accounts.get_user(a.id).approved_by == "google:g-bob"
       page = ann |> admin_conn() |> get(redirected_to(conn)) |> html_response(200)
-      assert page =~ ">Already approved.</p>"
-      refute page =~ ">Approved.</p>"
+      assert page =~ ">Already approved</p>"
+      refute page =~ ">Approved</p>"
       refute page =~ "admin-undo"
     end
 

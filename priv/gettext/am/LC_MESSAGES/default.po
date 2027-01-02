@@ -41,10 +41,6 @@ msgstr "በመቀበል ላይ…"
 msgid "Accounts"
 msgstr "መለያዎች"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Accounts that would need approval now: {n}"
-msgstr "አሁን ማጽደቅ የሚያስፈልጋቸው መለያዎች፦ {n}"
-
 #: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex
 msgid "Activity"
 msgstr "እንቅስቃሴ"
@@ -151,7 +147,7 @@ msgid "Amounts in ride requests and Trips are shown in it."
 msgstr "በጉዞ ጥያቄዎችና በጉዞዎች ውስጥ ያሉ መጠኖች በዚህ ይታያሉ።"
 
 #: priv/static/app.js
-msgid "An admin sees your name and photo, and approves or turns it down."
+msgid "An admin sees your name and photo, and approves or rejects your application."
 msgstr "አንድ አስተዳዳሪ ስምዎን እና ፎቶዎን አይቶ ያጸድቃል ወይም ውድቅ ያደርጋል።"
 
 #: priv/static/app.js
@@ -403,7 +399,7 @@ msgstr "ለ{name} የቀረበውን ጥያቄ ይሰርዙ"
 msgid "Cancel your ride request first"
 msgstr "መጀመሪያ የጉዞ ጥያቄዎን ይሰርዙ"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Cancel your ride request first."
 msgstr "መጀመሪያ የጉዞ ጥያቄዎን ይሰርዙ።"
 
@@ -480,6 +476,10 @@ msgid "Checking…"
 msgstr "በማረጋገጥ ላይ…"
 
 #: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Choose your language"
+msgstr "ቋንቋዎን ይምረጡ"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
 msgid "Choose {external}, then press {next}."
 msgstr "{external} የሚለውን ይምረጡ፣ ከዚያ {next} የሚለውን ይጫኑ።"
 
@@ -539,6 +539,10 @@ msgstr "የግንኙነት ችግር — እንደገና በመሞከር ላይ"
 msgid "Contact email"
 msgstr "የመገናኛ ኢሜይል"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Continue"
+msgstr "ይቀጥሉ"
+
 #: priv/static/index.html
 msgid "Continue with Facebook"
 msgstr "በFacebook ይቀጥሉ"
@@ -593,11 +597,11 @@ msgstr "መቅዳት አልተቻለም"
 
 #: priv/static/app.js
 msgid "Couldn't delete your account — please try again."
-msgstr "አካውንትዎን መሰረዝ አልተቻለም — እባክዎ እንደገና ይሞክሩ።"
+msgstr "መለያዎን መሰረዝ አልተቻለም — እባክዎ እንደገና ይሞክሩ።"
 
 #: priv/static/app.js
 msgid "Couldn't delete your account. You've been signed out — sign in again to try again."
-msgstr "አካውንትዎን መሰረዝ አልተቻለም። ዘግተው ወጥተዋል — እንደገና ለመሞከር እንደገና ይግቡ።"
+msgstr "መለያዎን መሰረዝ አልተቻለም። ዘግተው ወጥተዋል — እንደገና ለመሞከር እንደገና ይግቡ።"
 
 #: priv/static/app.js
 msgid "Couldn't end the chat — try again"
@@ -605,11 +609,11 @@ msgstr "ውይይቱን መጨረስ አልተቻለም — እንደገና ይ�
 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Couldn't get the newest version from GitHub — try again later."
-msgstr "አዲሱን ስሪት ከGitHub ማግኘት አልተቻለም — በኋላ እንደገና ይሞክሩ።"
+msgstr "አዲሱን ስሪት ከGitHub ማግኘት አልተቻለም — ቆየት ብለው ይሞክሩ።"
 
 #: priv/static/app.js
 msgid "Couldn't load messages — try again"
-msgstr "መልዕክቶችን መጫን አልተቻለም። እንደገና ይሞክሩ።"
+msgstr "መልእክቶችን መጫን አልተቻለም። እንደገና ይሞክሩ።"
 
 #: priv/static/app.js
 msgid "Couldn't load older chats — tap to try again"
@@ -718,15 +722,15 @@ msgstr "ውድቅ ያድርጉ"
 
 #: priv/static/index.html
 msgid "Delete account"
-msgstr "አካውንት መሰረዝ"
+msgstr "መለያ መሰረዝ"
 
 #: priv/static/index.html
 msgid "Delete my account"
-msgstr "አካውንቴ ይሰረዝ"
+msgstr "መለያዬ ይሰረዝ"
 
 #: priv/static/index.html
 msgid "Delete your account?"
-msgstr "አካውንትዎን ይሰርዙ?"
+msgstr "መለያዎን ይሰርዙ?"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Deleted account"
@@ -822,7 +826,7 @@ msgstr "ጉዞውን ይጨርሱ"
 msgid "End your ride first"
 msgstr "መጀመሪያ ጉዞዎን ይጨርሱ"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "End your ride first."
 msgstr "መጀመሪያ ጉዞዎን ይጨርሱ።"
 
@@ -848,7 +852,7 @@ msgstr "መጀመሪያ የአሁኑን ጉዞዎን ይጨርሱ"
 
 #: priv/static/app.js
 msgid "Free"
-msgstr "ነፃ"
+msgstr "ነጻ"
 
 #: priv/static/app.js
 msgid "Free ride"
@@ -877,6 +881,10 @@ msgstr "ወደ ተርሚናልዎ ይመለሱና የመጫኛ ትዕዛዙን �
 #: priv/static/notfound.html
 msgid "Go to {brand}"
 msgstr "ወደ {brand} ይሂዱ"
+
+#: priv/static/index.html
+msgid "Go to {site} on your phone"
+msgstr "በስልክዎ ላይ ወደ {site} ይሂዱ"
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -970,7 +978,7 @@ msgstr "በ{date} ተቀላቅሏል"
 
 #: priv/static/app.js
 msgid "Just the name — share links, handles and numbers in chat"
-msgstr "ስሙን ብቻ — አገናኞችን፣ መለያዎችን እና ቁጥሮችን በውይይት ያጋሩ"
+msgstr "ስሙን ብቻ — ሊንኮችን፣ መለያዎችን እና ቁጥሮችን በውይይት ያጋሩ"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Keep ban"
@@ -1102,7 +1110,7 @@ msgstr "መልእክቱ በጣም ረጅም ነው — ከ{max} ቁምፊ በታ
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Messages sent with it: {count}"
-msgstr "አብረው የተላኩ መልዕክቶች፦ {count}"
+msgstr "አብረው የተላኩ መልእክቶች፦ {count}"
 
 #: priv/static/app.js, priv/static/index.html
 msgid "Message…"
@@ -1132,7 +1140,7 @@ msgstr "የአቅጣጫ መተግበሪያ"
 msgid "Need a ride"
 msgstr "ጉዞ እፈልጋለሁ"
 
-#: priv/static/app.js
+#: lib/hoodride_web/admin_page.ex, priv/static/app.js
 msgid "Neighbor"
 msgstr "ጎረቤት"
 
@@ -1168,7 +1176,7 @@ msgstr "በመጠባበቅ ላይ ያለ ይግባኝ የለም።"
 msgid "No decided appeals."
 msgstr "የተወሰኑ ይግባኞች የሉም።"
 
-#: priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, priv/static/index.html
 msgid "No languages found"
 msgstr "ምንም ቋንቋ አልተገኘም"
 
@@ -1361,7 +1369,7 @@ msgstr "ሰዎች"
 
 #: lib/hoodride_web/controllers/setup_controller.ex
 msgid "People sign in with Google. Your site needs its own two keys from Google: free, about 10 minutes, done once."
-msgstr "ሰዎች በGoogle ይገባሉ። ጣቢያዎ ከGoogle የራሱ ሁለት ቁልፎች ያስፈልጉታል፦ ነፃ፣ 10 ደቂቃ ያህል፣ አንድ ጊዜ ብቻ የሚደረግ።"
+msgstr "ሰዎች በGoogle ይገባሉ። ጣቢያዎ ከGoogle የራሱ ሁለት ቁልፎች ያስፈልጉታል፦ ነጻ፣ 10 ደቂቃ ያህል፣ አንድ ጊዜ ብቻ የሚደረግ።"
 
 #: priv/static/app.js
 msgid "Pick a reason"
@@ -1710,7 +1718,7 @@ msgstr "ፈልግ"
 msgid "Search by name"
 msgstr "በስም ይፈልጉ"
 
-#: priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, priv/static/index.html
 msgid "Search languages"
 msgstr "ቋንቋ ይፈልጉ"
 
@@ -1786,7 +1794,7 @@ msgstr "የካርታውን ምንጮች ያሳዩ ወይም ይደብቁ"
 msgid "Shown wherever the app shows its car or raised hand — on buttons and the map."
 msgstr "መተግበሪያው መኪናውን ወይም የተነሳ እጁን በሚያሳይበት ሁሉ ይታያል — በአዝራሮች እና በካርታው ላይ።"
 
-#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex, lib/hoodride_web/controllers/setup_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Sign in with Google"
 msgstr "በGoogle ይግቡ"
 
@@ -1810,7 +1818,7 @@ msgstr "ከሁሉም መሣሪያዎችዎ ይውጡ?"
 msgid "Sign-in didn't work — try again."
 msgstr "መግባት አልሰራም — እንደገና ይሞክሩ።"
 
-#: lib/hoodride_web/admin_auth.ex, lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/auth_controller.ex
+#: lib/hoodride_web/admin_auth.ex, lib/hoodride_web/controllers/admin_controller.ex
 msgid "Sign-in is busy right now — try again in a moment."
 msgstr "መግባት አሁን ተጨናንቋል — ትንሽ ቆይተው እንደገና ይሞክሩ።"
 
@@ -1863,6 +1871,10 @@ msgstr "አሁንም ያሉበትን እየፈለግን ነው — ትንሽ ቆ
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Stop their reports"
 msgstr "ሪፖርቶቻቸውን አቁም"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Switch accounts"
+msgstr "መለያ መቀየር"
 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Switched back to {old}, which didn't answer."
@@ -2014,7 +2026,7 @@ msgstr "ይህ መለያ አስተዳዳሪ አይደለም።"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "This admin link didn't work — it was already used, replaced by a newer one, or more than {n} minutes old. Ask for a new one."
-msgstr "ይህ የአስተዳዳሪ አገናኝ አልሰራም — አስቀድሞ ጥቅም ላይ ውሏል፣ በአዲስ ተተክቷል፣ ወይም ከ{n} ደቂቃ በላይ ሆኖታል። አዲስ ይጠይቁ።"
+msgstr "ይህ የአስተዳዳሪ ሊንክ አልሰራም — አስቀድሞ ጥቅም ላይ ውሏል፣ በአዲስ ተተክቷል፣ ወይም ከ{n} ደቂቃ በላይ ሆኖታል። አዲስ ይጠይቁ።"
 
 #: priv/static/app.js
 msgid "This browser can't show the map — turn on hardware acceleration in its settings, or try another browser"
@@ -2022,7 +2034,7 @@ msgstr "ይህ አሳሽ ካርታውን ማሳየት አይችልም — በቅ
 
 #: priv/static/index.html
 msgid "This can't be undone. Your account is removed, you're taken off the map, your conversations are closed, and you're signed out on every device. Signing in again later starts a new account."
-msgstr "ይህ ሊቀለበስ አይችልም። አካውንትዎ ይሰረዛል፣ ከካርታው ይወገዳሉ፣ ውይይቶችዎ ይዘጋሉ፣ እና ከሁሉም መሣሪያዎች ይወጣሉ። በኋላ እንደገና ሲገቡ አዲስ አካውንት ይጀምራል።"
+msgstr "ይህ ሊቀለበስ አይችልም። መለያዎ ይሰረዛል፣ ከካርታው ይወገዳሉ፣ ውይይቶችዎ ይዘጋሉ፣ እና ከሁሉም መሣሪያዎች ይወጣሉ። በኋላ እንደገና ሲገቡ አዲስ መለያ ይጀምራል።"
 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "This is the newest version."
@@ -2084,7 +2096,7 @@ msgstr "በጣም ብዙ ሙከራዎች — ጥቂት ደቂቃዎች ይጠብ
 msgid "Trips"
 msgstr "ጉዞዎች"
 
-#: lib/hoodride_web/controllers/page_controller.ex, priv/static/app.js
+#: lib/hoodride_web/controllers/page_controller.ex, lib/hoodride_web/sign_in_page.ex, priv/static/app.js
 msgid "Try again"
 msgstr "እንደገና ይሞክሩ"
 
@@ -2144,7 +2156,7 @@ msgstr "እስከ 10 ቦታዎች — ሌላ ለማከል አንዱን ያስወ
 msgid "Update asked for"
 msgstr "ዝማኔ ተጠይቋል"
 
-#: priv/static/app.js
+#: lib/hoodride_web/admin_page.ex, priv/static/app.js
 msgid "Update available — tap to reload"
 msgstr "አዲስ ዝማኔ አለ — ዳግም ለመጫን ይንኩ"
 
@@ -2282,7 +2294,7 @@ msgstr "እርስ በርሳችሁ አትተያዩም፤ ውይይታችሁና �
 
 #: priv/static/app.js
 msgid "You'll be able to see and message each other again."
-msgstr "እንደገና እርስ በርሳችሁ መተያየትና መልዕክት መላላክ ትችላላችሁ።"
+msgstr "እንደገና እርስ በርሳችሁ መተያየትና መልእክት መላላክ ትችላላችሁ።"
 
 #: priv/static/index.html
 msgid "You'll be taken off the map, and your chats, trips, saved places and phone number on this phone will be removed."
@@ -2352,6 +2364,10 @@ msgstr "መኪናዎ"
 msgid "Your community's pages, shown under the sign-in buttons and in the app's menu. Leave a box empty to hide it."
 msgstr "የማህበረሰብዎ ገጾች፣ ከመግቢያ አዝራሮቹ በታች እና በመተግበሪያው ምናሌ ውስጥ ይታያሉ። ለመደበቅ ሳጥኑን ባዶ ይተዉት።"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Your legal pages don't have your details yet. Add your name or your company's name, and a contact email."
+msgstr "የሕግ ገጾችዎ የእርስዎን ዝርዝሮች ገና አልያዙም። የእርስዎን ወይም የኩባንያዎን ስም እና የመገናኛ ኢሜይል ያክሉ።"
+
 #: priv/static/app.js
 msgid "Your name and photo come from {provider}"
 msgstr "ስምዎና ፎቶዎ ከ{provider} የመጡ ናቸው"
@@ -2366,7 +2382,7 @@ msgstr "የራስዎ የአጠቃቀም ውሎች ገጽ (አማራጭ)"
 
 #: priv/static/app.js
 msgid "Your recent messages with {name} go with the report, so the admins can read them."
-msgstr "ከ{name} ጋር የቅርብ ጊዜ መልዕክቶችዎ አስተዳዳሪዎች እንዲያነቧቸው ከሪፖርቱ ጋር ይላካሉ።"
+msgstr "ከ{name} ጋር የቅርብ ጊዜ መልእክቶችዎ አስተዳዳሪዎች እንዲያነቧቸው ከሪፖርቱ ጋር ይላካሉ።"
 
 #: priv/static/rehydrate.js
 msgid "Your ride ended"
@@ -2971,11 +2987,11 @@ msgstr "🟢 መስመር ላይ ነዎት · እስካሁን በአቅራቢያ
 
 #: priv/static/app.js
 msgid "🧭 Navigate to destination"
-msgstr "🧭 ወደ መድረሻ ዳስስ"
+msgstr "🧭 ወደ መድረሻ አቅጣጫ"
 
 #: priv/static/app.js
 msgid "🧭 Navigate to pickup"
-msgstr "🧭 ወደ መሳፈሪያ ቦታ ዳስስ"
+msgstr "🧭 ወደ መሳፈሪያ ቦታ አቅጣጫ"
 
 #: priv/static/app.js
 msgid "🧭 Open in maps"

@@ -144,17 +144,28 @@ defmodule HoodrideWeb.Lang do
 
     with picked when is_binary(picked) <- conn.req_cookies[@cookie],
          lang when is_binary(lang) <- match(picked, Hoodride.I18n.on()) do
-      put_resp_cookie(conn, @cookie, lang,
-        max_age: @year,
-        path: "/",
-        same_site: "Lax",
-        # (no domain: hoodride.app's own, not shared with any subdomain —
-        # OWASP WSTG-SESS-02)
-        secure: String.starts_with?(site, "https:"),
-        http_only: false
-      )
+      keep(conn, lang, site)
     else
       _ -> conn
     end
+  end
+
+  @doc "`lang` (one switched on) kept as this browser's pick, a year from now."
+  def keep(conn, lang, site \\ HoodrideWeb.Endpoint.url()) do
+    put_resp_cookie(conn, @cookie, lang,
+      max_age: @year,
+      path: "/",
+      same_site: "Lax",
+      # (no domain: hoodride.app's own, not shared with any subdomain —
+      # OWASP WSTG-SESS-02)
+      secure: String.starts_with?(site, "https:"),
+      http_only: false
+    )
+  end
+
+  @doc "Whether this browser has picked a language (one still switched on)."
+  def picked?(conn) do
+    picked = fetch_cookies(conn).req_cookies[@cookie]
+    is_binary(picked) and match(picked, Hoodride.I18n.on()) != nil
   end
 end

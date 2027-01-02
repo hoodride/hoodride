@@ -52,7 +52,8 @@ Hood Ride runs on one server (Ubuntu 24.04 on x86-64) behind a free Cloudflare
 Tunnel, which means no open ports and no certificates to manage.
 **[SELF_HOSTING.md](SELF_HOSTING.md)** walks through it step by step, and
 **[GOOGLE_SETUP.md](GOOGLE_SETUP.md)** covers the Google sign-in keys (and
-the optional Cloudflare Turnstile bot check on sign-in).
+the Cloudflare Turnstile bot check on sign-in, which the one-line install
+turns on for you).
 
 Please use your own name, logo, privacy policy and terms; the guide lists
 everything to change.

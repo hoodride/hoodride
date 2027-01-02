@@ -41,10 +41,6 @@ msgstr "Accettazione…"
 msgid "Accounts"
 msgstr "Account"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Accounts that would need approval now: {n}"
-msgstr "Account che ora avrebbero bisogno di approvazione: {n}"
-
 #: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex
 msgid "Activity"
 msgstr "Attività"
@@ -151,8 +147,8 @@ msgid "Amounts in ride requests and Trips are shown in it."
 msgstr "Gli importi nelle richieste di passaggio e nei Viaggi sono mostrati in questa valuta."
 
 #: priv/static/app.js
-msgid "An admin sees your name and photo, and approves or turns it down."
-msgstr "Un amministratore vede il tuo nome e la tua foto, e approva o rifiuta."
+msgid "An admin sees your name and photo, and approves or rejects your application."
+msgstr "Un amministratore vede il tuo nome e la tua foto, e approva o rifiuta la tua candidatura."
 
 #: priv/static/app.js
 msgid "An admin will look at your account. This screen updates by itself."
@@ -403,7 +399,7 @@ msgstr "Annulla richiesta a {name}"
 msgid "Cancel your ride request first"
 msgstr "Prima annulla la tua richiesta di passaggio"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Cancel your ride request first."
 msgstr "Prima annulla la tua richiesta di passaggio."
 
@@ -480,6 +476,10 @@ msgid "Checking…"
 msgstr "Verifica in corso…"
 
 #: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Choose your language"
+msgstr "Scegli la tua lingua"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
 msgid "Choose {external}, then press {next}."
 msgstr "Scegli {external}, poi tocca {next}."
 
@@ -539,6 +539,10 @@ msgstr "Problema di connessione. Nuovo tentativo"
 msgid "Contact email"
 msgstr "Email di contatto"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Continue"
+msgstr "Continua"
+
 #: priv/static/index.html
 msgid "Continue with Facebook"
 msgstr "Continua con Facebook"
@@ -577,7 +581,7 @@ msgstr "Impossibile bloccare. Riprova"
 
 #: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't check right now — try again in a moment"
-msgstr "Impossibile verificare in questo momento. Riprova tra poco"
+msgstr "Impossibile verificare ora. Riprova tra un momento"
 
 #: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't check your browser — allow challenges.cloudflare.com, or try another browser"
@@ -823,7 +827,7 @@ msgstr "Termina passaggio"
 msgid "End your ride first"
 msgstr "Prima termina il tuo passaggio"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "End your ride first."
 msgstr "Prima termina il tuo passaggio."
 
@@ -878,6 +882,10 @@ msgstr "Torna al terminale ed esegui di nuovo la riga di installazione."
 #: priv/static/notfound.html
 msgid "Go to {brand}"
 msgstr "Vai a {brand}"
+
+#: priv/static/index.html
+msgid "Go to {site} on your phone"
+msgstr "Vai su {site} dal telefono"
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -1133,7 +1141,7 @@ msgstr "App di navigazione"
 msgid "Need a ride"
 msgstr "Mi serve un passaggio"
 
-#: priv/static/app.js
+#: lib/hoodride_web/admin_page.ex, priv/static/app.js
 msgid "Neighbor"
 msgstr "Vicino"
 
@@ -1169,7 +1177,7 @@ msgstr "Nessun ricorso in attesa."
 msgid "No decided appeals."
 msgstr "Nessun ricorso deciso."
 
-#: priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, priv/static/index.html
 msgid "No languages found"
 msgstr "Nessuna lingua trovata"
 
@@ -1712,7 +1720,7 @@ msgstr "Cerca"
 msgid "Search by name"
 msgstr "Cerca per nome"
 
-#: priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, priv/static/index.html
 msgid "Search languages"
 msgstr "Cerca lingue"
 
@@ -1788,7 +1796,7 @@ msgstr "Mostra o nascondi i crediti della mappa"
 msgid "Shown wherever the app shows its car or raised hand — on buttons and the map."
 msgstr "Compare ovunque l'app mostri la sua auto o la mano alzata: sui pulsanti e sulla mappa."
 
-#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex, lib/hoodride_web/controllers/setup_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Sign in with Google"
 msgstr "Accedi con Google"
 
@@ -1812,9 +1820,9 @@ msgstr "Uscire su tutti i tuoi dispositivi?"
 msgid "Sign-in didn't work — try again."
 msgstr "L'accesso non è riuscito — riprova."
 
-#: lib/hoodride_web/admin_auth.ex, lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/auth_controller.ex
+#: lib/hoodride_web/admin_auth.ex, lib/hoodride_web/controllers/admin_controller.ex
 msgid "Sign-in is busy right now — try again in a moment."
-msgstr "L'accesso è sovraccarico in questo momento. Riprova tra poco."
+msgstr "L'accesso è sovraccarico ora. Riprova tra un momento."
 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Signed out of the admin panel — sign in again to see the update."
@@ -1865,6 +1873,10 @@ msgstr "Stiamo ancora cercando dove sei — riprova tra un momento, o tocca 📍
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Stop their reports"
 msgstr "Blocca le sue segnalazioni"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Switch accounts"
+msgstr "Cambia account"
 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Switched back to {old}, which didn't answer."
@@ -2086,7 +2098,7 @@ msgstr "Troppi tentativi — aspetta qualche minuto, poi riprova."
 msgid "Trips"
 msgstr "Viaggi"
 
-#: lib/hoodride_web/controllers/page_controller.ex, priv/static/app.js
+#: lib/hoodride_web/controllers/page_controller.ex, lib/hoodride_web/sign_in_page.ex, priv/static/app.js
 msgid "Try again"
 msgstr "Riprova"
 
@@ -2146,7 +2158,7 @@ msgstr "Fino a 10 luoghi — rimuovine uno per aggiungerne un altro"
 msgid "Update asked for"
 msgstr "Aggiornamento richiesto"
 
-#: priv/static/app.js
+#: lib/hoodride_web/admin_page.ex, priv/static/app.js
 msgid "Update available — tap to reload"
 msgstr "Aggiornamento disponibile. Tocca per ricaricare"
 
@@ -2353,6 +2365,10 @@ msgstr "La tua auto"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Your community's pages, shown under the sign-in buttons and in the app's menu. Leave a box empty to hide it."
 msgstr "Le pagine della tua community, sotto i pulsanti di accesso e nel menu dell'app. Lascia vuota una casella per nasconderla."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Your legal pages don't have your details yet. Add your name or your company's name, and a contact email."
+msgstr "Le tue pagine legali non hanno ancora i tuoi dati. Aggiungi il tuo nome o quello della tua azienda e un'email di contatto."
 
 #: priv/static/app.js
 msgid "Your name and photo come from {provider}"

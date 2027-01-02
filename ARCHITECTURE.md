@@ -2544,8 +2544,12 @@ requests use the connection's copy. The rest:
 
 - **Sign-in: a database failure gets the friendly page.** Saving the user
   at the end of sign-in raised a raw error page; the callback now catches
-  ONLY database errors (DBConnection/Exqlite) → 503, the same "sign-in
-  failed — go back and try again"; no session is made; a bug still crashes.
+  ONLY database errors (DBConnection/Exqlite) → 503, the same page; no
+  session is made; a bug still crashes. The page (HoodrideWeb.SignInPage,
+  2027-01-01): "Sign-in didn't work — try again." or "busy", in the
+  reader's language, with a way back — also past the sign-in budget (429)
+  and when the database can't say who's signed in. Never a 502 or 504:
+  Cloudflare puts its own English page in their place.
 - **Sign-out: complete, or clearly not done.** It refused in memory first,
   then wrote the database; a failed write left the app HALF signed in (the
   HTTP session — which reads the database — still valid, the socket —
@@ -2800,6 +2804,16 @@ off. Hood Ride never handles money; it's a note riders read before asking.
   taps the car reads them; a handle goes in chat once a ride's agreed. All
   limits in `Hoodride.Limits` (`payment_tags_max` …); a JS test reads them
   from there.
+* **Free and Cash: kept as themselves, shown translated** (owner,
+  2027-01-01; they were saved as the driver's word of the day): picked, or
+  typed in the driver's language, they're stored and sent as "Free" /
+  "Cash" (`HoodPayments.keep`) and read in each reader's language wherever
+  shown — Settings, the form, the card, past trips (`payShown`). A word
+  saved before (`Efectivo`) counts as the choice for readers of that
+  language and becomes it at the driver's next Save.
+  The same for a past trip's car (its parts kept, `car_parts`) and the
+  server's stand-in name "Neighbor" (`nameOf`): nothing ready-made is kept
+  as one reader's words.
 * **Offered: only "Free" and "Cash"** (translated), as tappable chips —
   owner: no brand names, a driver's country is unknown (Venmo means
   nothing in Kenya). Anything else is typed. "Free" for neighbors giving
@@ -2820,8 +2834,9 @@ off. Hood Ride never handles money; it's a note riders read before asking.
   car (`GET /api/car` → `{car, payments}`). Deleted with the account.
 * **Who sees them: wherever the car goes, riders only** — the card
   (`reveal`), the ride (`ride_started`), /api/state's ride and open
-  request. Shown as bubbles under the car on the card, exactly as typed
-  (never translated). Other drivers never get them.
+  request. Shown as bubbles under the car on the card: what was typed,
+  exactly as typed (never translated); the two offered, in each reader's
+  own language. Other drivers never get them.
 * **Privacy page (owner-approved wording, 51 languages, effective
   2026-12-02):** the riders row adds "and the ways you take payment … and
   know how to pay … Other drivers don't see them. Hood Ride doesn't handle
@@ -3004,7 +3019,13 @@ standard (the owner's rule: no wheels reinvented):
 - **Signing in:** someone signed into the app confirms with a Google
   round trip (it proves this browser holds that Google account's session;
   Google may answer at once, without asking for a password) — `/auth/google?admin=1`, the "refresh" path: Google must come
-  back as the SAME account (login_hint = its sub). Then an ADMIN SESSION
+  back as the SAME account (login_hint = its sub) — except "Switch
+  accounts" (`&switch=1`, owner 2026-12-31: signed in, not the admin):
+  Google's picker, any account, refused in a ride or with a request out
+  (at the start and on the way back); the account before is signed out of
+  this browser only — all that signing out does when signed in nowhere
+  else, else just its open app closed (`sign_in_ended`) — and what it left
+  saved there goes (`others.js`). Then an ADMIN SESSION
   opens ON THE SERVER (review round 1): the cookie holds a random token,
   its SHA-256 (hex) and times kept in the database (`admin_sessions`,
   owner 2026-12-29 — phx.gen.auth's tokens table: an update's restart keeps
@@ -3124,7 +3145,7 @@ standard (the owner's rule: no wheels reinvented):
   InputEventActivationProtector). Stop / Allow reports stay one tap (undone
   in one); Approve stays one tap WITH an undo (owner, 2026-12-19 — NOT
   otherwise undoable: no "un-approve" existed): its greyed row says
-  "Approved." with Undo — brought by Approve's own answer
+  "Approved" with Undo — brought by Approve's own answer
   (`done=approved&who=<id>`: a `<template class="admin-undo">` holding the
   approval's stamp, offered only while it is this admin's), with no clock:
   it stays until the next save or leaving the page (round B6 — Flutter
@@ -3133,7 +3154,8 @@ standard (the owner's rule: no wheels reinvented):
   that very approval — this admin's, its `approved_at` unchanged (Fowler's
   optimistic offline lock), however late; People's approved rows "Take
   back approval: {name}" behind a confirm fold (Approvals.take_back/3). Either
-  leaves them as before — waiting in their own place, when they asked kept;
+  leaves them as before — waiting in their own place, when they asked kept
+  (asked only by opening the app under Everyone, since turned off: not asked);
   never asked, still not (approving never makes up a date: round B5) —
   stopped where approvals are on, recorded; admins are never stopped.
   Approve changes nothing for someone already approved; an Undo or take
@@ -3153,7 +3175,7 @@ standard (the owner's rule: no wheels reinvented):
   through (a conflict only when the same thing changed: round C1); a value
   no page draws (empty, out of range, a list or a map): nothing changes,
   never "meanwhile"; none (a page from before it): unchecked; approved
-  meanwhile by another admin: "Already approved." — the state as it is, a
+  meanwhile by another admin: "Already approved" — the state as it is, a
   calm note, never silence (cleanup batch). After any save, the form that
   was pressed stays where it was on screen — a note drawn above it moves
   nothing in view (admin.js; CSS Scroll Anchoring's aim, its anchor the
@@ -3240,6 +3262,13 @@ standard (the owner's rule: no wheels reinvented):
   `data-refresh-ms`, paused while the tab is hidden, the idle clock not
   restarted) for the menu's badges and a marker per list (a fingerprint
   of the ids on Reports, Appeals, Approvals — and approvals on or off).
+  Its answer also has the tabs' numbers and the running version
+  (`AdminPage.version`: the app's files, HoodrideWeb.Build — a release that
+  changes none of them needs no reload). Another version than the page's:
+  "Update available — tap to reload" (`hoodAdmin.newer`), never by itself —
+  but the Updates page, once, its run ended; a save made on an old page is
+  made once, then the new page loaded whole, unless refused or something
+  else is half typed (journeys `adminnewversion`, `adminnewversion2`).
   The badges follow at once; a list whose marker differs from the one its
   page was drawn with shows "This list has changed." and Refresh (the list
   as it is now, without the last action's note). Never reloaded by
@@ -3385,7 +3414,9 @@ adminlook (Today and Activity: page tests).
   someone down stops them at once. The connection pass carries the epoch
   (`a`): with Everyone on, a pass from before a change connects no more
   (`:stale` — refused, not counted), so a stopped person can't reconnect
-  on the day-long pass they held; someone unapproved mid-ride gets a
+  on the day-long pass they held; Everyone turned off, whoever asked since
+  it was on did so only by opening the app: no longer asked
+  (`everyone_changed/2`); someone unapproved mid-ride gets a
   ride pass (`r`) that connects only while the ride lasts. Admins never
   need it.
 - **Reports** (Hoodride.Reports): from a card or a chat; reasons a fixed
@@ -3481,7 +3512,7 @@ adminlook (Today and Activity: page tests).
   on someone already gone and not back (his old ended chat, or "Also
   block" with a report) is kept the same way (owner, 2026-12-19, round 19
   — Blocks.block_person/2 → `{:kept, id}`, the channel's `kept: true`,
-  the app's "Blocked." alone: he's in no Blocked list yet), from his
+  the app's "Blocked" alone: he's in no Blocked list yet), from his
   deletion's own time — never 14 days of its own; his window over (only
   an open report holds his code): "none", the app's "That account was
   deleted"; GET /api/blocks?peer= says `kept: true` to its blocker and
@@ -3789,7 +3820,7 @@ adminlook (Today and Activity: page tests).
   limitation; the privacy page says so).
 - **Community links** (Hoodride.Links): 10 networks, each with its own
   host allowlist (https only; Website any host); a JSON setting; until
-  saved, `config :community_links` (Hood Ride's Discord). Icons
+  saved, none — at hoodride.app, Hood Ride's Discord (runtime.exs). Icons
   `social-*.svg`: Simple Icons (CC0) and Fluent's globe (MIT),
   `social-icons.LICENSE.txt`.
 - **Look** (Hoodride.Brand, BrandFiles): the name fills `{brand}` in
@@ -4828,11 +4859,16 @@ address and a limited Cloudflare key; the rest in the browser.
   already in use is said and left alone, looked at before anything is made.
   The settings stay on the server (`config_src: local`), as by hand. The
   link to Cloudflare's form fills in the permissions
-  (`permissionGroupKeys`; `argotunnel` isn't in their docs, tried on the
-  form 2026-12-30: an unknown one is dropped without a word).
+  (`permissionGroupKeys`; `argotunnel` and `challenge_widgets` aren't in
+  their docs, tried on the form 2026-12-30 and -31: an unknown one is dropped
+  without a word). The same key makes the bot check on sign-in (Turnstile;
+  owner, 2026-12-31: on from the start), for that address only, last: when
+  it can't be made, why is said and the install goes on.
 - **Setup page** (`Hoodride.Setup`, SetupController, `/admin/setup`): open
   only while the installer's mark is there AND nobody is an admin, and only
-  through the one-time link (an hour while setup is open). Google's steps in
+  through the one-time link (an hour while setup is open). The language is
+  asked first (owner, 2026-12-31: the picker in the corner went unseen), the
+  browser's own ticked; kept in the app's cookie. Then Google's steps in
   our words with their exact button names, and our own drawings
   (they fit every language). Real screenshots are in the guides only
   (`docs/images/`; the page links to them): cropped, with example names
@@ -4847,9 +4883,12 @@ address and a limited Cloudflare key; the rest in the browser.
 ### Lists that find, not scan (2026-12-30, owner)
 
 A scan of a big table is kept only where it's needed; a number nobody needs
-is removed instead. Migration 20261230095344: `users_waiting` (applied_at,
-id, only who applied), `users_unapproved` (Home's count of who would need
-approval), `users(name, id)`, `deleted_accounts(hash, at)`.
+is removed instead (Home's count of who would need approval: gone,
+2026-12-31). Migration 20261230095344: `users_waiting` (applied_at, id: only
+those waiting — applied, and not approved, rejected or banned),
+`users(name, id)`, `users_approved` and `users_rejected` (name, id),
+`reports(reporter_id)`, `deleted_accounts(hash, at)`; the old index on
+applied_at is gone (it held everyone, and SQLite went on choosing it).
 - SQLite uses a partial index only when the query says its condition the same
   way: `applied_at IS NOT NULL`, not Ecto's `NOT (… IS NULL)` (hence the
   fragment in Approvals).
@@ -4912,7 +4951,9 @@ approval), `users(name, id)`, `deleted_accounts(hash, at)`.
   file and the commit built — handed from build like the SHA-256, `git
   rev-parse HEAD`, never GITHUB_SHA, whose value for an annotated tag isn't
   documented), checks the signature against `deploy/release.pub`, and
-  publishes the three files by name (`--verify-tag`).
+  publishes the four files by name (`--verify-tag`): the app, its signature,
+  its checksum, and the one-command installer — deploy/install.sh at the
+  tagged commit, asked of GitHub, stamped with this version.
   GitHub's secure-use guide: actions pinned to full commits, exact
   permissions per job (release.yml: none at the top; checks.yml:
   read-only), no caches, GitHub's values reach
@@ -5013,7 +5054,7 @@ approval), `users(name, id)`, `deleted_accounts(hash, at)`.
   a release whose history doesn't hold the running one's commit. Publish
   first removes a DRAFT a failed run left on the tag (never a published
   release), then makes the release a DRAFT, checks its
-  three files are all there, then publishes it (GitHub: with immutable
+  four files are all there, then publishes it (GitHub: with immutable
   releases, a published one never changes and its tag can't be used again
   — so a release found wrong AFTER it's published takes the next COUNT;
   a run that failed before publishing is simply re-run on the same tag,
@@ -5368,7 +5409,7 @@ approval), `users(name, id)`, `deleted_accounts(hash, at)`.
   that tried to (muting it for her own block or cancel; marks, a resend of
   her cancel) had a rare hole, and the reviews found one each round
   (rounds 4–20). Deleted. Only what the server SAID is said with a
-  reason: "Blocked.", "Driver can't take this one", "Request cancelled" —
+  reason: "Blocked", "Driver can't take this one", "Request cancelled" —
   once per cancel wish (`cancelIntent`), on the cancel's ok (not one
   answered "nothing was there": `{done: false}`) or `cancel_done` (her
   Cancel, answered "accepted", carried out when the Accept failed). A
@@ -5628,7 +5669,7 @@ approval), `users(name, id)`, `deleted_accounts(hash, at)`.
   inline style: the site's CSP) instead of the sign-in. The code is a fixed
   picture of `https://hoodride.app`, so it's shown only there
   (`Brand.qr_host/0`, `PageController.qr_shown?/1` — round 40): any other
-  install's desktop gets only the "or go to {address}" line. The app never starts
+  install's desktop gets only "Go to {address} on your phone". The app never starts
   there — no map, no `/api/state`, no connection. The privacy policy and
   Terms open on any device (Google's review reads them), and the screen
   keeps what Hood Ride is (Google's home-page rule).

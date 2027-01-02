@@ -39,17 +39,6 @@ defmodule Hoodride.ApprovalsTest do
       assert Approvals.set_mode("sometimes", "google:a") == {:error, :mode}
       assert Approvals.mode() == "drivers"
     end
-
-    test "how many accounts would need approval — admins and the approved not counted" do
-      _ = user("g-1")
-      _ = user("g-2")
-      a = user("g-adm")
-      Repo.insert_all("admins", [%{identity: "google:g-adm", inserted_at: 1}])
-      ok = user("g-ok")
-      :ok = Approvals.approve(ok.id, "google:adm")
-      assert a
-      assert Approvals.needing_count() == 2
-    end
   end
 
   describe "Drivers only" do
@@ -100,6 +89,170 @@ defmodule Hoodride.ApprovalsTest do
       refute Approvals.may_use?(u)
       :ok = Approvals.set_mode("off", "google:a")
       assert Approvals.may_use?(u)
+    end
+  end
+
+  # (owner, 2026-12-31) with Everyone on, opening the app asks by itself; the
+  # setting then made Drivers only, someone who never asked to drive stood in
+  # the queue as if they had
+  describe "Everyone left: who asked only by opening the app" do
+    test "out of the queue — for Drivers only and for Off" do
+      for mode <- ["drivers", "off"] do
+        :ok = Approvals.set_mode("everyone", "google:a")
+        u = user("g-auto-#{mode}")
+        :ok = Approvals.apply(u.id)
+        assert Approvals.waiting_count() == 1
+        :ok = Approvals.set_mode(mode, "google:a")
+        assert Approvals.waiting() == [], mode
+        assert Approvals.status(Accounts.get_user(u.id)) == {:none, nil}
+      end
+    end
+
+    test "asked to drive before Everyone was on: still there" do
+      :ok = Approvals.set_mode("drivers", "google:a")
+      u = user("g-drv")
+      :ok = Approvals.apply(u.id)
+      Repo.update_all(from(x in "users", where: x.id == ^u.id), set: [applied_at: 1000])
+      :ok = Approvals.set_mode("everyone", "google:a")
+      :ok = Approvals.set_mode("drivers", "google:a")
+      assert [%{id: id}] = Approvals.waiting()
+      assert id == u.id
+    end
+
+    test "Everyone saved again meanwhile: still since it was first on" do
+      :ok = Approvals.set_mode("everyone", "google:a")
+      u = user("g-auto")
+      :ok = Approvals.apply(u.id)
+      Repo.update_all(from(x in "users", where: x.id == ^u.id), set: [applied_at: 1000])
+
+      Repo.update_all(from(s in "settings", where: s.key == "approval_everyone_at"),
+        set: [value: "1000"]
+      )
+
+      _ = Admin.reload_settings()
+      :ok = Approvals.set_mode("everyone", "google:a")
+      assert [_] = Approvals.waiting()
+      :ok = Approvals.set_mode("drivers", "google:a")
+      assert Approvals.waiting() == []
+    end
+
+    # (review, 2027-01-01) approved, banned or made an admin meanwhile: their
+    # own asking, by opening the app, came back later as "asked to drive"
+    test "approved, banned or an admin when it's turned off — undone later: never in the queue" do
+      :ok = Approvals.set_mode("everyone", "google:a")
+      [ok, ban, adm] = for s <- ["g-ok", "g-ban", "g-adm"], do: user(s)
+      for u <- [ok, ban, adm], do: :ok = Approvals.apply_opening(u.id)
+      :ok = Approvals.approve(ok.id, "google:a")
+      Repo.update_all(from(x in "users", where: x.id == ^ban.id), set: [banned_at: 5])
+      Repo.insert_all("admins", [%{identity: "google:g-adm", inserted_at: 5}])
+      :ok = Approvals.set_mode("drivers", "google:a")
+
+      :ok = Approvals.take_back(ok.id, "google:a")
+      Repo.update_all(from(x in "users", where: x.id == ^ban.id), set: [banned_at: nil])
+      Repo.delete_all("admins")
+      assert Approvals.waiting() == []
+      for u <- [ok, ban, adm], do: assert(Accounts.get_user(u.id).applied_at == nil)
+    end
+
+    # (round 2) turned down meanwhile, then approved, and that taken back
+    test "turned down when it's turned off: still told why; approved and taken back later: not in the queue" do
+      :ok = Approvals.set_mode("everyone", "google:a")
+      u = user("g-no")
+      :ok = Approvals.apply_opening(u.id)
+      :ok = Approvals.reject(u.id, "Not here", "google:a")
+      :ok = Approvals.set_mode("drivers", "google:a")
+      assert Approvals.status(Accounts.get_user(u.id)) == {:rejected, "Not here"}
+      :ok = Approvals.approve(u.id, "google:a")
+      :ok = Approvals.take_back(u.id, "google:a")
+      assert Approvals.waiting() == []
+      assert Approvals.status(Accounts.get_user(u.id)) == {:none, nil}
+    end
+
+    # (two admins at once: the other's save is in the database, this one's
+    # copy in memory not yet)
+    test "another admin's Everyone just saved: what was on is the database's, not memory's" do
+      :ok = Approvals.set_mode("drivers", "google:a")
+      u = user("g-auto")
+      :ok = Approvals.apply(u.id)
+      now = System.os_time(:second)
+
+      Repo.insert_all(
+        "settings",
+        [
+          %{key: "approval", value: "everyone", updated_at: now},
+          %{key: "approval_everyone_at", value: "#{now - 5}", updated_at: now}
+        ],
+        on_conflict: {:replace, [:value]},
+        conflict_target: :key
+      )
+
+      :ok = Approvals.set_mode("off", "google:b")
+      assert Accounts.get_user(u.id).applied_at == nil
+      assert Admin.setting("approval_everyone_at") == nil
+    end
+
+    test "a restart meanwhile: cleared all the same" do
+      :ok = Approvals.set_mode("everyone", "google:a")
+      u = user("g-auto")
+      :ok = Approvals.apply_opening(u.id)
+      Admin.forget_settings()
+      :ok = Approvals.set_mode("drivers", "google:a")
+      assert Approvals.waiting() == []
+    end
+
+    # (a server with Everyone on since before the time was kept — updated
+    # meanwhile: the activity log has it)
+    test "on since before the update: the time from the log — since first on, not the last save" do
+      :ok = Approvals.set_mode("drivers", "google:a")
+      early = user("g-early")
+      :ok = Approvals.apply(early.id)
+      Repo.update_all(from(x in "users", where: x.id == ^early.id), set: [applied_at: 500])
+      Repo.update_all("admin_actions", set: [at: 400])
+      :ok = Approvals.set_mode("everyone", "google:a")
+      Repo.update_all(from(x in "admin_actions", where: x.note == "everyone"), set: [at: 1000])
+      auto = user("g-auto")
+      :ok = Approvals.apply(auto.id)
+      Repo.update_all(from(x in "users", where: x.id == ^auto.id), set: [applied_at: 1500])
+      :ok = Approvals.set_mode("everyone", "google:a")
+      :ok = Admin.delete_setting("approval_everyone_at")
+      :ok = Approvals.set_mode("drivers", "google:a")
+      assert Enum.map(Approvals.waiting(), & &1.id) == [early.id]
+    end
+
+    test "no time known at all: nobody taken out on a guess" do
+      :ok = Approvals.set_mode("everyone", "google:a")
+      :ok = Approvals.apply(user("g-auto").id)
+      :ok = Admin.delete_setting("approval_everyone_at")
+      Repo.delete_all("admin_actions")
+      :ok = Approvals.set_mode("drivers", "google:a")
+      assert [_] = Approvals.waiting()
+    end
+
+    # (opening the app read "Everyone" the moment before it was turned off)
+    test "opening the app as Everyone is turned off: never in the queue" do
+      u = user("g-late")
+
+      for mode <- ["drivers", "off"] do
+        :ok = Approvals.set_mode(mode, "google:a")
+        assert Approvals.apply_opening(u.id) == :off
+        assert Accounts.get_user(u.id).applied_at == nil
+      end
+
+      :ok = Approvals.set_mode("everyone", "google:a")
+      assert Approvals.apply_opening(u.id) == :ok
+      assert is_integer(Accounts.get_user(u.id).applied_at)
+    end
+
+    test "decided already: the decision kept" do
+      :ok = Approvals.set_mode("everyone", "google:a")
+      yes = user("g-yes")
+      no = user("g-no")
+      for u <- [yes, no], do: :ok = Approvals.apply(u.id)
+      :ok = Approvals.approve(yes.id, "google:a")
+      :ok = Approvals.reject(no.id, "no", "google:a")
+      :ok = Approvals.set_mode("drivers", "google:a")
+      assert Approvals.status(Accounts.get_user(yes.id)) == {:approved, nil}
+      assert Approvals.status(Accounts.get_user(no.id)) == {:rejected, "no"}
     end
   end
 

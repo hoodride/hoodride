@@ -104,6 +104,24 @@ test("each exact-string term names an English string that's there", () => {
   assert.deepEqual(gone, []);
 });
 
+// (owner, 2027-01-01: "don't miss anything in the glossary") every
+// ready-made word the app offers or shows for a kept value is a term here:
+// one added to its list later, and not here, fails — found by the lists
+// themselves, never by memory
+test("every ready-made word is a glossary term: payments, car colors, report reasons, the stand-in name", () => {
+  const src = (f) => readFileSync(join(here, "..", f), "utf8");
+  const list = (text, rx) => [...rx.exec(text)[1].matchAll(/"([^"]+)"/g)].map((m) => m[1]);
+  const words = [
+    ...list(src("priv/static/payments.js"), /SUGGEST = \[([^\]]+)\]/),
+    ...list(src("priv/static/car.js"), /COLORS = \[([^\]]+)\]/),
+    ...[...src("lib/hoodride_web/controllers/admin_people_controller.ex").matchAll(/defp reason_label\(lang, [^)]+\), do: I18n\.t\(lang, "([^"]+)"\)/g)].map((m) => m[1]),
+    ...[...src("priv/static/index.html").matchAll(/name="report-reason"[^>]*> <span data-t>([^<]+)</g)].map((m) => m[1]),
+    "Neighbor", "Free ride", "Home", "Work",
+  ];
+  assert.ok(words.length >= 2 + 14 + 7 + 7 + 4, `${words.length} words found`);
+  assert.deepEqual(words.filter((w) => termsOf(w).length === 0), []);
+});
+
 for (const [lang, g] of Object.entries(G.langs)) {
   test(`${lang}: one word for each key term`, () => {
     const exempt = new Set(g.exempt.map((e) => `${e.term}\u0000${e.msgid}`));

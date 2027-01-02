@@ -120,9 +120,13 @@ defmodule HoodrideWeb.ChatAndPinTest do
   # (owner, 2026-12-05 — the sweep after rounds Q4/R2) a background redraw
   # of the situation line leaves a message up its time; her own taps
   # (setBanner) replace it
+  # — only one that stays until closed (its ✕) gives way, once there's a
+  # line to show (2026-12-30, journey `blockedstays`)
   test "the background redraw waits for a message banner" do
     assert @app =~
-             ~r/function refreshSituation\(\) \{\s*if \(!bannerTimer\) setBanner\(contextBanner\(\)\);\s*\}/
+             ~r/function refreshSituation\(\) \{\s*const line = contextBanner\(\);\s*if \(!bannerTimer \|\| \(line && bannerCloses\(\)\)\) setBanner\(line\);\s*\}/
+
+    assert @app =~ ~s[const bannerCloses = () => !!$("banner").querySelector(".banner-close");]
   end
 
   describe "the meetup pin" do

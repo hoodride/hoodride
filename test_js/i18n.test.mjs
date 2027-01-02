@@ -306,3 +306,19 @@ test("{brand} in a right-to-left page: isolated; left to right: as it is", () =>
     delete globalThis.document;
   }
 });
+
+// (owner, 2026-12-31) a short message on its own: no period at the end, in
+// any language's mark; anything else as it is
+test("short: the final mark gone, nothing else", () => {
+  for (const [said, shown] of [
+    ["Report sent.", "Report sent"],
+    ["ブロックしました。", "ブロックしました"],
+    ["मंज़ूर किया गया।", "मंज़ूर किया गया"],
+    ["ጸድቋል።", "ጸድቋል"],
+    ["منظور کر لیا گیا۔", "منظور کر لیا گیا"],
+    ["อนุมัติแล้ว", "อนุมัติแล้ว"],
+    ["One. Two.", "One. Two"],
+    ["Really?", "Really?"],
+  ])
+    assert.equal(I.short(said), shown);
+});

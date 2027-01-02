@@ -41,10 +41,6 @@ msgstr "Αποδοχή…"
 msgid "Accounts"
 msgstr "Λογαριασμοί"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Accounts that would need approval now: {n}"
-msgstr "Λογαριασμοί που θα χρειάζονταν έγκριση τώρα: {n}"
-
 #: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex
 msgid "Activity"
 msgstr "Δραστηριότητα"
@@ -151,7 +147,7 @@ msgid "Amounts in ride requests and Trips are shown in it."
 msgstr "Τα ποσά στα αιτήματα διαδρομής και στις Διαδρομές εμφανίζονται σε αυτό."
 
 #: priv/static/app.js
-msgid "An admin sees your name and photo, and approves or turns it down."
+msgid "An admin sees your name and photo, and approves or rejects your application."
 msgstr "Ένας διαχειριστής βλέπει το όνομα και τη φωτογραφία σας και εγκρίνει ή απορρίπτει."
 
 #: priv/static/app.js
@@ -333,7 +329,7 @@ msgstr "Έγινε αποκλεισμός."
 
 #: priv/static/app.js
 msgid "Blocked. To undo it, tap your profile picture at the top left, then Blocked people at the bottom."
-msgstr "Έγινε αποκλεισμός. Για αναίρεση, πάτησε την εικόνα προφίλ σου πάνω αριστερά και μετά Αποκλεισμένα άτομα στο κάτω μέρος."
+msgstr "Έγινε αποκλεισμός. Για αναίρεση, πάτησε τη φωτογραφία προφίλ σου πάνω αριστερά και μετά Αποκλεισμένα άτομα στο κάτω μέρος."
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -403,7 +399,7 @@ msgstr "Ακύρωση αιτήματος: {name}"
 msgid "Cancel your ride request first"
 msgstr "Ακύρωσε πρώτα το αίτημα διαδρομής σου"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Cancel your ride request first."
 msgstr "Ακύρωσε πρώτα το αίτημα διαδρομής σου."
 
@@ -425,7 +421,7 @@ msgstr "Αλλαγή"
 
 #: priv/static/index.html
 msgid "Change it anytime: tap your profile picture at the top left, then {setting}"
-msgstr "Άλλαξέ το όποτε θέλεις: πάτησε την εικόνα προφίλ σου πάνω αριστερά και μετά {setting}"
+msgstr "Άλλαξέ το όποτε θέλεις: πάτησε τη φωτογραφία προφίλ σου πάνω αριστερά και μετά {setting}"
 
 #: priv/static/app.js
 msgid "Change on {provider} ↗"
@@ -478,6 +474,10 @@ msgstr "Έλεγχος ότι η εφαρμογή απαντά"
 #: priv/static/app.js
 msgid "Checking…"
 msgstr "Γίνεται έλεγχος…"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Choose your language"
+msgstr "Επιλέξτε τη γλώσσα σας"
 
 #: lib/hoodride_web/controllers/setup_controller.ex
 msgid "Choose {external}, then press {next}."
@@ -538,6 +538,10 @@ msgstr "Πρόβλημα σύνδεσης — νέα προσπάθεια"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Contact email"
 msgstr "Email επικοινωνίας"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Continue"
+msgstr "Συνέχεια"
 
 #: priv/static/index.html
 msgid "Continue with Facebook"
@@ -641,7 +645,7 @@ msgstr "Δεν ήταν δυνατή η σύνδεση με το {brand} — δ�
 
 #: priv/static/googlerefresh.js
 msgid "Couldn't refresh automatically — tap your profile picture at the top left, then Change, then Refresh from Google"
-msgstr "Δεν ήταν δυνατή η αυτόματη ανανέωση — πάτησε την εικόνα προφίλ σου πάνω αριστερά, μετά Αλλαγή και μετά Ανανέωση από Google"
+msgstr "Δεν ήταν δυνατή η αυτόματη ανανέωση — πάτησε τη φωτογραφία προφίλ σου πάνω αριστερά, μετά Αλλαγή και μετά Ανανέωση από Google"
 
 #: priv/static/googlerefresh.js
 msgid "Couldn't refresh right now — try again later"
@@ -796,7 +800,7 @@ msgstr "Ο οδηγός δεν μπορεί να αναλάβει αυτή τη 
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Drivers online now"
-msgstr "Οδηγοί συνδεδεμένοι τώρα"
+msgstr "Οδηγοί σε υπηρεσία τώρα"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Drivers only"
@@ -822,7 +826,7 @@ msgstr "Τέλος διαδρομής"
 msgid "End your ride first"
 msgstr "Τελείωσε πρώτα τη διαδρομή σου"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "End your ride first."
 msgstr "Τελείωσε πρώτα τη διαδρομή σου."
 
@@ -877,6 +881,10 @@ msgstr "Επιστρέψτε στο τερματικό σας και εκτελ�
 #: priv/static/notfound.html
 msgid "Go to {brand}"
 msgstr "Μετάβαση στο {brand}"
+
+#: priv/static/index.html
+msgid "Go to {site} on your phone"
+msgstr "Πήγαινε στο {site} από το κινητό σου"
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -1132,7 +1140,7 @@ msgstr "Εφαρμογή πλοήγησης"
 msgid "Need a ride"
 msgstr "Χρειάζομαι διαδρομή"
 
-#: priv/static/app.js
+#: lib/hoodride_web/admin_page.ex, priv/static/app.js
 msgid "Neighbor"
 msgstr "Γείτονας"
 
@@ -1168,7 +1176,7 @@ msgstr "Καμία ένσταση σε αναμονή."
 msgid "No decided appeals."
 msgstr "Δεν υπάρχουν αποφασισμένες ενστάσεις."
 
-#: priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, priv/static/index.html
 msgid "No languages found"
 msgstr "Δεν βρέθηκαν γλώσσες"
 
@@ -1620,7 +1628,7 @@ msgstr "Οι επιβάτες τα βλέπουν στην κάρτα σας"
 
 #: priv/static/app.js
 msgid "Riders see these on your card. Add one to go online."
-msgstr "Οι επιβάτες τα βλέπουν στην κάρτα σας. Προσθέστε έναν για να συνδεθείτε."
+msgstr "Οι επιβάτες τα βλέπουν στην κάρτα σας. Προσθέστε έναν για να μπείτε σε υπηρεσία."
 
 #: priv/static/app.js, priv/static/index.html
 msgid "Riders see this so they can find you"
@@ -1710,7 +1718,7 @@ msgstr "Αναζήτηση"
 msgid "Search by name"
 msgstr "Αναζήτηση με όνομα"
 
-#: priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, priv/static/index.html
 msgid "Search languages"
 msgstr "Αναζήτηση γλωσσών"
 
@@ -1786,7 +1794,7 @@ msgstr "Εμφάνιση ή απόκρυψη των αναφορών του χά
 msgid "Shown wherever the app shows its car or raised hand — on buttons and the map."
 msgstr "Εμφανίζεται όπου η εφαρμογή δείχνει το αυτοκίνητο ή το σηκωμένο χέρι — σε κουμπιά και στον χάρτη."
 
-#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex, lib/hoodride_web/controllers/setup_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Sign in with Google"
 msgstr "Σύνδεση με Google"
 
@@ -1800,7 +1808,7 @@ msgstr "Αποσύνδεση"
 
 #: lib/hoodride_web/admin_page.ex
 msgid "Sign out of admin"
-msgstr "Έξοδος από τον διαχειριστή"
+msgstr "Αποσύνδεση από τον διαχειριστή"
 
 #: priv/static/index.html
 msgid "Sign out on all your devices?"
@@ -1810,7 +1818,7 @@ msgstr "Αποσύνδεση σε όλες τις συσκευές σου;"
 msgid "Sign-in didn't work — try again."
 msgstr "Η σύνδεση δεν πέτυχε — δοκίμασε ξανά."
 
-#: lib/hoodride_web/admin_auth.ex, lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/auth_controller.ex
+#: lib/hoodride_web/admin_auth.ex, lib/hoodride_web/controllers/admin_controller.ex
 msgid "Sign-in is busy right now — try again in a moment."
 msgstr "Η σύνδεση έχει πολύ κίνηση αυτή τη στιγμή — δοκίμασε ξανά σε λίγο."
 
@@ -1863,6 +1871,10 @@ msgstr "Ακόμα εντοπίζουμε πού είσαι — δοκίμασε
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Stop their reports"
 msgstr "Διακοπή των αναφορών του"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Switch accounts"
+msgstr "Αλλαγή λογαριασμού"
 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Switched back to {old}, which didn't answer."
@@ -2084,7 +2096,7 @@ msgstr "Πάρα πολλές προσπάθειες — περίμενε λίγ
 msgid "Trips"
 msgstr "Διαδρομές"
 
-#: lib/hoodride_web/controllers/page_controller.ex, priv/static/app.js
+#: lib/hoodride_web/controllers/page_controller.ex, lib/hoodride_web/sign_in_page.ex, priv/static/app.js
 msgid "Try again"
 msgstr "Δοκίμασε ξανά"
 
@@ -2144,7 +2156,7 @@ msgstr "Έως 10 μέρη — αφαίρεσε ένα για να προσθέ�
 msgid "Update asked for"
 msgstr "Ζητήθηκε ενημέρωση"
 
-#: priv/static/app.js
+#: lib/hoodride_web/admin_page.ex, priv/static/app.js
 msgid "Update available — tap to reload"
 msgstr "Υπάρχει ενημέρωση — πάτησε για επαναφόρτωση"
 
@@ -2351,6 +2363,10 @@ msgstr "Το αυτοκίνητό σου"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Your community's pages, shown under the sign-in buttons and in the app's menu. Leave a box empty to hide it."
 msgstr "Οι σελίδες της κοινότητάς σας, κάτω από τα κουμπιά σύνδεσης και στο μενού της εφαρμογής. Αφήστε ένα πεδίο κενό για να το κρύψετε."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Your legal pages don't have your details yet. Add your name or your company's name, and a contact email."
+msgstr "Οι νομικές σελίδες σας δεν έχουν ακόμα τα στοιχεία σας. Προσθέστε το όνομά σας ή το όνομα της εταιρείας σας και ένα email επικοινωνίας."
 
 #: priv/static/app.js
 msgid "Your name and photo come from {provider}"

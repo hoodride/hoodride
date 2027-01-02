@@ -4,7 +4,8 @@ defmodule Hoodride.LinksTest do
   Hoodride.Links): the admin sets the install's own pages on Discord,
   WhatsApp, Telegram, Facebook, Instagram, X, TikTok, YouTube, Reddit and
   a website — each optional, https only, on that network's own address.
-  Never set: Hood Ride's Discord, as before (config). Shown where the
+  Never set: Hood Ride's Discord at hoodride.app, none on any other
+  server (config/runtime.exs). Shown where the
   Discord mark was: under the sign-in buttons and in the menu.
   """
   use Hoodride.DataCase, async: false
@@ -25,6 +26,33 @@ defmodule Hoodride.LinksTest do
 
   test "never set: Hood Ride's Discord (config), as before" do
     assert Links.current() == [{"discord", "https://discord.gg/ehce7eGQFt"}]
+  end
+
+  # (owner, 2026-12-31) a new install showed Hood Ride's Discord as its own:
+  # its people were sent there. Only hoodride.app starts with it
+  test "on a server: hoodride.app starts with its Discord, any other address with none" do
+    env = %{
+      "PHX_HOST" => nil,
+      "SECRET_KEY_BASE" => String.duplicate("k", 64),
+      "DATABASE_PATH" => "/tmp/x.db"
+    }
+
+    before = Map.new(env, fn {k, _} -> {k, System.get_env(k)} end)
+    on_exit(fn -> System.put_env(before) end)
+
+    links = fn host ->
+      System.put_env(%{env | "PHX_HOST" => host})
+
+      Config.Reader.merge(
+        Config.Reader.read!("config/config.exs", env: :prod),
+        Config.Reader.read!("config/runtime.exs", env: :prod)
+      )[:hoodride][:community_links]
+    end
+
+    assert links.("hoodride.app") == [{"discord", "https://discord.gg/ehce7eGQFt"}]
+
+    for host <- ~w(rides.example.com example.com test.hoodride.app),
+        do: assert(links.(host) == [], host)
   end
 
   test "saved: the ones filled in, in the list's order; empty ones gone; recorded" do

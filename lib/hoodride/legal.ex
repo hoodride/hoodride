@@ -42,6 +42,19 @@ defmodule Hoodride.Legal do
   def country, do: Admin.setting("operator_country") || @default_country
   def server_country, do: Admin.setting("server_country") || @default_country
 
+  @doc """
+  Does this install (at `host`) still show Hood Ride's own name or email on
+  its Privacy Policy or Terms (owner, 2026-12-31)? At hoodride.app they're
+  true; elsewhere its people would write to someone else about their data.
+  (The Terms show the email only, so the name matters on the Privacy Policy.)
+  """
+  def unset?(host) do
+    host != Brand.qr_host() and
+      (own_page("privacy") == nil or own_page("terms") == nil) and
+      (email() == @default_email or
+         (own_page("privacy") == nil and operator() == @default_operator))
+  end
+
   @doc "The admin's own page for `name` (\"privacy\" | \"terms\"), or nil."
   def own_page("privacy"), do: Admin.setting("privacy_url")
   def own_page("terms"), do: Admin.setting("terms_url")

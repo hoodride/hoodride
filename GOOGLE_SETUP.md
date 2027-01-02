@@ -5,7 +5,9 @@ your copy needs its own keys, because only you can own the Google Cloud
 project behind them. (Hood Ride never asks Google for anyone's email
 address: only their name and photo.)
 
-Below, `YOUR-DOMAIN` is your site's address, like `rides.example.com`.
+Below, `YOUR-DOMAIN` is your site's address: `example.com` or
+`rides.example.com`, both work. The pictures show `rides.example.com`: put
+yours there.
 
 **Installed with the one-line install?** Your setup page walks you through
 this and saves the keys itself: use that instead of step 8 below (the steps
@@ -20,7 +22,9 @@ Google's pages 2026-12-30).
 1. Open **[2-Step Verification](https://myaccount.google.com/signinoptions/twosv)**
    and turn it on, if it's off: Google asks for it first.
 2. Open **[New Project](https://console.cloud.google.com/projectcreate)**,
-   type any name, and press **Create**.
+   type any name, and press **Create**. (The first time, Google may ask for
+   your country and to agree to its terms first. If it offers a free trial or
+   asks for a card, skip that: this needs neither.)
 
    ![Project name, then Create](docs/images/google-project.png)
 3. Wait for the message that it's made (under the bell, top right) and press
@@ -62,16 +66,26 @@ Google's pages 2026-12-30).
 7. Copy the **Client ID** and the **Client secret** before you close that
    window: Google never shows the secret again. (Lost it? Open
    **[Clients](https://console.cloud.google.com/auth/clients)**, choose
-   yours, and press **Add secret** for a new one.)
+   yours, and press **Add secret** for a new one. Greyed out? Two is the
+   most: **Disable**, then delete, one your site doesn't use.)
+   **Setting it up by hand?** Keep both in a note, and go back to
+   [step 5 there](SELF_HOSTING.md#setting-it-up-by-hand).
 
    ![The copy buttons beside Client ID and Client secret](docs/images/google-keys.png)
-8. Put them in your server's settings, `/etc/hoodride/env`:
+8. Open your server's settings, and put each after the `=` of its line:
+   ```
+   sudo nano /etc/hoodride/env
+   ```
    ```
    GOOGLE_CLIENT_ID=…
    GOOGLE_CLIENT_SECRET=…
    ```
-   then `sudo systemctl restart hoodride`. Keep the secret private: never
-   put it in the code or in git.
+   Save (Ctrl and O, Enter, then Ctrl and X). Keep the secret private: never
+   put it in the code or in git. Then restart the app. (Setting it up by hand,
+   and not at step 7 there yet? There's nothing to restart: skip this.)
+   ```
+   sudo systemctl restart hoodride
+   ```
 
 Under **Data Access** there's nothing to add: Hood Ride only uses the basic
 sign-in scopes (`openid` and `profile`).
@@ -87,7 +101,7 @@ step 6 **exactly**:
   (no `www.` unless you use it, no `/` at the end);
 - the path is exactly `/auth/google/callback`.
 
-Changes in Google's console can take a few minutes to apply.
+A change at Google can take from 5 minutes to a few hours to work.
 
 ## 3. Who can sign in
 
@@ -104,9 +118,18 @@ Before you open your site to people:
 1. Open **[Branding](https://console.cloud.google.com/auth/branding)**. Your
    project's name must be at the top of the page: if it's another one, press
    it and choose yours. Then fill in, under **App domain**:
-   - **Application home page**: `https://YOUR-DOMAIN`
-   - **Application privacy policy link**: `https://YOUR-DOMAIN/privacy`
-   - **Application terms of service link**: `https://YOUR-DOMAIN/terms`
+   - **Application home page**:
+     ```
+     https://YOUR-DOMAIN
+     ```
+   - **Application privacy policy link**:
+     ```
+     https://YOUR-DOMAIN/privacy
+     ```
+   - **Application terms of service link**:
+     ```
+     https://YOUR-DOMAIN/terms
+     ```
 
    Leave the logo empty for now, and press **Save**.
 
@@ -163,12 +186,23 @@ On `localhost`, the **Continue with Google** button signs you in as a test
 user instead, so you don't need keys to try Hood Ride. To try real Google
 there:
 
-1. Add `http://localhost:4000/auth/google/callback` to the redirect URIs
-   (step 6 above).
+1. Add this to the redirect URIs (step 6 above):
+   ```
+   http://localhost:4000/auth/google/callback
+   ```
 2. Start the app with the keys:
-   - PowerShell: `$env:GOOGLE_CLIENT_ID = "…"; $env:GOOGLE_CLIENT_SECRET = "…"; mix phx.server`
-   - macOS/Linux: `GOOGLE_CLIENT_ID=… GOOGLE_CLIENT_SECRET=… mix phx.server`
-3. Open **http://localhost:4000/auth/google** directly.
+   - PowerShell:
+     ```
+     $env:GOOGLE_CLIENT_ID = "…"; $env:GOOGLE_CLIENT_SECRET = "…"; mix phx.server
+     ```
+   - macOS/Linux:
+     ```
+     GOOGLE_CLIENT_ID=… GOOGLE_CLIENT_SECRET=… mix phx.server
+     ```
+3. Open this directly:
+   ```
+   http://localhost:4000/auth/google
+   ```
 
 ## Facebook sign-in (optional)
 
@@ -179,21 +213,42 @@ keys are set. (hoodride.app doesn't use it.)
    Create app** → use case "Authenticate and request data from users with
    Facebook Login".
 2. **Facebook Login → Settings** → Valid OAuth Redirect URIs:
-   `https://YOUR-DOMAIN/auth/facebook/callback`
-3. **App settings → Basic:** Privacy Policy URL `https://YOUR-DOMAIN/privacy`;
-   **User data deletion → Data deletion instructions URL**
-   `https://YOUR-DOMAIN/privacy#delete-account`; an app icon and category.
+   ```
+   https://YOUR-DOMAIN/auth/facebook/callback
+   ```
+3. **App settings → Basic:** Privacy Policy URL:
+   ```
+   https://YOUR-DOMAIN/privacy
+   ```
+   **User data deletion → Data deletion instructions URL**:
+   ```
+   https://YOUR-DOMAIN/privacy#delete-account
+   ```
+   An app icon and category.
    Copy the **App ID** and **App Secret**.
 4. Permissions: only `public_profile` (no App Review needed). Never `email`.
-5. In `/etc/hoodride/env`: `FACEBOOK_APP_ID=…` and `FACEBOOK_APP_SECRET=…`,
-   then `sudo systemctl restart hoodride`.
+5. Open your server's settings, and put each after the `=` of its line:
+   ```
+   sudo nano /etc/hoodride/env
+   ```
+   ```
+   FACEBOOK_APP_ID=…
+   FACEBOOK_APP_SECRET=…
+   ```
+   Save (Ctrl and O, Enter, then Ctrl and X), then restart the app:
+   ```
+   sudo systemctl restart hoodride
+   ```
 6. Switch the app from **Development** to **Live** (until then, only people
    with a role on the app can sign in).
 
 Built to Facebook's documentation but not yet tried against real Facebook:
 sign in once yourself before inviting anyone.
 
-## Turnstile: a bot check on sign-in (optional, recommended)
+## Turnstile: the bot check on sign-in
+
+**Installed with the one-line install?** It's on already, unless the
+installer said it couldn't set it up. The steps here do it by hand.
 
 Cloudflare Turnstile tells a person from a script when someone taps
 **Continue with Google** (or Facebook). For nearly everyone it's invisible;
@@ -205,38 +260,58 @@ free, with no limit on checks (Cloudflare's plans page).
 It's **off until both keys are set**, so you can deploy first and add the
 keys whenever you like. Signing in works exactly as before until then.
 
-**Before you switch it on:** add a line to your privacy policy, for example:
+Hood Ride's privacy policy says so already. **With a policy page of your
+own**, add a line to it, for example:
 "The sign-in screen uses Cloudflare Turnstile to tell people from automated
 programs. Cloudflare processes technical information about your browser
 and connection for this check, under its own privacy policy." (Have your
 own wording reviewed; the privacy page exists in every language you offer.)
 
-1. **Cloudflare dashboard → Turnstile → Add widget.**
+1. [Open Turnstile](https://dash.cloudflare.com/?to=/:account/turnstile) in
+   Cloudflare (log in first), and press **Add widget manually**.
    - Widget name: anything, e.g. `Hood Ride sign-in`.
-   - Hostnames: your domain (e.g. `hoodride.app`).
+   - Region, if it asks: **Rest of World**.
+   - Hostnames: your site's address, without `https://`, like
+     `rides.example.com`; then press **Add "…" as a custom hostname** under
+     the box.
    - Widget mode: **Managed** (invisible unless Cloudflare wants a click).
-   - Pre-clearance: **No**.
-   - Create. Copy the **Site Key** and the **Secret Key**.
-2. **On the server**, add both to the settings file (it's root's alone, so
-   edit it with sudo):
+   - **Skip future security rule challenges for verified visitors**
+     (Cloudflare's pre-clearance): leave it off.
+   - Press **Create**. Copy the **Site Key** and the **Secret Key**.
+     **Setting it up by hand?** Keep both in a note, and go back to
+     [step 5 there](SELF_HOSTING.md#setting-it-up-by-hand).
+2. **On the server**, open the settings file (it's root's alone, so edit it
+   with sudo) and put each key after the `=` of its line. The lines are there
+   already; add them if they aren't. The first is public: it's put on the
+   page. The second
+   is the server's only: never share it.
+
+   [Log in to your server](SELF_HOSTING.md#your-server) (set up by hand: as
+   `hood@`, not `root@`), then:
 
    ```bash
-   sudoedit /etc/hoodride/env
+   sudo nano /etc/hoodride/env
    ```
 
    ```
-   TURNSTILE_SITE_KEY=0x4AAAA…   # public: it's put on the page
-   TURNSTILE_SECRET_KEY=0x4AAAA… # the server's only: never share it
+   TURNSTILE_SITE_KEY=…
+   TURNSTILE_SECRET_KEY=…
    ```
 
-3. **Restart:** `sudo systemctl restart hoodride` (or deploy).
+   Save: Ctrl and O, Enter, then Ctrl and X to leave.
+
+3. **Restart.** (Setting it up by hand, and not at step 7 there yet? There's
+   nothing to restart: skip this, and do step 4 once your site runs.)
+   ```
+   sudo systemctl restart hoodride
+   ```
 4. **Check it's on:** open your site signed out. The page's source has
    `<meta name="hoodride-turnstile" …>`, and tapping **Continue with Google**
    still takes you to Google (after a second's check). Typing
-   `https://YOUR-DOMAIN/auth/google` straight into the address bar now
+   your address with `/auth/google` after it into the address bar now
    lands back on the sign-in screen: a start needs a passed check.
 
-**Turning it off:** remove the two lines and restart.
+**Turning it off:** delete what's after the `=` in both lines, and restart.
 
 **If something's wrong:**
 
@@ -246,8 +321,8 @@ own wording reviewed; the privacy page exists in every language you offer.)
 - *Sign-in goes back to the sign-in screen every time*: the hostname in the
   widget doesn't match your site (step 1), or the secret key is wrong. Check
   both keys. Many failed checks bring one warning, `turnstile: N checks
-  failed` (`deploy/errors.sh` shows it) — scripts trying to sign in, or
-  keys that don't match.
+  failed` ([how to see errors](SELF_HOSTING.md#logs)) — scripts trying to
+  sign in, or keys that don't match.
 - *Cloudflare's check itself is down*: the server asks once more (never
   when Cloudflare says "too many" — a 429, or a 503 with a Retry-After),
   then refuses the sign-in ("Couldn't check right now — try again in a
@@ -257,7 +332,7 @@ own wording reviewed; the privacy page exists in every language you offer.)
   at random) — then ONE
   sign-in tries again: answered, everything is back; not, paused again
   (its Retry-After, else a longer step).
-  The log (`deploy/errors.sh` shows it) says
+  The log ([how to see it](SELF_HOSTING.md#logs)) says
   `turnstile: Cloudflare's check paused …` as it starts and
   `turnstile: Cloudflare's check answered again …` as it ends (how long it
   lasted under "the details"), and `turnstile: Cloudflare's check unavailable …`

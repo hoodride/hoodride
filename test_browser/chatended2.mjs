@@ -159,7 +159,7 @@ await journey("chatended2: an ended row's unread kept and read; her block on it;
   check(JSON.stringify(await rita.eval(`reportAsk.chat.map((m) => m.text + (m.e ? "*" + m.e : ""))`)) === JSON.stringify(["hi Mo*1", "again1*2"]), "from the newer row: the same");
   await rita.eval(`(document.querySelector('input[name="report-reason"][value="harassment"]').checked = true, document.getElementById("report-also-block").checked = false, true)`);
   await rita.click("report-send");
-  await rita.waitFor(`document.getElementById("toast").textContent === "Report sent."`, "Report sent.", 10000);
+  await rita.waitFor(`document.getElementById("toast").textContent === "Report sent"`, "Report sent", 10000);
   const ann = await browser.person("BT-Ce2Ann");
   const code = await serverAsk("admin_link");
   await ann.goto(`${BASE}/admin/claim?code=${code}`);

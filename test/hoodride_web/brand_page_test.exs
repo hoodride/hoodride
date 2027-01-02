@@ -27,13 +27,14 @@ defmodule HoodrideWeb.BrandPageTest do
     refute html =~ "{brand}"
     refute html =~ "{site}"
     # the desktop's line: this site's own address
-    assert html =~ ~r{or go to <span data-t-slot="site">[^<]+</span> on your phone}
+    assert html =~ ~r{Go to <span data-t-slot="site">[^<]+</span> on your phone}
   end
 
   # (round 40) the desktop's QR code is a picture made once, for
   # hoodride.app: on any other address (a copy of the project, a renamed
   # install) it would send a phone to hoodride.app — a different service.
-  # Hidden there, with its "scan this" line; "or go to {site}" stays
+  # Hidden there, with its "scan this" line, and "or go to {site}" says
+  # "Go to {site}": there's nothing before the "or" (2026-12-31)
   test "the desktop's QR code: only on hoodride.app, the address it was made for" do
     assert HoodrideWeb.PageController.qr_shown?("hoodride.app")
     refute HoodrideWeb.PageController.qr_shown?("rides.example.org")
@@ -43,13 +44,22 @@ defmodule HoodrideWeb.BrandPageTest do
     html = page()
     assert html =~ ~s(<div class="desktop-scan" hidden>)
     assert html =~ ~s(src="qr-hoodride.svg?vsn=)
-    assert html =~ "or go to"
+    assert html =~ ~s(<p class="desktop-line desktop-or" hidden data-t>or go to)
+    assert html =~ ~s(<p class="desktop-line desktop-go" data-t>Go to)
 
     # (round 41) and at hoodride.app: shown — the page as made, untouched
     made =
-      String.replace(html, ~s(<div class="desktop-scan" hidden>), ~s(<div class="desktop-scan">))
+      html
+      |> String.replace(~s(<div class="desktop-scan" hidden>), ~s(<div class="desktop-scan">))
+      |> String.replace(~s(desktop-or" hidden data-t>), ~s(desktop-or" data-t>))
+      |> String.replace(~s(desktop-go" data-t>), ~s(desktop-go" hidden data-t>))
 
     assert HoodrideWeb.PageController.qr(made, "hoodride.app") == made
+    # (the file itself, not one made from the page above: one line, not both)
+    file = File.read!("priv/static/index.html")
+    assert file =~ ~s(<div class="desktop-scan">)
+    assert file =~ ~s(<p class="desktop-line desktop-or" data-t>or go to)
+    assert file =~ ~s(<p class="desktop-line desktop-go" hidden data-t>Go to)
     assert HoodrideWeb.PageController.qr(made, "rides.example.org") == html
   end
 

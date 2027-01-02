@@ -39,11 +39,7 @@ msgstr "Приймаємо…"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Accounts"
-msgstr "Акаунти"
-
-#: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Accounts that would need approval now: {n}"
-msgstr "Акаунти, яким зараз знадобиться схвалення: {n}"
+msgstr "Облікові записи"
 
 #: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex
 msgid "Activity"
@@ -151,12 +147,12 @@ msgid "Amounts in ride requests and Trips are shown in it."
 msgstr "У ній показуються суми в запитах на поїздку та в Поїздках."
 
 #: priv/static/app.js
-msgid "An admin sees your name and photo, and approves or turns it down."
-msgstr "Адміністратор бачить ваше ім'я та фото і схвалює або відхиляє."
+msgid "An admin sees your name and photo, and approves or rejects your application."
+msgstr "Адміністратор бачить ваше ім'я та фото і схвалює або відхиляє вашу заявку."
 
 #: priv/static/app.js
 msgid "An admin will look at your account. This screen updates by itself."
-msgstr "Адміністратор перевірить ваш акаунт. Цей екран оновлюється сам."
+msgstr "Адміністратор перевірить ваш обліковий запис. Цей екран оновлюється сам."
 
 #: priv/static/index.html
 msgid "Appeal"
@@ -369,7 +365,7 @@ msgstr "Не вдається підключитися до {brand}. Спроб�
 
 #: priv/static/app.js
 msgid "Can't remove it on this phone"
-msgstr "Прибрати з цього телефона не можна"
+msgstr "Видалити з цього телефона не можна"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Can't report"
@@ -403,7 +399,7 @@ msgstr "Скасувати запит водієві {name}"
 msgid "Cancel your ride request first"
 msgstr "Спершу скасуйте запит на поїздку"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Cancel your ride request first."
 msgstr "Спершу скасуйте запит на поїздку."
 
@@ -480,6 +476,10 @@ msgid "Checking…"
 msgstr "Перевірка…"
 
 #: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Choose your language"
+msgstr "Виберіть мову"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
 msgid "Choose {external}, then press {next}."
 msgstr "Виберіть {external}, потім натисніть {next}."
 
@@ -513,7 +513,7 @@ msgstr "Підтвердьте через Google, що це ви, щоб від�
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Confirm it's you with Google, then tap Remove again."
-msgstr "Підтвердьте через Google, що це ви, потім натисніть «Прибрати» ще раз."
+msgstr "Підтвердьте через Google, що це ви, потім натисніть «Видалити» ще раз."
 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Confirm it's you with Google, then tap Update again."
@@ -521,7 +521,7 @@ msgstr "Підтвердьте через Google, що це ви, потім н�
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Confirmed — tap Remove again."
-msgstr "Підтверджено — натисніть «Прибрати» ще раз."
+msgstr "Підтверджено — натисніть «Видалити» ще раз."
 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Confirmed — tap Update again."
@@ -533,11 +533,15 @@ msgstr "Підключення…"
 
 #: priv/static/app.js
 msgid "Connection problem — retrying"
-msgstr "Проблема зі з’єднанням. Пробуємо знову"
+msgstr "Проблема з підключенням. Пробуємо знову"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Contact email"
 msgstr "Контактний e-mail"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Continue"
+msgstr "Продовжити"
 
 #: priv/static/index.html
 msgid "Continue with Facebook"
@@ -585,7 +589,7 @@ msgstr "Не вдалося перевірити ваш браузер. Дозв
 
 #: priv/static/app.js
 msgid "Couldn't confirm — check Blocked people"
-msgstr "Не вдалося підтвердити. Перевір «Заблоковані»"
+msgstr "Не вдалося підтвердити. Перевірте «Заблоковані»"
 
 #: priv/static/app.js
 msgid "Couldn't copy"
@@ -609,7 +613,7 @@ msgstr "Не вдалося отримати найновішу версію з 
 
 #: priv/static/app.js
 msgid "Couldn't load messages — try again"
-msgstr "Не вдалося завантажити повідомлення. Спробуй ще раз."
+msgstr "Не вдалося завантажити повідомлення. Спробуйте ще раз."
 
 #: priv/static/app.js
 msgid "Couldn't load older chats — tap to try again"
@@ -693,7 +697,7 @@ msgstr "Не вдалося використати цей текст — пер�
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Country of who runs it"
-msgstr "Країна оператора"
+msgstr "Країна того, хто керує сайтом"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Currency"
@@ -797,7 +801,7 @@ msgstr "Водій не може взяти цю поїздку. Спробуй�
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Drivers online now"
-msgstr "Водії онлайн зараз"
+msgstr "Водії зараз на лінії"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Drivers only"
@@ -823,7 +827,7 @@ msgstr "Завершити поїздку"
 msgid "End your ride first"
 msgstr "Спершу завершіть поїздку"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "End your ride first."
 msgstr "Спершу завершіть поїздку."
 
@@ -878,6 +882,10 @@ msgstr "Поверніться в термінал і запустіть ком�
 #: priv/static/notfound.html
 msgid "Go to {brand}"
 msgstr "Перейти в {brand}"
+
+#: priv/static/index.html
+msgid "Go to {site} on your phone"
+msgstr "Відкрийте {site} на телефоні"
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -1133,7 +1141,7 @@ msgstr "Застосунок для навігації"
 msgid "Need a ride"
 msgstr "Потрібна поїздка"
 
-#: priv/static/app.js
+#: lib/hoodride_web/admin_page.ex, priv/static/app.js
 msgid "Neighbor"
 msgstr "Сусід"
 
@@ -1155,7 +1163,7 @@ msgstr "Найновіша версія: {version}"
 
 #: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No account"
-msgstr "Немає акаунта"
+msgstr "Немає облікового запису"
 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "No answer from the server — still asking."
@@ -1169,7 +1177,7 @@ msgstr "Немає оскаржень, що чекають на рішення."
 msgid "No decided appeals."
 msgstr "Немає розглянутих оскаржень."
 
-#: priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, priv/static/index.html
 msgid "No languages found"
 msgstr "Мов не знайдено"
 
@@ -1630,7 +1638,7 @@ msgstr "Це бачать пасажири, щоб знайти вас"
 
 #: priv/static/index.html
 msgid "Riders who leave something in your car can call you. It's sent only to the people you ride with, and never shown on your card."
-msgstr "Пасажири, які щось забудуть у вашому авто, зможуть вам зателефонувати. Він надсилається лише тим, з ким ви їдете, і ніколи не показується у вашій картці."
+msgstr "Пасажири, які щось забудуть у вашій машині, зможуть вам зателефонувати. Він надсилається лише тим, з ким ви їдете, і ніколи не показується у вашій картці."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Rides are counted by the day in this time zone."
@@ -1712,7 +1720,7 @@ msgstr "Пошук"
 msgid "Search by name"
 msgstr "Шукати за іменем"
 
-#: priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, priv/static/index.html
 msgid "Search languages"
 msgstr "Пошук мови"
 
@@ -1788,7 +1796,7 @@ msgstr "Показати або сховати авторів карти"
 msgid "Shown wherever the app shows its car or raised hand — on buttons and the map."
 msgstr "Показується всюди, де застосунок показує машину або підняту руку, — на кнопках і на карті."
 
-#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex, lib/hoodride_web/controllers/setup_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Sign in with Google"
 msgstr "Увійти через Google"
 
@@ -1812,7 +1820,7 @@ msgstr "Вийти на всіх ваших пристроях?"
 msgid "Sign-in didn't work — try again."
 msgstr "Увійти не вдалося — спробуйте ще раз."
 
-#: lib/hoodride_web/admin_auth.ex, lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/auth_controller.ex
+#: lib/hoodride_web/admin_auth.ex, lib/hoodride_web/controllers/admin_controller.ex
 msgid "Sign-in is busy right now — try again in a moment."
 msgstr "Вхід зараз перевантажений. Спробуйте ще раз трохи згодом."
 
@@ -1866,6 +1874,10 @@ msgstr "Ще визначаємо, де ви — спробуйте за мит�
 msgid "Stop their reports"
 msgstr "Заборонити йому скарги"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Switch accounts"
+msgstr "Змінити обліковий запис"
+
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Switched back to {old}, which didn't answer."
 msgstr "Повернуто {old}, яка не відповіла."
@@ -1908,7 +1920,7 @@ msgstr "Умови використання"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "That account is gone."
-msgstr "Цього акаунта більше немає."
+msgstr "Цього облікового запису більше немає."
 
 #: priv/static/app.js
 msgid "That account was deleted"
@@ -2008,7 +2020,7 @@ msgstr "Ці сторінки — шаблон. Ви відповідаєте з
 
 #: priv/static/index.html
 msgid "This account can't use {brand}"
-msgstr "Цей акаунт не може користуватися {brand}"
+msgstr "Цей обліковий запис не може користуватися {brand}"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "This account isn't the admin."
@@ -2024,7 +2036,7 @@ msgstr "Цей браузер не може показати карту. Уві�
 
 #: priv/static/index.html
 msgid "This can't be undone. Your account is removed, you're taken off the map, your conversations are closed, and you're signed out on every device. Signing in again later starts a new account."
-msgstr "Цю дію не можна скасувати. Ваш обліковий запис буде видалено, ви зникнете з карти, ваші чати буде закрито, а вхід буде завершено на всіх пристроях. Якщо згодом ви ввійдете знову, буде створено новий обліковий запис."
+msgstr "Цю дію не можна скасувати. Ваш обліковий запис буде видалено, ви зникнете з карти, ваші чати буде закрито, і ви вийдете з облікового запису на всіх пристроях. Якщо згодом ви ввійдете знову, буде створено новий обліковий запис."
 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "This is the newest version."
@@ -2086,7 +2098,7 @@ msgstr "Забагато спроб — зачекайте кілька хвил
 msgid "Trips"
 msgstr "Поїздки"
 
-#: lib/hoodride_web/controllers/page_controller.ex, priv/static/app.js
+#: lib/hoodride_web/controllers/page_controller.ex, lib/hoodride_web/sign_in_page.ex, priv/static/app.js
 msgid "Try again"
 msgstr "Спробувати ще раз"
 
@@ -2146,7 +2158,7 @@ msgstr "Не більше 10 місць — видаліть одне, щоб д
 msgid "Update asked for"
 msgstr "Запитано оновлення"
 
-#: priv/static/app.js
+#: lib/hoodride_web/admin_page.ex, priv/static/app.js
 msgid "Update available — tap to reload"
 msgstr "Доступне оновлення. Торкніться, щоб перезавантажити"
 
@@ -2214,7 +2226,7 @@ msgstr "білий"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Who needs an admin's OK first. Turned on, accounts made before need it too; admins never do."
-msgstr "Кому спершу потрібна згода адміністратора. Якщо ввімкнути, вона знадобиться й акаунтам, створеним раніше; адміністраторам — ніколи."
+msgstr "Кому спершу потрібна згода адміністратора. Якщо ввімкнути, вона знадобиться й обліковим записам, створеним раніше; адміністраторам — ніколи."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Who runs it (a person or a company)"
@@ -2353,6 +2365,10 @@ msgstr "Ваша машина"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Your community's pages, shown under the sign-in buttons and in the app's menu. Leave a box empty to hide it."
 msgstr "Сторінки вашої спільноти — під кнопками входу та в меню застосунку. Залиште поле порожнім, щоб сховати його."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Your legal pages don't have your details yet. Add your name or your company's name, and a contact email."
+msgstr "На ваших юридичних сторінках ще немає ваших даних. Додайте своє ім'я або назву компанії та контактний e-mail."
 
 #: priv/static/app.js
 msgid "Your name and photo come from {provider}"

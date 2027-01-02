@@ -62,6 +62,62 @@ defmodule HoodrideWeb.AdminWebTest do
   end
 
   describe "who gets in" do
+    # (2026-12-31, the spare-server test: a stranger tried every door) EVERY
+    # address under /admin, from the router itself — a new one is asked too,
+    # and must be named here to be open. The forms' own token check is off
+    # (ConnCase): a button is refused for who's asking, not for a missing token
+    test "every admin address, pages and buttons, refuses anyone who isn't the admin" do
+      open = [
+        {:get, "/admin"},
+        {:get, "/admin/claim"},
+        {:get, "/admin/setup"},
+        # (its language: only while nobody is an admin — SetupWebTest)
+        {:post, "/admin/setup/language"},
+        {:post, "/admin/setup/keys"},
+        {:post, "/admin/sign-out"}
+      ]
+
+      doors =
+        for %{verb: verb, path: "/admin" <> _ = path} <- Phoenix.Router.routes(HoodrideWeb.Router),
+            {verb, path} not in open,
+            do: {verb, String.replace(path, ~r/:\w+/, "home")}
+
+      assert length(doors) > 35
+      assert {:post, "/admin/people/ban"} in doors
+      assert {:post, "/admin/look/logo"} in doors
+      assert {:get, "/admin/dashboard"} in doors
+
+      boss = google_user("g-doors-boss")
+      make_admin("google:g-doors-boss")
+      # (one each: all the doors together are more than one's budget of asks)
+      [one, two, three] = for n <- 1..3, do: google_user("g-doors-stranger-#{n}")
+      now = System.os_time(:second)
+
+      who = %{
+        "signed out" => fn -> init_test_session(build_conn(), %{}) end,
+        "signed in" => fn -> conn_for(one) end,
+        # an admin time opened for their OWN account, which isn't an admin…
+        "own admin time" => fn -> conn_for(two, 5) end,
+        # …and the real admin's, in the stranger's session
+        "the admin's time" => fn ->
+          token = AdminAuth.new_session("google:" <> boss.provider_id, now, now)
+          init_test_session(build_conn(), session(three, %{"admin_token" => token}))
+        end
+      }
+
+      got_in =
+        for {name, conn} <- who, {verb, path} <- doors do
+          conn = conn.() |> put_req_header("sec-fetch-dest", "empty")
+          conn = dispatch(conn, HoodrideWeb.Endpoint, verb, path, nil)
+          if {conn.status, conn.resp_body} != {401, ""}, do: {name, verb, path, conn.status}
+        end
+
+      assert Enum.reject(got_in, &is_nil/1) == []
+
+      # the same way in, for the admin: a page opens (the test asks right)
+      assert conn_for(boss, 5) |> get("/admin/people") |> html_response(200)
+    end
+
     # (owner, 2026-12-11: on a computer the app is phone-only — "sign into
     # the app first" was a dead end) the admin page signs in by itself
     test "signed out (a computer): Sign in with Google right here, with the bot check's place — never sent to the app" do
@@ -549,6 +605,369 @@ defmodule HoodrideWeb.AdminWebTest do
       conn = build_conn() |> init_test_session(%{}) |> get("/auth/google?admin=1")
       conn = get(recycle(conn), "/auth/google/callback", %{"error" => "access_denied"})
       assert redirected_to(conn, 302) == "/admin?signin=failed"
+    end
+
+    # (owner, 2026-12-31) signed in to the app as someone else: "This account
+    # isn't the admin.", and no way to pick the admin's — as Google's own "You
+    # need permission" page: Switch accounts
+    test "Switch accounts: Google's picker, no hint; the admin's picked — the panel open, as them" do
+      john = google_user("g-john")
+      _ = google_user("g-ann")
+      make_admin("google:g-ann")
+      signed_in = conn_for(john)
+      page = signed_in |> get("/admin?signin=not_admin") |> html_response(200)
+      assert page =~ ~s(href="/auth/google?admin=1&amp;switch=1")
+      assert page =~ "Switch accounts"
+
+      conn = john |> conn_for() |> get("/auth/google?admin=1&switch=1")
+      q = URI.decode_query(URI.parse(redirected_to(conn, 302)).query)
+      assert q["prompt"] == "select_account"
+      refute Map.has_key?(q, "login_hint")
+      google_says("g-ann")
+      conn = get(recycle(conn), "/auth/google/callback", %{"code" => "c", "state" => q["state"]})
+      assert redirected_to(conn, 302) == "/admin"
+      assert is_binary(get_session(conn, :admin_token))
+      assert conn |> recycle() |> get("/admin") |> html_response(200) =~ "Server dashboard"
+    end
+
+    test "Switch accounts: the old account's sign-in in this browser ended, its others kept" do
+      john = google_user("g-john")
+      make_admin("google:g-ann")
+      mine = session(john)
+      old = mine["user_token"]
+      here = init_test_session(build_conn(), mine)
+      {:ok, phone} = Hoodride.SessionTokens.create(john.id)
+      conn = get(here, "/auth/google?admin=1&switch=1")
+      q = URI.decode_query(URI.parse(redirected_to(conn, 302)).query)
+      google_says("g-ann")
+      _ = get(recycle(conn), "/auth/google/callback", %{"code" => "c", "state" => q["state"]})
+      assert Hoodride.SessionTokens.lookup(old) == :error
+      assert {:ok, _} = Hoodride.SessionTokens.lookup(phone)
+    end
+
+    test "Switch accounts cancelled at Google: still who they were" do
+      john = google_user("g-john")
+      conn = john |> conn_for() |> get("/auth/google?admin=1&switch=1")
+      conn = get(recycle(conn), "/auth/google/callback", %{"error" => "access_denied"})
+      assert redirected_to(conn, 302) == "/admin?signin=failed"
+      assert get_session(conn, :user_id) == john.id
+    end
+
+    test "Switch accounts with a request waiting: refused, said" do
+      john = google_user("g-john")
+      dee = google_user("g-dee")
+      cell = "882a1072c7fffff"
+      me = fn u -> %{id: u.id, name: u.name, photo: nil} end
+      Hoodride.TestHelpers.give_car(dee.id)
+      Hoodride.Geo.driver_update(me.(dee), cell, nil, [])
+      :ok = Hoodride.Requests.create(me.(john), dee.id)
+      conn = john |> conn_for() |> get("/auth/google?admin=1&switch=1")
+      assert redirected_to(conn, 302) == "/admin?signin=request"
+      page = conn |> recycle() |> get("/admin?signin=request") |> html_response(200)
+      assert page =~ "Cancel your ride request first."
+    end
+
+    test "Switch accounts in a ride: refused, said — the ride as it was" do
+      john = google_user("g-john")
+      dee = google_user("g-dee")
+      me = fn u -> %{id: u.id, name: u.name, photo: nil} end
+      Hoodride.TestHelpers.give_car(dee.id)
+      Hoodride.Geo.driver_update(me.(dee), "882a1072c7fffff", nil, [])
+      :ok = Hoodride.Requests.create(me.(john), dee.id)
+      {:ok, _} = Hoodride.Requests.accept(me.(dee), john.id)
+
+      for u <- [john, dee] do
+        conn = u |> conn_for() |> get("/auth/google?admin=1&switch=1")
+        assert redirected_to(conn, 302) == "/admin?signin=ride"
+      end
+
+      page = john |> conn_for() |> get("/admin?signin=ride") |> html_response(200)
+      assert page =~ "End your ride first."
+      assert Hoodride.Rides.ride_id_of_user(john.id)
+    end
+
+    test "Switch accounts, the one picked isn't an admin either: told, the way on still there" do
+      john = google_user("g-john")
+      conn = john |> conn_for() |> get("/auth/google?admin=1&switch=1")
+      q = URI.decode_query(URI.parse(redirected_to(conn, 302)).query)
+      google_says("g-other")
+      conn = get(recycle(conn), "/auth/google/callback", %{"code" => "c", "state" => q["state"]})
+      assert redirected_to(conn, 302) == "/admin?signin=not_admin"
+      refute get_session(conn, :admin_token)
+      page = conn |> recycle() |> get("/admin?signin=not_admin") |> html_response(200)
+      assert page =~ "This account isn&#39;t the admin." and page =~ "Switch accounts"
+    end
+
+    test "Switch accounts, the same one picked: signed in, its sign-in here good" do
+      ann = google_user("g-ann")
+      make_admin("google:g-ann")
+      conn = ann |> conn_for() |> get("/auth/google?admin=1&switch=1")
+      q = URI.decode_query(URI.parse(redirected_to(conn, 302)).query)
+      google_says("g-ann")
+      conn = get(recycle(conn), "/auth/google/callback", %{"code" => "c", "state" => q["state"]})
+      assert redirected_to(conn, 302) == "/admin"
+      assert conn |> recycle() |> get("/admin") |> html_response(200) =~ "Server dashboard"
+    end
+
+    test "Switch accounts with an admin link brought: the one picked becomes the admin" do
+      john = google_user("g-john")
+      code = Admin.new_claim_code()
+      conn = build_conn() |> init_test_session(session(john, %{"admin_claim" => code}))
+      conn = get(conn, "/auth/google?admin=1&switch=1")
+      q = URI.decode_query(URI.parse(redirected_to(conn, 302)).query)
+      google_says("g-boss")
+      conn = get(recycle(conn), "/auth/google/callback", %{"code" => "c", "state" => q["state"]})
+      assert redirected_to(conn, 302) == "/admin"
+      assert Admin.admin?("google:g-boss")
+      refute Admin.admin?("google:g-john")
+    end
+
+    test "Switch accounts again and again: the refresh budget, said" do
+      john = google_user("g-john")
+
+      tos =
+        for _ <- 1..12,
+            do: john |> conn_for() |> get("/auth/google?admin=1&switch=1") |> redirected_to(302)
+
+      assert hd(tos) =~ "accounts.google.com"
+      assert List.last(tos) == "/admin?signin=limit"
+    end
+
+    # (signed in: known already — as the confirmation, no bot check; signed
+    # out, `switch=1` in the address skips nothing)
+    test "Switch accounts with the bot check on: signed in, straight to Google; signed out, the check" do
+      for {k, v} <- [turnstile_site_key: "sk", turnstile_secret: "secret"] do
+        Application.put_env(:hoodride, k, v)
+        on_exit(fn -> Application.delete_env(:hoodride, k) end)
+      end
+
+      conn = "g-john" |> google_user() |> conn_for() |> get("/auth/google?admin=1&switch=1")
+      assert redirected_to(conn, 302) =~ "accounts.google.com"
+
+      conn = build_conn() |> init_test_session(%{}) |> get("/auth/google?admin=1&switch=1")
+      assert redirected_to(conn, 302) == "/admin?signin=failed"
+    end
+
+    # (the browser's other tab still shows the old account: its next request
+    # is refused, nothing done — HoodrideWeb.SameUser)
+    test "Switch accounts: the old account's open tab is refused, nothing done as the new one" do
+      john = google_user("g-john")
+      conn = john |> conn_for() |> get("/auth/google?admin=1&switch=1")
+      q = URI.decode_query(URI.parse(redirected_to(conn, 302)).query)
+      google_says("g-ann")
+      conn = get(recycle(conn), "/auth/google/callback", %{"code" => "c", "state" => q["state"]})
+
+      tab = conn |> recycle() |> put_req_header("x-hood-user", "#{john.id}") |> get("/api/state")
+      assert json_response(tab, 409) == %{"error" => "other_account"}
+    end
+
+    # (review, 2027-01-01 — OWASP: a sign-in over, its connections closed)
+    # John's ✋ up, his app open in another tab of this browser: the
+    # connection closed, the ✋ down. On his phone instead: both left alone
+    test "Switch accounts: the old account's open app here closed, its hand down — on another device, left alone" do
+      import Phoenix.ChannelTest, only: [subscribe_and_join: 3, socket: 3]
+      cell = "882a1072c7fffff"
+
+      for {where, sub} <- [{:here, "g-j1"}, {:phone, "g-j2"}] do
+        john = google_user(sub)
+        mine = session(john)
+        {:ok, phone} = Hoodride.SessionTokens.create(john.id)
+        raw = if where == :here, do: mine["user_token"], else: phone
+
+        {:ok, _, chan} =
+          HoodrideWeb.UserSocket
+          |> socket("user_socket:#{john.id}", %{
+            user_id: john.id,
+            user: %{id: john.id, name: john.name, photo: nil},
+            token_hash: Hoodride.SessionTokens.hash(raw)
+          })
+          |> subscribe_and_join(HoodrideWeb.UserChannel, "user:#{john.id}")
+
+        :ok = Hoodride.Geo.hand_up(john.id, cell)
+        conn = get(init_test_session(build_conn(), mine), "/auth/google?admin=1&switch=1")
+        q = URI.decode_query(URI.parse(redirected_to(conn, 302)).query)
+        google_says("g-ann")
+        _ = get(recycle(conn), "/auth/google/callback", %{"code" => "c", "state" => q["state"]})
+        _ = :sys.get_state(chan.channel_pid)
+
+        if where == :here do
+          assert_receive %Phoenix.Socket.Message{event: "access_changed"}
+          assert_receive %Phoenix.Socket.Broadcast{event: "disconnect"}
+          assert Hoodride.Geo.hand_of(john.id) == nil
+        else
+          refute_receive %Phoenix.Socket.Broadcast{event: "disconnect"}, 50
+          assert Hoodride.Geo.hand_of(john.id) != nil
+        end
+      end
+    end
+
+    # (round 2) /admin opened in the app's own tab, or the phone put it to
+    # sleep: nobody connected to hear it — signed in nowhere else, off the
+    # map as signing out does; signed in on another device, left alone
+    test "Switch accounts with the old account's app closed: its hand and car down at once" do
+      me = fn u -> %{id: u.id, name: u.name, photo: nil} end
+      cell = "882a1072c7fffff"
+
+      for {what, phone?} <- [{:hand, false}, {:car, false}, {:hand, true}] do
+        john = google_user("g-#{what}-#{phone?}")
+        mine = session(john)
+        if phone?, do: {:ok, _} = Hoodride.SessionTokens.create(john.id)
+
+        if what == :hand do
+          :ok = Hoodride.Geo.hand_up(john.id, cell)
+        else
+          Hoodride.TestHelpers.give_car(john.id)
+          Hoodride.Geo.driver_update(me.(john), cell, nil, [])
+          assert Hoodride.Geo.driver_on_map?(john.id)
+        end
+
+        conn = get(init_test_session(build_conn(), mine), "/auth/google?admin=1&switch=1")
+        q = URI.decode_query(URI.parse(redirected_to(conn, 302)).query)
+        google_says("g-ann")
+        _ = get(recycle(conn), "/auth/google/callback", %{"code" => "c", "state" => q["state"]})
+        refute Hoodride.Geo.driver_on_map?(john.id)
+        assert Hoodride.Geo.hand_of(john.id) != nil == phone?
+      end
+    end
+
+    # (a ride begun in the moment between the check and the sign-out)
+    test "Switch accounts, a ride begun as it happens: ended, the other never left alone in it" do
+      me = fn u -> %{id: u.id, name: u.name, photo: nil} end
+      john = google_user("g-john")
+      dee = google_user("g-dee")
+      _ = google_user("g-ann")
+      mine = session(john)
+      _ = session(dee)
+      conn = get(init_test_session(build_conn(), mine), "/auth/google?admin=1&switch=1")
+      q = URI.decode_query(URI.parse(redirected_to(conn, 302)).query)
+      Hoodride.TestHelpers.give_car(dee.id)
+      Hoodride.Geo.driver_update(me.(dee), "882a1072c7fffff", nil, [])
+      on_exit(fn -> Application.delete_env(:hoodride, :session_tokens_hook) end)
+      test = self()
+
+      Application.put_env(:hoodride, :session_tokens_hook, fn
+        :replace ->
+          Application.delete_env(:hoodride, :session_tokens_hook)
+          :ok = Hoodride.Requests.create(me.(john), dee.id)
+          {:ok, _} = Hoodride.Requests.accept(me.(dee), john.id)
+          send(test, {:riding, Hoodride.Rides.ride_id_of_user(dee.id)})
+
+        _ ->
+          :ok
+      end)
+
+      google_says("g-ann")
+      _ = get(recycle(conn), "/auth/google/callback", %{"code" => "c", "state" => q["state"]})
+      assert_receive {:riding, id} when is_binary(id)
+      assert Hoodride.Rides.ride_id_of_user(dee.id) == nil
+    end
+
+    # (round 3) the same account picked, in a ride: fine — and the database
+    # not saying who it is right then: "try again", never "End your ride"
+    test "Switch accounts, the same one picked while in a ride, the database down: try again" do
+      me = fn u -> %{id: u.id, name: u.name, photo: nil} end
+      ann = google_user("g-ann")
+      dee = google_user("g-dee")
+      make_admin("google:g-ann")
+      conn = ann |> conn_for() |> get("/auth/google?admin=1&switch=1")
+      q = URI.decode_query(URI.parse(redirected_to(conn, 302)).query)
+      Hoodride.TestHelpers.give_car(dee.id)
+      Hoodride.Geo.driver_update(me.(dee), "882a1072c7fffff", nil, [])
+      :ok = Hoodride.Requests.create(me.(ann), dee.id)
+      {:ok, _} = Hoodride.Requests.accept(me.(dee), ann.id)
+      google_says("g-ann")
+      on_exit(fn -> Application.delete_env(:hoodride, :user_lookup) end)
+
+      Application.put_env(:hoodride, :user_lookup, fn _ ->
+        raise DBConnection.ConnectionError, "down"
+      end)
+
+      conn = get(recycle(conn), "/auth/google/callback", %{"code" => "c", "state" => q["state"]})
+      assert redirected_to(conn, 302) == "/admin?signin=failed"
+    end
+
+    # (review, 2027-01-01) Google's page open up to 15 minutes: a request
+    # made, a ride begun meanwhile in the app's own tab
+    test "Switch accounts, a request made or a ride begun while at Google: refused then too — still John" do
+      me = fn u -> %{id: u.id, name: u.name, photo: nil} end
+
+      for {what, start} <- [{"request", "&switch=1"}, {"ride", "&switch=1"}] do
+        john = google_user("g-j-#{what}")
+        dee = google_user("g-d-#{what}")
+        mine = session(john)
+        conn = get(init_test_session(build_conn(), mine), "/auth/google?admin=1" <> start)
+        q = URI.decode_query(URI.parse(redirected_to(conn, 302)).query)
+        Hoodride.TestHelpers.give_car(dee.id)
+        Hoodride.Geo.driver_update(me.(dee), "882a1072c7fffff", nil, [])
+        :ok = Hoodride.Requests.create(me.(john), dee.id)
+        if what == "ride", do: {:ok, _} = Hoodride.Requests.accept(me.(dee), john.id)
+        google_says("g-ann")
+
+        conn =
+          get(recycle(conn), "/auth/google/callback", %{"code" => "c", "state" => q["state"]})
+
+        assert redirected_to(conn, 302) == "/admin?signin=" <> what
+        assert get_session(conn, :user_id) == john.id
+        assert {:ok, _} = Hoodride.SessionTokens.lookup(mine["user_token"])
+        # (refused before anything is written: no account made)
+        assert Repo.get_by(Accounts.User, provider: "google", provider_id: "g-ann") == nil
+      end
+    end
+
+    # (begun signed out; John signed in and asked for a ride in another tab —
+    # the browser's one cookie holds both)
+    test "a sign-in begun signed out, John's request out by the time it returns: refused, still John" do
+      me = fn u -> %{id: u.id, name: u.name, photo: nil} end
+      john = google_user("g-john")
+      dee = google_user("g-dee")
+      conn = build_conn() |> init_test_session(%{}) |> get("/auth/google?admin=1")
+      q = URI.decode_query(URI.parse(redirected_to(conn, 302)).query)
+      cookie = Map.merge(get_session(conn), session(john))
+      Hoodride.TestHelpers.give_car(dee.id)
+      Hoodride.Geo.driver_update(me.(dee), "882a1072c7fffff", nil, [])
+      :ok = Hoodride.Requests.create(me.(john), dee.id)
+      google_says("g-ann")
+
+      conn =
+        build_conn()
+        |> init_test_session(cookie)
+        |> get("/auth/google/callback", %{"code" => "c", "state" => q["state"]})
+
+      assert redirected_to(conn, 302) == "/admin?signin=request"
+      assert get_session(conn, :user_id) == john.id
+    end
+
+    test "Switch accounts while Google asks us to wait: told on /admin, never dropped on the app" do
+      Application.put_env(:hoodride, :sign_in_failures, backoff_ms: 1, backoff_max_ms: 1)
+
+      on_exit(fn ->
+        Application.put_env(:hoodride, :sign_in_failures, nil)
+        :ets.delete(:sign_in_failures, :paused)
+      end)
+
+      Hoodride.SignInFailures.throttled("google", 60_000)
+      conn = "g-john" |> google_user() |> conn_for() |> get("/auth/google?admin=1&switch=1")
+      assert redirected_to(conn, 302) == "/admin?signin=blocked"
+    end
+
+    test "Switch accounts, Google refusing the code: still John, his sign-in good" do
+      john = google_user("g-john")
+      mine = session(john)
+      conn = get(init_test_session(build_conn(), mine), "/auth/google?admin=1&switch=1")
+      q = URI.decode_query(URI.parse(redirected_to(conn, 302)).query)
+
+      Req.Test.stub(HoodrideWeb.Google, fn c ->
+        c |> Plug.Conn.put_status(400) |> Req.Test.json(%{"error" => "invalid_grant"})
+      end)
+
+      conn = get(recycle(conn), "/auth/google/callback", %{"code" => "c", "state" => q["state"]})
+      assert redirected_to(conn, 302) == "/admin?signin=failed"
+      assert get_session(conn, :user_id) == john.id
+      assert {:ok, _} = Hoodride.SessionTokens.lookup(mine["user_token"])
+    end
+
+    test "signed out: no Switch accounts — the sign-in itself takes any account" do
+      refute build_conn() |> get("/admin") |> html_response(200) =~ "Switch accounts"
     end
 
     test "back as the same account, an admin: to the panel, its session open" do

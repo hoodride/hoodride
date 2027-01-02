@@ -39,6 +39,19 @@ await journey("adminsignedout: the admin time over — a save or a menu tap goes
   await ann.goto(`${BASE}/admin`);
   check((await currency(ann)) === was, "nothing saved", { was, now: await currency(ann) });
 
+  // (review, 2026-12-31) the note's button puts #legal-card in the address:
+  // going to that same address again only jumps within the page — the
+  // sign-in page never came, and every Save stayed greyed
+  step("the same after the 'Legal pages' button (a # in the address)");
+  await ann.eval(`document.querySelector("#legal-unset a").click()`);
+  await ann.waitFor(`location.hash === "#legal-card"`, "the # in the address");
+  await server("admin_signout_all");
+  await ann.eval(`(() => { const f = document.querySelector('form[action="/admin/currency"]'); f.querySelector('[name="currency"]').value = ${JSON.stringify(other)}; f.requestSubmit(f.querySelector('button[type="submit"]')); return true; })()`);
+  await ann.waitFor(SIGNIN, "the sign-in page after the save, a # in the address", 15000);
+  await confirm(ann, "BT-OutAnn");
+  await ann.goto(`${BASE}/admin`);
+  check((await currency(ann)) === was, "nothing saved", { was, now: await currency(ann) });
+
   for (const path of ["/admin/people", "/admin/reports", "/admin/admins"]) {
     step(`the menu's ${path}, the admin time over: the sign-in page`);
     await ann.goto(`${BASE}/admin`);

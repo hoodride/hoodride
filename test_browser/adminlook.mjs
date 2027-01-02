@@ -34,7 +34,7 @@ await journey("adminlook: name, color (a dark one refused), logo — a visitor's
   await becomeAdmin(ann, "BT-LookAnn");
   await ann.goto(`${BASE}/admin`);
   await submitAndWait(ann, `(document.querySelector('form[action="/admin/look/name"] input[name="name"]').value = "Southside Rides", document.querySelector('form[action="/admin/look/name"]').requestSubmit())`, "name saved");
-  check((await text(ann)).includes("Saved."), "saved");
+  check((await text(ann)).includes("Saved"), "saved");
 
   // (round 41) a name of one long word (27 letters — up to 30 allowed): on
   // a 360 px phone it ran off the sign-in screen (sideways scrolling) and,
@@ -137,9 +137,14 @@ await journey("adminlook: name, color (a dark one refused), logo — a visitor's
   await answers(`return new Response('{"error":"logo"}', { status: 422 });`);
   await pick("logo-file", "png");
   await said("logo-error", "Couldn't use that picture — try another.", "the logo refused (422): try another picture");
+  // (over the whole upload's limit: the same one again never saves)
+  await answers(`return new Response('{"error":"too_large"}', { status: 413 });`);
+  await pick("logo-file", "png");
+  await said("logo-error", "Couldn't use that picture — try another.", "the logo over the limit (413): try another picture");
+  await answers("");
   await pick("logo-file", "junk");
   await said("logo-error", "Couldn't use that picture — try another.", "not a picture: try another");
-  check((await ann.eval(`window.__sent`)) === 1, "…and nothing sent for it", await ann.eval(`window.__sent`));
+  check((await ann.eval(`window.__sent`)) === 0, "…and nothing sent for it", await ann.eval(`window.__sent`));
   await pick("preview-file", "junk");
   await said("preview-error", "Couldn't use that picture — try another.", "the preview: not a picture");
   await answers(`return new Response('{"error":"preview"}', { status: 422 });`);
@@ -228,7 +233,7 @@ await journey("adminlook: name, color (a dark one refused), logo — a visitor's
   // (owner, 2026-12-15) …the page then put in place, not loaded again
   await ann.eval(`(window.__lookStay = 1, true)`);
   const photoBytes = await noisy("logo-file", 800, 800);
-  await ann.waitFor(`${LANDED} !== ${JSON.stringify(photoAt)} && document.body.innerText.includes("Saved.")`, "the photo logo saved", 20000);
+  await ann.waitFor(`${LANDED} !== ${JSON.stringify(photoAt)} && document.body.innerText.includes("Saved")`, "the photo logo saved", 20000);
   check((await ann.eval(`window.__lookStay`)) === 1, "after the save: the page in place, not loaded again");
   // (round 51) on its way to that page, the trip stopped (the browser's
   // Stop): the pickers stayed off, the controls dead. The Navigation API's
@@ -265,7 +270,7 @@ await journey("adminlook: name, color (a dark one refused), logo — a visitor's
     return true;
   })()`);
   await noisy("preview-file", 1200, 630);
-  await ann.waitFor(`${LANDED} !== ${JSON.stringify(previewAt)} && document.body.innerText.includes("Saved.")`, "the photo preview saved", 20000);
+  await ann.waitFor(`${LANDED} !== ${JSON.stringify(previewAt)} && document.body.innerText.includes("Saved")`, "the photo preview saved", 20000);
   const bigPreview = await ann.eval(`(async () => {
     const src = document.getElementById("preview-current").getAttribute("src");
     const box = document.getElementById("preview-box");
@@ -294,7 +299,7 @@ await journey("adminlook: name, color (a dark one refused), logo — a visitor's
     const input = document.getElementById("logo-file"); input.files = dt.files; input.dispatchEvent(new Event("change"));
     return true;
   })()`);
-  await ann.waitFor(`${LANDED} !== ${JSON.stringify(before)} && document.body.innerText.includes("Saved.")`, "logo saved", 15000);
+  await ann.waitFor(`${LANDED} !== ${JSON.stringify(before)} && document.body.innerText.includes("Saved")`, "logo saved", 15000);
   // the home-screen icon (180 px, the page's apple-touch-icon): no see-through
   // — on white; the tab's icon (32 px) keeps its see-through bars
   const corners = await ann.eval(`(async () => {
@@ -327,7 +332,7 @@ await journey("adminlook: name, color (a dark one refused), logo — a visitor's
     const input = document.getElementById("preview-file"); input.files = dt.files; input.dispatchEvent(new Event("change"));
     return true;
   })()`);
-  await ann.waitFor(`${LANDED} !== ${JSON.stringify(beforePreview)} && document.body.innerText.includes("Saved.")`, "preview picture saved", 15000);
+  await ann.waitFor(`${LANDED} !== ${JSON.stringify(beforePreview)} && document.body.innerText.includes("Saved")`, "preview picture saved", 15000);
   await ann.waitFor(`(() => { const i = document.getElementById("preview-current"); return !!i && i.complete && i.naturalWidth > 0; })()`, "the preview picture shown");
   const kept = await ann.eval(`(async () => {
     const i = document.getElementById("preview-current");
@@ -420,12 +425,21 @@ await journey("adminlook: name, color (a dark one refused), logo — a visitor's
   );
   step("Legal pages: Ann fills in who runs it — the Privacy Policy says so, in Spanish too");
   await ann.goto(`${BASE}/admin`);
+  // (owner, 2026-12-31) the note on top: seen, and its button goes to the
+  // card; once saved it's gone, the page never reloaded
+  const unset = await ann.eval(`(() => { const n = document.getElementById("legal-unset"), r = n && n.getBoundingClientRect(); return !!r && r.height > 0 && r.top >= 0 && r.bottom <= innerHeight && n.innerText.includes("don't have your details yet"); })()`);
+  check(unset, "a note on top: Hood Ride's details still shown", unset);
+  const gap = await ann.eval(`(() => { const n = document.getElementById("legal-unset"); return n.nextElementSibling.getBoundingClientRect().top - n.getBoundingClientRect().bottom; })()`);
+  check(gap >= 8, "room between the note and the first card", gap);
+  await ann.eval(`document.querySelector("#legal-unset a").click()`);
+  await ann.waitFor(`(() => { const r = document.getElementById("legal-card").getBoundingClientRect(); return r.top >= -1 && r.top < innerHeight / 2; })()`, "its button brings the card into view");
   await submitAndWait(
     ann,
     `(() => { const f = document.querySelector('form[action="/admin/legal"]'); f.querySelector('input[name="operator"]').value = "Southside Co-op"; f.querySelector('input[name="email"]').value = "hi@southside.example"; f.querySelector('select[name="country"]').value = "CA"; f.requestSubmit(); })()`,
     "legal saved"
   );
-  check((await text(ann)).includes("Saved."), "saved");
+  check((await text(ann)).includes("Saved"), "saved");
+  check(await ann.eval(`!document.getElementById("legal-unset")`), "the note on top is gone");
   await vic.goto(`${BASE}/privacy`);
   const pp = await text(vic);
   check(pp.includes("Run by: Southside Co-op (Canada).") && pp.includes("hi@southside.example") && !pp.includes("United States, ") , "the operator, the email", pp.slice(0, 400));
@@ -439,7 +453,7 @@ await journey("adminlook: name, color (a dark one refused), logo — a visitor's
   const own = await vic.answerRequests([{ urlPattern: "https://southside.example/*", status: 200, headers: { "content-type": "text/html" }, body: "<title>Southside privacy</title>Their own" }]);
   await ann.goto(`${BASE}/admin`);
   await submitAndWait(ann, `(() => { const f = document.querySelector('form[action="/admin/legal"]'); f.querySelector('input[name="privacy_url"]').value = "https://southside.example/privacy"; f.requestSubmit(); })()`, "own page saved");
-  check((await text(ann)).includes("Saved."), "saved");
+  check((await text(ann)).includes("Saved"), "saved");
   await vic.goto(`${BASE}/privacy`);
   await vic.waitFor(`location.href === "https://southside.example/privacy"`, "on to her own page", 10000);
   check(own.seen("https://southside.example/privacy") === 1, "her page asked for", own.seen());
@@ -452,7 +466,7 @@ await journey("adminlook: name, color (a dark one refused), logo — a visitor's
   for (const what of ["logo", "preview", "accent"]) {
     await ann.goto(`${BASE}/admin`);
     await submitAndWait(ann, `document.querySelector('form[action="/admin/look/reset"] input[name="what"][value="${what}"]').form.requestSubmit()`, `${what}: back to the default`);
-    check((await text(ann)).includes("Saved."), `${what}: saved`);
+    check((await text(ann)).includes("Saved"), `${what}: saved`);
   }
   await vic.goto(`${BASE}/`);
   await vic.waitFor(`!!document.querySelector(".brand-car")`, "the sign-in screen");
@@ -471,7 +485,7 @@ await journey("adminlook: name, color (a dark one refused), logo — a visitor's
   step("'Saved.' shown, then a picture that fails: 'Saved.' gone, the failure said");
   await ann.goto(`${BASE}/admin?saved=look`);
   // ("Saved." said in its corner now — owner, 2026-12-15)
-  await ann.waitFor(`(document.querySelector(".admin-toast") || {}).textContent === "Saved." && !!document.getElementById("logo-file")`, "'Saved.' shown");
+  await ann.waitFor(`(document.querySelector(".admin-toast") || {}).textContent === "Saved" && !!document.getElementById("logo-file")`, "'Saved.' shown");
   await ann.eval(`(async () => {
     window.__f35 = fetch;
     fetch = async () => new Response('{"error":"busy"}', { status: 503 });

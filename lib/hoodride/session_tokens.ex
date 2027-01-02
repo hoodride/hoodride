@@ -440,6 +440,13 @@ defmodule Hoodride.SessionTokens do
       Repo.transaction(fn ->
         delete_rows!(gone ++ dropped)
         insert!(user_id, h, now, now)
+        # (the one it was renewed from: now this one's — still one sign-in,
+        # ended together: revoke/2)
+        if old do
+          from(t in "user_tokens", where: t.user_id == ^user_id and t.replaced_by == ^old)
+          |> Repo.update_all(set: [replaced_by: h])
+        end
+
         prune_rows(now, user_id)
       end)
 
@@ -451,6 +458,12 @@ defmodule Hoodride.SessionTokens do
       :ets.insert(@by_user, {{user_id, h}})
       # (a test can look at the moment between the two; nil in production)
       if hook = Application.get_env(:hoodride, :session_tokens_hook), do: hook.(:replace)
+
+      # (among the person's own, by key — never a read of everyone's links)
+      for was <- if(old, do: :ets.select(@by_user, [{{{user_id, :"$1"}}, [], [:"$1"]}]), else: []),
+          [{^was, ^old, _}] <- [:ets.lookup(@links, was)],
+          do: :ets.insert(@links, {was, h, user_id})
+
       forget_hashes(gone ++ dropped)
       {:ok, raw}
     end)
@@ -582,6 +595,50 @@ defmodule Hoodride.SessionTokens do
   end
 
   def rotate(_), do: :error
+
+  @doc """
+  Ends ONE sign-in — the browser's, its account `user_id`, with every token
+  it was renewed from or to (OWASP: one sign-in's IDs end together; a cookie
+  from before a renewal was good up to 30 days) — its other devices kept (Switch accounts, AuthController). → :ok, also when it's gone
+  already; the database refusing: `{:error, :failed}`, nothing changed.
+  """
+  def revoke(user_id, raw) when is_binary(raw) do
+    locked(user_id, fn ->
+      :ok = load_now(user_id)
+
+      with h when h != nil <- previous_of(user_id, raw) do
+        gone = renewals(user_id, h)
+        delete_rows!(gone)
+        forget_hashes(gone)
+      end
+
+      :ok
+    end)
+  rescue
+    e -> if Hoodride.Repo.down?(e), do: {:error, :failed}, else: reraise(e, __STACKTRACE__)
+  end
+
+  # `h` and all it was renewed from and to (`replaced_by`, either way)
+  defp renewals(user_id, h) do
+    links =
+      Repo.all(
+        from(t in "user_tokens",
+          where: t.user_id == ^user_id and not is_nil(t.replaced_by),
+          select: {t.token_hash, t.replaced_by}
+        )
+      )
+
+    grow(MapSet.new([h]), links)
+  end
+
+  defp grow(set, links) do
+    more =
+      for {a, b} <- links, a in set or b in set, reduce: set do
+        s -> s |> MapSet.put(a) |> MapSet.put(b)
+      end
+
+    if MapSet.size(more) == MapSet.size(set), do: MapSet.to_list(set), else: grow(more, links)
+  end
 
   @doc """
   Sign out everywhere: every token of the account deleted, the time `at`

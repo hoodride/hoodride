@@ -41,10 +41,6 @@ msgstr "S'està acceptant…"
 msgid "Accounts"
 msgstr "Comptes"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Accounts that would need approval now: {n}"
-msgstr "Comptes que ara necessitarien aprovació: {n}"
-
 #: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex
 msgid "Activity"
 msgstr "Activitat"
@@ -151,8 +147,8 @@ msgid "Amounts in ride requests and Trips are shown in it."
 msgstr "Els imports de les sol·licituds de viatge i de Viatges s'hi mostren."
 
 #: priv/static/app.js
-msgid "An admin sees your name and photo, and approves or turns it down."
-msgstr "Un administrador veu el teu nom i la teva foto, i ho aprova o ho rebutja."
+msgid "An admin sees your name and photo, and approves or rejects your application."
+msgstr "Un administrador veu el teu nom i la teva foto, i aprova o rebutja la teva sol·licitud."
 
 #: priv/static/app.js
 msgid "An admin will look at your account. This screen updates by itself."
@@ -221,7 +217,7 @@ msgstr "Aprovat."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Apps keep old previews for a while: Facebook for days, X up to a week. Links shared before a change keep the old one."
-msgstr "Les aplicacions guarden les previsualitzacions antigues un temps: Facebook uns dies, X fins a una setmana. Els enllaços compartits abans d'un canvi mantenen l'antiga."
+msgstr "Les apps guarden les previsualitzacions antigues un temps: Facebook uns dies, X fins a una setmana. Els enllaços compartits abans d'un canvi mantenen l'antiga."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Ask Facebook to look again"
@@ -403,7 +399,7 @@ msgstr "Cancel·la la sol·licitud a {name}"
 msgid "Cancel your ride request first"
 msgstr "Primer cancel·la la teva sol·licitud de viatge"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Cancel your ride request first."
 msgstr "Primer cancel·la la teva sol·licitud de viatge."
 
@@ -480,6 +476,10 @@ msgid "Checking…"
 msgstr "S'està comprovant…"
 
 #: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Choose your language"
+msgstr "Tria el teu idioma"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
 msgid "Choose {external}, then press {next}."
 msgstr "Tria {external} i després toca {next}."
 
@@ -513,7 +513,7 @@ msgstr "Confirma que ets tu amb Google per obrir el tauler d'administració."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Confirm it's you with Google, then tap Remove again."
-msgstr "Confirma que ets tu amb Google i després toca Treure una altra vegada."
+msgstr "Confirma que ets tu amb Google i després toca Elimina una altra vegada."
 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Confirm it's you with Google, then tap Update again."
@@ -521,7 +521,7 @@ msgstr "Confirma amb Google que ets tu i després toca Actualitza una altra vega
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Confirmed — tap Remove again."
-msgstr "Confirmat: toca Treure una altra vegada."
+msgstr "Confirmat: toca Elimina una altra vegada."
 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Confirmed — tap Update again."
@@ -538,6 +538,10 @@ msgstr "Problema de connexió. S'està tornant a provar"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Contact email"
 msgstr "Correu de contacte"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Continue"
+msgstr "Continua"
 
 #: priv/static/index.html
 msgid "Continue with Facebook"
@@ -577,7 +581,7 @@ msgstr "No s'ha pogut bloquejar. Torna-ho a provar"
 
 #: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't check right now — try again in a moment"
-msgstr "Ara no s'ha pogut comprovar. Torna-ho a provar d'aquí a una estona"
+msgstr "Ara no s'ha pogut comprovar. Torna-ho a provar d'aquí a un moment"
 
 #: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't check your browser — allow challenges.cloudflare.com, or try another browser"
@@ -823,7 +827,7 @@ msgstr "Acaba el viatge"
 msgid "End your ride first"
 msgstr "Primer acaba el teu viatge"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "End your ride first."
 msgstr "Primer acaba el teu viatge."
 
@@ -878,6 +882,10 @@ msgstr "Torna al terminal i executa una altra vegada la línia d'instal·lació.
 #: priv/static/notfound.html
 msgid "Go to {brand}"
 msgstr "Ves a {brand}"
+
+#: priv/static/index.html
+msgid "Go to {site} on your phone"
+msgstr "Ves a {site} des del mòbil"
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -1133,7 +1141,7 @@ msgstr "App de navegació"
 msgid "Need a ride"
 msgstr "Necessito un viatge"
 
-#: priv/static/app.js
+#: lib/hoodride_web/admin_page.ex, priv/static/app.js
 msgid "Neighbor"
 msgstr "Veí"
 
@@ -1169,7 +1177,7 @@ msgstr "No hi ha recursos pendents."
 msgid "No decided appeals."
 msgstr "Cap recurs decidit."
 
-#: priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, priv/static/index.html
 msgid "No languages found"
 msgstr "No s'ha trobat cap idioma"
 
@@ -1199,7 +1207,7 @@ msgstr "Cap denúncia resolta."
 
 #: priv/static/app.js
 msgid "No ride requests waiting"
-msgstr "Cap sol·licitud de viatge en espera"
+msgstr "Cap sol·licitud de viatge pendent"
 
 #: priv/static/app.js
 msgid "No trips yet"
@@ -1712,7 +1720,7 @@ msgstr "Cerca"
 msgid "Search by name"
 msgstr "Cercar per nom"
 
-#: priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, priv/static/index.html
 msgid "Search languages"
 msgstr "Cerca idiomes"
 
@@ -1788,7 +1796,7 @@ msgstr "Mostra o amaga els crèdits del mapa"
 msgid "Shown wherever the app shows its car or raised hand — on buttons and the map."
 msgstr "Es mostra allà on l'app mostra el cotxe o la mà alçada: als botons i al mapa."
 
-#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex, lib/hoodride_web/controllers/setup_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Sign in with Google"
 msgstr "Inicia la sessió amb Google"
 
@@ -1802,7 +1810,7 @@ msgstr "Tanca la sessió"
 
 #: lib/hoodride_web/admin_page.ex
 msgid "Sign out of admin"
-msgstr "Surt de l'administració"
+msgstr "Tanca la sessió d'administració"
 
 #: priv/static/index.html
 msgid "Sign out on all your devices?"
@@ -1812,13 +1820,13 @@ msgstr "Vols tancar la sessió a tots els teus dispositius?"
 msgid "Sign-in didn't work — try again."
 msgstr "No s'ha pogut iniciar la sessió — torna-ho a provar."
 
-#: lib/hoodride_web/admin_auth.ex, lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/auth_controller.ex
+#: lib/hoodride_web/admin_auth.ex, lib/hoodride_web/controllers/admin_controller.ex
 msgid "Sign-in is busy right now — try again in a moment."
 msgstr "L'inici de sessió està saturat ara mateix. Torna-ho a provar d'aquí a un moment."
 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Signed out of the admin panel — sign in again to see the update."
-msgstr "Has sortit del tauler d'administració — torna a iniciar la sessió per veure l'actualització."
+msgstr "S'ha tancat la teva sessió del tauler d'administració — torna a iniciar la sessió per veure l'actualització."
 
 #: priv/static/app.js
 msgid "Signing in…"
@@ -1865,6 +1873,10 @@ msgstr "Encara busquem on ets — torna-ho a provar d'aquí a un moment, o toca 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Stop their reports"
 msgstr "Atura les seves denúncies"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Switch accounts"
+msgstr "Canvia de compte"
 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Switched back to {old}, which didn't answer."
@@ -2086,7 +2098,7 @@ msgstr "Massa intents — espera uns minuts i torna-ho a provar."
 msgid "Trips"
 msgstr "Viatges"
 
-#: lib/hoodride_web/controllers/page_controller.ex, priv/static/app.js
+#: lib/hoodride_web/controllers/page_controller.ex, lib/hoodride_web/sign_in_page.ex, priv/static/app.js
 msgid "Try again"
 msgstr "Torna-ho a provar"
 
@@ -2146,7 +2158,7 @@ msgstr "Fins a 10 llocs — elimina'n un per afegir-ne un altre"
 msgid "Update asked for"
 msgstr "Actualització demanada"
 
-#: priv/static/app.js
+#: lib/hoodride_web/admin_page.ex, priv/static/app.js
 msgid "Update available — tap to reload"
 msgstr "Hi ha una actualització. Toca per tornar a carregar"
 
@@ -2192,7 +2204,7 @@ msgstr "Pendent d'aprovació"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Warnings and errors from the last few days, as a text file — to send to whoever fixes the app."
-msgstr "Avisos i errors dels últims dies, en un fitxer de text — per enviar-lo a qui arregli l'aplicació."
+msgstr "Avisos i errors dels últims dies, en un fitxer de text — per enviar-lo a qui arregli l'app."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Website"
@@ -2353,6 +2365,10 @@ msgstr "El teu cotxe"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Your community's pages, shown under the sign-in buttons and in the app's menu. Leave a box empty to hide it."
 msgstr "Les pàgines de la teva comunitat, sota els botons d'inici de sessió i al menú de l'app. Deixa una casella buida per amagar-la."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Your legal pages don't have your details yet. Add your name or your company's name, and a contact email."
+msgstr "Les teves pàgines legals encara no tenen les teves dades. Afegeix-hi el teu nom o el de la teva empresa, i un correu de contacte."
 
 #: priv/static/app.js
 msgid "Your name and photo come from {provider}"
@@ -2972,11 +2988,11 @@ msgstr "📩 ha sol·licitat un viatge"
 
 #: priv/static/app.js
 msgid "🟢 You're online"
-msgstr "🟢 Ja estàs en línia"
+msgstr "🟢 Ja estàs connectat"
 
 #: priv/static/app.js
 msgid "🟢 You're online · nobody nearby yet"
-msgstr "🟢 Ja estàs en línia · encara no hi ha ningú a prop"
+msgstr "🟢 Ja estàs connectat · encara no hi ha ningú a prop"
 
 #: priv/static/app.js
 msgid "🧭 Navigate to destination"

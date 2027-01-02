@@ -1677,6 +1677,9 @@ body.picking #chat { visibility: hidden !important; }
 /* the banned screen (admin batch 2 — app.js showBanned): the Terms card's
    look; the reason as the admin wrote it, kept apart */
 .banned-card { text-align: start; }
+/* (waiting for approval: one short line under the centered title —
+   centered with it; a reason, longer, stays at the start) */
+#gate-lead { text-align: center; text-wrap: balance; }
 .banned-label { margin: 16px 0 4px; font-size: 14px; }
 .banned-reason { margin: 0 0 16px; padding: 12px 14px; border-radius: 12px; background: var(--surface-2, rgba(127, 127, 127, 0.12)); white-space: pre-wrap; overflow-wrap: break-word; overflow-wrap: anywhere; }
 .banned-status { margin: 12px 0; font-weight: 600; }

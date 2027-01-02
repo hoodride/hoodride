@@ -19,7 +19,7 @@ msgstr "Dito nagsimula ang bagong chat"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "About an account they deleted"
-msgstr "Tungkol sa account na na-delete nila"
+msgstr "Tungkol sa account na binura nila"
 
 #: priv/static/app.js
 msgid "Accept ride"
@@ -40,10 +40,6 @@ msgstr "Tinatanggap…"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Accounts"
 msgstr "Mga account"
-
-#: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Accounts that would need approval now: {n}"
-msgstr "Mga account na kakailanganing aprubahan ngayon: {n}"
 
 #: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex
 msgid "Activity"
@@ -151,8 +147,8 @@ msgid "Amounts in ride requests and Trips are shown in it."
 msgstr "Dito ipinapakita ang mga halaga sa mga hiling ng sakay at sa Mga biyahe."
 
 #: priv/static/app.js
-msgid "An admin sees your name and photo, and approves or turns it down."
-msgstr "Makikita ng isang admin ang pangalan at larawan mo, at aaprubahan o tatanggihan ito."
+msgid "An admin sees your name and photo, and approves or rejects your application."
+msgstr "Makikita ng isang admin ang pangalan at larawan mo, at aaprubahan o tatanggihan ang aplikasyon mo."
 
 #: priv/static/app.js
 msgid "An admin will look at your account. This screen updates by itself."
@@ -403,7 +399,7 @@ msgstr "Kanselahin ang hiling kay {name}"
 msgid "Cancel your ride request first"
 msgstr "Kanselahin muna ang hiling mong sakay"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Cancel your ride request first."
 msgstr "Kanselahin muna ang hiling mong sakay."
 
@@ -480,6 +476,10 @@ msgid "Checking…"
 msgstr "Sinusuri…"
 
 #: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Choose your language"
+msgstr "Piliin ang wika mo"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
 msgid "Choose {external}, then press {next}."
 msgstr "Piliin ang {external}, pagkatapos ay i-tap ang {next}."
 
@@ -539,6 +539,10 @@ msgstr "Problema sa koneksyon — sinusubukan ulit"
 msgid "Contact email"
 msgstr "Email para sa contact"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Continue"
+msgstr "Magpatuloy"
+
 #: priv/static/index.html
 msgid "Continue with Facebook"
 msgstr "Magpatuloy gamit ang Facebook"
@@ -593,11 +597,11 @@ msgstr "Hindi makopya"
 
 #: priv/static/app.js
 msgid "Couldn't delete your account — please try again."
-msgstr "Hindi ma-delete ang account mo — pakisubukan ulit."
+msgstr "Hindi mabura ang account mo — pakisubukan ulit."
 
 #: priv/static/app.js
 msgid "Couldn't delete your account. You've been signed out — sign in again to try again."
-msgstr "Hindi ma-delete ang account mo. Na-sign out ka na — mag-sign in ulit para subukan ulit."
+msgstr "Hindi mabura ang account mo. Na-sign out ka na — mag-sign in ulit para subukan ulit."
 
 #: priv/static/app.js
 msgid "Couldn't end the chat — try again"
@@ -617,7 +621,7 @@ msgstr "Hindi ma-load ang mas lumang chat — i-tap para subukan ulit"
 
 #: lib/hoodride_web/admin_page.ex
 msgid "Couldn't load this page right now — try again in a moment."
-msgstr "Hindi ma-load ang page na ito ngayon — subukan ulit sa ilang sandali."
+msgstr "Hindi ma-load ang page na ito ngayon — subukan ulit maya-maya."
 
 #: lib/hoodride_web/controllers/page_controller.ex
 msgid "Couldn't load {brand} — check your connection"
@@ -653,7 +657,7 @@ msgstr "Hindi ito ma-save sa phone na ito"
 
 #: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_people_controller.ex, lib/hoodride_web/controllers/setup_controller.ex, priv/static/app.js
 msgid "Couldn't save right now — try again in a moment."
-msgstr "Hindi ma-save ngayon — subukan ulit sa ilang sandali."
+msgstr "Hindi ma-save ngayon — subukan ulit maya-maya."
 
 #: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't save that — try again"
@@ -730,7 +734,7 @@ msgstr "Burahin ang account mo?"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Deleted account"
-msgstr "Na-delete na account"
+msgstr "Nabura na account"
 
 #: priv/static/app.js
 msgid "Demo"
@@ -822,7 +826,7 @@ msgstr "Tapusin ang sakay"
 msgid "End your ride first"
 msgstr "Tapusin muna ang sakay mo"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "End your ride first."
 msgstr "Tapusin muna ang sakay mo."
 
@@ -877,6 +881,10 @@ msgstr "Bumalik sa terminal mo at patakbuhin ulit ang command sa pag-install."
 #: priv/static/notfound.html
 msgid "Go to {brand}"
 msgstr "Pumunta sa {brand}"
+
+#: priv/static/index.html
+msgid "Go to {site} on your phone"
+msgstr "Pumunta sa {site} sa phone mo"
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -1132,7 +1140,7 @@ msgstr "App sa pag-navigate"
 msgid "Need a ride"
 msgstr "Kailangan ng sakay"
 
-#: priv/static/app.js
+#: lib/hoodride_web/admin_page.ex, priv/static/app.js
 msgid "Neighbor"
 msgstr "Kapitbahay"
 
@@ -1168,7 +1176,7 @@ msgstr "Walang naghihintay na apela."
 msgid "No decided appeals."
 msgstr "Walang napagpasyahang apela."
 
-#: priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, priv/static/index.html
 msgid "No languages found"
 msgstr "Walang nakitang wika"
 
@@ -1710,7 +1718,7 @@ msgstr "Maghanap"
 msgid "Search by name"
 msgstr "Maghanap ayon sa pangalan"
 
-#: priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, priv/static/index.html
 msgid "Search languages"
 msgstr "Maghanap ng wika"
 
@@ -1786,7 +1794,7 @@ msgstr "Ipakita o itago ang mga credit ng mapa"
 msgid "Shown wherever the app shows its car or raised hand — on buttons and the map."
 msgstr "Ipinapakita saanman ipinapakita ng app ang kotse o nakataas na kamay nito — sa mga button at sa mapa."
 
-#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex, lib/hoodride_web/controllers/setup_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Sign in with Google"
 msgstr "Mag-sign in gamit ang Google"
 
@@ -1810,7 +1818,7 @@ msgstr "Mag-sign out sa lahat ng device mo?"
 msgid "Sign-in didn't work — try again."
 msgstr "Hindi gumana ang pag-sign in — subukan ulit."
 
-#: lib/hoodride_web/admin_auth.ex, lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/auth_controller.ex
+#: lib/hoodride_web/admin_auth.ex, lib/hoodride_web/controllers/admin_controller.ex
 msgid "Sign-in is busy right now — try again in a moment."
 msgstr "Abala ang pag-sign in ngayon — subukan ulit maya-maya."
 
@@ -1864,6 +1872,10 @@ msgstr "Hinahanap pa kung nasaan ka — subukang muli mamaya, o i-tap ang 📍 a
 msgid "Stop their reports"
 msgstr "Ihinto ang mga report niya"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Switch accounts"
+msgstr "Lumipat ng account"
+
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Switched back to {old}, which didn't answer."
 msgstr "Ibinalik sa {old}, na hindi sumagot."
@@ -1910,7 +1922,7 @@ msgstr "Wala na ang account na iyon."
 
 #: priv/static/app.js
 msgid "That account was deleted"
-msgstr "Na-delete na ang account na iyon"
+msgstr "Nabura na ang account na iyon"
 
 #: priv/static/app.js
 msgid "That doesn't look like a phone number"
@@ -2084,7 +2096,7 @@ msgstr "Masyadong maraming subok — maghintay ng ilang minuto, tapos subukan ul
 msgid "Trips"
 msgstr "Mga biyahe"
 
-#: lib/hoodride_web/controllers/page_controller.ex, priv/static/app.js
+#: lib/hoodride_web/controllers/page_controller.ex, lib/hoodride_web/sign_in_page.ex, priv/static/app.js
 msgid "Try again"
 msgstr "Subukan ulit"
 
@@ -2144,7 +2156,7 @@ msgstr "Hanggang 10 lugar — mag-alis ng isa para magdagdag ng iba"
 msgid "Update asked for"
 msgstr "Hiniling ang update"
 
-#: priv/static/app.js
+#: lib/hoodride_web/admin_page.ex, priv/static/app.js
 msgid "Update available — tap to reload"
 msgstr "May update — i-tap para i-reload"
 
@@ -2351,6 +2363,10 @@ msgstr "Ang kotse mo"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Your community's pages, shown under the sign-in buttons and in the app's menu. Leave a box empty to hide it."
 msgstr "Ang mga pahina ng komunidad mo, makikita sa ilalim ng mga button sa pag-sign in at sa menu ng app. Iwanang blangko ang isang kahon para itago ito."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Your legal pages don't have your details yet. Add your name or your company's name, and a contact email."
+msgstr "Wala pa ang iyong mga detalye sa iyong mga legal na pahina. Idagdag ang pangalan mo o ng kumpanya mo, at isang email para sa contact."
 
 #: priv/static/app.js
 msgid "Your name and photo come from {provider}"

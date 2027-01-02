@@ -17,6 +17,7 @@ defmodule Hoodride.TunnelTest do
           zones: [zone("example.com")],
           records: [],
           tunnels: [],
+          widgets: [],
           asked: [],
           refuse: nil
         }
@@ -87,6 +88,24 @@ defmodule Hoodride.TunnelTest do
     ok(conn, tunnel)
   end
 
+  # the bot check on sign-in (Turnstile): the list comes without its secret,
+  # one asked for by its site key has it (Cloudflare's API reference)
+  defp cloudflare(conn, cf, {"GET", "/accounts/acc1/challenges/widgets", _, _}),
+    do: ok(conn, Agent.get(cf, &Enum.map(&1.widgets, fn w -> Map.delete(w, "secret") end)))
+
+  defp cloudflare(conn, cf, {"GET", "/accounts/acc1/challenges/widgets/" <> site, _, _}),
+    do: ok(conn, Agent.get(cf, &Enum.find(&1.widgets, fn w -> w["sitekey"] == site end)))
+
+  defp cloudflare(conn, cf, {"POST", "/accounts/acc1/challenges/widgets", _, body}) do
+    widget = Map.merge(body, %{"sitekey" => "0x4AAsite", "secret" => "0x4AAsecret"})
+    Agent.update(cf, &%{&1 | widgets: [widget | &1.widgets]})
+    ok(conn, widget)
+  end
+
+  @widgets "/accounts/acc1/challenges/widgets"
+  # what was asked for besides the bot check
+  defp tunnel_changes(cf), do: Enum.reject(changes(cf), &(elem(&1, 0) == @widgets))
+
   defp set(cf, more), do: Agent.update(cf, &Map.merge(&1, Map.new(more)))
   defp asked(cf), do: Agent.get(cf, & &1.asked)
   defp changes(cf), do: for({"POST", path, _, body} <- asked(cf), do: {path, body})
@@ -95,10 +114,10 @@ defmodule Hoodride.TunnelTest do
     do: Tunnel.connect(address, token, "hoodride-ab12", @secret)
 
   test "a new address: its tunnel made, the address pointed at it", %{cf: cf} do
-    assert connect("rides.example.com") == {:ok, %{account: "acc1", id: @id}}
+    assert {:ok, %{account: "acc1", id: @id}} = connect("rides.example.com")
 
     # (settings kept on the server, as hoodride.app's — "local")
-    assert changes(cf) == [
+    assert tunnel_changes(cf) == [
              {"/accounts/acc1/cfd_tunnel",
               %{"name" => "hoodride-ab12", "config_src" => "local", "tunnel_secret" => @secret}},
              {"/zones/zone-example.com/dns_records",
@@ -132,7 +151,7 @@ defmodule Hoodride.TunnelTest do
   test "stopped between the two: carried on", %{cf: cf} do
     set(cf, tunnels: [%{"id" => @id, "name" => "hoodride-ab12"}])
     assert {:ok, %{id: @id}} = connect("rides.example.com")
-    assert [{"/zones/zone-example.com/dns_records", _}] = changes(cf)
+    assert [{"/zones/zone-example.com/dns_records", _}] = tunnel_changes(cf)
   end
 
   test "an address already in use: said, never changed — and no tunnel left behind", %{cf: cf} do
@@ -245,6 +264,85 @@ defmodule Hoodride.TunnelTest do
     end
   end
 
+  # (owner, 2026-12-31: "it gotta be mandatory no?") the bot check on sign-in,
+  # made with the same key — nothing more to do for the person installing
+  describe "the bot check on sign-in (Turnstile)" do
+    test "made for this address", %{cf: cf} do
+      assert {:ok, %{check: {:ok, %{site: "0x4AAsite", secret: "0x4AAsecret"}}}} =
+               connect("rides.example.com")
+
+      assert {@widgets,
+              %{
+                "name" => "rides.example.com sign-in",
+                "domains" => ["rides.example.com"],
+                "mode" => "managed"
+              }} in changes(cf)
+
+      # last: nothing about it can stop the address from being connected
+      assert {@widgets, _} = List.last(changes(cf))
+    end
+
+    test "run again: the same one, never a second", %{cf: cf} do
+      {:ok, first} = connect("rides.example.com")
+      assert {:ok, ^first} = connect("rides.example.com")
+      assert Enum.count(changes(cf), &(elem(&1, 0) == @widgets)) == 1
+    end
+
+    test "someone else's checks are left alone, whatever they're called", %{cf: cf} do
+      others = [
+        %{
+          "name" => "rides.example.com sign-in",
+          "domains" => ["other.example"],
+          "sitekey" => "0xa",
+          "secret" => "a"
+        },
+        %{
+          "name" => "My shop",
+          "domains" => ["rides.example.com"],
+          "sitekey" => "0xb",
+          "secret" => "b"
+        }
+      ]
+
+      set(cf, widgets: others)
+      assert {:ok, %{check: {:ok, %{site: "0x4AAsite"}}}} = connect("rides.example.com")
+      assert Enum.all?(others, &(&1 in Agent.get(cf, fn s -> s.widgets end)))
+    end
+
+    test "it can't be made: the address is connected all the same, and why is said", %{cf: cf} do
+      for {status, code, says, told} <- [
+            {403, 10_000, "Authentication error", "Turnstile Sites Write"},
+            {403, 9109, "Invalid access token", "Turnstile Sites Write"},
+            {400, 10_400, "too many widgets", "too many widgets"},
+            {500, 1, "oops", "oops"}
+          ] do
+        set(cf, refuse: {@widgets, status, code, says}, records: [], tunnels: [])
+        assert {:ok, %{id: @id, check: {:error, why}}} = connect("rides.example.com")
+        assert why =~ told
+        # (run again, the installer has this step behind it)
+        refute why =~ "again"
+        assert [_] = Agent.get(cf, & &1.records)
+      end
+    end
+
+    test "keys that don't look like keys are never handed on", %{cf: cf} do
+      for bad <- ["a b", "a/b", "$(id)", "", nil, "a\nb"] do
+        set(cf,
+          widgets: [
+            %{
+              "name" => "rides.example.com sign-in",
+              "domains" => ["rides.example.com"],
+              "sitekey" => "0xa",
+              "secret" => bad
+            }
+          ]
+        )
+
+        assert {:ok, %{check: {:error, _}}} = connect("rides.example.com")
+      end
+    end
+  end
+
   # what the installer runs: everything on its input, one line back
   test "the installer's command: read from its input, one line of answer", %{cf: cf} do
     # (as Cloudflare makes them now: cfut_, 40 letters and numbers, a checksum)
@@ -256,19 +354,104 @@ defmodule Hoodride.TunnelTest do
     end
 
     assert run.([" https://Rides.example.com/", key, "hoodride-ab12", @secret]) ==
-             "connected rides.example.com acc1 #{@id}"
+             "connected rides.example.com acc1 #{@id} 0x4AAsite 0x4AAsecret"
+
+    # no bot check: connected all the same, and why in its place
+    set(cf, widgets: [], refuse: {@widgets, 403, 10_000, "Authentication error"})
+
+    assert "connected rides.example.com acc1 #{@id} - Cloudflare refused this key" <> why =
+             run.(["rides.example.com", key, "hoodride-ab12", @secret])
+
+    assert why =~ "Turnstile Sites Write"
+    set(cf, refuse: nil)
 
     before = length(asked(cf))
     assert run.(["rides", key, "n", @secret]) =~ "no That isn't a web address"
 
-    for bad <- ["", "short", key <> " x", "k\"" <> key],
-        do: assert(run.(["rides.example.com", bad, "n", @secret]) =~ "no That doesn't look like")
+    # ("key ": the installer asks for the key alone again, not the address)
+    for bad <- ["", "short", "not a key at all", "http://" <> String.duplicate("k", 40)],
+        do: assert(run.(["rides.example.com", bad, "n", @secret]) =~ "key That doesn't look like")
+
+    # the account's own all-powerful key: never used, whatever it could do
+    global = "cfk_" <> String.duplicate("k", 40) <> "0a1b2c3d"
+    assert run.(["rides.example.com", global, "n", @secret]) =~ "key That's your Global API Key"
 
     assert run.([]) =~ "no That isn't a web address"
     # (none of those asked Cloudflare anything)
     assert length(asked(cf)) == before
 
     assert run.(["rides.other.com", key, "n", @secret]) =~ "no This key can't see a domain"
+
+    # a key Cloudflare won't take: the key's own trouble
+    set(cf, refuse: {"/zones", 403, 9109, "Invalid access token"})
+
+    assert run.(["rides.example.com", key, "n", @secret]) =~
+             "key Cloudflare refused this key (Invalid access token). Copy it again"
+
+    # (the same number, said of a key that's fine but may not do this)
+    set(cf, refuse: {"/zones", 403, 9109, "Unauthorized to access requested resource"})
+
+    assert run.(["rides.example.com", key, "n", @secret]) ==
+             "key Cloudflare refused this key (Unauthorized to access requested resource). It needs the permission: Zone Read."
+  end
+
+  # (2026-12-31, seen) Cloudflare's page has a second copy button: an example
+  # command with the key in it. What's pasted holds the key — that's enough
+  test "the key, in whatever was copied with it" do
+    new = "cfut_" <> String.duplicate("Ab1", 13) <> "z" <> "0a1b2c3d"
+    account = "cfat_" <> String.duplicate("Ab1", 13) <> "z" <> "0a1b2c3d"
+    old = String.duplicate("a_b-C1", 7) |> binary_part(0, 40)
+
+    example = fn key ->
+      ~s(curl -X GET "https://api.cloudflare.com/client/v4/user/tokens/verify"   -H "Authorization: Bearer #{key}")
+    end
+
+    for key <- [new, account, old] do
+      for typed <- [
+            key,
+            "  #{key}\t",
+            ~s("#{key}"),
+            "'#{key}'",
+            "Bearer #{key}",
+            "Authorization: Bearer #{key}",
+            example.(key),
+            example.(key) <> "\r",
+            # (a terminal that marks a paste)
+            "\e[200~#{key}\e[201~"
+          ],
+          do: assert(Tunnel.key(typed) == {:ok, key}, inspect(typed))
+    end
+
+    # (copied with words around it: only a key that says what it is)
+    assert Tunnel.key("Hood Ride setup: #{new}, made today") == {:ok, new}
+
+    for bad <- [
+          "",
+          "a b",
+          "Hood Ride setup: #{old}",
+          "https://dash.cloudflare.com/profile/api-tokens",
+          example.(""),
+          "cfut_short",
+          # half copied (Cloudflare's own lengths: its "Token formats" page)
+          binary_part(new, 0, 30),
+          binary_part(new, 0, 45),
+          binary_part(old, 0, 39),
+          example.(binary_part(new, 0, 45)),
+          # two different ones: which?
+          "#{new} #{account}",
+          <<255, 254>>
+        ],
+        do: assert(Tunnel.key(bad) == :error, inspect(bad))
+
+    assert Tunnel.key("cfk_" <> String.duplicate("k", 48)) == :global
+    # the same one twice is one
+    assert Tunnel.key("#{new} #{new}") == {:ok, new}
+    # (pasted twice: nothing shows after the first, so it's pasted again)
+    for key <- [new, account, old],
+        twice <- [key <> key, "\e[200~#{key}\e[201~\e[200~#{key}\e[201~", key <> key <> key],
+        do: assert(Tunnel.key(twice) == {:ok, key}, inspect(twice))
+
+    assert Tunnel.key(new <> account) == :error
   end
 
   test "the address as people type it" do

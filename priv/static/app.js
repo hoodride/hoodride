@@ -988,7 +988,7 @@ $("btn-facebook").addEventListener("click", (e) => handleLogin("facebook", e.cur
 // your sign-in photo; without one, your initial — what everyone else sees
 // for you too
 function myName() {
-  return state.realUser ? state.realUser.name : t("Demo");
+  return state.realUser ? nameOf(state.realUser.name) : t("Demo");
 }
 function myPhoto() {
   return (state.realUser && state.realUser.photo) || HoodAvatar.url(myName());
@@ -997,7 +997,7 @@ function myPhoto() {
 function setAccountButton() {
   $("account-photo").dataset.name = myName();
   $("account-photo").src = myPhoto();
-  const name = state.realUser ? state.realUser.name : t("Demo");
+  const name = myName();
   $("btn-account").setAttribute("aria-label", t("Settings ({name})", { name }));
 }
 
@@ -1124,7 +1124,7 @@ window.addEventListener("pageshow", tryGoogleRefresh);
 function renderSettings() {
   $("settings-photo").dataset.name = myName();
   $("settings-photo").src = myPhoto();
-  $("settings-name").textContent = state.realUser ? state.realUser.name : t("Demo");
+  $("settings-name").textContent = myName();
   renderSource();
   // in a ride (or with a request waiting) signing out would vanish on your
   // partner: end it first — either side can, one tap (End ride / Cancel request)
@@ -1558,13 +1558,16 @@ async function saveCar(e) {
 // undefined = not read yet, [] = none
 let payDraft = [];
 let paySheetOpener = null;
-// the two offered, in the driver's language (literal: the translators'
-// list is read from t("…") calls)
+// the two offered, in the reader's language (literal: the translators'
+// list is read from t("…") calls) — kept as "Free" and "Cash" themselves
+// (HoodPayments.keep): every list shown goes through payShown
 const PAY_WORDS = { Free: () => t("Free"), Cash: () => t("Cash") };
+const payWords = () => ({ Free: PAY_WORDS.Free(), Cash: PAY_WORDS.Cash() });
+const payShown = (tags) => HoodPayments.shown(tags, payWords());
 
 function renderPayNote() {
   const p = state.myPayments;
-  $("pay-note").textContent = p === undefined ? "" : p.length ? p.join(" · ") : t("Add it before you drive");
+  $("pay-note").textContent = p === undefined ? "" : p.length ? payShown(p).join(" · ") : t("Add it before you drive");
 }
 
 function paySheetOpen() {
@@ -1572,7 +1575,7 @@ function paySheetOpen() {
 }
 
 function openPaySheet({ goOnline = false } = {}) {
-  payDraft = [...(state.myPayments || [])];
+  payDraft = HoodPayments.kept(state.myPayments || [], payWords());
   $("pay-input").value = "";
   $("pay-error").classList.add("hidden");
   $("pay-title").textContent = goOnline ? t("How riders can pay") : t("Payment I accept");
@@ -1603,7 +1606,7 @@ function renderPayDraft() {
       chip.className = "pay-tag";
       const text = document.createElement("span");
       text.dir = "auto";
-      text.textContent = tag;
+      text.textContent = payShown([tag])[0];
       const x = document.createElement("button");
       x.type = "button";
       x.className = "pay-tag-x";
@@ -1628,13 +1631,11 @@ function renderPayDraft() {
   $("pay-suggest").replaceChildren(
     ...(full
       ? []
-      : HoodPayments.SUGGEST.map((s) => PAY_WORDS[s]())
-          .filter((s) => !payDraft.some((d) => d.toLowerCase() === s.toLowerCase()))
-          .map((s) => {
+      : HoodPayments.SUGGEST.filter((s) => !payDraft.includes(s)).map((s) => {
             const b = document.createElement("button");
             b.type = "button";
             b.className = "pay-suggest-chip";
-            b.textContent = "+ " + s;
+            b.textContent = "+ " + PAY_WORDS[s]();
             b.addEventListener("click", () => {
               addPayTag(s);
               $("pay-input").focus();
@@ -1684,7 +1685,7 @@ function addPayTag(text) {
       payError(payProblem("count"));
       return false;
     }
-    const r = HoodPayments.problem(piece, payDraft);
+    const r = HoodPayments.problem(HoodPayments.keep(piece, payWords()), payDraft);
     if (r.problem) {
       // what's kept so far drawn; this piece and the rest left to fix
       // (review 2026-12-02: a paste "Cash, V, Zelle" lost Zelle, Cash unseen)
@@ -1844,9 +1845,10 @@ function tripFields(peer, role) {
   // (you rode: they drove — their car and how they take payment)
   const drove = role === "rider";
   const out = { role, peer: peer.id };
-  if (peer.name && peer.name !== "…" && peer.name !== "Neighbor") out.name = peer.name;
+  if (peer.name && peer.name !== "…" && nameOf(peer.name) !== t("Neighbor")) out.name = peer.name;
   if (peer.photo) out.photo = peer.photo;
-  if (drove && peer.car) out.car = peer.car;
+  // (its parts too, or none: never an earlier car's beside these words)
+  if (drove && peer.car) Object.assign(out, { car: peer.car, car_parts: peer.carParts || null });
   if (drove && peer.payments && peer.payments.length) out.payments = peer.payments;
   // the ride's places, as she set them — kept by both phones (step 4,
   // owner 2026-12-06): the words, her pins, and for "Current location"
@@ -2061,7 +2063,7 @@ function reloadKeepingTrip() {
   const drafts = { ...draftsWaiting };
   for (const [p, c] of chats)
     if (c.draft && c.draft.trim() && Number.isSafeInteger(p.id) && p.id > 0)
-      drafts[p.id] = { text: c.draft, name: String(p.name || "").slice(0, 200), server: !!c.server };
+      drafts[p.id] = { text: c.draft, name: String(keptName(p.name) || "").slice(0, 200), server: !!c.server };
   HoodSession.noteDrafts(tabStorage(), drafts, owner);
   // …and the chat on screen, open again after (later list #15, 2026-12-10)
   if (!$("chat").classList.contains("hidden"))
@@ -2840,8 +2842,9 @@ function tripRow(tr) {
   name.textContent = tr.name || t("Neighbor");
   const when = tripWhen(tr.at);
   text.append(name, tripLine("trip-when muted", tr.role === "rider" ? t("You rode · {when}", { when }) : t("You drove · {when}", { when })));
-  if (tr.car) text.append(tripLine("trip-car", tr.car));
-  if (tr.payments.length) text.append(tripLine("trip-pay muted", tr.payments.join(" · ")));
+  const car = HoodCar.describe(tr.car_parts) || tr.car;
+  if (car) text.append(tripLine("trip-car", car));
+  if (tr.payments.length) text.append(tripLine("trip-pay muted", payShown(tr.payments).join(" · ")));
   // the ride's places (step 4): the words copy, "Open in maps" — the point
   // (a pin, or where she was at Send for "Current location"), else a
   // search for the words
@@ -3950,7 +3953,7 @@ function openDriveSheet() {
       ? (state.drive && state.drive.reason) || ""
       : st === "waiting"
         ? t("Your application is waiting for an admin.")
-        : t("An admin sees your name and photo, and approves or turns it down.");
+        : t("An admin sees your name and photo, and approves or rejects your application.");
   $("drive-desc").classList.toggle("hidden", !$("drive-desc").textContent);
   $("drive-apply").classList.toggle("hidden", st !== "none");
   $("drive-apply").disabled = false;
@@ -4212,6 +4215,8 @@ $("banned-signout").addEventListener("click", async () => {
 // token then reloaded the page into the Terms — owner, 2026-11-04)
 async function startSignedIn(data) {
   state.realUser = data.user;
+  // (what another account left here — Switch accounts at /admin)
+  HoodOthers.forget(storageOrNull(), data.user.id);
   keepHandoversFor(data.user.id);
   // banned: its screen only — no map, no connection ("banned": the callers
   // start nothing more)
@@ -4260,19 +4265,19 @@ function ensurePeer(profile) {
     peer = {
       kind: "person",
       id: profile.id,
-      name: profile.name || "…",
+      name: nameOf(profile.name) || "…",
       photo: profile.photo || null,
       pos: null,
       pending: false,
     };
     realPeersById.set(profile.id, peer);
   }
-  if (profile.name) peer.name = profile.name;
+  if (profile.name) peer.name = nameOf(profile.name);
   if (profile.photo) peer.photo = profile.photo;
   // mentioned again: its quiet minute starts over (forgetUnusedPeers)
   peer.unusedSince = null;
   // a driver's car, as their rider sees it (only riders are sent one)
-  if ("car" in profile) peer.car = carOf(profile);
+  if ("car" in profile) setCar(peer, profile);
   // …and how they take payment (riders only are sent it, with the car)
   if ("payments" in profile) peer.payments = paymentsOf(profile);
   return peer;
@@ -4283,6 +4288,23 @@ function ensurePeer(profile) {
 // only the English description
 function carOf(x) {
   return x.car_parts ? HoodCar.describe(x.car_parts) : x.car;
+}
+// (the parts kept too: a trip says them again in the language of the day
+// it's read — tripRow)
+function setCar(peer, x) {
+  peer.car = carOf(x);
+  peer.carParts = x.car_parts || null;
+}
+
+// the server's stand-in for a name it hasn't (Accounts.first_name, Rides):
+// said in the reader's language (owner, 2027-01-01)
+function nameOf(name) {
+  return name === "Neighbor" ? t("Neighbor") : name;
+}
+// …and kept on this phone (a chat, a draft) as itself: the word of the day
+// would stay after a change of language
+function keptName(name) {
+  return name === t("Neighbor") ? "Neighbor" : name;
 }
 
 // a driver's payment methods as sent (owner, 2026-12-02): text only, at most
@@ -4968,7 +4990,7 @@ function endedRow(peerId, k, name) {
   const id = `${peerId}_${k}`;
   let row = endedRows.get(id);
   if (!row) {
-    const given = name || "";
+    const given = nameOf(name) || "";
     row = {
       kind: "person",
       id: peerId,
@@ -5066,7 +5088,7 @@ function endHere(peer, c, why, msgs, isOpen) {
   peer.chatClosed = true;
   chats.delete(peer);
   // (storage blocked: on this page all the same — known by its last message)
-  const stored = HoodChatStore.end(storageOrNull(), state.realUser.id, peer.id, msgs, at, why, peer.name, unread, CHAT_KEEP);
+  const stored = HoodChatStore.end(storageOrNull(), state.realUser.id, peer.id, msgs, at, why, keptName(peer.name), unread, CHAT_KEEP);
   const k = stored ?? msgs[msgs.length - 1].id;
   const row = endedRow(peer.id, k, peer.name);
   // (unsent text: never a draft of a chat that can't be written in — it
@@ -5093,7 +5115,7 @@ function endKeptCopy(peerId, why, name) {
   if (DEMO) return;
   const s = storageOrNull();
   const k = HoodChatStore.read(s, state.realUser.id, peerId);
-  const key = HoodChatStore.end(s, state.realUser.id, peerId, k.msgs, Date.now(), why, name || k.name, -1, CHAT_KEEP);
+  const key = HoodChatStore.end(s, state.realUser.id, peerId, k.msgs, Date.now(), why, keptName(name) || k.name, -1, CHAT_KEEP);
   const e = key == null ? null : HoodChatStore.readEnded(s, state.realUser.id, peerId, key);
   if (e) syncEndedRows(peerId, showEnded(e), true);
 }
@@ -5331,7 +5353,7 @@ function keepHistory(peer, c) {
   const kept = c.since == null ? [] : HoodChatStore.read(s, state.realUser.id, peer.id).msgs;
   const since = c.since ?? 0;
   // (the name too: an ended chat shown after a reload by it — round 11)
-  HoodChatStore.save(s, state.realUser.id, peer.id, since, HoodChatStore.merge(c.msgs, kept, since, CHAT_KEEP), CHAT_KEEP, peer.name);
+  HoodChatStore.save(s, state.realUser.id, peer.id, since, HoodChatStore.merge(c.msgs, kept, since, CHAT_KEEP), CHAT_KEEP, keptName(peer.name));
 }
 
 // your message, answered "sent" after a reload rebuilt its chat: back among
@@ -5342,7 +5364,7 @@ function putBackSent(peer, c, m) {
   if (c.loaded === false) {
     const s = storageOrNull();
     const k = HoodChatStore.read(s, state.realUser.id, peer.id);
-    HoodChatStore.save(s, state.realUser.id, peer.id, k.since, HoodChatStore.merge(k.msgs, [m], k.since, CHAT_KEEP), CHAT_KEEP, peer.name);
+    HoodChatStore.save(s, state.realUser.id, peer.id, k.since, HoodChatStore.merge(k.msgs, [m], k.since, CHAT_KEEP), CHAT_KEEP, keptName(peer.name));
     return;
   }
   // (on screen: drawn again where you were reading — renderChat alone went
@@ -6565,9 +6587,9 @@ function revealPeer(peer, done) {
   worldChannel
     .push("reveal", { id: peer.id })
     .receive("ok", (u) => {
-      peer.name = u.name;
+      peer.name = nameOf(u.name);
       peer.photo = u.photo;
-      if ("car" in u) peer.car = carOf(u);
+      if ("car" in u) setCar(peer, u);
       if ("payments" in u) peer.payments = paymentsOf(u);
       done("ok");
     })
@@ -6932,9 +6954,9 @@ const pileNames = HoodRevealQueue.create({
   onUser: (u) => {
     const e = realEntries.get(u.id);
     if (e) {
-      e.peer.name = u.name;
+      e.peer.name = nameOf(u.name);
       e.peer.photo = u.photo;
-      if ("car" in u) e.peer.car = carOf(u);
+      if ("car" in u) setCar(e.peer, u);
       if ("payments" in u) e.peer.payments = paymentsOf(u);
     }
   },
@@ -7337,9 +7359,9 @@ function joinRideChannel() {
     const { id, name, photo } = p;
     if (!state.ride || state.ride.peer.id !== id) return;
     const peer = state.ride.peer;
-    peer.name = name;
+    peer.name = nameOf(name);
     peer.photo = photo;
-    if ("car" in p) peer.car = carOf(p);
+    if ("car" in p) setCar(peer, p);
     if ("payments" in p) peer.payments = paymentsOf(p);
     noteTrip(tripFields(peer, state.ride.role));
     refreshSituation();
@@ -7350,9 +7372,9 @@ function joinRideChannel() {
       if (state.chatView === "list") renderChat();
       else if (state.chatPeer === peer) {
         // (not renderChat: it would send a reader scrolled up to the bottom)
-        $("chat-name").textContent = name;
-        $("chat-photo").dataset.name = name || "";
-        $("chat-photo").src = peer.photo || HoodAvatar.url(name);
+        $("chat-name").textContent = peer.name;
+        $("chat-photo").dataset.name = peer.name || "";
+        $("chat-photo").src = peer.photo || HoodAvatar.url(peer.name);
       }
     }
     // their card, if it's showing (Message hides it, keeping cardPeer: it
@@ -7889,9 +7911,6 @@ function spawnWorld(reason) {
     const pos = offsetPos(state.me, Math.cos(angle) * dist, Math.sin(angle) * dist);
     const driver = {
       ...seed,
-      // (the reader's own word for Cash: a pretend driver writes as a
-      // driver near them would — the brands stay as they are)
-      payments: seed.payments.map((w) => (PAY_WORDS[w] ? PAY_WORDS[w]() : w)),
       kind: "driver",
       pos,
       photo: HoodAvatar.url(seed.name),
@@ -8161,8 +8180,9 @@ function openPeerCard(peer) {
         : t("✋ needs a ride")
   );
   $("peer-where").textContent = [seen, dist].filter(Boolean).join(" · ");
-  // a driver's payment methods, as typed (owner, 2026-12-02)
-  const pays = kind === "driver" && Array.isArray(peer.payments) ? peer.payments : [];
+  // a driver's payment methods: as typed (owner, 2026-12-02), Free and
+  // Cash in the reader's language (2027-01-01)
+  const pays = kind === "driver" && Array.isArray(peer.payments) ? payShown(peer.payments) : [];
   $("peer-pay").replaceChildren(
     ...pays.map((p) => {
       const b = document.createElement("span");
@@ -12309,7 +12329,7 @@ $("report-send").addEventListener("click", () => {
     }
     demoReported.add(ask.peer);
     closeReportSheet();
-    showToast(t("Report sent."));
+    showToast(HoodI18n.short(t("Report sent.")));
     if (block && canBlock(ask.peer)) demoBlockAnswer({ peer: ask.peer, mode: "block", row: null });
     return;
   }
@@ -12379,7 +12399,7 @@ function sendReport(peer, payload, tries) {
       if (sheetHere()) closeReportSheet();
       // (the toast: the block, if asked, says its own in the banner — the
       // banner alone lost "Report sent." to it: journey adminreport)
-      showToast(t("Report sent."));
+      showToast(HoodI18n.short(t("Report sent.")));
       if (block) sendBlockAction({ peer, mode: "block", opener: null, row: null });
     })
     .receive("error", (e) => {
@@ -12555,7 +12575,7 @@ function sendBlockAction(ask) {
         else endedWhyNow(now, "blocked");
       }
       if (sheetFor()) closeBlockSheet();
-      transientBanner(kept === true ? t("Blocked.") : t("Blocked. To undo it, tap your profile picture at the top left, then Blocked people at the bottom."));
+      transientBanner(kept === true ? HoodI18n.short(t("Blocked.")) : t("Blocked. To undo it, tap your profile picture at the top left, then Blocked people at the bottom."));
     } else {
       // (chats kept as "You blocked …": not so now — the neutral line,
       // Block offered again: round 11 — each of theirs)
@@ -12766,7 +12786,8 @@ function blockedTail(cursor, failed) {
   }
   return row;
 }
-function blockedRow(p) {
+function blockedRow({ name: given, ...rest }) {
+  const p = { ...rest, name: nameOf(given) };
   const row = document.createElement("div");
   row.className = "blocked-row";
   const img = document.createElement("img");

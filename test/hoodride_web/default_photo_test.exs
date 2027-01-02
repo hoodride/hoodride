@@ -37,7 +37,7 @@ defmodule HoodrideWeb.DefaultPhotoTest do
     assert @app =~ ~s[$("peer-photo").dataset.name = peer.name || "";]
     assert @app =~ ~s[$("chat-photo").dataset.name = state.chatPeer.name || "";]
     # …and the ride partner's, when their name and photo come late
-    assert @app =~ ~s[$("chat-photo").dataset.name = name || "";]
-    assert @app =~ ~s[$("chat-photo").src = peer.photo || HoodAvatar.url(name);]
+    assert @app =~ ~s[$("chat-photo").dataset.name = peer.name || "";]
+    assert @app =~ ~s[$("chat-photo").src = peer.photo || HoodAvatar.url(peer.name);]
   end
 end

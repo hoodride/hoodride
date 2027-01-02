@@ -15,7 +15,13 @@ defmodule HoodrideWeb.UserChannel do
   # sent" — the app then showed "Requested…" for a request already gone.
   # Intercepted, each waits for the reply being made. (One for an OLDER
   # request was broadcast before the new push came in: still ahead of it.)
-  intercept ["request_declined", "request_expired", "ride_started", "access_changed"]
+  intercept [
+    "request_declined",
+    "request_expired",
+    "ride_started",
+    "access_changed",
+    "sign_in_ended"
+  ]
 
   @impl true
   # (HoodrideWeb.UserSocket.cut_off) told, THEN closed — both from this
@@ -30,6 +36,23 @@ defmodule HoodrideWeb.UserChannel do
     })
 
     {:noreply, socket}
+  end
+
+  # one of the account's sign-ins ended (Switch accounts — AuthController):
+  # this connection's own? Off the map, told and closed. Another device's:
+  # nothing
+  def handle_out("sign_in_ended", _payload, socket) do
+    %{user_id: id} = socket.assigns
+
+    case HoodrideWeb.Auth.sign_in_state(id, socket.assigns[:token_hash]) do
+      :out ->
+        Geo.driver_offline(id)
+        Geo.hand_down(id)
+        handle_out("access_changed", %{}, socket)
+
+      _ ->
+        {:noreply, socket}
+    end
   end
 
   def handle_out(event, payload, socket) do

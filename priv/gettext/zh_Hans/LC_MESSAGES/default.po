@@ -41,10 +41,6 @@ msgstr "正在接受…"
 msgid "Accounts"
 msgstr "账号"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Accounts that would need approval now: {n}"
-msgstr "现在需要批准的账号：{n}"
-
 #: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex
 msgid "Activity"
 msgstr "动态"
@@ -151,8 +147,8 @@ msgid "Amounts in ride requests and Trips are shown in it."
 msgstr "搭车请求和行程中的金额以此货币显示。"
 
 #: priv/static/app.js
-msgid "An admin sees your name and photo, and approves or turns it down."
-msgstr "管理员会看到你的名字和照片，然后批准或拒绝。"
+msgid "An admin sees your name and photo, and approves or rejects your application."
+msgstr "管理员会看到你的名字和头像，然后批准或拒绝。"
 
 #: priv/static/app.js
 msgid "An admin will look at your account. This screen updates by itself."
@@ -369,7 +365,7 @@ msgstr "无法连接 {brand}，请重试"
 
 #: priv/static/app.js
 msgid "Can't remove it on this phone"
-msgstr "无法从这部手机上移除"
+msgstr "无法从这部手机上删除"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Can't report"
@@ -403,7 +399,7 @@ msgstr "取消向{name}发出的请求"
 msgid "Cancel your ride request first"
 msgstr "请先取消你的搭车请求"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Cancel your ride request first."
 msgstr "请先取消你的搭车请求。"
 
@@ -480,6 +476,10 @@ msgid "Checking…"
 msgstr "正在检查…"
 
 #: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Choose your language"
+msgstr "选择你的语言"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
 msgid "Choose {external}, then press {next}."
 msgstr "选择 {external}，然后点按 {next}。"
 
@@ -513,7 +513,7 @@ msgstr "用 Google 确认是你本人，以打开管理员面板。"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Confirm it's you with Google, then tap Remove again."
-msgstr "用 Google 确认是你本人，然后再次点按“移除”。"
+msgstr "用 Google 确认是你本人，然后再次点按“删除”。"
 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Confirm it's you with Google, then tap Update again."
@@ -521,7 +521,7 @@ msgstr "用 Google 确认是你本人，然后再次点按“更新”。"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Confirmed — tap Remove again."
-msgstr "已确认——请再次点按“移除”。"
+msgstr "已确认——请再次点按“删除”。"
 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Confirmed — tap Update again."
@@ -538,6 +538,10 @@ msgstr "连接出现问题，正在重试"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Contact email"
 msgstr "联系邮箱"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Continue"
+msgstr "继续"
 
 #: priv/static/index.html
 msgid "Continue with Facebook"
@@ -677,7 +681,7 @@ msgstr "无法退出登录，请重试"
 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Couldn't start the update — try again."
-msgstr "无法开始更新——请再试一次。"
+msgstr "无法开始更新——请重试。"
 
 #: priv/static/app.js
 msgid "Couldn't unblock — try again"
@@ -821,7 +825,7 @@ msgstr "结束行程"
 msgid "End your ride first"
 msgstr "请先结束你的行程"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "End your ride first."
 msgstr "请先结束你的行程。"
 
@@ -876,6 +880,10 @@ msgstr "请回到终端，再次运行安装命令。"
 #: priv/static/notfound.html
 msgid "Go to {brand}"
 msgstr "前往 {brand}"
+
+#: priv/static/index.html
+msgid "Go to {site} on your phone"
+msgstr "在手机上访问 {site}"
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -1131,7 +1139,7 @@ msgstr "导航应用"
 msgid "Need a ride"
 msgstr "我要搭车"
 
-#: priv/static/app.js
+#: lib/hoodride_web/admin_page.ex, priv/static/app.js
 msgid "Neighbor"
 msgstr "邻居"
 
@@ -1167,7 +1175,7 @@ msgstr "没有待处理的申诉。"
 msgid "No decided appeals."
 msgstr "没有已决定的申诉。"
 
-#: priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, priv/static/index.html
 msgid "No languages found"
 msgstr "未找到语言"
 
@@ -1181,7 +1189,7 @@ msgstr "没有人在等待。"
 
 #: priv/static/app.js
 msgid "No phone number"
-msgstr "没有电话号码"
+msgstr "没有手机号"
 
 #: priv/static/app.js
 msgid "No places yet"
@@ -1708,7 +1716,7 @@ msgstr "搜索"
 msgid "Search by name"
 msgstr "按名字搜索"
 
-#: priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, priv/static/index.html
 msgid "Search languages"
 msgstr "搜索语言"
 
@@ -1784,7 +1792,7 @@ msgstr "显示或隐藏地图版权信息"
 msgid "Shown wherever the app shows its car or raised hand — on buttons and the map."
 msgstr "显示在应用显示车或举手的所有地方——按钮上和地图上。"
 
-#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex, lib/hoodride_web/controllers/setup_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Sign in with Google"
 msgstr "使用 Google 登录"
 
@@ -1808,9 +1816,9 @@ msgstr "要在你的所有设备上退出登录吗？"
 msgid "Sign-in didn't work — try again."
 msgstr "登录失败——请重试。"
 
-#: lib/hoodride_web/admin_auth.ex, lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/auth_controller.ex
+#: lib/hoodride_web/admin_auth.ex, lib/hoodride_web/controllers/admin_controller.ex
 msgid "Sign-in is busy right now — try again in a moment."
-msgstr "登录当前繁忙，请稍后重试。"
+msgstr "登录当前繁忙，请稍后再试。"
 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Signed out of the admin panel — sign in again to see the update."
@@ -1862,6 +1870,10 @@ msgstr "仍在确定你的位置 — 请稍后再试，或点 📍 在地图上�
 msgid "Stop their reports"
 msgstr "停止此人的举报"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Switch accounts"
+msgstr "切换账号"
+
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Switched back to {old}, which didn't answer."
 msgstr "已切换回 {old}，但它没有响应。"
@@ -1900,7 +1912,7 @@ msgstr "请告诉我们为什么应重新审核这个决定"
 
 #: priv/static/index.html
 msgid "Terms"
-msgstr "服务条款"
+msgstr "使用条款"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "That account is gone."
@@ -1912,7 +1924,7 @@ msgstr "该账号已被删除"
 
 #: priv/static/app.js
 msgid "That doesn't look like a phone number"
-msgstr "这看起来不像电话号码"
+msgstr "这看起来不像手机号"
 
 #: priv/static/app.js
 msgid "That driver isn't around anymore"
@@ -1956,15 +1968,15 @@ msgstr "应用被留在停止状态。"
 
 #: priv/static/index.html
 msgid "The driver sees the addresses before accepting."
-msgstr "司机接单前能看到地址。"
+msgstr "司机接受前能看到地址。"
 
 #: priv/static/index.html
 msgid "The driver sees the amount before accepting. Leave empty to ask for a free ride."
-msgstr "司机接单前能看到金额。留空即请求免费搭车。"
+msgstr "司机接受前能看到金额。留空即请求免费搭车。"
 
 #: priv/static/index.html
 msgid "The driver sees this before accepting. Put addresses in Pickup and Destination."
-msgstr "司机在接单前会看到这些。地址请写在上车点和目的地里。"
+msgstr "司机在接受前会看到这些。地址请写在上车点和目的地里。"
 
 #: lib/hoodride_web/controllers/setup_controller.ex
 msgid "The keys are saved."
@@ -2082,7 +2094,7 @@ msgstr "尝试次数过多——请等几分钟后再试。"
 msgid "Trips"
 msgstr "行程"
 
-#: lib/hoodride_web/controllers/page_controller.ex, priv/static/app.js
+#: lib/hoodride_web/controllers/page_controller.ex, lib/hoodride_web/sign_in_page.ex, priv/static/app.js
 msgid "Try again"
 msgstr "重试"
 
@@ -2142,7 +2154,7 @@ msgstr "最多 10 个地点 — 删除一个才能添加新的"
 msgid "Update asked for"
 msgstr "已请求更新"
 
-#: priv/static/app.js
+#: lib/hoodride_web/admin_page.ex, priv/static/app.js
 msgid "Update available — tap to reload"
 msgstr "有可用更新，点按即可重新加载"
 
@@ -2180,7 +2192,7 @@ msgstr "等到出现项目已创建的消息，然后点按 {select}。现在页
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Waiting"
-msgstr "待处理"
+msgstr "等待中"
 
 #: priv/static/app.js
 msgid "Waiting for approval"
@@ -2349,6 +2361,10 @@ msgstr "你的车"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Your community's pages, shown under the sign-in buttons and in the app's menu. Leave a box empty to hide it."
 msgstr "你的社区页面，显示在登录按钮下方和应用菜单中。留空即可隐藏。"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Your legal pages don't have your details yet. Add your name or your company's name, and a contact email."
+msgstr "你的法律页面还没有你的信息。请添加你的名字或公司名称，以及联系邮箱。"
 
 #: priv/static/app.js
 msgid "Your name and photo come from {provider}"

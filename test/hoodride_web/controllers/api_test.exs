@@ -127,7 +127,7 @@ defmodule HoodrideWeb.ApiTest do
 
     # the anti-login-CSRF core: state not matching the session is refused
     conn = get(conn, "/auth/google/callback", %{"code" => "x", "state" => "forged"})
-    assert response(conn, 403) =~ "mismatch"
+    assert response(conn, 403) =~ "Sign-in didn&#39;t work — try again."
   end
 
   test "unknown oauth provider is a 404", %{conn: conn} do
@@ -141,7 +141,7 @@ defmodule HoodrideWeb.ApiTest do
 
   test "oauth callback with a forged state is refused (login-CSRF)", %{conn: conn} do
     conn = get(conn, "/auth/google/callback", %{"code" => "stolen", "state" => "forged"})
-    assert response(conn, 403) =~ "mismatch"
+    assert response(conn, 403) =~ "Sign-in didn&#39;t work — try again."
   end
 
   test "state includes an active ride with role and peer", %{conn: conn} do

@@ -41,10 +41,6 @@ msgstr "Kabul ediliyor…"
 msgid "Accounts"
 msgstr "Hesaplar"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Accounts that would need approval now: {n}"
-msgstr "Şu anda onay gerektirecek hesaplar: {n}"
-
 #: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex
 msgid "Activity"
 msgstr "Etkinlik"
@@ -151,12 +147,12 @@ msgid "Amounts in ride requests and Trips are shown in it."
 msgstr "Yolculuk isteklerindeki ve Yolculuklardaki tutarlar bu para biriminde gösterilir."
 
 #: priv/static/app.js
-msgid "An admin sees your name and photo, and approves or turns it down."
-msgstr "Bir yönetici adını ve fotoğrafını görür, onaylar ya da reddeder."
+msgid "An admin sees your name and photo, and approves or rejects your application."
+msgstr "Bir yönetici adınızı ve fotoğrafınızı görür, başvurunuzu onaylar ya da reddeder."
 
 #: priv/static/app.js
 msgid "An admin will look at your account. This screen updates by itself."
-msgstr "Bir yönetici hesabına bakacak. Bu ekran kendiliğinden güncellenir."
+msgstr "Bir yönetici hesabınıza bakacak. Bu ekran kendiliğinden güncellenir."
 
 #: priv/static/index.html
 msgid "Appeal"
@@ -403,7 +399,7 @@ msgstr "İsteği iptal et: {name}"
 msgid "Cancel your ride request first"
 msgstr "Önce yolculuk isteğini iptal et"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Cancel your ride request first."
 msgstr "Önce yolculuk isteğini iptal et."
 
@@ -480,6 +476,10 @@ msgid "Checking…"
 msgstr "Kontrol ediliyor…"
 
 #: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Choose your language"
+msgstr "Dilinizi seçin"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
 msgid "Choose {external}, then press {next}."
 msgstr "{external} seçeneğini seçin, sonra {next} düğmesine dokunun."
 
@@ -539,6 +539,10 @@ msgstr "Bağlantı sorunu. Yeniden deneniyor"
 msgid "Contact email"
 msgstr "İletişim e-postası"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Continue"
+msgstr "Devam et"
+
 #: priv/static/index.html
 msgid "Continue with Facebook"
 msgstr "Facebook ile devam et"
@@ -597,7 +601,7 @@ msgstr "Hesabın silinemedi. Lütfen tekrar dene."
 
 #: priv/static/app.js
 msgid "Couldn't delete your account. You've been signed out — sign in again to try again."
-msgstr "Hesabın silinemedi. Oturumun kapatıldı — tekrar denemek için yeniden giriş yap."
+msgstr "Hesabın silinemedi. Çıkış yapıldı — tekrar denemek için yeniden giriş yap."
 
 #: priv/static/app.js
 msgid "Couldn't end the chat — try again"
@@ -605,7 +609,7 @@ msgstr "Sohbet bitirilemedi. Tekrar dene"
 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Couldn't get the newest version from GitHub — try again later."
-msgstr "En yeni sürüm GitHub'dan alınamadı — daha sonra yeniden deneyin."
+msgstr "En yeni sürüm GitHub'dan alınamadı — daha sonra tekrar deneyin."
 
 #: priv/static/app.js
 msgid "Couldn't load messages — try again"
@@ -677,7 +681,7 @@ msgstr "Çıkış yapılamadı. Tekrar dene"
 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Couldn't start the update — try again."
-msgstr "Güncelleme başlatılamadı — yeniden deneyin."
+msgstr "Güncelleme başlatılamadı — tekrar deneyin."
 
 #: priv/static/app.js
 msgid "Couldn't unblock — try again"
@@ -822,7 +826,7 @@ msgstr "Yolculuğu bitir"
 msgid "End your ride first"
 msgstr "Önce yolculuğunu bitir"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "End your ride first."
 msgstr "Önce yolculuğunu bitir."
 
@@ -877,6 +881,10 @@ msgstr "Terminale dönün ve kurulum komutunu yeniden çalıştırın."
 #: priv/static/notfound.html
 msgid "Go to {brand}"
 msgstr "{brand}'a git"
+
+#: priv/static/index.html
+msgid "Go to {site} on your phone"
+msgstr "Telefonunda {site} adresine git"
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -1132,7 +1140,7 @@ msgstr "Navigasyon uygulaması"
 msgid "Need a ride"
 msgstr "Yolculuk lazım"
 
-#: priv/static/app.js
+#: lib/hoodride_web/admin_page.ex, priv/static/app.js
 msgid "Neighbor"
 msgstr "Komşu"
 
@@ -1168,7 +1176,7 @@ msgstr "Bekleyen itiraz yok."
 msgid "No decided appeals."
 msgstr "Karara bağlanan itiraz yok."
 
-#: priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, priv/static/index.html
 msgid "No languages found"
 msgstr "Dil bulunamadı"
 
@@ -1365,7 +1373,7 @@ msgstr "İnsanlar Google ile giriş yapar. Bunun için sitenizin Google'dan alı
 
 #: priv/static/app.js
 msgid "Pick a reason"
-msgstr "Bir neden seçin"
+msgstr "Bir sebep seçin"
 
 #: priv/static/app.js
 msgid "Picking up {name} · tap 🧭 to navigate"
@@ -1415,15 +1423,15 @@ msgstr "Kaldırılmış el görseli"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Reason"
-msgstr "Neden"
+msgstr "Sebep"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Reason (optional) — they'll see it"
-msgstr "Neden (isteğe bağlı) — kişi bunu görür"
+msgstr "Sebep (isteğe bağlı) — kişi bunu görür"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Reason — they'll see it"
-msgstr "Neden — kişi bunu görür"
+msgstr "Sebep — kişi bunu görür"
 
 #: priv/static/app.js
 msgid "Reconnecting to {brand}…"
@@ -1628,7 +1636,7 @@ msgstr "Yolcular seni bulabilmek için bunu görür"
 
 #: priv/static/index.html
 msgid "Riders who leave something in your car can call you. It's sent only to the people you ride with, and never shown on your card."
-msgstr "Arabanda bir şey unutan yolcular seni arayabilir. Yalnızca birlikte yolculuk ettiğin kişilere gönderilir ve kartında asla görünmez."
+msgstr "Aracında bir şey unutan yolcular seni arayabilir. Yalnızca birlikte yolculuk ettiğin kişilere gönderilir ve kartında asla görünmez."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Rides are counted by the day in this time zone."
@@ -1710,7 +1718,7 @@ msgstr "Ara"
 msgid "Search by name"
 msgstr "Ada göre ara"
 
-#: priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, priv/static/index.html
 msgid "Search languages"
 msgstr "Dil ara"
 
@@ -1786,7 +1794,7 @@ msgstr "Harita kaynaklarını göster veya gizle"
 msgid "Shown wherever the app shows its car or raised hand — on buttons and the map."
 msgstr "Uygulamanın aracını veya kaldırılmış elini gösterdiği her yerde görünür — düğmelerde ve haritada."
 
-#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex, lib/hoodride_web/controllers/setup_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Sign in with Google"
 msgstr "Google ile giriş yap"
 
@@ -1810,9 +1818,9 @@ msgstr "Tüm cihazlarında çıkış yapılsın mı?"
 msgid "Sign-in didn't work — try again."
 msgstr "Giriş yapılamadı — tekrar deneyin."
 
-#: lib/hoodride_web/admin_auth.ex, lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/auth_controller.ex
+#: lib/hoodride_web/admin_auth.ex, lib/hoodride_web/controllers/admin_controller.ex
 msgid "Sign-in is busy right now — try again in a moment."
-msgstr "Giriş şu anda çok yoğun. Biraz sonra tekrar dene."
+msgstr "Giriş şu anda çok yoğun. Birazdan tekrar dene."
 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Signed out of the admin panel — sign in again to see the update."
@@ -1863,6 +1871,10 @@ msgstr "Hâlâ nerede olduğun bulunuyor — biraz sonra tekrar dene ya da 📍'
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Stop their reports"
 msgstr "Şikayetlerini durdur"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Switch accounts"
+msgstr "Hesap değiştir"
 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Switched back to {old}, which didn't answer."
@@ -1934,7 +1946,7 @@ msgstr "Bu metin çok uzun."
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "That reason is too long."
-msgstr "Bu neden çok uzun."
+msgstr "Bu sebep çok uzun."
 
 #: priv/static/app.js
 msgid "That rider isn't looking anymore"
@@ -2022,7 +2034,7 @@ msgstr "Bu tarayıcı haritayı gösteremiyor. Ayarlarından donanım hızlandı
 
 #: priv/static/index.html
 msgid "This can't be undone. Your account is removed, you're taken off the map, your conversations are closed, and you're signed out on every device. Signing in again later starts a new account."
-msgstr "Bu işlem geri alınamaz. Hesabın silinir, haritadan kaldırılırsın, sohbetlerin kapatılır ve tüm cihazlarda oturumun kapatılır. Daha sonra tekrar giriş yaparsan yeni bir hesap açılır."
+msgstr "Bu işlem geri alınamaz. Hesabın silinir, haritadan kaldırılırsın, sohbetlerin kapatılır ve tüm cihazlardan çıkış yapılır. Daha sonra tekrar giriş yaparsan yeni bir hesap açılır."
 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "This is the newest version."
@@ -2084,7 +2096,7 @@ msgstr "Çok fazla deneme — birkaç dakika bekleyin, sonra tekrar deneyin."
 msgid "Trips"
 msgstr "Yolculuklar"
 
-#: lib/hoodride_web/controllers/page_controller.ex, priv/static/app.js
+#: lib/hoodride_web/controllers/page_controller.ex, lib/hoodride_web/sign_in_page.ex, priv/static/app.js
 msgid "Try again"
 msgstr "Tekrar dene"
 
@@ -2144,7 +2156,7 @@ msgstr "En fazla 10 yer — başka bir yer eklemek için birini kaldır"
 msgid "Update asked for"
 msgstr "Güncelleme istendi"
 
-#: priv/static/app.js
+#: lib/hoodride_web/admin_page.ex, priv/static/app.js
 msgid "Update available — tap to reload"
 msgstr "Güncelleme var. Yeniden yüklemek için dokun"
 
@@ -2228,7 +2240,7 @@ msgstr "İş"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Write the reason — they'll see it."
-msgstr "Nedeni yazın — kişi bunu görür."
+msgstr "Sebebi yazın — kişi bunu görür."
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -2351,6 +2363,10 @@ msgstr "Aracın"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Your community's pages, shown under the sign-in buttons and in the app's menu. Leave a box empty to hide it."
 msgstr "Topluluğunuzun sayfaları, giriş düğmelerinin altında ve uygulamanın menüsünde. Gizlemek için bir kutuyu boş bırakın."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Your legal pages don't have your details yet. Add your name or your company's name, and a contact email."
+msgstr "Yasal sayfalarınızda henüz sizin bilgileriniz yok. Adınızı veya şirketinizin adını ve bir iletişim e-postası ekleyin."
 
 #: priv/static/app.js
 msgid "Your name and photo come from {provider}"

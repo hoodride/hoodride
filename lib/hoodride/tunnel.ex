@@ -11,6 +11,10 @@ defmodule Hoodride.Tunnel do
   It never changes or removes anything already there: an address in use is
   said, and left as it is — looked at BEFORE the tunnel is made. Safe to run
   again: the tunnel is found by its name, the address by where it points.
+
+  And the bot check on sign-in (Turnstile — owner, 2026-12-31: on from the
+  start, nothing more for the person to do), made for that address. Last,
+  and never in the way: without it the site works, and why is said.
   """
 
   @api "https://api.cloudflare.com/client/v4"
@@ -43,10 +47,55 @@ defmodule Hoodride.Tunnel do
        else: :error
   end
 
+  # Cloudflare's own form for a key (its "Token formats" page, 2026-12-31):
+  # cfut_ (a person's) or cfat_ (an account's), 40 letters and numbers, a
+  # checksum of 8. Older ones say nothing: 40 characters
+  # (never on into the next one: a key pasted twice is that key, twice)
+  @says_so ~r/cf[au]t_(?:(?!cf[au]t_)[A-Za-z0-9]){48,64}/
+  @bearer ~r/\bBearer\s+([A-Za-z0-9_-]{40})(?![A-Za-z0-9_-])/
+  @old ~r/\A([A-Za-z0-9_-]{40})\1*\z/
+  @global ~r/\A(?:.*\bBearer\s+)?cfk_/s
+
+  @doc """
+  The limited key in what was pasted → `{:ok, key}`: alone, pasted twice,
+  or with what was copied around it (Cloudflare's page has two copy
+  buttons; the lower one copies an example command with the key in it).
+  `:global`: the account's all-powerful key, never used here. `:error`: no
+  whole key in it, or more than one.
+  """
+  def key(typed) when is_binary(typed) do
+    typed = if String.valid?(typed), do: typed |> String.trim() |> unquoted(), else: ""
+
+    found =
+      cond do
+        typed =~ @says_so -> Regex.scan(@says_so, typed)
+        typed =~ @global -> [["cfk_"]]
+        typed =~ ~r/cf[au]t_/ -> []
+        typed =~ @old -> Regex.scan(@old, typed, capture: :all_but_first)
+        true -> Regex.scan(@bearer, typed, capture: :all_but_first)
+      end
+
+    case found |> List.flatten() |> Enum.uniq() do
+      ["cfk_"] -> :global
+      [key] -> {:ok, key}
+      _ -> :error
+    end
+  end
+
+  # (quotes, and the marks a terminal can put around a paste)
+  defp unquoted(typed),
+    do:
+      typed
+      |> String.replace(~r/\e\[20[01]~/, "")
+      |> String.trim()
+      |> String.trim("\"")
+      |> String.trim("'")
+
   @doc """
   `address` (as `address/1` gives it) connected with `key`, through the
   tunnel called `name`, opened with `secret` (base64, 32 bytes): both made
-  by the installer and kept, so a second run finds the same one.
+  by the installer and kept, so a second run finds the same one. → with
+  `check`: the bot check's two keys, or `{:error, why}`.
   """
   def connect(address, key, name, secret) do
     with {:ok, zone} <- zone(address, key),
@@ -57,7 +106,7 @@ defmodule Hoodride.Tunnel do
          :ok <- free(address, records, found),
          {:ok, id} <- tunnel(found, name, secret, zone, key),
          :ok <- point(address, records, id, zone, key) do
-      {:ok, %{account: zone.account, id: id}}
+      {:ok, %{account: zone.account, id: id, check: check(address, zone, key)}}
     end
   end
 
@@ -188,6 +237,54 @@ defmodule Hoodride.Tunnel do
 
   defp tunnel_right, do: "Cloudflare Tunnel Write"
 
+  # the bot check: the one made here before (its name and its address), or a
+  # new one (GOOGLE_SETUP.md: the same by hand). Any other is left alone
+  defp check(address, zone, key) do
+    path = "/accounts/#{zone.account}/challenges/widgets"
+    name = "#{address} sign-in"
+    body = %{name: name, domains: [address], mode: "managed"}
+
+    with {:ok, list} <- ask(:get, path, key, [params: [per_page: 1000]], check_right()),
+         {:ok, widget} <- widget(Enum.find(list, &made?(&1, name, address)), path, key, body) do
+      case widget do
+        %{"sitekey" => site, "secret" => secret} ->
+          if key?(site) and key?(secret),
+            do: {:ok, %{site: site, secret: secret}},
+            else: strange()
+
+        _ ->
+          strange()
+      end
+    end
+    |> then(fn
+      # (never "run this again" nor "copy it again": the installer goes on,
+      # this step behind it — the key worked for all the others)
+      {:error, why} ->
+        {:error,
+         why
+         |> String.replace(~r/ (Run|Check) this .*\z/s, "")
+         |> String.replace(~r/ Copy it again.*\z/s, " It needs the permission: #{check_right()}.")}
+
+      made ->
+        made
+    end)
+  end
+
+  # (the list doesn't show its secret; asked for by itself, it does)
+  defp widget(%{"sitekey" => site}, path, key, _) do
+    if key?(site), do: ask(:get, "#{path}/#{site}", key, [], check_right()), else: strange()
+  end
+
+  defp widget(nil, path, key, body), do: ask(:post, path, key, [json: body], check_right())
+
+  defp made?(%{"name" => name, "domains" => [address], "sitekey" => _}, name, address), do: true
+  defp made?(_, _, _), do: false
+
+  # (they go into the server's settings: letters, numbers, - and _ alone)
+  defp key?(text), do: is_binary(text) and text =~ ~r/\A[A-Za-z0-9_-]{1,200}\z/
+
+  defp check_right, do: "Turnstile Sites Write"
+
   # ---------- one ask ----------
 
   # `right`: the permission this step needs, said when Cloudflare refuses it
@@ -206,13 +303,20 @@ defmodule Hoodride.Tunnel do
     case Req.request(opts) do
       {:ok, %{status: status, body: %{"success" => true, "result" => result}}}
       when status in 200..299 and (is_list(result) or is_map(result)) ->
-        if method == :get and not is_list(result), do: strange(), else: {:ok, result}
+        # (one thing asked for by its own key is a map; a search is a list)
+        if method == :get and opts[:params] != nil and not is_list(result),
+          do: strange(),
+          else: {:ok, result}
 
       {:ok, %{status: status, body: body}} when status >= 300 ->
         if status in [401, 403] or (status == 400 and code(body) in @key_codes),
           do:
             {:error,
-             "Cloudflare refused this key (#{said(body, status)}). It needs the permission: #{right}."},
+             "Cloudflare refused this key (#{said(body, status)}). " <>
+               if(unreadable?(body),
+                 do: "Copy it again, with the small button right beside it — or make a new one.",
+                 else: "It needs the permission: #{right}."
+               )},
           else:
             {:error,
              "Cloudflare couldn't do it (#{said(body, status)}). Run this again in a moment."}
@@ -230,6 +334,15 @@ defmodule Hoodride.Tunnel do
 
   defp code(%{"errors" => [%{"code" => code} | _]}), do: code
   defp code(_), do: nil
+
+  # the key itself not one it knows: nothing to do with what it may do (9109
+  # is also said of one that's fine but may not do this: by its words)
+  defp unreadable?(%{
+         "errors" => [%{"code" => 9109, "message" => "Invalid access token" <> _} | _]
+       }),
+       do: true
+
+  defp unreadable?(body), do: code(body) in [6003, 6111]
 
   defp said(%{"errors" => [%{"message" => message} | _]}, _) when is_binary(message),
     do: clean(message)

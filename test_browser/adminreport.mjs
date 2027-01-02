@@ -72,7 +72,7 @@ await journey("adminreport: a rider reports a driver from his card (and blocks h
   await cy.waitFor(`document.getElementById("report-error").textContent === "Pick a reason"`, "asked for a reason");
   await cy.eval(`(document.querySelector('input[name="report-reason"][value="unsafe_driving"]').checked = true, document.getElementById("report-details").value = "Ran a red light", true)`);
   await cy.click("report-send");
-  await cy.waitFor(`document.getElementById("report-sheet").classList.contains("hidden") && document.getElementById("toast").textContent === "Report sent."`, "Report sent.", 10000);
+  await cy.waitFor(`document.getElementById("report-sheet").classList.contains("hidden") && document.getElementById("toast").textContent === "Report sent"`, "Report sent", 10000);
 
   step("blocked too: Bo gone from Cy's map — the block's own word in the banner");
   await cy.waitFor(`!realEntries.has(${boId})`, "Bo's car gone from her map", 10000);
@@ -89,7 +89,7 @@ await journey("adminreport: a rider reports a driver from his card (and blocks h
   // press just after a fold opens or shuts: journey adminfold, round B7)
   await ann.eval(`(document.querySelector('[id^="dismiss-fold-"]').open = true, true)`);
   await submitAndWait(ann, `document.querySelector('form[action="/admin/reports/dismiss"] button').click()`, "dismissed");
-  check((await text(ann)).includes("No reports waiting."), "none left", await text(ann));
+  check((await text(ann)).includes("No reports waiting"), "none left", await text(ann));
   // (round 6/7) the last one dismissed: the list empty on the new page —
   // Bo's row kept all the same, greyed, above the note
   const lastDone = await ann.eval(`(() => {
@@ -97,7 +97,7 @@ await journey("adminreport: a rider reports a driver from his card (and blocks h
     const row = ul && ul.querySelector(".admin-row-done");
     return { row: !!row && row.textContent.includes("BT-RepBo"), says: row ? (row.querySelector(".admin-done") || {}).textContent : "", above: !!(ul && note && ul.compareDocumentPosition(note) & Node.DOCUMENT_POSITION_FOLLOWING) };
   })()`);
-  check(lastDone.row && lastDone.says === "Dismissed." && lastDone.above, "the last one: Bo's row kept, greyed, 'Dismissed.', above the note", lastDone);
+  check(lastDone.row && lastDone.says === "Dismissed" && lastDone.above, "the last one: Bo's row kept, greyed, 'Dismissed.', above the note", lastDone);
 
   // (owner, 2026-12-13: as the app's update bar) the list changes while
   // the page is open: the menu's badge follows and a bar says so, with
@@ -110,7 +110,10 @@ await journey("adminreport: a rider reports a driver from his card (and blocks h
   await ann.eval(`(document.dispatchEvent(new Event("visibilitychange")), true)`);
   await ann.waitFor(`!document.querySelector(".admin-changed").hidden`, "the bar", 10000);
   check((await ann.eval(`(document.querySelector('nav.admin-nav a[href="/admin/reports"] .admin-badge') || {}).textContent`)) === "1", "the badge: 1");
-  check((await ann.eval(`window.__stay`)) === 1 && (await text(ann)).includes("No reports waiting."), "the page as it was — not reloaded under her");
+  // (owner, 2026-12-31) the tab's own number too, by itself; Appeals none
+  check((await ann.eval(`(document.querySelector('nav.admin-tabs a[href="/admin/reports"] .admin-badge') || {}).textContent`)) === "1", "the Reports tab: 1, without a reload");
+  check((await ann.eval(`!!document.querySelector('nav.admin-tabs a[href="/admin/appeals"] .admin-badge')`)) === false, "the Appeals tab: no number");
+  check((await ann.eval(`window.__stay`)) === 1 && (await text(ann)).includes("No reports waiting"), "the page as it was — not reloaded under her");
   // (round 66) the bar's Refresh sits in its line: no empty band above
   check(await ann.eval(`(b => { b.hidden = false; const m = getComputedStyle(b.querySelector("button")).marginTop; b.hidden = false; return m; })(document.querySelector(".admin-changed"))`) === "0px", "Refresh: no top margin");
   // (owner, 2026-12-15: in place) the Dismiss said in its corner, the
@@ -123,8 +126,8 @@ await journey("adminreport: a rider reports a driver from his card (and blocks h
   await submitAndWait(ann, `document.querySelector(".admin-changed button").click()`, "reports");
   check((await text(ann)).includes("while the page was open"), "Refresh: the new report shown", await text(ann));
   // (round 66) the note was said once — not again as if just done
-  check((await ann.eval(`!document.querySelector("main").innerText.includes("Dismissed.") && !document.querySelector("main .admin-ok") && !location.search.includes("done=")`)) === true, "Refresh: the old note gone", await ann.eval(`location.search`));
-  check((await ann.eval(`(document.querySelector(".admin-toast") || {}).textContent || ""`)) !== "Dismissed.", "Refresh: not said again in its corner");
+  check((await ann.eval(`!document.querySelector("main").innerText.includes("Dismissed") && !document.querySelector("main .admin-ok") && !location.search.includes("done=")`)) === true, "Refresh: the old note gone", await ann.eval(`location.search`));
+  check((await ann.eval(`(document.querySelector(".admin-toast") || {}).textContent || ""`)) !== "Dismissed", "Refresh: not said again in its corner");
   await submitAndWait(ann, `document.querySelector('form[action="/admin/reports/dismiss"] button').click()`, "dismissed");
 
   step("Bo was never told: no banner, still online");
@@ -160,7 +163,7 @@ await journey("adminreport: a rider reports a driver from his card (and blocks h
   await cy.eval(`(closePeerCard(), true)`);
   await openReport();
   await cy.eval(`(document.getElementById("toast").textContent = "", document.querySelector('input[name="report-reason"][value="scam"]').checked = true, document.getElementById("report-send").click(), document.getElementById("report-cancel").click(), true)`);
-  await cy.waitFor(`document.getElementById("toast").textContent === "Report sent."`, "Report sent.", 10000);
+  await cy.waitFor(`document.getElementById("toast").textContent === "Report sent"`, "Report sent", 10000);
   await cy.waitFor(`!realEntries.has(${danId})`, "Dan gone from her map (blocked)", 10000);
 
   // (review round 2) reported already: said in a banner when the sheet had
@@ -201,7 +204,7 @@ await journey("adminreport: a rider reports a driver from his card (and blocks h
     return true;
   })()`);
   await reportEli(`document.getElementById("report-also-block").checked = false, document.getElementById("report-send").click()`);
-  await cy.waitFor(`document.getElementById("toast").textContent === "Report sent."`, "the first answer lost, the resends refused for now: asked again — Report sent.", 45000);
+  await cy.waitFor(`document.getElementById("toast").textContent === "Report sent"`, "the first answer lost, the resends refused for now: asked again — Report sent", 45000);
   check(!(await cy.eval(`document.getElementById("banner").textContent.includes("Couldn't send") || document.getElementById("report-error").textContent.includes("Couldn't send")`)), "never 'Couldn't send'");
   await cy.eval(`(userChannel.push = window.__realPush, true)`);
   check(await cy.eval(`realEntries.has(${eliId})`), "Eli not blocked");
@@ -256,7 +259,7 @@ await journey("adminreport: a rider reports a driver from his card (and blocks h
   await cy.waitFor(`document.getElementById("report-error").textContent === "Checking…"`, "the second Send: Checking… (joined)");
   check((await cy.eval(`window.__reports`)) === 2, "no second report sent", await cy.eval(`window.__reports`));
   await cy.eval(`(window.__release(), true)`);
-  await cy.waitFor(`document.getElementById("report-sheet").classList.contains("hidden") && document.getElementById("toast").textContent === "Report sent."`, "one answer: Report sent.", 10000);
+  await cy.waitFor(`document.getElementById("report-sheet").classList.contains("hidden") && document.getElementById("toast").textContent === "Report sent"`, "one answer: Report sent", 10000);
   await cy.waitFor(`!realEntries.has(${finId})`, "Fin blocked", 10000);
   // (the standard: no report left being sent — nothing more can block —
   // then counted once; never a sleep: round 30)
@@ -541,7 +544,7 @@ await journey("adminreport: a rider reports a driver from his card (and blocks h
   check((await ann.eval(offer)).stop?.checked === true, "on again: offered, ticked");
   await submitAndWait(ann, `${stopForm}.querySelector("button").click()`, "Cy's reporting off, hers dismissed");
   await ann.goto(`${BASE}/admin/reports`);
-  check((await text(ann)).includes("No reports waiting."), "Reports: none left", await text(ann));
+  check((await text(ann)).includes("No reports waiting"), "Reports: none left", await text(ann));
 
   check([ann, bo, cy, dan, eli, fin, gus].every((p) => p.errors.length === 0), "no page errors", [ann.errors, bo.errors, cy.errors, dan.errors, eli.errors, fin.errors, gus.errors]);
 

@@ -416,6 +416,12 @@ function page(cdp, sessionId, name, browserContextId) {
       await send("Emulation.setTimezoneOverride", { timezoneId: id });
     },
     // this page as another device: what it says it is, and its touchscreen
+    // the languages this browser asks pages for ("ar,en;q=0.5"), from the
+    // next load on
+    async speaks(acceptLanguage) {
+      const { result } = await send("Runtime.evaluate", { expression: "navigator.userAgent", returnByValue: true });
+      await send("Emulation.setUserAgentOverride", { userAgent: result.value, acceptLanguage });
+    },
     // (touch points; none = a desktop's) — for phones-and-tablets-only
     // (HoodDevice: journey `desktopqr`). Before goto: the next load sees it
     async asDevice({ userAgent, touchPoints = 0 }) {

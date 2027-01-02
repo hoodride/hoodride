@@ -41,10 +41,6 @@ msgstr "গ্রহণ করা হচ্ছে…"
 msgid "Accounts"
 msgstr "অ্যাকাউন্ট"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Accounts that would need approval now: {n}"
-msgstr "এখন অনুমোদন লাগবে এমন অ্যাকাউন্ট: {n}"
-
 #: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex
 msgid "Activity"
 msgstr "কার্যকলাপ"
@@ -151,7 +147,7 @@ msgid "Amounts in ride requests and Trips are shown in it."
 msgstr "রাইড অনুরোধ আর যাত্রায় টাকার পরিমাণ এতে দেখানো হয়।"
 
 #: priv/static/app.js
-msgid "An admin sees your name and photo, and approves or turns it down."
+msgid "An admin sees your name and photo, and approves or rejects your application."
 msgstr "একজন অ্যাডমিন আপনার নাম ও ছবি দেখেন, তারপর অনুমোদন দেন বা প্রত্যাখ্যান করেন।"
 
 #: priv/static/app.js
@@ -377,7 +373,7 @@ msgstr "রিপোর্ট করতে পারবেন না"
 
 #: priv/static/app.js
 msgid "Can't save changes on this phone"
-msgstr "এই ফোনে পরিবর্তন সংরক্ষণ করা যাচ্ছে না"
+msgstr "এই ফোনে পরিবর্তন সেভ করা যাচ্ছে না"
 
 #: priv/static/app.js
 msgid "Can't save more on this phone"
@@ -403,7 +399,7 @@ msgstr "{name}-এর কাছে অনুরোধ বাতিল করু�
 msgid "Cancel your ride request first"
 msgstr "আগে আপনার রাইডের অনুরোধ বাতিল করুন"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Cancel your ride request first."
 msgstr "আগে আপনার রাইডের অনুরোধ বাতিল করুন।"
 
@@ -480,6 +476,10 @@ msgid "Checking…"
 msgstr "যাচাই করা হচ্ছে…"
 
 #: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Choose your language"
+msgstr "আপনার ভাষা বেছে নিন"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
 msgid "Choose {external}, then press {next}."
 msgstr "{external} বেছে নিন, তারপর {next} বোতামে ট্যাপ করুন।"
 
@@ -539,6 +539,10 @@ msgstr "কানেকশনে সমস্যা — আবার চেষ�
 msgid "Contact email"
 msgstr "যোগাযোগের ইমেল"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Continue"
+msgstr "চালিয়ে যান"
+
 #: priv/static/index.html
 msgid "Continue with Facebook"
 msgstr "Facebook দিয়ে চালিয়ে যান"
@@ -585,7 +589,7 @@ msgstr "আপনার ব্রাউজার যাচাই করা য�
 
 #: priv/static/app.js
 msgid "Couldn't confirm — check Blocked people"
-msgstr "নিশ্চিত করা যায়নি — ব্লক করা লোকদের তালিকা দেখুন"
+msgstr "নিশ্চিত করা যায়নি — ব্লক করা লোকজন দেখুন"
 
 #: priv/static/app.js
 msgid "Couldn't copy"
@@ -822,7 +826,7 @@ msgstr "রাইড শেষ করুন"
 msgid "End your ride first"
 msgstr "আগে আপনার রাইড শেষ করুন"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "End your ride first."
 msgstr "আগে আপনার রাইড শেষ করুন।"
 
@@ -877,6 +881,10 @@ msgstr "আপনার টার্মিনালে ফিরে গিয়
 #: priv/static/notfound.html
 msgid "Go to {brand}"
 msgstr "{brand}-এ যান"
+
+#: priv/static/index.html
+msgid "Go to {site} on your phone"
+msgstr "আপনার ফোনে {site}-এ যান"
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -970,7 +978,7 @@ msgstr "{date} তারিখে যোগ দিয়েছেন"
 
 #: priv/static/app.js
 msgid "Just the name — share links, handles and numbers in chat"
-msgstr "শুধু নাম — লিঙ্ক, হ্যান্ডেল আর নম্বর চ্যাটে শেয়ার করুন"
+msgstr "শুধু নাম — লিংক, হ্যান্ডেল আর নম্বর চ্যাটে শেয়ার করুন"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Keep ban"
@@ -1078,7 +1086,7 @@ msgstr "অন্য কোথাও দেখা করবেন? মানচ�
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Memory, connections and what the server is doing, live."
-msgstr "মেমরি, সংযোগ আর সার্ভার এখন কী করছে, লাইভ।"
+msgstr "মেমরি, কানেকশন আর সার্ভার এখন কী করছে, লাইভ।"
 
 #: priv/static/index.html
 msgid "Message"
@@ -1132,7 +1140,7 @@ msgstr "নেভিগেশন অ্যাপ"
 msgid "Need a ride"
 msgstr "রাইড দরকার"
 
-#: priv/static/app.js
+#: lib/hoodride_web/admin_page.ex, priv/static/app.js
 msgid "Neighbor"
 msgstr "প্রতিবেশী"
 
@@ -1168,7 +1176,7 @@ msgstr "অপেক্ষায় কোনো আপিল নেই।"
 msgid "No decided appeals."
 msgstr "কোনো সিদ্ধান্ত হওয়া আপিল নেই।"
 
-#: priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, priv/static/index.html
 msgid "No languages found"
 msgstr "কোনো ভাষা পাওয়া যায়নি"
 
@@ -1186,7 +1194,7 @@ msgstr "ফোন নম্বর নেই"
 
 #: priv/static/app.js
 msgid "No places yet"
-msgstr "এখনো কোনো সংরক্ষিত জায়গা নেই"
+msgstr "এখনো কোনো সেভ করা জায়গা নেই"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "No reports waiting."
@@ -1608,11 +1616,11 @@ msgstr "{name}-এর সাথে রাইড"
 
 #: priv/static/sendfilter.js
 msgid "Riders can't see you. {why}"
-msgstr "রাইডাররা আপনাকে দেখতে পাচ্ছেন না। {why}"
+msgstr "যাত্রীরা আপনাকে দেখতে পাচ্ছেন না। {why}"
 
 #: priv/static/app.js
 msgid "Riders look for it when you pick them up. Add it to go online."
-msgstr "পিক আপের সময় রাইডাররা এটাই খোঁজেন। অনলাইনে যেতে এটি যোগ করুন।"
+msgstr "পিক আপের সময় যাত্রীরা এটাই খোঁজেন। অনলাইনে যেতে এটি যোগ করুন।"
 
 #: priv/static/app.js, priv/static/index.html
 msgid "Riders see these on your card"
@@ -1624,7 +1632,7 @@ msgstr "যাত্রীরা এগুলো আপনার কার্ড
 
 #: priv/static/app.js, priv/static/index.html
 msgid "Riders see this so they can find you"
-msgstr "রাইডাররা এটি দেখেন, যাতে আপনাকে খুঁজে পান"
+msgstr "যাত্রীরা এটি দেখেন, যাতে আপনাকে খুঁজে পান"
 
 #: priv/static/index.html
 msgid "Riders who leave something in your car can call you. It's sent only to the people you ride with, and never shown on your card."
@@ -1680,7 +1688,7 @@ msgstr "সাইন আউট না করা পর্যন্ত এই ফ
 
 #: priv/static/index.html
 msgid "Saved places"
-msgstr "সংরক্ষিত জায়গা"
+msgstr "সেভ করা জায়গা"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Saved."
@@ -1710,7 +1718,7 @@ msgstr "খুঁজুন"
 msgid "Search by name"
 msgstr "নাম দিয়ে খুঁজুন"
 
-#: priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, priv/static/index.html
 msgid "Search languages"
 msgstr "ভাষা খুঁজুন"
 
@@ -1786,7 +1794,7 @@ msgstr "মানচিত্রের ক্রেডিট দেখান ব
 msgid "Shown wherever the app shows its car or raised hand — on buttons and the map."
 msgstr "অ্যাপ যেখানেই তার গাড়ি বা উঁচু হাত দেখায়, সেখানেই দেখা যায় — বোতামে ও মানচিত্রে।"
 
-#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex, lib/hoodride_web/controllers/setup_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Sign in with Google"
 msgstr "Google দিয়ে সাইন ইন করুন"
 
@@ -1810,7 +1818,7 @@ msgstr "আপনার সব ডিভাইসে সাইন-আউট ক�
 msgid "Sign-in didn't work — try again."
 msgstr "সাইন ইন কাজ করেনি — আবার চেষ্টা করুন।"
 
-#: lib/hoodride_web/admin_auth.ex, lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/auth_controller.ex
+#: lib/hoodride_web/admin_auth.ex, lib/hoodride_web/controllers/admin_controller.ex
 msgid "Sign-in is busy right now — try again in a moment."
 msgstr "সাইন-ইন এখন ব্যস্ত — একটু পরে আবার চেষ্টা করুন।"
 
@@ -1863,6 +1871,10 @@ msgstr "এখনও আপনার অবস্থান খোঁজা হ�
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Stop their reports"
 msgstr "তাঁর রিপোর্ট বন্ধ করুন"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Switch accounts"
+msgstr "অ্যাকাউন্ট বদলান"
 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Switched back to {old}, which didn't answer."
@@ -1938,7 +1950,7 @@ msgstr "কারণটি অনেক লম্বা।"
 
 #: priv/static/app.js
 msgid "That rider isn't looking anymore"
-msgstr "ওই রাইডার আর রাইড খুঁজছেন না"
+msgstr "ওই যাত্রী আর রাইড খুঁজছেন না"
 
 #: priv/static/googlerefresh.js
 msgid "That's a different Google account — sign out first to use it"
@@ -1962,7 +1974,7 @@ msgstr "গ্রহণের আগে ড্রাইভার ঠিকান
 
 #: priv/static/index.html
 msgid "The driver sees the amount before accepting. Leave empty to ask for a free ride."
-msgstr "গ্রহণের আগে ড্রাইভার অঙ্কটি দেখেন। বিনামূল্যে রাইড চাইতে খালি রাখুন।"
+msgstr "গ্রহণের আগে ড্রাইভার পরিমাণটি দেখেন। বিনামূল্যে রাইড চাইতে খালি রাখুন।"
 
 #: priv/static/index.html
 msgid "The driver sees this before accepting. Put addresses in Pickup and Destination."
@@ -2084,7 +2096,7 @@ msgstr "অনেকবার চেষ্টা হয়েছে — কয�
 msgid "Trips"
 msgstr "যাত্রা"
 
-#: lib/hoodride_web/controllers/page_controller.ex, priv/static/app.js
+#: lib/hoodride_web/controllers/page_controller.ex, lib/hoodride_web/sign_in_page.ex, priv/static/app.js
 msgid "Try again"
 msgstr "আবার চেষ্টা করুন"
 
@@ -2144,7 +2156,7 @@ msgstr "সর্বোচ্চ 10টি জায়গা — আরেকট
 msgid "Update asked for"
 msgstr "আপডেট চাওয়া হয়েছে"
 
-#: priv/static/app.js
+#: lib/hoodride_web/admin_page.ex, priv/static/app.js
 msgid "Update available — tap to reload"
 msgstr "আপডেট পাওয়া যাচ্ছে — রিলোড করতে ট্যাপ করুন"
 
@@ -2286,7 +2298,7 @@ msgstr "আপনারা আবার একে অপরকে দেখত�
 
 #: priv/static/index.html
 msgid "You'll be taken off the map, and your chats, trips, saved places and phone number on this phone will be removed."
-msgstr "আপনাকে মানচিত্র থেকে সরিয়ে দেওয়া হবে, আর এই ফোনে আপনার চ্যাট, যাত্রা, সংরক্ষিত জায়গা ও ফোন নম্বর মুছে যাবে।"
+msgstr "আপনাকে মানচিত্র থেকে সরিয়ে দেওয়া হবে, আর এই ফোনে আপনার চ্যাট, যাত্রা, সেভ করা জায়গা ও ফোন নম্বর মুছে যাবে।"
 
 #: priv/static/rehydrate.js
 msgid "You're no longer online — tap GO ONLINE to drive again"
@@ -2318,7 +2330,7 @@ msgstr "আপনি অনেকবার রিফ্রেশ করেছে
 
 #: priv/static/app.js
 msgid "You've sent too many reports today — try again tomorrow"
-msgstr "আজ আপনি অনেক বেশি রিপোর্ট পাঠিয়েছেন — কাল আবার চেষ্টা করুন"
+msgstr "আজ আপনি অনেক বেশি রিপোর্ট পাঠিয়েছেন — আগামীকাল আবার চেষ্টা করুন"
 
 #: priv/static/app.js
 msgid "You've started a lot of new chats — try again later"
@@ -2352,6 +2364,10 @@ msgstr "আপনার গাড়ি"
 msgid "Your community's pages, shown under the sign-in buttons and in the app's menu. Leave a box empty to hide it."
 msgstr "আপনার কমিউনিটির পেজ, সাইন-ইন বোতামের নিচে ও অ্যাপের মেনুতে দেখায়। লুকাতে ঘরটি ফাঁকা রাখুন।"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Your legal pages don't have your details yet. Add your name or your company's name, and a contact email."
+msgstr "আপনার আইনি পেজে এখনও আপনার তথ্য নেই। আপনার নাম বা আপনার কোম্পানির নাম এবং যোগাযোগের একটি ইমেল যোগ করুন।"
+
 #: priv/static/app.js
 msgid "Your name and photo come from {provider}"
 msgstr "আপনার নাম ও ছবি {provider} থেকে আসে"
@@ -2378,7 +2394,7 @@ msgstr "আপনার রাইডের অনুরোধ শেষ হয�
 
 #: priv/static/app.js
 msgid "Your rider"
-msgstr "আপনার রাইডার"
+msgstr "আপনার যাত্রী"
 
 #: priv/static/rehydrate.js
 msgid "Your ✋ ended — tap ✋ again if you still need a ride"
@@ -2943,7 +2959,7 @@ msgstr "📍 যেখানে দেখা করতে চান, মান�
 
 #: priv/static/sendfilter.js
 msgid "📍 Waiting for your location — riders can't see you yet"
-msgstr "📍 আপনার লোকেশনের জন্য অপেক্ষা করা হচ্ছে — রাইডাররা এখনও আপনাকে দেখতে পাচ্ছেন না"
+msgstr "📍 আপনার লোকেশনের জন্য অপেক্ষা করা হচ্ছে — যাত্রীরা এখনও আপনাকে দেখতে পাচ্ছেন না"
 
 #: priv/static/sendfilter.js
 msgid "📍 Your location is only approximate. If you're indoors, step outside — or check that Precise Location is on {why}: {steps}"

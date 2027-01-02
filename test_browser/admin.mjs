@@ -19,6 +19,17 @@ await journey("admin: a one-time link makes an admin; currency, log, the live da
   const ann = await browser.person("BT-AdminAnn");
   await ann.goto(`${BASE}/admin`);
   check(await ann.eval(`!!document.querySelector('a[href="/auth/google?admin=1"]')`), "the confirmation's button");
+  // (owner, 2026-12-31) signed in as someone who isn't the admin: the way to
+  // pick another account — seen, in reach of a tap, the picker asked for
+  // (Google itself isn't reached here)
+  const sw = await ann.eval(`(() => {
+    const a = document.querySelector('a[href="/auth/google?admin=1&switch=1"]');
+    if (!a) return null;
+    const r = a.getBoundingClientRect();
+    const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+    return { text: a.textContent, tap: hit === a, onScreen: r.top >= 0 && r.bottom <= innerHeight && r.right <= innerWidth };
+  })()`);
+  check(sw && sw.text === "Switch accounts" && sw.tap && sw.onScreen, "Switch accounts: there, tappable", sw);
   check(!(await text(ann)).includes("Server dashboard"), "no panel", await text(ann));
 
   step("the one-time link (out of the address at once), the confirming sign-in: she's the admin");
@@ -243,7 +254,7 @@ await journey("admin: a one-time link makes an admin; currency, log, the live da
   check(back > 100, "search cleared: the whole list again", back);
   const before = await ann.eval(LANDED);
   await ann.eval(`(document.getElementById("currency-code").value = "EUR", document.querySelector(".admin-currency button").click(), true)`);
-  await ann.waitFor(`${LANDED} !== ${JSON.stringify(before)} && document.body.innerText.includes("Saved.")`, "saved", 15000);
+  await ann.waitFor(`${LANDED} !== ${JSON.stringify(before)} && document.body.innerText.includes("Saved")`, "saved", 15000);
   const meta = await ann.eval(`fetch("/").then((r) => r.text()).then((t) => (t.match(/hoodride-currency" content="([A-Z]{3})"/) || [])[1])`);
   check(meta === "EUR", "the app's page: EUR", meta);
 

@@ -460,13 +460,15 @@ defmodule HoodrideWeb.AdminUpdateController do
         ""
 
       "done" ->
-        sub(I18n.t(lang, "Updated to {version}."), version: s.to)
+        sub(I18n.short(I18n.t(lang, "Updated to {version}.")), version: s.to)
 
       "newest" ->
         # (round P15 — update screens tie "up to date" to its check: Launchpad
         # 35009, GNOME Software 1298; this stays on the page — a later check
         # may find a newer one — so said as of that run, in the past tense)
-        sub(I18n.t(lang, "No update: {version} was the newest version."), version: s.from)
+        sub(I18n.short(I18n.t(lang, "No update: {version} was the newest version.")),
+          version: s.from
+        )
 
       # (round P5 — one rule for every way a rollback ends: what became of
       # the new version, by the step it ended at — its database changes

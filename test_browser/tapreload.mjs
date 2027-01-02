@@ -349,6 +349,11 @@ await journey("tapreload: what you do while the app reloads stays done", async (
   const noPic = await heading();
   const zoeAvatar = await sam.eval(`HoodAvatar.url("Zoe")`);
   check(noPic.name === "Zoe" && noPic.photo === zoeAvatar && noPic.initialOf === "Zoe", "no photo: her new name's initial", noPic);
+  // no name at all ("Neighbor", the server's stand-in): said in the
+  // reader's language, in the heading too (review, 2027-01-01)
+  await sam.eval(`(HoodI18n.load({ lang: "es", messages: { Neighbor: "Vecino" } }), rideChannel.trigger("peer", { id: ${doraId}, name: "Neighbor", photo: null }), HoodI18n.load(null), true)`);
+  const standIn = await heading();
+  check(standIn.name === "Vecino" && standIn.initialOf === "Vecino" && standIn.photo === (await sam.eval(`HoodAvatar.url("Vecino")`)), "no name: the stand-in in her language", standIn);
   await sam.eval(`(rideChannel.trigger("peer", { id: ${doraId}, name: "BT-Dora", photo: null }), closeChat(), true)`);
 
   // Message hides a card but remembers whose it was: news of her then

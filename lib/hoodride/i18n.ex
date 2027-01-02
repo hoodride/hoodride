@@ -15,9 +15,9 @@ defmodule Hoodride.I18n do
   English is left and longer words fit (the languages journey). Switched
   on in tests only.
 
-  Which of these are switched on is the `LANGUAGES` setting (on/0): a new
-  language stays off until its translation and its legal pages are
-  reviewed.
+  A server has every one of them on, unless its `LANGUAGES` setting names
+  some (on/0): so a new language goes into the list below only once its
+  translation and its legal pages are reviewed.
   """
 
   # every language with a catalog, English first. A new one: its .po, then
@@ -44,6 +44,8 @@ defmodule Hoodride.I18n do
     case Application.get_env(:hoodride, :languages, ["en"]) do
       # (tests: every language the code knows)
       :all -> @known
+      # (a server's default: config/runtime.exs)
+      :translated -> @known -- [@pseudo]
       wanted -> Enum.filter(@known, &(&1 == "en" or &1 in wanted))
     end
   end
@@ -468,6 +470,16 @@ defmodule Hoodride.I18n do
       _ -> msgid
     end
   end
+
+  @doc """
+  A short message as it's shown on its own ("Approved", "No reports
+  waiting"): without the period its text ends in — Material's writing guide:
+  no period where none is needed (owner, 2026-12-31). The text itself keeps
+  it: "Approved" alone is already a list's heading, in 40 languages another
+  word (Spanish "Aprobados" / "Aprobado."). The marks: Latin, Chinese and
+  Japanese, Hindi and its neighbors, Amharic, Urdu. app.js has the same.
+  """
+  def short(text), do: String.replace(text, ~r/\s*[.。।።۔]$/u, "")
 
   @doc """
   The server's message with a context (`tc(lang, "people filter",

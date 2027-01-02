@@ -60,13 +60,14 @@ defmodule HoodrideWeb.AdminPage do
         <link rel="stylesheet" href="/brand.css?c=#{String.trim_leading(Hoodride.Brand.accent(), "#")}">
         <link rel="stylesheet" href="/admin.css">
       </head>
-      <body>
+      <body#{signed_in(conn)}>
       <main class="admin#{if menu?, do: " admin-menu", else: ""}">
-      <header class="admin-bar"><h1>#{title}</h1>#{languages(lang)}#{actions}</header>
+      <header class="admin-bar"><h1>#{title}</h1>#{if conn.assigns[:picking_language], do: "", else: languages(lang)}#{actions}</header>
       #{body}
       </main>
       <script src="/turnstile.js"></script>
       <script src="/langswitch.js"></script>
+      <script src="/others.js"></script>
       <script src="/idiomorph.min.js"></script>
       <script src="/admin.js"></script>
       </body>
@@ -113,14 +114,20 @@ defmodule HoodrideWeb.AdminPage do
   admin in the bar.
   """
   def send_admin(conn, lang, path, body) do
+    waiting = waiting()
+
     send_page(
       conn,
       lang,
-      menu(lang, path) <> tabs(lang, path) <> body,
+      menu(lang, path, waiting.badges) <> tabs(lang, path, waiting.tabs) <> body,
       sign_out_button(lang),
       true
     )
   end
+
+  # the app's account here, for others.js (what another left goes)
+  defp signed_in(%{assigns: %{current_user: %{id: id}}}), do: ~s( data-user="#{id}")
+  defp signed_in(_conn), do: ""
 
   # the place a page belongs to: its own, or the one whose tabs hold it
   defp place_of(path) do
@@ -131,28 +138,53 @@ defmodule HoodrideWeb.AdminPage do
 
   # the language of the page, picked (owner, 2026-12-09 and 12-30): each in
   # its own words, no flags (W3C, the US design system) — kept in the app's
-  # own cookie (HoodrideWeb.Lang), so the app follows; admin.js sorts the
-  # list and sets it. One language on: nothing to pick
+  # own cookie (HoodrideWeb.Lang), so the app follows. The app's own sheet
+  # (owner, 2026-12-31): a search, then the list; admin.js sorts and finds.
+  # The browser's own <dialog> (web.dev: Esc, focus and the rest come with it)
   defp languages(lang) do
-    case Enum.reject(I18n.on(), &(&1 == I18n.pseudo() and &1 != lang)) do
+    case languages_on(lang) do
       [_, _ | _] = on ->
-        options =
+        rows =
           for tag <- on do
-            picked = if tag == lang, do: " selected", else: ""
-            ~s(<option value="#{tag}" lang="#{tag}"#{picked}>#{e(I18n.name(tag))}</option>)
+            now = if tag == lang, do: ~s( aria-current="true"), else: ""
+
+            ~s(<button type="button" data-tag="#{tag}" lang="#{tag}"#{now}><span dir="auto">#{e(I18n.name(tag))}</span></button>)
           end
 
-        ~s(<label class="admin-lang"><span>#{e(I18n.t(lang, "Language"))}</span><select id="admin-lang" class="admin-input" autocomplete="off">#{Enum.join(options)}</select></label>)
+        """
+        <div class="admin-lang"><span id="admin-lang-label">#{e(I18n.t(lang, "Language"))}</span><button type="button" id="admin-lang" class="admin-input" lang="#{lang}" aria-haspopup="dialog">#{e(I18n.name(lang))}</button></div>
+        <dialog id="lang-sheet" class="lang-sheet" aria-labelledby="lang-title">
+        <h2 id="lang-title" tabindex="-1" autofocus>#{e(I18n.t(lang, "Language"))}</h2>
+        #{language_search(lang)}
+        <div id="lang-list" class="lang-list">#{Enum.join(rows)}</div>
+        #{no_language(lang)}
+        <button type="button" id="lang-cancel" class="admin-link">#{e(I18n.t(lang, "Cancel"))}</button>
+        </dialog>
+        """
 
       _ ->
         ""
     end
   end
 
+  @doc "The languages to pick from on a page in `lang`: those switched on (the made-up one only when it's in use)."
+  def languages_on(lang), do: Enum.reject(I18n.on(), &(&1 == I18n.pseudo() and &1 != lang))
+
+  @doc "The search over a list of languages (admin.js shows it: it does nothing without)."
+  def language_search(lang) do
+    words = e(I18n.t(lang, "Search languages"))
+
+    ~s(<input type="search" id="lang-search" class="admin-input" hidden placeholder="#{words}" aria-label="#{words}" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">)
+  end
+
+  @doc "Said when a search finds none."
+  def no_language(lang),
+    do:
+      ~s(<p id="lang-none" class="admin-muted" role="status" hidden>#{e(I18n.t(lang, "No languages found"))}</p>)
+
   @doc false
-  def menu(lang, path) do
+  def menu(lang, path, waiting) do
     here = place_of(path)
-    waiting = waiting()
 
     links =
       for {place, label, _tabs} <- @places do
@@ -173,16 +205,18 @@ defmodule HoodrideWeb.AdminPage do
         ~s( data-reach="#{e(Hoodride.Brand.fill(I18n.t(lang, "Couldn't reach {brand} — try again"), lang))}") <>
         ~s( data-failed="#{e(I18n.t(lang, "Couldn't save that — try again"))}")
 
-    ~s(<nav class="admin-nav" aria-label="#{e(I18n.t(lang, "Admin"))}"#{poll}#{save}>#{Enum.join(links)}</nav>\n)
+    ~s(<nav class="admin-nav" aria-label="#{e(I18n.t(lang, "Admin"))}"#{poll}#{save} data-version="#{e(version())}">#{Enum.join(links)}</nav>\n) <>
+      ~s(<button type="button" id="admin-new" class="admin-new" hidden>#{e(I18n.t(lang, "Update available — tap to reload"))}</button>\n)
   end
 
-  defp tabs(lang, path) do
+  defp tabs(lang, path, waiting) do
     case Enum.find(@places, fn {place, _, _} -> place == place_of(path) end) do
       {_, _, [_ | _] = tabs} ->
         links =
           for {tab, label} <- tabs do
             current = if tab == path, do: ~s( aria-current="page"), else: ""
-            ~s(<a href="#{tab}"#{current}>#{e(word(lang, label))}</a>)
+            badge = badge(Map.get(waiting, tab, 0))
+            ~s(<a href="#{tab}"#{current}>#{e(word(lang, label))}#{badge}</a>)
           end
 
         ~s(<nav class="admin-tabs" aria-label="#{e(I18n.t(lang, "Admin"))}">#{Enum.join(links)}</nav>\n)
@@ -217,18 +251,31 @@ defmodule HoodrideWeb.AdminPage do
     |> Enum.uniq()
   end
 
-  @doc "What waits for an admin, by menu place — the badges (HoodrideWeb.AdminLists)."
-  def badges, do: waiting()
+  @doc """
+  What waits for an admin (HoodrideWeb.AdminLists): `badges`, by menu place;
+  `tabs`, by tab — the menu's number says something waits, the tab's which
+  one (owner, 2026-12-31).
+  """
+  def waiting do
+    reports = Hoodride.Reports.waiting_count()
+    appeals = Hoodride.Moderation.waiting_count()
+    # (approvals off: nothing waits on an admin — round 17)
+    approvals =
+      if Hoodride.Approvals.mode() == "off", do: 0, else: Hoodride.Approvals.waiting_count()
 
-  defp waiting do
     %{
-      "/admin/reports" => Hoodride.Moderation.waiting_count() + Hoodride.Reports.waiting_count(),
-      # (approvals off: nothing waits on an admin — round 17)
-      "/admin/people" =>
-        if(Hoodride.Approvals.mode() == "off", do: 0, else: Hoodride.Approvals.waiting_count())
+      badges: %{"/admin/reports" => reports + appeals, "/admin/people" => approvals},
+      tabs: %{
+        "/admin/reports" => reports,
+        "/admin/appeals" => appeals,
+        "/admin/approvals" => approvals
+      }
     }
   rescue
-    e -> if Hoodride.Repo.down?(e), do: %{}, else: reraise(e, __STACKTRACE__)
+    e ->
+      if Hoodride.Repo.down?(e),
+        do: %{badges: %{}, tabs: %{}},
+        else: reraise(e, __STACKTRACE__)
   end
 
   defp badge(0), do: ""
@@ -280,6 +327,14 @@ defmodule HoodrideWeb.AdminPage do
   def fold_cancel(lang),
     do:
       ~s(<button type="button" class="admin-link admin-cancel" data-fold-cancel>#{e(I18n.t(lang, "Cancel"))}</button>)
+
+  @doc """
+  The version an admin page is drawn with (the running build's —
+  HoodrideWeb.Build): in the page, and in the poll's answer
+  (HoodrideWeb.AdminLists) — different, the app was updated while the page
+  stayed open, and admin.js says so (owner, 2026-12-31).
+  """
+  def version, do: Application.get_env(:hoodride, :admin_build) || HoodrideWeb.Build.current()
 
   @doc "A done line (\"Saved.\")."
   def ok(text), do: ~s(<p class="admin-ok" role="status">#{e(text)}</p>)
@@ -338,6 +393,17 @@ defmodule HoodrideWeb.AdminPage do
   admin page showed "Bob!" as "!Bob"; round 65). Harmless left to right.
   """
   def name_html(name), do: "<bdi>" <> e(name) <> "</bdi>"
+
+  @doc "A PERSON's: the stand-in for no name in the admin's language."
+  def name_html(lang, name), do: lang |> person_name(name) |> name_html()
+
+  @doc """
+  A person's name as shown: "Neighbor", kept for a sign-in with no name
+  (Accounts.first_name/2), is said in the reader's language — as the app
+  does (app.js nameOf; owner, 2027-01-01). Any other name as it is.
+  """
+  def person_name(lang, "Neighbor"), do: I18n.t(lang, "Neighbor")
+  def person_name(_lang, name), do: name
 
   @doc "HTML-escaped text."
   def e(nil), do: ""

@@ -66,7 +66,7 @@ if [ ! -e /etc/hoodride/env ]; then
   sed -e "s|^SECRET_KEY_BASE=.*|SECRET_KEY_BASE=$(openssl rand -base64 48 | tr -d '\n')|" \
       -e "s|^RELEASE_COOKIE=.*|RELEASE_COOKIE=$(openssl rand -hex 32)|" \
       "$HERE/env.example" > /etc/hoodride/env
-  echo "   created — fill in PHX_HOST and the Google keys"
+  echo "   created (the address and the Google keys come later)"
 else
   echo "   exists — left as is"
 fi

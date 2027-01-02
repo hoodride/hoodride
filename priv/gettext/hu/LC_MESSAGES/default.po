@@ -41,10 +41,6 @@ msgstr "Elfogadás…"
 msgid "Accounts"
 msgstr "Fiókok"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Accounts that would need approval now: {n}"
-msgstr "Fiókok, amelyeknek most jóváhagyás kellene: {n}"
-
 #: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex
 msgid "Activity"
 msgstr "Tevékenység"
@@ -151,8 +147,8 @@ msgid "Amounts in ride requests and Trips are shown in it."
 msgstr "A fuvarkérésekben és az Utak listában szereplő összegek ebben jelennek meg."
 
 #: priv/static/app.js
-msgid "An admin sees your name and photo, and approves or turns it down."
-msgstr "Egy adminisztrátor látja a nevedet és a fotódat, és jóváhagyja vagy elutasítja."
+msgid "An admin sees your name and photo, and approves or rejects your application."
+msgstr "Egy adminisztrátor látja a nevedet és a képedet, és jóváhagyja vagy elutasítja a jelentkezésedet."
 
 #: priv/static/app.js
 msgid "An admin will look at your account. This screen updates by itself."
@@ -221,7 +217,7 @@ msgstr "Jóváhagyva."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Apps keep old previews for a while: Facebook for days, X up to a week. Links shared before a change keep the old one."
-msgstr "Az alkalmazások egy ideig megtartják a régi előnézeteket: a Facebook napokig, az X akár egy hétig. A változás előtt megosztott linkek a régit tartják meg."
+msgstr "Az appok egy ideig megtartják a régi előnézeteket: a Facebook napokig, az X akár egy hétig. A változás előtt megosztott linkek a régit tartják meg."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Ask Facebook to look again"
@@ -403,7 +399,7 @@ msgstr "Kérés visszavonása: {name}"
 msgid "Cancel your ride request first"
 msgstr "Előbb vond vissza a fuvarkérésedet"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Cancel your ride request first."
 msgstr "Előbb vond vissza a fuvarkérésedet."
 
@@ -480,6 +476,10 @@ msgid "Checking…"
 msgstr "Ellenőrzés…"
 
 #: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Choose your language"
+msgstr "Válaszd ki a nyelvedet"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
 msgid "Choose {external}, then press {next}."
 msgstr "Válaszd ezt: {external}, majd koppints erre: {next}."
 
@@ -538,6 +538,10 @@ msgstr "Kapcsolati hiba – újrapróbálkozás"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Contact email"
 msgstr "Kapcsolattartó e-mail"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Continue"
+msgstr "Folytatás"
 
 #: priv/static/index.html
 msgid "Continue with Facebook"
@@ -796,7 +800,7 @@ msgstr "A sofőr ezt nem tudja vállalni – próbálj egy másikat"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Drivers online now"
-msgstr "Most elérhető sofőrök"
+msgstr "Jelenleg online sofőrök"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Drivers only"
@@ -822,7 +826,7 @@ msgstr "Fuvar befejezése"
 msgid "End your ride first"
 msgstr "Előbb fejezd be a fuvart"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "End your ride first."
 msgstr "Előbb fejezd be a fuvart."
 
@@ -877,6 +881,10 @@ msgstr "Menj vissza a terminálba, és futtasd újra a telepítőparancsot."
 #: priv/static/notfound.html
 msgid "Go to {brand}"
 msgstr "Tovább a {brand}-ra"
+
+#: priv/static/index.html
+msgid "Go to {site} on your phone"
+msgstr "Nyisd meg a {site} oldalt a telefonodon"
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -1132,7 +1140,7 @@ msgstr "Navigációs app"
 msgid "Need a ride"
 msgstr "Fuvar kell"
 
-#: priv/static/app.js
+#: lib/hoodride_web/admin_page.ex, priv/static/app.js
 msgid "Neighbor"
 msgstr "Szomszéd"
 
@@ -1168,7 +1176,7 @@ msgstr "Nincs várakozó fellebbezés."
 msgid "No decided appeals."
 msgstr "Nincs eldöntött fellebbezés."
 
-#: priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, priv/static/index.html
 msgid "No languages found"
 msgstr "Nincs találat"
 
@@ -1278,7 +1286,7 @@ msgstr "Ki — nem kell jóváhagyás"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Offensive name or photo"
-msgstr "Sértő név vagy fotó"
+msgstr "Sértő név vagy kép"
 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "On the server: journalctl -u hoodride-update"
@@ -1710,7 +1718,7 @@ msgstr "Keresés"
 msgid "Search by name"
 msgstr "Keresés név szerint"
 
-#: priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, priv/static/index.html
 msgid "Search languages"
 msgstr "Nyelv keresése"
 
@@ -1786,7 +1794,7 @@ msgstr "Térképforrások megjelenítése vagy elrejtése"
 msgid "Shown wherever the app shows its car or raised hand — on buttons and the map."
 msgstr "Mindenhol megjelenik, ahol az app az autóját vagy a felemelt kezet mutatja — a gombokon és a térképen."
 
-#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex, lib/hoodride_web/controllers/setup_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Sign in with Google"
 msgstr "Bejelentkezés a Google-lal"
 
@@ -1810,7 +1818,7 @@ msgstr "Kijelentkezel minden eszközödön?"
 msgid "Sign-in didn't work — try again."
 msgstr "A bejelentkezés nem sikerült — próbáld újra."
 
-#: lib/hoodride_web/admin_auth.ex, lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/auth_controller.ex
+#: lib/hoodride_web/admin_auth.ex, lib/hoodride_web/controllers/admin_controller.ex
 msgid "Sign-in is busy right now — try again in a moment."
 msgstr "A bejelentkezés most túlterhelt – próbáld újra egy kicsit később."
 
@@ -1863,6 +1871,10 @@ msgstr "Még keressük, hol vagy — próbáld újra egy pillanat múlva, vagy k
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Stop their reports"
 msgstr "Jelentéseinek leállítása"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Switch accounts"
+msgstr "Fiókváltás"
 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Switched back to {old}, which didn't answer."
@@ -2084,7 +2096,7 @@ msgstr "Túl sok próbálkozás — várj néhány percet, aztán próbáld újr
 msgid "Trips"
 msgstr "Utak"
 
-#: lib/hoodride_web/controllers/page_controller.ex, priv/static/app.js
+#: lib/hoodride_web/controllers/page_controller.ex, lib/hoodride_web/sign_in_page.ex, priv/static/app.js
 msgid "Try again"
 msgstr "Újra"
 
@@ -2144,7 +2156,7 @@ msgstr "Legfeljebb 10 hely — távolíts el egyet, hogy újat adj hozzá"
 msgid "Update asked for"
 msgstr "Frissítés kérve"
 
-#: priv/static/app.js
+#: lib/hoodride_web/admin_page.ex, priv/static/app.js
 msgid "Update available — tap to reload"
 msgstr "Frissítés érhető el – koppints az újratöltéshez"
 
@@ -2190,7 +2202,7 @@ msgstr "Jóváhagyásra vár"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Warnings and errors from the last few days, as a text file — to send to whoever fixes the app."
-msgstr "Az elmúlt napok figyelmeztetései és hibái szövegfájlként — hogy elküldd annak, aki az alkalmazást javítja."
+msgstr "Az elmúlt napok figyelmeztetései és hibái szövegfájlként — hogy elküldd annak, aki az appot javítja."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Website"
@@ -2258,7 +2270,7 @@ msgstr "A fuvar után frissíthetsz"
 
 #: priv/static/googlerefresh.js
 msgid "You can refresh your name and photo after your ride"
-msgstr "A nevedet és a fotódat a fuvar után frissítheted"
+msgstr "A nevedet és a képedet a fuvar után frissítheted"
 
 #: priv/static/app.js
 msgid "You can report it until {date} — then it's deleted."
@@ -2352,13 +2364,17 @@ msgstr "Az autód"
 msgid "Your community's pages, shown under the sign-in buttons and in the app's menu. Leave a box empty to hide it."
 msgstr "A közösséged oldalai a bejelentkezési gombok alatt és az app menüjében. Hagyj üresen egy mezőt, hogy elrejtsd."
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Your legal pages don't have your details yet. Add your name or your company's name, and a contact email."
+msgstr "A jogi oldalaidon még nincsenek rajta az adataid. Add meg a neved vagy a céged nevét és egy kapcsolattartó e-mail-címet."
+
 #: priv/static/app.js
 msgid "Your name and photo come from {provider}"
-msgstr "A neved és a fotód innen származik: {provider}"
+msgstr "A neved és a képed innen származik: {provider}"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Your own Privacy Policy page (optional)"
-msgstr "Saját adatvédelmi oldalad (nem kötelező)"
+msgstr "Saját adatvédelmi irányelvek oldalad (nem kötelező)"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Your own Terms of Use page (optional)"

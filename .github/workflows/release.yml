@@ -149,6 +149,17 @@ jobs:
           pub="$(mktemp)"
           gh api "repos/$GITHUB_REPOSITORY/contents/deploy/release.pub?ref=$BUILT_COMMIT" \
             -H "Accept: application/vnd.github.raw" > "$pub"
+          # the one-command installer (deploy/install.sh), the tagged commit's
+          # own — asked of GitHub as the key is — stamped with this version:
+          # one line to stamp, and this project's key in it, or nothing is
+          # signed
+          raw="$(gh api "repos/$GITHUB_REPOSITORY/contents/deploy/install.sh?ref=$BUILT_COMMIT" \
+            -H "Accept: application/vnd.github.raw")"
+          [ "$(grep -cF "@VERSION@" <<<"$raw")" = 1 ] && grep -qxF '  local VERSION="@VERSION@"' <<<"$raw" &&
+            grep -qxF "  local KEY=\"$(sed -n 2p "$pub")\"" <<<"$raw" ||
+            { echo "deploy/install.sh: no version line to stamp, or another key"; exit 1; }
+          printf '%s\n' "${raw/@VERSION@/$v}" > dist/install.sh
+          bash -n dist/install.sh
           key="$(umask 077 && mktemp)"
           printf '%s\n' "$MINISIGN_KEY" > "$key"
           # the comment, signed too: the version, the file and the commit built
@@ -168,16 +179,16 @@ jobs:
           f="hoodride-$v.tar.gz"
           # (round E4 — GitHub: with immutable releases, make the release a
           # DRAFT, attach every file, then publish; a published one can never
-          # change, and its tag can't be used again) these three files, by
+          # change, and its tag can't be used again) these four files, by
           # name — never anything else the build left — checked all there
           # before it's published.
           # (round E6 — GitHub REST: "get a release by tag" returns a
           # PUBLISHED release only; "list releases" shows drafts to push
           # access; a release is deleted by its id) Already published: nothing
           # to do. Any other answer than "not found": stop, change nothing.
-          want="$(printf '%s\n' "$f" "$f.minisig" "$f.sha256" | sort)"
+          want="$(printf '%s\n' "$f" "$f.minisig" "$f.sha256" install.sh | sort)"
           if said="$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$GITHUB_REF_NAME" --jq '.assets[].name' 2>&1)"; then
-            # (round E7) and it is this release: its three files, no others
+            # (round E7) and it is this release: its four files, no others
             [ "$(sort <<<"$said")" = "$want" ] ||
               { echo "$GITHUB_REF_NAME is published, but its files are: ${said:-none}"; exit 1; }
             echo "$GITHUB_REF_NAME is already published: nothing to do"
@@ -195,10 +206,10 @@ jobs:
             [ "$tag" = "$GITHUB_REF_NAME" ] || continue
             gh api -X DELETE "repos/$GITHUB_REPOSITORY/releases/$id"
           done < "$RUNNER_TEMP/drafts"
-          gh release create "$GITHUB_REF_NAME" "dist/$f" "dist/$f.minisig" "dist/$f.sha256" \
+          gh release create "$GITHUB_REF_NAME" "dist/$f" "dist/$f.minisig" "dist/$f.sha256" dist/install.sh \
             --repo "$GITHUB_REPOSITORY" --draft \
             --verify-tag --title "Hood Ride $v" \
-            --notes "Signed with the project's key (deploy/release.pub, key C5154E483301C36F). On a server, in ~/hoodride: git fetch --tags && git checkout v$v && deploy/deploy.sh $v — it says when setup.sh must run first (SELF_HOSTING.md, Update)"
+            --notes "A new server: curl -fsSL https://github.com/$GITHUB_REPOSITORY/releases/latest/download/install.sh | sudo bash (SELF_HOSTING.md). Signed with the project's key (deploy/release.pub, key C5154E483301C36F). On a server, in ~/hoodride: git fetch --tags && git checkout v$v && deploy/deploy.sh $v — it says when setup.sh must run first (SELF_HOSTING.md, Update)"
           have="$(gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' | sort)"
           [ "$have" = "$want" ] || { echo "the draft's files: $have"; exit 1; }
           gh release edit "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --draft=false

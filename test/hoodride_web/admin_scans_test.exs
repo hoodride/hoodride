@@ -99,11 +99,6 @@ defmodule HoodrideWeb.AdminScansTest do
       sql =~ ~s(FROM "admins" AS a0) ->
         true
 
-      # Home's count of the unapproved, from the index of only them (that
-      # count alone: the waiting badge read from it reads nearly everyone)
-      step == "SCAN u USING INDEX users_unapproved" ->
-        sql =~ "WHERE u.approved_at IS NULL AND NOT"
-
       # only the approved, or only the turned down, A to Z (from everyone's
       # index: a few of them looked for among all)
       step =~ ~r/USING INDEX users_name_id_index/ and filtered?(sql) ->

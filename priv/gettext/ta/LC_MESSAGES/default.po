@@ -41,10 +41,6 @@ msgstr "ஏற்கிறது…"
 msgid "Accounts"
 msgstr "கணக்குகள்"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Accounts that would need approval now: {n}"
-msgstr "இப்போது ஒப்புதல் தேவைப்படும் கணக்குகள்: {n}"
-
 #: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex
 msgid "Activity"
 msgstr "செயல்பாடு"
@@ -151,8 +147,8 @@ msgid "Amounts in ride requests and Trips are shown in it."
 msgstr "பயணக் கோரிக்கைகளிலும் பயணங்களிலும் உள்ள தொகைகள் இதில் காட்டப்படும்."
 
 #: priv/static/app.js
-msgid "An admin sees your name and photo, and approves or turns it down."
-msgstr "ஒரு நிர்வாகி உங்கள் பெயரையும் படத்தையும் பார்த்து ஒப்புதல் தருவார் அல்லது மறுப்பார்."
+msgid "An admin sees your name and photo, and approves or rejects your application."
+msgstr "ஒரு நிர்வாகி உங்கள் பெயரையும் படத்தையும் பார்த்து ஒப்புதல் தருவார் அல்லது நிராகரிப்பார்."
 
 #: priv/static/app.js
 msgid "An admin will look at your account. This screen updates by itself."
@@ -403,7 +399,7 @@ msgstr "{name} அவர்களுக்கான கோரிக்கைய�
 msgid "Cancel your ride request first"
 msgstr "முதலில் உங்கள் பயணக் கோரிக்கையை ரத்துசெய்யவும்"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Cancel your ride request first."
 msgstr "முதலில் உங்கள் பயணக் கோரிக்கையை ரத்துசெய்யவும்."
 
@@ -480,6 +476,10 @@ msgid "Checking…"
 msgstr "சரிபார்க்கப்படுகிறது…"
 
 #: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Choose your language"
+msgstr "உங்கள் மொழியைத் தேர்வுசெய்யவும்"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
 msgid "Choose {external}, then press {next}."
 msgstr "{external} என்பதைத் தேர்வுசெய்து, பிறகு {next} என்பதைத் தட்டவும்."
 
@@ -513,7 +513,7 @@ msgstr "நிர்வாகி பலகையைத் திறக்க, �
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Confirm it's you with Google, then tap Remove again."
-msgstr "இது நீங்கள்தான் என்று Google மூலம் உறுதிப்படுத்துங்கள், பிறகு மீண்டும் நீக்கு என்பதைத் தட்டுங்கள்."
+msgstr "இது நீங்கள்தான் என்று Google மூலம் உறுதிப்படுத்துங்கள், பிறகு மீண்டும் அகற்று என்பதைத் தட்டுங்கள்."
 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Confirm it's you with Google, then tap Update again."
@@ -521,7 +521,7 @@ msgstr "இது நீங்கள்தான் என்று Google ம�
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Confirmed — tap Remove again."
-msgstr "உறுதிசெய்யப்பட்டது — மீண்டும் நீக்கு என்பதைத் தட்டுங்கள்."
+msgstr "உறுதிசெய்யப்பட்டது — மீண்டும் அகற்று என்பதைத் தட்டுங்கள்."
 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Confirmed — tap Update again."
@@ -538,6 +538,10 @@ msgstr "இணைப்பில் சிக்கல். மீண்டும
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Contact email"
 msgstr "தொடர்பு மின்னஞ்சல்"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Continue"
+msgstr "தொடரவும்"
 
 #: priv/static/index.html
 msgid "Continue with Facebook"
@@ -577,7 +581,7 @@ msgstr "தடுக்க முடியவில்லை. மீண்டு
 
 #: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't check right now — try again in a moment"
-msgstr "இப்போது சரிபார்க்க முடியவில்லை. சிறிது நேரம் கழித்து மீண்டும் முயலவும்"
+msgstr "இப்போது சரிபார்க்க முடியவில்லை. சிறிது நேரத்தில் மீண்டும் முயலவும்"
 
 #: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't check your browser — allow challenges.cloudflare.com, or try another browser"
@@ -585,7 +589,7 @@ msgstr "உங்கள் உலாவியைச் சரிபார்க�
 
 #: priv/static/app.js
 msgid "Couldn't confirm — check Blocked people"
-msgstr "உறுதிப்படுத்த முடியவில்லை — தடுத்த நபர்களைப் பாருங்கள்"
+msgstr "உறுதிப்படுத்த முடியவில்லை — தடுக்கப்பட்டவர்களைப் பாருங்கள்"
 
 #: priv/static/app.js
 msgid "Couldn't copy"
@@ -609,7 +613,7 @@ msgstr "GitHub-இலிருந்து சமீபத்திய பதி
 
 #: priv/static/app.js
 msgid "Couldn't load messages — try again"
-msgstr "செய்திகளை ஏற்ற முடியவில்லை. மீண்டும் முயலவும்."
+msgstr "மெசேஜ்களை ஏற்ற முடியவில்லை. மீண்டும் முயலவும்."
 
 #: priv/static/app.js
 msgid "Couldn't load older chats — tap to try again"
@@ -822,7 +826,7 @@ msgstr "பயணத்தை முடி"
 msgid "End your ride first"
 msgstr "முதலில் உங்கள் பயணத்தை முடிக்கவும்"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "End your ride first."
 msgstr "முதலில் உங்கள் பயணத்தை முடிக்கவும்."
 
@@ -877,6 +881,10 @@ msgstr "உங்கள் டெர்மினலுக்குத் தி�
 #: priv/static/notfound.html
 msgid "Go to {brand}"
 msgstr "{brand} க்குச் செல்"
+
+#: priv/static/index.html
+msgid "Go to {site} on your phone"
+msgstr "உங்கள் ஃபோனில் {site} க்குச் செல்லவும்"
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -1102,7 +1110,7 @@ msgstr "மெசேஜ் மிக நீளமாக உள்ளது. {max
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Messages sent with it: {count}"
-msgstr "உடன் அனுப்பிய செய்திகள்: {count}"
+msgstr "உடன் அனுப்பிய மெசேஜ்கள்: {count}"
 
 #: priv/static/app.js, priv/static/index.html
 msgid "Message…"
@@ -1132,7 +1140,7 @@ msgstr "வழிகாட்டல் ஆப்ஸ்"
 msgid "Need a ride"
 msgstr "பயணம் வேண்டும்"
 
-#: priv/static/app.js
+#: lib/hoodride_web/admin_page.ex, priv/static/app.js
 msgid "Neighbor"
 msgstr "அண்டை வீட்டார்"
 
@@ -1168,7 +1176,7 @@ msgstr "காத்திருக்கும் மேல்முறைய�
 msgid "No decided appeals."
 msgstr "முடிவான மேல்முறையீடுகள் இல்லை."
 
-#: priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, priv/static/index.html
 msgid "No languages found"
 msgstr "மொழிகள் எதுவும் கிடைக்கவில்லை"
 
@@ -1688,7 +1696,7 @@ msgstr "சேமிக்கப்பட்டது."
 
 #: lib/hoodride_web/controllers/setup_controller.ex
 msgid "Saving the keys and restarting the app…"
-msgstr "விசைகளைச் சேமித்து, செயலியை மறுதொடக்கம் செய்கிறது…"
+msgstr "விசைகளைச் சேமித்து, ஆப்பை மறுதொடக்கம் செய்கிறது…"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Scam or spam"
@@ -1710,7 +1718,7 @@ msgstr "தேடு"
 msgid "Search by name"
 msgstr "பெயரால் தேடு"
 
-#: priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, priv/static/index.html
 msgid "Search languages"
 msgstr "மொழிகளைத் தேடுக"
 
@@ -1786,7 +1794,7 @@ msgstr "வரைபடத்தின் கிரெடிட்களைக�
 msgid "Shown wherever the app shows its car or raised hand — on buttons and the map."
 msgstr "ஆப் தன் காரையோ உயர்த்திய கையையோ காட்டும் எல்லா இடங்களிலும் காட்டப்படும் — பொத்தான்களிலும் வரைபடத்திலும்."
 
-#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex, lib/hoodride_web/controllers/setup_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Sign in with Google"
 msgstr "Google மூலம் உள்நுழை"
 
@@ -1810,7 +1818,7 @@ msgstr "உங்கள் எல்லாச் சாதனங்களில�
 msgid "Sign-in didn't work — try again."
 msgstr "உள்நுழைவு நடக்கவில்லை — மீண்டும் முயலவும்."
 
-#: lib/hoodride_web/admin_auth.ex, lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/auth_controller.ex
+#: lib/hoodride_web/admin_auth.ex, lib/hoodride_web/controllers/admin_controller.ex
 msgid "Sign-in is busy right now — try again in a moment."
 msgstr "உள்நுழைவு இப்போது நெரிசலாக உள்ளது. சிறிது நேரத்தில் மீண்டும் முயலவும்."
 
@@ -1863,6 +1871,10 @@ msgstr "நீங்கள் எங்கே இருக்கிறீர்�
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Stop their reports"
 msgstr "அவரின் புகார்களை நிறுத்து"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Switch accounts"
+msgstr "கணக்கை மாற்று"
 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Switched back to {old}, which didn't answer."
@@ -2062,7 +2074,7 @@ msgstr "இன்று ({zone})"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Too dark to read on the app — pick a lighter color."
-msgstr "செயலியில் படிக்க மிகவும் அடர்த்தியாக உள்ளது — வெளிர் நிறத்தைத் தேர்ந்தெடுங்கள்."
+msgstr "ஆப்பில் படிக்க மிகவும் அடர்த்தியாக உள்ளது — வெளிர் நிறத்தைத் தேர்ந்தெடுங்கள்."
 
 #: priv/static/app.js, priv/static/chatlist.js
 msgid "Too long — shorten your message to send"
@@ -2084,7 +2096,7 @@ msgstr "மிக அதிக முயற்சிகள் — சில ந�
 msgid "Trips"
 msgstr "பயணங்கள்"
 
-#: lib/hoodride_web/controllers/page_controller.ex, priv/static/app.js
+#: lib/hoodride_web/controllers/page_controller.ex, lib/hoodride_web/sign_in_page.ex, priv/static/app.js
 msgid "Try again"
 msgstr "மீண்டும் முயலவும்"
 
@@ -2102,7 +2114,7 @@ msgstr "நீங்கள் செல்லும் இடத்தை எழ
 
 #: lib/hoodride_web/controllers/setup_controller.ex
 msgid "Type your app's name, choose your email address from the list, then press {next}."
-msgstr "உங்கள் செயலியின் பெயரை உள்ளிட்டு, பட்டியலிலிருந்து உங்கள் மின்னஞ்சல் முகவரியைத் தேர்வுசெய்து, பிறகு {next} என்பதைத் தட்டவும்."
+msgstr "உங்கள் ஆப்பின் பெயரை உள்ளிட்டு, பட்டியலிலிருந்து உங்கள் மின்னஞ்சல் முகவரியைத் தேர்வுசெய்து, பிறகு {next} என்பதைத் தட்டவும்."
 
 #: lib/hoodride_web/controllers/setup_controller.ex
 msgid "Type your email address and press Enter, then press {next}."
@@ -2144,7 +2156,7 @@ msgstr "அதிகபட்சம் 10 இடங்கள் — இன்ன
 msgid "Update asked for"
 msgstr "புதுப்பிப்பு கேட்கப்பட்டது"
 
-#: priv/static/app.js
+#: lib/hoodride_web/admin_page.ex, priv/static/app.js
 msgid "Update available — tap to reload"
 msgstr "புதுப்பிப்பு உள்ளது. மீண்டும் ஏற்ற தட்டவும்"
 
@@ -2190,7 +2202,7 @@ msgstr "ஒப்புதலுக்காகக் காத்திரு�
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Warnings and errors from the last few days, as a text file — to send to whoever fixes the app."
-msgstr "கடந்த சில நாட்களின் எச்சரிக்கைகளும் பிழைகளும், உரைக் கோப்பாக — செயலியைச் சரிசெய்பவருக்கு அனுப்ப."
+msgstr "கடந்த சில நாட்களின் எச்சரிக்கைகளும் பிழைகளும், உரைக் கோப்பாக — ஆப்பைச் சரிசெய்பவருக்கு அனுப்ப."
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Website"
@@ -2282,7 +2294,7 @@ msgstr "நீங்கள் ஒருவரையொருவர் பார�
 
 #: priv/static/app.js
 msgid "You'll be able to see and message each other again."
-msgstr "நீங்கள் மீண்டும் ஒருவரையொருவர் பார்க்கவும் செய்தி அனுப்பவும் முடியும்."
+msgstr "நீங்கள் மீண்டும் ஒருவரையொருவர் பார்க்கவும் மெசேஜ் அனுப்பவும் முடியும்."
 
 #: priv/static/index.html
 msgid "You'll be taken off the map, and your chats, trips, saved places and phone number on this phone will be removed."
@@ -2330,7 +2342,7 @@ msgstr "நீங்கள் நிறைய அரட்டைகளைத் 
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Your app's name, color and logo, and what a shared link shows."
-msgstr "உங்கள் செயலியின் பெயர், நிறம், லோகோ, மற்றும் பகிரப்பட்ட இணைப்பு என்ன காட்டும்."
+msgstr "உங்கள் ஆப்பின் பெயர், நிறம், லோகோ, மற்றும் பகிரப்பட்ட இணைப்பு என்ன காட்டும்."
 
 #: priv/static/app.js
 msgid "Your appeal was reviewed. The decision stands."
@@ -2350,7 +2362,11 @@ msgstr "உங்கள் கார்"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Your community's pages, shown under the sign-in buttons and in the app's menu. Leave a box empty to hide it."
-msgstr "உங்கள் சமூகத்தின் பக்கங்கள், உள்நுழைவுப் பொத்தான்களுக்குக் கீழும் செயலியின் மெனுவிலும் தெரியும். மறைக்க ஒரு பெட்டியைக் காலியாக விடுங்கள்."
+msgstr "உங்கள் சமூகத்தின் பக்கங்கள், உள்நுழைவுப் பொத்தான்களுக்குக் கீழும் ஆப்பின் மெனுவிலும் தெரியும். மறைக்க ஒரு பெட்டியைக் காலியாக விடுங்கள்."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Your legal pages don't have your details yet. Add your name or your company's name, and a contact email."
+msgstr "உங்கள் சட்டப் பக்கங்களில் இன்னும் உங்கள் விவரங்கள் இல்லை. உங்கள் பெயரையோ உங்கள் நிறுவனத்தின் பெயரையோ, ஒரு தொடர்பு மின்னஞ்சலையும் சேர்க்கவும்."
 
 #: priv/static/app.js
 msgid "Your name and photo come from {provider}"
@@ -2366,7 +2382,7 @@ msgstr "உங்கள் சொந்த பயன்பாட்டு வி
 
 #: priv/static/app.js
 msgid "Your recent messages with {name} go with the report, so the admins can read them."
-msgstr "{name} உடனான உங்கள் சமீபத்திய செய்திகள் புகாருடன் அனுப்பப்படும், நிர்வாகிகள் அவற்றைப் படிக்க."
+msgstr "{name} உடனான உங்கள் சமீபத்திய மெசேஜ்கள் புகாருடன் அனுப்பப்படும், நிர்வாகிகள் அவற்றைப் படிக்க."
 
 #: priv/static/rehydrate.js
 msgid "Your ride ended"
@@ -2671,7 +2687,7 @@ msgstr "{name} வந்துவிட்டார்"
 
 #: priv/static/app.js
 msgid "{name} hasn't received your earlier messages yet — try again later"
-msgstr "{name} உங்கள் முந்தைய செய்திகளை இன்னும் பெறவில்லை. பிறகு மீண்டும் முயலவும்"
+msgstr "{name} உங்கள் முந்தைய மெசேஜ்களை இன்னும் பெறவில்லை. பிறகு மீண்டும் முயலவும்"
 
 #: priv/static/app.js
 msgid "{name} is on a ride right now"

@@ -587,8 +587,7 @@ defmodule HoodrideWeb.LangTest do
       # (the message as served: Hoodride.I18n.t, collected like the app's)
       assert File.read!("priv/gettext/default.pot") =~ ~s(msgid "#{msg}")
 
-      assert File.read!("lib/hoodride_web/controllers/auth_controller.ex") =~
-               ~s[Hoodride.I18n.t(lang, "#{msg}")]
+      assert File.read!("lib/hoodride_web/sign_in_page.ex") =~ ~s[I18n.t(&1, "#{msg}")]
     end
   end
 end

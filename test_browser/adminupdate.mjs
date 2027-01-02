@@ -129,11 +129,11 @@ await journey("adminupdate: Updates — check, Update (asks only), the steps liv
   await server("update_status 1766620000-7 done health");
   await ann.waitFor(`document.getElementById("update-result") && !document.getElementById("update-result").hidden`, "the end shown", 10000);
   t = await ann.eval(`document.getElementById("update-result").textContent`);
-  check(t === "Updated to 2099.1.0.", "said as a fact", t);
+  check(t === "Updated to 2099.1.0", "said as a fact", t);
   M = await ann.eval(marks);
   check(Object.values(M).length === 9 && Object.values(M).every((m) => m === "done"), "all nine steps ✓", M);
   check(await ann.eval(`!document.getElementById("update").hasAttribute("data-watch") && !!document.getElementById("update-check")`), "no longer asking; Check for updates back");
-  await cleo.waitFor(`document.getElementById("update-result")?.textContent === "Updated to 2099.1.0."`, "Cleo: the same end", 10000);
+  await cleo.waitFor(`document.getElementById("update-result")?.textContent === "Updated to 2099.1.0"`, "Cleo: the same end", 10000);
 
   step("Activity: Ann started an update — to 2099.1.0");
   await ann.goto(`${BASE}/admin/activity`);

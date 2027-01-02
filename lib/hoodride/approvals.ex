@@ -55,7 +55,15 @@ defmodule Hoodride.Approvals do
   defp save_mode(mode, by) do
     {:ok, _} =
       Repo.transaction(fn ->
+        # (the write lock first, then what was on — the database's: another
+        # admin's save just before may not be in memory yet. SQLite's own
+        # advice for read-then-write: BEGIN IMMEDIATE — a first write takes
+        # the same lock)
+        Repo.update_all(from(s in "settings", where: s.key == "approval"), set: [key: "approval"])
+        _ = Admin.reload_settings()
+        before = mode()
         :ok = Admin.put_setting("approval", mode)
+        if before != mode, do: everyone_changed(before, mode)
         bump_epoch()
         Admin.record!(by, "approval_mode", nil, mode)
       end)
@@ -65,6 +73,44 @@ defmodule Hoodride.Approvals do
     e ->
       Admin.reload_settings()
       reraise e, __STACKTRACE__
+  end
+
+  # Everyone turned on: since when. Turned off: whoever asked since then,
+  # undecided, did so only by opening the app (waiting_answer) — out of the
+  # queue, or with Drivers only they'd stand in it as if they had asked to
+  # drive (owner, 2026-12-31). They ask again by opening the app, were
+  # Everyone turned on again; asked before it was on: to drive, kept.
+  defp everyone_changed(_, "everyone"),
+    do: Admin.put_setting("approval_everyone_at", Integer.to_string(System.os_time(:second)))
+
+  defp everyone_changed("everyone", _) do
+    since =
+      case Admin.setting("approval_everyone_at") do
+        nil -> everyone_since()
+        at -> String.to_integer(at)
+      end
+
+    # (not known: nobody taken out on a guess) — and not only those waiting:
+    # someone approved, banned or an admin now would stand in the queue once
+    # that's undone; turned down, once approved and that taken back (they're
+    # told why all the same: rejected_at). One pass over the accounts, only
+    # as Everyone is left
+    if since do
+      from(u in User, where: u.applied_at >= ^since)
+      |> Repo.update_all(set: [applied_at: nil])
+    end
+
+    Admin.delete_setting("approval_everyone_at")
+  end
+
+  defp everyone_changed(_, _), do: :ok
+
+  # turned on before its time was kept (an older version, updated since):
+  # from the activity log — the first "everyone" after the last other mode
+  defp everyone_since do
+    modes = from(a in "admin_actions", where: a.action == "approval_mode")
+    other = Repo.one(from(a in modes, where: a.note != "everyone", select: max(a.id))) || 0
+    Repo.one(from(a in modes, where: a.id > ^other, select: min(a.at)))
   end
 
   defp stop_now do
@@ -188,19 +234,6 @@ defmodule Hoodride.Approvals do
         "#{System.os_time(:nanosecond)}-#{System.unique_integer([:positive, :monotonic])}"
       )
 
-  @doc "How many accounts the setting would stop now (not approved, not admins)."
-  def needing_count do
-    # (one count: it read every account and asked about each — on Home, for
-    # every unapproved account: round 6)
-    %{rows: [[n]]} =
-      Repo.query!(
-        "SELECT count(*) FROM users u WHERE u.approved_at IS NULL AND NOT EXISTS " <>
-          "(SELECT 1 FROM admins a WHERE a.identity = u.provider || ':' || u.provider_id)"
-      )
-
-    n
-  end
-
   @doc """
   Approved by an admin (on the account) — not merely an admin: a session
   notes only this, so a removed admin is checked again (round 3).
@@ -238,6 +271,23 @@ defmodule Hoodride.Approvals do
     |> Repo.update_all(set: [applied_at: System.os_time(:second)])
 
     :ok
+  end
+
+  @doc """
+  Opening the app with Everyone on asks by itself → :ok, or :off — no longer
+  on (turned off since the caller looked): nothing asked. Asked first, the
+  setting looked at after, in one transaction: SQLite writes one at a time,
+  so the setting's own save is wholly before this or wholly after — and then
+  takes it out itself (everyone_changed/2).
+  """
+  def apply_opening(user_id) do
+    {_, answer} =
+      Repo.transaction(fn ->
+        __MODULE__.apply(user_id)
+        if mode() == "everyone", do: :ok, else: Repo.rollback(:off)
+      end)
+
+    answer
   end
 
   @doc """
@@ -517,8 +567,8 @@ defmodule Hoodride.Approvals do
   The queue: asked, not decided, not banned — oldest first:
   `%{id, name, photo, joined, applied_at}`.
   """
-  # (an admin who had asked: approved as one — left out, as needing_count
-  # does; turning them down disconnected an admin: round 16)
+  # (an admin who had asked: approved as one — left out; turning them down
+  # disconnected an admin: round 16)
   def waiting, do: Repo.all(waiting_query())
 
   @doc """

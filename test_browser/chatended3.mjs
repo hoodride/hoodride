@@ -242,10 +242,10 @@ await journey("chatended3: 60 ended messages per person; 14 days from the last m
   check(await rita.eval(`document.getElementById("report-also-block").checked`), "(Also block: ticked)");
   await rita.eval(`(document.querySelector('input[name="report-reason"][value="harassment"]').checked = true, true)`);
   await rita.click("report-send");
-  await rita.waitFor(`document.getElementById("toast").textContent === "Report sent."`, "Report sent.", 10000);
+  await rita.waitFor(`document.getElementById("toast").textContent === "Report sent"`, "Report sent", 10000);
   // (owner, 2026-12-19 — round 19) gone, not back: her block kept by his
   // code, for when he comes back — "Blocked." alone (he's in no list yet)
-  await rita.waitFor(`window.__banners.some((b) => b.trim() === "Blocked.")`, "'Blocked.'", 10000);
+  await rita.waitFor(`window.__banners.some((b) => b.trim() === "Blocked")`, "'Blocked.'", 10000);
   await rita.waitFor(`${rowsOf(zedId)}.every((r) => chats.get(r).ended.why === "blocked")`, "his row: 'You blocked'", 5000);
   check(!(await rita.eval(`window.__banners.some((b) => b.includes("Couldn't") || b.includes("deleted"))`)), "never 'Couldn't block', never 'deleted'", await rita.eval(`window.__banners`));
   await rita.eval(`(closeChat(), true)`);
@@ -261,7 +261,7 @@ await journey("chatended3: 60 ended messages per person; 14 days from the last m
   await rita.waitFor(`${rowsOf(yanId)}.length === 1`, "his chat: an ended row", 10000);
   await rita.eval(`(document.getElementById("banner").textContent = "", window.__banners = [], true)`);
   await blockOld(yanId, true);
-  await rita.waitFor(`window.__banners.some((b) => b.trim() === "Blocked.")`, "'Blocked.' (settled)", 20000);
+  await rita.waitFor(`window.__banners.some((b) => b.trim() === "Blocked")`, "'Blocked.' (settled)", 20000);
   await rita.waitFor(`${rowsOf(yanId)}.every((r) => chats.get(r).ended.why === "blocked")`, "his row: 'You blocked' (settled)", 5000);
   check(await rita.eval(`document.getElementById("block-sheet").classList.contains("hidden")`), "the Block sheet closed");
   check(!(await rita.eval(`window.__banners.some((b) => b.includes("Couldn't"))`)), "never 'Couldn't …'", await rita.eval(`window.__banners`));
@@ -297,7 +297,7 @@ await journey("chatended3: 60 ended messages per person; 14 days from the last m
   await rita.click("block-yes");
   await rita.eval(`new Promise((ok) => setTimeout(() => ok(true), 1500))`);
   await server(`keep_block ${ritaId} ${valId}`);
-  await rita.waitFor(`window.__banners.some((b) => b.trim() === "Blocked.")`, "'Blocked.' (settled after the slow save)", 30000);
+  await rita.waitFor(`window.__banners.some((b) => b.trim() === "Blocked")`, "'Blocked.' (settled after the slow save)", 30000);
   await rita.waitFor(`${rowsOf(valId)}.every((r) => chats.get(r).ended.why === "blocked")`, "his row: 'You blocked'", 5000);
   check(!(await rita.eval(`window.__banners.some((b) => b.includes("deleted") || b.includes("Couldn't"))`)), "never 'deleted', never 'Couldn't'", await rita.eval(`window.__banners`));
   await rita.eval(`(closeChat(), true)`);

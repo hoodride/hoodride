@@ -109,7 +109,7 @@ defmodule HoodrideWeb.AdminInplaceTest do
   end
 
   test "what was done: the done line, as before", %{adm: adm} do
-    assert page(adm, "/admin?saved=currency") =~ ~s(<p class="admin-ok" role="status">Saved.</p>)
+    assert page(adm, "/admin?saved=currency") =~ ~s(<p class="admin-ok" role="status">Saved</p>)
     assert page(adm, "/admin/reports?done=dismissed") =~ ~s(<p class="admin-ok" role="status">)
   end
 
@@ -213,8 +213,8 @@ defmodule HoodrideWeb.AdminInplaceTest do
   # in the adminapprove journey (its last row)
   test "an empty list says so with a mark: Reports, Appeals", %{adm: adm} do
     for {path, words} <- [
-          {"/admin/reports", "No reports waiting."},
-          {"/admin/appeals", "No appeals waiting."}
+          {"/admin/reports", "No reports waiting"},
+          {"/admin/appeals", "No appeals waiting"}
         ] do
       assert page(adm, path) =~ ~s(<p class="admin-muted" data-empty>#{words}</p>), path
     end

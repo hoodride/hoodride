@@ -204,6 +204,24 @@ await journey("trips: your number to your ride partner, kept in their Trips unti
   check(!(await ria.eval(`/010.?0188/.test(document.getElementById("peer-card").textContent)`)) && (await ria.eval(`document.getElementById("peer-phone").classList.contains("hidden")`)), "the ride over: never on his card");
   await ria.eval(`(closePeerCard(), true)`);
 
+  // (owner, 2027-01-01) the trip's car and payments were the words of the
+  // day: English after she changed the app's language (during the ride the
+  // trip is written again at each reload: only after it did it show)
+  step("the ride over, Ria changes to Spanish: Dan's car and payment in Spanish, in her Trips — back to English after");
+  const inLang = async (lang) => {
+    await ria.eval(`(document.cookie = "hoodride_lang=${lang}; path=/; SameSite=Lax", true)`);
+    await ria.open();
+    await ria.waitFor(`document.documentElement.lang === "${lang}" && !!state.realUser`, `in ${lang}`, 15000);
+    return ria.eval(`(() => {
+      const r = tripRow(HoodTripStore.read(localStorage, ${riaId})[0]);
+      return { car: r.querySelector(".trip-car").textContent, pay: r.querySelector(".trip-pay").textContent };
+    })()`);
+  };
+  const es = await inLang("es");
+  check(es.pay === "Efectivo" && es.car.startsWith("Honda Civic ") && es.car !== riaTrips[0].car, "Spanish", es);
+  const back = await inLang("en");
+  check(back.pay === "Cash" && back.car === riaTrips[0].car, "English again", back);
+
   step("Ria signs out: her trips and her number are gone from this phone");
   await signOut(ria);
   const left = await ria.eval(`Object.keys(localStorage).filter((k) => /trips|myphone/.test(k))`);

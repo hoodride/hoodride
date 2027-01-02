@@ -56,7 +56,31 @@ defmodule HoodrideWeb.AdminListsTest do
     :ok = Reports.report(cy.id, bo.id, "other", nil)
     w = waiting(adm)
     assert w["badges"]["/admin/reports"] == 1
+    # (the tabs' own, owner 2026-12-31)
+    assert w["tabs"] == %{"/admin/reports" => 1, "/admin/appeals" => 0, "/admin/approvals" => 0}
     assert Map.keys(w["markers"]) |> Enum.sort() == ~w(activity appeals approvals reports)
+  end
+
+  # (owner, 2026-12-31) a page left open across an update: its own version in
+  # it, the server's in the poll's answer
+  test "the version: on the page and in the answer — another build, another one", %{adm: adm} do
+    on_exit(fn -> Application.delete_env(:hoodride, :admin_build) end)
+    page = fn -> adm |> admin_conn() |> get("/admin/people") |> html_response(200) end
+
+    on_page = fn html ->
+      Regex.run(~r/<nav class="admin-nav"[^>]* data-version="([^"]+)"/, html) |> List.last()
+    end
+
+    html = page.()
+    v = on_page.(html)
+    assert v != "" and waiting(adm)["version"] == v
+
+    assert html =~
+             ~r{<button type="button" id="admin-new" class="admin-new" hidden>Update available — tap to reload</button>}
+
+    Application.put_env(:hoodride, :admin_build, "another")
+    assert waiting(adm)["version"] == "another"
+    assert on_page.(page.()) == "another"
   end
 
   test "a list's marker changes when the list does — and only then", %{adm: adm, bo: bo, cy: cy} do

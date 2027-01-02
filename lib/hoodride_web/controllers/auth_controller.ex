@@ -20,7 +20,6 @@ defmodule HoodrideWeb.AuthController do
   # no email from either: nothing uses it (the narrowest scopes). Facebook's
   # PKCE lives in its OIDC manual flow, hence `openid`.
   @scopes %{"google" => "openid profile", "facebook" => "openid public_profile"}
-  @labels %{"google" => "Google", "facebook" => "Facebook"}
 
   @doc """
   The sign-ins the login screen offers (PageController stamps them on the
@@ -38,11 +37,16 @@ defmodule HoodrideWeb.AuthController do
   def request(conn, %{"provider" => p} = params) when p in @providers do
     # the admin's confirming sign-in (HoodrideWeb.AdminAuth): someone
     # already signed in, back from Google as the SAME account — as a refresh
-    admin = params["admin"] == "1" and conn.assigns[:current_user] != nil
+    someone = conn.assigns[:current_user] != nil
+    # (owner, 2026-12-31) …but "Switch accounts": signed in to the app as
+    # someone who isn't the admin, the hint above left no way to pick the
+    # admin's — as signed out, any account, Google's picker shown
+    switch = params["admin"] == "1" and params["switch"] == "1" and p == "google" and someone
+    admin = params["admin"] == "1" and someone and not switch
     # …or someone NOT signed in, from /admin (a computer: the app itself is
     # phone-only — owner, 2026-12-11): a whole sign-in, any account, then
     # the admin step — back to /admin, never the app
-    admin_new = params["admin"] == "1" and conn.assigns[:current_user] == nil
+    admin_new = switch or (params["admin"] == "1" and not someone)
 
     conn =
       conn
@@ -62,7 +66,7 @@ defmodule HoodrideWeb.AuthController do
       # Turnstile on: a start needs a passed check (POST /auth/start) — one
       # each; without, back to the sign-in screen, whose tap runs it. The
       # silent refresh of someone signed in is already known: none needed
-      HoodrideWeb.Turnstile.on?() and not refreshing and not checked?(conn) ->
+      HoodrideWeb.Turnstile.on?() and not refreshing and not switch and not checked?(conn) ->
         if admin_new, do: back(conn, "failed"), else: redirect(conn, to: "/")
 
       # the providers asked us to wait (throttling): said now, not after a
@@ -72,6 +76,9 @@ defmodule HoodrideWeb.AuthController do
 
       admin ->
         start(conn, p, admin_start(conn, p))
+
+      switch ->
+        start(conn, p, switch_start(conn.assigns.current_user.id))
 
       true ->
         start(conn, p, refresh(conn, p, params["refresh"]))
@@ -143,6 +150,22 @@ defmodule HoodrideWeb.AuthController do
 
   defp admin_start(_conn, _p), do: {:back, "not_admin"}
 
+  # Switch accounts: this browser signs in as whoever is picked — not in a
+  # ride or with a request out, as signing out (logout_refusal); Google's
+  # picker asked for (`prompt=select_account`), no hint: one hides it
+  defp switch_start(id) do
+    case logout_refusal(id) do
+      :in_ride ->
+        {:back, "ride"}
+
+      :request_waiting ->
+        {:back, "request"}
+
+      nil ->
+        if refresh_allowed?(id), do: {nil, %{prompt: "select_account"}}, else: {:back, "limit"}
+    end
+  end
+
   # "Refresh from Google" (owner, 2026-10-29): Hood Ride keeps its own copy
   # of the name and photo, made at sign-in, so a changed Google profile
   # needs a Google round trip — no sign-out. `refresh=1` (the button) or
@@ -198,24 +221,15 @@ defmodule HoodrideWeb.AuthController do
     signed_in = conn.assigns[:current_user] != nil
 
     cond do
-      signed_in and refreshing ->
+      # (Switch accounts too: told on /admin, not dropped on the app)
+      signed_in and (refreshing or conn.assigns[:admin_sign_in] == true) ->
         back(conn, "blocked")
 
       signed_in ->
         redirect(conn, to: "/")
 
       true ->
-        lang = HoodrideWeb.Lang.pick(conn)
-
-        conn
-        |> HoodrideWeb.Lang.vary()
-        |> put_resp_header("cache-control", "no-store")
-        |> put_resp_header("retry-after", Integer.to_string(max(div(wait_ms + 999, 1000), 1)))
-        |> put_resp_content_type("text/plain")
-        |> send_resp(
-          503,
-          Hoodride.I18n.t(lang, "Sign-in is busy right now — try again in a moment.")
-        )
+        HoodrideWeb.SignInPage.busy(conn, 503, wait_ms)
     end
   end
 
@@ -284,12 +298,7 @@ defmodule HoodrideWeb.AuthController do
          Plug.Crypto.secure_compare(expected, state) do
       once(conn, p, code, state, issued, verifier, refreshing)
     else
-      failed(
-        forget_sign_in(conn),
-        refreshing,
-        403,
-        "Sign-in session mismatch — go back and try again."
-      )
+      failed(forget_sign_in(conn), refreshing, 403)
     end
   end
 
@@ -345,35 +354,37 @@ defmodule HoodrideWeb.AuthController do
       :other_account ->
         redirect(conn, to: "/")
 
+      # (Switch accounts, in a ride or with a request out by now)
+      why when is_binary(why) ->
+        back(conn, why)
+
       # an ACCOUNT, nothing else: a provider's error reply also comes back
       # as {:ok, response} (Req), and was once signed in — a crash (500)
       # instead of the friendly page when Google was down
       {:ok, %Accounts.User{} = user} ->
+        before = {conn.assigns[:current_user], get_session(conn, :user_token)}
+
         case Auth.sign_in(conn, user) do
           {:ok, %{assigns: %{admin_sign_in: true}} = conn} ->
+            end_other(before, user)
             HoodrideWeb.AdminAuth.after_sign_in(conn, user)
 
           {:ok, conn} ->
             redirect(conn, to: "/")
 
           :error ->
-            failed(
-              conn,
-              refreshing,
-              503,
-              "#{@labels[p]} sign-in failed — go back and try again."
-            )
+            failed(conn, refreshing, 503)
         end
 
       # our database couldn't save you: the same friendly page, not a raw error
       :db_failed ->
-        failed(conn, refreshing, 503, "#{@labels[p]} sign-in failed — go back and try again.")
+        failed(conn, refreshing, 503)
 
       # the provider refused THE CODE (made up, used, expired): counted
       # site-wide — watched, never blocking (Hoodride.SignInFailures)
       {:error, :rejected} ->
         Hoodride.SignInFailures.record()
-        failed(conn, refreshing, 502, "#{@labels[p]} sign-in failed — go back and try again.")
+        failed(conn, refreshing, 403)
 
       # the provider throttling us: its wait, or backoff (Google's rule)
       {:throttled, retry_ms} ->
@@ -388,12 +399,55 @@ defmodule HoodrideWeb.AuthController do
             "check its keys and settings (GOOGLE_SETUP.md)"
         )
 
-        failed(conn, refreshing, 502, "#{@labels[p]} sign-in failed — go back and try again.")
+        failed(conn, refreshing, 503)
 
       _ ->
-        failed(conn, refreshing, 502, "#{@labels[p]} sign-in failed — go back and try again.")
+        failed(conn, refreshing, 503)
     end
   end
+
+  # the admin's sign-in back as someone else while the one signed in here is
+  # in a ride or has a request out (asked again on the way back: up to 15
+  # minutes at Google): refused, as signing out — before anything is written
+  # → why | nil | :db_failed (who's signed in here can't be read: try again)
+  defp switch_refusal(
+         %{assigns: %{admin_sign_in: true, current_user: %{id: was}}},
+         {provider, sub}
+       ) do
+    with why when why != nil <- logout_refusal(was) do
+      case Accounts.profile(was) do
+        %Accounts.User{provider: ^provider, provider_id: ^sub} -> nil
+        {:error, :unavailable} -> :db_failed
+        _another -> refusal_note(why)
+      end
+    end
+  end
+
+  defp switch_refusal(_conn, _picked), do: nil
+
+  defp refusal_note(:in_ride), do: "ride"
+  defp refusal_note(:request_waiting), do: "request"
+
+  # Switched accounts: this browser's sign-in as the one before is over —
+  # never left good in an old copy of its cookie. Signed in nowhere else:
+  # all that signing out does — a ride or request that slipped past the
+  # check ended, off the map, every connection closed. On another device
+  # too: that one left alone, only this browser's open app taken down and
+  # closed (OWASP: a session over, its WebSockets closed — UserChannel). The
+  # database refusing: it runs out by itself
+  defp end_other({%{id: was}, raw}, %{id: now}) when was != now and is_binary(raw) do
+    case Hoodride.SessionTokens.revoke(was, raw) do
+      :ok ->
+        if Hoodride.SessionTokens.any?(was),
+          do: HoodrideWeb.Endpoint.broadcast("user:#{was}", "sign_in_ended", %{}),
+          else: signed_out_everywhere(was)
+
+      {:error, :failed} ->
+        Logger.warning("switch accounts: the sign-in before couldn't be ended (the database)")
+    end
+  end
+
+  defp end_other(_, _), do: :ok
 
   # A sign-in that didn't work. Someone still signed in goes back to the app
   # — "Couldn't refresh" when it was a refresh — never to a bare page
@@ -401,8 +455,8 @@ defmodule HoodrideWeb.AuthController do
   # "Change on Google") and the app comes back to the front, and a second
   # tab refreshing at the same moment replaces
   # the first one's state (server review, 2026-11-08). Anyone else: the page.
-  # sobelow_skip ["XSS.SendResp"]
-  defp failed(conn, refreshing, status, text) do
+  # (`status`: never 502 or 504 — SignInPage)
+  defp failed(conn, refreshing, status) do
     signed_in = conn.assigns[:current_user] != nil
 
     cond do
@@ -410,7 +464,7 @@ defmodule HoodrideWeb.AuthController do
       conn.assigns[:admin_sign_in] -> back(conn, "failed")
       signed_in and refreshing -> back(conn, "failed")
       signed_in -> redirect(conn, to: "/")
-      true -> send_resp(conn, status, text)
+      true -> HoodrideWeb.SignInPage.failed(conn, status)
     end
   end
 
@@ -542,7 +596,8 @@ defmodule HoodrideWeb.AuthController do
              "google",
              Req.get(@google_userinfo, [auth: {:bearer, token}] ++ req_options("google"))
            ),
-         :ok <- same_account(only, sub) do
+         :ok <- same_account(only, sub),
+         nil <- switch_refusal(conn, {"google", sub}) do
       old = Accounts.photo_of("google", sub)
       # our own small copy, made now (Hoodride.Avatars) — viewers never
       # ask Google, and the link can't rot
@@ -789,7 +844,16 @@ defmodule HoodrideWeb.AuthController do
   end
 
   defp waiting_answer(conn, u, acct) do
-    :ok = Hoodride.Approvals.apply(acct.id)
+    Hoodride.RaceHooks.run(:opening)
+
+    case Hoodride.Approvals.apply_opening(acct.id) do
+      :ok -> waiting_screen(conn, u, acct)
+      # (Everyone turned off just now: answered as the setting is)
+      :off -> approval_state(conn)
+    end
+  end
+
+  defp waiting_screen(conn, u, acct) do
     # (a ride request still open — Everyone turned on while away: withdrawn,
     # the driver told; it held sign-out and delete back: round 12)
     _ = Hoodride.Requests.cancel(acct.id)
@@ -1381,21 +1445,25 @@ defmodule HoodrideWeb.AuthController do
 
       result ->
         if result == :ok do
-          # signed out — THEN a ride or request that slipped past the check
-          # above meanwhile is ended/withdrawn (A1: the partner never waits
-          # on someone signed out; the other side looks too)
-          Hoodride.Rides.after_sign_out(user.id)
-          # off the map; going offline also declines every incoming
-          # request, each rider told (as AccountDeletion does). A live
-          # connection can't put anything back meanwhile: its sign-in is
-          # already gone, and every action checks it (HoodrideWeb.UserChannel)
-          Hoodride.Geo.driver_offline(user.id)
-          Hoodride.Geo.hand_down(user.id)
-          HoodrideWeb.UserSocket.cut_off(user.id)
+          signed_out_everywhere(user.id)
         end
 
         conn |> configure_session(drop: true) |> json(%{ok: true})
     end
+  end
+
+  # signed out — THEN a ride or request that slipped past the check
+  # meanwhile is ended/withdrawn (A1: the partner never waits on someone
+  # signed out; the other side looks too)
+  defp signed_out_everywhere(user_id) do
+    Hoodride.Rides.after_sign_out(user_id)
+    # off the map; going offline also declines every incoming request, each
+    # rider told (as AccountDeletion does). A live connection can't put
+    # anything back meanwhile: its sign-in is already gone, and every action
+    # checks it (HoodrideWeb.UserChannel)
+    Hoodride.Geo.driver_offline(user_id)
+    Hoodride.Geo.hand_down(user_id)
+    HoodrideWeb.UserSocket.cut_off(user_id)
   end
 
   # POST /api/account/delete — {confirm: "DELETE"}: the word the person

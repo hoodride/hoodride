@@ -40,6 +40,11 @@ await journey("adminban: banned with a reason — out at once, only the banned s
   // socket.onError; a fresh one waits, not to hammer the server)
   await bo.waitFor(`performance.now() - socketTokenAt > 5500`, "Bo's app open a while", 15000);
 
+  step("Ann's own row: no Ban, no Stop their reports (the spare-server test, 2026-12-31)");
+  await ann.goto(`${BASE}/admin/people?q=${encodeURIComponent("BT-BanAnn")}`);
+  const own = await ann.eval(`[...document.querySelectorAll(".admin-person")].map((r) => ({ name: r.querySelector("strong").textContent, buttons: r.querySelectorAll("button, summary").length }))`);
+  check(own.length === 1 && own[0].buttons === 0, "her own row offers nothing to do to herself", own);
+
   step("Ann finds Bo on the People page and bans him — the reason he'll see");
   await ann.goto(`${BASE}/admin/people?q=${encodeURIComponent("BT-BanBo")}`);
   check((await text(ann)).includes("BT-BanBo"), "found", await text(ann));
@@ -89,7 +94,7 @@ await journey("adminban: banned with a reason — out at once, only the banned s
   check(bans - bansBefore === 1, "a double submit: sent once, the second stopped", { bansBefore, bans });
   // (in its corner — owner, 2026-12-15 — the page in place, its address
   // without the one-time "done")
-  check((await ann.eval(`(document.querySelector(".admin-toast") || {}).textContent`)) === "Banned.", "told: Banned., in its corner", await text(ann));
+  check((await ann.eval(`(document.querySelector(".admin-toast") || {}).textContent`)) === "Banned", "told: Banned., in its corner", await text(ann));
   check((await ann.eval(`window.__banStay === 1 && !location.search.includes("done=")`)) === true, "in place: not loaded again; the address its own", await ann.eval(`location.href`));
   // (round 6) Bo's row is still on the new page — Lift ban in it: the
   // server's, once; never a greyed "Banned." copy beside it (its forms
@@ -124,6 +129,22 @@ await journey("adminban: banned with a reason — out at once, only the banned s
   await ann.goto(`${BASE}/admin`);
   const badge = await ann.eval(`(document.querySelector('nav.admin-nav a[href="/admin/reports"] .admin-badge') || {}).textContent`);
   check(badge === "1", "Reports: 1", badge);
+  await ann.goto(`${BASE}/admin/appeals`);
+  // (owner's example, 2026-12-31) a report comes in as well, the page open:
+  // the menu 2, each tab its own 1 — by themselves
+  const numbers = `JSON.stringify(['nav.admin-nav a[href="/admin/reports"]', 'nav.admin-tabs a[href="/admin/reports"]', 'nav.admin-tabs a[href="/admin/appeals"]'].map((a) => (document.querySelector(a + " .admin-badge") || {}).textContent || ""))`;
+  check((await ann.eval(numbers)) === '["1","","1"]', "one appeal: the menu 1, Appeals 1, Reports none", await ann.eval(numbers));
+  const rep = await browser.person("BT-BanRep");
+  const two = await browser.person("BT-BanTwo");
+  await server(`report ${await rep.id()} ${await two.id()}`);
+  await ann.eval(`(document.dispatchEvent(new Event("visibilitychange")), true)`);
+  await ann.waitFor(`${numbers} === '["2","1","1"]'`, "the menu 2, each tab 1", 10000);
+  const seen = await ann.eval(`(() => { const t = document.querySelector('nav.admin-tabs'); const b = t.querySelector(".admin-badge").getBoundingClientRect(); const a = t.querySelector(".admin-badge").closest("a").getBoundingClientRect(); return { inTab: b.left >= a.left && b.right <= a.right && b.top >= a.top && b.bottom <= a.bottom, sideways: document.documentElement.scrollWidth > innerWidth }; })()`);
+  check(seen.inTab && !seen.sideways, "the number inside its tab", seen);
+  await ann.goto(`${BASE}/admin/reports`);
+  await ann.eval(`(document.querySelector('[id^="dismiss-fold-"]').open = true, true)`);
+  await submitAndWait(ann, `document.querySelector('form[action="/admin/reports/dismiss"] button').click()`, "the report dismissed");
+  check((await ann.eval(numbers)) === '["1","","1"]', "the report handled: the menu 1, Appeals still 1", await ann.eval(numbers));
   await ann.goto(`${BASE}/admin/appeals`);
   check((await text(ann)).includes("I only asked once."), "Bo's appeal", await text(ann));
   // (owner's screenshots, 2026-12-12) on a phone, Lift ban / Keep ban below
@@ -464,7 +485,7 @@ await journey("adminban: banned with a reason — out at once, only the banned s
   check(lift.margin === "0px", "Lift ban: no gap above it for a form it isn't under", lift);
   await ann.eval(`(document.querySelector('[id^="unban-fold-"]').open = true, true)`);
   await submitAndWait(ann, `document.querySelector('form[action="/admin/people/unban"]').requestSubmit()`, "lifted");
-  check((await text(ann)).includes("Ban lifted."), "told", await text(ann));
+  check((await text(ann)).includes("Ban lifted"), "told", await text(ann));
 
   // (review round 1: the banned screen never looked again — the app had
   // to be reopened by hand)
@@ -481,7 +502,7 @@ await journey("adminban: banned with a reason — out at once, only the banned s
   await ann.goto(`${BASE}/admin/people?q=${encodeURIComponent("BT-BanBo")}`);
   await ann.eval(`(document.querySelector(".admin-ban summary").click(), document.querySelector('.admin-ban textarea[name="reason"]').value = "Second time", true)`);
   await submitAndWait(ann, `document.querySelector(".admin-ban form").requestSubmit()`, "banned again");
-  check((await text(ann)).includes("Banned."), "told: Banned.", await text(ann));
+  check((await ann.eval(`(document.querySelector(".admin-toast") || {}).textContent`)) === "Banned", "told: Banned (the row's own tag says it too)");
   await bo.waitFor(`document.getElementById("screen-login").classList.contains("active")`, "Bo signed out", 15000);
   check(await bo.eval(`fetch("/api/dev_login", {method: "POST", headers: {"content-type": "application/json"}, body: JSON.stringify({name: "BT-BanBo"})}).then((r) => r.ok)`), "signed in again");
   await bo.goto(`${BASE}/`);
@@ -500,7 +521,7 @@ await journey("adminban: banned with a reason — out at once, only the banned s
     const rows = [...document.querySelectorAll("ul.admin-people > li")].filter((li) => li.textContent.includes("Please look again."));
     return rows.map((li) => ({ done: li.classList.contains("admin-row-done"), says: (li.querySelector(".admin-done") || {}).textContent || "", taps: li.querySelectorAll("form, button").length }));
   })()`);
-  check(JSON.stringify(lifted) === JSON.stringify([{ done: true, says: "Ban lifted.", taps: 0 }]), "told: Ban lifted. — the appeal's row greyed, nothing to tap", { lifted, text: await text(ann) });
+  check(JSON.stringify(lifted) === JSON.stringify([{ done: true, says: "Ban lifted", taps: 0 }]), "told: Ban lifted. — the appeal's row greyed, nothing to tap", { lifted, text: await text(ann) });
   await submitAndWait(ann, `hoodAdmin.go(location.href)`, "refreshed");
   check(!(await text(ann)).includes("Please look again."), "Refresh: the appeal gone from the list", await text(ann));
   await bo.eval(`(() => { for (const v of ["hidden", "visible"]) { Object.defineProperty(document, "visibilityState", { configurable: true, get: () => v }); document.dispatchEvent(new Event("visibilitychange")); } delete document.visibilityState; return true; })()`);

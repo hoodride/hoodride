@@ -397,11 +397,11 @@ defmodule Hoodride.ReleasePipelineTest do
              ~s(\n[ -n "${HOODRIDE_TEST:-}" ] && TO="${HOODRIDE_KEY_TO:-$TO}"\n)
   end
 
-  test "publish: only its three files, only onto the version tag that exists" do
+  test "publish: only its four files, only onto the version tag that exists" do
     publish = step_script(@release, "Publish")
 
     assert publish =~
-             ~s(gh release create "$GITHUB_REF_NAME" "dist/$f" "dist/$f.minisig" "dist/$f.sha256")
+             ~s(gh release create "$GITHUB_REF_NAME" "dist/$f" "dist/$f.minisig" "dist/$f.sha256" dist/install.sh)
 
     assert publish =~ "--verify-tag"
     refute publish =~ "dist/*"
@@ -934,6 +934,27 @@ defmodule Hoodride.ReleasePipelineTest do
       fine = "== Hood Ride 2026.12.9: checking this server|   this server is fine|"
       signed = "   Hood Ride 2026.12.9, signed with the project's key"
 
+      # (2026-12-31, the spare-server test) "run the same line again": which
+      # line? The line itself is shown — the guide's own, word for word
+      line =
+        "curl -fsSL https://github.com/hoodride/hoodride/releases/latest/download/install.sh | sudo bash"
+
+      again = "||   " <> line
+      assert File.read!("SELF_HOSTING.md") =~ "\n```\n#{line}\n```\n"
+      refute File.read!("deploy/install.sh") =~ "same line"
+
+      assert String.ends_with?(
+               cases["good"],
+               "|Link too old, or opened in another browser already? Run this again for a new one:" <>
+                 again
+             )
+
+      assert String.ends_with?(
+               cases["ports_ok"],
+               "|Link too old, or opened in another browser already? Run this again for a new one:" <>
+                 again <> " -s -- --close-ports"
+             )
+
       # all the way: checked, downloaded, set up, connected, started, answering
       done? = fn name ->
         said = cases[name] || ""
@@ -947,13 +968,35 @@ defmodule Hoodride.ReleasePipelineTest do
             "|== setting up the server (a few minutes)|== connecting your web address, through Cloudflare|"
         ) and
           said =~
-            ~r{\|   it answers: file://\S+/site/rides\.example\.com\|\|Your site is running\. Finish in your browser\..*\|   https://rides\.example\.com/admin/claim\?code=abc-_1\|\|Now delete the Cloudflare key}
+            ~r{\|   it answers: file://\S+/site/rides\.example\.com\|\|Your site is running\. Finish in your browser\..*\|   https://rides\.example\.com/admin/claim\?code=abc-_1\|\|\(Copy the link into your browser\. Or click it: on Windows, hold Ctrl and click;\|on a Mac, hold Command and double-click\.\)\|\|Your browser says it can't find the site\?.*\|\|Now delete the Cloudflare key.*\|\|Three Cloudflare settings to check once, with pictures:\|   https://github\.com/hoodride/hoodride/blob/main/SELF_HOSTING\.md#cloudflare-settings\|}
       end
+
+      assert cases["good"] =~
+               "To paste it: right-click once (on a Mac: Command and V), then press"
 
       for name <-
             ~w(good again carried_on ports_ok os_code conn conn_again conn_asked_again
                      conn_later app_later setup_page setup_ann setup_root setup_root_sudo setup_carried_on),
           do: assert(done?.(name), "#{name}: #{cases[name]}")
+
+      # (2026-12-31, the spare-server test) the app's start is pages of the
+      # database's own messages: kept in a file, shown only if it fails
+      assert cases["good"] =~ "starting it (this can take a few minutes)"
+      assert cases["good"] =~ "(example.com or rides.example.com): "
+
+      # (2026-12-31, seen) an address tried before it exists: "no such site"
+      # stays on that network for half an hour. Said while it can still help,
+      # before the key; what to do about it is in the guide
+      assert cases["good"] =~
+               ~r{spelled right\?.*Don't open it yet: your link comes at the end\..*Now the Cloudflare key}
+
+      assert cases["good"] =~
+               "|   https://github.com/hoodride/hoodride/blob/main/SELF_HOSTING.md#cant-find-the-site|"
+
+      assert File.read!("SELF_HOSTING.md") =~ "\n### Can't find the site?\n"
+      assert File.read!("SELF_HOSTING.md") =~ "\n### Cloudflare settings\n"
+      refute cases["good"] =~ "Migration.up/0"
+      assert cases["app_fails"] =~ "Migration.up/0"
 
       # Cloudflare's form, opened already filled in: exactly the permissions
       # Hoodride.Tunnel uses, no more (a wrong word in it is dropped by
@@ -969,7 +1012,8 @@ defmodule Hoodride.ReleasePipelineTest do
       assert Jason.decode!(asked["permissionGroupKeys"]) == [
                %{"key" => "argotunnel", "type" => "edit"},
                %{"key" => "dns", "type" => "edit"},
-               %{"key" => "zone", "type" => "read"}
+               %{"key" => "zone", "type" => "read"},
+               %{"key" => "challenge_widgets", "type" => "edit"}
              ]
 
       assert {asked["accountId"], asked["zoneId"], asked["name"]} ==
@@ -985,9 +1029,16 @@ defmodule Hoodride.ReleasePipelineTest do
       assert guide =~ "\n### The Cloudflare key\n"
       assert guide =~ "](https://dash.cloudflare.com/profile/api-tokens?#{query})"
 
-      pictures = Regex.scan(~r{\]\((docs/images/[^)]+)\)}, guide, capture: :all_but_first)
-      assert length(pictures) == 6
-      for [picture] <- pictures, do: assert(File.exists?(picture), picture)
+      # every picture the guides show is there, and none is left unused
+      shown =
+        for page <- ["SELF_HOSTING.md", "GOOGLE_SETUP.md"],
+            [picture] <-
+              Regex.scan(~r{\]\((docs/images/[^)]+)\)}, File.read!(page), capture: :all_but_first),
+            uniq: true,
+            do: picture
+
+      assert "docs/images/cloudflare-key-create.png" in shown
+      assert Enum.sort(shown) == Enum.sort(Path.wildcard("docs/images/*"))
 
       # nothing left but its own folder, root's alone
       assert cases["good_left"] == ".lock begun connected owner release setup-open tunnel 755"
@@ -1050,6 +1101,109 @@ defmodule Hoodride.ReleasePipelineTest do
 
       assert cases["second_at_once"] =~ "install: another install is running on this server"
 
+      # one left waiting at a question (its connection cut) gives way to the
+      # next; a number used again by another program is never stopped
+      assert cases["left_asking"] == "yes"
+      assert cases["took_over"] =~ "an earlier run was left waiting for an answer"
+      assert cases["took_over"] =~ "exit 0 "
+      assert cases["left_waiting"] =~ "exit 143 "
+      assert cases["took_over_left"] == "nothing"
+      # paused with Ctrl-Z: woken to end; a beat never keeps the lock
+      for name <- ["paused_took_over", "beat_lock"] do
+        assert cases[name] =~ "an earlier run was left waiting for an answer", cases[name]
+        assert cases[name] =~ "exit 0 "
+      end
+
+      assert cases["paused_waiting"] =~ "exit 143 "
+      assert cases["number_reused"] =~ "install: another install is running on this server"
+      assert cases["number_reused_other"] == "still running"
+
+      # waiting on a terminal, it's never silent: a quiet connection is dropped
+      assert cases["beat"] == "sent finished key-hidden"
+
+      # (2026-12-31, the owner's own install) a paste that's more than the key:
+      # found in it, never shown, never left to answer the next question or run
+      # as a command; and however it ends, what's typed shows again
+      for {name, keys} <- [
+            {"paste_example", 1},
+            {"paste_windows", 1},
+            {"paste_junk", 2},
+            # (an address with no key in it: said what to press, never silent)
+            {"paste_url", 2}
+          ],
+          do: assert(cases[name] == "key-hidden finished addresses=1 keys=#{keys} echo", name)
+
+      # from a shell that goes on reading the terminal: nothing left to run;
+      # paused with Ctrl-Z and run again, the second goes on
+      assert cases["paste_more"] == "key-hidden finished ran=no "
+      assert cases["paused_shell"] == "key-hidden finished ran=no took-over"
+
+      for name <- ~w(ctrl_c ctrl_d),
+          do: assert(cases[name] == "key-hidden  addresses=1 keys=1 echo", name)
+
+      # each way people answer, right in the end; Cloudflare asked only with an
+      # address and a key
+      for {name, asked} <- [
+            a_empty: 1,
+            a_as_copied: 1,
+            a_wrong: 1,
+            a_too_long: 1,
+            s_yes: 1,
+            s_no: 1,
+            s_other: 1,
+            s_key: 1,
+            a_global: 1,
+            s_global: 1,
+            k_empty: 1,
+            k_three_wrong: 4,
+            e_kept: 3
+          ] do
+        assert cases["#{name}"] =~ "exit 0 | begun=yes release=yes", "#{name}"
+        assert cases["#{name}_host"] == "PHX_HOST=rides.example.com asked=#{asked}"
+      end
+
+      times = fn name, words -> length(String.split(cases[name], words)) - 1 end
+      not_one = "That isn't a web address like rides.example.com. Type yours."
+      assert times.("a_empty", not_one) == 2
+      assert times.("a_wrong", not_one) == 16
+      assert cases["a_wrong_ran"] == "no"
+      assert times.("a_too_long", not_one) == 2
+      assert times.("s_other", "Press Enter for yes, or type n and press Enter.") == 2
+      assert times.("k_empty", "Nothing came through.") == 2
+
+      # a key it won't take: that asked again, alone (it was the address, where
+      # the next paste showed)
+      assert times.("k_three_wrong", "The web address people will open") == 1
+      assert times.("k_three_wrong", "Paste the key again.") == 3
+      assert times.("key_again", "The web address people will open") == 1
+      assert times.("key_again", "The Cloudflare key:") == 2
+      # the address's own trouble: asked again, the one typed kept with Enter
+      assert times.("e_kept", "(Enter keeps crash.example.com)") == 2
+
+      # a key where the typing shows: said, to be replaced, never repeated
+      for name <- ~w(s_key key_as_address) do
+        assert times.(name, "That's a Cloudflare key, not an answer to this") == 1
+        refute cases[name] =~ "kkkkkkkk"
+      end
+
+      # …the whole account's: its own way to change it, never the limited one's
+      for name <- ~w(a_global s_global) do
+        assert times.(name, "That's your Global API Key") == 1
+        assert cases[name] =~ ~s(then "Change" beside Global API Key)
+        refute cases[name] =~ "then Roll"
+        refute cases[name] =~ "kkkkkkkk"
+      end
+
+      # nobody there any more, at each question
+      for {name, asked} <- [g_address: 0, g_spelled: 0, g_key: 0, g_key_again: 1] do
+        assert cases["#{name}"] =~ "exit 1 | begun=yes release=yes"
+        assert cases["#{name}"] =~ "install: there's nobody to ask"
+        assert cases["#{name}_host"] == "PHX_HOST=hood.example.com asked=#{asked}"
+      end
+
+      assert cases["beat_left"] == "0"
+      assert cases["beat_start"] == "sent"
+
       # the download: refused, nothing unpacked
       for {name, says} <- [
             {"tampered", "isn't signed with the project's key — not installed"},
@@ -1084,7 +1238,8 @@ defmodule Hoodride.ReleasePipelineTest do
 
       # stopped part way: said, and the same line carries on — for the first account
       assert cases["setup_stops"] =~
-               "|E: apt broke|install: setting up the server stopped (its own words are above). Once that's fixed, run the same line again: it carries on."
+               "|E: apt broke|install: setting up the server stopped (its own words are above). Once that's fixed, run this again (it carries on):" <>
+                 again
 
       assert cases["setup_stops"] =~ "exit 1 | begun=yes release=yes | "
 
@@ -1094,7 +1249,8 @@ defmodule Hoodride.ReleasePipelineTest do
       assert cases["no_account"] =~ "exit 1 | begun=no release=yes | "
 
       assert cases["no_account"] =~
-               "couldn't make the app's account (above). Once that's fixed, run the same line again."
+               "couldn't make the app's account (above). Once that's fixed, run this again:" <>
+                 again
 
       # never set up without the signed release
       assert cases["no_account_ran"] == "nothing"
@@ -1116,7 +1272,52 @@ defmodule Hoodride.ReleasePipelineTest do
       assert cases["conn_config"] ==
                "tunnel: #{id}|credentials-file: /etc/cloudflared/#{id}.json|ingress:|  - hostname: rides.example.com|    service: unix:/run/hoodride/app.sock|  - service: http_status:404|"
 
-      assert cases["conn_env"] == "PHX_HOST=rides.example.com|SECRET_KEY_BASE=abc/+=|"
+      # …and the bot check's two keys (owner, 2026-12-31), never on a command line
+      assert cases["conn_env"] ==
+               "PHX_HOST=rides.example.com|TURNSTILE_SITE_KEY=0x4AAsite|TURNSTILE_SECRET_KEY=0x4AA-sec_ret|SECRET_KEY_BASE=abc/+=|"
+
+      assert File.read!("deploy/install.sh") =~ ~s[sed -f <(printf '%s\\n' "$edits")]
+      env = File.read!("deploy/env.example")
+      assert env =~ "\nTURNSTILE_SITE_KEY=\n" and env =~ "\nTURNSTILE_SECRET_KEY=\n"
+      off = "The bot check on sign-in (Cloudflare Turnstile) is off."
+      refute cases["good"] =~ "bot check on sign-in"
+      refute cases["good"] =~ "0x4AA"
+
+      # it couldn't be made: why, how to do it by hand — and installed all the same
+      for {one, why} <- [
+            {"nocheck", "It needs the permission: Turnstile Sites Write."},
+            {"oddcheck", "Cloudflare's answer couldn't be read."},
+            {"halfodd", "Cloudflare's answer couldn't be read."},
+            {"halfnone", "Cloudflare's answer couldn't be read."}
+          ] do
+        assert cases[one] =~ "exit 0 | begun=yes release=yes | "
+        assert cases[one] =~ "The bot check on sign-in couldn't be set up; the rest goes on. "
+        assert cases[one] =~ why
+        assert cases[one] =~ off
+        assert cases[one] =~ "GOOGLE_SETUP.md#turnstile-the-bot-check-on-sign-in|"
+
+        assert cases[one <> "_env"] ==
+                 "PHX_HOST=#{one}.example.com|TURNSTILE_SITE_KEY=|TURNSTILE_SECRET_KEY=|SECRET_KEY_BASE=abc/+=|"
+      end
+
+      # (review, 2026-12-31) an earlier run's keys never kept for this address…
+      assert cases["nocheck_old"] =~ off
+
+      assert cases["nocheck_old_env"] ==
+               "PHX_HOST=nocheck.example.com|TURNSTILE_SITE_KEY=|TURNSTILE_SECRET_KEY=|SECRET_KEY_BASE=abc|"
+
+      # …missing lines added, and a write cut off leaves the settings whole
+      refute cases["nolines"] =~ off
+
+      assert cases["nolines_env"] ==
+               "PHX_HOST=rides.example.com|SECRET_KEY_BASE=abc|TURNSTILE_SITE_KEY=0x4AAsite|TURNSTILE_SECRET_KEY=0x4AA-sec_ret|"
+
+      # (killed at the write itself, Cloudflare already answered)
+      assert cases["env_cut"] =~ "exit 137 "
+      refute cases["env_cut"] =~ "stopped without an answer"
+      assert cases["env_cut_env"] == "PHX_HOST=a.example.com|SECRET_KEY_BASE=abc|"
+
+      assert File.read!("GOOGLE_SETUP.md") =~ "\n## Turnstile: the bot check on sign-in\n"
 
       assert cases["conn_modes"] ==
                "640 640 600 600 chown root:cloudflared /etc/cloudflared/ID.json.new;chown root:cloudflared /etc/cloudflared/config.yml.new;chown root:root /etc/hoodride/env.new;"
@@ -1180,16 +1381,20 @@ defmodule Hoodride.ReleasePipelineTest do
 
       for {name, says} <- [
             {"conn_no_answer",
-             "install: there's nobody to ask — run the same line from a terminal: it carries on."},
+             "install: there's nobody to ask — run this from a terminal (it carries on):" <> again},
             {"app_fails",
-             "|deploy: broke|install: the app didn't start (its own words are above). Once that's fixed, run the same line again: it carries on."},
+             "|deploy: broke|install: the app didn't start (its own words are above). Once that's fixed, run this again (it carries on):" <>
+               again},
             {"tunnel_fails",
-             "install: the tunnel didn't start: journalctl -u cloudflared -n 50. Then run the same line again."},
-            {"link_fails", "install: couldn't make your setup link. Run the same line again."},
+             "install: the tunnel didn't start: journalctl -u cloudflared -n 50. Then run this again:" <>
+               again},
+            {"link_fails", "install: couldn't make your setup link. Run this again:" <> again},
             {"path_fails",
-             "install: the setup page's helper didn't start: systemctl status hoodride-setup.path. Then run the same line again."},
+             "install: the setup page's helper didn't start: systemctl status hoodride-setup.path. Then run this again:" <>
+               again},
             {"no_answer_outside",
-             "doesn't answer yet. See: journalctl -u cloudflared -n 50 — then run the same line again: it carries on."}
+             "doesn't answer yet. See: journalctl -u cloudflared -n 50 — then run this again (it carries on):" <>
+               again}
           ] do
         assert cases[name] =~ "exit 1 | begun=yes release=yes | ", "#{name}: #{cases[name]}"
         assert String.ends_with?(cases[name], says), "#{name}: #{cases[name]}"
@@ -1204,7 +1409,9 @@ defmodule Hoodride.ReleasePipelineTest do
       end
 
       # cut off after any line: nothing at all ran; run by sh: said
-      assert cases["cut_off"] =~ ~r/^lines=\d{3} ran_something=0 left=0$/, out
+      # (every line: half in each part)
+      for half <- 1..2,
+          do: assert(cases["cut_off_#{half}"] =~ ~r/^lines=\d{3} ran_something=0 left=0$/, out)
 
       assert cases["by_sh"] ==
                "exit 1 | install: this needs bash — end the line with: | sudo bash"
@@ -2144,15 +2351,24 @@ defmodule Hoodride.ReleasePipelineTest do
         repos/owner/repo/contents/deploy/release.pub?ref=1111111111111111111111111111111111111111|repos/owner/repo/contents/deploy/release.pub?ref=HEAD)
           [ "$2" = "repos/owner/repo/contents/deploy/release.pub?ref=HEAD" ] && [ -z "${ANY_REF:-}" ] && { echo "gh: Not Found (HTTP 404)" >&2; exit 1; }
           if [ "$3 $4" = "-H Accept: application/vnd.github.raw" ]; then cat "$PWD/good.pub"; else echo '{"type":"file"}'; fi ;;
+        # the installer at the tagged commit, in the raw form too
+        repos/owner/repo/contents/deploy/install.sh?ref=1111111111111111111111111111111111111111)
+          [ "$3 $4" = "-H Accept: application/vnd.github.raw" ] && cat "$PWD/$INSTALL" ;;
         *) echo "gh: not found: $2" >&2; exit 1 ;;
       esac
       GH
       chmod +x bin/gh
       f=hoodride-2026.12.0.tar.gz
       mkdir -p tmp
+      # the project's own installer, with this test's key in place of its own
+      sed "s|^  local KEY=.*|  local KEY=\\"$(sed -n 2p good.pub)\\"|" "$1" > real.sh
+      sed 's|^  local VERSION=.*|  local VERSION="2026.1.0"|' real.sh > unstamped.sh
+      (cat real.sh; echo '# @VERSION@') > twice.sh
+      sed "s|^  local KEY=.*|  local KEY=\\"$(sed -n 2p other.pub)\\"|" "$1" > otherkey.sh
+      (cat real.sh; echo 'if') > broken.sh
       one() { # NAME KEY SHA [COMMIT] [TAGGED]
         rm -rf dist && mkdir dist && echo release > "dist/$f"
-        out="$(GITHUB_REF=refs/tags/v2026.12.0 GITHUB_REF_NAME=v2026.12.0 GITHUB_REPOSITORY=owner/repo MINISIGN_KEY="$(cat "$2")" \\
+        out="$(INSTALL="${7:-real.sh}" GITHUB_REF=refs/tags/v2026.12.0 GITHUB_REF_NAME=v2026.12.0 GITHUB_REPOSITORY=owner/repo MINISIGN_KEY="$(cat "$2")" \\
           BUILT_SHA256="$3" BUILT_COMMIT="${4:-$C}" TAGGED="${5:-$C}" ANY_REF="${6:-}" GH_TOKEN=x TMPDIR="$PWD/tmp" \\
           bash -eo pipefail step.sh 2>&1)"; code=$?
         echo "case $1: exit $code | signed=$([ -e "dist/$f.minisig" ] && grep -c "^trusted comment: hoodride 2026.12.0 hoodride-2026.12.0.tar.gz $C\\$" "dist/$f.minisig" || echo no) sums=$([ -e "dist/$f.sha256" ] && echo yes || echo no) | $(tail -n 1 <<<"$out")"
@@ -2169,11 +2385,34 @@ defmodule Hoodride.ReleasePipelineTest do
       one tag_elsewhere good.key "$sha" "$C" 2222222222222222222222222222222222222222
       # the tag and the build agree on a commit GitHub has no key file at
       one no_key_file good.key "$sha" 3333333333333333333333333333333333333333 3333333333333333333333333333333333333333
+      one good2 good.key "$sha"
+      # the stamped installer: the same but for its one line, and it runs as
+      # this version
+      echo "case installer: $(diff real.sh dist/install.sh | grep '^[<>]' | tr '\n' '|') $(bash -n dist/install.sh && echo reads)"
+      for bad in unstamped twice otherkey broken missing; do
+        one "install_$bad" good.key "$sha" "$C" "$C" "" "$bad.sh"
+      done
       echo "case keys_left: $(find tmp -mindepth 1 | wc -l)"
       """)
 
-      {out, 0} = linux([linux_path(Path.join(dir, "run.sh"))])
+      {out, 0} =
+        linux([
+          linux_path(Path.join(dir, "run.sh")),
+          linux_path(Path.join(File.cwd!(), "deploy/install.sh"))
+        ])
+
       cases = run_cases(out)
+
+      # the one-command installer: the commit's own, one line stamped
+      assert cases["installer"] ==
+               ~s(<   local VERSION="@VERSION@"|>   local VERSION="2026.12.0"| reads),
+             out
+
+      # no line to stamp, two, another project's key, one bash can't read, or
+      # none at that commit: nothing is signed
+      for bad <- ~w(unstamped twice otherkey broken missing) do
+        assert cases["install_" <> bad] =~ ~r/^exit [12] \| signed=no sums=no/, "#{bad}: #{out}"
+      end
 
       assert cases["good"] =~ ~r/^exit 0 \| signed=1 sums=yes \| /, out
       # a file other than the one built: never signed
@@ -2535,7 +2774,7 @@ defmodule Hoodride.ReleasePipelineTest do
     # answers only the exact calls the real one would get (round E5: the
     # file check, the --jq and the final publish could be undone unnoticed;
     # round E6: a published release must never be deleted, drafts go by id)
-    test "publish: a draft, its three files checked, then published — leftover drafts cleared by id, a published one never touched" do
+    test "publish: a draft, its four files checked, then published — leftover drafts cleared by id, a published one never touched" do
       dir = tmp_dir("publish")
       File.write!(Path.join(dir, "step.sh"), step_script(@release, "Publish"))
 
@@ -2553,7 +2792,7 @@ defmodule Hoodride.ReleasePipelineTest do
       if [ "$*" = "api $R/releases/tags/v2026.12.0 --jq .assets[].name" ]; then
         [ -n "${API_ERROR:-}" ] && { echo "gh: Server Error (HTTP 500)" >&2; exit 1; }
         # (round E8) GitHub's order isn't sorted: listed here out of order
-        [ "$(cat published)" = yes ] && { printf '%s\n' ${PUBLISHED_ASSETS:-hoodride-2026.12.0.tar.gz.sha256 hoodride-2026.12.0.tar.gz hoodride-2026.12.0.tar.gz.minisig}; exit 0; }
+        [ "$(cat published)" = yes ] && { printf '%s\n' ${PUBLISHED_ASSETS:-hoodride-2026.12.0.tar.gz.sha256 hoodride-2026.12.0.tar.gz hoodride-2026.12.0.tar.gz.minisig install.sh}; exit 0; }
         echo "gh: Not Found (HTTP 404)" >&2; exit 1
       elif [ "$*" = "api --paginate $R/releases --jq .[] | select(.draft) | \\"\\\\(.id) \\\\(.tag_name)\\"" ]; then
         cat drafts
@@ -2566,7 +2805,7 @@ defmodule Hoodride.ReleasePipelineTest do
       elif [ "$1 $2 $3" = "release create v2026.12.0" ]; then
         [[ " $* " == *" --repo owner/repo --draft --verify-tag "* ]] || { echo "bad create: $*" >&2; exit 1; }
         echo "7 v2026.12.0" >> drafts
-        if [ -n "${ASSETS:-}" ]; then printf '%s\\n' $ASSETS > assets; else printf '%s\\n' "$6" "$4" "$5" | sed 's|^dist/||' > assets; fi
+        if [ -n "${ASSETS:-}" ]; then printf '%s\\n' $ASSETS > assets; else printf '%s\\n' "$6" "$4" "$7" "$5" | sed 's|^dist/||' > assets; fi
       elif [ "$*" = "release view v2026.12.0 --repo owner/repo --json assets --jq .assets[].name" ]; then
         cat assets
       elif [ "$*" = "release edit v2026.12.0 --repo owner/repo --draft=false" ]; then
@@ -2585,8 +2824,9 @@ defmodule Hoodride.ReleasePipelineTest do
         echo "case $1: exit $code | published=$(cat published) drafts=$(cut -d' ' -f1 drafts | tr '\\n' ',') deleted_published=$(cat deleted_published 2>/dev/null || echo no) | calls=$(cut -d' ' -f1,2 calls | tr '\\n' ',') | $(head -n 1 <<<"$out")"
       }
       one clean no ""
-      one missing_sums no "" "$f $f.minisig"
-      one extra_file no "" "$f $f.minisig $f.sha256 other.txt"
+      one missing_sums no "" "$f $f.minisig install.sh"
+      one missing_installer no "" "$f $f.minisig $f.sha256"
+      one extra_file no "" "$f $f.minisig $f.sha256 install.sh other.txt"
       one leftover_drafts no "5 v2026.12.0\\n6 v2026.12.0\\n8 v2026.12.1\\n"
       one already_published yes ""
       one published_and_draft yes "5 v2026.12.0\\n"
@@ -2601,7 +2841,7 @@ defmodule Hoodride.ReleasePipelineTest do
                ~r/^exit 0 \| published=yes drafts= deleted_published=no \| calls=api repos\/owner\/repo\/releases\/tags\/v2026\.12\.0,api --paginate,release create,release view,release edit, \|/,
              out
 
-      for name <- ~w(missing_sums extra_file) do
+      for name <- ~w(missing_sums missing_installer extra_file) do
         # never published: no `release edit`
         assert cases[name] =~
                  ~r/^exit 1 \| published=no drafts=7, deleted_published=no \| calls=api repos\/owner\/repo\/releases\/tags\/v2026\.12\.0,api --paginate,release create,release view, \|/,
@@ -2621,7 +2861,7 @@ defmodule Hoodride.ReleasePipelineTest do
       end
 
       assert cases["published_and_draft"] =~ "drafts=5,"
-      # (round E7) published, but not with this release's three files: said, never passed
+      # (round E7) published, but not with this release's four files: said, never passed
       assert cases["published_other_files"] =~
                ~r/^exit 1 \| published=yes .*deleted_published=no \| calls=api repos\/owner\/repo\/releases\/tags\/v2026\.12\.0, \| v2026\.12\.0 is published, but its files are: /,
              out

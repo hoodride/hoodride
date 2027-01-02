@@ -238,7 +238,7 @@ defmodule HoodrideWeb.AdminPagingTest do
 
       body2 = batch.(href) |> html_response(200)
       assert body2 =~ ~s(<ul class="admin-people" data-paged></ul>)
-      refute body2 =~ "No one by that name."
+      refute body2 =~ "No one by that name"
       assert more_href(body2) == nil
       # (round 31: the page itself — a new tab opened late — the list's start,
       # never an empty card)
@@ -249,7 +249,7 @@ defmodule HoodrideWeb.AdminPagingTest do
       cursor = Base.url_encode64(Jason.encode!([0, 0, 0]), padding: false)
       body3 = batch.("/admin/reports?after=#{cursor}") |> html_response(200)
       assert body3 =~ ~s(<ul class="admin-people" data-paged></ul>)
-      refute body3 =~ "No reports waiting."
+      refute body3 =~ "No reports waiting"
 
       assert redirected_to(ann |> admin_conn() |> get("/admin/reports?after=#{cursor}")) ==
                "/admin/reports"
@@ -428,7 +428,7 @@ defmodule HoodrideWeb.AdminPagingTest do
 
       assert redirected_to(c) == "/admin/people?q=Bo&shown=120&done=approved"
       body = ann |> admin_conn() |> get(redirected_to(c)) |> html_response(200)
-      assert body =~ "Approved."
+      assert body =~ ~r{<p class="admin-ok"[^>]*>Approved</p>}
       :ok = Hoodride.Approvals.set_mode("off", "google:g-ann")
     end
 

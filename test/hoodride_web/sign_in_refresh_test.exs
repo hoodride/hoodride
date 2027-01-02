@@ -469,7 +469,7 @@ defmodule HoodrideWeb.SignInRefreshTest do
       do: redirected_to(get(build_conn(), "/auth/google"), 302) =~ "accounts.google.com"
 
     test "codes Google refuses are counted (site-wide); the address is never blocked", %{conn: _} do
-      for _ <- 1..5, do: assert(response(fake_code(build_conn()), 502))
+      for _ <- 1..5, do: assert(response(fake_code(build_conn()), 403))
       assert Hoodride.SignInFailures.count() == 5
       assert reaches_google?()
     end
@@ -494,19 +494,19 @@ defmodule HoodrideWeb.SignInRefreshTest do
 
     test "Google down (5xx) isn't counted", %{conn: _} do
       Req.Test.stub(HoodrideWeb.Google, &(&1 |> Plug.Conn.put_status(503) |> Req.Test.json(%{})))
-      for _ <- 1..5, do: assert(response(fake_code(build_conn()), 502))
+      for _ <- 1..5, do: assert(response(fake_code(build_conn()), 503))
       assert not_counted?()
     end
 
     test "an 'OK' reply without a token (malformed) isn't counted", %{conn: _} do
       Req.Test.stub(HoodrideWeb.Google, &Req.Test.json(&1, %{}))
-      for _ <- 1..5, do: assert(response(fake_code(build_conn()), 502))
+      for _ <- 1..5, do: assert(response(fake_code(build_conn()), 503))
       assert not_counted?()
     end
 
     test "a network error isn't counted", %{conn: _} do
       Req.Test.stub(HoodrideWeb.Google, &Req.Test.transport_error(&1, :econnrefused))
-      for _ <- 1..5, do: assert(response(fake_code(build_conn()), 502))
+      for _ <- 1..5, do: assert(response(fake_code(build_conn()), 503))
       assert not_counted?()
     end
 
@@ -520,7 +520,7 @@ defmodule HoodrideWeb.SignInRefreshTest do
         end
       end)
 
-      for _ <- 1..5, do: assert(response(fake_code(build_conn()), 502))
+      for _ <- 1..5, do: assert(response(fake_code(build_conn()), 503))
       assert not_counted?()
     end
 

@@ -31,7 +31,7 @@ async function submitAndWait(p, js, what) {
 async function setMode(ann, mode) {
   await ann.goto(`${BASE}/admin`);
   await submitAndWait(ann, `(document.querySelector('input[name="mode"][value="${mode}"]').checked = true, document.querySelector('form[action="/admin/approval"]').requestSubmit())`, `saved: ${mode}`);
-  check((await text(ann)).includes("Saved."), `${mode}: saved`, await text(ann));
+  check((await text(ann)).includes("Saved"), `${mode}: saved`, await text(ann));
 }
 
 const sheetShown = `!document.getElementById("drive-sheet").classList.contains("hidden")`;

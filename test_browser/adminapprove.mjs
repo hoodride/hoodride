@@ -30,7 +30,7 @@ async function submitAndWait(p, js, what) {
 async function setMode(ann, mode) {
   await ann.goto(`${BASE}/admin`);
   await submitAndWait(ann, `(document.querySelector('input[name="mode"][value="${mode}"]').checked = true, document.querySelector('form[action="/admin/approval"]').requestSubmit())`, `saved: ${mode}`);
-  check((await text(ann)).includes("Saved."), `${mode}: saved`, await text(ann));
+  check((await text(ann)).includes("Saved"), `${mode}: saved`, await text(ann));
 }
 
 const sheetShown = `!document.getElementById("drive-sheet").classList.contains("hidden")`;
@@ -92,8 +92,12 @@ await journey("adminapprove: Drivers only — an unapproved driver off the map, 
   check(badge === "1", "People: 1", badge);
   await ann.goto(`${BASE}/admin/approvals`);
   check((await text(ann)).includes("BT-ApDee"), "Dee asked", await text(ann));
+  // (owner, 2026-12-31) the Approvals tab says it too; gone once handled
+  const tabSays = `(document.querySelector('nav.admin-tabs a[href="/admin/approvals"] .admin-badge') || {}).textContent || ""`;
+  check((await ann.eval(tabSays)) === "1", "the Approvals tab: 1", await ann.eval(tabSays));
   await submitAndWait(ann, `document.querySelector('form[action="/admin/approvals/approve"] button').click()`, "approved");
-  check((await text(ann)).includes("Approved."), "told", await text(ann));
+  check((await text(ann)).includes("Approved"), "told", await text(ann));
+  check((await ann.eval(tabSays)) === "", "the Approvals tab: none left", await ann.eval(tabSays));
 
   // (review round 2: a double tap asked twice — the second answer
   // switched her back to a rider)
@@ -321,6 +325,26 @@ await journey("adminapprove: Drivers only — an unapproved driver off the map, 
     throw err;
   }
   check((await fay.eval(`document.getElementById("gate-title").textContent`)) === "Waiting for approval", "Fay: Waiting for approval");
+  // (the owner's phone, 2026-12-31: the title centered, its text to the left)
+  const lines = await fay.eval(`["gate-title", "gate-lead"].map((id) => getComputedStyle(document.getElementById(id)).textAlign)`);
+  check(lines.join() === "center,center", "the title and its text: both centered", lines);
+  // …as drawn: every line the same room either side, inside the card — a long
+  // text and a right-to-left page too
+  for (const [dir, words] of [["", ""], ["", "Ein Administrator sieht sich dein Konto an. Dieser Bildschirm aktualisiert sich von selbst."], ["rtl", "سيراجع أحد المشرفين حسابك. تتحدّث هذه الشاشة من تلقاء نفسها."]]) {
+    const room = await fay.eval(`(() => {
+      const p = document.getElementById("gate-lead"), was = p.textContent, dir = document.documentElement.dir;
+      if (${JSON.stringify(words)}) p.textContent = ${JSON.stringify(words)};
+      document.documentElement.dir = ${JSON.stringify(dir)} || dir;
+      const r = document.createRange(); r.selectNodeContents(p);
+      const box = p.getBoundingClientRect(), rows = new Map();
+      for (const q of r.getClientRects()) { const k = Math.round(q.top), o = rows.get(k); rows.set(k, o ? [Math.min(o[0], q.left), Math.max(o[1], q.right)] : [q.left, q.right]); }
+      const off = [...rows.values()].map(([l, e]) => Math.round(Math.abs((l - box.left) - (box.right - e))));
+      const out = { off, sideways: document.documentElement.scrollWidth > innerWidth };
+      p.textContent = was; document.documentElement.dir = dir;
+      return out;
+    })()`);
+    check(room.off.length > 0 && room.off.every((n) => n <= 4) && !room.sideways, "the waiting text drawn in the middle", { dir, room });
+  }
   try {
     await ivy.waitFor(`document.getElementById("screen-banned").classList.contains("active")`, "Ivy: her waiting screen too", 30000);
   } catch (err) {
@@ -375,7 +399,7 @@ await journey("adminapprove: Drivers only — an unapproved driver off the map, 
   // pointer. A Refresh: the list as it is
   const afterRows = await ann.eval(rowsAt);
   const eveRow = afterRows.find((r) => r.who === "Eve");
-  check(eveRow && eveRow.done && eveRow.says === "Approved.", "Eve's row: in place, greyed, 'Approved.'", afterRows);
+  check(eveRow && eveRow.done && eveRow.says === "Approved", "Eve's row: in place, greyed, 'Approved.'", afterRows);
   check(JSON.stringify(afterRows.map((r) => [r.who, r.top, r.h])) === JSON.stringify(before.map((r) => [r.who, r.top, r.h])), "no row moved, none a different height", { before, afterRows });
   // (owner, 2026-12-19: Approve's undo — the one thing left to tap in it)
   check((await ann.eval(`[...document.querySelectorAll('.admin-row-done form')].map((f) => f.getAttribute("action")).join(",")`)) === "/admin/approvals/take-back", "nothing to tap in it but Undo");
@@ -431,7 +455,7 @@ await journey("adminapprove: Drivers only — an unapproved driver off the map, 
   );
   const afterTwo = await ann.eval(rowsAt);
   check(
-    ["Eve", "Hal"].every((w) => afterTwo.some((r) => r.who === w && r.done && r.says === "Approved.")),
+    ["Eve", "Hal"].every((w) => afterTwo.some((r) => r.who === w && r.done && r.says === "Approved")),
     "after a second save: Eve's row still there, greyed — and Hal's",
     afterTwo
   );

@@ -41,10 +41,6 @@ msgstr "Wird angenommen…"
 msgid "Accounts"
 msgstr "Konten"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Accounts that would need approval now: {n}"
-msgstr "Konten, die jetzt eine Genehmigung bräuchten: {n}"
-
 #: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex
 msgid "Activity"
 msgstr "Aktivität"
@@ -151,8 +147,8 @@ msgid "Amounts in ride requests and Trips are shown in it."
 msgstr "Beträge in Fahrtanfragen und in Fahrten werden darin angezeigt."
 
 #: priv/static/app.js
-msgid "An admin sees your name and photo, and approves or turns it down."
-msgstr "Ein Admin sieht deinen Namen und dein Foto und genehmigt oder lehnt ab."
+msgid "An admin sees your name and photo, and approves or rejects your application."
+msgstr "Ein Admin sieht deinen Namen und dein Foto und genehmigt deine Bewerbung oder lehnt sie ab."
 
 #: priv/static/app.js
 msgid "An admin will look at your account. This screen updates by itself."
@@ -403,7 +399,7 @@ msgstr "Anfrage an {name} abbrechen"
 msgid "Cancel your ride request first"
 msgstr "Brich zuerst deine Fahrtanfrage ab"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Cancel your ride request first."
 msgstr "Brich zuerst deine Fahrtanfrage ab."
 
@@ -480,6 +476,10 @@ msgid "Checking…"
 msgstr "Wird geprüft…"
 
 #: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Choose your language"
+msgstr "Wähle deine Sprache"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
 msgid "Choose {external}, then press {next}."
 msgstr "Wähle {external} und tippe dann auf {next}."
 
@@ -538,6 +538,10 @@ msgstr "Verbindungsproblem – neuer Versuch"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Contact email"
 msgstr "Kontakt-E-Mail"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Continue"
+msgstr "Weiter"
 
 #: priv/static/index.html
 msgid "Continue with Facebook"
@@ -605,7 +609,7 @@ msgstr "Chat konnte nicht beendet werden. Versuch es noch mal"
 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Couldn't get the newest version from GitHub — try again later."
-msgstr "Die neueste Version konnte nicht von GitHub abgerufen werden – versuche es später noch einmal."
+msgstr "Die neueste Version konnte nicht von GitHub abgerufen werden – versuch es später noch mal."
 
 #: priv/static/app.js
 msgid "Couldn't load messages — try again"
@@ -665,7 +669,7 @@ msgstr "Anfrage konnte nicht gesendet werden"
 
 #: priv/static/app.js
 msgid "Couldn't send — try again"
-msgstr "Senden fehlgeschlagen – versuche es noch einmal"
+msgstr "Senden fehlgeschlagen – versuch es noch mal"
 
 #: priv/static/app.js
 msgid "Couldn't sign in — try again"
@@ -677,7 +681,7 @@ msgstr "Abmeldung fehlgeschlagen. Versuch es noch mal"
 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Couldn't start the update — try again."
-msgstr "Das Update konnte nicht starten – versuche es noch einmal."
+msgstr "Das Update konnte nicht starten – versuch es noch mal."
 
 #: priv/static/app.js
 msgid "Couldn't unblock — try again"
@@ -822,7 +826,7 @@ msgstr "Fahrt beenden"
 msgid "End your ride first"
 msgstr "Beende zuerst deine Fahrt"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "End your ride first."
 msgstr "Beende zuerst deine Fahrt."
 
@@ -877,6 +881,10 @@ msgstr "Geh zurück zu deinem Terminal und führe die Installationszeile noch ei
 #: priv/static/notfound.html
 msgid "Go to {brand}"
 msgstr "Zu {brand}"
+
+#: priv/static/index.html
+msgid "Go to {site} on your phone"
+msgstr "Öffne {site} auf deinem Handy"
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -1132,7 +1140,7 @@ msgstr "Navigations-App"
 msgid "Need a ride"
 msgstr "Ich brauche eine Fahrt"
 
-#: priv/static/app.js
+#: lib/hoodride_web/admin_page.ex, priv/static/app.js
 msgid "Neighbor"
 msgstr "Nachbar"
 
@@ -1168,7 +1176,7 @@ msgstr "Keine Einsprüche offen."
 msgid "No decided appeals."
 msgstr "Keine entschiedenen Einsprüche."
 
-#: priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, priv/static/index.html
 msgid "No languages found"
 msgstr "Keine Sprachen gefunden"
 
@@ -1710,7 +1718,7 @@ msgstr "Suchen"
 msgid "Search by name"
 msgstr "Nach Namen suchen"
 
-#: priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, priv/static/index.html
 msgid "Search languages"
 msgstr "Sprachen suchen"
 
@@ -1786,7 +1794,7 @@ msgstr "Kartennachweise ein- oder ausblenden"
 msgid "Shown wherever the app shows its car or raised hand — on buttons and the map."
 msgstr "Erscheint überall, wo die App ihr Auto oder ihre erhobene Hand zeigt – auf Schaltflächen und auf der Karte."
 
-#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex, lib/hoodride_web/controllers/setup_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Sign in with Google"
 msgstr "Mit Google anmelden"
 
@@ -1810,7 +1818,7 @@ msgstr "Auf all deinen Geräten abmelden?"
 msgid "Sign-in didn't work — try again."
 msgstr "Anmeldung hat nicht geklappt — versuch es noch mal."
 
-#: lib/hoodride_web/admin_auth.ex, lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/auth_controller.ex
+#: lib/hoodride_web/admin_auth.ex, lib/hoodride_web/controllers/admin_controller.ex
 msgid "Sign-in is busy right now — try again in a moment."
 msgstr "Die Anmeldung ist gerade ausgelastet. Versuch es gleich noch mal."
 
@@ -1863,6 +1871,10 @@ msgstr "Dein Standort wird noch gesucht — versuch es gleich noch mal, oder tip
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Stop their reports"
 msgstr "Meldungen der Person stoppen"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Switch accounts"
+msgstr "Konto wechseln"
 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Switched back to {old}, which didn't answer."
@@ -2084,7 +2096,7 @@ msgstr "Zu viele Versuche — warte ein paar Minuten und versuch es dann noch ma
 msgid "Trips"
 msgstr "Fahrten"
 
-#: lib/hoodride_web/controllers/page_controller.ex, priv/static/app.js
+#: lib/hoodride_web/controllers/page_controller.ex, lib/hoodride_web/sign_in_page.ex, priv/static/app.js
 msgid "Try again"
 msgstr "Noch mal versuchen"
 
@@ -2144,7 +2156,7 @@ msgstr "Bis zu 10 Orte — entferne einen, um einen anderen hinzuzufügen"
 msgid "Update asked for"
 msgstr "Update angefordert"
 
-#: priv/static/app.js
+#: lib/hoodride_web/admin_page.ex, priv/static/app.js
 msgid "Update available — tap to reload"
 msgstr "Update verfügbar – zum Neuladen tippen"
 
@@ -2318,7 +2330,7 @@ msgstr "Du hast sehr oft aktualisiert. Versuch es in ein paar Minuten noch mal"
 
 #: priv/static/app.js
 msgid "You've sent too many reports today — try again tomorrow"
-msgstr "Du hast heute zu viele Meldungen gesendet – versuche es morgen wieder"
+msgstr "Du hast heute zu viele Meldungen gesendet – versuch es morgen noch mal"
 
 #: priv/static/app.js
 msgid "You've started a lot of new chats — try again later"
@@ -2352,13 +2364,17 @@ msgstr "Dein Auto"
 msgid "Your community's pages, shown under the sign-in buttons and in the app's menu. Leave a box empty to hide it."
 msgstr "Die Seiten deiner Community, unter den Anmeldeknöpfen und im Menü der App. Lass ein Feld leer, um es auszublenden."
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Your legal pages don't have your details yet. Add your name or your company's name, and a contact email."
+msgstr "Auf deinen rechtlichen Seiten fehlen noch deine Angaben. Trage deinen Namen oder den deiner Firma und eine Kontakt-E-Mail ein."
+
 #: priv/static/app.js
 msgid "Your name and photo come from {provider}"
 msgstr "Dein Name und Foto stammen von {provider}"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Your own Privacy Policy page (optional)"
-msgstr "Deine eigene Datenschutzseite (optional)"
+msgstr "Deine eigene Seite mit Datenschutzerklärung (optional)"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Your own Terms of Use page (optional)"

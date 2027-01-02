@@ -702,7 +702,7 @@ defmodule HoodrideWeb.AdminUpdateTest do
       # (round P8) the run before's steps and ending cleared — never beside
       # "Starting…" as if this one's
       refute html =~ ~s(id="update-steps")
-      refute html =~ "Updated to 2099.1.0."
+      refute html =~ "Updated to 2099.1.0"
     end
 
     # (round P1) the updater begins within milliseconds of the request — its
@@ -1036,7 +1036,7 @@ defmodule HoodrideWeb.AdminUpdateTest do
       released(paths)
 
       for {state, step, says, mark} <- [
-            {"done", "health", "Updated to 2099.1.0.", "update-done"},
+            {"done", "health", "Updated to 2099.1.0", "update-done"},
             # (round P5 — one rule for every way a rollback ends: what became
             # of the new version, by the step it ended at, then what was done;
             # facts in the past tense)
@@ -1127,7 +1127,7 @@ defmodule HoodrideWeb.AdminUpdateTest do
       Updates.check()
       html = admin_conn() |> get("/admin/update") |> html_response(200)
       assert html =~ ~s(id="update-start")
-      assert html =~ "No update: #{running()} was the newest version."
+      assert html =~ "No update: #{running()} was the newest version<"
       refute html =~ "is the newest version."
     end
 
@@ -1135,7 +1135,7 @@ defmodule HoodrideWeb.AdminUpdateTest do
       released(paths)
       status(paths, run("newest", "check", to: running()))
       html = admin_conn() |> get("/admin/update") |> html_response(200)
-      assert html =~ "No update: #{running()} was the newest version."
+      assert html =~ "No update: #{running()} was the newest version<"
       refute html =~ ~s(id="update-steps")
       # (round P2) refused as built on the server: said as it is
       status(paths, run("built_here", "check", to: ""))

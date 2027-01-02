@@ -41,10 +41,6 @@ msgstr "正在接受…"
 msgid "Accounts"
 msgstr "帳號"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Accounts that would need approval now: {n}"
-msgstr "現在需要核准的帳號：{n}"
-
 #: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex
 msgid "Activity"
 msgstr "動態"
@@ -151,8 +147,8 @@ msgid "Amounts in ride requests and Trips are shown in it."
 msgstr "搭車請求和行程中的金額以此貨幣顯示。"
 
 #: priv/static/app.js
-msgid "An admin sees your name and photo, and approves or turns it down."
-msgstr "管理員會看到你的名字和照片，然後核准或拒絕。"
+msgid "An admin sees your name and photo, and approves or rejects your application."
+msgstr "管理員會看到你的名字和大頭貼，然後核准或拒絕。"
 
 #: priv/static/app.js
 msgid "An admin will look at your account. This screen updates by itself."
@@ -403,7 +399,7 @@ msgstr "取消向{name}發出的請求"
 msgid "Cancel your ride request first"
 msgstr "請先取消你的搭車請求"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Cancel your ride request first."
 msgstr "請先取消你的搭車請求。"
 
@@ -480,6 +476,10 @@ msgid "Checking…"
 msgstr "正在檢查…"
 
 #: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Choose your language"
+msgstr "選擇你的語言"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
 msgid "Choose {external}, then press {next}."
 msgstr "選擇 {external}，然後點一下 {next}。"
 
@@ -538,6 +538,10 @@ msgstr "連線發生問題，正在重試"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Contact email"
 msgstr "聯絡電子郵件"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Continue"
+msgstr "繼續"
 
 #: priv/static/index.html
 msgid "Continue with Facebook"
@@ -821,7 +825,7 @@ msgstr "結束行程"
 msgid "End your ride first"
 msgstr "請先結束你的行程"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "End your ride first."
 msgstr "請先結束你的行程。"
 
@@ -876,6 +880,10 @@ msgstr "請回到終端機，再執行一次安裝指令。"
 #: priv/static/notfound.html
 msgid "Go to {brand}"
 msgstr "前往 {brand}"
+
+#: priv/static/index.html
+msgid "Go to {site} on your phone"
+msgstr "在手機上前往 {site}"
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -1131,7 +1139,7 @@ msgstr "導航應用程式"
 msgid "Need a ride"
 msgstr "我要搭車"
 
-#: priv/static/app.js
+#: lib/hoodride_web/admin_page.ex, priv/static/app.js
 msgid "Neighbor"
 msgstr "鄰居"
 
@@ -1167,7 +1175,7 @@ msgstr "沒有待處理的申訴。"
 msgid "No decided appeals."
 msgstr "沒有已決定的申訴。"
 
-#: priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, priv/static/index.html
 msgid "No languages found"
 msgstr "找不到語言"
 
@@ -1181,7 +1189,7 @@ msgstr "沒有人在等待。"
 
 #: priv/static/app.js
 msgid "No phone number"
-msgstr "沒有電話號碼"
+msgstr "沒有手機號碼"
 
 #: priv/static/app.js
 msgid "No places yet"
@@ -1277,7 +1285,7 @@ msgstr "關閉——不需核准"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Offensive name or photo"
-msgstr "冒犯性的名稱或大頭貼"
+msgstr "冒犯性的名字或大頭貼"
 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "On the server: journalctl -u hoodride-update"
@@ -1477,7 +1485,7 @@ msgstr "撤銷管理員身分：{name}"
 
 #: priv/static/index.html
 msgid "Remove my number"
-msgstr "刪除我的號碼"
+msgstr "移除我的號碼"
 
 #: priv/static/index.html
 msgid "Remove the pin"
@@ -1493,7 +1501,7 @@ msgstr "已移除。"
 
 #: priv/static/index.html
 msgid "Removing it later stops it being sent on new rides; people you've already ridden with keep it."
-msgstr "之後刪除它，新的行程就不會再傳送；已經和你同行過的人仍會保留。"
+msgstr "之後移除它，新的行程就不會再傳送；已經和你同行過的人仍會保留。"
 
 #: priv/static/index.html
 msgid "Report"
@@ -1708,7 +1716,7 @@ msgstr "搜尋"
 msgid "Search by name"
 msgstr "依名字搜尋"
 
-#: priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, priv/static/index.html
 msgid "Search languages"
 msgstr "搜尋語言"
 
@@ -1784,7 +1792,7 @@ msgstr "顯示或隱藏地圖版權資訊"
 msgid "Shown wherever the app shows its car or raised hand — on buttons and the map."
 msgstr "顯示在應用程式顯示車或舉手的所有地方——按鈕上和地圖上。"
 
-#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex, lib/hoodride_web/controllers/setup_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Sign in with Google"
 msgstr "使用 Google 登入"
 
@@ -1808,7 +1816,7 @@ msgstr "要在你的所有裝置上登出嗎？"
 msgid "Sign-in didn't work — try again."
 msgstr "登入失敗——請再試一次。"
 
-#: lib/hoodride_web/admin_auth.ex, lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/auth_controller.ex
+#: lib/hoodride_web/admin_auth.ex, lib/hoodride_web/controllers/admin_controller.ex
 msgid "Sign-in is busy right now — try again in a moment."
 msgstr "登入目前忙碌中，請稍後再試一次。"
 
@@ -1862,6 +1870,10 @@ msgstr "仍在確定你的位置 — 請稍後再試，或點 📍 在地圖上�
 msgid "Stop their reports"
 msgstr "停止此人的檢舉"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Switch accounts"
+msgstr "切換帳號"
+
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Switched back to {old}, which didn't answer."
 msgstr "已切換回 {old}，但它沒有回應。"
@@ -1900,7 +1912,7 @@ msgstr "請告訴我們為什麼應重新審查這個決定"
 
 #: priv/static/index.html
 msgid "Terms"
-msgstr "服務條款"
+msgstr "使用條款"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "That account is gone."
@@ -1912,7 +1924,7 @@ msgstr "該帳號已被刪除"
 
 #: priv/static/app.js
 msgid "That doesn't look like a phone number"
-msgstr "這看起來不像電話號碼"
+msgstr "這看起來不像手機號碼"
 
 #: priv/static/app.js
 msgid "That driver isn't around anymore"
@@ -1940,7 +1952,7 @@ msgstr "那位乘客已經不再找車了"
 
 #: priv/static/googlerefresh.js
 msgid "That's a different Google account — sign out first to use it"
-msgstr "這是另一個 Google 帳戶，請先登出再使用"
+msgstr "這是另一個 Google 帳號，請先登出再使用"
 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "The app couldn't be stopped, so nothing was switched back."
@@ -1956,15 +1968,15 @@ msgstr "應用程式被留在停止狀態。"
 
 #: priv/static/index.html
 msgid "The driver sees the addresses before accepting."
-msgstr "司機接單前能看到地址。"
+msgstr "司機接受前能看到地址。"
 
 #: priv/static/index.html
 msgid "The driver sees the amount before accepting. Leave empty to ask for a free ride."
-msgstr "司機接單前能看到金額。留空即請求免費搭車。"
+msgstr "司機接受前能看到金額。留空即請求免費搭車。"
 
 #: priv/static/index.html
 msgid "The driver sees this before accepting. Put addresses in Pickup and Destination."
-msgstr "司機在接單前會看到這些。地址請寫在上車點和目的地裡。"
+msgstr "司機在接受前會看到這些。地址請寫在上車點和目的地裡。"
 
 #: lib/hoodride_web/controllers/setup_controller.ex
 msgid "The keys are saved."
@@ -2082,7 +2094,7 @@ msgstr "嘗試次數過多——請等幾分鐘後再試。"
 msgid "Trips"
 msgstr "行程"
 
-#: lib/hoodride_web/controllers/page_controller.ex, priv/static/app.js
+#: lib/hoodride_web/controllers/page_controller.ex, lib/hoodride_web/sign_in_page.ex, priv/static/app.js
 msgid "Try again"
 msgstr "再試一次"
 
@@ -2142,7 +2154,7 @@ msgstr "最多 10 個地點 — 移除一個才能新增其他"
 msgid "Update asked for"
 msgstr "已要求更新"
 
-#: priv/static/app.js
+#: lib/hoodride_web/admin_page.ex, priv/static/app.js
 msgid "Update available — tap to reload"
 msgstr "有可用的更新，輕觸即可重新載入"
 
@@ -2180,7 +2192,7 @@ msgstr "等到出現專案已建立的訊息，然後點一下 {select}。現在
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Waiting"
-msgstr "待處理"
+msgstr "等待中"
 
 #: priv/static/app.js
 msgid "Waiting for approval"
@@ -2256,7 +2268,7 @@ msgstr "行程結束後即可更新"
 
 #: priv/static/googlerefresh.js
 msgid "You can refresh your name and photo after your ride"
-msgstr "行程結束後即可更新你的名稱和大頭貼"
+msgstr "行程結束後即可更新你的名字和大頭貼"
 
 #: priv/static/app.js
 msgid "You can report it until {date} — then it's deleted."
@@ -2350,9 +2362,13 @@ msgstr "你的車"
 msgid "Your community's pages, shown under the sign-in buttons and in the app's menu. Leave a box empty to hide it."
 msgstr "你的社群頁面，顯示在登入按鈕下方和應用程式選單中。留空即可隱藏。"
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Your legal pages don't have your details yet. Add your name or your company's name, and a contact email."
+msgstr "你的法律頁面還沒有你的資訊。請加入你的名字或公司名稱，以及聯絡電子郵件。"
+
 #: priv/static/app.js
 msgid "Your name and photo come from {provider}"
-msgstr "你的名稱和大頭貼來自 {provider}"
+msgstr "你的名字和大頭貼來自 {provider}"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Your own Privacy Policy page (optional)"

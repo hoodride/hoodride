@@ -41,10 +41,6 @@ msgstr "అంగీకరిస్తోంది…"
 msgid "Accounts"
 msgstr "ఖాతాలు"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Accounts that would need approval now: {n}"
-msgstr "ఇప్పుడు ఆమోదం అవసరమయ్యే ఖాతాలు: {n}"
-
 #: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex
 msgid "Activity"
 msgstr "కార్యకలాపం"
@@ -151,7 +147,7 @@ msgid "Amounts in ride requests and Trips are shown in it."
 msgstr "రైడ్ రిక్వెస్ట్‌లు, ప్రయాణాల్లోని మొత్తాలు దీనిలో చూపబడతాయి."
 
 #: priv/static/app.js
-msgid "An admin sees your name and photo, and approves or turns it down."
+msgid "An admin sees your name and photo, and approves or rejects your application."
 msgstr "ఒక అడ్మిన్ మీ పేరు, ఫోటో చూసి ఆమోదిస్తారు లేదా తిరస్కరిస్తారు."
 
 #: priv/static/app.js
@@ -403,7 +399,7 @@ msgstr "{name} గారికి పంపిన రిక్వెస్ట్
 msgid "Cancel your ride request first"
 msgstr "ముందుగా మీ రైడ్ రిక్వెస్ట్‌ను రద్దు చేయండి"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Cancel your ride request first."
 msgstr "ముందుగా మీ రైడ్ రిక్వెస్ట్‌ను రద్దు చేయండి."
 
@@ -480,6 +476,10 @@ msgid "Checking…"
 msgstr "తనిఖీ చేస్తోంది…"
 
 #: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Choose your language"
+msgstr "మీ భాషను ఎంచుకోండి"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
 msgid "Choose {external}, then press {next}."
 msgstr "{external} ఎంచుకుని, తర్వాత {next} నొక్కండి."
 
@@ -539,6 +539,10 @@ msgstr "కనెక్షన్ సమస్య. మళ్లీ ట్రై �
 msgid "Contact email"
 msgstr "సంప్రదింపు ఇమెయిల్"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Continue"
+msgstr "కొనసాగించండి"
+
 #: priv/static/index.html
 msgid "Continue with Facebook"
 msgstr "Facebookతో కొనసాగించండి"
@@ -577,7 +581,7 @@ msgstr "బ్లాక్ చేయడం సాధ్యపడలేదు. �
 
 #: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't check right now — try again in a moment"
-msgstr "ఇప్పుడు తనిఖీ చేయడం సాధ్యపడలేదు. కొద్దిసేపటి తర్వాత మళ్లీ ప్రయత్నించండి"
+msgstr "ఇప్పుడు తనిఖీ చేయడం సాధ్యపడలేదు. కాసేపటి తర్వాత మళ్లీ ట్రై చేయండి"
 
 #: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Couldn't check your browser — allow challenges.cloudflare.com, or try another browser"
@@ -605,11 +609,11 @@ msgstr "చాట్‌ను ముగించడం సాధ్యపడల�
 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Couldn't get the newest version from GitHub — try again later."
-msgstr "GitHub నుండి సరికొత్త వెర్షన్ పొందలేకపోయాం — తర్వాత మళ్లీ ప్రయత్నించండి."
+msgstr "GitHub నుండి సరికొత్త వెర్షన్ పొందలేకపోయాం — తర్వాత మళ్లీ ట్రై చేయండి."
 
 #: priv/static/app.js
 msgid "Couldn't load messages — try again"
-msgstr "సందేశాలను లోడ్ చేయలేకపోయాం. మళ్లీ ప్రయత్నించండి."
+msgstr "మెసేజ్‌లను లోడ్ చేయలేకపోయాం. మళ్లీ ట్రై చేయండి."
 
 #: priv/static/app.js
 msgid "Couldn't load older chats — tap to try again"
@@ -665,7 +669,7 @@ msgstr "రిక్వెస్ట్‌ను పంపడం సాధ్య�
 
 #: priv/static/app.js
 msgid "Couldn't send — try again"
-msgstr "పంపలేకపోయాం — మళ్లీ ప్రయత్నించండి"
+msgstr "పంపలేకపోయాం — మళ్లీ ట్రై చేయండి"
 
 #: priv/static/app.js
 msgid "Couldn't sign in — try again"
@@ -677,7 +681,7 @@ msgstr "సైన్ అవుట్ చేయడం సాధ్యపడలే
 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Couldn't start the update — try again."
-msgstr "అప్‌డేట్‌ను ప్రారంభించలేకపోయాం — మళ్లీ ప్రయత్నించండి."
+msgstr "అప్‌డేట్‌ను ప్రారంభించలేకపోయాం — మళ్లీ ట్రై చేయండి."
 
 #: priv/static/app.js
 msgid "Couldn't unblock — try again"
@@ -822,7 +826,7 @@ msgstr "రైడ్‌ను ముగించండి"
 msgid "End your ride first"
 msgstr "ముందుగా మీ రైడ్‌ను ముగించండి"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "End your ride first."
 msgstr "ముందుగా మీ రైడ్‌ను ముగించండి."
 
@@ -878,6 +882,10 @@ msgstr "మీ టెర్మినల్‌కు తిరిగి వెళ
 msgid "Go to {brand}"
 msgstr "{brand}కు వెళ్లండి"
 
+#: priv/static/index.html
+msgid "Go to {site} on your phone"
+msgstr "మీ ఫోన్‌లో {site} కి వెళ్లండి"
+
 #: priv/static/car.js
 msgctxt "car color"
 msgid "Gold"
@@ -898,7 +906,7 @@ msgstr "Googleకు కొంచెం సమయం పట్టవచ్చు
 
 #: lib/hoodride_web/controllers/setup_controller.ex
 msgid "Google can take from 5 minutes to a few hours to accept new keys. If it shows an error, wait a little and try again."
-msgstr "కొత్త కీలను అంగీకరించడానికి Googleకు 5 నిమిషాల నుండి కొన్ని గంటల వరకు పట్టవచ్చు. లోపం కనిపిస్తే, కాసేపు ఆగి మళ్లీ ప్రయత్నించండి."
+msgstr "కొత్త కీలను అంగీకరించడానికి Googleకు 5 నిమిషాల నుండి కొన్ని గంటల వరకు పట్టవచ్చు. లోపం కనిపిస్తే, కాసేపు ఆగి మళ్లీ ట్రై చేయండి."
 
 #: lib/hoodride_web/controllers/setup_controller.ex
 msgid "Google shows two keys. Copy each one into its box below BEFORE you close Google's window: it never shows the secret again."
@@ -1102,7 +1110,7 @@ msgstr "మెసేజ్ చాలా పెద్దగా ఉంది. {max
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Messages sent with it: {count}"
-msgstr "దానితో పంపిన సందేశాలు: {count}"
+msgstr "దానితో పంపిన మెసేజ్‌లు: {count}"
 
 #: priv/static/app.js, priv/static/index.html
 msgid "Message…"
@@ -1132,7 +1140,7 @@ msgstr "నావిగేషన్ యాప్"
 msgid "Need a ride"
 msgstr "రైడ్ కావాలి"
 
-#: priv/static/app.js
+#: lib/hoodride_web/admin_page.ex, priv/static/app.js
 msgid "Neighbor"
 msgstr "పొరుగువారు"
 
@@ -1168,7 +1176,7 @@ msgstr "వేచి ఉన్న అప్పీల్‌లు లేవు."
 msgid "No decided appeals."
 msgstr "నిర్ణయించిన అప్పీల్‌లు లేవు."
 
-#: priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, priv/static/index.html
 msgid "No languages found"
 msgstr "భాషలు ఏవీ కనుగొనబడలేదు"
 
@@ -1710,7 +1718,7 @@ msgstr "వెతకండి"
 msgid "Search by name"
 msgstr "పేరుతో వెతకండి"
 
-#: priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, priv/static/index.html
 msgid "Search languages"
 msgstr "భాషలను వెతకండి"
 
@@ -1786,7 +1794,7 @@ msgstr "మ్యాప్ క్రెడిట్‌లను చూపిం�
 msgid "Shown wherever the app shows its car or raised hand — on buttons and the map."
 msgstr "యాప్ తన కారు లేదా ఎత్తిన చేయిని చూపే ప్రతిచోటా కనిపిస్తుంది — బటన్‌లపై మరియు మ్యాప్‌లో."
 
-#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex, lib/hoodride_web/controllers/setup_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Sign in with Google"
 msgstr "Googleతో సైన్ ఇన్ చేయండి"
 
@@ -1808,9 +1816,9 @@ msgstr "మీ అన్ని పరికరాలలో సైన్ అవ�
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Sign-in didn't work — try again."
-msgstr "సైన్ ఇన్ కాలేదు — మళ్లీ ప్రయత్నించండి."
+msgstr "సైన్ ఇన్ కాలేదు — మళ్లీ ట్రై చేయండి."
 
-#: lib/hoodride_web/admin_auth.ex, lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/auth_controller.ex
+#: lib/hoodride_web/admin_auth.ex, lib/hoodride_web/controllers/admin_controller.ex
 msgid "Sign-in is busy right now — try again in a moment."
 msgstr "సైన్ ఇన్ ఇప్పుడు బిజీగా ఉంది. కాసేపటి తర్వాత మళ్లీ ట్రై చేయండి."
 
@@ -1863,6 +1871,10 @@ msgstr "మీరు ఎక్కడ ఉన్నారో ఇంకా కన�
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Stop their reports"
 msgstr "వారి రిపోర్ట్‌లను ఆపండి"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Switch accounts"
+msgstr "ఖాతాను మార్చండి"
 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Switched back to {old}, which didn't answer."
@@ -2078,15 +2090,15 @@ msgstr "ఒకే అక్షరంపై చాలా గుర్తులు
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Too many tries — wait a few minutes, then try again."
-msgstr "చాలా ప్రయత్నాలు — కొన్ని నిమిషాలు ఆగి, మళ్లీ ప్రయత్నించండి."
+msgstr "చాలా ప్రయత్నాలు — కొన్ని నిమిషాలు ఆగి, మళ్లీ ట్రై చేయండి."
 
 #: priv/static/index.html
 msgid "Trips"
 msgstr "ప్రయాణాలు"
 
-#: lib/hoodride_web/controllers/page_controller.ex, priv/static/app.js
+#: lib/hoodride_web/controllers/page_controller.ex, lib/hoodride_web/sign_in_page.ex, priv/static/app.js
 msgid "Try again"
-msgstr "మళ్లీ ప్రయత్నించండి"
+msgstr "మళ్లీ ట్రై చేయండి"
 
 #: priv/static/app.js
 msgid "Type an address or pin it on the map"
@@ -2144,7 +2156,7 @@ msgstr "గరిష్ఠంగా 10 స్థలాలు — మరొకట
 msgid "Update asked for"
 msgstr "అప్‌డేట్ అడిగారు"
 
-#: priv/static/app.js
+#: lib/hoodride_web/admin_page.ex, priv/static/app.js
 msgid "Update available — tap to reload"
 msgstr "అప్‌డేట్ అందుబాటులో ఉంది. రీలోడ్ చేయడానికి ట్యాప్ చేయండి"
 
@@ -2318,7 +2330,7 @@ msgstr "మీరు చాలాసార్లు రిఫ్రెష్ చ
 
 #: priv/static/app.js
 msgid "You've sent too many reports today — try again tomorrow"
-msgstr "ఈరోజు మీరు చాలా ఎక్కువ రిపోర్ట్‌లు పంపారు — రేపు మళ్లీ ప్రయత్నించండి"
+msgstr "ఈరోజు మీరు చాలా ఎక్కువ రిపోర్ట్‌లు పంపారు — రేపు మళ్లీ ట్రై చేయండి"
 
 #: priv/static/app.js
 msgid "You've started a lot of new chats — try again later"
@@ -2352,13 +2364,17 @@ msgstr "మీ కారు"
 msgid "Your community's pages, shown under the sign-in buttons and in the app's menu. Leave a box empty to hide it."
 msgstr "మీ కమ్యూనిటీ పేజీలు, సైన్-ఇన్ బటన్‌ల కింద మరియు యాప్ మెనూలో కనిపిస్తాయి. దాచడానికి పెట్టెను ఖాళీగా ఉంచండి."
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Your legal pages don't have your details yet. Add your name or your company's name, and a contact email."
+msgstr "మీ చట్టపరమైన పేజీలలో ఇంకా మీ వివరాలు లేవు. మీ పేరు లేదా మీ కంపెనీ పేరు, ఒక సంప్రదింపు ఇమెయిల్ జోడించండి."
+
 #: priv/static/app.js
 msgid "Your name and photo come from {provider}"
 msgstr "మీ పేరు, ఫోటో {provider} నుండి వస్తాయి"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Your own Privacy Policy page (optional)"
-msgstr "మీ సొంత గోప్యతా విధానం పేజీ (ఐచ్ఛికం)"
+msgstr "మీ సొంత గోప్యతా పాలసీ పేజీ (ఐచ్ఛికం)"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Your own Terms of Use page (optional)"
@@ -2366,7 +2382,7 @@ msgstr "మీ సొంత వినియోగ నిబంధనల పే�
 
 #: priv/static/app.js
 msgid "Your recent messages with {name} go with the report, so the admins can read them."
-msgstr "{name}‌తో మీ ఇటీవలి సందేశాలు రిపోర్ట్‌తో పాటు వెళ్తాయి, అడ్మిన్‌లు వాటిని చదవగలరు."
+msgstr "{name}‌తో మీ ఇటీవలి మెసేజ్‌లు రిపోర్ట్‌తో పాటు వెళ్తాయి, అడ్మిన్‌లు వాటిని చదవగలరు."
 
 #: priv/static/rehydrate.js
 msgid "Your ride ended"

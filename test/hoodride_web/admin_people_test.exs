@@ -215,7 +215,7 @@ defmodule HoodrideWeb.AdminPeopleTest do
     assert redirected_to(conn) == "/admin/people?q=Bo&done=banned"
     assert Accounts.get_user(bo.id).ban_reason == "Spam"
     body = conn |> recycle() |> get("/admin/people?q=Bo&done=banned") |> html_response(200)
-    assert body =~ "Banned."
+    assert body =~ ~r{<p class="admin-ok"[^>]*>Banned</p>}
     assert body =~ ~s(action="/admin/people/unban")
   end
 
@@ -284,7 +284,7 @@ defmodule HoodrideWeb.AdminPeopleTest do
     refute Moderation.banned?(Accounts.get_user(bo.id))
     body = conn |> recycle() |> get("/admin/people?q=Bo&error=failed") |> html_response(200)
     assert body =~ "Couldn&#39;t save right now — try again in a moment."
-    refute body =~ "Banned."
+    refute body =~ "Banned"
   end
 
   # (round 7) banned meanwhile by another admin: told — the click did nothing
@@ -418,6 +418,22 @@ defmodule HoodrideWeb.AdminPeopleTest do
     assert redirected_to(conn) == "/admin/people?q=Ann&error=admin"
   end
 
+  # (the spare-server test, 2026-12-31: your own row offered "Ban A", which
+  # is then refused — as Remove on the Admins page, owner 2026-12-29)
+  test "your own row: no Ban, no Stop their reports; others' rows have both", %{ann: ann, bo: bo} do
+    body = ann |> admin_conn() |> get("/admin/people") |> html_response(200)
+    assert body =~ "Ann"
+    refute body =~ ~s(id="ban-fold-#{ann.id}")
+    refute body =~ ~r/name="user_id" value="#{ann.id}"/
+    assert body =~ ~s(id="ban-fold-#{bo.id}")
+    assert body =~ "Stop their reports"
+
+    # …but reporting already off (by another admin): your own way back
+    {:ok, _} = Hoodride.Repo.query("UPDATE users SET reports_off_at = 1 WHERE id = ?", [ann.id])
+    body = ann |> admin_conn() |> get("/admin/people?q=Ann") |> html_response(200)
+    assert body =~ "Allow reports again"
+  end
+
   test "crafted fields (not text, not a number): refused, nothing changed", %{ann: ann, bo: bo} do
     conn = admin_conn(ann) |> get("/admin/people")
     token = token_from(html_response(conn, 200))
@@ -540,6 +556,9 @@ defmodule HoodrideWeb.AdminPeopleTest do
       body = ann |> admin_conn() |> get("/admin/activity") |> html_response(200)
       [nav] = Regex.run(~r{<nav class="admin-nav".*?</nav>}s, body)
       refute nav =~ "admin-badge"
+      # (the tabs' own too)
+      tabs = ann |> admin_conn() |> get("/admin/people") |> html_response(200)
+      refute tabs =~ "admin-badge"
     end
   end
 
@@ -631,14 +650,14 @@ defmodule HoodrideWeb.AdminPeopleTest do
     test "the empty pages say so: a search with no one, Approvals off, no one waiting, no appeals",
          %{ann: ann} do
       body = ann |> admin_conn() |> get("/admin/people?q=Zzzz") |> html_response(200)
-      assert body =~ "No one by that name."
+      assert body =~ "No one by that name"
       body = ann |> admin_conn() |> get("/admin/approvals") |> html_response(200)
       assert body =~ "Approvals are off — turn them on at Home."
       :ok = Hoodride.Approvals.set_mode("drivers", "google:g-ann")
       body = ann |> admin_conn() |> get("/admin/approvals") |> html_response(200)
-      assert body =~ "No one is waiting."
+      assert body =~ "No one is waiting"
       body = ann |> admin_conn() |> get("/admin/appeals") |> html_response(200)
-      assert body =~ "No appeals waiting."
+      assert body =~ "No appeals waiting"
     end
   end
 
@@ -663,7 +682,7 @@ defmodule HoodrideWeb.AdminPeopleTest do
     assert Hoodride.Reports.reports_off?(bo.id)
 
     body = ann |> admin_conn() |> get("/admin/people?q=Bo&done=reports_off") |> html_response(200)
-    assert body =~ "Reporting turned off."
+    assert body =~ "Reporting turned off"
     assert body =~ ~s(<span class="admin-tag">Can&#39;t report</span>)
     assert body =~ "Allow reports again"
 
@@ -680,7 +699,7 @@ defmodule HoodrideWeb.AdminPeopleTest do
     refute Hoodride.Reports.reports_off?(bo.id)
 
     assert ann |> admin_conn() |> get("/admin/people?q=Bo&done=reports_on") |> html_response(200) =~
-             "Reporting turned back on."
+             "Reporting turned back on"
 
     log = ann |> admin_conn() |> get("/admin/activity") |> html_response(200)
     assert log =~ "Reporting turned off"

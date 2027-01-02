@@ -41,10 +41,6 @@ msgstr "Godtar…"
 msgid "Accounts"
 msgstr "Kontoer"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Accounts that would need approval now: {n}"
-msgstr "Kontoer som ville trengt godkjenning nå: {n}"
-
 #: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex
 msgid "Activity"
 msgstr "Aktivitet"
@@ -151,8 +147,8 @@ msgid "Amounts in ride requests and Trips are shown in it."
 msgstr "Beløp i forespørsler om skyss og i Turer vises i den."
 
 #: priv/static/app.js
-msgid "An admin sees your name and photo, and approves or turns it down."
-msgstr "En administrator ser navnet og bildet ditt og godkjenner eller avslår."
+msgid "An admin sees your name and photo, and approves or rejects your application."
+msgstr "En administrator ser navnet og bildet ditt og godkjenner eller avslår søknaden din."
 
 #: priv/static/app.js
 msgid "An admin will look at your account. This screen updates by itself."
@@ -403,7 +399,7 @@ msgstr "Avbryt forespørselen til {name}"
 msgid "Cancel your ride request first"
 msgstr "Avbryt skyssforespørselen din først"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Cancel your ride request first."
 msgstr "Avbryt skyssforespørselen din først."
 
@@ -480,6 +476,10 @@ msgid "Checking…"
 msgstr "Sjekker…"
 
 #: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Choose your language"
+msgstr "Velg språket ditt"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
 msgid "Choose {external}, then press {next}."
 msgstr "Velg {external}, og trykk deretter på {next}."
 
@@ -539,6 +539,10 @@ msgstr "Tilkoblingsproblem. Prøver igjen"
 msgid "Contact email"
 msgstr "Kontakt-e-post"
 
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Continue"
+msgstr "Fortsett"
+
 #: priv/static/index.html
 msgid "Continue with Facebook"
 msgstr "Fortsett med Facebook"
@@ -597,7 +601,7 @@ msgstr "Kunne ikke slette kontoen din. Prøv igjen."
 
 #: priv/static/app.js
 msgid "Couldn't delete your account. You've been signed out — sign in again to try again."
-msgstr "Kunne ikke slette kontoen din. Du er logget ut — logg på igjen for å prøve igjen."
+msgstr "Kunne ikke slette kontoen din. Du er logget av — logg på igjen for å prøve igjen."
 
 #: priv/static/app.js
 msgid "Couldn't end the chat — try again"
@@ -796,7 +800,7 @@ msgstr "Sjåføren kan ikke ta denne turen. Prøv en annen"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Drivers online now"
-msgstr "Sjåfører på nett nå"
+msgstr "Sjåfører online nå"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Drivers only"
@@ -822,7 +826,7 @@ msgstr "Avslutt skyssen"
 msgid "End your ride first"
 msgstr "Avslutt skyssen din først"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "End your ride first."
 msgstr "Avslutt skyssen din først."
 
@@ -877,6 +881,10 @@ msgstr "Gå tilbake til terminalen og kjør installasjonskommandoen på nytt."
 #: priv/static/notfound.html
 msgid "Go to {brand}"
 msgstr "Gå til {brand}"
+
+#: priv/static/index.html
+msgid "Go to {site} on your phone"
+msgstr "Gå til {site} på telefonen"
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -1132,7 +1140,7 @@ msgstr "Navigasjonsapp"
 msgid "Need a ride"
 msgstr "Trenger skyss"
 
-#: priv/static/app.js
+#: lib/hoodride_web/admin_page.ex, priv/static/app.js
 msgid "Neighbor"
 msgstr "Nabo"
 
@@ -1168,7 +1176,7 @@ msgstr "Ingen klager venter."
 msgid "No decided appeals."
 msgstr "Ingen avgjorte klager."
 
-#: priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, priv/static/index.html
 msgid "No languages found"
 msgstr "Fant ingen språk"
 
@@ -1620,7 +1628,7 @@ msgstr "Passasjerer ser dette på kortet ditt"
 
 #: priv/static/app.js
 msgid "Riders see these on your card. Add one to go online."
-msgstr "Passasjerer ser dette på kortet ditt. Legg til én for å gå på nett."
+msgstr "Passasjerer ser dette på kortet ditt. Legg til én for å gå online."
 
 #: priv/static/app.js, priv/static/index.html
 msgid "Riders see this so they can find you"
@@ -1710,7 +1718,7 @@ msgstr "Søk"
 msgid "Search by name"
 msgstr "Søk etter navn"
 
-#: priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, priv/static/index.html
 msgid "Search languages"
 msgstr "Søk etter språk"
 
@@ -1786,7 +1794,7 @@ msgstr "Vis eller skjul kildene for kartet"
 msgid "Shown wherever the app shows its car or raised hand — on buttons and the map."
 msgstr "Vises overalt der appen viser bilen eller den løftede hånden – på knapper og på kartet."
 
-#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex, lib/hoodride_web/controllers/setup_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Sign in with Google"
 msgstr "Logg på med Google"
 
@@ -1810,13 +1818,13 @@ msgstr "Logge av på alle enhetene dine?"
 msgid "Sign-in didn't work — try again."
 msgstr "Påloggingen virket ikke — prøv igjen."
 
-#: lib/hoodride_web/admin_auth.ex, lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/auth_controller.ex
+#: lib/hoodride_web/admin_auth.ex, lib/hoodride_web/controllers/admin_controller.ex
 msgid "Sign-in is busy right now — try again in a moment."
-msgstr "Pålogging er travel akkurat nå. Prøv igjen om et øyeblikk."
+msgstr "Pålogging er travel akkurat nå. Prøv igjen om litt."
 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Signed out of the admin panel — sign in again to see the update."
-msgstr "Du er logget ut av administratorpanelet – logg på igjen for å se oppdateringen."
+msgstr "Du er logget av administratorpanelet – logg på igjen for å se oppdateringen."
 
 #: priv/static/app.js
 msgid "Signing in…"
@@ -1863,6 +1871,10 @@ msgstr "Finner fortsatt ut hvor du er — prøv igjen om litt, eller trykk på �
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Stop their reports"
 msgstr "Stopp rapportene til personen"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Switch accounts"
+msgstr "Bytt konto"
 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Switched back to {old}, which didn't answer."
@@ -2084,7 +2096,7 @@ msgstr "For mange forsøk — vent noen minutter, og prøv igjen."
 msgid "Trips"
 msgstr "Turer"
 
-#: lib/hoodride_web/controllers/page_controller.ex, priv/static/app.js
+#: lib/hoodride_web/controllers/page_controller.ex, lib/hoodride_web/sign_in_page.ex, priv/static/app.js
 msgid "Try again"
 msgstr "Prøv igjen"
 
@@ -2144,7 +2156,7 @@ msgstr "Opptil 10 steder — fjern ett for å legge til et annet"
 msgid "Update asked for"
 msgstr "Oppdatering bedt om"
 
-#: priv/static/app.js
+#: lib/hoodride_web/admin_page.ex, priv/static/app.js
 msgid "Update available — tap to reload"
 msgstr "Oppdatering tilgjengelig. Trykk for å laste inn på nytt"
 
@@ -2352,13 +2364,17 @@ msgstr "Bilen din"
 msgid "Your community's pages, shown under the sign-in buttons and in the app's menu. Leave a box empty to hide it."
 msgstr "Sidene til fellesskapet ditt, under påloggingsknappene og i appens meny. La et felt stå tomt for å skjule det."
 
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Your legal pages don't have your details yet. Add your name or your company's name, and a contact email."
+msgstr "De juridiske sidene dine har ikke opplysningene dine ennå. Legg til navnet ditt eller navnet på selskapet ditt, og en kontakt-e-post."
+
 #: priv/static/app.js
 msgid "Your name and photo come from {provider}"
 msgstr "Navnet og bildet ditt kommer fra {provider}"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Your own Privacy Policy page (optional)"
-msgstr "Din egen personvernside (valgfritt)"
+msgstr "Din egen side med personvernerklæring (valgfritt)"
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Your own Terms of Use page (optional)"

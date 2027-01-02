@@ -28,13 +28,37 @@ await journey("requestdetails: the request's form, what the driver sees before a
   // old "just shown" guard ate any for 0.6 s: the time measured in the
   // page, when the click was handled (as the old guard did — not the tap's
   // given time)
-  await ria.eval(`(() => { window.__shownAt = null; window.__amountTaps = 0; const f = document.getElementById("req-sheet"); new MutationObserver((_, o) => { if (!f.classList.contains("hidden")) { window.__shownAt = performance.now(); o.disconnect(); } }).observe(f, { attributes: true }); document.getElementById("req-amount").addEventListener("click", (e) => { if (e.isTrusted) { window.__amountTaps++; window.__amountAt = performance.now(); } }); return true; })()`);
-  await ria.click("btn-ride-action");
-  await ria.waitFor(shown("req-sheet"), "the form");
-  const amountAt = await ria.eval(`(() => { const r = document.getElementById("req-amount").getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; })()`);
-  await ria.fingerTap(amountAt[0], amountAt[1], 60);
-  const quickTap = await ria.eval(`({ taps: window.__amountTaps, ms: Math.round(window.__amountAt - window.__shownAt) })`);
-  check(quickTap.taps === 1 && quickTap.ms < 600, "just come up, a quick tap in it is taken (the amount)", quickTap);
+  // (2026-12-31) a tap as quick as that needs a quick PC: in two full runs
+  // it landed 0.7 and 1.4 s after, taken both times. The page now says it's
+  // up and where to tap in one answer, and a late tap is tried again, the
+  // form opened afresh. One not taken fails at once, however late
+  await ria.eval(`(() => { window.__amountTaps = 0; document.getElementById("req-amount").addEventListener("click", (e) => { if (e.isTrusted) { window.__amountTaps++; window.__amountAt = performance.now(); } }); return true; })()`);
+  const quickTaps = [];
+  for (let tries = 1; tries <= 3 && !quickTaps.some((t) => t.ms < 600); tries++) {
+    if (tries > 1) {
+      await ria.click("req-cancel");
+      await ria.waitFor(`document.getElementById("req-sheet").classList.contains("hidden")`, "the form closed again");
+    }
+    const amountAt = await ria.eval(`new Promise((ok, no) => {
+      window.__amountTaps = 0;
+      const f = document.getElementById("req-sheet");
+      const w = setTimeout(() => no(new Error("the form never came up")), 10000);
+      new MutationObserver((_, o) => {
+        if (f.classList.contains("hidden")) return;
+        window.__shownAt = performance.now();
+        o.disconnect();
+        clearTimeout(w);
+        const r = document.getElementById("req-amount").getBoundingClientRect();
+        ok([r.left + r.width / 2, r.top + r.height / 2]);
+      }).observe(f, { attributes: true });
+      document.getElementById("btn-ride-action").click();
+    })`);
+    await ria.fingerTap(amountAt[0], amountAt[1], 60);
+    const quickTap = await ria.eval(`({ taps: window.__amountTaps, ms: Math.round(window.__amountAt - window.__shownAt) })`);
+    quickTaps.push(quickTap);
+    check(quickTap.taps === 1, "just come up, a tap in it is taken (the amount)", quickTaps);
+  }
+  check(quickTaps.some((t) => t.ms < 600), "…a quick one among them", quickTaps);
   await ria.eval(`(document.activeElement && document.activeElement.blur(), true)`);
   check((await ria.eval(`document.getElementById("req-pickup-text").placeholder`)) === "Address (optional)", "the pickup box: an address");
   check((await text(ria, "req-title")) === "Ask BT-Dan for a ride", "titled", await text(ria, "req-title"));

@@ -56,6 +56,45 @@ await journey("admincomputer: signed out on /admin (a computer): Sign in with Go
   // (any account — no login_hint: AdminWebTest)
   await cleo.close();
 
+  // (owner, 2026-12-31) a page opened signed out, then signed in in another
+  // tab: it ran the check for nobody, 30 s, "didn't work". Now: seen as the
+  // tab is come back to; on the tap, straight on — the check not waited for
+  step("signed in meanwhile in another tab: the old page knows — on the tap, and as she comes back to it");
+  const sue = await browser.visitor("BT-AdminSue");
+  const heldSue = await sue.holdRequests(["https://accounts.google.com/*", "https://challenges.cloudflare.com/*"]);
+  // (its check never answers, as the owner's did)
+  await sue.onEveryPage(`(() => { window.turnstile = { render: () => "w", reset: () => {}, remove: () => {} }; })()`);
+  await sue.goto(`${BASE}/admin`);
+  check(await sue.eval(`document.getElementById("admin-google").hasAttribute("data-turnstile")`), "opened signed out: the check's button");
+  await sue.eval(`fetch("/api/dev_login", {method: "POST", headers: {"content-type": "application/json"}, body: JSON.stringify({name: "BT-AdminSue", agree_terms: true})}).then((r) => r.ok)`);
+  await sue.eval(`(addEventListener("pagehide", () => sessionStorage.setItem("__left", "1")), true)`);
+  // (asked first, THEN the check — never both)
+  await sue.eval(`(() => { const real = HoodTurnstile.start; HoodTurnstile.start = function () { sessionStorage.setItem("__checked", "1"); return real.apply(this, arguments); }; return true; })()`);
+  const t3 = Date.now();
+  await sue.click("admin-google");
+  while (Date.now() - t3 < 10000) {
+    const left = await sue.eval(`sessionStorage.getItem("__left") === "1" || document.getElementById("admin-google").dataset.leaving === "1"`).catch(() => true);
+    if (left) break;
+    await new Promise((r) => setTimeout(r, 100));
+  }
+  check(Date.now() - t3 < 9000, "on the tap: straight on, not after the check's 30 s", Date.now() - t3);
+  void heldSue;
+  await sue.goto(`${BASE}/admin`);
+  check((await sue.eval(`sessionStorage.getItem("__checked")`)) === null, "signed in already: the check never started");
+  check((await sue.eval(`document.body.innerText`)).includes("Switch accounts"), "signed in now, not the admin: Switch accounts there");
+  await sue.close();
+  const tia = await browser.visitor("BT-AdminTia");
+  await tia.holdRequests(["https://challenges.cloudflare.com/*"]);
+  await tia.onEveryPage(`(() => { window.turnstile = { render: () => "w", reset: () => {}, remove: () => {} }; })()`);
+  await tia.goto(`${BASE}/admin`);
+  await tia.eval(`(window.__stay = 1, document.dispatchEvent(new Event("visibilitychange")), true)`);
+  await new Promise((r) => setTimeout(r, 800));
+  check(await tia.eval(`window.__stay === 1`), "still signed out: left alone");
+  await tia.eval(`fetch("/api/dev_login", {method: "POST", headers: {"content-type": "application/json"}, body: JSON.stringify({name: "BT-AdminTia", agree_terms: true})}).then((r) => r.ok)`);
+  await tia.eval(`(document.dispatchEvent(new Event("visibilitychange")), true)`);
+  await tia.waitFor(`window.__stay !== 1 && !!document.getElementById("admin-google") && !document.getElementById("admin-google").hasAttribute("data-turnstile")`, "come back to: the page as it is now", 10000);
+  await tia.close();
+
   step("the check fails in his browser as the page opens: nothing said yet; on the tap it tries again, then he's told it didn't work");
   const dev = await browser.visitor("BT-AdminDev");
   const held2 = await dev.holdRequests(["https://accounts.google.com/*", "https://challenges.cloudflare.com/*"]);

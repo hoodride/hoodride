@@ -138,13 +138,13 @@ await journey("adminadmins: the page menu (bar / rail); the Admins page — remo
   const confirmBtn = await ann.eval(`(() => { const b = document.querySelectorAll(".admin-person")[1].querySelector('form button[type="submit"]'); return { text: b.textContent, bg: getComputedStyle(b).backgroundColor }; })()`);
   check(confirmBtn.text === "Remove as admin: BT-AdmCleo" && confirmBtn.bg === "rgb(179, 38, 30)", "the confirm: red, naming Cleo", confirmBtn);
   await submitAndWait(ann, `document.querySelectorAll(".admin-person")[1].querySelector("form button").click()`, "removed");
-  check((await text(ann)).includes("Removed."), "told: Removed.", await text(ann));
+  check((await text(ann)).includes("Removed"), "told: Removed", await text(ann));
   const names = await ann.eval(`[...document.querySelectorAll(".admin-person:not(.admin-row-done) strong")].map((s) => s.textContent)`);
   check(JSON.stringify(names) === JSON.stringify(["BT-AdmAnn"]), "only Ann left", names);
   // (owner, 2026-12-16) Cleo's row kept where it was, greyed, "Removed." —
   // nothing to tap in it; the page again: gone
   const cleoRow = await ann.eval(`(() => { const li = document.querySelector(".admin-person.admin-row-done"); return li && { who: li.querySelector("strong").textContent, says: li.querySelector(".admin-done").textContent, taps: li.querySelectorAll("form, button").length }; })()`);
-  check(cleoRow && cleoRow.who === "BT-AdmCleo" && cleoRow.says === "Removed." && cleoRow.taps === 0, "Cleo's row: in place, greyed, 'Removed.'", cleoRow);
+  check(cleoRow && cleoRow.who === "BT-AdmCleo" && cleoRow.says === "Removed" && cleoRow.taps === 0, "Cleo's row: in place, greyed, 'Removed.'", cleoRow);
 
   step("Cleo, removed: her next admin page sends her to /admin — no panel");
   await cleo.goto(`${BASE}/admin/admins`);

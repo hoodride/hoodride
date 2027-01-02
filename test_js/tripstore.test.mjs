@@ -79,10 +79,10 @@ test("the number: per account; empty removes it; a bad one isn't saved", () => {
 test("a trip: written at the ride's start, filled in later — its time stays the first", () => {
   const s = memory();
   S.update(s, 1, ride(1), { role: "rider", peer: 2, name: "Neighbor" }, 1000);
-  S.update(s, 1, ride(1), { name: "Dee", car: "Blue Honda Civic", payments: ["Cash", "Venmo"] }, 5000);
+  S.update(s, 1, ride(1), { name: "Dee", car: "Blue Honda Civic", car_parts: { color: "Blue", make: "Honda", model: "Civic", x: 1 }, payments: ["Cash", "Venmo"] }, 5000);
   S.update(s, 1, ride(1), { phone: "+1 555 010 2000" }, 9000);
   assert.deepEqual(S.read(s, 1), [
-    { ride: "r1", at: 1000, role: "rider", peer: 2, name: "Dee", photo: null, car: "Blue Honda Civic", payments: ["Cash", "Venmo"], phone: "+1 555 010 2000", pickup: null, dest: null, price: null },
+    { ride: "r1", at: 1000, role: "rider", peer: 2, name: "Dee", photo: null, car: "Blue Honda Civic", car_parts: { color: "Blue", make: "Honda", model: "Civic" }, payments: ["Cash", "Venmo"], phone: "+1 555 010 2000", pickup: null, dest: null, price: null },
   ]);
 });
 
@@ -324,4 +324,17 @@ test("saved places: Home, Work and your own — up to 10, per account, gone at s
   assert.deepEqual(S.readPlaces(s, 2), []);
   S.forgetAccount(s, 1);
   assert.deepEqual(S.readPlaces(s, 1), []);
+});
+
+// (owner, 2027-01-01: "anything else with the same bug?") the car was kept
+// as the words of the day — "Gray Honda Civic" in Spanish too
+test("the car's parts: kept beside its words; an older trip, or anything odd: none", () => {
+  const s = memory();
+  S.update(s, 1, ride(1), { role: "rider", peer: 2, car: "Blue Honda Civic" }, 1000);
+  assert.equal(S.read(s, 1)[0].car_parts, null);
+  for (const odd of ["Blue", 7, [], { color: "Blue" }, { color: 1, make: "Honda", model: "Civic" }, { color: "Blue", make: "H".repeat(200), model: "" }]) {
+    S.update(s, 1, ride(1), { car_parts: odd }, 2000);
+    assert.equal(S.read(s, 1)[0].car_parts, null, JSON.stringify(odd));
+  }
+  assert.equal(S.read(s, 1)[0].car, "Blue Honda Civic");
 });

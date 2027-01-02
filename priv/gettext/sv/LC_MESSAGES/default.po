@@ -41,10 +41,6 @@ msgstr "Accepterar…"
 msgid "Accounts"
 msgstr "Konton"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Accounts that would need approval now: {n}"
-msgstr "Konton som skulle behöva godkännande nu: {n}"
-
 #: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex
 msgid "Activity"
 msgstr "Aktivitet"
@@ -151,8 +147,8 @@ msgid "Amounts in ride requests and Trips are shown in it."
 msgstr "Belopp i förfrågningar om skjuts och i Resor visas i den."
 
 #: priv/static/app.js
-msgid "An admin sees your name and photo, and approves or turns it down."
-msgstr "En administratör ser ditt namn och din bild och godkänner eller avslår."
+msgid "An admin sees your name and photo, and approves or rejects your application."
+msgstr "En administratör ser ditt namn och din bild och godkänner eller avvisar din ansökan."
 
 #: priv/static/app.js
 msgid "An admin will look at your account. This screen updates by itself."
@@ -403,7 +399,7 @@ msgstr "Avbryt förfrågan till {name}"
 msgid "Cancel your ride request first"
 msgstr "Avbryt din förfrågan om skjuts först"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Cancel your ride request first."
 msgstr "Avbryt din förfrågan om skjuts först."
 
@@ -480,6 +476,10 @@ msgid "Checking…"
 msgstr "Kontrollerar…"
 
 #: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Choose your language"
+msgstr "Välj ditt språk"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
 msgid "Choose {external}, then press {next}."
 msgstr "Välj {external} och tryck sedan på {next}."
 
@@ -538,6 +538,10 @@ msgstr "Anslutningsproblem. Försöker igen"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Contact email"
 msgstr "Kontaktmejl"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Continue"
+msgstr "Fortsätt"
 
 #: priv/static/index.html
 msgid "Continue with Facebook"
@@ -822,7 +826,7 @@ msgstr "Avsluta skjutsen"
 msgid "End your ride first"
 msgstr "Avsluta skjutsen först"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "End your ride first."
 msgstr "Avsluta skjutsen först."
 
@@ -877,6 +881,10 @@ msgstr "Gå tillbaka till terminalen och kör installationskommandot igen."
 #: priv/static/notfound.html
 msgid "Go to {brand}"
 msgstr "Gå till {brand}"
+
+#: priv/static/index.html
+msgid "Go to {site} on your phone"
+msgstr "Gå till {site} i mobilen"
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -1132,7 +1140,7 @@ msgstr "Navigeringsapp"
 msgid "Need a ride"
 msgstr "Behöver skjuts"
 
-#: priv/static/app.js
+#: lib/hoodride_web/admin_page.ex, priv/static/app.js
 msgid "Neighbor"
 msgstr "Granne"
 
@@ -1168,7 +1176,7 @@ msgstr "Inga överklaganden väntar."
 msgid "No decided appeals."
 msgstr "Inga avgjorda överklaganden."
 
-#: priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, priv/static/index.html
 msgid "No languages found"
 msgstr "Inga språk hittades"
 
@@ -1365,7 +1373,7 @@ msgstr "Folk loggar in med Google. Din webbplats behöver två egna nycklar frå
 
 #: priv/static/app.js
 msgid "Pick a reason"
-msgstr "Välj en anledning"
+msgstr "Välj ett skäl"
 
 #: priv/static/app.js
 msgid "Picking up {name} · tap 🧭 to navigate"
@@ -1415,15 +1423,15 @@ msgstr "Bild på den uppräckta handen"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex, priv/static/index.html
 msgid "Reason"
-msgstr "Anledning"
+msgstr "Skäl"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Reason (optional) — they'll see it"
-msgstr "Anledning (valfritt) – personen ser den"
+msgstr "Skäl (valfritt) – personen ser det"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Reason — they'll see it"
-msgstr "Anledning – personen ser den"
+msgstr "Skäl – personen ser det"
 
 #: priv/static/app.js
 msgid "Reconnecting to {brand}…"
@@ -1710,7 +1718,7 @@ msgstr "Sök"
 msgid "Search by name"
 msgstr "Sök på namn"
 
-#: priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, priv/static/index.html
 msgid "Search languages"
 msgstr "Sök språk"
 
@@ -1786,7 +1794,7 @@ msgstr "Visa eller dölj kartans källhänvisningar"
 msgid "Shown wherever the app shows its car or raised hand — on buttons and the map."
 msgstr "Visas överallt där appen visar sin bil eller uppräckta hand – på knappar och på kartan."
 
-#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex, lib/hoodride_web/controllers/setup_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Sign in with Google"
 msgstr "Logga in med Google"
 
@@ -1810,7 +1818,7 @@ msgstr "Logga ut på alla dina enheter?"
 msgid "Sign-in didn't work — try again."
 msgstr "Inloggningen fungerade inte — försök igen."
 
-#: lib/hoodride_web/admin_auth.ex, lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/auth_controller.ex
+#: lib/hoodride_web/admin_auth.ex, lib/hoodride_web/controllers/admin_controller.ex
 msgid "Sign-in is busy right now — try again in a moment."
 msgstr "Inloggningen är överbelastad just nu. Försök igen om en stund."
 
@@ -1863,6 +1871,10 @@ msgstr "Letar fortfarande efter var du är — försök igen om en stund, eller 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Stop their reports"
 msgstr "Stoppa personens anmälningar"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Switch accounts"
+msgstr "Byt konto"
 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Switched back to {old}, which didn't answer."
@@ -1934,7 +1946,7 @@ msgstr "Den texten är för lång."
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "That reason is too long."
-msgstr "Den anledningen är för lång."
+msgstr "Det skälet är för långt."
 
 #: priv/static/app.js
 msgid "That rider isn't looking anymore"
@@ -1958,15 +1970,15 @@ msgstr "Appen lämnades stoppad."
 
 #: priv/static/index.html
 msgid "The driver sees the addresses before accepting."
-msgstr "Föraren ser adresserna innan hen godkänner."
+msgstr "Föraren ser adresserna innan hen accepterar."
 
 #: priv/static/index.html
 msgid "The driver sees the amount before accepting. Leave empty to ask for a free ride."
-msgstr "Föraren ser beloppet innan hen godkänner. Lämna tomt för att be om gratis skjuts."
+msgstr "Föraren ser beloppet innan hen accepterar. Lämna tomt för att be om gratis skjuts."
 
 #: priv/static/index.html
 msgid "The driver sees this before accepting. Put addresses in Pickup and Destination."
-msgstr "Föraren ser det här innan hen godkänner. Skriv adresser under Upphämtning och Destination."
+msgstr "Föraren ser det här innan hen accepterar. Skriv adresser under Upphämtning och Destination."
 
 #: lib/hoodride_web/controllers/setup_controller.ex
 msgid "The keys are saved."
@@ -2084,7 +2096,7 @@ msgstr "För många försök — vänta några minuter och försök sedan igen."
 msgid "Trips"
 msgstr "Resor"
 
-#: lib/hoodride_web/controllers/page_controller.ex, priv/static/app.js
+#: lib/hoodride_web/controllers/page_controller.ex, lib/hoodride_web/sign_in_page.ex, priv/static/app.js
 msgid "Try again"
 msgstr "Försök igen"
 
@@ -2144,7 +2156,7 @@ msgstr "Upp till 10 platser — ta bort en för att lägga till en annan"
 msgid "Update asked for"
 msgstr "Uppdatering begärd"
 
-#: priv/static/app.js
+#: lib/hoodride_web/admin_page.ex, priv/static/app.js
 msgid "Update available — tap to reload"
 msgstr "Uppdatering tillgänglig. Tryck för att läsa in igen"
 
@@ -2228,7 +2240,7 @@ msgstr "Jobb"
 
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Write the reason — they'll see it."
-msgstr "Skriv anledningen – personen ser den."
+msgstr "Skriv skälet – personen ser det."
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -2351,6 +2363,10 @@ msgstr "Din bil"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Your community's pages, shown under the sign-in buttons and in the app's menu. Leave a box empty to hide it."
 msgstr "Din gemenskaps sidor, under inloggningsknapparna och i appens meny. Lämna en ruta tom för att dölja den."
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Your legal pages don't have your details yet. Add your name or your company's name, and a contact email."
+msgstr "Dina juridiska sidor har inte dina uppgifter än. Lägg till ditt namn eller ditt företags namn och en kontaktmejl."
 
 #: priv/static/app.js
 msgid "Your name and photo come from {provider}"

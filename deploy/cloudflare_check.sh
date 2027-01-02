@@ -32,12 +32,26 @@ parts() {
     sort -u
 }
 
-new=0
+new=0 missed=0
 for page in / /privacy; do
-  ours="$(sudo -n -u cloudflared /usr/local/sbin/hoodride-socket-get "$page" "$HOST" | parts)"
-  theirs="$(curl -s --compressed --max-time 15 -A "$UA" -H 'Accept: text/html' \
-    -H 'Sec-Fetch-Dest: document' -H 'Sec-Fetch-Mode: navigate' "https://$HOST$page" | parts)"
-  added="$(comm -13 <(echo "$ours") <(echo "$theirs"))"
+  # (2026-12-31, the spare-server test) a page that doesn't answer — a new
+  # server's address before its tunnel is up — isn't compared: Cloudflare's
+  # own error page came instead, its styles reported as added to ours
+  # (the answer's status said: 403 is Cloudflare's own challenge in front of
+  # the page — something added too — 000 no answer at all)
+  ours="$(sudo -n -u cloudflared /usr/local/sbin/hoodride-socket-get "$page" "$HOST")" || ours=""
+  theirs="$(curl -s --compressed --max-time 15 -A "$UA" -H 'Accept: text/html' -w '\n%{http_code}' \
+    -H 'Sec-Fetch-Dest: document' -H 'Sec-Fetch-Mode: navigate' "https://$HOST$page")" || true
+  status="${theirs##*$'\n'}"
+  theirs="${theirs%$'\n'*}"
+  # (3xx: the admin's own Privacy Policy page, sent on to — compared too)
+  if [ -z "$ours" ] || [[ "$status" != [23]?? ]] || [ -z "$theirs" ]; then
+    if [ -z "$ours" ]; then status="the app itself didn't answer"; fi
+    echo "cloudflare check: couldn't open $page ($status) — not checked"
+    missed=1
+    continue
+  fi
+  added="$(comm -13 <(parts <<<"$ours") <(parts <<<"$theirs"))"
   while IFS= read -r a; do
     [ -z "$a" ] && continue
     if grep -qxF "$page $a" "$HERE/cloudflare_expected.txt" 2>/dev/null; then
@@ -48,5 +62,5 @@ for page in / /privacy; do
     fi
   done <<<"$added"
 done
-[ "$new" = 0 ] && echo "cloudflare check: nothing new added by Cloudflare"
+[ "$new$missed" = 00 ] && echo "cloudflare check: nothing new added by Cloudflare"
 exit 0

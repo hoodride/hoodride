@@ -41,10 +41,6 @@ msgstr "กำลังรับ…"
 msgid "Accounts"
 msgstr "บัญชี"
 
-#: lib/hoodride_web/controllers/admin_controller.ex
-msgid "Accounts that would need approval now: {n}"
-msgstr "บัญชีที่จะต้องได้รับการอนุมัติตอนนี้: {n}"
-
 #: lib/hoodride_web/admin_page.ex, lib/hoodride_web/controllers/admin_controller.ex
 msgid "Activity"
 msgstr "กิจกรรม"
@@ -151,7 +147,7 @@ msgid "Amounts in ride requests and Trips are shown in it."
 msgstr "จำนวนเงินในคำขอการเดินทางและในการเดินทางจะแสดงด้วยสกุลเงินนี้"
 
 #: priv/static/app.js
-msgid "An admin sees your name and photo, and approves or turns it down."
+msgid "An admin sees your name and photo, and approves or rejects your application."
 msgstr "ผู้ดูแลระบบจะเห็นชื่อและรูปของคุณ แล้วอนุมัติหรือปฏิเสธ"
 
 #: priv/static/app.js
@@ -403,7 +399,7 @@ msgstr "ยกเลิกคำขอถึง {name}"
 msgid "Cancel your ride request first"
 msgstr "ยกเลิกคำขอเดินทางก่อน"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "Cancel your ride request first."
 msgstr "โปรดยกเลิกคำขอเดินทางก่อน"
 
@@ -480,6 +476,10 @@ msgid "Checking…"
 msgstr "กำลังตรวจสอบ…"
 
 #: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Choose your language"
+msgstr "เลือกภาษาของคุณ"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
 msgid "Choose {external}, then press {next}."
 msgstr "เลือก {external} แล้วกด {next}"
 
@@ -513,7 +513,7 @@ msgstr "ยืนยันกับ Google ว่าเป็นคุณเพ�
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Confirm it's you with Google, then tap Remove again."
-msgstr "ยืนยันกับ Google ว่าเป็นคุณ แล้วแตะ “นำออก” อีกครั้ง"
+msgstr "ยืนยันกับ Google ว่าเป็นคุณ แล้วแตะ “ลบ” อีกครั้ง"
 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Confirm it's you with Google, then tap Update again."
@@ -521,7 +521,7 @@ msgstr "ยืนยันกับ Google ว่าเป็นคุณ แล
 
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Confirmed — tap Remove again."
-msgstr "ยืนยันแล้ว — แตะ “นำออก” อีกครั้ง"
+msgstr "ยืนยันแล้ว — แตะ “ลบ” อีกครั้ง"
 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Confirmed — tap Update again."
@@ -538,6 +538,10 @@ msgstr "การเชื่อมต่อมีปัญหา กำลั�
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Contact email"
 msgstr "อีเมลติดต่อ"
+
+#: lib/hoodride_web/controllers/setup_controller.ex
+msgid "Continue"
+msgstr "ดำเนินการต่อ"
 
 #: priv/static/index.html
 msgid "Continue with Facebook"
@@ -605,7 +609,7 @@ msgstr "จบแชทไม่ได้ โปรดลองอีกคร�
 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Couldn't get the newest version from GitHub — try again later."
-msgstr "ดึงเวอร์ชันล่าสุดจาก GitHub ไม่ได้ — ลองอีกครั้งภายหลัง"
+msgstr "ดึงเวอร์ชันล่าสุดจาก GitHub ไม่ได้ — ลองอีกครั้งในภายหลัง"
 
 #: priv/static/app.js
 msgid "Couldn't load messages — try again"
@@ -821,7 +825,7 @@ msgstr "จบการเดินทาง"
 msgid "End your ride first"
 msgstr "จบการเดินทางของคุณก่อน"
 
-#: priv/static/app.js
+#: lib/hoodride_web/controllers/admin_controller.ex, priv/static/app.js
 msgid "End your ride first."
 msgstr "โปรดจบการเดินทางของคุณก่อน"
 
@@ -876,6 +880,10 @@ msgstr "กลับไปที่เทอร์มินัลแล้วเ
 #: priv/static/notfound.html
 msgid "Go to {brand}"
 msgstr "ไปที่ {brand}"
+
+#: priv/static/index.html
+msgid "Go to {site} on your phone"
+msgstr "ไปที่ {site} บนโทรศัพท์ของคุณ"
 
 #: priv/static/car.js
 msgctxt "car color"
@@ -1131,7 +1139,7 @@ msgstr "แอปนำทาง"
 msgid "Need a ride"
 msgstr "ต้องการติดรถ"
 
-#: priv/static/app.js
+#: lib/hoodride_web/admin_page.ex, priv/static/app.js
 msgid "Neighbor"
 msgstr "เพื่อนบ้าน"
 
@@ -1167,7 +1175,7 @@ msgstr "ไม่มีคำอุทธรณ์ที่รออยู่"
 msgid "No decided appeals."
 msgstr "ไม่มีคำอุทธรณ์ที่ตัดสินแล้ว"
 
-#: priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, priv/static/index.html
 msgid "No languages found"
 msgstr "ไม่พบภาษา"
 
@@ -1708,7 +1716,7 @@ msgstr "ค้นหา"
 msgid "Search by name"
 msgstr "ค้นหาตามชื่อ"
 
-#: priv/static/index.html
+#: lib/hoodride_web/admin_page.ex, priv/static/index.html
 msgid "Search languages"
 msgstr "ค้นหาภาษา"
 
@@ -1784,7 +1792,7 @@ msgstr "แสดงหรือซ่อนเครดิตของแผน
 msgid "Shown wherever the app shows its car or raised hand — on buttons and the map."
 msgstr "แสดงทุกที่ที่แอปแสดงรถหรือมือที่ยกขึ้น — บนปุ่มและบนแผนที่"
 
-#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex, lib/hoodride_web/controllers/setup_controller.ex
+#: lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Sign in with Google"
 msgstr "เข้าสู่ระบบด้วย Google"
 
@@ -1808,7 +1816,7 @@ msgstr "ออกจากระบบในอุปกรณ์ทั้งห
 msgid "Sign-in didn't work — try again."
 msgstr "เข้าสู่ระบบไม่สำเร็จ — ลองอีกครั้ง"
 
-#: lib/hoodride_web/admin_auth.ex, lib/hoodride_web/controllers/admin_controller.ex, lib/hoodride_web/controllers/auth_controller.ex
+#: lib/hoodride_web/admin_auth.ex, lib/hoodride_web/controllers/admin_controller.ex
 msgid "Sign-in is busy right now — try again in a moment."
 msgstr "ขณะนี้มีผู้เข้าสู่ระบบจำนวนมาก โปรดลองอีกครั้งในอีกสักครู่"
 
@@ -1861,6 +1869,10 @@ msgstr "ยังหาตำแหน่งของคุณอยู่ — �
 #: lib/hoodride_web/controllers/admin_people_controller.ex
 msgid "Stop their reports"
 msgstr "หยุดการรายงานของคนนี้"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Switch accounts"
+msgstr "สลับบัญชี"
 
 #: lib/hoodride_web/controllers/admin_update_controller.ex
 msgid "Switched back to {old}, which didn't answer."
@@ -2082,7 +2094,7 @@ msgstr "ลองหลายครั้งเกินไป — รอสั�
 msgid "Trips"
 msgstr "การเดินทาง"
 
-#: lib/hoodride_web/controllers/page_controller.ex, priv/static/app.js
+#: lib/hoodride_web/controllers/page_controller.ex, lib/hoodride_web/sign_in_page.ex, priv/static/app.js
 msgid "Try again"
 msgstr "ลองอีกครั้ง"
 
@@ -2142,7 +2154,7 @@ msgstr "ได้สูงสุด 10 แห่ง — ลบหนึ่งแ
 msgid "Update asked for"
 msgstr "ขออัปเดตแล้ว"
 
-#: priv/static/app.js
+#: lib/hoodride_web/admin_page.ex, priv/static/app.js
 msgid "Update available — tap to reload"
 msgstr "มีอัปเดตใหม่ แตะเพื่อโหลดซ้ำ"
 
@@ -2316,7 +2328,7 @@ msgstr "คุณรีเฟรชหลายครั้งแล้ว โ�
 
 #: priv/static/app.js
 msgid "You've sent too many reports today — try again tomorrow"
-msgstr "วันนี้คุณส่งรายงานมากเกินไปแล้ว — ลองใหม่พรุ่งนี้"
+msgstr "วันนี้คุณส่งรายงานมากเกินไปแล้ว — ลองอีกครั้งพรุ่งนี้"
 
 #: priv/static/app.js
 msgid "You've started a lot of new chats — try again later"
@@ -2349,6 +2361,10 @@ msgstr "รถของคุณ"
 #: lib/hoodride_web/controllers/admin_controller.ex
 msgid "Your community's pages, shown under the sign-in buttons and in the app's menu. Leave a box empty to hide it."
 msgstr "หน้าของชุมชนคุณ แสดงใต้ปุ่มเข้าสู่ระบบและในเมนูของแอป เว้นว่างช่องใดไว้เพื่อซ่อน"
+
+#: lib/hoodride_web/controllers/admin_controller.ex
+msgid "Your legal pages don't have your details yet. Add your name or your company's name, and a contact email."
+msgstr "หน้ากฎหมายของคุณยังไม่มีข้อมูลของคุณ เพิ่มชื่อของคุณหรือชื่อบริษัทของคุณ และอีเมลติดต่อ"
 
 #: priv/static/app.js
 msgid "Your name and photo come from {provider}"

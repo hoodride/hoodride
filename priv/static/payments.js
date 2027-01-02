@@ -10,7 +10,11 @@
 //     every rider who taps the car reads them (a handle goes in chat)
 //   - no two alike, capitals ignored
 // Suggestions are only "Free" and "Cash" (owner: no brand names — a
-// driver's country is unknown): SUGGEST, translated where they're shown.
+// driver's country is unknown): SUGGEST. Kept and sent as themselves
+// ("Cash"), shown in each reader's own language (owner, 2027-01-01: picked
+// in English, still "Cash" in Spanish, "+ Efectivo" offered beside it, and
+// riders read the driver's language — Django's i18n guide: stored in the
+// source language, translated at the last moment). A typed tag stays typed.
 (function (root, factory) {
   if (typeof module === "object" && module.exports) module.exports = factory(require("./msgcount.js"));
   else root.HoodPayments = factory(root.HoodMsgCount);
@@ -57,5 +61,18 @@
     return { ok: kept };
   }
 
-  return { problem, tidy, MAX_TAGS, MIN, MAX, BYTES, SUGGEST };
+  // `words`: the two in the reader's language, { Free: "Gratis", … }.
+  // A tag as it's kept: one of the two — tapped, typed in this language or
+  // in English, or saved as the word itself before 2027-01-01 — as itself
+  // (a phone's capitals — Turkish "NAKİT", Greek "ΜΕΤΡΗΤΑ" — and a word typed
+  // without its accents: the same one. Only accents, U+0300–036F: another
+  // script's vowel signs are letters)
+  const plain = (s) => fold(fold(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "")).replace(/ı/g, "i").replace(/ς/g, "σ");
+  const keep = (tag, words) => SUGGEST.find((s) => [s, words[s]].some((w) => plain(w) === plain(tag))) || tag;
+  const unique = (tags) => [...new Set(tags)];
+  // a list as it's kept, and as its reader sees it (never one twice)
+  const kept = (tags, words) => unique(tags.map((tag) => keep(tag, words)));
+  const shown = (tags, words) => kept(tags, words).map((tag) => (SUGGEST.includes(tag) ? words[tag] : tag));
+
+  return { problem, tidy, keep, kept, shown, MAX_TAGS, MIN, MAX, BYTES, SUGGEST };
 });

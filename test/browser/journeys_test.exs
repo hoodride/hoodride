@@ -1281,8 +1281,29 @@ defmodule HoodrideWeb.BrowserJourneysTest do
     "ok"
   end
 
+  # how many times the currency was saved (adminnewversion: once per Save)
+  defp server("currency_saves") do
+    %{rows: [[n]]} =
+      Hoodride.Repo.query!(
+        "SELECT COUNT(*) FROM admin_actions WHERE action = 'setting' AND note = 'currency'"
+      )
+
+    "#{n}"
+  end
+
+  # the app updated while an admin page is open: the running build's name
+  # (adminnewversion — owner, 2026-12-31); "-": the real one again
+  defp server("admin_build " <> name) do
+    if name == "-",
+      do: Application.delete_env(:hoodride, :admin_build),
+      else: Application.put_env(:hoodride, :admin_build, name)
+
+    "ok"
+  end
+
   # …and a clean start: no admins, no links, the settings as installed
   defp server("admin_reset") do
+    Application.delete_env(:hoodride, :admin_build)
     update_teardown()
     setup_teardown()
     Hoodride.Repo.query!("DELETE FROM admins")
