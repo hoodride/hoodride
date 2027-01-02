@@ -2594,6 +2594,8 @@ defmodule Hoodride.ReleasePipelineTest do
       for {name, says} <- [
             {"user_key_used",
              "exit 0 | file=#{off}no, | reloads=1 |    passwords off, root login off"},
+            {"user_key_used_often",
+             "exit 0 | file=#{off}no, | reloads=1 |    passwords off, root login off"},
             {"user_key_never_used", used_never.("ann")},
             {"user_only_root_used_one", used_never.("ann")},
             {"user_used_key_gone", used_never.("ann")},
@@ -2767,7 +2769,7 @@ defmodule Hoodride.ReleasePipelineTest do
                "20261201-000001 20261203-000001 20261204-000001 20261205-000001"
 
       assert cases["keymsg_same"] == "exit 0 | passed"
-      assert map_size(cases) == 77, out
+      assert map_size(cases) == 78, out
     end
 
     # the Publish step RUN with a stand-in `gh` that keeps GitHub's state and

@@ -162,7 +162,8 @@ cat > "$R/ssh/bin/journalctl" <<'SH'
 #!/bin/bash
 # "KEY_USED" is who logged in with a key; -g PATTERN as journalctl's
 while [ $# -gt 0 ]; do [ "$1" = -g ] && pat="$2"; shift; done
-grep -E "$pat" <<<"${KEY_USED:+Accepted publickey for $KEY_USED from 1.2.3.4 port 5 ssh2: ${KEY_KIND:-ED25519} $KEY_PRINT}"
+line="${KEY_USED:+Accepted publickey for $KEY_USED from 1.2.3.4 port 5 ssh2: ${KEY_KIND:-ED25519} $KEY_PRINT}"
+for _ in $(seq "${KEY_TIMES:-1}"); do printf '%s\n' "$line"; done | grep -E "$pat"
 SH
 chmod +x "$R/ssh/bin/"*
 # two real keys: one's print is what ssh's log says was used
@@ -179,10 +180,14 @@ sshrun() { # NAME ACCOUNT KEY_LISTED_FOR
     another) cp "$R/ssh/other.pub" "$R/ssh/home/.ssh/authorized_keys" ;;
     console) sed 's/ me$/ {"os_user":"root","expire_at":"2026-12-30T10:00:00Z"}-dotty_ssh/' "$R/ssh/mine.pub" > "$R/ssh/roothome/.ssh/authorized_keys" ;;
   esac
-  out="$(PATH="$R/ssh/bin:$PATH" ADMIN="$2" bash -c "set -euo pipefail; $sshsec" 2>&1)"; code=$?
+  # (GitHub's checks, 2027-01-01) broken-pipe signals ignored, as GitHub's
+  # machines and systemd have them: a grep that quit early left its writer
+  # printing "grep: write error: Broken pipe" among setup.sh's own lines
+  out="$(trap '' PIPE; PATH="$R/ssh/bin:$PATH" ADMIN="$2" bash -c "set -euo pipefail; $sshsec" 2>&1)"; code=$?
   echo "case ssh_$name: exit $code | file=$(cat "$R/ssh/etc/sshd_config.d/00-hoodride.conf" 2>/dev/null | tr '\n' ',') | reloads=$(grep -c 'try-reload-or-restart ssh' "$R/ssh/log") | $(printf '%s' "$out" | sed 1d | sed "s|$R|R|g" | tr '\n' '|')"
 }
 KEY_USED=ann sshrun user_key_used ann user
+KEY_USED=ann KEY_TIMES=5000 sshrun user_key_used_often ann user
 sshrun user_key_never_used ann user
 KEY_USED=root sshrun user_only_root_used_one ann user
 KEY_USED=ann sshrun user_no_key ann none

@@ -248,6 +248,11 @@ if [ -n "$HARDEN" ]; then
   # ship 50-cloudimg-settings.conf with PasswordAuthentication yes
   ssh_want="$(printf '%s\n' 'PasswordAuthentication no' 'KbdInteractiveAuthentication no' "PermitRootLogin $root_login")"
   keys="$(getent passwd "$login" | cut -d: -f6)/.ssh/authorized_keys"
+  # the keys really used to log in here, as ssh's own log says. (GitHub's
+  # checks, 2027-01-01 — reproduced) read to the end first, then compared: a
+  # grep that quit early left this printing "write error: Broken pipe"
+  keys_used="$(journalctl -q -u ssh --no-pager -o cat -g "^Accepted publickey for $login from " 2>/dev/null |
+    grep -vE '\(serial [0-9]+\) CA ' | grep -oE 'SHA256:[A-Za-z0-9+/]+$' | sort -u || true)"
   if [ "$(cat "$ssh_conf" 2>/dev/null || true)" = "$ssh_want" ]; then
     echo "   passwords already off"
   elif ! grep -qE '^(ssh-|ecdsa-|sk-)' "$keys" 2>/dev/null; then
@@ -258,8 +263,7 @@ if [ -n "$HARDEN" ]; then
   # (review, 2026-12-30) and that very key still listed — never one a host's
   # web console puts there for minutes (DigitalOcean's, Google's); a
   # certificate's line ends with its authority's print: never counted
-  elif ! grep -qxFf <(grep -vE 'dotty_ssh|expire_at|expireOn|expiry-time=' "$keys" | ssh-keygen -lf - 2>/dev/null | awk '{ print $2 }') \
-    <(journalctl -q -u ssh --no-pager -o cat -g "^Accepted publickey for $login from " 2>/dev/null | grep -vE '\(serial [0-9]+\) CA ' | grep -oE 'SHA256:[A-Za-z0-9+/]+$'); then
+  elif ! grep -qxFf <(grep -vE 'dotty_ssh|expire_at|expireOn|expiry-time=' "$keys" | ssh-keygen -lf - 2>/dev/null | awk '$2 ~ /^SHA256:/ { print $2 }') <<<"$keys_used"; then
     echo "   SKIPPED: no key listed for $login has been used to log in (as far as ssh's log goes back) — passwords left on."
     echo "   Once you have: https://github.com/hoodride/hoodride/blob/main/SELF_HOSTING.md#turning-ssh-passwords-off-later"
   else
